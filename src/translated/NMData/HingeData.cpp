@@ -1,13 +1,13 @@
-// Lifted C++ translation unit: lifted/NMData/HingeData.cpp
+// Translated C++20 unit: src/translated/NMData/HingeData.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-extern "C" const char* mem_00A9EF9C;
-extern "C" void __thiscall ext_005E29F0(void* self, void* a, void* b);
 #include <cstdint>
 #include <cstring>
+#include <new>
+#include <string>
 
-#include <cstring>
+extern "C" const char* mem_00A9EF9C;
+extern "C" void __thiscall ext_005E29F0(void* self, void* a, void* b);
+
 // @name NMData::HingeData::vfunc_14
 // @class NMData::HingeData
 // @summary Auto-lifted identical-shape clone of 0x005C32B0 (NMData::FluidObjectData::vfunc_15).
@@ -23,7 +23,6 @@ void* __thiscall fn_005E2A90(void* self, void* a, void* b) {
 // @field NMData::HingeData +0x4 void* transform_interface_vptr (TransformInterface subobject; vtable slot 7 at +0x1c is called)
 // @field NMData::HingeData +0x17A uint8_t hinge_flag
 
-#include <cstdint>
 
 namespace {
 
@@ -80,27 +79,20 @@ void* __stdcall fn_005EE3B0(void* self, uint32_t code) {
 
 // [0x005EF8A0] NMData::HingeData::vfunc_59 (35 bytes)
 namespace lift_005EF8A0 {
-extern const char* mem_00A9EF9C;
-
 // @name NMData::HingeData::vfunc_59
 // @class NMData::HingeData
 // @summary Auto-lifted identical-shape clone of 0x0047DB90 (NMData::SceneData::vfunc_6).
-namespace lift_0047DB90 {
 // Pointer-sized global holding the address of the C-string literal used below.
 extern const char* const mem_00A9EF9C;
 // IAT slot for the MSVC std::string(const char*, allocator) constructor import.
 // The portable std::string constructor below replaces the call; the slot is only referenced here.
 extern int mem_00924FE4;
 
-// @name NMData::SceneData::vfunc_6
-// @class NMData::SceneData
-// @summary Returns a std::string constructed from the C-string pointer stored in mem_00A9F23C; does not read self.
 // (no self fields are accessed by this function)
 std::string fn_005EF8A0(const void* /*self*/) {
     static_cast<void>(&mem_00924FE4);
     return std::string(mem_00A9EF9C);
 }
-} // namespace lift_0047DB90
 } // namespace lift_005EF8A0
 
 // [0x005E1C50] NMData::HingeData::vfunc_54 (128 bytes)

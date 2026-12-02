@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CEditLog.cpp
+// Translated C++20 unit: src/translated/classes/CEditLog.cpp
 #include "lift_compat.h"
 
 // [0x004157D0] CEditLog::vfunc_4 (59 bytes)

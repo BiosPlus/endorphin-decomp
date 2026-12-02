@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorIsCollidingWith.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorIsCollidingWith.cpp
 #include "lift_compat.h"
 
 // [0x00626290] Sensors::SensorIsCollidingWith::vfunc_26 (52 bytes)

@@ -1,65 +1,51 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_540000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_540000.cpp
 #include "lift_compat.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <new>
 #include <string>
 
-#include <string>
 namespace lift_005478B0 {
-// @name sub_005478B0
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getSqueezeRatio(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
-namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name readFloatAtIndex3
-// @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005478B0(uint32_t ecx) {
     return ext_005B11E0(ecx + 0x210u, 5u);
 }
-} // namespace lift_00611160
 } // namespace lift_005478B0
-#include <cstdint>
-#include <cstdlib>
-#include <cmath>
-#include <cstdarg>
-#include <cstring>
 
-#include <cstring>
 namespace lift_005478C0 {
-// @name sub_005478C0
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getSqueezeRatio(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
-namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name readFloatAtIndex3
-// @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005478C0(uint32_t ecx) {
     return ext_005B11E0(ecx + 0x210u, 3u);
 }
-} // namespace lift_00611160
 } // namespace lift_005478C0
-#include <cstddef>
-#include <algorithm>
 
 // [0x005478D0] sub_005478D0 (14 bytes)
 namespace lift_005478D0 {
 // @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
-namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3
 // @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>
-// @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005478D0(uint32_t ecx) {
     return ext_005B11E0(ecx + 0x210u, 4u);
 }
-} // namespace lift_00611160
 } // namespace lift_005478D0
 
 // [0x00543530] sub_00543530 (21 bytes)
@@ -89,10 +75,7 @@ uint32_t fn_00543530(void* self) {
 namespace lift_00543580 {
 // @name VTableDispatch::ClearFlagsAndTailCallSlot16
 // @summary Auto-lifted identical-shape clone of 0x00543530 (VTableDispatch::ClearFlagsAndTailCallSlot16).
-namespace lift_00543530 {
-// @name VTableDispatch::ClearFlagsAndTailCallSlot16
 // @class VTableDispatch
-// @summary Sets the byte flags at +0x90 to 1 and +0x93 to 0, then tail-jumps through vtable slot at byte offset 0x40 (index 16) with the same this pointer.
 // @field VTableDispatch +0x00 uint32_t vtable_ptr // object's vtable pointer (dereferenced via [ecx])
 // @field VTableDispatch +0x90 uint8_t flag_0x90
 // @field VTableDispatch +0x93 uint8_t flag_0x93
@@ -109,17 +92,13 @@ uint32_t fn_00543580(void* self) {
     using Thiscall = uint32_t (*)(void*);
     return reinterpret_cast<Thiscall>(static_cast<uintptr_t>(target))(self);
 }
-} // namespace lift_00543530
 } // namespace lift_00543580
 
 // [0x005435D0] sub_005435D0 (21 bytes)
 namespace lift_005435D0 {
 // @name VTableDispatch::ClearFlagsAndTailCallSlot16
 // @summary Auto-lifted identical-shape clone of 0x00543530 (VTableDispatch::ClearFlagsAndTailCallSlot16).
-namespace lift_00543530 {
-// @name VTableDispatch::ClearFlagsAndTailCallSlot16
 // @class VTableDispatch
-// @summary Sets the byte flags at +0x90 to 1 and +0x93 to 0, then tail-jumps through vtable slot at byte offset 0x40 (index 16) with the same this pointer.
 // @field VTableDispatch +0x00 uint32_t vtable_ptr // object's vtable pointer (dereferenced via [ecx])
 // @field VTableDispatch +0x90 uint8_t flag_0x90
 // @field VTableDispatch +0x93 uint8_t flag_0x93
@@ -136,7 +115,6 @@ uint32_t fn_005435D0(void* self) {
     using Thiscall = uint32_t (*)(void*);
     return reinterpret_cast<Thiscall>(static_cast<uintptr_t>(target))(self);
 }
-} // namespace lift_00543530
 } // namespace lift_005435D0
 
 // [0x00540D00] sub_00540D00 (24 bytes)
@@ -377,10 +355,7 @@ void fn_0054E3D0(void* self) {
 namespace lift_0054F370 {
 // @name std_vector_104B::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name std_vector_104B::DWORD_RangeCopy_thiscall
 // @class std_vector_104B
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_0054F170(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -388,7 +363,6 @@ DWORD* __thiscall fn_0054F370(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_0054F170(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_0054F370
 
 // [0x005434F0]
@@ -2548,7 +2522,6 @@ extern void __thiscall fn_0054F7A0(void* self, const void* value) {
 namespace lift_00541580 {
 // @name ViewportManager::ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
-namespace lift_00479620 {
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
 extern void* __thiscall ext_005DF5C0(void* self);
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
@@ -2569,9 +2542,7 @@ using CharCtorFn = void(__thiscall*)(void* self, const char* src);
 using DtorFn = void(__thiscall*)(void* self);
 } // namespace
 
-// @name ViewportManager::ResolveOrThrowMissing
 // @class ViewportManager
-// @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 void* fn_00541580(void* self, const void* arg0) {
     // Local frame, addressed with the same offsets as the original esp-relative slots:
     //   +0x00 string copy of arg0, +0x08 message string, +0x24 exception object,
@@ -2595,7 +2566,6 @@ void* fn_00541580(void* self, const void* arg0) {
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
-} // namespace lift_00479620
 } // namespace lift_00541580
 
 // [0x0054F6F0]
@@ -2778,7 +2748,6 @@ void fn_005417E0(void* self, float scale) {
 namespace lift_00541890 {
 // @name CameraTool::forwardScaleToItems
 // @summary Auto-lifted identical-shape clone of 0x005417E0 (Unknown::forwardScaleToItems_005417E0).
-namespace lift_005417E0 {
 // Known callee 0x00547D10: Unknown::forwardOrAccumulateClamped_00547D10 (thiscall, float arg on stack, callee pops.)
 extern void ext_00547D70(void* self, float scale);
 // Known callee 0x00673C20: sub_00673C20 (auto-lifted clone of advanceCursorSkipFlagged; advances a {container,node} cursor.)
@@ -2786,9 +2755,7 @@ extern void ext_00673C20(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
 extern int mem_00925134;
 
-// @name CameraTool::forwardScaleToItems
 // @class CameraTool
-// @summary Forwards scale to the target of each list node (node+0x28) when flag +0x13D is set, otherwise forwards it to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
 // @field Unknown +0x08 void* slotTable
 // @field Unknown +0xF8 uint32_t slotIndex
 // @field Unknown +0x110 void* listSentinelPtr
@@ -2827,14 +2794,12 @@ void fn_00541890(void* self, float scale) {
         ext_00673C20(&cur);
     }
 }
-} // namespace lift_005417E0
 } // namespace lift_00541890
 
 // [0x00541940] sub_00541940 (171 bytes)
 namespace lift_00541940 {
 // @name CameraTool::forwardScaleToItems
 // @summary Auto-lifted identical-shape clone of 0x005417E0 (Unknown::forwardScaleToItems_005417E0).
-namespace lift_005417E0 {
 // Known callee 0x00547D10: Unknown::forwardOrAccumulateClamped_00547D10 (thiscall, float arg on stack, callee pops.)
 extern void ext_00547DC0(void* self, float scale);
 // Known callee 0x00673C20: sub_00673C20 (auto-lifted clone of advanceCursorSkipFlagged; advances a {container,node} cursor.)
@@ -2842,9 +2807,7 @@ extern void ext_00673C20(void* self);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (MSVC iterator debug checks; boilerplate, not ported).
 extern int mem_00925134;
 
-// @name CameraTool::forwardScaleToItems
 // @class CameraTool
-// @summary Forwards scale to the target of each list node (node+0x28) when flag +0x13D is set, otherwise forwards it to the indexed slot selected by +0xF8; list walk stops when cursor reaches the sentinel at +0x110.
 // @field Unknown +0x08 void* slotTable
 // @field Unknown +0xF8 uint32_t slotIndex
 // @field Unknown +0x110 void* listSentinelPtr
@@ -2883,7 +2846,6 @@ void fn_00541940(void* self, float scale) {
         ext_00673C20(&cur);
     }
 }
-} // namespace lift_005417E0
 } // namespace lift_00541940
 
 // [0x00547900] sub_00547900 (199 bytes)
@@ -2955,7 +2917,6 @@ void* fn_00547900(void* self, void* a1) {
 namespace lift_005479D0 {
 // @name initChildrenFromArg
 // @summary Auto-lifted identical-shape clone of 0x00547900 (Unknown::initChildrenFromArg_00547900).
-namespace lift_00547900 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
 extern void ext_00427550(void* self, const char* name);
 extern void* ext_00640110(void* self, void* arg);
@@ -2967,8 +2928,6 @@ extern uint32_t mem_00A9F054;
 extern uint32_t mem_00A9F37C;
 extern uint32_t mem_00A9EE44;
 
-// @name initChildrenFromArg
-// @summary Calls the object's vtable slot 2 with the argument, then runs a series of ext_006404E0 lookups on the argument, forwards the results into child/sub-object initializers (ext_00640110, ext_00427550, ext_0067C620) and copies float triples from this+0x48, +0x58 into ext_0067C620; returns the argument.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x30 void* subobjectA
 // @field Unknown +0x3c void* subobjectB
@@ -3017,7 +2976,6 @@ void* fn_005479D0(void* self, void* a1) {
 
     return a1;
 }
-} // namespace lift_00547900
 } // namespace lift_005479D0
 
 // [0x00543BC0]
@@ -6182,7 +6140,6 @@ void __thiscall sub_00549B60(void* self, float hx, float hy, float hz) {
 
 // [0x0054B780]
 namespace lift_0054B780 {
-namespace lift_0054B780 {
 extern uint32_t mem_00AF6108;
 extern uint32_t mem_0092546C;   // glPushAttrib
 extern uint32_t mem_00925520;   // glLineWidth
@@ -6337,7 +6294,6 @@ void __thiscall fn_0054B780(void* self, int32_t mode, int32_t arg2, uint8_t flag
     }
     glPopAttrib();
 }
-} // namespace lift_0054B780
 } // namespace lift_0054B780
 
 // [0x0054BB30]
@@ -7060,12 +7016,12 @@ void __thiscall fn_0054D420(void* self, void* xmlNode) {
             std::string tmp;
             std::string propVal = *getStr(prop, &tmp);
 
-            if (propVal == reinterpret_cast<const char*>(0x00956E78)) {
+            if (propVal == "Sphere") {
                 void* n1 = find_xml_child(item, mem_00A9F28C);
                 ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x80), &n1);
                 void* n2 = find_xml_child(item, mem_00A9F2B0);
                 ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x84), &n2);
-            } else if (propVal == reinterpret_cast<const char*>(0x00956E6C)) {
+            } else if (propVal == "Cylinder") {
                 void* n1 = find_xml_child(item, mem_00A9F28C);
                 ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x88), &n1);
                 void* n2 = find_xml_child(item, mem_00A9F2B0);
@@ -7080,14 +7036,14 @@ void __thiscall fn_0054D420(void* self, void* xmlNode) {
             } else if (propVal == mem_00A9F268) {
                 void* attr = ext_0063EFE0(item, mem_00A9F988);
                 ext_0046C0A0(reinterpret_cast<float*>(base + 0xBC), &attr);
-            } else if (propVal == reinterpret_cast<const char*>(0x00956E60)) {
+            } else if (propVal == "ForceArrow") {
                 void* elem1 = ext_004276D0(&it);
                 void* attr1 = ext_0063EFE0(elem1, mem_00A9F988);
                 ext_0046C0A0(reinterpret_cast<float*>(base + 0xC0), &attr1);
                 void* elem2 = ext_004276D0(&it);
                 void* attr2 = ext_0063EFE0(elem2, mem_00A9F990);
                 ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x90), &attr2);
-            } else if (propVal == reinterpret_cast<const char*>(0x00956E54)) {
+            } else if (propVal == "SwingLimit") {
                 void* elem = ext_004276D0(&it);
                 void* attr = ext_0063EFE0(elem, mem_00A9F990);
                 ext_0053F5F0(reinterpret_cast<int32_t*>(base + 0x94), &attr);

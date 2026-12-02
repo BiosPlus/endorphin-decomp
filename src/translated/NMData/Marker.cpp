@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/Marker.cpp
+// Translated C++20 unit: src/translated/NMData/Marker.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>
@@ -156,7 +156,6 @@ extern uint32_t mem_00A9F1B0;
 extern uint32_t mem_00A9F3B8;
 extern uint32_t mem_00B40640;
 
-namespace lift_00870650 {
 
 // Sentinel "not found" addresses returned by the lookup helpers.
 constexpr uint32_t kSentinelA = 0x00B53A34;
@@ -174,7 +173,6 @@ inline void* asPtr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-} // namespace lift_00870650
 
 // @name NMData::Marker::vfunc_21
 // @class NMData::Marker

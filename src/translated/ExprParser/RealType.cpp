@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/ExprParser/RealType.cpp
+// Translated C++20 unit: src/translated/ExprParser/RealType.cpp
 #include "lift_compat.h"
+#include <string>
+
 // Callee: sub_006720C0 (thiscall-style: this in ecx, one stack argument).
 extern "C" uint32_t __thiscall ext_006720C0(uint32_t self, uint32_t arg);
 // Callee 0x00672080: receives the object, a float value, and a zero int.
@@ -57,7 +59,6 @@ extern "C" uint8_t mem_00B5964C[];
 // the static's destructor (cdecl, one arg).
 // Guard word for the function-local static (bit 0 = initialized).
 // Storage of the function-local static object (only its address is used).
-#include <string>
 
 // [0x0066CE30] ExprParser::RealType::vfunc_18 (98 bytes)
 // @name ExprParser::RealType::vfunc_18

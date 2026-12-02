@@ -1,24 +1,21 @@
-// Lifted C++ translation unit: lifted/classes/CSMMotionIO.cpp
+// Translated C++20 unit: src/translated/classes/CSMMotionIO.cpp
 #include "lift_compat.h"
-extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags);
-extern "C" void ext_00553720(void* self, void* arg);
-extern "C" const char mem_0092A0D4[];
 #include <cstddef>
 #include <cstdint>
 #include <fstream>
+#include <iostream>
 #include <string>
 #include <vector>
 
-#include <cstdint>
-#include <fstream>
-#include <string>
-#include <vector>
+extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags);
+extern "C" void ext_00553720(void* self, void* arg);
+extern "C" const char mem_0092A0D4[];
+
 void* fn_00571DF0(void* self, void* arg) {
     void* resolved = ext_00640390(arg, mem_0092A0D4, 0);
     ext_00553720(self, resolved);
     return arg;
 }
-#include <iostream>
 
 // [0x005722F0]
 namespace lift_005722F0 {
@@ -73,13 +70,13 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
 
     void* field_0x414 = lift_field<void*>(self, 0x414);
     if (lift_field<int32_t>(field_0x414, 0x5E8) == 0) {
-        ext_00435D00(&std::cout, reinterpret_cast<const char*>(0x009597B0));
+        ext_00435D00(&std::cout, "No Markers to export... ");
         std::cout << std::endl;
         return;
     }
 
     if (!ext_00553760(self)) {
-        ext_00435D00(&std::cout, reinterpret_cast<const char*>(0x0095978C));
+        ext_00435D00(&std::cout, "No Buffered animation to export... ");
         std::cout << std::endl;
         return;
     }
@@ -90,9 +87,9 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
     std::ofstream ofs;
     ofs.open(filename->c_str(), std::ios::out | std::ios::trunc);
     if (!ofs) {
-        std::string msg = std::string(reinterpret_cast<const char*>(0x0095975C))
+        std::string msg = std::string("ERROR: Could not open file: ")
                         + *filename
-                        + std::string(reinterpret_cast<const char*>(0x0095977C));
+                        + std::string(" for writing.");
         uint8_t exc_buf[64]{};
         ext_00403560(exc_buf, &msg);
         lift_field<uint32_t>(exc_buf, 0x0) = 0x009570DC;
@@ -107,7 +104,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
 
     void* progress = lift_field<void*>(self, 0x424);
     if (progress != nullptr) {
-        std::string label(reinterpret_cast<const char*>(0x00959740));
+        std::string label("Exporting CSM animation...");
         using SetLabelFn = void(__thiscall*)(void*, const std::string*);
         using SetRangeFn = void(__thiscall*)(void*, int32_t, int32_t);
         void** vtable = lift_field<void**>(progress, 0x0);

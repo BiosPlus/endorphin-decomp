@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/RuntimeEngine/CaptureTicker.cpp
+// Translated C++20 unit: src/translated/RuntimeEngine/CaptureTicker.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_00472D80(void* self);
 
 // [0x00473C30] RuntimeEngine::CaptureTicker::vfunc_0 (11 bytes)

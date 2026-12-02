@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/VMCSModes/EditMode.cpp
+// Translated C++20 unit: src/translated/VMCSModes/EditMode.cpp
 #include "lift_compat.h"
 
 // [0x004F2F90] VMCSModes::EditMode::vfunc_109 (137 bytes)
@@ -219,7 +219,6 @@ namespace lift_004F4970 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F48D0 (VMCSModes::EditMode::vfunc_23).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F48D0 {
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
 extern void ext_00472350(void* self);
 extern void ext_00666120(void* self);
@@ -227,9 +226,6 @@ extern void ext_00473430(void* self);
 extern void ext_0046F930(void* self);
 extern int32_t mem_00AD89B4;
 
-// @name VMCSModes::EditMode::vfunc_23
-// @class VMCSModes::EditMode
-// @summary Reference-counted begin/end of an edit pass on the object at +0x08: the nested-depth counter at mem_00AD89B4 gates a start hook on entry and a RequestStop on exit when the outermost pass ends.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4970(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
@@ -254,7 +250,6 @@ void fn_004F4970(void* self) {
         }
     }
 }
-} // namespace lift_004F48D0
 } // namespace lift_004F4970
 
 // [0x004F4A10] VMCSModes::EditMode::vfunc_25 (159 bytes)
@@ -263,7 +258,6 @@ namespace lift_004F4A10 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F48D0 (VMCSModes::EditMode::vfunc_23).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F48D0 {
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
 extern void ext_00472350(void* self);
 extern void ext_00666120(void* self);
@@ -271,9 +265,6 @@ extern void ext_00473390(void* self);
 extern void ext_0046F930(void* self);
 extern int32_t mem_00AD89B4;
 
-// @name VMCSModes::EditMode::vfunc_23
-// @class VMCSModes::EditMode
-// @summary Reference-counted begin/end of an edit pass on the object at +0x08: the nested-depth counter at mem_00AD89B4 gates a start hook on entry and a RequestStop on exit when the outermost pass ends.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4A10(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
@@ -298,7 +289,6 @@ void fn_004F4A10(void* self) {
         }
     }
 }
-} // namespace lift_004F48D0
 } // namespace lift_004F4A10
 
 // [0x004F4AB0] VMCSModes::EditMode::vfunc_26 (159 bytes)
@@ -307,7 +297,6 @@ namespace lift_004F4AB0 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F48D0 (VMCSModes::EditMode::vfunc_23).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F48D0 {
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
 extern void ext_00472350(void* self);
 extern void ext_00666120(void* self);
@@ -315,9 +304,6 @@ extern void ext_004734D0(void* self);
 extern void ext_0046F930(void* self);
 extern int32_t mem_00AD89B4;
 
-// @name VMCSModes::EditMode::vfunc_23
-// @class VMCSModes::EditMode
-// @summary Reference-counted begin/end of an edit pass on the object at +0x08: the nested-depth counter at mem_00AD89B4 gates a start hook on entry and a RequestStop on exit when the outermost pass ends.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F4AB0(void* self) {
     // target = self->owner->+0x14, the object whose +0x153 "active" byte is toggled.
@@ -342,7 +328,6 @@ void fn_004F4AB0(void* self) {
         }
     }
 }
-} // namespace lift_004F48D0
 } // namespace lift_004F4AB0
 
 // [0x004F3B10] VMCSModes::EditMode::vfunc_125 (278 bytes)
@@ -424,7 +409,6 @@ namespace lift_004F3C30 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F3B10 {
 // Callees and globals referenced by the original asm.
 extern void ext_00472350(void* self);
 extern void ext_005B5810(void* self, int32_t count, const void* vec3);
@@ -438,9 +422,6 @@ extern const float mem_009324A4;  // 0.5f
 extern const float mem_00940694;  // 0.2f
 extern const float mem_0094CBE0;  // 0.25f
 
-// @name VMCSModes::EditMode::vfunc_125
-// @class VMCSModes::EditMode
-// @summary Enters a counted owner-active section (first entry flags the owner and calls ext_00472350), builds a temporary 4-float Geometry on the stack, calls ext_004F3690 with it, tears it down, then leaves the counted section (last leave clears the flag and calls ext_0046F930).
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F3C30(void* self) {
     // Stack scratch area; offsets mirror the asm frame so the callee object
@@ -494,7 +475,6 @@ void fn_004F3C30(void* self) {
         }
     }
 }
-} // namespace lift_004F3B10
 } // namespace lift_004F3C30
 
 // [0x004F3D50] VMCSModes::EditMode::vfunc_127 (278 bytes)
@@ -503,7 +483,6 @@ namespace lift_004F3D50 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F3B10 {
 // Callees and globals referenced by the original asm.
 extern void ext_00472350(void* self);
 extern void ext_005B5810(void* self, int32_t count, const void* vec3);
@@ -517,9 +496,6 @@ extern const float mem_009324A4;  // 0.5f
 extern const float mem_00940694;  // 0.2f
 extern const float mem_0094CBE0;  // 0.25f
 
-// @name VMCSModes::EditMode::vfunc_125
-// @class VMCSModes::EditMode
-// @summary Enters a counted owner-active section (first entry flags the owner and calls ext_00472350), builds a temporary 4-float Geometry on the stack, calls ext_004F3690 with it, tears it down, then leaves the counted section (last leave clears the flag and calls ext_0046F930).
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F3D50(void* self) {
     // Stack scratch area; offsets mirror the asm frame so the callee object
@@ -573,7 +549,6 @@ void fn_004F3D50(void* self) {
         }
     }
 }
-} // namespace lift_004F3B10
 } // namespace lift_004F3D50
 
 // [0x004F3E70] VMCSModes::EditMode::vfunc_128 (278 bytes)
@@ -582,7 +557,6 @@ namespace lift_004F3E70 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F3B10 {
 // Callees and globals referenced by the original asm.
 extern void ext_00472350(void* self);
 extern void ext_005B5810(void* self, int32_t count, const void* vec3);
@@ -596,9 +570,6 @@ extern const float mem_009324A4;  // 0.5f
 extern const float mem_00940694;  // 0.2f
 extern const float mem_0094CBE0;  // 0.25f
 
-// @name VMCSModes::EditMode::vfunc_125
-// @class VMCSModes::EditMode
-// @summary Enters a counted owner-active section (first entry flags the owner and calls ext_00472350), builds a temporary 4-float Geometry on the stack, calls ext_004F3690 with it, tears it down, then leaves the counted section (last leave clears the flag and calls ext_0046F930).
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 void fn_004F3E70(void* self) {
     // Stack scratch area; offsets mirror the asm frame so the callee object
@@ -652,7 +623,6 @@ void fn_004F3E70(void* self) {
         }
     }
 }
-} // namespace lift_004F3B10
 } // namespace lift_004F3E70
 
 // [0x004F3220] VMCSModes::EditMode::vfunc_110 (270 bytes)
@@ -734,10 +704,6 @@ namespace lift_004F3330 {
 // @summary Auto-lifted identical-shape clone of 0x004F3220 (VMCSModes::EditMode::vfunc_110).
 // @field VMCSModes::EditMode +0x0 void* vtable
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F3220 {
-// @name VMCSModes::EditMode::vfunc_110
-// @class VMCSModes::EditMode
-// @summary Re-entrant edit sequence: bumps a global nesting counter, runs vtable-driven edit steps on the container at +0x08, sets a flag on the object reached through the global lookup, and clears the active flag when the outermost call unwinds.
 // @field VMCSModes::EditMode +0x00 void* vtable
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 
@@ -803,7 +769,6 @@ void fn_004F3330(void* self) {
         }
     }
 }
-} // namespace lift_004F3220
 } // namespace lift_004F3330
 
 // [0x004F4260] VMCSModes::EditMode::vfunc_122
@@ -904,10 +869,6 @@ namespace lift_004F3120 {
 // @class VMCSModes::EditMode
 // @summary Auto-lifted identical-shape clone of 0x004F3020 (VMCSModes::EditMode::vfunc_118).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
-namespace lift_004F3020 {
-// @name VMCSModes::EditMode::vfunc_118
-// @class VMCSModes::EditMode
-// @summary Refreshes the edit mode view/selection state while holding a re-entrancy/stop-request guard on the context object.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 
 
@@ -968,7 +929,6 @@ void fn_004F3120(void* self) {
         }
     }
 }
-} // namespace lift_004F3020
 } // namespace lift_004F3120
 
 // [0x004F2E20] VMCSModes::EditMode::vfunc_142 (26 bytes)

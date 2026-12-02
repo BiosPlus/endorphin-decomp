@@ -1,7 +1,10 @@
-// Lifted C++ translation unit: lifted/NMData/PrimaryTwistAndSwingConstraint.cpp
+// Translated C++20 unit: src/translated/NMData/PrimaryTwistAndSwingConstraint.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
 #include <new>
 #include <string>
+
 extern "C" int mem_00A9F294;
 extern "C" int mem_00A9EF94;
 extern "C" void* ext_006A5C62(size_t size);
@@ -39,10 +42,7 @@ void* fn_0061DB80(void* self) {
     void* owner = static_cast<unsigned char*>(self) - 0xC;
     return ext_0061D7C0(mem, owner);
 }
-#include <cstddef>
-#include <cstdint>
 
-#include <cstdint>
 // @name NMData::PrimaryTwistAndSwingConstraint::vfunc_59
 // @class NMData::PrimaryTwistAndSwingConstraint
 // @summary Forwards two arguments to the shared helper 0x00612310, using the subobject at self+0x224 when the flag argument is nonzero and self+0x164 otherwise.

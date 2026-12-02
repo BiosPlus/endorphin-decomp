@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ToolGraphics/RotateHandleGraphic.cpp
+// Translated C++20 unit: src/translated/ToolGraphics/RotateHandleGraphic.cpp
 #include "lift_compat.h"
 
 // [0x0054A3D0]

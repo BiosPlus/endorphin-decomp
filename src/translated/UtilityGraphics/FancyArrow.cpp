@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/FancyArrow.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/FancyArrow.cpp
 #include "lift_compat.h"
 
 // [0x00538D40] UtilityGraphics::FancyArrow::vfunc_22 (255 bytes)

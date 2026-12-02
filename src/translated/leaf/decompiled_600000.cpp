@@ -1,16 +1,28 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_600000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_600000.cpp
 #include "lift_compat.h"
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <iostream>
+#include <istream>
+#include <memory>
 #include <new>
+#include <stdexcept>
+#include <streambuf>
 #include <string>
+#include <utility>
 
-#include <string>
 namespace lift_00609730 {
-// @name sub_00609730
+// @name ExprParser::ReadMethodType<NMData::DisabledCollisionPairList, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DisabledCollisionPairList::getCharacterName(void) const, 0}, 1>::forwardVcallSlot_0x24
 // @summary Auto-lifted identical-shape clone of 0x004AEC60 (thunk_004AEC60).
-namespace lift_004AEC60 {
-// @name thunk_004AEC60
 // @class Unknown
-// @summary Adjustor thunk: follows this->+0x04 to an embedded subobject, loads a vtable-like pointer from its +0x08, and forwards the call to slot +0x50 with this adjusted by +8.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 void* field_0x08
 // @field Unknown +0x50 void* field_0x50
@@ -25,12 +37,8 @@ void fn_00609730(void* self) {
 
     target(static_cast<uint8_t*>(sub) + 0x4);
 }
-} // namespace lift_004AEC60
 } // namespace lift_00609730
-#include <cstdint>
-#include <cstddef>
 
-#include <cstddef>
 namespace lift_00602EC0 {
 void mem_write32(uint32_t addr, uint32_t val);
 void mem_write_f32(uint32_t addr, float val);
@@ -63,11 +71,7 @@ uint32_t __thiscall sub_00602EC0(uint32_t this_ptr) {
     return this_ptr;
 }
 } // namespace lift_00602EC0
-#include <cstring>
-#include <cmath>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_0060FA40 {
 // @name Unknown::ReleaseHandleAndThrowNull
 // @summary Passes a stack-slot value (ebp-0x18) to a release helper, then throws with two null arguments.
@@ -81,13 +85,8 @@ void fn_0060FA40(void* local_18) {
     ext_006A6DD2();
 }
 } // namespace lift_0060FA40
-#include <stdexcept>
-#include <bit>
 
-#include <istream>
-#include <memory>
 
-#include <memory>
 namespace lift_00609670 {
 // @name StringPairKey::operator<
 // @class StringPairKey
@@ -123,10 +122,7 @@ uint32_t __fastcall sub_00609670(uint32_t this_ptr, uint32_t /*edx*/, uint32_t o
     return 0;
 }
 } // namespace lift_00609670
-#include <iostream>
-#include <streambuf>
 
-#include <streambuf>
 namespace lift_00602F70 {
 // Known callee 0x00602EC0: sub_00602EC0_ctor (Initializes vtable and zeroes integer and float fields of an object)
 extern void ext_00602EC0(void* self);
@@ -153,14 +149,10 @@ void* fn_00602F70(void* self) {
     return self;
 }
 } // namespace lift_00602F70
-#include <utility>
-#include <exception>
 
-#include <exception>
 namespace lift_006053C0 {
-// @name sub_006053C0
+// @name NMData::EffectorData::ctor_00602F70
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -171,8 +163,6 @@ extern DWORD mem_00B476E0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B476DC;
 
-// @name initStaticObjectOnce_004CAE30
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_006053C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -193,17 +183,11 @@ void* fn_006053C0() {
     mem_fs_0 = frame[0];
     return &mem_00B476DC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_006053C0
-#include <cstdarg>
-#include <cstdio>
-#include <algorithm>
 
-#include <algorithm>
 namespace lift_00605420 {
-// @name sub_00605420
+// @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -214,8 +198,6 @@ extern DWORD mem_00B476E8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B476E4;
 
-// @name initStaticObjectOnce_004CAE30
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605420() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -236,14 +218,12 @@ void* fn_00605420() {
     mem_fs_0 = frame[0];
     return &mem_00B476E4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605420
 
 // [0x00605480] sub_00605480 (87 bytes)
 namespace lift_00605480 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -254,8 +234,6 @@ extern DWORD mem_00B476F0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B476EC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605480() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -276,14 +254,12 @@ void* fn_00605480() {
     mem_fs_0 = frame[0];
     return &mem_00B476EC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605480
 
 // [0x006054E0] sub_006054E0 (87 bytes)
 namespace lift_006054E0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -294,8 +270,6 @@ extern DWORD mem_00B476F8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B476F4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_006054E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -316,14 +290,12 @@ void* fn_006054E0() {
     mem_fs_0 = frame[0];
     return &mem_00B476F4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_006054E0
 
 // [0x00605540] sub_00605540 (87 bytes)
 namespace lift_00605540 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -334,8 +306,6 @@ extern DWORD mem_00B47700;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B476FC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605540() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -356,14 +326,12 @@ void* fn_00605540() {
     mem_fs_0 = frame[0];
     return &mem_00B476FC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605540
 
 // [0x006055A0] sub_006055A0 (87 bytes)
 namespace lift_006055A0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -374,8 +342,6 @@ extern DWORD mem_00B47708;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B47704;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_006055A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -396,14 +362,12 @@ void* fn_006055A0() {
     mem_fs_0 = frame[0];
     return &mem_00B47704;
 }
-} // namespace lift_004CAE30
 } // namespace lift_006055A0
 
 // [0x00605600] sub_00605600 (87 bytes)
 namespace lift_00605600 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -414,8 +378,6 @@ extern DWORD mem_00B47710;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4770C;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605600() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -436,14 +398,12 @@ void* fn_00605600() {
     mem_fs_0 = frame[0];
     return &mem_00B4770C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605600
 
 // [0x00605660] sub_00605660 (87 bytes)
 namespace lift_00605660 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -454,8 +414,6 @@ extern DWORD mem_00B47718;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B47714;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605660() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -476,14 +434,12 @@ void* fn_00605660() {
     mem_fs_0 = frame[0];
     return &mem_00B47714;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605660
 
 // [0x006056C0] sub_006056C0 (87 bytes)
 namespace lift_006056C0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -494,8 +450,6 @@ extern DWORD mem_00B47720;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4771C;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_006056C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -516,14 +470,12 @@ void* fn_006056C0() {
     mem_fs_0 = frame[0];
     return &mem_00B4771C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_006056C0
 
 // [0x00605720] sub_00605720 (87 bytes)
 namespace lift_00605720 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -534,8 +486,6 @@ extern DWORD mem_00B47728;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B47724;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605720() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -556,14 +506,12 @@ void* fn_00605720() {
     mem_fs_0 = frame[0];
     return &mem_00B47724;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605720
 
 // [0x00605780] sub_00605780 (87 bytes)
 namespace lift_00605780 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -574,8 +522,6 @@ extern DWORD mem_00B47730;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4772C;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605780() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -596,14 +542,12 @@ void* fn_00605780() {
     mem_fs_0 = frame[0];
     return &mem_00B4772C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605780
 
 // [0x006057E0] sub_006057E0 (87 bytes)
 namespace lift_006057E0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -614,8 +558,6 @@ extern DWORD mem_00B47738;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B47734;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_006057E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -636,14 +578,12 @@ void* fn_006057E0() {
     mem_fs_0 = frame[0];
     return &mem_00B47734;
 }
-} // namespace lift_004CAE30
 } // namespace lift_006057E0
 
 // [0x00605840] sub_00605840 (87 bytes)
 namespace lift_00605840 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -654,8 +594,6 @@ extern DWORD mem_00B47740;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4773C;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605840() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -676,14 +614,12 @@ void* fn_00605840() {
     mem_fs_0 = frame[0];
     return &mem_00B4773C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00605840
 
 // [0x006058A0] sub_006058A0 (87 bytes)
 namespace lift_006058A0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -694,8 +630,6 @@ extern DWORD mem_00B47748;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B47744;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_006058A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -716,14 +650,12 @@ void* fn_006058A0() {
     mem_fs_0 = frame[0];
     return &mem_00B47744;
 }
-} // namespace lift_004CAE30
 } // namespace lift_006058A0
 
 // [0x0060A1E0] sub_0060A1E0 (87 bytes)
 namespace lift_0060A1E0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -734,8 +666,6 @@ extern DWORD mem_00B478D0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B478CC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0060A1E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -756,7 +686,6 @@ void* fn_0060A1E0() {
     mem_fs_0 = frame[0];
     return &mem_00B478CC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0060A1E0
 
 // [0x00609A10] sub_00609A10 (95 bytes)
@@ -1068,13 +997,6 @@ void* fn_0060A4F0(void* dst) {
 namespace lift_00605900 {
 // @name call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0061DE20 (sub_0061DE20).
-namespace lift_0061DE20 {
-// @name call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1085,8 +1007,6 @@ extern DWORD mem_00B47750;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4774C;
 
-// @name call_storeArgIntoFirstDword
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00605900() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1107,23 +1027,14 @@ void* fn_00605900() {
     mem_fs_0 = frame[0];
     return &mem_00B4774C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
-} // namespace lift_0061DE20
 } // namespace lift_00605900
 
 // [0x0060AF10] sub_0060AF10 (74 bytes)
 namespace lift_0060AF10 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x005190B0 (sub_005190B0).
-namespace lift_005190B0 {
-// @name SortHeapRange
-// @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-namespace lift_00481C90 {
 extern void ext_0060A3A0(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
 
-// @name SortHeapRange
-// @summary Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.
 void fn_0060AF10(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
     while (n > 1) {
@@ -1134,15 +1045,12 @@ void fn_0060AF10(uint32_t* first, uint32_t* last, uint32_t pred) {
         n = last - first;
     }
 }
-} // namespace lift_00481C90
-} // namespace lift_005190B0
 } // namespace lift_0060AF10
 
 // [0x0060B8D0] sub_0060B8D0 (62 bytes)
 namespace lift_0060B8D0 {
 // @name FormatIntToString
 // @summary Auto-lifted identical-shape clone of 0x00476660 (FormatIntToString).
-namespace lift_00476660 {
 // Import slot for MSVCR80!_snprintf (indirect call through IAT).
 extern void* mem_009251E0;
 // Import slot for MSVCP80 std::basic_string<char>::basic_string(const char*) (IAT).
@@ -1150,8 +1058,6 @@ extern void* mem_00924FE4;
 // Format string literal in .rdata at 0x0093BF08.
 extern const char mem_009720E8[];
 
-// @name FormatIntToString
-// @summary Formats an int into a 50-byte stack buffer via _snprintf, then constructs the std::string at self from that buffer and returns self.
 extern void* fn_0060B8D0(void* self, int32_t value) {
     using SnprintfFn = int (*)(char*, size_t, const char*, ...);
     using StringCtorFn = void (*)(void*, const char*);
@@ -1164,7 +1070,6 @@ extern void* fn_0060B8D0(void* self, int32_t value) {
     string_ctor(self, buf);
     return self;
 }
-} // namespace lift_00476660
 } // namespace lift_0060B8D0
 
 // [0x0060C4C0] sub_0060C4C0 (77 bytes)
@@ -1486,10 +1391,7 @@ void fn_006080D0(void* self) {
 namespace lift_00609970 {
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::InitWithDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BA0D0 (Unknown::InitWithDynamicCast).
-namespace lift_004BA0D0 {
-// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::InitWithDynamicCast
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
-// @summary Sets vtable and a1/a3/a4 fields, stores dynamic_cast(a2) result at +0x14, and stores a2 at +0x08 when the cast result is null; returns this.
 // @field Unknown +0x00 uint32_t vtbl
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x10 uint32_t field_0x10
@@ -1529,7 +1431,6 @@ void* fn_00609970(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
 
     return self;
 }
-} // namespace lift_004BA0D0
 } // namespace lift_00609970
 
 // [0x00608350] sub_00608350 (154 bytes)
@@ -1589,7 +1490,6 @@ void* fn_00608350(void* self) {
 namespace lift_00602D60 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
-namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -1601,8 +1501,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_00602D60(void* self, uint32_t* out, uint32_t key) {
@@ -1629,14 +1527,12 @@ uint32_t* fn_00602D60(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_00476430
 } // namespace lift_00602D60
 
 // [0x006033E0] sub_006033E0 (60 bytes)
 namespace lift_006033E0 {
 // @name ClassFactory<CompoundSensor>::GetTypeNameInto
 // @summary Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).
-namespace lift_0041CDA0 {
 // 28-byte MSVC std::string (x86) passed by value on the stack.
 struct StdString28 {
     unsigned char bytes[28];
@@ -1650,9 +1546,7 @@ extern int mem_00B5CE94;  // __type_info_node pointer constant
 extern int mem_00924FD0;
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::GetTypeNameInto
 // @class ClassFactory<CompoundSensor>
-// @summary Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.
 void* fn_006033E0(void* dst) {
     using NameInternalMethodFn = const char* (__thiscall*)(void* self, const void* node);
     using StringCtorFn = void (__thiscall*)(void* self, const char* s);
@@ -1672,14 +1566,12 @@ void* fn_006033E0(void* dst) {
     ext_0066AC90(dst, str);
     return dst;
 }
-} // namespace lift_0041CDA0
 } // namespace lift_006033E0
 
 // [0x00608990] sub_00608990 (114 bytes)
 namespace lift_00608990 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_006053C0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1689,8 +1581,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608990(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1709,14 +1599,12 @@ extern void fn_00608990(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608990
 
 // [0x00608A10] sub_00608A10 (114 bytes)
 namespace lift_00608A10 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605420();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1726,8 +1614,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608A10(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1746,14 +1632,12 @@ extern void fn_00608A10(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608A10
 
 // [0x00608A90] sub_00608A90 (114 bytes)
 namespace lift_00608A90 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605480();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1763,8 +1647,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608A90(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1783,14 +1665,12 @@ extern void fn_00608A90(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608A90
 
 // [0x00608B10] sub_00608B10 (114 bytes)
 namespace lift_00608B10 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_006054E0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1800,8 +1680,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608B10(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1820,14 +1698,12 @@ extern void fn_00608B10(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608B10
 
 // [0x00608B90] sub_00608B90 (114 bytes)
 namespace lift_00608B90 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605540();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1837,8 +1713,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608B90(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1857,14 +1731,12 @@ extern void fn_00608B90(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608B90
 
 // [0x00608C10] sub_00608C10 (114 bytes)
 namespace lift_00608C10 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_006055A0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1874,8 +1746,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608C10(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1894,14 +1764,12 @@ extern void fn_00608C10(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608C10
 
 // [0x00608C90] sub_00608C90 (114 bytes)
 namespace lift_00608C90 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605600();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1911,8 +1779,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608C90(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1931,14 +1797,12 @@ extern void fn_00608C90(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608C90
 
 // [0x00608D10] sub_00608D10 (114 bytes)
 namespace lift_00608D10 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605660();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1948,8 +1812,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608D10(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1968,14 +1830,12 @@ extern void fn_00608D10(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608D10
 
 // [0x00608D90] sub_00608D90 (114 bytes)
 namespace lift_00608D90 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_006056C0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1985,8 +1845,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608D90(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2005,14 +1863,12 @@ extern void fn_00608D90(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608D90
 
 // [0x00608E10] sub_00608E10 (114 bytes)
 namespace lift_00608E10 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605720();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2022,8 +1878,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608E10(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2042,14 +1896,12 @@ extern void fn_00608E10(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608E10
 
 // [0x00608E90] sub_00608E90 (114 bytes)
 namespace lift_00608E90 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605780();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2059,8 +1911,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608E90(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2079,14 +1929,12 @@ extern void fn_00608E90(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608E90
 
 // [0x00608F10] sub_00608F10 (114 bytes)
 namespace lift_00608F10 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_006057E0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2096,8 +1944,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608F10(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2116,14 +1962,12 @@ extern void fn_00608F10(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608F10
 
 // [0x00608F90] sub_00608F90 (114 bytes)
 namespace lift_00608F90 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605840();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2133,8 +1977,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00608F90(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2153,14 +1995,12 @@ extern void fn_00608F90(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00608F90
 
 // [0x00609010] sub_00609010 (114 bytes)
 namespace lift_00609010 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_006058A0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2170,8 +2010,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00609010(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2190,14 +2028,12 @@ extern void fn_00609010(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00609010
 
 // [0x00609090] sub_00609090 (114 bytes)
 namespace lift_00609090 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_00605900();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2207,8 +2043,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_00609090(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2227,14 +2061,12 @@ extern void fn_00609090(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_00609090
 
 // [0x006093C0] sub_006093C0 (140 bytes)
 namespace lift_006093C0 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
-namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -2246,8 +2078,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_006093C0(void* self, uint32_t* out, uint32_t key) {
@@ -2274,14 +2104,12 @@ uint32_t* fn_006093C0(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_00476430
 } // namespace lift_006093C0
 
 // [0x00609450] sub_00609450 (140 bytes)
 namespace lift_00609450 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
-namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -2293,8 +2121,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_00609450(void* self, uint32_t* out, uint32_t key) {
@@ -2321,14 +2147,12 @@ uint32_t* fn_00609450(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_00476430
 } // namespace lift_00609450
 
 // [0x0060B620] sub_0060B620 (114 bytes)
 namespace lift_0060B620 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_0060A1E0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -2338,8 +2162,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_0060B620(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -2358,14 +2180,12 @@ extern void fn_0060B620(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_0060B620
 
 // [0x0060B800] sub_0060B800 (140 bytes)
 namespace lift_0060B800 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
-namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -2377,8 +2197,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_0060B800(void* self, uint32_t* out, uint32_t key) {
@@ -2405,14 +2223,12 @@ uint32_t* fn_0060B800(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_00476430
 } // namespace lift_0060B800
 
 // [0x0060C130] sub_0060C130 (60 bytes)
 namespace lift_0060C130 {
 // @name ClassFactory<CompoundSensor>::GetTypeNameInto
 // @summary Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).
-namespace lift_0041CDA0 {
 // 28-byte MSVC std::string (x86) passed by value on the stack.
 struct StdString28 {
     unsigned char bytes[28];
@@ -2426,9 +2242,7 @@ extern int mem_00B5CE94;  // __type_info_node pointer constant
 extern int mem_00924FD0;
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::GetTypeNameInto
 // @class ClassFactory<CompoundSensor>
-// @summary Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.
 void* fn_0060C130(void* dst) {
     using NameInternalMethodFn = const char* (__thiscall*)(void* self, const void* node);
     using StringCtorFn = void (__thiscall*)(void* self, const char* s);
@@ -2448,14 +2262,12 @@ void* fn_0060C130(void* dst) {
     ext_0066AC90(dst, str);
     return dst;
 }
-} // namespace lift_0041CDA0
 } // namespace lift_0060C130
 
 // [0x0060E7E0] sub_0060E7E0 (60 bytes)
 namespace lift_0060E7E0 {
 // @name ClassFactory<CompoundSensor>::GetTypeNameInto
 // @summary Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).
-namespace lift_0041CDA0 {
 // 28-byte MSVC std::string (x86) passed by value on the stack.
 struct StdString28 {
     unsigned char bytes[28];
@@ -2469,9 +2281,7 @@ extern int mem_00B5CE94;  // __type_info_node pointer constant
 extern int mem_00924FD0;
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::GetTypeNameInto
 // @class ClassFactory<CompoundSensor>
-// @summary Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.
 void* fn_0060E7E0(void* dst) {
     using NameInternalMethodFn = const char* (__thiscall*)(void* self, const void* node);
     using StringCtorFn = void (__thiscall*)(void* self, const char* s);
@@ -2491,14 +2301,12 @@ void* fn_0060E7E0(void* dst) {
     ext_0066AC90(dst, str);
     return dst;
 }
-} // namespace lift_0041CDA0
 } // namespace lift_0060E7E0
 
 // [0x0060E820] sub_0060E820 (60 bytes)
 namespace lift_0060E820 {
 // @name GetTypeNameInto
 // @summary Auto-lifted identical-shape clone of 0x0041CDA0 (ExprParser::GetTypeNameInto).
-namespace lift_0041CDA0 {
 // 28-byte MSVC std::string (x86) passed by value on the stack.
 struct StdString28 {
     unsigned char bytes[28];
@@ -2512,8 +2320,6 @@ extern int mem_00B5CE94;  // __type_info_node pointer constant
 extern int mem_00924FD0;
 extern int mem_00924FF4;
 
-// @name GetTypeNameInto
-// @summary Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.
 void* fn_0060E820(void* dst) {
     using NameInternalMethodFn = const char* (__thiscall*)(void* self, const void* node);
     using StringCtorFn = void (__thiscall*)(void* self, const char* s);
@@ -2533,14 +2339,12 @@ void* fn_0060E820(void* dst) {
     ext_0066AC90(dst, str);
     return dst;
 }
-} // namespace lift_0041CDA0
 } // namespace lift_0060E820
 
 // [0x006082D0] sub_006082D0 (128 bytes)
 namespace lift_006082D0 {
 // @name ClassFactory<CompoundSensor>::ctor
 // @summary Auto-lifted identical-shape clone of 0x0041E4C0 (ClassFactory<CompoundSensor>::ctor).
-namespace lift_0041E4C0 {
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
 extern void* ext_006033E0(void* dst);
 // Callee 0x0040ECB0 (166 bytes, unnamed): thiscall on global 0xB5962C with one stack argument.
@@ -2550,9 +2354,7 @@ extern int mem_00B5962C;
 // IAT slot for MSVCP80 ~basic_string; the destructor is implicit below (metadata reference only).
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::ctor
 // @class ClassFactory<CompoundSensor>
-// @summary Installs the factory vtable, zeroes its state fields, then writes the type name of the global type object to the stream at 0xB5962C; returns this.
 // @field ClassFactory<CompoundSensor> +0x00 uint32_t vptr
 // @field ClassFactory<CompoundSensor> +0x08 uint32_t field_0x08
 // @field ClassFactory<CompoundSensor> +0x0c uint32_t field_0x0c
@@ -2578,14 +2380,12 @@ void* fn_006082D0(void* self) {
 
     return self;
 }
-} // namespace lift_0041E4C0
 } // namespace lift_006082D0
 
 // [0x00609110] sub_00609110 (90 bytes)
 namespace lift_00609110 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
-namespace lift_004C9860 {
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
 // Guard word: bit 0 marks that the static object below has been initialized.
@@ -2598,8 +2398,6 @@ extern void __thiscall ext_006082D0(void* self);
 // __cdecl: one stack argument (0x00918AE0), caller pops.
 extern void ext_006A6C87(DWORD arg);
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
 void* fn_00609110() {
     // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
     DWORD frame[3];
@@ -2618,14 +2416,12 @@ void* fn_00609110() {
     mem_fs_0 = frame[0];
     return &mem_00B4781C;
 }
-} // namespace lift_004C9860
 } // namespace lift_00609110
 
 // [0x0060A470] sub_0060A470 (117 bytes)
 namespace lift_0060A470 {
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::NewAndInitDynCastObject
 // @summary Auto-lifted identical-shape clone of 0x0049CF60 (NewAndInitDynCastObject).
-namespace lift_0049CF60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl allocator, called with size 0x28)
 extern void* ext_006A5C62(size_t size);
 // Known callee 0x0049B400: Unknown::InitDynCastFields (thiscall-style: self in ecx, four stack args)
@@ -2635,9 +2431,7 @@ extern int32_t ext_00665870(void);
 // Known callee 0x00666670: sub_00666670 (292 bytes; signature not recovered, modeled as thiscall with one stack arg)
 extern uint32_t ext_00666670(void* self, uint32_t arg);
 
-// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::NewAndInitDynCastObject
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
-// @summary Allocates a 0x28-byte object; if allocation succeeds, initializes it via InitDynCastFields with (self, a1, a2, a3), then passes the result and the global value from ext_00665870 to ext_00666670.
 // (No direct field accesses on self; self is only forwarded as an argument, so no @field lines.)
 uint32_t fn_0060A470(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     void* obj = ext_006A5C62(0x28);
@@ -2654,14 +2448,12 @@ uint32_t fn_0060A470(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     void* ctx = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global)));
     return ext_00666670(ctx, result);
 }
-} // namespace lift_0049CF60
 } // namespace lift_0060A470
 
 // [0x0060AFD0] sub_0060AFD0 (126 bytes)
 namespace lift_0060AFD0 {
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::ConstructAndRegister
 // @summary Auto-lifted identical-shape clone of 0x0049EE60 (ConstructAndRegister_0049EE60).
-namespace lift_0049EE60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with one size argument (0x28) and its result is null-checked: allocation-style.
 extern void* ext_006A5C62(uint32_t size);
@@ -2676,9 +2468,7 @@ extern void ext_00666670(int32_t self, void* result);
 // SEH scope table referenced by the prolog (push 0x008A7A5B).
 extern int mem_008A7A5B;
 
-// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::ConstructAndRegister
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
-// @summary Allocates a 0x28-byte object, constructs it via sub_0049E930 when allocation succeeds, then calls sub_00665870/sub_00666670 and returns the second argument.
 // Note: the SEH frame (fs:[0] push/restore and trylevel bookkeeping) is not reproduced; portable C++ has no equivalent.
 uint32_t fn_0060AFD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     (void)&mem_008A7A5B;  // SEH scope table address from prolog; frame itself omitted.
@@ -2693,14 +2483,12 @@ uint32_t fn_0060AFD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
     ext_00666670(g, result);
     return a2;
 }
-} // namespace lift_0049EE60
 } // namespace lift_0060AFD0
 
 // [0x0060DB80] sub_0060DB80 (128 bytes)
 namespace lift_0060DB80 {
 // @name ClassFactory<CompoundSensor>::ctor
 // @summary Auto-lifted identical-shape clone of 0x0041E4C0 (ClassFactory<CompoundSensor>::ctor).
-namespace lift_0041E4C0 {
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
 extern void* ext_0060C130(void* dst);
 // Callee 0x0040ECB0 (166 bytes, unnamed): thiscall on global 0xB5962C with one stack argument.
@@ -2710,9 +2498,7 @@ extern int mem_00B5962C;
 // IAT slot for MSVCP80 ~basic_string; the destructor is implicit below (metadata reference only).
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::ctor
 // @class ClassFactory<CompoundSensor>
-// @summary Installs the factory vtable, zeroes its state fields, then writes the type name of the global type object to the stream at 0xB5962C; returns this.
 // @field ClassFactory<CompoundSensor> +0x00 uint32_t vptr
 // @field ClassFactory<CompoundSensor> +0x08 uint32_t field_0x08
 // @field ClassFactory<CompoundSensor> +0x0c uint32_t field_0x0c
@@ -2738,14 +2524,12 @@ void* fn_0060DB80(void* self) {
 
     return self;
 }
-} // namespace lift_0041E4C0
 } // namespace lift_0060DB80
 
 // [0x0060DDA0] sub_0060DDA0 (90 bytes)
 namespace lift_0060DDA0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
-namespace lift_004C9860 {
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
 // Guard word: bit 0 marks that the static object below has been initialized.
@@ -2758,8 +2542,6 @@ extern void __thiscall ext_0060DB80(void* self);
 // __cdecl: one stack argument (0x00918AE0), caller pops.
 extern void ext_006A6C87(DWORD arg);
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
 void* fn_0060DDA0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
     DWORD frame[3];
@@ -2778,14 +2560,12 @@ void* fn_0060DDA0() {
     mem_fs_0 = frame[0];
     return &mem_00B47F3C;
 }
-} // namespace lift_004C9860
 } // namespace lift_0060DDA0
 
 // [0x0060FA60] sub_0060FA60 (128 bytes)
 namespace lift_0060FA60 {
 // @name ClassFactory<CompoundSensor>::ctor
 // @summary Auto-lifted identical-shape clone of 0x0041E4C0 (ClassFactory<CompoundSensor>::ctor).
-namespace lift_0041E4C0 {
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
 extern void* ext_0060E7E0(void* dst);
 // Callee 0x0040ECB0 (166 bytes, unnamed): thiscall on global 0xB5962C with one stack argument.
@@ -2795,9 +2575,7 @@ extern int mem_00B5962C;
 // IAT slot for MSVCP80 ~basic_string; the destructor is implicit below (metadata reference only).
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::ctor
 // @class ClassFactory<CompoundSensor>
-// @summary Installs the factory vtable, zeroes its state fields, then writes the type name of the global type object to the stream at 0xB5962C; returns this.
 // @field ClassFactory<CompoundSensor> +0x00 uint32_t vptr
 // @field ClassFactory<CompoundSensor> +0x08 uint32_t field_0x08
 // @field ClassFactory<CompoundSensor> +0x0c uint32_t field_0x0c
@@ -2823,14 +2601,12 @@ void* fn_0060FA60(void* self) {
 
     return self;
 }
-} // namespace lift_0041E4C0
 } // namespace lift_0060FA60
 
 // [0x0060FEB0] sub_0060FEB0 (128 bytes)
 namespace lift_0060FEB0 {
 // @name ClassFactory<CompoundSensor>::ctor
 // @summary Auto-lifted identical-shape clone of 0x0041E4C0 (ClassFactory<CompoundSensor>::ctor).
-namespace lift_0041E4C0 {
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
 extern void* ext_0060E820(void* dst);
 // Callee 0x0040ECB0 (166 bytes, unnamed): thiscall on global 0xB5962C with one stack argument.
@@ -2840,9 +2616,7 @@ extern int mem_00B5962C;
 // IAT slot for MSVCP80 ~basic_string; the destructor is implicit below (metadata reference only).
 extern int mem_00924FF4;
 
-// @name ClassFactory<CompoundSensor>::ctor
 // @class ClassFactory<CompoundSensor>
-// @summary Installs the factory vtable, zeroes its state fields, then writes the type name of the global type object to the stream at 0xB5962C; returns this.
 // @field ClassFactory<CompoundSensor> +0x00 uint32_t vptr
 // @field ClassFactory<CompoundSensor> +0x08 uint32_t field_0x08
 // @field ClassFactory<CompoundSensor> +0x0c uint32_t field_0x0c
@@ -2868,14 +2642,12 @@ void* fn_0060FEB0(void* self) {
 
     return self;
 }
-} // namespace lift_0041E4C0
 } // namespace lift_0060FEB0
 
 // [0x0060FF30] sub_0060FF30 (90 bytes)
 namespace lift_0060FF30 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
-namespace lift_004C9860 {
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
 // Guard word: bit 0 marks that the static object below has been initialized.
@@ -2888,9 +2660,7 @@ extern void __thiscall ext_0060FA60(void* self);
 // __cdecl: one stack argument (0x00918AE0), caller pops.
 extern void ext_006A6C87(DWORD arg);
 
-// @name initStaticObjectOnce
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
-// @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
 void* fn_0060FF30() {
     // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
     DWORD frame[3];
@@ -2909,19 +2679,15 @@ void* fn_0060FF30() {
     mem_fs_0 = frame[0];
     return &mem_00B485B4;
 }
-} // namespace lift_004C9860
 } // namespace lift_0060FF30
 
 // [0x0060F3B0] sub_0060F3B0 (102 bytes)
 namespace lift_0060F3B0 {
 // @name ValidatedCursorAdvance
 // @summary Auto-lifted identical-shape clone of 0x00501140 (ValidatedCursorAdvance_00501140).
-namespace lift_00501140 {
 extern void ext_0060F190(void* self, DWORD* out, DWORD arg);
 extern void (*mem_00925134)();
 
-// @name ValidatedCursorAdvance
-// @summary Calls ext_00500DA0 to fetch an (owner, cursor) pair, validates the range at self+0x04/+0x08 and the owner, and returns cursor+0x1C (or null when cursor == end). Invalid states call mem_00925134 and continue.
 // @field self +0x04 DWORD field_0x04
 // @field self +0x08 DWORD field_0x08
 void* fn_0060F3B0(void* self, DWORD arg) {
@@ -2952,19 +2718,15 @@ void* fn_0060F3B0(void* self, DWORD arg) {
 
     return reinterpret_cast<void*>(static_cast<uintptr_t>(cursor + 0x1C));
 }
-} // namespace lift_00501140
 } // namespace lift_0060F3B0
 
 // [0x0060A550] sub_0060A550 (162 bytes)
 namespace lift_0060A550 {
 // @name PivotNinther
 // @summary Auto-lifted identical-shape clone of 0x0043B720 (PivotNinther_0043B720).
-namespace lift_0043B720 {
 // Known callee 0x0043B5D0: fn_0043B5D0 (three-way conditional sort of object slots)
 extern void ext_0060A340(void** a, void** b, void** c);
 
-// @name PivotNinther
-// @summary Partitions a void* slot range by sorting sampled slots: small ranges (<=40 slots) get one 3-slot sort; larger ranges sort three triples of samples spaced n/8 apart.
 // @field none (no struct field accesses; pointer arithmetic on slot arrays only)
 void fn_0060A550(void** first, void** second, void** last, void* ctx) {
     (void)ctx; // arg4 is forwarded to callees in the asm but ignored by them
@@ -2987,14 +2749,12 @@ void fn_0060A550(void** first, void** second, void** last, void* ctx) {
     void** zeroArg = reinterpret_cast<void**>(static_cast<uintptr_t>(last - last));
     ext_0060A340(zeroArg, last - k, last);
 }
-} // namespace lift_0043B720
 } // namespace lift_0060A550
 
 // [0x0060B080] sub_0060B080 (111 bytes)
 namespace lift_0060B080 {
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::AllocInterpreterAndForward
 // @summary Auto-lifted identical-shape clone of 0x00517970 (AllocInterpreterAndForward_00517970).
-namespace lift_00517970 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl, one size argument, returns the allocated block or null).
 extern void* __cdecl ext_006A5C62(uint32_t size);
 // Known callee 0x00506030: Interpreter::Interpreter (thiscall constructor; runs the base-class initializer, sets the vtable, default-constructs the std::string at +0x04, zeroes the dwords at +0x24..+0x34; returns this).
@@ -3002,9 +2762,7 @@ extern void* __thiscall ext_006098F0(void* self);
 // Known callee 0x00517890: sub_00517890 (thiscall, four stack args; auto-lifted clone of 0x0049EE60).
 extern uint32_t __thiscall ext_0060AFD0(void* self, uint32_t a1, void* a2, uint32_t a3, uint32_t a4);
 
-// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::AllocInterpreterAndForward
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
-// @summary Allocates a 0x38-byte block; if the allocation succeeds it constructs an Interpreter in it, then forwards (arg1, interpreter-or-null, arg2, arg3) to ext_00517890 on this and returns that result. Takes three stack arguments.
 uint32_t __thiscall fn_0060B080(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     void* interp = nullptr;
     void* block = ext_006A5C62(0x3C);
@@ -3013,7 +2771,6 @@ uint32_t __thiscall fn_0060B080(void* self, uint32_t arg1, uint32_t arg2, uint32
     }
     return ext_0060AFD0(self, arg1, interp, arg2, arg3);
 }
-} // namespace lift_00517970
 } // namespace lift_0060B080
 
 // [0x0060F990]
@@ -3060,9 +2817,6 @@ void* __thiscall fn_0060F990(void* self, const void* other) {
 namespace lift_00608180 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3107,16 +2861,12 @@ void* fn_00608180(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_00608180
 
 // [0x006084D0] sub_006084D0 (335 bytes)
 namespace lift_006084D0 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3161,16 +2911,12 @@ void* fn_006084D0(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_006084D0
 
 // [0x0060C170] sub_0060C170 (335 bytes)
 namespace lift_0060C170 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3215,16 +2961,12 @@ void* fn_0060C170(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060C170
 
 // [0x0060CB10] sub_0060CB10 (329 bytes)
 namespace lift_0060CB10 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3269,16 +3011,12 @@ void* fn_0060CB10(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060CB10
 
 // [0x0060D130] sub_0060D130 (335 bytes)
 namespace lift_0060D130 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3323,16 +3061,12 @@ void* fn_0060D130(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060D130
 
 // [0x0060D910] sub_0060D910 (329 bytes)
 namespace lift_0060D910 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3377,16 +3111,12 @@ void* fn_0060D910(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060D910
 
 // [0x0060F260] sub_0060F260 (335 bytes)
 namespace lift_0060F260 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3431,16 +3161,12 @@ void* fn_0060F260(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060F260
 
 // [0x0060F820] sub_0060F820 (335 bytes)
 namespace lift_0060F820 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3485,16 +3211,12 @@ void* fn_0060F820(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060F820
 
 // [0x0060FD40] sub_0060FD40 (335 bytes)
 namespace lift_0060FD40 {
 // @name CreateObjectFromDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004BE950 (CreateObjectFromDynamicCast).
-namespace lift_004BE950 {
-// @name CreateObjectFromDynamicCast
-// @summary Dynamically casts arg0 and constructs a 0x30-byte object, or constructs a default one if null, or throws StringExceptionWithMember on cast failure.
 
 
 void* ext_006A6E9E(void* inptr, int32_t vf_delta, uint32_t src_type, uint32_t target_type, int32_t is_reference);
@@ -3539,17 +3261,13 @@ void* fn_0060FD40(void* arg0) {
     ext_00403560(exc, s3);
     ext_006A6DD2(exc, 0x009D47A4);
 }
-} // namespace lift_004BE950
 } // namespace lift_0060FD40
 
 // [0x006083F0] sub_006083F0 (211 bytes)
 namespace lift_006083F0 {
 // @name Map::InsertUnique
 // @summary Auto-lifted identical-shape clone of 0x00429350 (Map::InsertUnique_00429350).
-namespace lift_00429350 {
-// @name Map::InsertUnique
 // @class Map
-// @summary Inserts a (string, uint32_t) pair into a sorted unique vector; optionally throws on duplicate.
 
     void ext_004142E0(void* self, void* a1, void* a2);
     void* ext_004276B0(void* dst, const void* src);
@@ -3618,17 +3336,13 @@ bool fn_006083F0(void* self, const void* key, const uint32_t* value, uint8_t thr
 
     return false;
 }
-} // namespace lift_00429350
 } // namespace lift_006083F0
 
 // [0x0060DCC0] sub_0060DCC0 (211 bytes)
 namespace lift_0060DCC0 {
 // @name Map::InsertUnique
 // @summary Auto-lifted identical-shape clone of 0x00429350 (Map::InsertUnique_00429350).
-namespace lift_00429350 {
-// @name Map::InsertUnique
 // @class Map
-// @summary Inserts a (string, uint32_t) pair into a sorted unique vector; optionally throws on duplicate.
 
     void ext_004142E0(void* self, void* a1, void* a2);
     void* ext_004276B0(void* dst, const void* src);
@@ -3697,16 +3411,12 @@ bool fn_0060DCC0(void* self, const void* key, const uint32_t* value, uint8_t thr
 
     return false;
 }
-} // namespace lift_00429350
 } // namespace lift_0060DCC0
 
 // [0x0060DE00] sub_0060DE00 (246 bytes)
 namespace lift_0060DE00 {
 // @name findAndInvokeFactory
 // @summary Auto-lifted identical-shape clone of 0x004C98C0 (findAndInvokeFactory_004C98C0).
-namespace lift_004C98C0 {
-// @name findAndInvokeFactory
-// @summary Looks up a factory/creator entry by key in the static registry, invokes it with arg2 if found, or throws/returns nullptr if not found.
 // @field StaticRegistry +0x04 void* lookupTable
 
 
@@ -3752,17 +3462,13 @@ void* fn_0060DE00(void* key, void* arg2, uint8_t throwIfNotFound) {
 
     return nullptr;
 }
-} // namespace lift_004C98C0
 } // namespace lift_0060DE00
 
 // [0x0060FC60] sub_0060FC60 (211 bytes)
 namespace lift_0060FC60 {
 // @name Map::InsertUnique
 // @summary Auto-lifted identical-shape clone of 0x00429350 (Map::InsertUnique_00429350).
-namespace lift_00429350 {
-// @name Map::InsertUnique
 // @class Map
-// @summary Inserts a (string, uint32_t) pair into a sorted unique vector; optionally throws on duplicate.
 
     void ext_004142E0(void* self, void* a1, void* a2);
     void* ext_004276B0(void* dst, const void* src);
@@ -3831,17 +3537,13 @@ bool fn_0060FC60(void* self, const void* key, const uint32_t* value, uint8_t thr
 
     return false;
 }
-} // namespace lift_00429350
 } // namespace lift_0060FC60
 
 // [0x0060FF90] sub_0060FF90 (246 bytes)
 namespace lift_0060FF90 {
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::findAndInvokeFactory
 // @summary Auto-lifted identical-shape clone of 0x004C98C0 (findAndInvokeFactory_004C98C0).
-namespace lift_004C98C0 {
-// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::findAndInvokeFactory
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
-// @summary Looks up a factory/creator entry by key in the static registry, invokes it with arg2 if found, or throws/returns nullptr if not found.
 // @field StaticRegistry +0x04 void* lookupTable
 
 
@@ -3887,14 +3589,12 @@ void* fn_0060FF90(void* key, void* arg2, uint8_t throwIfNotFound) {
 
     return nullptr;
 }
-} // namespace lift_004C98C0
 } // namespace lift_0060FF90
 
 // [0x00600010] sub_00600010 (244 bytes)
 namespace lift_00600010 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -3912,8 +3612,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600010(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -3948,14 +3646,12 @@ void fn_00600010(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600010
 
 // [0x00600110] sub_00600110 (244 bytes)
 namespace lift_00600110 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -3973,8 +3669,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600110(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4009,14 +3703,12 @@ void fn_00600110(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600110
 
 // [0x00600210] sub_00600210 (244 bytes)
 namespace lift_00600210 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4034,8 +3726,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600210(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4070,14 +3760,12 @@ void fn_00600210(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600210
 
 // [0x00600310] sub_00600310 (244 bytes)
 namespace lift_00600310 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4095,8 +3783,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600310(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4131,14 +3817,12 @@ void fn_00600310(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600310
 
 // [0x00600410] sub_00600410 (244 bytes)
 namespace lift_00600410 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4156,8 +3840,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600410(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4192,14 +3874,12 @@ void fn_00600410(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600410
 
 // [0x00600510] sub_00600510 (244 bytes)
 namespace lift_00600510 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4217,8 +3897,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600510(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4253,14 +3931,12 @@ void fn_00600510(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600510
 
 // [0x00600610] sub_00600610 (244 bytes)
 namespace lift_00600610 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4278,8 +3954,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600610(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4314,14 +3988,12 @@ void fn_00600610(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600610
 
 // [0x00600710] sub_00600710 (244 bytes)
 namespace lift_00600710 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4339,8 +4011,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600710(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4375,14 +4045,12 @@ void fn_00600710(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600710
 
 // [0x00600810] sub_00600810 (244 bytes)
 namespace lift_00600810 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4400,8 +4068,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600810(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4436,14 +4102,12 @@ void fn_00600810(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600810
 
 // [0x00600910] sub_00600910 (244 bytes)
 namespace lift_00600910 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4461,8 +4125,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600910(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4497,14 +4159,12 @@ void fn_00600910(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600910
 
 // [0x00600A10] sub_00600A10 (244 bytes)
 namespace lift_00600A10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4522,8 +4182,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600A10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4558,14 +4216,12 @@ void fn_00600A10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600A10
 
 // [0x00600B10] sub_00600B10 (244 bytes)
 namespace lift_00600B10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4583,8 +4239,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600B10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4619,14 +4273,12 @@ void fn_00600B10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600B10
 
 // [0x00600C10] sub_00600C10 (244 bytes)
 namespace lift_00600C10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4644,8 +4296,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600C10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4680,14 +4330,12 @@ void fn_00600C10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600C10
 
 // [0x00600D10] sub_00600D10 (244 bytes)
 namespace lift_00600D10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4705,8 +4353,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600D10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4741,14 +4387,12 @@ void fn_00600D10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600D10
 
 // [0x00600E10] sub_00600E10 (244 bytes)
 namespace lift_00600E10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4766,8 +4410,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600E10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4802,14 +4444,12 @@ void fn_00600E10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600E10
 
 // [0x00600F10] sub_00600F10 (244 bytes)
 namespace lift_00600F10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4827,8 +4467,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00600F10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4863,14 +4501,12 @@ void fn_00600F10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00600F10
 
 // [0x00601010] sub_00601010 (244 bytes)
 namespace lift_00601010 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4888,8 +4524,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601010(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4924,14 +4558,12 @@ void fn_00601010(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601010
 
 // [0x00601110] sub_00601110 (244 bytes)
 namespace lift_00601110 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -4949,8 +4581,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601110(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -4985,14 +4615,12 @@ void fn_00601110(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601110
 
 // [0x00601210] sub_00601210 (244 bytes)
 namespace lift_00601210 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5010,8 +4638,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601210(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5046,14 +4672,12 @@ void fn_00601210(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601210
 
 // [0x00601310] sub_00601310 (244 bytes)
 namespace lift_00601310 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5071,8 +4695,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601310(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5107,14 +4729,12 @@ void fn_00601310(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601310
 
 // [0x00601410] sub_00601410 (244 bytes)
 namespace lift_00601410 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5132,8 +4752,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601410(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5168,14 +4786,12 @@ void fn_00601410(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601410
 
 // [0x00601510] sub_00601510 (244 bytes)
 namespace lift_00601510 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5193,8 +4809,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601510(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5229,14 +4843,12 @@ void fn_00601510(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601510
 
 // [0x00601610] sub_00601610 (244 bytes)
 namespace lift_00601610 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5254,8 +4866,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601610(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5290,14 +4900,12 @@ void fn_00601610(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601610
 
 // [0x00601710] sub_00601710 (244 bytes)
 namespace lift_00601710 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5315,8 +4923,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601710(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5351,14 +4957,12 @@ void fn_00601710(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601710
 
 // [0x00601810] sub_00601810 (244 bytes)
 namespace lift_00601810 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5376,8 +4980,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601810(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5412,14 +5014,12 @@ void fn_00601810(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601810
 
 // [0x00601910] sub_00601910 (244 bytes)
 namespace lift_00601910 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5437,8 +5037,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601910(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5473,14 +5071,12 @@ void fn_00601910(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601910
 
 // [0x00601A10] sub_00601A10 (244 bytes)
 namespace lift_00601A10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5498,8 +5094,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601A10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5534,14 +5128,12 @@ void fn_00601A10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601A10
 
 // [0x00601B10] sub_00601B10 (244 bytes)
 namespace lift_00601B10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5559,8 +5151,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601B10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5595,14 +5185,12 @@ void fn_00601B10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601B10
 
 // [0x00601C10] sub_00601C10 (244 bytes)
 namespace lift_00601C10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5620,8 +5208,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601C10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5656,14 +5242,12 @@ void fn_00601C10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601C10
 
 // [0x00601D10] sub_00601D10 (244 bytes)
 namespace lift_00601D10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5681,8 +5265,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601D10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5717,14 +5299,12 @@ void fn_00601D10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601D10
 
 // [0x00601E10] sub_00601E10 (244 bytes)
 namespace lift_00601E10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5742,8 +5322,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601E10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5778,14 +5356,12 @@ void fn_00601E10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601E10
 
 // [0x00601F10] sub_00601F10 (244 bytes)
 namespace lift_00601F10 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5803,8 +5379,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00601F10(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5839,14 +5413,12 @@ void fn_00601F10(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00601F10
 
 // [0x00602010] sub_00602010 (244 bytes)
 namespace lift_00602010 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5864,8 +5436,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602010(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5900,14 +5470,12 @@ void fn_00602010(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602010
 
 // [0x00602110] sub_00602110 (244 bytes)
 namespace lift_00602110 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5925,8 +5493,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602110(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -5961,14 +5527,12 @@ void fn_00602110(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602110
 
 // [0x00602210] sub_00602210 (244 bytes)
 namespace lift_00602210 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -5986,8 +5550,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602210(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6022,14 +5584,12 @@ void fn_00602210(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602210
 
 // [0x00602310] sub_00602310 (244 bytes)
 namespace lift_00602310 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6047,8 +5607,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602310(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6083,14 +5641,12 @@ void fn_00602310(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602310
 
 // [0x00602410] sub_00602410 (244 bytes)
 namespace lift_00602410 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6108,8 +5664,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602410(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6144,14 +5698,12 @@ void fn_00602410(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602410
 
 // [0x00602510] sub_00602510 (244 bytes)
 namespace lift_00602510 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6169,8 +5721,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602510(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6205,14 +5755,12 @@ void fn_00602510(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602510
 
 // [0x00602610] sub_00602610 (244 bytes)
 namespace lift_00602610 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6230,8 +5778,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602610(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6266,14 +5812,12 @@ void fn_00602610(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602610
 
 // [0x00602710] sub_00602710 (244 bytes)
 namespace lift_00602710 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6291,8 +5835,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00602710(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6327,14 +5869,12 @@ void fn_00602710(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00602710
 
 // [0x00609170] sub_00609170 (244 bytes)
 namespace lift_00609170 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6352,8 +5892,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00609170(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6388,14 +5926,12 @@ void fn_00609170(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00609170
 
 // [0x00609270] sub_00609270 (244 bytes)
 namespace lift_00609270 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6413,8 +5949,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_00609270(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6449,14 +5983,12 @@ void fn_00609270(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_00609270
 
 // [0x0060DF00] sub_0060DF00 (244 bytes)
 namespace lift_0060DF00 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6474,8 +6006,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_0060DF00(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6510,14 +6040,12 @@ void fn_0060DF00(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_0060DF00
 
 // [0x0060E000] sub_0060E000 (244 bytes)
 namespace lift_0060E000 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6535,8 +6063,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_0060E000(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6571,14 +6097,12 @@ void fn_0060E000(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_0060E000
 
 // [0x0060E100] sub_0060E100 (244 bytes)
 namespace lift_0060E100 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6596,8 +6120,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_0060E100(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6632,14 +6154,12 @@ void fn_0060E100(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_0060E100
 
 // [0x0060E200] sub_0060E200 (244 bytes)
 namespace lift_0060E200 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6657,8 +6177,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_0060E200(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6693,14 +6211,12 @@ void fn_0060E200(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_0060E200
 
 // [0x0060E300] sub_0060E300 (244 bytes)
 namespace lift_0060E300 {
 // @name RegisterNamedKey
 // @summary Auto-lifted identical-shape clone of 0x004BF020 (RegisterNamedKey_004BF020).
-namespace lift_004BF020 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uintptr_t flag);
 // Known callee 0x004BE7C0: TypeInfoName_004BE7C0 (Fetches type_info name at 0xa328b0 (MSVC runtime), builds a temp std::string, passes the incoming esi-register value to ext_0066AC90, and returns it unchanged.)
@@ -6718,8 +6234,6 @@ extern int mem_00924FEC; // basic_string::empty
 extern int mem_00924FDC; // basic_string::operator=(const basic_string&)
 extern int mem_00924FF4; // basic_string::~basic_string
 
-// @name RegisterNamedKey
-// @summary Takes a by-value name key; if it is empty, fills it from a bool-formatted string, optionally appends the type_info name when the flag byte at +0x1C is set, then registers the key with the static registry (InsertUnique at +0x4 and a second insert at +0x14), using callback 0x004BE800.
 void fn_0060E300(void* arg) {
     // Strings are 0x18-byte MSVCP80 std::string objects.
     alignas(8) uint8_t s0[0x18] = {};
@@ -6754,14 +6268,12 @@ void fn_0060E300(void* arg) {
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(static_cast<void*>(s0));
     (*reinterpret_cast<void (**)(void*)>(&mem_00924FF4))(arg);
 }
-} // namespace lift_004BF020
 } // namespace lift_0060E300
 
 // [0x0060ACD0] sub_0060ACD0 (326 bytes)
 namespace lift_0060ACD0 {
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::InitWithCastAndSearch
 // @summary Auto-lifted identical-shape clone of 0x004BB6C0 (Unknown::InitWithCastAndSearch).
-namespace lift_004BB6C0 {
 // Known callee 0x006657F0: Unknown::InitVtblAndArg (thiscall-style: self in ecx, one stack arg, returns self)
 extern void* ext_006657F0(void* self, uint32_t arg);
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl, 5 args -> MSVCR80!__RTDynamicCast)
@@ -6775,9 +6287,7 @@ extern int mem_00925134;
     std::abort();
 }
 
-// @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::InitWithCastAndSearch
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
-// @summary Initializes vtable and fields, runs an RTTI dynamic_cast on arg2, and stores a 1-based index/count of arg4 within the vector at +0x10.
 // @field Unknown +0x00 void* vtable
 // @field Unknown +0x08 void* fallbackPtr
 // @field Unknown +0x10 void* vecPtr
@@ -6832,7 +6342,6 @@ void* fn_0060ACD0(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4, uint
 
     return self;
 }
-} // namespace lift_004BB6C0
 } // namespace lift_0060ACD0
 
 // [0x0060EB30] sub_0060EB30 (95 bytes)
@@ -6868,14 +6377,11 @@ void* fn_0060EB30(void* self) {
 namespace lift_0060F190 {
 // @name RangeFindStringKey
 // @summary Auto-lifted identical-shape clone of 0x00505C00 (RangeFindStringKey).
-namespace lift_00505C00 {
 // Known callee 0x0051A670: std::lower_bound over std::string elements (32-byte stride) (Binary search for the first std::string in [first, last) that is not less than value, using operator<.)
 extern uint32_t ext_0060ECF0(uint32_t first, uint32_t last, uint32_t value);
 extern int mem_00925134;
 extern int mem_00924EF4;
 
-// @name RangeFindStringKey
-// @summary Lower-bounds value in the std::string range [self+4, self+8); writes {self, match-or-end} to out and returns out.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
 void* fn_0060F190(void* self, void* out, const void* value) {
@@ -6915,7 +6421,6 @@ void* fn_0060F190(void* self, void* out, const void* value) {
     lift_field<uint32_t>(out, 0x4) = found ? iter : end;
     return out;
 }
-} // namespace lift_00505C00
 } // namespace lift_0060F190
 
 // [0x0060D470] sub_0060D470 (87 bytes)
@@ -6955,7 +6460,6 @@ void* fn_0060D470(void* self, const void* other) {
 namespace lift_0060C070 {
 // @name assertIntsEqualOrThrow
 // @summary Auto-lifted identical-shape clone of 0x004769F0 (assertIntsEqualOrThrow).
-namespace lift_004769F0 {
 // Known callee 0x00476660: FormatIntToString (Formats an int into a 50-byte stack buffer via _snprintf, then constructs the std::string at self from that buffer and returns self.)
 extern void* ext_0060B8D0(void* self, int32_t value);
 // Known callee 0x004765B0: sub_004765B0_ctor (Constructor initializing four std::string fields (one default, three from arguments) and a bool flag at +0x70)
@@ -6984,8 +6488,6 @@ struct StringGuard {
 
 }  // namespace
 
-// @name assertIntsEqualOrThrow
-// @summary If *a != *b, builds a diagnostic object from both ints (as strings) and the name, then throws it.
 void fn_0060C070(const int32_t* a, const int32_t* b, const char* name) {
     if (*a == *b) {
         return;
@@ -7012,24 +6514,19 @@ void fn_0060C070(const int32_t* a, const int32_t* b, const char* name) {
 
     ext_006A6DD2(obj, reinterpret_cast<const void*>(kThrowInfoAddr));
 }
-} // namespace lift_004769F0
 } // namespace lift_0060C070
 
 // [0x00602F40] sub_00602F40 (9 bytes)
 namespace lift_00602F40 {
 // @name getSubobjectFloat
 // @summary Auto-lifted identical-shape clone of 0x0058CFD0 (Unknown::getSubobjectFloat_0058CFD0).
-namespace lift_0058CFD0 {
 extern void* ext_00602F20(void);
 
-// @name getSubobjectFloat
-// @summary Calls ext_0058B230 to obtain a pointer and returns the float at its +0x08 offset.
 // @field Unknown +0x08 float field_0x08
 float fn_00602F40(void) {
     void* obj = ext_00602F20();
     return lift_field<float>(obj, 0x8);
 }
-} // namespace lift_0058CFD0
 } // namespace lift_00602F40
 
 // [0x0060B3A0] sub_0060B3A0 (147 bytes)
@@ -7107,7 +6604,6 @@ void fn_0060B3A0(void* ctx, void* range) {
 namespace lift_0060B460 {
 // @name dispatchPtrVecDynamicCast
 // @summary Auto-lifted identical-shape clone of 0x004A6E20 (dispatchPtrVecDynamicCast).
-namespace lift_004A6E20 {
 // Known callee 0x0048B200: sub_0048B200 (Auto-lifted identical-shape clone of 0x0060B3A0 (PtrVec::dispatchDynamicCast).)
 extern void ext_0060B3A0(void* self, uint32_t addr);
 // Callee 0x005A6300: sub_005A6300 (119B, not lifted). Called with this=self and a pointer to the matched result.
@@ -7134,8 +6630,6 @@ inline uint32_t dynCastToTarget(uint32_t obj) {
 
 }  // namespace
 
-// @name dispatchPtrVecDynamicCast
-// @summary Walks a PtrVec of object pointers; for each object tries a dynamic cast to the target type (including the 0x94 parent chain) and dispatches the matched result, else falls back to the 0x7C sub-object.
 // @field PtrVec +0x04 uint32_t begin
 // @field PtrVec +0x08 uint32_t end
 // @field Unknown +0x94 uint32_t field_0x94
@@ -7168,7 +6662,6 @@ void fn_0060B460(void* self, void* vec) {
         it += 4;
     }
 }
-} // namespace lift_004A6E20
 } // namespace lift_0060B460
 
 // [0x0060EB90] sub_0060EB90 (117 bytes)

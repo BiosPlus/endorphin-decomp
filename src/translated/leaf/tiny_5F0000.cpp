@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_5F0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_5F0000.cpp
 #include "lift_compat.h"
 
 // [0x005F35C0] sub_005F35C0 (5 bytes)
@@ -88,13 +88,9 @@ int fn_005F5140(void* self) {
 namespace lift_005F5280 {
 // @name IndexedTableAddress
 // @summary Auto-lifted identical-shape clone of 0x004D0AF0 (Unknown::IndexedTableAddress).
-namespace lift_004D0AF0 {
-// @name IndexedTableAddress
-// @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_005F5280(void* self) {
     DWORD index = lift_field<DWORD>(self, 0x210);
     return 0xB46F80u + 28u * index;
 }
-} // namespace lift_004D0AF0
 } // namespace lift_005F5280

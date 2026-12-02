@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/AutoCompleteSupplier.cpp
+// Translated C++20 unit: src/translated/Properties/AutoCompleteSupplier.cpp
 #include "lift_compat.h"
 
 // [0x0041CC30]
@@ -74,7 +74,6 @@ extern void* mem_00924FF4;  // std::basic_string<char>::~basic_string
 extern void* mem_00924FE0;  // std::basic_string<char>::basic_string(const basic_string&)
 extern void* mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
 
-namespace lift_0041E210 {
 
 // Element of the 0x20-byte string vector: a std::string (0x1C bytes) followed by a DWORD tag.
 struct StrElem {
@@ -100,7 +99,6 @@ static inline void invalid_param() {
     reinterpret_cast<InvalidParamFn>(mem_00925134)();
 }
 
-} // namespace lift_0041E210
 
 // @name Properties::AutoCompleteSupplier::vfunc_3
 // @class Properties::AutoCompleteSupplier

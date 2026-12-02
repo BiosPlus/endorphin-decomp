@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/Properties/auto_tiny.cpp
+// Translated C++20 unit: src/translated/Properties/auto_tiny.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void __fastcall ext_0041CAB0(void* self);
 extern "C" void __fastcall ext_0041CB00(void* self);
 extern "C" void __fastcall ext_0041CB80(void* self);
@@ -22,7 +24,6 @@ extern "C" void __fastcall ext_00448540(void* self);
 extern "C" void __fastcall ext_00462380(void* self);
 extern "C" void __fastcall ext_004AEF60(void* self);
 extern "C" void __fastcall ext_004F1210(void* self);
-#include <cstdint>
 
 // [0x0041CFC0] Properties::PropertiesControl::vfunc_87 (11 bytes)
 // @name Properties::PropertiesControl::vfunc_87
@@ -154,10 +155,6 @@ namespace lift_0041D350 {
 // @name Properties::GWCPropertiesControlDriver::vfunc_9
 // @class Properties::GWCPropertiesControlDriver
 // @summary Auto-lifted identical-shape clone of 0x004407B0 (GetPointerChainDword10).
-namespace lift_004407B0 {
-// @name Properties::GWCPropertiesControlDriver::vfunc_9
-// @class Properties::GWCPropertiesControlDriver
-// @summary Returns the DWORD at +0x10 of the pointer stored at self+0x44, or 0 if that pointer is null.
 // @field <ClassName> +0x44 void* field_0x44
 // @field void +0x10 DWORD field_0x10
 DWORD fn_0041D350(void* self) {
@@ -167,7 +164,6 @@ DWORD fn_0041D350(void* self) {
     }
     return *reinterpret_cast<DWORD*>(static_cast<uint8_t*>(p) + 0x19C);
 }
-} // namespace lift_004407B0
 } // namespace lift_0041D350
 
 // [0x004F0510] Properties::TestControl::vfunc_8 (19 bytes)

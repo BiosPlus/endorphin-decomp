@@ -1,9 +1,15 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_5E0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_5E0000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <new>
+#include <stdexcept>
 #include <string>
 
-#include <string>
 namespace lift_005E2770 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
@@ -20,14 +26,7 @@ float fn_005E2770(void* self) {
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 0);
 }
 } // namespace lift_005E2770
-#include <cmath>
-#include <cstdint>
-#include <stdexcept>
-#include <cstdlib>
-#include <cstddef>
-#include <cstring>
 
-#include <cstring>
 namespace lift_005E2810 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
@@ -44,7 +43,6 @@ float fn_005E2810(void* self) {
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 2);
 }
 } // namespace lift_005E2810
-#include <bit>
 
 // [0x005E2860] sub_005E2860 (27 bytes)
 namespace lift_005E2860 {
@@ -102,13 +100,10 @@ float fn_005E28B0(void* self) {
 namespace lift_005E27C0 {
 // @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, 0>::descriptiveName
 // @summary Auto-lifted identical-shape clone of 0x005E2770 (descriptiveName_005E2770).
-namespace lift_005E2770 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, 0>::descriptiveName
 // @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, 0>
-// @summary Calls vtable slot 0x11C on the object at self+0x17C, then returns float index 0 of the result's +0x08 sub-object array.
 // @field Unknown +0x17C void* field_0x17c
 float fn_005E27C0(void* self) {
     uintptr_t ecx = lift_field<uintptr_t>(self, 0x17C);
@@ -118,20 +113,16 @@ float fn_005E27C0(void* self) {
     uintptr_t eax = reinterpret_cast<VFn>(slot)(ecx);
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 1);
 }
-} // namespace lift_005E2770
 } // namespace lift_005E27C0
 
 // [0x005E2900] sub_005E2900 (27 bytes)
 namespace lift_005E2900 {
 // @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, 0>::descriptiveName
 // @summary Auto-lifted identical-shape clone of 0x005E2770 (descriptiveName_005E2770).
-namespace lift_005E2770 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, 0>::descriptiveName
 // @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, 0>
-// @summary Calls vtable slot 0x11C on the object at self+0x17C, then returns float index 0 of the result's +0x08 sub-object array.
 // @field Unknown +0x17C void* field_0x17c
 float fn_005E2900(void* self) {
     uintptr_t ecx = lift_field<uintptr_t>(self, 0x17C);
@@ -141,20 +132,16 @@ float fn_005E2900(void* self) {
     uintptr_t eax = reinterpret_cast<VFn>(slot)(ecx);
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 1);
 }
-} // namespace lift_005E2770
 } // namespace lift_005E2900
 
 // [0x005E2950] sub_005E2950 (27 bytes)
 namespace lift_005E2950 {
 // @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, 0>::descriptiveName
 // @summary Auto-lifted identical-shape clone of 0x005E2770 (descriptiveName_005E2770).
-namespace lift_005E2770 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, 0>::descriptiveName
 // @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, 0>
-// @summary Calls vtable slot 0x11C on the object at self+0x17C, then returns float index 0 of the result's +0x08 sub-object array.
 // @field Unknown +0x17C void* field_0x17c
 float fn_005E2950(void* self) {
     uintptr_t ecx = lift_field<uintptr_t>(self, 0x17C);
@@ -164,20 +151,16 @@ float fn_005E2950(void* self) {
     uintptr_t eax = reinterpret_cast<VFn>(slot)(ecx);
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 2);
 }
-} // namespace lift_005E2770
 } // namespace lift_005E2950
 
 // [0x005E29A0] sub_005E29A0 (27 bytes)
 namespace lift_005E29A0 {
 // @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, 0>::descriptiveName
 // @summary Auto-lifted identical-shape clone of 0x005E2770 (descriptiveName_005E2770).
-namespace lift_005E2770 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, 0>::descriptiveName
 // @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, 0>
-// @summary Calls vtable slot 0x11C on the object at self+0x17C, then returns float index 0 of the result's +0x08 sub-object array.
 // @field Unknown +0x17C void* field_0x17c
 float fn_005E29A0(void* self) {
     uintptr_t ecx = lift_field<uintptr_t>(self, 0x17C);
@@ -187,7 +170,6 @@ float fn_005E29A0(void* self) {
     uintptr_t eax = reinterpret_cast<VFn>(slot)(ecx);
     return ext_005B11E0(static_cast<uint32_t>(eax + 0x08), 3);
 }
-} // namespace lift_005E2770
 } // namespace lift_005E29A0
 
 // [0x005E27E0]
@@ -217,13 +199,10 @@ void fn_005E27E0(uintptr_t self, float value) {
 namespace lift_005E2790 {
 // @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitTwistSizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @summary Auto-lifted identical-shape clone of 0x005E27E0 (UnknownClass::forwardValueToSubobjectAt17C).
-namespace lift_005E27E0 {
 // Known callee 0x006123C0: UnknownClass::setElement1AndNotify
 extern void ext_00612370(uintptr_t self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitTwistSizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitTwistSizeFromValuePtr(float), 0}>
-// @summary Loads the subobject pointer at +0x17C, calls its vtable slot 0x120 with the float argument, and forwards the returned object plus the same float to setElement1AndNotify (0x006123C0). Stack arg is popped by callee (ret 4).
 // @field UnknownClass +0x17C uintptr_t subobject
 // @field UnknownClass +0x0 uint32_t vtable
 
@@ -237,20 +216,16 @@ void fn_005E2790(uintptr_t self, float value) {
     uintptr_t result = slot(sub, value);
     ext_00612370(result, value);
 }
-} // namespace lift_005E27E0
 } // namespace lift_005E2790
 
 // [0x005E2880] sub_005E2880 (34 bytes)
 namespace lift_005E2880 {
 // @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitRadiusFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @summary Auto-lifted identical-shape clone of 0x005E27E0 (UnknownClass::forwardValueToSubobjectAt17C).
-namespace lift_005E27E0 {
 // Known callee 0x006123C0: UnknownClass::setElement1AndNotify
 extern void ext_00612460(uintptr_t self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitRadiusFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitRadiusFromValuePtr(float), 0}>
-// @summary Loads the subobject pointer at +0x17C, calls its vtable slot 0x120 with the float argument, and forwards the returned object plus the same float to setElement1AndNotify (0x006123C0). Stack arg is popped by callee (ret 4).
 // @field UnknownClass +0x17C uintptr_t subobject
 // @field UnknownClass +0x0 uint32_t vtable
 
@@ -264,20 +239,16 @@ void fn_005E2880(uintptr_t self, float value) {
     uintptr_t result = slot(sub, value);
     ext_00612460(result, value);
 }
-} // namespace lift_005E27E0
 } // namespace lift_005E2880
 
 // [0x005E28D0] sub_005E28D0 (34 bytes)
 namespace lift_005E28D0 {
 // @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitTwistSizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @summary Auto-lifted identical-shape clone of 0x005E27E0 (UnknownClass::forwardValueToSubobjectAt17C).
-namespace lift_005E27E0 {
 // Known callee 0x006123C0: UnknownClass::setElement1AndNotify
 extern void ext_00612370(uintptr_t self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitTwistSizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitTwistSizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitTwistSizeFromValuePtr(float), 0}>
-// @summary Loads the subobject pointer at +0x17C, calls its vtable slot 0x120 with the float argument, and forwards the returned object plus the same float to setElement1AndNotify (0x006123C0). Stack arg is popped by callee (ret 4).
 // @field UnknownClass +0x17C uintptr_t subobject
 // @field UnknownClass +0x0 uint32_t vtable
 
@@ -291,20 +262,16 @@ void fn_005E28D0(uintptr_t self, float value) {
     uintptr_t result = slot(sub, value);
     ext_00612370(result, value);
 }
-} // namespace lift_005E27E0
 } // namespace lift_005E28D0
 
 // [0x005E2920] sub_005E2920 (34 bytes)
 namespace lift_005E2920 {
 // @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing1SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @summary Auto-lifted identical-shape clone of 0x005E27E0 (UnknownClass::forwardValueToSubobjectAt17C).
-namespace lift_005E27E0 {
 // Known callee 0x006123C0: UnknownClass::setElement1AndNotify
 extern void ext_006123C0(uintptr_t self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing1SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing1SizeFromValuePtr(float), 0}>
-// @summary Loads the subobject pointer at +0x17C, calls its vtable slot 0x120 with the float argument, and forwards the returned object plus the same float to setElement1AndNotify (0x006123C0). Stack arg is popped by callee (ret 4).
 // @field UnknownClass +0x17C uintptr_t subobject
 // @field UnknownClass +0x0 uint32_t vtable
 
@@ -318,20 +285,16 @@ void fn_005E2920(uintptr_t self, float value) {
     uintptr_t result = slot(sub, value);
     ext_006123C0(result, value);
 }
-} // namespace lift_005E27E0
 } // namespace lift_005E2920
 
 // [0x005E2970] sub_005E2970 (34 bytes)
 namespace lift_005E2970 {
 // @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing2SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @summary Auto-lifted identical-shape clone of 0x005E27E0 (UnknownClass::forwardValueToSubobjectAt17C).
-namespace lift_005E27E0 {
 // Known callee 0x006123C0: UnknownClass::setElement1AndNotify
 extern void ext_00612410(uintptr_t self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing2SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
 // @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitSwing2SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitSwing2SizeFromValuePtr(float), 0}>
-// @summary Loads the subobject pointer at +0x17C, calls its vtable slot 0x120 with the float argument, and forwards the returned object plus the same float to setElement1AndNotify (0x006123C0). Stack arg is popped by callee (ret 4).
 // @field UnknownClass +0x17C uintptr_t subobject
 // @field UnknownClass +0x0 uint32_t vtable
 
@@ -345,7 +308,6 @@ void fn_005E2970(uintptr_t self, float value) {
     uintptr_t result = slot(sub, value);
     ext_00612410(result, value);
 }
-} // namespace lift_005E27E0
 } // namespace lift_005E2970
 
 // [0x005E4D90] sub_005E4D90 (74 bytes)
@@ -542,7 +504,6 @@ void* fn_005EAFA0() {
 
 // [0x005EB0C0] sub_005EB0C0 (87 bytes)
 namespace lift_005EB0C0 {
-namespace lift_005EB0C0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self; calls ext_00672000 on self, stores the stack argument into the first DWORD of self; returns that value).
 extern void ext_0067A670(void* self, DWORD value);
 extern DWORD mem_00B45F3C; // init-guard flags (bit 0 = initialization started)
@@ -559,7 +520,6 @@ void* fn_005EB0C0() {
     }
     return reinterpret_cast<void*>(&mem_00B45F38);
 }
-} // namespace lift_005EB0C0
 } // namespace lift_005EB0C0
 
 // [0x005EB1E0] sub_005EB1E0 (87 bytes)
@@ -893,10 +853,6 @@ void* fn_005EB540() {
 namespace lift_005EB240 {
 // @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x006058A0 (sub_006058A0).
-namespace lift_006058A0 {
-// @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -907,9 +863,7 @@ extern DWORD mem_00B45F5C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45F58;
 
-// @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
 // @class NMData::SkeletalJointData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005EB240() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -930,18 +884,12 @@ void* fn_005EB240() {
     mem_fs_0 = frame[0];
     return &mem_00B45F58;
 }
-} // namespace lift_004CAE30
-} // namespace lift_006058A0
 } // namespace lift_005EB240
 
 // [0x005EB2A0] sub_005EB2A0 (87 bytes)
 namespace lift_005EB2A0 {
 // @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x006058A0 (sub_006058A0).
-namespace lift_006058A0 {
-// @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -952,9 +900,7 @@ extern DWORD mem_00B45F64;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45F60;
 
-// @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
 // @class NMData::SkeletalJointData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005EB2A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -975,18 +921,12 @@ void* fn_005EB2A0() {
     mem_fs_0 = frame[0];
     return &mem_00B45F60;
 }
-} // namespace lift_004CAE30
-} // namespace lift_006058A0
 } // namespace lift_005EB2A0
 
 // [0x005EB300] sub_005EB300 (87 bytes)
 namespace lift_005EB300 {
 // @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x006058A0 (sub_006058A0).
-namespace lift_006058A0 {
-// @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -997,9 +937,7 @@ extern DWORD mem_00B45F6C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45F68;
 
-// @name NMData::SkeletalJointData::call_storeArgIntoFirstDword
 // @class NMData::SkeletalJointData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005EB300() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1020,21 +958,16 @@ void* fn_005EB300() {
     mem_fs_0 = frame[0];
     return &mem_00B45F68;
 }
-} // namespace lift_004CAE30
-} // namespace lift_006058A0
 } // namespace lift_005EB300
 
 // [0x005EC990] sub_005EC990 (30 bytes)
 namespace lift_005EC990 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB120();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005EC990(DWORD* dst, DWORD value) {
@@ -1042,20 +975,16 @@ void fn_005EC990(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005EC990
 
 // [0x005EC9F0] sub_005EC9F0 (30 bytes)
 namespace lift_005EC9F0 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB240();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005EC9F0(DWORD* dst, DWORD value) {
@@ -1063,20 +992,16 @@ void fn_005EC9F0(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005EC9F0
 
 // [0x005ECA10] sub_005ECA10 (30 bytes)
 namespace lift_005ECA10 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB2A0();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECA10(DWORD* dst, DWORD value) {
@@ -1084,20 +1009,16 @@ void fn_005ECA10(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECA10
 
 // [0x005ECA30] sub_005ECA30 (30 bytes)
 namespace lift_005ECA30 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB300();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECA30(DWORD* dst, DWORD value) {
@@ -1105,20 +1026,16 @@ void fn_005ECA30(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECA30
 
 // [0x005ECA50] sub_005ECA50 (30 bytes)
 namespace lift_005ECA50 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB360();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECA50(DWORD* dst, DWORD value) {
@@ -1126,20 +1043,16 @@ void fn_005ECA50(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECA50
 
 // [0x005ECA70] sub_005ECA70 (30 bytes)
 namespace lift_005ECA70 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB3C0();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECA70(DWORD* dst, DWORD value) {
@@ -1147,20 +1060,16 @@ void fn_005ECA70(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECA70
 
 // [0x005ECA90] sub_005ECA90 (30 bytes)
 namespace lift_005ECA90 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB420();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECA90(DWORD* dst, DWORD value) {
@@ -1168,20 +1077,16 @@ void fn_005ECA90(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECA90
 
 // [0x005ECAB0] sub_005ECAB0 (30 bytes)
 namespace lift_005ECAB0 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB480();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECAB0(DWORD* dst, DWORD value) {
@@ -1189,20 +1094,16 @@ void fn_005ECAB0(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECAB0
 
 // [0x005ECAD0] sub_005ECAD0 (30 bytes)
 namespace lift_005ECAD0 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB4E0();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECAD0(DWORD* dst, DWORD value) {
@@ -1210,20 +1111,16 @@ void fn_005ECAD0(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECAD0
 
 // [0x005ECAF0] sub_005ECAF0 (30 bytes)
 namespace lift_005ECAF0 {
 // @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @summary Auto-lifted identical-shape clone of 0x005EC8D0 (storeValueAndStaticObject).
-namespace lift_005EC8D0 {
 // Known callee 0x005EAEE0: lazyInitStaticVtableObject_005EAEE0 (One-time lazy init of the static object at 0x00B45F10 (guard bit 0 of 0x00B45F14); sets its first DWORD to 0x00968EE4 and returns its address.)
 extern void* ext_005EB540();
 
-// @name NMData::SkeletalJointData::storeValueAndStaticObject
 // @class NMData::SkeletalJointData
-// @summary Stores a DWORD value into dst[0] and the lazily-initialized static object's address into dst[1].
 // @field  +0x00 DWORD field_0x00
 // @field  +0x04 DWORD field_0x04
 void fn_005ECAF0(DWORD* dst, DWORD value) {
@@ -1231,7 +1128,6 @@ void fn_005ECAF0(DWORD* dst, DWORD value) {
     dst[0] = value;
     dst[1] = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
 }
-} // namespace lift_005EC8D0
 } // namespace lift_005ECAF0
 
 // [0x005E0180] sub_005E0180 (104 bytes)
@@ -2026,15 +1922,12 @@ void fn_005E00D0(void* self) {
 namespace lift_005E2690 {
 // @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing1(void) const, 0}, 0>::forwardGlobalObjectFloat
 // @summary Auto-lifted identical-shape clone of 0x005E2620 (Unknown::forwardGlobalObjectFloat).
-namespace lift_005E2620 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
 extern int32_t __cdecl ext_00594000(void);
 extern float __thiscall ext_005E1F10(void* self);
 extern int32_t __thiscall ext_00678130(void* self, float value);
 
-// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing1(void) const, 0}, 0>::forwardGlobalObjectFloat
 // @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing1(void) const, 0}, 0>
-// @summary Takes the global object from fn_00594000, computes a float from self via ext_005E1EE0, and passes it to ext_00678130 on the global object's +0x2E0 subobject.
 int32_t fn_005E2690(void* self) {
     // Global object pointer (32-bit value returned by fn_00594000).
     uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
@@ -2045,22 +1938,18 @@ int32_t fn_005E2690(void* self) {
     // Thiscall on obj+0x2E0 with the float as the stack argument; callee cleans the argument.
     return ext_00678130(static_cast<void*>(obj + 0x2E0), value);
 }
-} // namespace lift_005E2620
 } // namespace lift_005E2690
 
 // [0x005E2700] sub_005E2700 (36 bytes)
 namespace lift_005E2700 {
 // @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing2(void) const, 0}, 0>::forwardGlobalObjectFloat
 // @summary Auto-lifted identical-shape clone of 0x005E2620 (Unknown::forwardGlobalObjectFloat).
-namespace lift_005E2620 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
 extern int32_t __cdecl ext_00594000(void);
 extern float __thiscall ext_005E1F40(void* self);
 extern int32_t __thiscall ext_00678130(void* self, float value);
 
-// @name ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing2(void) const, 0}, 0>::forwardGlobalObjectFloat
 // @class ExprParser::ReadMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getUserCurrentSwing2(void) const, 0}, 0>
-// @summary Takes the global object from fn_00594000, computes a float from self via ext_005E1EE0, and passes it to ext_00678130 on the global object's +0x2E0 subobject.
 int32_t fn_005E2700(void* self) {
     // Global object pointer (32-bit value returned by fn_00594000).
     uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_00594000())));
@@ -2071,14 +1960,12 @@ int32_t fn_005E2700(void* self) {
     // Thiscall on obj+0x2E0 with the float as the stack argument; callee cleans the argument.
     return ext_00678130(static_cast<void*>(obj + 0x2E0), value);
 }
-} // namespace lift_005E2620
 } // namespace lift_005E2700
 
 // [0x005ED200] sub_005ED200 (185 bytes)
 namespace lift_005ED200 {
 // @name _Tree::insertUniqueAtHint
 // @summary Auto-lifted identical-shape clone of 0x00493270 (_Tree::insertUniqueAtHint).
-namespace lift_00493270 {
 // Known callee 0x00492B30: TreeIterator::decrement (Decrements a red-black tree iterator to the previous node, validating against nil/begin.)
 extern void ext_005E2BE0(void* self);
 // Known callee 0x00492D00: _Tree::InsertAtHint (Inserts a red-black node (value copied from src) next to hint in a std::map/set-style tree, rebalances, and writes {tree, node} to out.)
@@ -2090,9 +1977,7 @@ inline void* gptr(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintp
 inline uint32_t gaddr(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
 } // namespace
 
-// @name _Tree::insertUniqueAtHint
 // @class _Tree
-// @summary Searches the tree for *key; if absent, inserts it (via InsertAtHint) and returns {node, true}, else returns {lower node, false} into out.
 // @field _Tree +0x4 uint32_t _Head
 //
 // Node layout used here (_TreeNode): +0x0 _Left, +0x4 _Parent, +0x8 _Right, +0xC _Key, +0x21 _Isnil.
@@ -2149,14 +2034,12 @@ void fn_005ED200(void* self, void* out, void* keyArg) {
     lift_field<uint32_t>(out, 4) = lift_field<uint32_t>(r, 4);
     lift_field<uint8_t>(out, 8) = 1;
 }
-} // namespace lift_00493270
 } // namespace lift_005ED200
 
 // [0x005ED5D0] sub_005ED5D0 (168 bytes)
 namespace lift_005ED5D0 {
 // @name ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
-namespace lift_00479620 {
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
 extern void* __thiscall ext_005DF5C0(void* self);
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
@@ -2177,8 +2060,6 @@ using CharCtorFn = void(__thiscall*)(void* self, const char* src);
 using DtorFn = void(__thiscall*)(void* self);
 } // namespace
 
-// @name ResolveOrThrowMissing
-// @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 void* fn_005ED5D0(void* self, const void* arg0) {
     // Local frame, addressed with the same offsets as the original esp-relative slots:
     //   +0x00 string copy of arg0, +0x08 message string, +0x24 exception object,
@@ -2202,24 +2083,17 @@ void* fn_005ED5D0(void* self, const void* arg0) {
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
-} // namespace lift_00479620
 } // namespace lift_005ED5D0
 
 // [0x005EE720] sub_005EE720 (52 bytes)
 namespace lift_005EE720 {
 // @name ResetPtrFieldsAfterDispatch
 // @summary Auto-lifted identical-shape clone of 0x0053FB40 (sub_0053FB40).
-namespace lift_0053FB40 {
-// @name ResetPtrFieldsAfterDispatch
-// @summary Auto-lifted identical-shape clone of 0x00493970 (ResetPtrFieldsAfterDispatch).
-namespace lift_00493970 {
 // Stack-argument layout of the call at 0x00493986 (ecx = self is passed as the leading argument here).
 extern void ext_005ED680(void* self, void* out, DWORD value, void* self2, void* ptr);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(DWORD arg);
 
-// @name ResetPtrFieldsAfterDispatch
-// @summary Passes self's +0x4 pointer and its dereferenced value to ext_004935F0, forwards the +0x4 value to ext_006A5C5C, then zeroes self+0x4 and self+0x8.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 DWORD field_0x08
 void fn_005EE720(void* self) {
@@ -2235,8 +2109,6 @@ void fn_005EE720(void* self) {
     fields[1] = 0;
     fields[2] = 0;
 }
-} // namespace lift_00493970
-} // namespace lift_0053FB40
 } // namespace lift_005EE720
 
 // [0x005E2200] sub_005E2200 (57 bytes)
@@ -2273,7 +2145,6 @@ float __thiscall fn_005E1F10(void* self) {
 namespace lift_005E0130 {
 // @name forwardStringToSubobject
 // @summary Auto-lifted identical-shape clone of 0x005DFEB0 (forwardStringToSubobject_005DFEB0).
-namespace lift_005DFEB0 {
 // MSVCP80 std::string copy-ctor import slot (thiscall; receiver in ecx, source pointer on stack).
 extern int mem_00924FE0;
 // MSVC x86 std::string layout (0x1C bytes); used only as the by-value temporary.
@@ -2298,8 +2169,6 @@ inline void string_copy_construct(void* dst, const void* src) {
 
 }  // namespace
 
-// @name forwardStringToSubobject
-// @summary Copy-constructs a temporary std::string from the string referenced by arg2 and forwards it by value, together with arg1, to sub_005DFD20 on the embedded subobject at self+0x04.
 // @field <Class> +0x04 void* field_0x04 (embedded subobject; address only, passed as this to sub_005DFD20)
 // Stack args: a1 (uint32_t, forwarded unchanged) and a2 (const std::string*, copy source). ret 8.
 void fn_005E0130(void* self, uint32_t a1, const void* a2) {
@@ -2313,7 +2182,6 @@ void fn_005E0130(void* self, uint32_t a1, const void* a2) {
     // Subobject at self+0x04 is passed as this; temp and a1 are forwarded as stack args.
     ext_005DFF60(static_cast<uint8_t*>(self) + 0x04, tmp, a1);
 }
-} // namespace lift_005DFEB0
 } // namespace lift_005E0130
 
 // [0x005E2240]

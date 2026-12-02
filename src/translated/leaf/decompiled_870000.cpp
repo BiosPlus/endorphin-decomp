@@ -1,11 +1,10 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_870000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_870000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
 #include <new>
 #include <string>
-#include <cstring>
 
-#include <string>
-#include <cstring>
 // @summary Epilogue fragment: pops saved edi, esi and ebx from the stack; no portable C++ equivalent for the register restore, so the body is empty.
 void fn_00870E86(void* self) {
     // Intentionally empty. The three instructions are `pop edi; pop esi; pop ebx`,
@@ -14,7 +13,6 @@ void fn_00870E86(void* self) {
     // not part of this 3-byte range.
     (void)self;
 }
-#include <cstdint>
 
 // [0x008727FB]
 namespace lift_008727FB {
@@ -344,10 +342,7 @@ bool fn_008718C0(void* self, const char* str) {
 namespace lift_008703F0 {
 // @name NMData::MetaBodyData::vfunc_6
 // @summary Auto-lifted identical-shape clone of 0x005C0E00 (NMData::MetaBodyData::vfunc_6).
-namespace lift_005C0E00 {
-// @name NMData::MetaBodyData::vfunc_6
 // @class NMData::MetaBodyData
-// @summary Iterates over elements in vector at +0x7C, calls vtable+0x24 on each, and passes the result to sub_0040ECB0
 // @field NMData::MetaBodyData +0x80 uint32_t* field_0x80
 // @field NMData::MetaBodyData +0x84 uint32_t* field_0x84
 
@@ -388,7 +383,6 @@ void __thiscall fn_008703F0(void* self, void* arg1) {
         ++edi;
     }
 }
-} // namespace lift_005C0E00
 } // namespace lift_008703F0
 
 // [0x008719F0] sub_008719F0 (121 bytes)
@@ -639,14 +633,11 @@ void* __thiscall fn_008709B0(void* self, uint32_t arg) {
 namespace lift_00870AD0 {
 // @name NMData::Marker::Marker
 // @summary Auto-lifted identical-shape clone of 0x008709B0 (NMData::Marker::Marker).
-namespace lift_008709B0 {
 extern void __thiscall ext_0058F200(void* self);
 extern void __thiscall ext_008707F0(void* self, uint32_t arg);
 extern uint32_t mem_00924FE8;
 
-// @name NMData::Marker::Marker
 // @class NMData::Marker
-// @summary Constructor: runs base ctor, installs vtables, default-constructs name string at +0x154, clears +0x174, then calls vfunc_21 with the argument; returns this.
 // @field NMData::Marker +0x00 uint32_t vtable0
 // @field NMData::Marker +0x04 uint32_t vtable1
 // @field NMData::Marker +0x08 uint32_t vtable2
@@ -669,7 +660,6 @@ void* __thiscall fn_00870AD0(void* self, uint32_t arg) {
     ext_008707F0(self, arg);
     return self;
 }
-} // namespace lift_008709B0
 } // namespace lift_00870AD0
 
 // [0x00870A50] sub_00870A50 (117 bytes)
@@ -1035,7 +1025,7 @@ extern void* ext_006A5C62(uint32_t size);
 extern void* __thiscall ext_0063E290(void* self, uint32_t arg1, uint32_t arg2);
 
 void* fn_00871760(void* reader, uint32_t arg2) {
-    if (!ext_00870F40(reader, reinterpret_cast<const char*>(0x0099F160))) {
+    if (!ext_00870F40(reader, "&#")) {
         return nullptr;
     }
 
@@ -1099,7 +1089,7 @@ struct StreamSnapshot {
 } // namespace
 
 extern void* __cdecl fn_008714E0(void* self, uint32_t arg1) {
-    if (!ext_00870F40(self, reinterpret_cast<const char*>(0x0097CD40))) {
+    if (!ext_00870F40(self, "<![CDATA[")) {
         return nullptr;
     }
 
@@ -1109,7 +1099,7 @@ extern void* __cdecl fn_008714E0(void* self, uint32_t arg1) {
     snapshot.field_0x10 = lift_field<uint32_t>(self, 0x10);
     snapshot.field_0x14 = lift_field<uint32_t>(self, 0x14);
 
-    const char* end_delim = reinterpret_cast<const char*>(0x0097CD3C);
+    const char* end_delim = "]]>";
     while (!ext_00870F40(self, end_delim)) {
         uint8_t ch = ext_00870E90(self);
         if (ch != 0x09 && ch != 0x0A && ch != 0x0D && static_cast<int8_t>(ch) < 0x20) {
@@ -1165,7 +1155,7 @@ struct StreamSnapshot {
 } // namespace
 
 extern void* __cdecl fn_00871330(void* self, uint32_t arg1) {
-    if (!ext_00870F40(self, reinterpret_cast<const char*>(0x0097CD2C))) {
+    if (!ext_00870F40(self, "<!--")) {
         return nullptr;
     }
 
@@ -1175,7 +1165,7 @@ extern void* __cdecl fn_00871330(void* self, uint32_t arg1) {
     snapshot.field_0x08 = lift_field<uint32_t>(self, 0x10);
     snapshot.field_0x0c = lift_field<uint32_t>(self, 0x14);
 
-    const char* end_delim = reinterpret_cast<const char*>(0x0099F144);
+    const char* end_delim = "--";
     while (!ext_00870F40(self, end_delim)) {
         uint8_t ch = ext_00870E90(self);
         if (ch != 0x09 && ch != 0x0A && ch != 0x0D && static_cast<int8_t>(ch) < 0x20) {

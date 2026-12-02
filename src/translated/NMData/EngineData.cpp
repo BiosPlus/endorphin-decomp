@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/EngineData.cpp
+// Translated C++20 unit: src/translated/NMData/EngineData.cpp
 #include "lift_compat.h"
 
 // [0x004BA3B0] NMData::EngineData::vfunc_14 (131 bytes)

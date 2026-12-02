@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyEditFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyEditFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B28A0] GWCPropertyEditFeel::vfunc_6 (86 bytes)
@@ -47,7 +47,6 @@ extern void* mem_00925654; // USER32!GetFocus
 extern void* mem_009242FC; // MFC80!ord_310
 extern void* mem_0092449C; // MFC80!ord_1482
 
-namespace lift_006B25E0 {
 using CreateEditFn = void* (*)(void*);
 using SelectObjFn = void* (*)(void*, void*);
 using SendMessageAFn = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
@@ -62,7 +61,6 @@ using CStringCompareFn = int (*)(void*, const char*);
 using CStringDtorFn = void (*)(void*);
 using GetTextExtentFn = BOOL (*)(HDC, const char*, int, SIZE*);
 using GetValueTextFn = void* (*)(void*, void*);
-} // namespace lift_006B25E0
 
 // @name GWCPropertyEditFeel::vfunc_5
 // @class GWCPropertyEditFeel

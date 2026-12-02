@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RenderableList.cpp
+// Translated C++20 unit: src/translated/classes/RenderableList.cpp
 #include "lift_compat.h"
 
 // [0x0054C160]

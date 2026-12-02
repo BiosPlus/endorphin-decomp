@@ -1,11 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_690000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_690000.cpp
 #include "lift_compat.h"
-extern "C" int mem_0098FABC;
+#include <cstdint>
 #include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_00699040
+extern "C" int mem_0098FABC;
+
+// @name RefCounted::initVtable
 // @summary Stores address of mem_0098FABC into field at offset +0x0.
 extern "C" void __fastcall fn_00699040(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0098FABC;

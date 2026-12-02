@@ -1,13 +1,13 @@
-// Lifted C++ translation unit: lifted/NMData/State.cpp
+// Translated C++20 unit: src/translated/NMData/State.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-extern "C" const char* mem_00AA237C;
-#include <cstring>
 #include <cstdint>
+#include <cstring>
+#include <new>
 #include <sstream>
+#include <string>
 
-#include <sstream>
+extern "C" const char* mem_00AA237C;
+
 // @name NMData::State::vfunc_2_off_8
 // @class NMData::State
 // @summary Copies the four dwords at this+0xE0..0xEC into the caller-supplied 16-byte output buffer.
@@ -101,10 +101,6 @@ namespace lift_0049FC80 {
 // @summary Auto-lifted identical-shape clone of 0x005C0E00 (NMData::MetaBodyData::vfunc_6).
 // @field NMData::State +0x80 uint32_t* field_0x80
 // @field NMData::State +0x84 uint32_t* field_0x84
-namespace lift_005C0E00 {
-// @name NMData::MetaBodyData::vfunc_6
-// @class NMData::MetaBodyData
-// @summary Iterates over elements in vector at +0x7C, calls vtable+0x24 on each, and passes the result to sub_0040ECB0
 // @field NMData::MetaBodyData +0x80 uint32_t* field_0x80
 // @field NMData::MetaBodyData +0x84 uint32_t* field_0x84
 
@@ -145,7 +141,6 @@ void __thiscall fn_0049FC80(void* self, void* arg1) {
         ++edi;
     }
 }
-} // namespace lift_005C0E00
 } // namespace lift_0049FC80
 
 // [0x0049FA70] NMData::State::vfunc_6 (35 bytes)
@@ -912,8 +907,8 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
 
     ext_00682460(node, &lift_field<uint8_t>(self, 0x1C), mem_00AA23DC);
     const char* str_ptr = (lift_field<uint32_t>(self, 0x68) != 0)
-        ? reinterpret_cast<const char*>(0x0092A0D0)
-        : reinterpret_cast<const char*>(0x0092F17C);
+        ? "0"
+        : "1";
     void* tmp = ext_00640110(node, mem_00AA23A8);
     ext_00427550(&tmp, str_ptr);
 

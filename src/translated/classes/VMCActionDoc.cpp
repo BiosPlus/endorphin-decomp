@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VMCActionDoc.cpp
+// Translated C++20 unit: src/translated/classes/VMCActionDoc.cpp
 #include "lift_compat.h"
 
 // [0x004673A0]

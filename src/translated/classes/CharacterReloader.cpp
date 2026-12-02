@@ -1,9 +1,9 @@
-// Lifted C++ translation unit: lifted/classes/CharacterReloader.cpp
+// Translated C++20 unit: src/translated/classes/CharacterReloader.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
 #include <cstdint>
 #include <cstring>
+#include <new>
+#include <string>
 
 // [0x005AA020] CharacterReloader::vfunc_10 (37 bytes)
 namespace lift_005AA020 {

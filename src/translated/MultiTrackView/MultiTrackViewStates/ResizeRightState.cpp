@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/ResizeRightState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ResizeRightState.cpp
 #include "lift_compat.h"
 
 // [0x004441E0] MultiTrackView::MultiTrackViewStates::ResizeRightState::vfunc_12 (213 bytes)

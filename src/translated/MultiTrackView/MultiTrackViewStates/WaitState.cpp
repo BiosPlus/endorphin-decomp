@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/WaitState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/WaitState.cpp
 #include "lift_compat.h"
 
 // [0x00442DC0] MultiTrackView::MultiTrackViewStates::WaitState::vfunc_20 (167 bytes)
@@ -165,14 +165,12 @@ extern uintptr_t mem_00925688;
 extern uintptr_t mem_0092568C;
 
 // Vtable dispatch helper: calls slot `Slot` of `obj`, passing obj as this.
-namespace lift_004430A0 {
 template <typename R, std::size_t Slot, typename... A>
 inline R lift_vcall(void* obj, A... args) {
     void** vt = lift_field<void**>(obj, 0);
     using Fn = R (*)(void*, A...);
     return reinterpret_cast<Fn>(vt[Slot])(obj, args...);
 }
-}  // namespace lift_004430A0
 
 // @name MultiTrackView::MultiTrackViewStates::WaitState::vfunc_7
 // @class MultiTrackView::MultiTrackViewStates::WaitState

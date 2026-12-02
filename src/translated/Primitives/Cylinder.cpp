@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/Cylinder.cpp
+// Translated C++20 unit: src/translated/Primitives/Cylinder.cpp
 #include "lift_compat.h"
 #include <string>
 

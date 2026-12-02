@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/CalibrationData.cpp
+// Translated C++20 unit: src/translated/NMData/CalibrationData.cpp
 #include "lift_compat.h"
+
 // Known callee 0x006720E0: sub_006720E0 (43B) - string construct/assign from (src, flag).
 extern "C" void ext_006720E0(void* self, void* src, int flag);
 

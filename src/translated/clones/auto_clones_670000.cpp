@@ -1,22 +1,20 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_670000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_670000.cpp
 #include "lift_compat.h"
-#include <stdexcept>
+#include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
-#include <string>
 #include <cstring>
-#include <cmath>
-#include <new>
 #include <memory>
-#include <cstddef>
-#include "lift_compat.h"
+#include <new>
+#include <stdexcept>
+#include <string>
 
 // [0x00670330] ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_43 (170 bytes)
 namespace lift_00670330 {
 // @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_43
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
-namespace lift_0046C930 {
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
 extern float ext_0067C550(void* self);
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
@@ -30,9 +28,6 @@ extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter>::vfunc_46
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
-// @summary Reads a float from this->field_0x00 and, via a temp, assigns it into this, then dispatches this->field_0x04->vfunc_46(this, out); throws if field_0x00 is null.
 // @field ExprParser::ReadMethodType<ImageExporter> +0x00 void* field_0x00
 // @field ExprParser::ReadMethodType<ImageExporter> +0x04 void* field_0x04
 void fn_00670330(void* self, void* out) {
@@ -65,7 +60,6 @@ void fn_00670330(void* self, void* out) {
     void* dispatch_fn = lift_field<void*>(vtbl, 0xAC);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
 }
-} // namespace lift_0046C930
 } // namespace lift_00670330
 
 // [0x006703E0] ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_44 (170 bytes)
@@ -73,7 +67,6 @@ namespace lift_006703E0 {
 // @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_44
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
-namespace lift_0046C930 {
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
 extern float ext_0067C550(void* self);
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
@@ -87,9 +80,6 @@ extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter>::vfunc_46
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
-// @summary Reads a float from this->field_0x00 and, via a temp, assigns it into this, then dispatches this->field_0x04->vfunc_46(this, out); throws if field_0x00 is null.
 // @field ExprParser::ReadMethodType<ImageExporter> +0x00 void* field_0x00
 // @field ExprParser::ReadMethodType<ImageExporter> +0x04 void* field_0x04
 void fn_006703E0(void* self, void* out) {
@@ -122,7 +112,6 @@ void fn_006703E0(void* self, void* out) {
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
 }
-} // namespace lift_0046C930
 } // namespace lift_006703E0
 
 // [0x00670490] ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_45 (170 bytes)
@@ -130,7 +119,6 @@ namespace lift_00670490 {
 // @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_45
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
-namespace lift_0046C930 {
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
 extern float ext_0067C550(void* self);
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
@@ -144,9 +132,6 @@ extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter>::vfunc_46
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
-// @summary Reads a float from this->field_0x00 and, via a temp, assigns it into this, then dispatches this->field_0x04->vfunc_46(this, out); throws if field_0x00 is null.
 // @field ExprParser::ReadMethodType<ImageExporter> +0x00 void* field_0x00
 // @field ExprParser::ReadMethodType<ImageExporter> +0x04 void* field_0x04
 void fn_00670490(void* self, void* out) {
@@ -179,7 +164,6 @@ void fn_00670490(void* self, void* out) {
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB4);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
 }
-} // namespace lift_0046C930
 } // namespace lift_00670490
 
 // [0x00670540] ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_46 (170 bytes)
@@ -187,7 +171,6 @@ namespace lift_00670540 {
 // @name ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>::vfunc_46
 // @class ExprParser::ReadMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getPolarAngleXZ(void) const, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
-namespace lift_0046C930 {
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
 extern float ext_0067C550(void* self);
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
@@ -201,9 +184,6 @@ extern void ext_006A6DD2(void* exception_object, const void* throw_info);
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
-// @name ExprParser::ReadMethodType<ImageExporter>::vfunc_46
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
-// @summary Reads a float from this->field_0x00 and, via a temp, assigns it into this, then dispatches this->field_0x04->vfunc_46(this, out); throws if field_0x00 is null.
 // @field ExprParser::ReadMethodType<ImageExporter> +0x00 void* field_0x00
 // @field ExprParser::ReadMethodType<ImageExporter> +0x04 void* field_0x04
 void fn_00670540(void* self, void* out) {
@@ -236,5 +216,4 @@ void fn_00670540(void* self, void* out) {
     void* dispatch_fn = lift_field<void*>(vtbl, 0xB8);
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
 }
-} // namespace lift_0046C930
 } // namespace lift_00670540

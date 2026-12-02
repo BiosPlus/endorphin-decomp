@@ -1,42 +1,27 @@
-// Lifted C++ translation unit: lifted/classes/AVIIO.cpp
+// Translated C++20 unit: src/translated/classes/AVIIO.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
 #include <cmath>
 #include <cstdint>
+#include <exception>
+#include <new>
+#include <string>
 
-#include <cstdint>
 namespace lift_00401C30 {
-extern const char* mem_00A9EE78;
-
 // @name AVIIO::vfunc_6
 // @class AVIIO
 // @summary Auto-lifted identical-shape clone of 0x005A98F0 (NMData::BackGroundData::vfunc_6).
-namespace lift_005A98F0 {
-extern const char* mem_00A9EE78;
-
-// @name NMData::BackGroundData::vfunc_6
-// @class NMData::BackGroundData
-// @summary Auto-lifted identical-shape clone of 0x0047DB90 (NMData::SceneData::vfunc_6).
-namespace lift_0047DB90 {
 // Pointer-sized global holding the address of the C-string literal used below.
 extern const char* const mem_00A9EE78;
 // IAT slot for the MSVC std::string(const char*, allocator) constructor import.
 // The portable std::string constructor below replaces the call; the slot is only referenced here.
 extern int mem_00924FE4;
 
-// @name NMData::SceneData::vfunc_6
-// @class NMData::SceneData
-// @summary Returns a std::string constructed from the C-string pointer stored in mem_00A9F23C; does not read self.
 // (no self fields are accessed by this function)
 std::string fn_00401C30(const void* /*self*/) {
     static_cast<void>(&mem_00924FE4);
     return std::string(mem_00A9EE78);
 }
-} // namespace lift_0047DB90
-} // namespace lift_005A98F0
 } // namespace lift_00401C30
-#include <exception>
 
 // [0x00402300] AVIIO::vfunc_20 (117 bytes)
 namespace lift_00402300 {
@@ -473,7 +458,6 @@ extern bool __fastcall fn_0065CCE0(void* self, uint32_t edx, const char* arg1, c
 
 // [0x0065C830]
 namespace lift_0065C830 {
-namespace lift_0065C830 {
 extern void* ext_basic_string_ctor(void* self);                    // mem_00924FE8
 extern void* ext_basic_string_ctor_cstr(void* self, const char* s); // mem_00924FE4
 extern void ext_basic_string_dtor(void* self);                     // mem_00924FF4
@@ -617,5 +601,4 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
         return 0;
     }
 }
-} // namespace lift_0065C830
 } // namespace lift_0065C830

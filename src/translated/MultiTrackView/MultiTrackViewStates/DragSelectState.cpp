@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/DragSelectState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/DragSelectState.cpp
 #include "lift_compat.h"
 #include <algorithm>
 
@@ -78,7 +78,6 @@ extern int mem_0087BA98;
 extern int mem_00925134;
 extern void* mem_00925688;
 
-namespace lift_00443750 {
 // Local selection list built by ext_0043F2E0 (begin/end/cap live at +0x04/+0x08/+0x0C of the frame slot).
 struct SelectList {
     uint32_t reserved;
@@ -86,7 +85,6 @@ struct SelectList {
     void** end;
     void** cap;
 };
-} // namespace lift_00443750
 
 // @name MultiTrackView::MultiTrackViewStates::DragSelectState::vfunc_4
 // @class MultiTrackView::MultiTrackViewStates::DragSelectState

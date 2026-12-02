@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/SkeletalJoint.cpp
+// Translated C++20 unit: src/translated/Primitives/SkeletalJoint.cpp
 #include "lift_compat.h"
 
 // [0x0053DE20] Primitives::SkeletalJoint::vfunc_25 (117 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/HasRelativeToBufferTMPtr.cpp
+// Translated C++20 unit: src/translated/classes/HasRelativeToBufferTMPtr.cpp
 #include "lift_compat.h"
 
 // [0x005323C0] HasRelativeToBufferTMPtr::vfunc_12 (57 bytes)

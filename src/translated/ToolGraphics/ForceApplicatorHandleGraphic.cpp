@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ToolGraphics/ForceApplicatorHandleGraphic.cpp
+// Translated C++20 unit: src/translated/ToolGraphics/ForceApplicatorHandleGraphic.cpp
 #include "lift_compat.h"
 
 // [0x0054A160]

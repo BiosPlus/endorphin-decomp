@@ -1,19 +1,21 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_720000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_720000.cpp
 #include "lift_compat.h"
-extern "C" void __fastcall ext_0072D640(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <ctime>
-#include <cstdio>
 #include <new>
 #include <string>
-#include <cstdlib>
-#include <cstddef>
 
-#include <string>
-#include <cstdlib>
-#include <cstddef>
+extern "C" void __fastcall ext_0072D640(void* self);
+extern "C" void __cdecl ext_006A5C5C(void* ptr);
+
 extern "C" void* __fastcall fn_0072D620(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
     ext_0072D640(self);
@@ -22,27 +24,18 @@ extern "C" void* __fastcall fn_0072D620(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-#include <cmath>
-#include <bit>
-#include <cstdarg>
 
-#include <cstdarg>
 namespace lift_00724FA0 {
-// @name sub_00724FA0
+// @name TestFlag0x08At0x78
 // @summary Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).
-namespace lift_00711A90 {
 // Known callee 0x00711D20: Unknown::TestMaskedFieldAt0x78 (Returns true when (this->field_0x78 & mask) is nonzero, else false.)
 extern bool ext_00724FE0(void* self, DWORD mask);
 
-// @name Unknown::TestFlag0x08At0x78
 // @class Unknown
-// @summary Tests bit 0x08 of the flags word at this+0x78 by tail-forwarding to TestMaskedFieldAt0x78 and returns its result.
 bool fn_00724FA0(void* self) {
     return ext_00724FE0(self, 0x0u);
 }
-} // namespace lift_00711A90
 } // namespace lift_00724FA0
-#include <algorithm>
 
 // [0x00724FB0]
 namespace lift_00724FB0 {
@@ -339,7 +332,6 @@ double fn_00722660(double a, double b, double c) {
 
 // [0x00725300] sub_00725300 (64 bytes)
 namespace lift_00725300 {
-namespace lift_00725300 {
 
 // Thiscall function-pointer shapes for the virtual slots used below.
 using VSlotCall0 = uint32_t(__thiscall*)(void* self);
@@ -372,7 +364,6 @@ uint32_t fn_00725300(void* self, uint32_t a1) {
     return r;
 }
 
-} // namespace lift_00725300
 } // namespace lift_00725300
 
 // [0x0072B1E0] sub_0072B1E0 (64 bytes)
@@ -676,9 +667,6 @@ extern bool __thiscall fn_007267D0(void* self, uint32_t key, int32_t index) {
 namespace lift_0072B2F0 {
 // @name ConstructEmbeddedBufferAndSetVtable
 // @summary Auto-lifted identical-shape clone of 0x0072B280 (ConstructEmbeddedBufferAndSetVtable).
-namespace lift_0072B280 {
-// @name ConstructEmbeddedBufferAndSetVtable
-// @summary Runs fn_006D7880 on this with arg1, then writes the vtable pointer 0x00996810 at +0x00 and returns this.
 
 extern void* __thiscall ext_0077F9E0(void* self, uint32_t arg1);
 
@@ -687,23 +675,16 @@ extern void* __thiscall fn_0072B2F0(void* self, uint32_t arg1) {
     *reinterpret_cast<uint32_t*>(self) = 0x996834u;
     return self;
 }
-} // namespace lift_0072B280
 } // namespace lift_0072B2F0
 
 // [0x0072CB00] sub_0072CB00 (32 bytes)
 namespace lift_0072CB00 {
 // @name AssetExporter::CallArgWithSubObjectAddr0x10
 // @summary Auto-lifted identical-shape clone of 0x00702F60 (sub_00702F60).
-namespace lift_00702F60 {
-// @name AssetExporter::CallArgWithSubObjectAddr0x10
-// @summary Auto-lifted identical-shape clone of 0x0071B020 (Unknown::CallArgWithSubObjectAddr0x10).
-namespace lift_0071B020 {
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
 extern void* ext_006B9D20(void* self, uint32_t arg1);
 
-// @name AssetExporter::CallArgWithSubObjectAddr0x10
 // @class AssetExporter
-// @summary Calls 0x006D2390 with arg as this and (self + 0x10) as its stack argument, then returns arg.
 // @field Unknown +0x10 BYTE field_0x10
 void* fn_0072CB00(void* self, void* arg) {
     const uint32_t sub_addr =
@@ -711,8 +692,6 @@ void* fn_0072CB00(void* self, void* arg) {
     ext_006B9D20(arg, sub_addr);
     return arg;
 }
-} // namespace lift_0071B020
-} // namespace lift_00702F60
 } // namespace lift_0072CB00
 
 // [0x007299C0] sub_007299C0 (64 bytes)
@@ -1474,33 +1453,21 @@ void fn_0072ADA0(void* self, void* ctx) {
 namespace lift_0072B7F0 {
 // @name forwardArgToMember
 // @summary Auto-lifted identical-shape clone of 0x00704B00 (sub_00704B00).
-namespace lift_00704B00 {
-// @name forwardArgToMember
-// @summary Auto-lifted identical-shape clone of 0x00704D60 (Unknown::forwardArgToMember_00704D60).
-namespace lift_00704D60 {
 // Known callee 0x006D3B50: Unknown::insertVirtualResultIntoArray_006D3B50 (Calls virtual slot 0x48 on self with arg1; if it returns non-zero, appends that result to the DynamicArray at +0xdc. Returns the virtual call's result.)
 extern int32_t ext_006DC8E0(void* self, int32_t arg1);
 
-// @name forwardArgToMember
-// @summary Forwards arg1 to fn_006D3B50 using the object pointer stored at this+0xb4 as its receiver; returns that call's result.
 // @field Unknown +0xb4 void* member
 int32_t fn_0072B7F0(void* self, int32_t arg1) {
     // mov ecx, [ecx+0xb4]; push arg1; call fn_006D3B50; ret 4 (callee result left in eax)
     void* inner = lift_field<void*>(self, 0xE0);
     return ext_006DC8E0(inner, arg1);
 }
-} // namespace lift_00704D60
-} // namespace lift_00704B00
 } // namespace lift_0072B7F0
 
 // [0x0072CB90] sub_0072CB90 (96 bytes)
 namespace lift_0072CB90 {
 // @name FbxReader::allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x007721F0 (sub_007721F0).
-namespace lift_007721F0 {
-// @name FbxReader::allocAndConstructObject
-// @summary Auto-lifted identical-shape clone of 0x00771F60 (allocAndConstructObject).
-namespace lift_00771F60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl, one argument (0x34 pushed by caller), returns an allocated block or NULL.
 extern void* ext_006A5C62(size_t size);
@@ -1508,9 +1475,7 @@ extern void* ext_006A5C62(size_t size);
 // __thiscall: object pointer in ecx, returns the object pointer.
 extern void* ext_0072CBF0(void* self);
 
-// @name FbxReader::allocAndConstructObject
 // @class FbxReader
-// @summary Allocates a 0x34-byte object; if allocation succeeds, runs its constructor and returns it, otherwise returns NULL.
 void* fn_0072CB90() {
     void* obj = ext_006A5C62(0x1D0);
     if (obj == nullptr) {
@@ -1518,8 +1483,6 @@ void* fn_0072CB90() {
     }
     return ext_0072CBF0(obj);
 }
-} // namespace lift_00771F60
-} // namespace lift_007721F0
 } // namespace lift_0072CB90
 
 // [0x00722CA0]
@@ -1548,13 +1511,10 @@ extern void* __cdecl fn_00722CA0(uint32_t* out, int32_t arg1, void* src, int32_t
 namespace lift_00722D00 {
 // @name computePairFromSource
 // @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
-namespace lift_00722CA0 {
 extern int32_t __fastcall ext_006CA6A0(void* self);
 extern void __cdecl ext_007221A0(void* outB, void* outA, void* src, int32_t arg);
 extern void* __cdecl ext_007222D0(void* out, int32_t arg1, void* b, void* a);
 
-// @name computePairFromSource
-// @summary If source count > 0, builds two temporaries via 7221A0 and combines them into out via 722570; else zeroes out (8 bytes).
 extern void* __cdecl fn_00722D00(uint32_t* out, int32_t arg1, void* src, int32_t arg3)
 {
     uint32_t a[2];
@@ -1567,20 +1527,16 @@ extern void* __cdecl fn_00722D00(uint32_t* out, int32_t arg1, void* src, int32_t
     out[1] = 0;
     return out;
 }
-} // namespace lift_00722CA0
 } // namespace lift_00722D00
 
 // [0x00722D60] sub_00722D60 (95 bytes)
 namespace lift_00722D60 {
 // @name computePairFromSource
 // @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
-namespace lift_00722CA0 {
 extern int32_t __fastcall ext_006CA6A0(void* self);
 extern void __cdecl ext_007221A0(void* outB, void* outA, void* src, int32_t arg);
 extern void* __cdecl ext_00722A50(void* out, int32_t arg1, void* b, void* a);
 
-// @name computePairFromSource
-// @summary If source count > 0, builds two temporaries via 7221A0 and combines them into out via 722570; else zeroes out (8 bytes).
 extern void* __cdecl fn_00722D60(uint32_t* out, int32_t arg1, void* src, int32_t arg3)
 {
     uint32_t a[2];
@@ -1593,20 +1549,16 @@ extern void* __cdecl fn_00722D60(uint32_t* out, int32_t arg1, void* src, int32_t
     out[1] = 0;
     return out;
 }
-} // namespace lift_00722CA0
 } // namespace lift_00722D60
 
 // [0x00722DC0] sub_00722DC0 (95 bytes)
 namespace lift_00722DC0 {
 // @name computePairFromSource
 // @summary Auto-lifted identical-shape clone of 0x00722CA0 (computePairFromSource).
-namespace lift_00722CA0 {
 extern int32_t __fastcall ext_006CA6A0(void* self);
 extern void __cdecl ext_007221A0(void* outB, void* outA, void* src, int32_t arg);
 extern void* __cdecl ext_007227B0(void* out, int32_t arg1, void* b, void* a);
 
-// @name computePairFromSource
-// @summary If source count > 0, builds two temporaries via 7221A0 and combines them into out via 722570; else zeroes out (8 bytes).
 extern void* __cdecl fn_00722DC0(uint32_t* out, int32_t arg1, void* src, int32_t arg3)
 {
     uint32_t a[2];
@@ -1619,19 +1571,15 @@ extern void* __cdecl fn_00722DC0(uint32_t* out, int32_t arg1, void* src, int32_t
     out[1] = 0;
     return out;
 }
-} // namespace lift_00722CA0
 } // namespace lift_00722DC0
 
 // [0x0072B750] sub_0072B750 (30 bytes)
 namespace lift_0072B750 {
 // @name initWithValue
 // @summary Auto-lifted identical-shape clone of 0x006EA030 (Unknown::initWithValue).
-namespace lift_006EA030 {
 extern void ext_007052F0();
 extern int mem_00996858;
 
-// @name initWithValue
-// @summary Calls base-init helper sub_007052F0 on this, stores vtable pointer 0x00993D2C at +0x00, stores arg at +0xE0, returns this (thiscall, 1 stack arg, ret 4).
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0xE0 uint32_t field_0xE0
 void* fn_0072B750(void* self, uint32_t arg) {
@@ -1643,7 +1591,6 @@ void* fn_0072B750(void* self, uint32_t arg) {
     lift_field<uint32_t>(self, 0xE0) = arg;
     return self;
 }
-} // namespace lift_006EA030
 } // namespace lift_0072B750
 
 // [0x007264F0] sub_007264F0 (48 bytes)
@@ -1664,17 +1611,13 @@ extern void* __stdcall fn_007264F0(void* a1, void* a2) {
 namespace lift_00726520 {
 // @name passThroughArg1WithTag
 // @summary Auto-lifted identical-shape clone of 0x007264F0 (passThroughArg1WithTag_007264F0).
-namespace lift_007264F0 {
 // 0x007262E0 (528B): __stdcall (callee pops its 4 args), returns void*; result ignored here.
 extern void* __stdcall ext_007262E0(uint32_t flags, void* a1, void* a2, uint32_t tag);
 
-// @name passThroughArg1WithTag
-// @summary Calls ext_007262E0(0, a1, a2, 0xAACC5C) and returns a1 (__stdcall, 2 args, ret 8).
 extern void* __stdcall fn_00726520(void* a1, void* a2) {
     ext_007262E0(0u, a1, a2, 0xAACFFCu);
     return a1;
 }
-} // namespace lift_007264F0
 } // namespace lift_00726520
 
 // [0x00726AA0]
@@ -1700,13 +1643,10 @@ extern uint32_t __thiscall fn_00726AA0(void* self, uint32_t key, uint32_t defaul
 namespace lift_00726B40 {
 // @name selectKeyAndFetchOrDefault
 // @summary Auto-lifted identical-shape clone of 0x00726AA0 (selectKeyAndFetchOrDefault).
-namespace lift_00726AA0 {
 extern bool __thiscall ext_00726770(void* self, uint32_t key);
 extern uint32_t __thiscall ext_00726AE0(void* self);
 extern void __thiscall ext_00726840(void* self);
 
-// @name selectKeyAndFetchOrDefault
-// @summary If key selection succeeds, fetches a value then finalizes and returns it; otherwise returns the default argument.
 extern uint32_t __thiscall fn_00726B40(void* self, uint32_t key, uint32_t defaultValue)
 {
     if (ext_00726770(self, key)) {
@@ -1716,7 +1656,6 @@ extern uint32_t __thiscall fn_00726B40(void* self, uint32_t key, uint32_t defaul
     }
     return defaultValue;
 }
-} // namespace lift_00726AA0
 } // namespace lift_00726B40
 
 // [0x0072DAD0] sub_0072DAD0 (162 bytes)
@@ -1781,7 +1720,6 @@ __thiscall bool fn_0072DAD0(void* self) {
 namespace lift_0072BBC0 {
 // @name dispatchFilteredChildren
 // @summary Auto-lifted identical-shape clone of 0x00710470 (Unknown::dispatchFilteredChildren).
-namespace lift_00710470 {
 // Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
 // Used as the destructor of the temporary string object.
 extern void ext_006B9D70(void* ecx);
@@ -1795,8 +1733,6 @@ extern void ext_006DD040(void* self, void* item, void* arg);
 extern void* ext_006B9D80(void* ecx, const char* s);
 extern int mem_008BCB18;
 
-// @name dispatchFilteredChildren
-// @summary For each child in the count-sized array of the subobject at +0xF4, if CompareArgWithTwo accepts it, build a temporary from its getSubobjectField value, call sub_006DD040 with (child, arg), then destroy the temporary.
 // @field Unknown +0xF4 void* field_0xF4
 // @field UnknownSubobject +0xC0 int32_t field_0xC0
 // @field UnknownSubobject +0xD0 void** field_0xD0
@@ -1826,7 +1762,6 @@ void fn_0072BBC0(void* self, void* arg) {
         }
     }
 }
-} // namespace lift_00710470
 } // namespace lift_0072BBC0
 
 // [0x00726900] sub_00726900 (64 bytes)

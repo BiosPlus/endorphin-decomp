@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/Commands/DestroyTriggeredEventCommand.cpp
+// Translated C++20 unit: src/translated/Commands/DestroyTriggeredEventCommand.cpp
 #include "lift_compat.h"
 #include <sstream>
 #include <string>
 
-#include <string>
 namespace lift_0048E370 {
 // Known callee 0x00479550: Unknown::removeChild_00479550 (Finds a child pointer in the vector at this+0x30, notifies it and related owners, then erases it.)
 // Signature per metadata: void sub_00479550(void* self, void* child)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MetaBodyAndCollisionSelection.cpp
+// Translated C++20 unit: src/translated/classes/MetaBodyAndCollisionSelection.cpp
 #include "lift_compat.h"
 
 // [0x004EC7A0]

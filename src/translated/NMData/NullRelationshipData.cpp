@@ -1,9 +1,10 @@
-// Lifted C++ translation unit: lifted/NMData/NullRelationshipData.cpp
+// Translated C++20 unit: src/translated/NMData/NullRelationshipData.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <new>
 #include <string>
+
 extern "C" const char* mem_00A9F118;
-#include <cstdint>
 
 // [0x0055DE20] NMData::NullRelationshipData::vfunc_59 (35 bytes)
 namespace lift_0055DE20 {
@@ -190,20 +191,20 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     std::string str;
     ext_004275E0(&str, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg0, mem_00A9F5D0))));
 
-    if (!is_sentinel(ext_0063EFE0(arg0, reinterpret_cast<const char*>(0x0096AD94)))) {
-        uint32_t tmp = ext_0063EFE0(arg0, reinterpret_cast<const char*>(0x0096AD94));
+    if (!is_sentinel(ext_0063EFE0(arg0, "jointIKType"))) {
+        uint32_t tmp = ext_0063EFE0(arg0, "jointIKType");
         int val = 0;
         ext_0053F5F0(&val, &tmp);
         lift_field<uint32_t>(self, 0x1e0) = static_cast<uint32_t>(val);
     }
 
-    if (!is_sentinel(ext_0063EFE0(arg0, reinterpret_cast<const char*>(0x0096AD84)))) {
-        uint32_t tmp = ext_0063EFE0(arg0, reinterpret_cast<const char*>(0x0096AD84));
+    if (!is_sentinel(ext_0063EFE0(arg0, "jointIKRootName"))) {
+        uint32_t tmp = ext_0063EFE0(arg0, "jointIKRootName");
         ext_004275E0(self + 0x1e4, reinterpret_cast<void*>(static_cast<uintptr_t>(tmp)));
     }
 
     uint8_t vec3_buf[16];
-    uint32_t v1 = ext_0063F530(arg0, reinterpret_cast<const char*>(0x0096AD78), 0, 1);
+    uint32_t v1 = ext_0063F530(arg0, "preRotation", 0, 1);
     if (is_sentinel(v1)) {
         v1 = 0x00B53B30u;
     }
@@ -212,7 +213,7 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     lift_field<float>(self, 0x214) = f1[1];
     lift_field<float>(self, 0x218) = f1[2];
 
-    uint32_t v2 = ext_0063F530(arg0, reinterpret_cast<const char*>(0x0096AD68), 0, 1);
+    uint32_t v2 = ext_0063F530(arg0, "postRotation", 0, 1);
     if (is_sentinel(v2)) {
         v2 = 0x00B53B30u;
     }

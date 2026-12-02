@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CColorButton.cpp
+// Translated C++20 unit: src/translated/classes/CColorButton.cpp
 #include "lift_compat.h"
 
 // [0x0040FAE0]

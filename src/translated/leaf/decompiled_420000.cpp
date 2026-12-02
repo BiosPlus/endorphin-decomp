@@ -1,21 +1,21 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_420000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_420000.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <new>
+#include <stdexcept>
 #include <string>
 
-#include <string>
 namespace lift_0042EE50 {
-extern void (*mem_00925134)();
-
-// @name sub_0042EE50
+// @name NMData::RealChannel::clear
 // @summary Auto-lifted identical-shape clone of 0x0051BF10 (NMData::RealChannel::clear).
-namespace lift_0051BF10 {
 extern uint32_t mem_00925134;
 void __thiscall ext_00596660(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
-// @name NMData::RealChannel::clear
 // @class NMData::RealChannel
-// @summary Clears the RealChannel data vector by erasing from begin to end.
 // @field NMData::RealChannel +0x30 uint32_t begin
 // @field NMData::RealChannel +0x34 uint32_t end
 void __thiscall fn_0042EE50(uint8_t* self) {
@@ -36,14 +36,8 @@ void __thiscall fn_0042EE50(uint8_t* self) {
     uint32_t local_iter[2] = {};
     ext_00596660(vec, local_iter, vec, begin_val, vec, end_val);
 }
-} // namespace lift_0051BF10
 } // namespace lift_0042EE50
-#include <cstdint>
-#include <cstddef>
-#include <cmath>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_0042FB40 {
 // @name thunkGetterVirtualSlot54
 // @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
@@ -64,16 +58,11 @@ extern void* fn_0042FB40() {
     return target(obj);
 }
 } // namespace lift_0042FB40
-#include <cstring>
-#include <stdexcept>
 
 // [0x0042FB60] sub_0042FB60 (17 bytes)
 namespace lift_0042FB60 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -90,16 +79,12 @@ extern void* fn_0042FB60() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xD4));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FB60
 
 // [0x0042FB80] sub_0042FB80 (17 bytes)
 namespace lift_0042FB80 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -116,16 +101,12 @@ extern void* fn_0042FB80() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xC8));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FB80
 
 // [0x0042FBA0] sub_0042FBA0 (17 bytes)
 namespace lift_0042FBA0 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -142,16 +123,12 @@ extern void* fn_0042FBA0() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xC4));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FBA0
 
 // [0x0042FBC0] sub_0042FBC0 (17 bytes)
 namespace lift_0042FBC0 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -168,16 +145,12 @@ extern void* fn_0042FBC0() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xC0));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FBC0
 
 // [0x0042FBE0] sub_0042FBE0 (17 bytes)
 namespace lift_0042FBE0 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -194,16 +167,12 @@ extern void* fn_0042FBE0() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xBC));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FBE0
 
 // [0x0042FC00] sub_0042FC00 (17 bytes)
 namespace lift_0042FC00 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -220,16 +189,12 @@ extern void* fn_0042FC00() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xB8));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FC00
 
 // [0x0042FDB0] sub_0042FDB0 (17 bytes)
 namespace lift_0042FDB0 {
 // @name thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name thunkGetterVirtualSlot54
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -246,17 +211,13 @@ extern void* fn_0042FDB0() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0x1E0));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FDB0
 
 // [0x0042FE90] sub_0042FE90 (17 bytes)
 namespace lift_0042FE90 {
 // @name MultiTrackView::CompositeEventTrack::thunkGetterVirtualSlot54
 // @summary Auto-lifted identical-shape clone of 0x0042FB40 (thunkGetterVirtualSlot54).
-namespace lift_0042FB40 {
-// @name MultiTrackView::CompositeEventTrack::thunkGetterVirtualSlot54
 // @class MultiTrackView::CompositeEventTrack
-// @summary Calls the global getter ext_00465B40 to obtain an object, then tail-dispatches its vtable slot at +0xD8 (virtual index 54) with that object as this.
 
 extern void* ext_00465B40();
 
@@ -273,7 +234,6 @@ extern void* fn_0042FE90() {
         *reinterpret_cast<void**>(static_cast<char*>(vtable) + 0xF4));
     return target(obj);
 }
-} // namespace lift_0042FB40
 } // namespace lift_0042FE90
 
 // [0x0042FE70] sub_0042FE70 (17 bytes)
@@ -459,10 +419,7 @@ void* fn_004276B0(void* dst, const void* src) {
 namespace lift_00428BA0 {
 // @name Vector36::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name Vector36::DWORD_RangeCopy_thiscall
 // @class Vector36
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_004279B0(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -470,7 +427,6 @@ DWORD* __thiscall fn_00428BA0(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_004279B0(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_00428BA0
 
 // [0x0042FC30]
@@ -614,10 +570,7 @@ extern void __thiscall fn_00422B20(void* self, uint32_t, uint32_t, uint32_t) {
 namespace lift_0042EC80 {
 // @name ResourceHolder::destroyObjectAndFreeField
 // @summary Auto-lifted identical-shape clone of 0x005FF040 (ResourceHolder::ReleaseAndReset).
-namespace lift_005FF040 {
-// @name ResourceHolder::destroyObjectAndFreeField
 // @class ResourceHolder
-// @summary Sets the vtable, releases the handle at +0x08 via thunk_MFC80_ord_764 if non-null, zeroes +0x08/+0x0C/+0x10, then tail-calls base cleanup fn_0065F440(this).
 // @field ResourceHolder +0x00 uint32_t vtable
 // @field ResourceHolder +0x08 uint32_t field_0x08
 // @field ResourceHolder +0x0C uint32_t field_0x0C
@@ -642,24 +595,19 @@ extern void __fastcall fn_0042EC80(void* self) {
 
     ext_006A64A2(self);
 }
-} // namespace lift_005FF040
 } // namespace lift_0042EC80
 
 // [0x00427B20] sub_00427B20 (43 bytes)
 namespace lift_00427B20 {
 // @name Vector36::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
-namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_00427860(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Vector36::RelocateRangeBackwardWrapper
 // @class Vector36
-// @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_00427B20(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_00427860(begin, end, value);
 }
-} // namespace lift_0054F290
 } // namespace lift_00427B20
 
 // [0x00429150] sub_00429150 (79 bytes)
@@ -1082,15 +1030,12 @@ void __thiscall sub_00427A60(void* self) {
 namespace lift_004205B0 {
 // @name Tree::lowerBound
 // @summary Auto-lifted identical-shape clone of 0x00472730 (Tree::lowerBound).
-namespace lift_00472730 {
 // Imported string less-than comparator (function address stored in .rdata).
 extern uint32_t mem_00924EF4;
 
 using KeyLess = bool (__cdecl*)(const void* a, const void* b);
 
-// @name Tree::lowerBound
 // @class Tree
-// @summary MSVC-style std::_Tree lower_bound: walks from the root to the first node whose key is not less than the argument; returns the head (end) sentinel if none.
 // @field Tree +0x04 void* head
 // @field TreeNode +0x00 void* left
 // @field TreeNode +0x04 void* parent_or_root
@@ -1119,21 +1064,17 @@ void* __thiscall fn_004205B0(void* self, const void* key) {
     }
     return result;
 }
-} // namespace lift_00472730
 } // namespace lift_004205B0
 
 // [0x004291A0] sub_004291A0 (77 bytes)
 namespace lift_004291A0 {
 // @name DestroyStringAndArray
 // @summary Auto-lifted identical-shape clone of 0x004AD970 (Unknown::DestroyStringAndArray).
-namespace lift_004AD970 {
 // Known callee 0x004026E0: StringArray::ReleaseElements (Destroys each 28-byte string element in the array, frees its buffer, and nulls the begin/end/capacity pointers.)
 extern void ext_00429100(void* self);
 // Import slot for MSVCP80 std::basic_string<char>::~basic_string (IAT entry, bound at load time).
 extern int mem_00924FF4;
 
-// @name DestroyStringAndArray
-// @summary Releases the StringArray at +0x1c, then runs the std::string destructor on the object itself.
 // @field Unknown +0x00 std::string field_0x00
 // @field Unknown +0x1c StringArray field_0x1c
 void fn_004291A0(void* self) {
@@ -1147,7 +1088,6 @@ void fn_004291A0(void* self) {
     auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
     dtor(self);
 }
-} // namespace lift_004AD970
 } // namespace lift_004291A0
 
 // [0x00427B80] sub_00427B80 (47 bytes)
@@ -3207,7 +3147,6 @@ void* fn_00428AB0(void* self, void* src) {
 namespace lift_004246E0 {
 // @name ImportDialog::SyncCheckStateAndPost
 // @summary Auto-lifted identical-shape clone of 0x00424520 (SyncCheckStateAndPost).
-namespace lift_00424520 {
 // Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
 extern void ext_006A5F4A(uint32_t self, uint32_t arg);
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
@@ -3219,9 +3158,7 @@ extern int mem_00925694;
 // MFC80!ord_876 IAT slot.
 extern int mem_00924300;
 
-// @name ImportDialog::SyncCheckStateAndPost
 // @class ImportDialog
-// @summary Queries a virtual state check on the sub-object at +0x74; if it passes, reads the checked state of the control at +0x3F0/+0x4EC via SendMessageA (BM_GETCHECK) and forwards the result to the MFC80 helpers on the +0x2D4 sub-object.
 // @field Unknown +0x74 uint32_t field_0x74
 // @field Unknown +0x7C uint8_t field_0x7C
 // @field Unknown +0x3F0 uint32_t field_0x3F0
@@ -3276,7 +3213,6 @@ void __thiscall fn_004246E0(void* self) {
     ext_006A5F50(S + 0x37C, 0x0092ECA8u);
     ext_006A5FDA(S + 0x37C, 0);
 }
-} // namespace lift_00424520
 } // namespace lift_004246E0
 
 // [0x0042FDF0]
@@ -5093,13 +5029,13 @@ void __cdecl fn_004208C0(void* arg1, void* arg2) {
     char buf[32];
 
     uint32_t npos = *mem_00924EC4;
-    uint32_t pos = mem_00924EC8(arg2, reinterpret_cast<const char*>(0x0092E3BC), npos);
+    uint32_t pos = mem_00924EC8(arg2, "0123456789", npos);
     mem_00925120(arg2, base_str, 0, pos + 1);
 
     int counter = 1;
-    mem_009251E0(buf, 0x1E, reinterpret_cast<const char*>(0x0092E3B4), counter);
+    mem_009251E0(buf, 0x1E, "%02d", counter);
 
-    if (mem_00924FC8(arg2, reinterpret_cast<const char*>(0x00928B5D))) {
+    if (mem_00924FC8(arg2, "")) {
         void* concat = mem_00924ECC(tmp_str, base_str, buf);
         mem_00924FDC(arg2, concat);
         mem_00924FF4(tmp_str);
@@ -5120,7 +5056,7 @@ void __cdecl fn_004208C0(void* arg1, void* arg2) {
             break;
         }
         ++counter;
-        mem_009251E0(buf, 0x1E, reinterpret_cast<const char*>(0x0092E3B4), counter);
+        mem_009251E0(buf, 0x1E, "%02d", counter);
         void* concat = mem_00924ECC(tmp_str, base_str, buf);
         mem_00924FDC(arg2, concat);
         mem_00924FF4(tmp_str);

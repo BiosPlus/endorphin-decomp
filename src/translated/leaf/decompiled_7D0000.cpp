@@ -1,8 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_7D0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_7D0000.cpp
 #include "lift_compat.h"
-#include <cstdint>
 #include <cfenv>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <vector>
 
@@ -154,7 +154,6 @@ void __cdecl sub_007DFD80(uint32_t* out_header, uint32_t count, uint32_t* alloca
 
 // [0x007DD130]
 namespace lift_007DD130 {
-namespace lift_007DD130 {
 
 // @name UnknownClass_isIndexedEntryFlagSet
 // @class ContactGroupProcessor
@@ -178,7 +177,6 @@ bool fn_007DD130(void* self, int32_t index) {
     return (lift_field<uint32_t>(entry, 0x10) & 1u) != 0;
 }
 
-} // namespace lift_007DD130
 } // namespace lift_007DD130
 
 // [0x007D5B30] sub_007D5B30 (45 bytes)

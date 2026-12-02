@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCHotLinkItem.cpp
+// Translated C++20 unit: src/translated/classes/GWCHotLinkItem.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

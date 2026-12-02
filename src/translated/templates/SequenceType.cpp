@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/SequenceType.cpp
+// Translated C++20 unit: src/translated/templates/SequenceType.cpp
 #include "lift_compat.h"
 
 // [0x004C2160] Properties::SequenceType<std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>, Properties::GetConstStringProxy, DeRefValue>::vfunc_3 (61 bytes)

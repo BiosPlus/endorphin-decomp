@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyCheckboxLook.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyCheckboxLook.cpp
 #include "lift_compat.h"
 
 // [0x006B32D0]
@@ -104,7 +104,7 @@ extern void __thiscall fn_006B0060(
     using VFunc2Fn = void(__thiscall*)(void*, void*);
     reinterpret_cast<VFunc2Fn>(vt[0x8 / sizeof(void*)])(propObj, str);
 
-    if (mem_0092449C(str, reinterpret_cast<const char*>(0x009910E4)) == 0) {
+    if (mem_0092449C(str, "True") == 0) {
         uint32_t color2 = lift_field<uint32_t>(lift_field<void*>(self, 0x4), 0x3C);
         uint8_t pen2[16]{};
         ext_006A6148(pen2, 0, 2, color2);

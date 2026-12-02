@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_5C0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_5C0000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void __fastcall ext_005B2110(void* self);
 extern "C" void __fastcall ext_005B2130(void* self);
 extern "C" void __fastcall ext_00647F70(void* self);
@@ -16,7 +18,6 @@ extern "C" void __fastcall ext_00647E80(void* self);
 extern "C" void __fastcall ext_00647EA0(void* self);
 extern "C" void __fastcall ext_00647EC0(void* self);
 extern "C" void __fastcall ext_00647EE0(void* self);
-#include <cstdint>
 
 // [0x005C3640] sub_005C3640 (5 bytes)
 // @name VirtualSlot27Thunk
@@ -183,11 +184,8 @@ void sub_005CF910() {
 namespace lift_005C3170 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_005B72E0(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005C3170(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x164);
@@ -195,18 +193,14 @@ void fn_005C3170(void* self) {
         ext_005B72E0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_005C3170
 
 // [0x005CE910] sub_005CE910 (16 bytes)
 namespace lift_005CE910 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_00648120(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005CE910(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0xAC);
@@ -214,18 +208,14 @@ void fn_005CE910(void* self) {
         ext_00648120(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_005CE910
 
 // [0x005CE920] sub_005CE920 (16 bytes)
 namespace lift_005CE920 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_00648150(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_005CE920(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0xAC);
@@ -233,20 +223,16 @@ void fn_005CE920(void* self) {
         ext_00648150(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_005CE920
 
 // [0x005C30F0] sub_005C30F0 (18 bytes)
 namespace lift_005C30F0 {
 // @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
-namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_005B72C0(void* self, DWORD stackArg);
 
-// @name forwardToChildAt154
-// @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005C30F0(void* self, DWORD stackArg) {
     const DWORD child =
@@ -255,20 +241,16 @@ void fn_005C30F0(void* self, DWORD stackArg) {
         ext_005B72C0(reinterpret_cast<void*>(static_cast<uintptr_t>(child)), stackArg);
     }
 }
-} // namespace lift_00433290
 } // namespace lift_005C30F0
 
 // [0x005CE8F0] sub_005CE8F0 (18 bytes)
 namespace lift_005CE8F0 {
 // @name forwardToChildAt154
 // @summary Auto-lifted identical-shape clone of 0x00433290 (Unknown::forwardToChildAt154).
-namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
 extern void ext_006483A0(void* self, DWORD stackArg);
 
-// @name forwardToChildAt154
-// @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
 // @field Unknown +0x154 DWORD child
 void fn_005CE8F0(void* self, DWORD stackArg) {
     const DWORD child =
@@ -277,19 +259,15 @@ void fn_005CE8F0(void* self, DWORD stackArg) {
         ext_006483A0(reinterpret_cast<void*>(static_cast<uintptr_t>(child)), stackArg);
     }
 }
-} // namespace lift_00433290
 } // namespace lift_005CE8F0
 
 // [0x005C3070] sub_005C3070 (18 bytes)
 namespace lift_005C3070 {
 // @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
-namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
 extern void ext_005B7260(void* self);
 
-// @name forwardIfChild
-// @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005C3070(void* self, DWORD stackArg0, DWORD stackArg1) {
     (void)stackArg0;
@@ -300,19 +278,15 @@ extern void fn_005C3070(void* self, DWORD stackArg0, DWORD stackArg1) {
         return;
     }
 }
-} // namespace lift_005B7260
 } // namespace lift_005C3070
 
 // [0x005C30D0] sub_005C30D0 (18 bytes)
 namespace lift_005C30D0 {
 // @name forwardIfChild
 // @summary Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).
-namespace lift_005B7260 {
 // Known callee 0x005CE970: sub_005CE970 (Member forwarding thunk: loads subobject pointer at +0xAC and tail-calls sub_00647CE0.)
 extern void ext_005B72A0(void* self);
 
-// @name forwardIfChild
-// @summary Forwards the call to ext_005CE970 when the pointer at +0x158 is non-null; otherwise returns, popping 8 bytes of stack arguments.
 // @field Unknown +0x158 void* field_0x158
 extern void fn_005C30D0(void* self, DWORD stackArg0, DWORD stackArg1) {
     (void)stackArg0;
@@ -323,7 +297,6 @@ extern void fn_005C30D0(void* self, DWORD stackArg0, DWORD stackArg1) {
         return;
     }
 }
-} // namespace lift_005B7260
 } // namespace lift_005C30D0
 
 // [0x005C3110] sub_005C3110 (19 bytes)
@@ -419,18 +392,14 @@ uint32_t fn_005C3150(void* self) {
 namespace lift_005CFCC0 {
 // @name GetRecordByIndex
 // @summary Auto-lifted identical-shape clone of 0x004CE810 (Unknown::GetRecordByIndex).
-namespace lift_004CE810 {
 // Table of 28-byte records at 0x00AE5290.
 extern uint8_t mem_00B45854[];
 
-// @name GetRecordByIndex
-// @summary Returns the address of record `index` in the 28-byte-stride table at 0x00AE5290 (stdcall, ret 4).
 // (no @class / @field: the function touches no struct fields)
 void* __stdcall fn_005CFCC0(uint32_t index) {
     // ecx = 8*eax - eax = 7*index; eax = 4*ecx + 0xAE5290 = 28*index + 0xAE5290
     return mem_00B45854 + static_cast<size_t>(index) * 28u;
 }
-} // namespace lift_004CE810
 } // namespace lift_005CFCC0
 
 // [0x005C3C00] sub_005C3C00 (25 bytes)

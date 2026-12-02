@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_5E0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_5E0000.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -28,10 +28,7 @@ uint32_t fn_005E1360(void* self) {
 namespace lift_005E1350 {
 // @name PoseTool::vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x00545610 (PoseTool::vfunc_14).
-namespace lift_00545610 {
-// @name PoseTool::vfunc_14
 // @class PoseTool
-// @summary Forwards the call to the virtual method at vtable slot 14 (offset 0x38) of the object stored at this+0xA0, passing that object as `this`, and returns its result.
 // @field PoseTool +0xA0 void* field_0xa0
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
@@ -42,7 +39,6 @@ uintptr_t fn_005E1350(void* self) {
     lift_vfn_t fn = reinterpret_cast<lift_vfn_t>(lift_field<void*>(vtable, 0xD4));
     return fn(target);
 }
-} // namespace lift_00545610
 } // namespace lift_005E1350
 
 // [0x005E12D0] sub_005E12D0 (18 bytes)
@@ -177,9 +173,6 @@ void fn_005E1330(void* self) {
 namespace lift_005E0B00 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_005E0B00(void* arg) {
@@ -191,16 +184,12 @@ void* fn_005E0B00(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_005E0B00
 
 // [0x005E0AE0] sub_005E0AE0 (28 bytes)
 namespace lift_005E0AE0 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -216,7 +205,6 @@ void* fn_005E0AE0(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x51) == 0);
     return eax;
 }
-} // namespace lift_005AC820
 } // namespace lift_005E0AE0
 
 // [0x005E2C70] sub_005E2C70 (29 bytes)

@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/classes/Acclaim2MotionIO.cpp
+// Translated C++20 unit: src/translated/classes/Acclaim2MotionIO.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 // Virtual dispatch helper: calls vtable slot `Slot` of `obj`, passing obj as the implicit this.
 template <typename R, std::size_t Slot, typename... A>
 inline R lift_vcall(void* obj, A... args) {
@@ -25,7 +27,6 @@ bool fn_0055BBF0(void* self) {
     void* sub = lift_field<void*>(self, 0x584);
     return lift_vcall<bool, 48>(sub); // vtable +0xC0 (tail call)
 }
-#include <cstdint>
 
 // [0x00582B60] Acclaim2MotionIO::vfunc_3 (38 bytes)
 // @name Acclaim2MotionIO::vfunc_3
@@ -338,7 +339,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
     void* progress = lift_field<void*>(self, 0x424);
     if (progress != nullptr) {
         MsvcString28 s;
-        mem_00924FE4(&s, reinterpret_cast<const char*>(0x0095A0FC));
+        mem_00924FE4(&s, "Opening AMC file...");
         void* p = lift_field<void*>(self, 0x424);
         void** vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[3])(p, &s);
@@ -358,7 +359,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
         vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtbl[2])(p, 0, total);
 
-        mem_00924FE4(&s, reinterpret_cast<const char*>(0x0095A0E0));
+        mem_00924FE4(&s, "Importing AMC animation...");
         p = lift_field<void*>(self, 0x424);
         vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[3])(p, &s);
@@ -522,7 +523,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
                     }
                     if (valCount < pairCount) {
                         MsvcString28 errStr;
-                        mem_00924FE4(&errStr, reinterpret_cast<const char*>(0x0095A0CC));
+                        mem_00924FE4(&errStr, "Error during import");
                         const char* errCStr = mem_00924FF0(&errStr);
                         TempException exc;
                         mem_00925130(&exc, &errCStr);
@@ -545,13 +546,13 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
                                 mem_00924FE0(&upperStr, v_it + 4);
                                 ext_00664ED0(&upperStr);
                                 uint32_t dof = *reinterpret_cast<uint32_t*>(p_it);
-                                if ((mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x0095919C)) && dof == 0) ||
-                                    (mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x00959198)) && dof == 1) ||
-                                    (mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x00959194)) && dof == 2) ||
-                                    (mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x00959190)) && dof == 3) ||
-                                    (mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x0095918C)) && dof == 4) ||
-                                    (mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x00959188)) && dof == 5) ||
-                                    (mem_00924FC0(&upperStr, reinterpret_cast<const char*>(0x0092F1B8)) && dof == 6)) {
+                                if ((mem_00924FC0(&upperStr, "RX") && dof == 0) ||
+                                    (mem_00924FC0(&upperStr, "RY") && dof == 1) ||
+                                    (mem_00924FC0(&upperStr, "RZ") && dof == 2) ||
+                                    (mem_00924FC0(&upperStr, "TX") && dof == 3) ||
+                                    (mem_00924FC0(&upperStr, "TY") && dof == 4) ||
+                                    (mem_00924FC0(&upperStr, "TZ") && dof == 5) ||
+                                    (mem_00924FC0(&upperStr, "L") && dof == 6)) {
                                     const char* s = mem_00924FF0(v_it + 0x20);
                                     *reinterpret_cast<float*>(p_it + 4) = static_cast<float>(mem_009251F0(s));
                                 }
@@ -677,7 +678,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
     uint8_t* self = static_cast<uint8_t*>(this_ptr);
 
     if (!ext_00553760(self)) {
-        void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x0095978C));
+        void* os = ext_00435D00(mem_00924FA0, "No Buffered animation to export... ");
         using OstreamManipFn = void* (__thiscall*)(void*, void*);
         reinterpret_cast<OstreamManipFn>(mem_00924E98)(os, mem_00924E90);
         return;
@@ -727,8 +728,8 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         reinterpret_cast<StrClear>(mem_00924EA8)(f470);
         uint8_t tmp1[28];
         uint8_t tmp2[28];
-        void* s1 = reinterpret_cast<StrAddCStrStr>(mem_00924FCC)(tmp1, reinterpret_cast<const char*>(0x0095A130), self + 0x8);
-        void* s2 = reinterpret_cast<StrAddStrCStr>(mem_00924ECC)(tmp2, s1, reinterpret_cast<const char*>(0x00941F08));
+        void* s1 = reinterpret_cast<StrAddCStrStr>(mem_00924FCC)(tmp1, "\n    ", self + 0x8);
+        void* s2 = reinterpret_cast<StrAddStrCStr>(mem_00924ECC)(tmp2, s1, "\n");
         reinterpret_cast<StrAssignStr>(mem_00924FDC)(f470, s2);
         reinterpret_cast<StrDtor>(mem_00924FF4)(tmp2);
         reinterpret_cast<StrDtor>(mem_00924FF4)(tmp1);
@@ -791,7 +792,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
                 using GetNameFn = void* (__thiscall*)(void*);
                 void* name_str = (*reinterpret_cast<GetNameFn**>(sub))[0x24 / 4](sub);
                 ext_0040ECB0(pfs + 0x2C, name_str);
-                reinterpret_cast<StrAssignCStr>(mem_00924FD4)(pfs + 0x0C, reinterpret_cast<const char*>(0x009590F4));
+                reinterpret_cast<StrAssignCStr>(mem_00924FD4)(pfs + 0x0C, "xyz");
                 ext_0057FEC0(self + 0x510, pfs);
             }
 
@@ -803,7 +804,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
     void* p424 = lift_field<void*>(self, 0x424);
     if (p424 != nullptr) {
         uint8_t s[28];
-        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(s, reinterpret_cast<const char*>(0x0095A114));
+        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(s, "Exporting AMC animation...");
         using VfuncC = void (__thiscall*)(void*, void*);
         (*reinterpret_cast<VfuncC**>(p424))[0xC / 4](p424, s);
         reinterpret_cast<StrDtor>(mem_00924FF4)(s);

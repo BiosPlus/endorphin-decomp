@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_770000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_770000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void __fastcall ext_00771C10(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" void ext_006B9D70(void);
@@ -7,7 +9,6 @@ extern "C" void __fastcall ext_007720F0(void* self);
 extern "C" void __fastcall ext_00774B30(void* self);
 extern "C" void __fastcall ext_0077FA20(void* self);
 extern "C" int mem_00996D48;
-#include <cstdint>
 
 // [0x00771BF0] sub_00771BF0 (30 bytes)
 // @name Export3DS::scalarDeletingDestructor
@@ -106,9 +107,6 @@ double fn_0077FAE0(void* self, int32_t index) {
 namespace lift_00774EC0 {
 // @name ForwardArgsToVirtualSlot8
 // @summary Auto-lifted identical-shape clone of 0x0072DC60 (Unknown::ForwardArgsToVirtualSlot8).
-namespace lift_0072DC60 {
-// @name ForwardArgsToVirtualSlot8
-// @summary Calls virtual slot 0x20 (index 8) with (this, arg1, arg2, 0) and returns its result; callee pops its three stack args.
 // @field Unknown +0x00 void* vtable
 
 // Thiscall virtual slot: this in ecx, three stack arguments (callee pops them via ret 0x0C).
@@ -119,7 +117,6 @@ DWORD __thiscall fn_00774EC0(void* self, DWORD arg1, DWORD arg2) {
     VirtualSlot8Fn slot = lift_field<VirtualSlot8Fn>(vtable, 0x24);
     return slot(self, arg1, arg2, 0);
 }
-} // namespace lift_0072DC60
 } // namespace lift_00774EC0
 
 // [0x0077F9E0]

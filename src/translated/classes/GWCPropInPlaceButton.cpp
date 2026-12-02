@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropInPlaceButton.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropInPlaceButton.cpp
 #include "lift_compat.h"
 
 // [0x006B5D60] GWCPropInPlaceButton::vfunc_66 (311 bytes)

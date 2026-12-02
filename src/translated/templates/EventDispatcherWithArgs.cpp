@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/EventDispatcherWithArgs.cpp
+// Translated C++20 unit: src/translated/templates/EventDispatcherWithArgs.cpp
 #include "lift_compat.h"
 
 // [0x00466C20] EventDispatcherWithArgs<FrameBufferIterator, FrameBufferPlaybackEventListener, &[thunk]: __thiscall FrameBufferTickEventListener::`vcall'{0, {flat}}>::vfunc_2 (10 bytes)

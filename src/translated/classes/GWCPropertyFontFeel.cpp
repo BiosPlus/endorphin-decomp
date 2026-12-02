@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyFontFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyFontFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B20F0] GWCPropertyFontFeel::vfunc_5 (312 bytes)
@@ -15,10 +15,8 @@ extern void* mem_00925694;
 extern DWORD mem_00B5D20C;
 extern const char mem_0092F680[];
 
-namespace lift_006B20F0 {
 using SendMessageAFn = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
 using VirtualMethod7 = void (*)(void*, DWORD, const char*, DWORD, DWORD*, void*, DWORD, DWORD);
-} // namespace lift_006B20F0
 
 // @name GWCPropertyFontFeel::vfunc_5
 // @class GWCPropertyFontFeel

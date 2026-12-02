@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RelationshipHinge.cpp
+// Translated C++20 unit: src/translated/classes/RelationshipHinge.cpp
 #include "lift_compat.h"
 
 // [0x006588F0] RelationshipHinge::vfunc_9 (31 bytes)
@@ -64,15 +64,11 @@ namespace lift_00658910 {
 // @class RelationshipHinge
 // @summary Auto-lifted identical-shape clone of 0x006588F0 (RelationshipHinge::vfunc_9).
 // @field RelationshipHinge +0x64 uint32_t field_0x64
-namespace lift_006588F0 {
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
 extern uint32_t ext_007D8700(uint32_t arg0);
 // Known callee 0x007C9340: copyVec3FromIndexedElement (Copies three floats at +0x10 of the idx-th 32-byte element of base into out[0..2].)
 extern void ext_007C9310(const void* base, UINT idx, FLOAT* out);
 
-// @name RelationshipHinge::vfunc_9
-// @class RelationshipHinge
-// @summary Copies the vec3 at +0x10 of element 0 of the buffer pointed to by this+0x64 into out.
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_00658910(void* self, FLOAT* out) {
     // Original code passes this->field_0x64 through sub_007D8700 (identity on its first argument),
@@ -80,7 +76,6 @@ void fn_00658910(void* self, FLOAT* out) {
     const uint32_t base = ext_007D8700(lift_field<uint32_t>(self, 0x64));
     ext_007C9310(reinterpret_cast<const void*>(static_cast<uintptr_t>(base)), 0, out);
 }
-} // namespace lift_006588F0
 } // namespace lift_00658910
 
 // [0x00658B30]
@@ -332,7 +327,7 @@ bool __thiscall RelationshipHinge_vfunc_54(void* this_ptr) {
     }
 
     void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
-    ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x00984794));
+    ext_00435D00(cout_ptr, "hinge error: ");
 
     float diff = (lim1 > val) ? (lim1 - val) : (val - lim2);
 
@@ -340,7 +335,7 @@ bool __thiscall RelationshipHinge_vfunc_54(void* this_ptr) {
     void* os_out = reinterpret_cast<OstreamPutFloat>(static_cast<uintptr_t>(mem_00925010))(
         reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)), diff);
 
-    ext_00435D00(os_out, reinterpret_cast<const char*>(0x0092F67C));
+    ext_00435D00(os_out, "\t");
     return false;
 }
 } // namespace lift_00659470
@@ -435,7 +430,6 @@ namespace lift_00658C10 {
 // @field RelationshipHinge +0x64 void* field_0x64
 
 
-namespace lift_00658C10 {
 
 extern void* __cdecl ext_007D8700(void* arg0);
 extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1);
@@ -467,5 +461,4 @@ void __thiscall fn_00658C10(void* self, void* arg0) {
     ext_0067E7B0(arg0, eps);
 }
 
-} // namespace lift_00658C10
 } // namespace lift_00658C10

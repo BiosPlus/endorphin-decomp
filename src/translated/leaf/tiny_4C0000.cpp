@@ -1,8 +1,9 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_4C0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_4C0000.cpp
 #include "lift_compat.h"
-extern "C" uintptr_t mem_00924FDC;
 #include <cstdint>
 #include <cstring>
+
+extern "C" uintptr_t mem_00924FDC;
 
 // [0x004C0EA0] sub_004C0EA0 (8 bytes)
 // @name vcallSlot_0x170
@@ -82,11 +83,8 @@ void fn_004C0340() {
 namespace lift_004CCAF0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_004CC720(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_004CCAF0(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x180);
@@ -94,18 +92,14 @@ void fn_004CCAF0(void* self) {
         ext_004CC720(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_004CCAF0
 
 // [0x004CCB00] sub_004CCB00 (16 bytes)
 namespace lift_004CCB00 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_004CC9E0(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_004CCB00(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x180);
@@ -113,7 +107,6 @@ void fn_004CCB00(void* self) {
         ext_004CC9E0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_004CCB00
 
 // [0x004CB3E0]
@@ -184,10 +177,7 @@ void __thiscall fn_004CA570(void* self, DWORD value) {
 namespace lift_004C4DC0 {
 // @name GWCCategoryWithButtonsItem::vfunc_11
 // @summary Auto-lifted identical-shape clone of 0x006B0480 (GWCCategoryWithButtonsItem::vfunc_11).
-namespace lift_006B0480 {
-// @name GWCCategoryWithButtonsItem::vfunc_11
 // @class GWCCategoryWithButtonsItem
-// @summary Tail-dispatch thunk: loads this->vtable[+0x28] and returns that slot's code address (asm jmp target).
 // @field GWCCategoryWithButtonsItem +0x00 void* vtable
 void* fn_004C4DC0(void* self) {
     // mov eax, [ecx]        ; eax = this->vtable
@@ -196,17 +186,13 @@ void* fn_004C4DC0(void* self) {
     // jmp eax               ; tail-jump to slot target (caller receives the target address)
     return lift_field<void*>(vtbl, 0x114);
 }
-} // namespace lift_006B0480
 } // namespace lift_004C4DC0
 
 // [0x004CA300] sub_004CA300 (10 bytes)
 namespace lift_004CA300 {
 // @name GWCCategoryWithButtonsItem::vfunc_11
 // @summary Auto-lifted identical-shape clone of 0x006B0480 (GWCCategoryWithButtonsItem::vfunc_11).
-namespace lift_006B0480 {
-// @name GWCCategoryWithButtonsItem::vfunc_11
 // @class GWCCategoryWithButtonsItem
-// @summary Tail-dispatch thunk: loads this->vtable[+0x28] and returns that slot's code address (asm jmp target).
 // @field GWCCategoryWithButtonsItem +0x00 void* vtable
 void* fn_004CA300(void* self) {
     // mov eax, [ecx]        ; eax = this->vtable
@@ -215,5 +201,4 @@ void* fn_004CA300(void* self) {
     // jmp eax               ; tail-jump to slot target (caller receives the target address)
     return lift_field<void*>(vtbl, 0x140);
 }
-} // namespace lift_006B0480
 } // namespace lift_004CA300

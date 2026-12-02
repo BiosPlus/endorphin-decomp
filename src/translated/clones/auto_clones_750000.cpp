@@ -1,10 +1,9 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_750000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_750000.cpp
 #include "lift_compat.h"
-#include <string>
 #include <cstdint>
 #include <cstring>
+#include <string>
 
-#include <cstring>
 namespace lift_00755270 {
 extern DWORD mem_00925284; // holds address of the MSVCR80 _HUGE double
 extern DWORD mem_00B60460;
@@ -50,7 +49,6 @@ void fn_007558C0(uint32_t arg) {
 namespace lift_007551E0 {
 // @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
-namespace lift_0072D210 {
 extern uint32_t mem_00925284;
 extern uint32_t mem_00B60430;
 extern uint32_t mem_00B60434;
@@ -75,8 +73,6 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_007551E0(void)
 {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
@@ -106,7 +102,6 @@ void __cdecl fn_007551E0(void)
     (void)&mem_00B602F8;
     (void)&mem_00B602FC;
 }
-} // namespace lift_0072D210
 } // namespace lift_007551E0
 
 // [0x007554F0]
@@ -149,7 +144,6 @@ void* fn_007554F0(void* self, DWORD arg1, DWORD arg2) {
 namespace lift_00755310 {
 // @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
-namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
 extern uint32_t mem_00925284;
 
@@ -187,8 +181,6 @@ extern uint32_t mem_00B60514;
 extern uint32_t mem_00B60518;
 extern uint32_t mem_00B6051C;
 
-// @name FillGlobalBlockFromPointedQword
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 and writes it into each of the 16 consecutive 8-byte slots starting at mem_00B5EF50.
 void fn_00755310(void) {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
 
@@ -210,7 +202,6 @@ void fn_00755310(void) {
     mem_00B60510 = src[0]; mem_00B60514 = src[1];
     mem_00B60518 = src[0]; mem_00B6051C = src[1];
 }
-} // namespace lift_0070F8B0
 } // namespace lift_00755310
 
 // [0x00759D40] sub_00759D40 (384 bytes)

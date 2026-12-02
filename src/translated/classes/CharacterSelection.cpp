@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CharacterSelection.cpp
+// Translated C++20 unit: src/translated/classes/CharacterSelection.cpp
 #include "lift_compat.h"
 
 // [0x004EC9B0] CharacterSelection::vfunc_0_off_18 (124 bytes)

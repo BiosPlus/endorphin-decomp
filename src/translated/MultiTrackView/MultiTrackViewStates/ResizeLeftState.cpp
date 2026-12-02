@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/ResizeLeftState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ResizeLeftState.cpp
 #include "lift_compat.h"
+
 // Known callee 0x0043C900: sub_0043C900 (21B). Takes owner in ECX plus one stack argument.
 extern "C" void ext_0043C900(void* self, int arg);
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372).

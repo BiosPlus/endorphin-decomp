@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_430000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_430000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" const unsigned int mem_0092FF5C;
 extern "C" int mem_0093209C;
 extern "C" void __fastcall ext_00426130(void* self);
@@ -8,14 +10,13 @@ extern "C" void __fastcall ext_00433320(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_00430F9E
+// @name epiloguePopEsiRet
 // @summary Discards the caller's pushed stack slot and clobbers the saved esi register, then returns; a 2-byte "pop esi / ret" tail.
 // The machine code is `pop esi; ret`: it reads the top stack word into esi, removes it from the stack, and returns.
 // Portable C++ has no equivalent of the esi register or the stack pop, so the observable effect is expressed as a no-op.
 void fn_00430F9E() {
 }
 extern "C" void __fastcall ext_0041C730(void* self);
-#include <cstdint>
 
 // [0x0043CB70] sub_0043CB70 (4 bytes)
 // @name callVtableSlot0
@@ -192,12 +193,6 @@ void* fn_0043B3E0(void* self, const void* src) {
 namespace lift_0043CB50 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x00476B80 (sub_00476B80).
-namespace lift_00476B80 {
-// @name walkLinkUntilFlagSet
-// @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -213,8 +208,6 @@ void* fn_0043CB50(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x15) == 0);
     return eax;
 }
-} // namespace lift_005AC820
-} // namespace lift_00476B80
 } // namespace lift_0043CB50
 
 // [0x0043C900] sub_0043C900 (21 bytes)

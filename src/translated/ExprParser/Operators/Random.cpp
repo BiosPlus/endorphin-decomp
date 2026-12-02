@@ -1,6 +1,7 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Random.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Random.cpp
 #include "lift_compat.h"
 #include <cmath>
+
 // Helper calls made by the original code.
 extern "C" void* __thiscall ext_006955D0(void* self);
 extern "C" int32_t __thiscall ext_00508680(void* self, double x);

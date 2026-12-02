@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/MetaBodySensorData.cpp
+// Translated C++20 unit: src/translated/NMData/MetaBodySensorData.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_006105E0(void* a, void* b, uint32_t c);
 
 // [0x00610780] NMData::MetaBodySensorData::vfunc_8 (37 bytes)

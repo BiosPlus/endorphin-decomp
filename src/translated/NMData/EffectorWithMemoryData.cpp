@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/EffectorWithMemoryData.cpp
+// Translated C++20 unit: src/translated/NMData/EffectorWithMemoryData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
+
 // Imported MSVCP80 std::string helpers (MSVC mangled names in the original binary).
 // Declared with opaque 32-bit string-object pointers; layout is MSVC std::string (SSO, 0x18 bytes).
 extern "C" void* __thiscall ext_string_ctor_cstr(void* self, const char* s);
@@ -9,8 +12,6 @@ extern "C" void __thiscall ext_string_dtor(void* self);
 // Read-only C string literals in .rdata.
 extern "C" const char mem_00972218[];
 extern "C" const char mem_0093BF0C[];
-#include <string>
-#include <cstdint>
 
 // [0x0060C2C0] NMData::EffectorWithMemoryData::vfunc_20 (157 bytes)
 namespace lift_0060C2C0 {
@@ -204,7 +205,7 @@ void* __thiscall fn_0060BF00(void* self, void* arg1) {
     void* edi = ext_0060BCF0(self, arg1);
 
     void* tmp = ext_00640110(edi, mem_00A9FA6C);
-    ext_00427550(&tmp, reinterpret_cast<const char*>(0x009719D8));
+    ext_00427550(&tmp, "WithMemory");
 
     void* node_60 = ext_00640390(edi, mem_00A9F0BC, 0);
     ext_00640AA0(node_60, lift_field<uint32_t>(self, 0x60));

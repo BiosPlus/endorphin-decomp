@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CImageButton.cpp
+// Translated C++20 unit: src/translated/classes/CImageButton.cpp
 #include "lift_compat.h"
 
 // [0x00422BC0] CImageButton::vfunc_69 (49 bytes)

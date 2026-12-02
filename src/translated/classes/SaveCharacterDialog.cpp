@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SaveCharacterDialog.cpp
+// Translated C++20 unit: src/translated/classes/SaveCharacterDialog.cpp
 #include "lift_compat.h"
 
 // [0x0040E100] SaveCharacterDialog::vfunc_84 (56 bytes)

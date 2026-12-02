@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMCamera/Perspective.cpp
+// Translated C++20 unit: src/translated/NMCamera/Perspective.cpp
 #include "lift_compat.h"
+
 // Callee 0x006A6DE0: takes the x87 top-of-stack value as a double and returns a
 // 32-bit integer in eax (round/convert helper; callers pre-add the half offset).
 extern "C" int32_t ext_006A6DE0(double rounded);

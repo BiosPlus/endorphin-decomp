@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/CameraData.cpp
+// Translated C++20 unit: src/translated/NMData/CameraData.cpp
 #include "lift_compat.h"
-#include <string>
 #include <new>
+#include <string>
+
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_005DCDA0(void* self, void* owner);
 // Callee 0x005CFD60: classifies the argument; called with the object as thiscall `this` (ecx) and the argument on the stack.

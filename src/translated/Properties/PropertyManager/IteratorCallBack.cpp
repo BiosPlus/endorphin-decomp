@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropertyManager/IteratorCallBack.cpp
+// Translated C++20 unit: src/translated/Properties/PropertyManager/IteratorCallBack.cpp
 #include "lift_compat.h"
 
 // [0x00677870] Properties::PropertyManager::IteratorCallBack::vfunc_0 (134 bytes)

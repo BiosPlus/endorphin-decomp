@@ -1,20 +1,12 @@
-// Lifted C++ translation unit: lifted/NMData/EvolveEngineData.cpp
+// Translated C++20 unit: src/translated/NMData/EvolveEngineData.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-extern "C" const char* mem_00A9EEA0;
-extern "C" void ext_004FD870(void* self);
-extern "C" void ext_0050E990(void* self);
-
-extern "C" void ext_0050E990(void* self);
-// @name NMData::EvolveEngineData::vfunc_6
-// @class NMData::EvolveEngineData
-// @summary Constructs a std::string in the caller-supplied buffer from the literal pointer in mem_00A9EEA0.
-void fn_004BED30(void* self) {
-    new (self) std::string(mem_00A9EEA0);
-}
 #include <cstdint>
 #include <iostream>
+#include <new>
+#include <string>
+
+extern "C" void ext_004FD870(void* self);
+extern "C" void ext_0050E990(void* self);
 
 // [0x004FDA70] NMData::EvolveEngineData::vfunc_7 (21 bytes)
 // @name NMData::EvolveEngineData::vfunc_7

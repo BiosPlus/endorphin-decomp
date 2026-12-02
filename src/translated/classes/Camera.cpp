@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Camera.cpp
+// Translated C++20 unit: src/translated/classes/Camera.cpp
 #include "lift_compat.h"
 #include <cmath>
 #include <cstdint>

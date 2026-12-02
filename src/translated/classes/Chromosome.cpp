@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Chromosome.cpp
+// Translated C++20 unit: src/translated/classes/Chromosome.cpp
 #include "lift_compat.h"
 
 // [0x005141D0] Chromosome::vfunc_13 (189 bytes)

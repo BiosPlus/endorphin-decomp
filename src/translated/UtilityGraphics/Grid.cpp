@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/Grid.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/Grid.cpp
 #include "lift_compat.h"
 
 // [0x00538FC0]

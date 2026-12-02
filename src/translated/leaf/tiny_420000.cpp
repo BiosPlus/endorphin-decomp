@@ -1,5 +1,9 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_420000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_420000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <new>
+#include <string>
+
 extern "C" int mem_0092E4B8;
 extern "C" int mem_0092EA38;
 extern "C" int mem_0092ECB8;
@@ -8,22 +12,18 @@ extern "C" int mem_0092E8F4;
 extern "C" void __fastcall ext_006A5DFA(void* self);
 
 extern "C" void __fastcall ext_006A5DFA(void* self);
-// @name sub_00421AB0
+// @name thunk_MFC80_ord_3641
 // @summary Returns the address of the global constant mem_0092E4B8 (initialised to 0x006A5FCE).
 extern "C" int* fn_00421AB0() {
     return &mem_0092E4B8;
 }
 extern "C" void __fastcall ext_00584A10(void* self);
-#include <new>
-#include <string>
 
-#include <string>
-// @name sub_00422C60
+// @name getStringConstantAj2
 // @summary Returns the address of the global constant mem_0092EA38 (string "$aj").
 extern "C" int* fn_00422C60() {
     return &mem_0092EA38;
 }
-#include <cstdint>
 
 // [0x00425D80] sub_00425D80 (6 bytes)
 // @name getConstantPtr0092ECB8
@@ -73,11 +73,8 @@ void fn_00422CE0(void* self, DWORD value) {
 namespace lift_0042FC20 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_0044B5E0(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0042FC20(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x100);
@@ -85,18 +82,14 @@ void fn_0042FC20(void* self) {
         ext_0044B5E0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_0042FC20
 
 // [0x0042FEC0] sub_0042FEC0 (16 bytes)
 namespace lift_0042FEC0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_0044B6B0(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0042FEC0(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x100);
@@ -104,7 +97,6 @@ void fn_0042FEC0(void* self) {
         ext_0044B6B0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_0042FEC0
 
 // [0x0042FAA0] sub_0042FAA0 (17 bytes)
@@ -122,9 +114,6 @@ void fn_0042FAA0(void* self) {
 namespace lift_00420590 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_00420590(void* arg) {
@@ -136,7 +125,6 @@ void* fn_00420590(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_00420590
 
 // [0x00422E00]
@@ -184,12 +172,6 @@ uint32_t __thiscall fn_004275C0(void* self, uint32_t arg) {
 namespace lift_00427370 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x00476B80 (sub_00476B80).
-namespace lift_00476B80 {
-// @name walkLinkUntilFlagSet
-// @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -205,8 +187,6 @@ void* fn_00427370(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x59) == 0);
     return eax;
 }
-} // namespace lift_005AC820
-} // namespace lift_00476B80
 } // namespace lift_00427370
 
 // [0x00426960] sub_00426960 (18 bytes)

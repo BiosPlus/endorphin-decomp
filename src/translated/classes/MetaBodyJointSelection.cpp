@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MetaBodyJointSelection.cpp
+// Translated C++20 unit: src/translated/classes/MetaBodyJointSelection.cpp
 #include "lift_compat.h"
 
 // [0x004EC700] MetaBodyJointSelection::vfunc_0_off_18 (159 bytes)

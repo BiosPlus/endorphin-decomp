@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/Locator.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/Locator.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

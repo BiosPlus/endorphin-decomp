@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/SubComponentType.cpp
+// Translated C++20 unit: src/translated/ExprParser/SubComponentType.cpp
 #include "lift_compat.h"
+
 // Virtual slots used by this function (indices into the object's vtable):
 //   vt[0]  : returns an object pointer via eax; writes the out-slot as a hidden return.
 //   vt[2]  : returns a value via eax; takes one argument.

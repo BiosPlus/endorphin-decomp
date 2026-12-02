@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropInPlaceSpinbuttonEdit.cpp
+// Translated C++20 unit: src/translated/Properties/PropInPlaceSpinbuttonEdit.cpp
 #include "lift_compat.h"
 
 // [0x00448920]

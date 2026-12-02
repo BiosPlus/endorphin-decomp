@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/TimeRulerMarkerTrack.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/TimeRulerMarkerTrack.cpp
 #include "lift_compat.h"
 #include <cmath>
 #include <cstring>

@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_4E0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_4E0000.cpp
 #include "lift_compat.h"
+
 extern "C" int mem_0093F994;
 
 // [0x004EB9D0] sub_004EB9D0 (7 bytes)

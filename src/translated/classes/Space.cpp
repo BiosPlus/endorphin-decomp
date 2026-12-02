@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Space.cpp
+// Translated C++20 unit: src/translated/classes/Space.cpp
 #include "lift_compat.h"
 
 // [0x0065BC70] Space::vfunc_1 (210 bytes)

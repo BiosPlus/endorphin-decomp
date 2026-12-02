@@ -1,23 +1,18 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_720000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_720000.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <cstring>
 
-#include <cstring>
 namespace lift_0072B810 {
-// @name sub_0072B810
+// @name initCStringAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-namespace lift_007AE0F0 {
 extern void ext_0072B820(void);
 extern void ext_0072B830(void);
 
-// @name sub_007AE0F0
-// @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_0072B810(void) {
     ext_0072B820();
     ext_0072B830();
 }
-} // namespace lift_007AE0F0
 } // namespace lift_0072B810
 
 // [0x0072B3D0]
@@ -189,7 +184,6 @@ void* fn_0072B820() {
 namespace lift_0072B500 {
 // @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
-namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
 extern uint32_t mem_00925284;
 
@@ -227,8 +221,6 @@ extern uint32_t mem_00B601FC;
 extern uint32_t mem_00B60200;
 extern uint32_t mem_00B60204;
 
-// @name FillGlobalBlockFromPointedQword
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 and writes it into each of the 16 consecutive 8-byte slots starting at mem_00B5EF50.
 void fn_0072B500(void) {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
 
@@ -250,14 +242,12 @@ void fn_0072B500(void) {
     mem_00B601F8 = src[0]; mem_00B601FC = src[1];
     mem_00B60200 = src[0]; mem_00B60204 = src[1];
 }
-} // namespace lift_0070F8B0
 } // namespace lift_0072B500
 
 // [0x0072D340] sub_0072D340 (278 bytes)
 namespace lift_0072D340 {
 // @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
-namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
 extern uint32_t mem_00925284;
 
@@ -295,8 +285,6 @@ extern uint32_t mem_00B60394;
 extern uint32_t mem_00B60398;
 extern uint32_t mem_00B6039C;
 
-// @name FillGlobalBlockFromPointedQword
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 and writes it into each of the 16 consecutive 8-byte slots starting at mem_00B5EF50.
 void fn_0072D340(void) {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
 
@@ -318,7 +306,6 @@ void fn_0072D340(void) {
     mem_00B60390 = src[0]; mem_00B60394 = src[1];
     mem_00B60398 = src[0]; mem_00B6039C = src[1];
 }
-} // namespace lift_0070F8B0
 } // namespace lift_0072D340
 
 // [0x0072B850] sub_0072B850 (10 bytes)

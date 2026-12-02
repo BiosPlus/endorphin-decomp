@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CSubclassWnd.cpp
+// Translated C++20 unit: src/translated/classes/CSubclassWnd.cpp
 #include "lift_compat.h"
 
 // [0x00458F00] CSubclassWnd::vfunc_1 (216 bytes)

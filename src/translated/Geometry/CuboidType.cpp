@@ -1,8 +1,9 @@
-// Lifted C++ translation unit: lifted/Geometry/CuboidType.cpp
+// Translated C++20 unit: src/translated/Geometry/CuboidType.cpp
 #include "lift_compat.h"
+#include <cmath>
+
 extern "C" void ext_00647C30(void* self);
 extern "C" uint32_t __thiscall ext_006484C0(uint32_t self, uint32_t arg);
-#include <cmath>
 // @name Geometry::CuboidType::vfunc_16
 // @class Geometry::CuboidType
 // @summary Generates the 8 scaled cuboid corner vertices and appends them to a vector.

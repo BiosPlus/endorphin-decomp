@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Primitives/Hinge.cpp
+// Translated C++20 unit: src/translated/Primitives/Hinge.cpp
 #include "lift_compat.h"
+
 // glPushAttrib (OPENGL32, stdcall).
 extern "C" void (*mem_0092546C)(unsigned int mask);
 // glLineWidth (OPENGL32, stdcall).

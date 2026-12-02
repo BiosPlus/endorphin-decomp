@@ -1,22 +1,16 @@
-// Lifted C++ translation unit: lifted/Properties/GWCPropertiesControlDriver.cpp
+// Translated C++20 unit: src/translated/Properties/GWCPropertiesControlDriver.cpp
 #include "lift_compat.h"
 
 // [0x0041DED0] Properties::GWCPropertiesControlDriver::vfunc_5 (60 bytes)
 namespace lift_0041DED0 {
-extern void (*mem_00925134)();
-
 // @name Properties::GWCPropertiesControlDriver::vfunc_5
 // @class Properties::GWCPropertiesControlDriver
 // @summary Auto-lifted identical-shape clone of 0x0051BF10 (NMData::RealChannel::clear).
 // @field Properties::GWCPropertiesControlDriver +0x30 uint32_t begin
 // @field Properties::GWCPropertiesControlDriver +0x34 uint32_t end
-namespace lift_0051BF10 {
 extern uint32_t mem_00925134;
 void __thiscall ext_0048EF80(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
-// @name NMData::RealChannel::clear
-// @class NMData::RealChannel
-// @summary Clears the RealChannel data vector by erasing from begin to end.
 // @field NMData::RealChannel +0x30 uint32_t begin
 // @field NMData::RealChannel +0x34 uint32_t end
 void __thiscall fn_0041DED0(uint8_t* self) {
@@ -37,7 +31,6 @@ void __thiscall fn_0041DED0(uint8_t* self) {
     uint32_t local_iter[2] = {};
     ext_0048EF80(vec, local_iter, vec, begin_val, vec, end_val);
 }
-} // namespace lift_0051BF10
 } // namespace lift_0041DED0
 
 // [0x0041CA70] Properties::GWCPropertiesControlDriver::vfunc_8 (21 bytes)
@@ -198,7 +191,6 @@ void __thiscall fn_0041D3D0(void* self) {
 } // namespace lift_0041D3D0
 
 // [0x0041E5A0] Properties::GWCPropertiesControlDriver::vfunc_0
-namespace lift_0041E5A0 {
 namespace lift_0041E5A0 {
 
 extern void* (__cdecl* mem_009242F0)(void); // MFC80!ord_304 (CStringT ctor)
@@ -840,5 +832,4 @@ void* __thiscall fn_0041E5A0(void* self, void* prop, void* parent_arg, uint32_t 
     return ctrl;
 }
 
-} // namespace lift_0041E5A0
 } // namespace lift_0041E5A0

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/AdvXMLParser/InvalidRefException.cpp
+// Translated C++20 unit: src/translated/AdvXMLParser/InvalidRefException.cpp
 #include "lift_compat.h"
 
 // [0x0063EAD0]

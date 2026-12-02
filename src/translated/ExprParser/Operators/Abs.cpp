@@ -1,6 +1,7 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Abs.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Abs.cpp
 #include "lift_compat.h"
 #include <stdexcept>
+
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern "C" void ext_006A6DD2();
 extern "C" int mem_00925134;

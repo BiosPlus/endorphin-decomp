@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_660000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_660000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" void __fastcall ext_0065D570(void* self);
 extern "C" void __fastcall ext_0065D6C0(void* self);
 extern "C" void __fastcall ext_0065DD60(void* self);
@@ -13,8 +16,6 @@ extern "C" int mem_00987A04;
 extern "C" int32_t mem_00B59420;
 extern "C" void __fastcall ext_006667A0(void* self);
 extern "C" int mem_0092DF34;
-#include <cstdint>
-#include <cstring>
 
 // [0x00661A00] sub_00661A00 (8 bytes)
 // @name forwardMember_0x4
@@ -204,9 +205,6 @@ void fn_006616C0(void* self) {
 namespace lift_00666CC0 {
 // @name getByteAt09OfPtr12C
 // @summary Auto-lifted identical-shape clone of 0x0049ABC0 (Unknown::getByteAt09OfPtr12C).
-namespace lift_0049ABC0 {
-// @name getByteAt09OfPtr12C
-// @summary Returns byte +0x09 of the pointer stored at +0x12C, or 0 if that pointer is null.
 // @field Unknown +0x12C void* field_0x12C
 uint8_t fn_00666CC0(void* self) {
     void* ptr = lift_field<void*>(self, 0x94);
@@ -215,7 +213,6 @@ uint8_t fn_00666CC0(void* self) {
     }
     return lift_field<uint8_t>(ptr, 0x4);
 }
-} // namespace lift_0049ABC0
 } // namespace lift_00666CC0
 
 // [0x0066A310] sub_0066A310 (18 bytes)
@@ -239,14 +236,10 @@ void fn_0066A310(void* self) {
 namespace lift_0066B080 {
 // @name GetTableEntry28Address
 // @summary Auto-lifted identical-shape clone of 0x004D0B60 (GetTableEntry28Address).
-namespace lift_004D0B60 {
-// @name GetTableEntry28Address
-// @summary Returns the address of entry `index` in a 28-byte-stride table based at 0x00AE5C10 (0xAE5C10 + index * 28).
 void* fn_0066B080(uint32_t index) {
     constexpr uintptr_t kTableBase = 0xB599C0u;
     return reinterpret_cast<void*>(kTableBase + static_cast<uintptr_t>(index) * 28u);
 }
-} // namespace lift_004D0B60
 } // namespace lift_0066B080
 
 // [0x00661A40] sub_00661A40 (22 bytes)
@@ -316,9 +309,6 @@ void fn_006618A0(void* self, void* arg1) {
 namespace lift_00661950 {
 // @name forwardToInnerVfunc8 (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x006616F0 (Unknown::forwardToInnerVfunc8 (descriptive; owner class not identified)).
-namespace lift_006616F0 {
-// @name forwardToInnerVfunc8 (descriptive; owner class not identified)
-// @summary Forwards (this+4, arg) to vfunc slot 8 (vtable +0x20) of the object pointed to by the first member.
 // @field Unknown +0x00 void* field_0x00 (pointer to inner object whose vtable slot 8 is invoked)
 
 // Callee signature: (this, a, b) with the 32-bit thiscall convention flattened
@@ -336,7 +326,6 @@ uint32_t fn_00661950(void* thisPtr, void* arg) {
     // push arg; push (this + 4); call with this = inner
     return fn(inner, self + 4, arg);
 }
-} // namespace lift_006616F0
 } // namespace lift_00661950
 
 // [0x006657F0] sub_006657F0 (26 bytes)
@@ -454,9 +443,6 @@ void* fn_00666C90(void* self) {
 namespace lift_006616B0 {
 // @name forwardVtable0B4_viaFirstField
 // @summary Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).
-namespace lift_00493E00 {
-// @name forwardVtable0B4_viaFirstField
-// @summary Thunk: loads the object pointed to by self's first field, then tail-calls its vtable slot at +0xB4 with that object as this.
 // @field Unknown +0x00 void* field_0x00
 
 // Original: mov ecx,[ecx]; mov eax,[ecx]; mov edx,[eax+0xB4]; jmp edx
@@ -470,16 +456,12 @@ intptr_t fn_006616B0(void* self) {
         vtable[0x18 / sizeof(void*)]);                                 // mov edx,[eax+0xB4]
     return target(obj);                                                // jmp edx
 }
-} // namespace lift_00493E00
 } // namespace lift_006616B0
 
 // [0x00661880] sub_00661880 (9 bytes)
 namespace lift_00661880 {
 // @name forwardVtable0B4_viaFirstField
 // @summary Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).
-namespace lift_00493E00 {
-// @name forwardVtable0B4_viaFirstField
-// @summary Thunk: loads the object pointed to by self's first field, then tail-calls its vtable slot at +0xB4 with that object as this.
 // @field Unknown +0x00 void* field_0x00
 
 // Original: mov ecx,[ecx]; mov eax,[ecx]; mov edx,[eax+0xB4]; jmp edx
@@ -493,16 +475,12 @@ intptr_t fn_00661880(void* self) {
         vtable[0x10 / sizeof(void*)]);                                 // mov edx,[eax+0xB4]
     return target(obj);                                                // jmp edx
 }
-} // namespace lift_00493E00
 } // namespace lift_00661880
 
 // [0x00661A30] sub_00661A30 (10 bytes)
 namespace lift_00661A30 {
 // @name GetFieldF138ViaF8
 // @summary Auto-lifted identical-shape clone of 0x0046C110 (Unknown::GetFieldF138ViaF8).
-namespace lift_0046C110 {
-// @name GetFieldF138ViaF8
-// @summary Returns the float at +0x138 of the sub-object pointed to by self+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x138 float field_0x138
 float fn_00661A30(void* self) {
@@ -510,7 +488,6 @@ float fn_00661A30(void* self) {
     auto* sub = *reinterpret_cast<unsigned char**>(base + 0x4);
     return *reinterpret_cast<float*>(sub + 0x138);
 }
-} // namespace lift_0046C110
 } // namespace lift_00661A30
 
 // [0x006658B0]

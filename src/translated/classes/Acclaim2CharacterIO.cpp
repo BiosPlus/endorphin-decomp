@@ -1,7 +1,7 @@
-// Lifted C++ translation unit: lifted/classes/Acclaim2CharacterIO.cpp
+// Translated C++20 unit: src/translated/classes/Acclaim2CharacterIO.cpp
 #include "lift_compat.h"
-#include <string>
 #include <cstdint>
+#include <string>
 
 // [0x0056B8C0] Acclaim2CharacterIO::vfunc_48
 namespace lift_0056B8C0 {
@@ -111,7 +111,7 @@ int __thiscall fn_0056BD50(void* self, void* arg0) {
     reinterpret_cast<Vfn0>(sub_vt[0x84 / 4])(sub);
 
     uint8_t tmp_str[0x1c];
-    mem_00924FE4(tmp_str, reinterpret_cast<const char*>(0x009590c0));
+    mem_00924FE4(tmp_str, "all");
     sub_vt = *reinterpret_cast<void***>(sub);
     reinterpret_cast<Vfn1>(sub_vt[0x5c / 4])(sub, tmp_str);
     mem_00924FF4(tmp_str);
@@ -132,7 +132,7 @@ int __thiscall fn_0056BD50(void* self, void* arg0) {
             ext_0056BC30(self, sub, *it);
         }
     } else {
-        mem_00924FE4(tmp_str, reinterpret_cast<const char*>(0x009590c0));
+        mem_00924FE4(tmp_str, "all");
         sub_vt = *reinterpret_cast<void***>(sub);
         reinterpret_cast<Vfn1>(sub_vt[0x5c / 4])(sub, tmp_str);
         mem_00924FF4(tmp_str);

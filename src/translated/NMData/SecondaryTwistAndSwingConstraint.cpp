@@ -1,14 +1,15 @@
-// Lifted C++ translation unit: lifted/NMData/SecondaryTwistAndSwingConstraint.cpp
+// Translated C++20 unit: src/translated/NMData/SecondaryTwistAndSwingConstraint.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <cstring>
+#include <new>
+#include <string>
+
 extern "C" void ext_00661650(void* self);
 extern "C" void ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
-#include <string>
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_0061D750(void* self, void* owner);
 
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_0061D750(void* self, void* owner);
 // @summary Auto-lifted identical-shape clone of 0x0058F6B0 (NMData::AxisDefineSensorData::vfunc_14).
@@ -20,7 +21,6 @@ void* fn_00611830(void* self, void* arg1, uint32_t arg2) {
     }
     return arg1;
 }
-#include <cstdint>
 
 // [0x0061F990] sub_0061F990 (102 bytes)
 namespace lift_0061F990 {

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RangeDialog.cpp
+// Translated C++20 unit: src/translated/classes/RangeDialog.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

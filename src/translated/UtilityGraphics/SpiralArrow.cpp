@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/SpiralArrow.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/SpiralArrow.cpp
 #include "lift_compat.h"
 
 // [0x00539940]

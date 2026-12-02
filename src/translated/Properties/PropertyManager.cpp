@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropertyManager.cpp
+// Translated C++20 unit: src/translated/Properties/PropertyManager.cpp
 #include "lift_compat.h"
 
 // [0x00675D30] Properties::PropertyManager::vfunc_7 (37 bytes)

@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/AdvXMLParser/Document.cpp
+// Translated C++20 unit: src/translated/AdvXMLParser/Document.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
 
-#include <string>
 namespace lift_006408B0 {
 extern void ext_00640840(uint32_t arg);
 
@@ -20,12 +19,8 @@ namespace lift_0063E940 {
 // @name AdvXMLParser::Document::vfunc_3
 // @class AdvXMLParser::Document
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-namespace lift_0063E180 {
 extern uint32_t ext_004701E0(void* self, uint32_t arg);
 
-// @name AdvXMLParser::Text::vfunc_3
-// @class AdvXMLParser::Text
-// @summary Returns true when the argument equals 3; otherwise forwards the call (same args) to AnimatableTransform::vfunc_13_off_C.
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E940(void* self, uint32_t arg) {
     if (arg == 9) {
@@ -35,7 +30,6 @@ uint32_t fn_0063E940(void* self, uint32_t arg) {
     // which is a no-op, so the forwarded arguments are unchanged.
     return ext_004701E0(self, arg);
 }
-} // namespace lift_0063E180
 } // namespace lift_0063E940
 
 // [0x006410D0]
@@ -68,19 +62,19 @@ extern void __thiscall fn_006410D0(void* self, void* ctx) {
     };
 
     out[0x11] = 0;
-    append_cstr(get_str(), reinterpret_cast<const char*>(0x0097CD6C));
+    append_cstr(get_str(), "<?xml version=\"");
 
     out[0x11] = 0;
     append_str(get_str(), doc + 0x3C);
 
     out[0x11] = 0;
-    append_cstr(get_str(), reinterpret_cast<const char*>(0x0097CD5C));
+    append_cstr(get_str(), "\" encoding=\"");
 
     out[0x11] = 0;
     append_str(get_str(), doc + 0x58);
 
     out[0x11] = 0;
-    append_cstr(get_str(), reinterpret_cast<const char*>(0x0097CD58));
+    append_cstr(get_str(), "\"?>");
 
     ext_00640940(ctx);
     ext_00640EE0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
@@ -95,22 +89,17 @@ extern const std::string mem_00928B5D;
 // @class AdvXMLParser::Document
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field AdvXMLParser::Document +0x0 void** vptr
-namespace lift_005C3270 {
 // Static std::string object at VA 0x00B44944 (copy source).
 extern const std::string mem_00928B5D;
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
-// @name NMData::FluidObjectData::vfunc_62
-// @class NMData::FluidObjectData
-// @summary Copy-constructs a std::string from the static string at 0x00B44944 into the caller's sret buffer and returns that buffer.
 // @field NMData::FluidObjectData +0x00 void** vptr
 void* __thiscall fn_0065F5E0(void* self, void* out) {
     (void)self;
     mem_00924FE4(out, mem_00928B5D);
     return out;
 }
-} // namespace lift_005C3270
 } // namespace lift_0065F5E0
 
 // [0x0063F070]

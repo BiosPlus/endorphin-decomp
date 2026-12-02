@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ObjectNode.cpp
+// Translated C++20 unit: src/translated/classes/ObjectNode.cpp
 #include "lift_compat.h"
 #include <cstring>
 

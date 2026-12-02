@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CalibrationManager.cpp
+// Translated C++20 unit: src/translated/classes/CalibrationManager.cpp
 #include "lift_compat.h"
 
 // [0x0065F8E0]

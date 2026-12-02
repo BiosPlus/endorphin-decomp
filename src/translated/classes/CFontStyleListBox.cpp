@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CFontStyleListBox.cpp
+// Translated C++20 unit: src/translated/classes/CFontStyleListBox.cpp
 #include "lift_compat.h"
 
 // [0x006B9670]

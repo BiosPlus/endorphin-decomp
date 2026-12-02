@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/HasBufferedTMPtr.cpp
+// Translated C++20 unit: src/translated/classes/HasBufferedTMPtr.cpp
 #include "lift_compat.h"
 #include <cstring>
 

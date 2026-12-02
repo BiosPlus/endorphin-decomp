@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MeWorld.cpp
+// Translated C++20 unit: src/translated/classes/MeWorld.cpp
 #include "lift_compat.h"
 
 // [0x0065BFC0]

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Input.cpp
+// Translated C++20 unit: src/translated/classes/Input.cpp
 #include "lift_compat.h"
 #include <cstdlib>
 
@@ -46,14 +46,12 @@ extern const char* mem_00A9EF34;
 // MSVCR80 import slot holding the address of _invalid_parameter_noinfo.
 extern void* mem_00925134;
 
-namespace lift_005307A0 {
 // Calls vtable slot 3 (+0x0C) on obj with one stack argument (thiscall).
 inline void call_vfunc3(void* obj, void* arg) {
     void** vtbl = lift_field<void**>(obj, 0);
     using VFn = void(__thiscall*)(void* self, void* a);
     reinterpret_cast<VFn>(vtbl[3])(obj, arg);
 }
-} // namespace lift_005307A0
 
 // @name Input::vfunc_3
 // @class Input

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertySpinEditFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertySpinEditFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B2450] GWCPropertySpinEditFeel::vfunc_5 (314 bytes)
@@ -23,11 +23,9 @@ extern void* mem_00925694;
 // Global message id passed to SendMessageA.
 extern DWORD mem_00B5D20C;
 
-namespace lift_006B2450 {
 using SendMessageAFn = LRESULT(*)(HWND, UINT, WPARAM, LPARAM);
 // 7-stack-arg virtual method invoked through vtable slot 0x5C (index 23).
 using VirtualMethod7 = void(*)(void*, DWORD, DWORD, DWORD, DWORD*, DWORD, DWORD, DWORD);
-} // namespace lift_006B2450
 
 // @name GWCPropertySpinEditFeel::vfunc_5
 // @class GWCPropertySpinEditFeel

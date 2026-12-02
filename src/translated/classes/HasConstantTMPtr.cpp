@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/HasConstantTMPtr.cpp
+// Translated C++20 unit: src/translated/classes/HasConstantTMPtr.cpp
 #include "lift_compat.h"
 
 // [0x005321E0] HasConstantTMPtr::vfunc_10 (20 bytes)

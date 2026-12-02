@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VSTParser.cpp
+// Translated C++20 unit: src/translated/classes/VSTParser.cpp
 #include "lift_compat.h"
 
 // [0x00579290]

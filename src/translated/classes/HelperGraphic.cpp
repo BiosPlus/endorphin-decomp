@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/HelperGraphic.cpp
+// Translated C++20 unit: src/translated/classes/HelperGraphic.cpp
 #include "lift_compat.h"
 
 // [0x005F5220] HelperGraphic::vfunc_14 (30 bytes)
@@ -75,9 +75,7 @@ uint8_t __thiscall ext_00661F10(void* self);
 void __thiscall ext_00466F00(void* self, void* src);
 void __thiscall ext_00466910(void* self);
 
-namespace lift_005FB420 {
 using VSlot2Fn = void* (__thiscall*)(void* self, void* ctx);
-} // namespace lift_005FB420
 
 // @name HelperGraphic::vfunc_0_off_150
 // @class HelperGraphic

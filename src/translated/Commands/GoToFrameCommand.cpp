@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Commands/GoToFrameCommand.cpp
+// Translated C++20 unit: src/translated/Commands/GoToFrameCommand.cpp
 #include "lift_compat.h"
 #include <ios>
 #include <new>

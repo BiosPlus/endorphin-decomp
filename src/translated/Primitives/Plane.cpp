@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Primitives/Plane.cpp
+// Translated C++20 unit: src/translated/Primitives/Plane.cpp
 #include "lift_compat.h"
+
 // Known callee 0x00661A80: sub_00661A80 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E440.)
 // Called thiscall on the global object with one stack argument; returns a pointer.
 extern "C" void* ext_00661A80(void* self, void* arg);

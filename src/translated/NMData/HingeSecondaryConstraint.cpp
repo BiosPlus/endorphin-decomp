@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/HingeSecondaryConstraint.cpp
+// Translated C++20 unit: src/translated/NMData/HingeSecondaryConstraint.cpp
 #include "lift_compat.h"
+
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762).
 // Called with a single size argument (0x164); used as allocator.
 extern "C" void* ext_006A5C62(size_t size);

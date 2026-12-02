@@ -1,10 +1,11 @@
-// Lifted C++ translation unit: lifted/NMData/EffectorBaseData.cpp
+// Translated C++20 unit: src/translated/NMData/EffectorBaseData.cpp
 #include "lift_compat.h"
+#include <cstring>
 #include <new>
 #include <string>
+
 extern "C" const char mem_0097214C[];
 extern "C" const char mem_0093BF0C[];
-#include <cstring>
 
 // [0x0060C040] NMData::EffectorBaseData::vfunc_2 (44 bytes)
 namespace lift_0060C040 {
@@ -12,13 +13,9 @@ namespace lift_0060C040 {
 // @class NMData::EffectorBaseData
 // @summary Auto-lifted identical-shape clone of 0x0060E7B0 (NMData::AxisDefineSensorData::vfunc_2).
 // @field NMData::EffectorBaseData +0x40 void* field_0x40
-namespace lift_0060E7B0 {
 extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3);
 extern void __thiscall ext_00679030(void* self);
 
-// @name NMData::AxisDefineSensorData::vfunc_2
-// @class NMData::AxisDefineSensorData
-// @summary Passes the arguments plus this->field_0x170 to ext_006798D0, hands its result to ext_00679030, and returns the first argument.
 // @field NMData::AxisDefineSensorData +0x170 void* field_0x170
 void* fn_0060C040(void* self, void* arg1, uint32_t arg2) {
     void* sub = lift_field<void*>(self, 0x40);
@@ -26,7 +23,6 @@ void* fn_0060C040(void* self, void* arg1, uint32_t arg2) {
     ext_00679030(result);
     return arg1;
 }
-} // namespace lift_0060E7B0
 } // namespace lift_0060C040
 
 // [0x0060BB50] NMData::EffectorBaseData::vfunc_19 (22 bytes)
@@ -135,7 +131,6 @@ extern const char mem_0093BF0C[];
 // @class NMData::EffectorBaseData
 // @summary Auto-lifted identical-shape clone of 0x0060C2C0 (NMData::EffectorWithMemoryData::vfunc_20).
 // @field NMData::EffectorBaseData +0x4 std::string field_0x04
-namespace lift_0060C2C0 {
 // .rdata string literals (0x00972218 prefix, 0x0093BF0C suffix).
 extern const char mem_0097214C[];
 extern const char mem_0093BF0C[];
@@ -145,9 +140,6 @@ extern void* mem_00924FD0;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-// @name NMData::EffectorWithMemoryData::vfunc_20
-// @class NMData::EffectorWithMemoryData
-// @summary Builds a descriptive std::string: literal prefix + this member string at +0x04 + literal suffix, returned by value.
 // @field NMData::EffectorWithMemoryData +0x04 std::string field_0x04
 std::string fn_0060BC20(void* self) {
     (void)&mem_00924ECC;
@@ -159,5 +151,4 @@ std::string fn_0060BC20(void* self) {
     std::string result = std::string(mem_0097214C) + member;
     return result + std::string(mem_0093BF0C);
 }
-} // namespace lift_0060C2C0
 } // namespace lift_0060BC20

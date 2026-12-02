@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CompoundRenderable.cpp
+// Translated C++20 unit: src/translated/classes/CompoundRenderable.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -172,7 +172,6 @@ extern int32_t ext_vcall_0x44(void* thisp);
 // @field CompoundRenderable +0x14 void* field_0x14
 // @field CompoundRenderable +0x18 void* field_0x18
 
-namespace lift_00537BB0 {
 int32_t fn_00537BB0(void* self) {
     void* obj = lift_field<void*>(self, 0x14);
     void* thisp = reinterpret_cast<uint8_t*>(self) + 0x18;
@@ -182,7 +181,6 @@ int32_t fn_00537BB0(void* self) {
     }
     return ext_vcall_0x44(thisp);
 }
-} // namespace lift_00537BB0
 } // namespace lift_00537BB0
 
 // [0x00537CC0] CompoundRenderable::vfunc_12 (56 bytes)

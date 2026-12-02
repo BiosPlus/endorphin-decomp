@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VMCSMode.cpp
+// Translated C++20 unit: src/translated/classes/VMCSMode.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

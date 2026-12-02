@@ -1,13 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_870000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_870000.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <cstring>
-#include <cstdint>
 
-#include <cstdint>
 namespace lift_00870E30 {
 extern int mem_0099F140;
 
-// @name sub_00870E30
+// @name AdvXMLParser::Parser::initVtable
 // @summary Stores address of mem_0099F140 into field at offset +0x0.
 extern void __fastcall fn_00870E30(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0099F140;
@@ -36,7 +35,6 @@ namespace lift_00871860 {
 // @summary If the pointer stored at *self is non-null, invoke its vtable slot 0 as a thiscall with argument 1.
 // @field Unknown +0x00 void* field_0x00
 
-namespace lift_00871860 {
 
 // Thiscall method taking (this, int) and returning nothing (result discarded by caller).
 // On 32-bit MSVC, __thiscall places `this` in ECX and the argument on the stack.
@@ -57,7 +55,6 @@ void Unknown_CallVtableSlot0_IfNonNull(void* self) {
     fn(obj, 1u);
 }
 
-} // namespace lift_00871860
 
 // Matches the original entry point signature used by the lift tooling.
 void fn_00871860(void* self) {

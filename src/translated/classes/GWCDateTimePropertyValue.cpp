@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCDateTimePropertyValue.cpp
+// Translated C++20 unit: src/translated/classes/GWCDateTimePropertyValue.cpp
 #include "lift_compat.h"
 
 // [0x006B3D40] GWCDateTimePropertyValue::vfunc_1 (123 bytes)

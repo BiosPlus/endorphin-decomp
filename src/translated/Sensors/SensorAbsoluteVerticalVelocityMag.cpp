@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorAbsoluteVerticalVelocityMag.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorAbsoluteVerticalVelocityMag.cpp
 #include "lift_compat.h"
+
 // sub_00627280: base-class update routine invoked on `this` before the read.
 extern "C" void ext_00627280(void* self);
 

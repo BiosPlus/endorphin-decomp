@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/LessEqual.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/LessEqual.cpp
 #include "lift_compat.h"
+
 // Virtual-call helpers: vtable slot N lives at byte offset N * sizeof(void*).
 // On 32-bit targets __thiscall passes `self` in ECX; the compat header maps it to nothing elsewhere.
 namespace {

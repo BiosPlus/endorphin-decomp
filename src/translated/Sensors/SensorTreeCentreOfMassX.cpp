@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorTreeCentreOfMassX.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorTreeCentreOfMassX.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_006298B0(void* self);
 
 // [0x00629A70]

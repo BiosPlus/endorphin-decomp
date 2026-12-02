@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/HingeLimit.cpp
+// Translated C++20 unit: src/translated/Primitives/HingeLimit.cpp
 #include "lift_compat.h"
 
 // [0x0052FD30] Primitives::HingeLimit::vfunc_0 (96 bytes)

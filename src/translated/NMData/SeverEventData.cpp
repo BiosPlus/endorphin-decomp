@@ -1,9 +1,12 @@
-// Lifted C++ translation unit: lifted/NMData/SeverEventData.cpp
+// Translated C++20 unit: src/translated/NMData/SeverEventData.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <new>
 #include <string>
+
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9F274;
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_004C7FA0(void* self, void* owner);
 
@@ -44,10 +47,7 @@ void fn_004C7870(void* self, uint32_t key) {
     auto slot0 = reinterpret_cast<void (*)(void*)>(vtbl[0]);
     slot0(target);
 }
-#include <cstdint>
-#include <cstddef>
 
-#include <cstddef>
 // @name NMData::SeverEventData::vfunc_17_off_C
 // @class NMData::SeverEventData
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/RadiusLimit.cpp
+// Translated C++20 unit: src/translated/Primitives/RadiusLimit.cpp
 #include "lift_compat.h"
 
 // [0x0053D1E0] Primitives::RadiusLimit::vfunc_23 (57 bytes)

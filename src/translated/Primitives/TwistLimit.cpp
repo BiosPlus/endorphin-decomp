@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/TwistLimit.cpp
+// Translated C++20 unit: src/translated/Primitives/TwistLimit.cpp
 #include "lift_compat.h"
 
 // [0x0053BF90] Primitives::TwistLimit::vfunc_28 (201 bytes)

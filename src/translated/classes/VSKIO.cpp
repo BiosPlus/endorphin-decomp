@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VSKIO.cpp
+// Translated C++20 unit: src/translated/classes/VSKIO.cpp
 #include "lift_compat.h"
 #include <string>
 

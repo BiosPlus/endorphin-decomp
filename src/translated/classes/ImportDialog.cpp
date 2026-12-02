@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/ImportDialog.cpp
+// Translated C++20 unit: src/translated/classes/ImportDialog.cpp
 #include "lift_compat.h"
 #include <memory>
 #include <string>
 
-#include <string>
 namespace lift_00423B50 {
 // @name ImportDialog::OnOK
 // @class ImportDialog

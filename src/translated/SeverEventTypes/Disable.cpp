@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/SeverEventTypes/Disable.cpp
+// Translated C++20 unit: src/translated/SeverEventTypes/Disable.cpp
 #include "lift_compat.h"
 
 // [0x004C7A90]

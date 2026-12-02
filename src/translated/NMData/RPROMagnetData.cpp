@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/RPROMagnetData.cpp
+// Translated C++20 unit: src/translated/NMData/RPROMagnetData.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
+
 extern "C" const char* mem_00A9F1E8;
 
 // [0x00584F50] NMData::RPROMagnetData::vfunc_59 (35 bytes)

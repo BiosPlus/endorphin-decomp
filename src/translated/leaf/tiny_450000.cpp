@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_450000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_450000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
+
 extern "C" int mem_00935E44;
 extern "C" int mem_00935E98;
 extern "C" int mem_00936C08;
@@ -7,7 +10,7 @@ extern "C" int mem_0093652C;
 extern "C" void __fastcall ext_00455EB0(void* self);
 
 extern "C" void __fastcall ext_00455EB0(void* self);
-// @name sub_004543E0
+// @name thunk_MFC80_ord_3641
 // @summary Returns the address of the read-only constant mem_00935E44 (initialised to 0x006A5FCE).
 extern "C" const int* fn_004543E0() {
     return &mem_00935E44;
@@ -30,7 +33,7 @@ extern "C" int mem_00937924;
 extern "C" void __fastcall ext_0043BBD0(void* self);
 
 extern "C" void __fastcall ext_0043BBD0(void* self);
-// @name sub_00455BD0
+// @name thunk_MFC80_ord_3641
 // @summary Returns the address of the read-only constant mem_00936C08 (initialised to 0x006A5FCE).
 extern "C" const int* fn_00455BD0() {
     return &mem_00936C08;
@@ -39,7 +42,7 @@ extern "C" int mem_00937934;
 extern "C" void __fastcall ext_004406C0(void* self);
 
 extern "C" void __fastcall ext_004406C0(void* self);
-// @name sub_00454BA0
+// @name CSizingControlBarG::~CSizingControlBarG
 // @summary Destructor tail-call: restores vtable mem_0093652C and tail-calls base destructor sub_00455EB0.
 extern "C" void __fastcall fn_00454BA0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0093652C;
@@ -51,7 +54,7 @@ extern "C" int mem_00937D4C;
 extern "C" void __fastcall ext_006A681A(void* self);
 
 extern "C" void __fastcall ext_006A681A(void* self);
-// @name sub_00455450
+// @name vcallSlot_0x164
 // @summary Virtual dispatch thunk: forwards to vtable slot at +0x164.
 extern "C" void __fastcall fn_00455450(void* self) {
     typedef void (__fastcall* VFunc)(void*);
@@ -63,8 +66,6 @@ extern "C" int mem_00937E88;
 extern "C" int mem_00937FC8;
 extern "C" void __fastcall ext_0045E700(void* self);
 extern "C" void __fastcall ext_0045E690(void* self);
-#include <cstdint>
-#include <string>
 
 // [0x00455BE0] sub_00455BE0 (6 bytes)
 // @name getGlobalPtr_00936CA0
@@ -302,9 +303,6 @@ uint32_t __stdcall fn_00455240(void* self, char* dst, uint32_t count, uint32_t u
 namespace lift_00455CB0 {
 // @name isModeE81COrE81D
 // @summary Auto-lifted identical-shape clone of 0x004090C0 (sub_004090C0).
-namespace lift_004090C0 {
-// @name isModeE81COrE81D
-// @summary Returns 1 if the int at self+0xF4 equals 0xE81C or 0xE81D, otherwise 0.
 // @field Unknown +0xF4 int field_0xF4
 extern int __fastcall fn_00455CB0(void* self) {
     const int v = lift_field<int>(self, 0xF4);
@@ -313,17 +311,13 @@ extern int __fastcall fn_00455CB0(void* self) {
     }
     return 0;
 }
-} // namespace lift_004090C0
 } // namespace lift_00455CB0
 
 // [0x004584A0] sub_004584A0 (10 bytes)
 namespace lift_004584A0 {
 // @name PoseTool::vfunc_28
 // @summary Auto-lifted identical-shape clone of 0x005455F0 (PoseTool::vfunc_28).
-namespace lift_005455F0 {
-// @name PoseTool::vfunc_28
 // @class PoseTool
-// @summary Forwards the call to virtual slot +0x70 of the object held at PoseTool +0xA0, returning its result.
 // @field PoseTool +0xA0 void* field_0xA0
 void* fn_004584A0(void* self) {
     // mov ecx, [self+0xA0]; mov eax, [ecx]; mov eax, [eax+0x70]; jmp eax
@@ -334,17 +328,13 @@ void* fn_004584A0(void* self) {
     VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x14));
     return target(obj);
 }
-} // namespace lift_005455F0
 } // namespace lift_004584A0
 
 // [0x004584B0] sub_004584B0 (10 bytes)
 namespace lift_004584B0 {
 // @name PoseTool::vfunc_28
 // @summary Auto-lifted identical-shape clone of 0x005455F0 (PoseTool::vfunc_28).
-namespace lift_005455F0 {
-// @name PoseTool::vfunc_28
 // @class PoseTool
-// @summary Forwards the call to virtual slot +0x70 of the object held at PoseTool +0xA0, returning its result.
 // @field PoseTool +0xA0 void* field_0xA0
 void* fn_004584B0(void* self) {
     // mov ecx, [self+0xA0]; mov eax, [ecx]; mov eax, [eax+0x70]; jmp eax
@@ -355,7 +345,6 @@ void* fn_004584B0(void* self) {
     VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0xC));
     return target(obj);
 }
-} // namespace lift_005455F0
 } // namespace lift_004584B0
 
 // [0x0045BBE0] sub_0045BBE0 (15 bytes)

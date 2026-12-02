@@ -1,12 +1,13 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_6D0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_6D0000.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_006C9A40(void* self);
 extern "C" void ext_006D2250(void);
 extern "C" void __fastcall ext_006D2FB0(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_006D03D0
+// @name thisAdjustor_0x54
 // @summary This-adjustor thunk: adjusts `this` by +0x54 and tail-calls sub_006C9A40.
 extern "C" void __fastcall fn_006D03D0(void* self) {
     ext_006C9A40(static_cast<char*>(self) + 0x54);

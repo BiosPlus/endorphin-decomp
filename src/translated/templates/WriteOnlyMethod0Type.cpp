@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/templates/WriteOnlyMethod0Type.cpp
+// Translated C++20 unit: src/translated/templates/WriteOnlyMethod0Type.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_0050F180(void* self);
 extern "C" void __fastcall ext_0050F180(void* self);
 extern "C" void ext_00516890(void* self);

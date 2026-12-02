@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMMatrixStackManager.cpp
+// Translated C++20 unit: src/translated/classes/NMMatrixStackManager.cpp
 #include "lift_compat.h"
 #include <cstring>
 

@@ -1,8 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_850000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_850000.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include <cstdint>
 
 // [0x0085E04B] sub_0085E04B (5 bytes)
 // @name nopAddEaxZero
@@ -240,9 +240,6 @@ int32_t __cdecl sub_0085F7B0(const void* buf1, const void* buf2, uint32_t count)
 namespace lift_00858B60 {
 // @name selectStaticAddressByIndex
 // @summary Auto-lifted identical-shape clone of 0x00782B30 (selectStaticAddressByIndex).
-namespace lift_00782B30 {
-// @name selectStaticAddressByIndex
-// @summary Maps selector 0/1/2 to one of three static addresses; any other value yields 0.
 uint32_t __cdecl fn_00858B60(uint32_t selector) {
     switch (selector) {
         case 0:  return 0x4u;
@@ -251,7 +248,6 @@ uint32_t __cdecl fn_00858B60(uint32_t selector) {
         default: return 0u;
     }
 }
-} // namespace lift_00782B30
 } // namespace lift_00858B60
 
 // [0x008597B0]
@@ -418,7 +414,6 @@ namespace lift_00859DD0 {
 // @summary Returns the byte at the cursor and advances it, or 0xFF00 when the cursor is at or past the buffer length. If flag bit 2 is set, the buffer header is reached through the pointer at +0x00.
 // @field Unknown +0x08 uint32_t field_0x08
 // @field Unknown +0x14 uint8_t field_0x14
-namespace lift_00859DD0 {
 
 // Buffer header layout (object pointed to by +0x00 when flag bit 2 is set):
 //   +0x00 uint8_t* data
@@ -446,7 +441,6 @@ uint32_t fn_00859DD0(void* self) {
     return value;
 }
 
-} // namespace lift_00859DD0
 } // namespace lift_00859DD0
 
 // [0x0085F700] sub_0085F700 (48 bytes)
@@ -1947,7 +1941,6 @@ void fn_0085FA70() {
 namespace lift_0085FCE0 {
 // @name AllocScratchAndPoll
 // @summary Auto-lifted identical-shape clone of 0x0085FA70 (AllocScratchAndPoll_0085FA70).
-namespace lift_0085FA70 {
 // Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
 extern void* ext_0085D560(uint32_t size);
 extern int mem_00AB9880;
@@ -1962,8 +1955,6 @@ using LocalFreeFn = void*(__stdcall*)(void* hMem);
 using PollFn      = int32_t(__stdcall*)(int32_t ctx, uint32_t* countPtr, uint32_t arg3, uint32_t arg4, uint32_t* outPtr);
 using SubmitFn    = int32_t(__stdcall*)(int32_t ctx, void* block, uint32_t arg3, uint32_t arg4, uint32_t* outPtr, uint32_t* sizePtr);
 
-// @name AllocScratchAndPoll
-// @summary If enabled, allocates a 2000-byte LocalAlloc block (retrying once after Sleep(5)), polls and submits it up to 100 times through IAT/global slots, then frees the block.
 void fn_0085FCE0() {
     if (mem_00AB9880 == 0) {
         return;
@@ -1995,7 +1986,6 @@ void fn_0085FCE0() {
 
     (*reinterpret_cast<LocalFreeFn*>(&mem_00924210))(block);
 }
-} // namespace lift_0085FA70
 } // namespace lift_0085FCE0
 
 // [0x00853840]

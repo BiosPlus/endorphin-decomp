@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/auto_tiny.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/auto_tiny.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void ext_0045F5F0();
 extern "C" void __fastcall ext_00411590(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
@@ -45,7 +47,6 @@ void fn_004591A0(void* self) {
     uint8_t* owner = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) - 0x24);
     owner[0x190] = 1;
 }
-#include <cstdint>
 // USER32!InvalidateRect, imported through IAT slot mem_00925688.
 extern "C" BOOL __stdcall ext_InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase);
 

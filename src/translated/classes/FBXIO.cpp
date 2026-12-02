@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/FBXIO.cpp
+// Translated C++20 unit: src/translated/classes/FBXIO.cpp
 #include "lift_compat.h"
 
 extern "C" int ext_00640390(int self_arg, int a1, int a2);

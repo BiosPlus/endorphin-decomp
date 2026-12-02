@@ -1,7 +1,7 @@
-// Lifted C++ translation unit: lifted/NMData/TargetRigNode.cpp
+// Translated C++20 unit: src/translated/NMData/TargetRigNode.cpp
 #include "lift_compat.h"
-#include <string>
 #include <cstdint>
+#include <string>
 
 // [0x005ABFB0]
 namespace lift_005ABFB0 {
@@ -46,7 +46,6 @@ namespace lift_005AAB10 {
 // @name NMData::TargetRigNode::vfunc_59
 // @class NMData::TargetRigNode
 // @summary Auto-lifted identical-shape clone of 0x005AAAB0 (NMData::SourceRigNode::vfunc_59).
-namespace lift_005AAAB0 {
 // Known callee 0x005B18E0: AssignStringAndSetFlag (copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1).
 extern void __thiscall ext_005B18E0(void* self, const std::string& src);
 // Import slot 0x00924FE4 holds MSVCP80 std::basic_string<char>::basic_string(const char*); read via its address below.
@@ -54,10 +53,6 @@ extern int mem_00924FE4;
 // Import slot 0x00924FF4 holds MSVCP80 std::basic_string<char>::~basic_string(); read via its address below.
 extern int mem_00924FF4;
 
-namespace lift_005AAAB0 {
-// @name NMData::SourceRigNode::vfunc_59
-// @class NMData::SourceRigNode
-// @summary Builds a temporary std::string from a fixed .rdata literal and copy-assigns it into the target object via AssignStringAndSetFlag; self is read from the first stack argument.
 void __stdcall fn_005AAB10(void* self) {
     using StrCtorFn = void(__thiscall*)(void* this_str, const char* s);
     using StrDtorFn = void(__thiscall*)(void* this_str);
@@ -76,6 +71,4 @@ void __stdcall fn_005AAB10(void* self) {
     const auto str_dtor = *reinterpret_cast<StrDtorFn*>(static_cast<uintptr_t>(0x00924FF4));
     str_dtor(tmp);
 }
-} // namespace lift_005AAAB0
-} // namespace lift_005AAAB0
 } // namespace lift_005AAB10

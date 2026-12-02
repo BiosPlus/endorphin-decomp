@@ -1,15 +1,20 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_530000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_530000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <new>
+#include <stdexcept>
 #include <string>
 
-#include <string>
 namespace lift_00530070 {
 extern void* ext_006A5C62(size_t size);
 extern void* ext_0052F890(void* self);
 
-// @name sub_00530070
+// @name Geometry::HingeType::AllocAndConstruct
 // @summary Auto-lifted identical-shape clone of 0x0061EA10 (HingeSecondaryConstraint::AllocAndConstruct).
 void* fn_00530070() {
     constexpr size_t kHingeSecondaryConstraintSize = 0xCC;
@@ -21,12 +26,6 @@ void* fn_00530070() {
     return ext_0052F890(obj);
 }
 } // namespace lift_00530070
-#include <cstdint>
-#include <stdexcept>
-#include <cstddef>
-#include <cstdlib>
-#include <bit>
-#include <cmath>
 
 // [0x005300D0] sub_005300D0 (86 bytes)
 namespace lift_005300D0 {
@@ -169,10 +168,7 @@ void* __thiscall sub_00533FB0(void* self, void* out) {
 namespace lift_00539B00 {
 // @name VectorVec3::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name VectorVec3::DWORD_RangeCopy_thiscall
 // @class VectorVec3
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00539800(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -180,7 +176,6 @@ DWORD* __thiscall fn_00539B00(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_00539800(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_00539B00
 
 // [0x0053A5E0] sub_0053A5E0 (44 bytes)
@@ -232,7 +227,6 @@ int32_t fn_0053F960(void* self) {
 
 // [0x00539800] sub_00539800 (47 bytes)
 namespace lift_00539800 {
-namespace lift_00539800 {
 // @name copyVec3Range
 // @summary Copies 12-byte (3 x float) records from [src_begin, src_end) to dst, advancing dst by 12 per record; skips the store when dst is null.
 
@@ -259,7 +253,6 @@ void __cdecl fn_00539800(const void* src_begin, const void* src_end, void* dst) 
     } while (src != end);
 }
 } // namespace lift_00539800
-} // namespace lift_00539800
 
 // [0x005304E0] sub_005304E0 (50 bytes)
 namespace lift_005304E0 {
@@ -268,7 +261,6 @@ namespace lift_005304E0 {
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x4C void* field_0x4C
 
-namespace lift_005304E0 {
 
 // Virtual dispatch helpers: call vtable slot N (byte offset N*4 in the guest
 // vtable) on `obj`, with `obj` as the only argument. Result is eax, kept whole.
@@ -298,7 +290,6 @@ uint32_t fn_005304E0(void* self) {
     return ext_vcall_slot32(a);
 }
 
-} // namespace lift_005304E0
 } // namespace lift_005304E0
 
 // [0x005398C0]
@@ -634,17 +625,13 @@ void* fn_0053AFF0(void* self) {
 namespace lift_00539890 {
 // @name VectorVec3::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
-namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_005397A0(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name VectorVec3::RelocateRangeBackwardWrapper
 // @class VectorVec3
-// @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_00539890(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_005397A0(begin, end, value);
 }
-} // namespace lift_0054F290
 } // namespace lift_00539890
 
 // [0x0053B1F0] sub_0053B1F0 (75 bytes)
@@ -1465,14 +1452,9 @@ void __thiscall fn_00537380(void* self, uint32_t arg) {
 
 // [0x005301F0] sub_005301F0 (87 bytes)
 namespace lift_005301F0 {
-extern void* ext_006A5C62(size_t size);
-
 // @name Geometry::MarkerType::allocAndInitAnimation
 // @summary Auto-lifted identical-shape clone of 0x0052FD90 (Unknown::allocAndInitAnimation_0052FD90).
-namespace lift_0052FD90 {
-// @name Geometry::MarkerType::allocAndInitAnimation
 // @class Geometry::MarkerType
-// @summary Allocates 0x3C bytes, initializes an Animation-derived object via ext_0053B240, installs two vtable pointers, and returns it (or null on allocation failure).
 // @field Unknown +0x00 u32 vtable_0x953D74
 // @field Unknown +0x14 u32 vtable_0x953D6C
 
@@ -1493,7 +1475,6 @@ void* fn_005301F0(void) {
     }
     return result;
 }
-} // namespace lift_0052FD90
 } // namespace lift_005301F0
 
 // [0x00537EC0]
@@ -1577,7 +1558,6 @@ void fn_00533D50(void* self) {
 namespace lift_00533E00 {
 // @name ManagedDisplayList<RenderableList>::dtor
 // @summary Auto-lifted identical-shape clone of 0x00533D50 (Unknown::dtor_00533D50).
-namespace lift_00533D50 {
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
 // Tail-called with this in ecx (thiscall); passed here as the first argument.
 extern void ext_0054C5E0(void* self);
@@ -1586,9 +1566,7 @@ extern void (*mem_009253E8)(GLuint list, GLsizei range);
 // Vtable VA 0x009547FC is an immediate written into +0x00; the rdata word at that address is not read here.
 extern uint32_t mem_00954864;
 
-// @name ManagedDisplayList<RenderableList>::dtor
 // @class ManagedDisplayList<RenderableList>
-// @summary Resets vtable to 0x009547FC, deletes the display list at +0x30 if non-zero, then tail-calls the base dtor ext_00532B40.
 // @field Unknown +0x00 uint32_t vtable
 // @field Unknown +0x30 uint32_t field_0x30
 void fn_00533E00(void* self) {
@@ -1599,7 +1577,6 @@ void fn_00533E00(void* self) {
     }
     ext_0054C5E0(self);
 }
-} // namespace lift_00533D50
 } // namespace lift_00533E00
 
 // [0x005356C0]
@@ -1923,13 +1900,10 @@ void fn_00533E71(void* self, uint32_t arg1) {
 namespace lift_00533DC1 {
 // @name RenderableList::vfunc_22_forward
 // @summary Auto-lifted identical-shape clone of 0x00533E71 (RenderableList::vfunc_22_forward).
-namespace lift_00533E71 {
 // Known callee 0x0054C160: RenderableList::vfunc_22 (Iterates over child renderables when enabled, bracketed by global renderer vfunc_2/vfunc_3 calls, invoking vfunc_22 on each.)
 extern void ext_00538FC0(void* self, uint32_t arg1);
 
-// @name RenderableList::vfunc_22_forward
 // @class RenderableList
-// @summary Forwards a single stack argument to RenderableList::vfunc_22 using the object in esi as `this`; esi is left holding the forwarded argument.
 void fn_00533DC1(void* self, uint32_t arg1) {
     // Original: mov ecx,[esp+8]; push ecx; mov ecx,esi; call 0x54C160; pop esi; ret 4
     // `self` is the object in esi (passed as `this` to the callee).
@@ -1937,7 +1911,6 @@ void fn_00533DC1(void* self, uint32_t arg1) {
     // (the `pop esi` after the call reclaims it, so esi ends up equal to arg1).
     ext_00538FC0(self, arg1);
 }
-} // namespace lift_00533E71
 } // namespace lift_00533DC1
 
 // [0x00532900] sub_00532900 (145 bytes)
@@ -2049,15 +2022,12 @@ void* fn_005371F0() {
 namespace lift_0053FB40 {
 // @name Tree::ResetPtrFieldsAfterDispatch
 // @summary Auto-lifted identical-shape clone of 0x00493970 (ResetPtrFieldsAfterDispatch).
-namespace lift_00493970 {
 // Stack-argument layout of the call at 0x00493986 (ecx = self is passed as the leading argument here).
 extern void ext_005DF840(void* self, void* out, DWORD value, void* self2, void* ptr);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(DWORD arg);
 
-// @name Tree::ResetPtrFieldsAfterDispatch
 // @class Tree
-// @summary Passes self's +0x4 pointer and its dereferenced value to ext_004935F0, forwards the +0x4 value to ext_006A5C5C, then zeroes self+0x4 and self+0x8.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x08 DWORD field_0x08
 void fn_0053FB40(void* self) {
@@ -2073,17 +2043,13 @@ void fn_0053FB40(void* self) {
     fields[1] = 0;
     fields[2] = 0;
 }
-} // namespace lift_00493970
 } // namespace lift_0053FB40
 
 // [0x005319E0] sub_005319E0 (254 bytes)
 namespace lift_005319E0 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name validateStateAndDelegate
 // @class ViewportManager
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2129,7 +2095,6 @@ extern void* fn_005319E0(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005319E0
 
 // [0x0053BA10] sub_0053BA10 (33 bytes)
@@ -2157,14 +2122,11 @@ void fn_0053BA10(void* self) {
 namespace lift_0053C060 {
 // @name Primitives::RadiusLimit::releaseQuadricAndForward
 // @summary Auto-lifted identical-shape clone of 0x0053BA10 (Unknown::releaseQuadricAndForward_0053BA10).
-namespace lift_0053BA10 {
 // Known callee 0x0063E006: thunk_GLU32_gluDeleteQuadric (IAT jump thunk forwarding to GLU32!gluDeleteQuadric.)
 extern void ext_0063E006(void* quadric);
 extern void ext_0053A810(void* self);
 
-// @name Primitives::RadiusLimit::releaseQuadricAndForward
 // @class Primitives::RadiusLimit
-// @summary Installs two vtable pointers, deletes the GLU quadric at +0x48, then tail-forwards to sub_0053A810 with self.
 // @field Unknown +0x00 uintptr_t vtbl0
 // @field Unknown +0x14 uintptr_t vtbl1
 // @field Unknown +0x48 void* quadric
@@ -2175,7 +2137,6 @@ void fn_0053C060(void* self) {
     ext_0063E006(quadric);
     ext_0053A810(self);
 }
-} // namespace lift_0053BA10
 } // namespace lift_0053C060
 
 // [0x00537360] sub_00537360 (17 bytes)
@@ -4144,8 +4105,8 @@ uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
         ext_00679C60(0x00954A84);
         mem_009255E0(
             nullptr,
-            reinterpret_cast<const char*>(0x00954A5C),
-            reinterpret_cast<const char*>(0x009547CC),
+            "Can't Create A GL Rendering Context.",
+            "ERROR",
             0x30);
         return 0;
     }
@@ -4157,12 +4118,12 @@ uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
     while (uint32_t err = mem_00925468()) {
         const char* errStr = ext_0063DFF4(err);
         void* os = mem_00924FA0;
-        os = ext_00435D00(os, reinterpret_cast<const char*>(0x009549FC));
-        os = ext_00435D00(os, reinterpret_cast<const char*>(0x0093BF10));
+        os = ext_00435D00(os, ".\\OglRenderer.cpp");
+        os = ext_00435D00(os, "(");
         os = mem_00924E5C(os, 0x35B);
-        os = ext_00435D00(os, reinterpret_cast<const char*>(0x00954A10));
+        os = ext_00435D00(os, "): OpenGL Error - ");
         os = ext_00435D00(os, errStr);
-        os = ext_00435D00(os, reinterpret_cast<const char*>(0x009549F8));
+        os = ext_00435D00(os, " !");
         mem_00924E98(os, mem_00924E90);
     }
 
@@ -7277,7 +7238,7 @@ void fn_00534660(void* self) {
     (void)mem_00924FCC;
     ext_0053A580();
 
-    std::string key(reinterpret_cast<const char*>(0x009547D4));
+    std::string key("userMaterial");
     std::string section(reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F06C)));
     std::string configPath;
 
@@ -7291,7 +7252,7 @@ void fn_00534660(void* self) {
         using LoadFn = void(__thiscall*)(void*, const char*, int);
         reinterpret_cast<LoadFn>(vtable[0x20 / sizeof(void*)])(colorPalette, configPath.c_str(), 0);
     } catch (const std::exception& ex) {
-        std::string msg = std::string(reinterpret_cast<const char*>(0x00954924)) + ex.what();
+        std::string msg = std::string("Could not load RendererMaterials: ") + ex.what();
         ext_00679C40(&msg);
         ext_0052B1A0(colorPalette);
     }

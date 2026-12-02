@@ -1,9 +1,19 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_4E0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_4E0000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
 #include <new>
+#include <ostream>
+#include <sstream>
+#include <stdexcept>
 #include <string>
+#include <utility>
 
-#include <string>
 namespace lift_004E7E90 {
 // @name Unknown::initDefaults
 // @class Unknown
@@ -25,17 +35,10 @@ void fn_004E7E90(void* self) {
     lift_field<uint8_t>(self, 0x1C) = 0;
 }
 } // namespace lift_004E7E90
-#include <cstdint>
-#include <cmath>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_004E31A0 {
-// @name sub_004E31A0
+// @name initDefaults
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00490760(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -43,14 +46,8 @@ DWORD* __thiscall fn_004E31A0(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_00490760(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_004E31A0
-#include <cstddef>
-#include <cstring>
-#include <stdexcept>
-#include <iostream>
 
-#include <iostream>
 namespace lift_004ECA40 {
 extern uint32_t mem_00925134;
 
@@ -75,21 +72,14 @@ uint32_t __thiscall sub_004ECA40(void* self, uint32_t index) {
     return ptr + index * 8u;
 }
 } // namespace lift_004ECA40
-#include <utility>
-#include <ostream>
-#include <sstream>
 
-#include <sstream>
 namespace lift_004EBE30 {
-// @name sub_004EBE30
+// @name Vector8::operator[]
 // @summary Auto-lifted identical-shape clone of 0x0043D780 (AllocAndInitRecord).
-namespace lift_0043D780 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl allocator: takes one size argument (pushed by caller), returns the block address in eax.
 extern void* ext_006A5C62(uint32_t size);
 
-// @name AllocAndInitRecord
-// @summary Allocates a 0x18-byte record, zeroes its three dword slots at +0x00/+0x04/+0x08, sets the flag bytes at +0x14=1 and +0x15=0, and returns the record.
 // @field AllocAndInitRecord +0x00 uint32_t field_0x00
 // @field AllocAndInitRecord +0x04 uint32_t field_0x04
 // @field AllocAndInitRecord +0x08 uint32_t field_0x08
@@ -119,9 +109,7 @@ void* fn_004EBE30() {
 
     return rec;
 }
-} // namespace lift_0043D780
 } // namespace lift_004EBE30
-#include <bit>
 
 // [0x004E9D70] sub_004E9D70 (17 bytes)
 namespace lift_004E9D70 {
@@ -228,11 +216,8 @@ MismatchResult* fn_004EF790(MismatchResult* out, const uint8_t* first1, const ui
 namespace lift_004E7DF0 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-namespace lift_00481C90 {
 extern void ext_004E7540(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
 
-// @name SortHeapRange
-// @summary Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.
 void fn_004E7DF0(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
     while (n > 1) {
@@ -243,7 +228,6 @@ void fn_004E7DF0(uint32_t* first, uint32_t* last, uint32_t pred) {
         n = last - first;
     }
 }
-} // namespace lift_00481C90
 } // namespace lift_004E7DF0
 
 // [0x004E3140]
@@ -285,11 +269,8 @@ uint32_t __thiscall sub_004E3140(
 namespace lift_004E13C0 {
 // @name StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_004DE720();  // ConstructOnce_0046F580
 
-// @name StoreValueAndSingleton
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -299,19 +280,15 @@ DWORD* fn_004E13C0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_004E13C0
 
 // [0x004E1B30] sub_004E1B30 (30 bytes)
 namespace lift_004E1B30 {
 // @name NMData::AnimationEventData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_004E13E0();  // ConstructOnce_0046F580
 
-// @name NMData::AnimationEventData::StoreValueAndSingleton
 // @class NMData::AnimationEventData
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -321,14 +298,12 @@ DWORD* fn_004E1B30(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_004E1B30
 
 // [0x004E13E0] sub_004E13E0 (87 bytes)
 namespace lift_004E13E0 {
 // @name NMData::AnimationEventData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -339,9 +314,7 @@ extern DWORD mem_00AE6468;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AE6464;
 
-// @name NMData::AnimationEventData::initStaticObjectOnce
 // @class NMData::AnimationEventData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_004E13E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -362,14 +335,12 @@ void* fn_004E13E0() {
     mem_fs_0 = frame[0];
     return &mem_00AE6464;
 }
-} // namespace lift_004CAE30
 } // namespace lift_004E13E0
 
 // [0x004ECC40] sub_004ECC40 (87 bytes)
 namespace lift_004ECC40 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -380,8 +351,6 @@ extern DWORD mem_00AE79C8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AE79C4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_004ECC40() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -402,7 +371,6 @@ void* fn_004ECC40() {
     mem_fs_0 = frame[0];
     return &mem_00AE79C4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_004ECC40
 
 // [0x004EFAC0]
@@ -451,7 +419,6 @@ void __stdcall sub_004EFAC0(uint32_t* vec1, uint32_t* first, uint32_t* vec2, uin
 namespace lift_004EFA50 {
 // @name OwnedPointerRange::destroyPointerRange
 // @summary Auto-lifted identical-shape clone of 0x004A5F70 (OwnedPointerRange::destroyPointerRange).
-namespace lift_004A5F70 {
 // Known callee 0x00644F30: Unknown::invokeNestedVirtualSlot0 (extern void fn_00644F30(void* self))
 extern void ext_00676C90(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; called with one pointer argument)
@@ -470,9 +437,7 @@ static inline void invalidParameterIf(bool bad) {
     }
 }
 
-// @name OwnedPointerRange::destroyPointerRange
 // @class OwnedPointerRange
-// @summary Walks slots in [first, last) of an owning range, and for each non-null pointer calls ext_00644F30 then frees it via ext_006A5C5C.
 // @field OwnedPointerRange +0x08 void** field_0x08
 extern void fn_004EFA50(OwnedPointerRange* owner, void** first, OwnedPointerRange* ownerCheck, void** last) {
     void** cur = first;
@@ -496,7 +461,6 @@ extern void fn_004EFA50(OwnedPointerRange* owner, void** first, OwnedPointerRang
         ext_006A5C5C(obj);
     }
 }
-} // namespace lift_004A5F70
 } // namespace lift_004EFA50
 
 // [0x004EC380]
@@ -1204,15 +1168,12 @@ extern void __cdecl fn_004E7540(void** arr, int32_t start, int32_t len, void* va
 namespace lift_004EFDD0 {
 // @name StringPairList::clearAndReleaseHandle
 // @summary Auto-lifted identical-shape clone of 0x004F02A0 (StringPairList::clearAndReleaseHandle).
-namespace lift_004F02A0 {
 // Known callee 0x004EFDF0: StringPairList::clear (Clears all nodes in a doubly-linked list of string pairs and resets size to zero.)
 extern void ext_004AEE60(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(DWORD arg);
 
-// @name StringPairList::clearAndReleaseHandle
 // @class StringPairList
-// @summary Clears the string pair list, passes the value at +0x04 to MFC80 ord_764, then zeroes +0x04.
 // @field StringPairList +0x04 DWORD field_0x04
 void fn_004EFDD0(void* self) {
     ext_004AEE60(self);
@@ -1220,7 +1181,6 @@ void fn_004EFDD0(void* self) {
     ext_006A5C5C(value);
     lift_field<DWORD>(self, 0x04) = 0;
 }
-} // namespace lift_004F02A0
 } // namespace lift_004EFDD0
 
 // [0x004EF8D0] sub_004EF8D0 (154 bytes)
@@ -2959,7 +2919,6 @@ void fn_004E5970(void* self, const char* p) {
 namespace lift_004E9110 {
 // @name SelectionBuffer::eraseRangeAndDynCastEach
 // @summary Auto-lifted identical-shape clone of 0x004E9040 (Unknown::eraseRangeAndDynCastEach_004E9040).
-namespace lift_004E9040 {
 // Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
 extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
 // Unlifted callee 0x0050ED40 (172B); signature inferred from call site: (self, count).
@@ -2986,9 +2945,7 @@ static inline bool below(const void* a, const void* b) {
     return reinterpret_cast<uintptr_t>(a) < reinterpret_cast<uintptr_t>(b);
 }
 
-// @name SelectionBuffer::eraseRangeAndDynCastEach
 // @class SelectionBuffer
-// @summary Validates a [first,last) int32 range object, erases it via eraseInt32Range, then dynamic_casts each remaining element and invokes 0x0041A920 on each non-null match.
 // @field Unknown +0x04 void* first
 // @field Unknown +0x08 void* last
 void fn_004E9110(void* /*arg0 (unused)*/, void* self) {
@@ -3032,7 +2989,6 @@ void fn_004E9110(void* /*arg0 (unused)*/, void* self) {
         esi += 4;
     }
 }
-} // namespace lift_004E9040
 } // namespace lift_004E9110
 
 // [0x004E3D30]
@@ -3091,7 +3047,6 @@ extern void __fastcall fn_004E9630(void* self, int edx_unused, void* a1, int a2,
 namespace lift_004E89E0 {
 // @name SelectionBuffer::castRangeInsert
 // @summary Auto-lifted identical-shape clone of 0x004DA820 (Unknown::castRangeInsert_004DA820).
-namespace lift_004DA820 {
 // Known callee 0x0041A920: sub_0041A920 (thiscall, 1 stack arg: pointer to result slot)
 extern void ext_0041A920(void* self, void** slot);
 // Known callee 0x00596660: eraseInt32Range (Validates (self-pointer) args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, and writes a 2-pointer result to out.)
@@ -3102,9 +3057,7 @@ extern int mem_00925134;
 extern int mem_00A2E2D8;
 extern int mem_00A2E2F8;
 
-// @name SelectionBuffer::castRangeInsert
 // @class SelectionBuffer
-// @summary Erases arg2's full range, then for each 28-byte element of arg1 calls a vtable[6] lookup, dynamic-casts the result, and forwards non-null casts to sub_0041A920.
 // @field Unknown +0x00 void** vtable
 // @field Unknown +0x04 uint8_t* field_0x04
 // @field Unknown +0x08 uint8_t* field_0x08
@@ -3160,23 +3113,19 @@ void fn_004E89E0(void* self, void* arg1, void* arg2, void* arg3) {
         elem += 0x1c;
     }
 }
-} // namespace lift_004DA820
 } // namespace lift_004E89E0
 
 // [0x004E96C0] sub_004E96C0 (130 bytes)
 namespace lift_004E96C0 {
 // @name SelectionBuffer::buildAndFree
 // @summary Auto-lifted identical-shape clone of 0x004E9630 (Unknown::buildAndFree).
-namespace lift_004E9630 {
 extern void ext_00483750(void* a, void* out);
 extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(void* p);
 extern int mem_0087BA98;
 
-// @name SelectionBuffer::buildAndFree
 // @class SelectionBuffer
-// @summary Runs sub_004E8AB0 on arg1, calls sub_004E91E0 with a zeroed 3-word local buffer, then frees the buffer's first word if non-null.
 extern void __fastcall fn_004E96C0(void* self, int edx_unused, void* a1, int a2, int a3, int a4) {
     (void)edx_unused;
     void* tmp = nullptr;
@@ -3187,20 +3136,16 @@ extern void __fastcall fn_004E96C0(void* self, int edx_unused, void* a1, int a2,
         ext_006A5C5C(buf[0]);
     }
 }
-} // namespace lift_004E9630
 } // namespace lift_004E96C0
 
 // [0x004E3B60] sub_004E3B60 (141 bytes)
 namespace lift_004E3B60 {
 // @name ArrayOf8::insertRangeIterator
 // @summary Auto-lifted identical-shape clone of 0x004AF300 (ArrayOf8::insertRangeIterator).
-namespace lift_004AF300 {
 extern void ext_004E31D0(void* self, uint32_t p, uint32_t flag, uint32_t pos, uint32_t n);
 extern int mem_00925134;
 
-// @name ArrayOf8::insertRangeIterator
 // @class ArrayOf8
-// @summary Inserts n 8-byte elements at pos via sub_004AF060, then returns {self, begin + index*8} through out.
 // @field ArrayOf8 +0x04 uint32_t begin
 // @field ArrayOf8 +0x08 uint32_t end
 void fn_004E3B60(void* self, uint32_t* out, uint32_t p, uint32_t pos, uint32_t n) {
@@ -3237,20 +3182,16 @@ void fn_004E3B60(void* self, uint32_t* out, uint32_t p, uint32_t pos, uint32_t n
     out[0] = self_addr;
     out[1] = cursor;
 }
-} // namespace lift_004AF300
 } // namespace lift_004E3B60
 
 // [0x004E5180] sub_004E5180 (62 bytes)
 namespace lift_004E5180 {
 // @name VMCSModes::DefaultImplementation::StdListClear
 // @summary Auto-lifted identical-shape clone of 0x0049E8D0 (StdListClear).
-namespace lift_0049E8D0 {
 void __thiscall ext_004E3480(void* ecx);
 void __cdecl ext_006A5C5C(void* ptr);
 
-// @name VMCSModes::DefaultImplementation::StdListClear
 // @class VMCSModes::DefaultImplementation
-// @summary Clears a doubly-linked list by unlinking its sentinel head, destroying each element, and freeing each node.
 // @field StdList +0x04 void* head
 // @field StdList +0x08 uint32_t size
 void __thiscall fn_004E5180(void* ecx) {
@@ -3273,7 +3214,6 @@ void __thiscall fn_004E5180(void* ecx) {
         node = next;
     } while (node != lift_field<void*>(self, 0x4));
 }
-} // namespace lift_0049E8D0
 } // namespace lift_004E5180
 
 // [0x004EB950]
@@ -3355,15 +3295,15 @@ extern void __thiscall ext_004E4D90(void* self, const char* text);
 
 void fn_004E58E0(void* self) {
     void* out = nullptr;
-    ext_004E5850(self, &out, reinterpret_cast<const char*>(0x0093E1B8));
+    ext_004E5850(self, &out, "TriggeredEventData");
     ext_004E48C0(&out, mem_00A9F554);
-    ext_004E4970(&out, reinterpret_cast<const char*>(0x0094ADEC));
-    ext_004E4A20(&out, reinterpret_cast<const char*>(0x0094ADDC));
+    ext_004E4970(&out, "passiveEnabled");
+    ext_004E4A20(&out, "activeEnabled");
     ext_004E4AD0(&out, mem_00A9F9C4);
-    ext_004E4B80(&out, reinterpret_cast<const char*>(0x0094ADC4));
-    ext_004E4C30(&out, reinterpret_cast<const char*>(0x0094ADAC));
-    ext_004E4CE0(&out, reinterpret_cast<const char*>(0x00948514));
-    ext_004E4D90(&out, reinterpret_cast<const char*>(0x0093E1AC));
+    ext_004E4B80(&out, "motionStartFrameNumber");
+    ext_004E4C30(&out, "motionEndFrameNumber");
+    ext_004E4CE0(&out, "visibility");
+    ext_004E4D90(&out, "blendPeriod");
 }
 } // namespace lift_004E58E0
 
@@ -6269,7 +6209,7 @@ void sub_004EBAB0(void* owner, std::string* out_str) {
         const std::string& elem_name = lift_field<std::string>(as_ptr(elem), 0x04);
         if (elem_name == mem_00AA2350) {
             if (!first_item) {
-                std::ostream* os = ext_00435D00(&oss, reinterpret_cast<const char*>(0x0092F14C));
+                std::ostream* os = ext_00435D00(&oss, ";");
                 (*os) << std::endl;
             }
 
@@ -6524,11 +6464,11 @@ void __cdecl sub_004EEDC0(void* self) {
 
     const char* key_cstr = static_cast<const char*>(mem_00A9F260);
     const char* values[] = {
-        reinterpret_cast<const char*>(0x0094C04C),
-        reinterpret_cast<const char*>(0x0094C02C),
-        reinterpret_cast<const char*>(0x0094C018),
-        reinterpret_cast<const char*>(0x0094C000),
-        reinterpret_cast<const char*>(0x0094BFEC),
+        "MetaBodySelection",
+        "MetaBodyAndCollisionSelection",
+        "CollisionSelection",
+        "FluidObjectSelection",
+        "CharacterSelection",
     };
 
     for (const char* val_cstr : values) {
@@ -6568,17 +6508,17 @@ void __cdecl sub_004EF030(void) {
     auto str_dtor = reinterpret_cast<StrDtorFn>(mem_00924FF4);
 
     uint8_t obj[0x1c];
-    ext_004EED30(ext_006798D0(), obj, reinterpret_cast<const char*>(0x0094C088));
-    ext_004EE630(obj, reinterpret_cast<const char*>(0x0094C078));
-    ext_004EE6B0(obj, reinterpret_cast<const char*>(0x0094C060));
+    ext_004EED30(ext_006798D0(), obj, "ValuePtrArrayObject");
+    ext_004EE630(obj, "hasValidSymbols");
+    ext_004EE6B0(obj, "getMethodForEachChild");
 
     const char* key_cstr = static_cast<const char*>(mem_00A9F260);
     const char* values[] = {
-        reinterpret_cast<const char*>(0x0094C04C),
-        reinterpret_cast<const char*>(0x0094C02C),
-        reinterpret_cast<const char*>(0x0094C018),
-        reinterpret_cast<const char*>(0x0094C000),
-        reinterpret_cast<const char*>(0x0094BFEC),
+        "MetaBodySelection",
+        "MetaBodyAndCollisionSelection",
+        "CollisionSelection",
+        "FluidObjectSelection",
+        "CharacterSelection",
     };
 
     for (const char* val_cstr : values) {

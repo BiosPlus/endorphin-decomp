@@ -1,9 +1,12 @@
-// Lifted C++ translation unit: lifted/NMData/RigEventData.cpp
+// Translated C++20 unit: src/translated/NMData/RigEventData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+#include <new>
 #include <string>
+
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9F218;
-#include <cstring>
 extern "C" void ext_00661650(void* self);
 extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2);
 
@@ -19,7 +22,6 @@ extern "C" void __thiscall fn_004D3D00(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_004DC710(void* self, void* owner);
 
@@ -35,7 +37,6 @@ void* fn_004D3C20(void* self, void* arg1, uint32_t arg2) {
     }
     return arg1;
 }
-#include <cstdint>
 
 // [0x004DCB20] NMData::RigEventData::vfunc_17_off_C (99 bytes)
 // @name NMData::RigEventData::vfunc_17_off_C
@@ -66,7 +67,7 @@ void* __thiscall fn_004D3C60(void* self, void* out_result, const void* name) {
     using StdStringEqCStrFn = uint8_t(__cdecl*)(const void*, const char*);
     auto str_eq = reinterpret_cast<StdStringEqCStrFn>(static_cast<uintptr_t>(mem_00924FC0));
 
-    if (str_eq(name, reinterpret_cast<const char*>(0x00948360)) != 0) {
+    if (str_eq(name, "Source") != 0) {
         ext_00661650(out_result, static_cast<const uint8_t*>(self) + 0x398);
         return out_result;
     }

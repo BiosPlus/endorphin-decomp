@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MagnetJoint.cpp
+// Translated C++20 unit: src/translated/classes/MagnetJoint.cpp
 #include "lift_compat.h"
 #include <cstring>
 
@@ -123,7 +123,6 @@ namespace lift_0065A0D0 {
 // @class MagnetJoint
 // @summary Auto-lifted identical-shape clone of 0x00658B00 (RelationshipHinge::vfunc_7).
 // @field MagnetJoint +0x6C uint32_t field_0x6C
-namespace lift_00658B00 {
 // Known callee 0x007D8700: sub_007D8700 (identity: returns its first stack argument unchanged)
 extern uint32_t ext_007D8700(uint32_t arg0);
 // Known callee 0x007C9260: Unknown::getField9CBit0 (returns bit 0 of the 32-bit field at +0x9C of the object)
@@ -132,9 +131,6 @@ extern uint32_t ext_007C9260(uint32_t self);
 extern void ext_007C9860(uint32_t arg0);
 // Metadata-only callee: listed in CALLEES but never called by the 45 bytes below.
 
-// @name RelationshipHinge::vfunc_7
-// @class RelationshipHinge
-// @summary Passes field +0x64 through identity 0x007D8700; if 0x007C9260 on that value is nonzero, calls 0x007C9860 with the value passed through 0x007D8700 again.
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_0065A0D0(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
@@ -145,7 +141,6 @@ void fn_0065A0D0(void* self) {
         ext_007C9860(second);
     }
 }
-} // namespace lift_00658B00
 } // namespace lift_0065A0D0
 
 // [0x0065A590] MagnetJoint::vfunc_47 (225 bytes)

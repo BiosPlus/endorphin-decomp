@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/JointTool.cpp
+// Translated C++20 unit: src/translated/classes/JointTool.cpp
 #include "lift_compat.h"
 
 // [0x005470F0]

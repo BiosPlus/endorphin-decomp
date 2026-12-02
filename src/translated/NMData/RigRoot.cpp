@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/RigRoot.cpp
+// Translated C++20 unit: src/translated/NMData/RigRoot.cpp
 #include "lift_compat.h"
+
 extern "C" uint32_t mem_00A9F288;
 extern "C" void* ext_006404E0(void* arg, uint32_t value);
 extern "C" void ext_005AA6C0(void* self, void* arg);

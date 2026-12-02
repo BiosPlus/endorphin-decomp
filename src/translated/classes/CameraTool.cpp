@@ -1,8 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/CameraTool.cpp
+// Translated C++20 unit: src/translated/classes/CameraTool.cpp
 #include "lift_compat.h"
 #include <cstdint>
-#include <cstring>
 #include <cstdlib>
+#include <cstring>
 
 // [0x00543470] CameraTool::vfunc_32 (71 bytes)
 namespace lift_00543470 {
@@ -147,7 +147,6 @@ extern const uint32_t mem_00A9F80C;
 extern const uint32_t mem_00A9FADC;
 extern const uint32_t mem_00A9F978;
 
-namespace lift_00543C60 {
 
 constexpr uint32_t kSentinelNotFound = 0x00B53A34;
 constexpr uint32_t kSentinelDefault  = 0x00B53B30;
@@ -164,7 +163,6 @@ inline uint32_t normalize_sentinel(uint32_t v) {
     return is_sentinel(v) ? kSentinelDefault : v;
 }
 
-} // namespace lift_00543C60
 
 // @name CameraTool::vfunc_2
 // @class CameraTool

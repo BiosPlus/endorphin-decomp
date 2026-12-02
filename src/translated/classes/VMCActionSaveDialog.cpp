@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VMCActionSaveDialog.cpp
+// Translated C++20 unit: src/translated/classes/VMCActionSaveDialog.cpp
 #include "lift_compat.h"
 
 // [0x00468040] VMCActionSaveDialog::vfunc_90 (303 bytes)

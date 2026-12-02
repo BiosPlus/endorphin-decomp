@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCFontPropertiesFactory.cpp
+// Translated C++20 unit: src/translated/classes/GWCFontPropertiesFactory.cpp
 #include "lift_compat.h"
 
 // [0x006B19D0] fn_006B19D0 (202 bytes)

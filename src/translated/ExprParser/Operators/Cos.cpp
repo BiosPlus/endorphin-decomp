@@ -1,12 +1,11 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Cos.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Cos.cpp
 #include "lift_compat.h"
+#include <cmath>
 
 // [0x006A19D0]
 // @name ExprParser::Operators::Cos::vfunc_3
 // @class ExprParser::Operators::Cos
 // @summary Evaluates unary operand via vfunc_1, applies cos, and stores result via vfunc_7
-#include "lift_compat.h"
-#include <cmath>
 
 void __thiscall fn_006A19D0(void* self, void* ctx) {
     (void)self;

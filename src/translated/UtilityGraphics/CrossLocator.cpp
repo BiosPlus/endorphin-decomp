@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/CrossLocator.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/CrossLocator.cpp
 #include "lift_compat.h"
 
 // [0x00538780]

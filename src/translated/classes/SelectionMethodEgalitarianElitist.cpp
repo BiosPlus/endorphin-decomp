@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SelectionMethodEgalitarianElitist.cpp
+// Translated C++20 unit: src/translated/classes/SelectionMethodEgalitarianElitist.cpp
 #include "lift_compat.h"
 
 // [0x00518150] SelectionMethodEgalitarianElitist::vfunc_2 (563 bytes)

@@ -1,13 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_780000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_780000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <cstdarg>
 #include <cstring>
-#include <bit>
-#include <cstdint>
 
-#include <cstdint>
 namespace lift_00780250 {
 // @name UnknownClass::destroyField04
 // @class UnknownClass
@@ -22,8 +23,6 @@ void __thiscall fn_00780250(void* self) {
     ext_006A5C5C(val);
 }
 } // namespace lift_00780250
-#include <cmath>
-#include <cstddef>
 
 // [0x00782B10]
 namespace lift_00782B10 {
@@ -68,7 +67,7 @@ namespace lift_00782B80 {
 extern const char mem_00AAF2CC[];
 extern const char mem_00AAF2D8[];
 
-// @name descriptiveName: sub_00782B80 (selects "Relative"/"Absolute" label)
+// @name GetRelativeAbsoluteName
 // @class (none; free function)
 // @summary Maps a mode selector (0 = "Relative", 1 = "Absolute") to a static label string; returns nullptr for other values.
 const char* sub_00782B80(DWORD mode) {
@@ -378,9 +377,6 @@ uint32_t __cdecl fn_00782B30(uint32_t selector) {
 namespace lift_00782BD0 {
 // @name selectStaticAddressByIndex
 // @summary Auto-lifted identical-shape clone of 0x00782B30 (selectStaticAddressByIndex).
-namespace lift_00782B30 {
-// @name selectStaticAddressByIndex
-// @summary Maps selector 0/1/2 to one of three static addresses; any other value yields 0.
 uint32_t __cdecl fn_00782BD0(uint32_t selector) {
     switch (selector) {
         case 0:  return 0xAAF2BCu;
@@ -389,16 +385,12 @@ uint32_t __cdecl fn_00782BD0(uint32_t selector) {
         default: return 0u;
     }
 }
-} // namespace lift_00782B30
 } // namespace lift_00782BD0
 
 // [0x00782C80] sub_00782C80 (48 bytes)
 namespace lift_00782C80 {
 // @name selectStaticAddressByIndex
 // @summary Auto-lifted identical-shape clone of 0x00782B30 (selectStaticAddressByIndex).
-namespace lift_00782B30 {
-// @name selectStaticAddressByIndex
-// @summary Maps selector 0/1/2 to one of three static addresses; any other value yields 0.
 uint32_t __cdecl fn_00782C80(uint32_t selector) {
     switch (selector) {
         case 0:  return 0xAAF328u;
@@ -407,16 +399,12 @@ uint32_t __cdecl fn_00782C80(uint32_t selector) {
         default: return 0u;
     }
 }
-} // namespace lift_00782B30
 } // namespace lift_00782C80
 
 // [0x00782CD0] sub_00782CD0 (48 bytes)
 namespace lift_00782CD0 {
 // @name selectStaticAddressByIndex
 // @summary Auto-lifted identical-shape clone of 0x00782B30 (selectStaticAddressByIndex).
-namespace lift_00782B30 {
-// @name selectStaticAddressByIndex
-// @summary Maps selector 0/1/2 to one of three static addresses; any other value yields 0.
 uint32_t __cdecl fn_00782CD0(uint32_t selector) {
     switch (selector) {
         case 0:  return 0xAAF360u;
@@ -425,7 +413,6 @@ uint32_t __cdecl fn_00782CD0(uint32_t selector) {
         default: return 0u;
     }
 }
-} // namespace lift_00782B30
 } // namespace lift_00782CD0
 
 // [0x007837A0]
@@ -926,13 +913,10 @@ extern uint32_t __thiscall fn_007846D0(void* self, uint32_t key, int32_t* outInd
 namespace lift_00782E70 {
 // @name SortedArray::findValue
 // @summary Auto-lifted identical-shape clone of 0x007846D0 (SortedArray::findValue).
-namespace lift_007846D0 {
 extern int32_t __thiscall ext_00782F70(void* self);
 extern void* __thiscall ext_00783020(void* self, uint32_t key_val);
 
-// @name SortedArray::findValue
 // @class SortedArray
-// @summary Sorts the array if dirty, binary-searches for key; on hit writes element index (optional out) and returns element +0x04, on miss writes -1 (optional out) and returns 0.
 // @field SortedArray +0x00 void* field_0x00
 extern uint32_t __thiscall fn_00782E70(void* self, uint32_t key, int32_t* outIndex) {
     (void)ext_00782F70(self);
@@ -952,7 +936,6 @@ extern uint32_t __thiscall fn_00782E70(void* self, uint32_t key, int32_t* outInd
     }
     return 0u;
 }
-} // namespace lift_007846D0
 } // namespace lift_00782E70
 
 // [0x00784DD0]
@@ -2975,15 +2958,12 @@ int32_t fn_0078C3B0(void* self, const char* s) {
 namespace lift_00786270 {
 // @name FbxImporter::initWithSubobjectAndDefaults
 // @summary Auto-lifted identical-shape clone of 0x00785810 (Unknown::initWithSubobjectAndDefaults_00785810).
-namespace lift_00785810 {
 // Known callee 0x007853D0: Unknown::initWithSubobject_007853D0 (Stores arg1 at +0x08, zeroes +0x10..+0x1C, initializes the sub-object at +0x20 via ext_006E73B0(arg2, arg3), sets the vtable pointer at +0x00, and returns this.)
 extern void* __thiscall ext_007853D0(void* self, DWORD arg1, DWORD arg2, DWORD arg3);
 // Known callee 0x00785E00: initDefaultParameters (Initializes six 64-bit fields and two byte flags on the object, then tail-calls ext_007857F0.)
 extern void __thiscall ext_007865D0(void* self);
 
-// @name FbxImporter::initWithSubobjectAndDefaults
 // @class FbxImporter
-// @summary Calls ext_007853D0(self, 0x00AAF418, 0x00AAF410, 2), stores vtable 0x00996F00 at +0x00, calls ext_00785E00(self), and returns self.
 // @field Unknown +0x00 DWORD vtable
 void* fn_00786270(void* self) {
     // push -1 / SEH frame setup / restore: exception-frame bookkeeping, not program logic; omitted.
@@ -3002,7 +2982,6 @@ void* fn_00786270(void* self) {
     // mov eax, esi : return self
     return self;
 }
-} // namespace lift_00785810
 } // namespace lift_00786270
 
 // [0x0078CAF0]
@@ -3115,19 +3094,15 @@ void __thiscall fn_00787430(
 namespace lift_00789C40 {
 // @name FbxWriter::FindInEmbeddedSortedArray
 // @summary Auto-lifted identical-shape clone of 0x00736C90 (Unknown::FindInEmbeddedSortedArray).
-namespace lift_00736C90 {
 // Known callee 0x00782E70: sub_00782E70 (Auto-lifted identical-shape clone of 0x007846D0 (SortedArray::findValue).)
 extern uint32_t ext_00782EC0(void* self, uint32_t key, int32_t* outIndex);
 
-// @name FbxWriter::FindInEmbeddedSortedArray
 // @class FbxWriter
-// @summary Forwards a key lookup to the SortedArray embedded at this+0xB8 and returns its result (no out-index).
 // @field Unknown +0xB8 SortedArray field_0xB8
 uint32_t fn_00789C40(void* self, uint32_t key) {
     // Equivalent of: push 0; push key; this += 0xB8; call findValue; ret 4
     return ext_00782EC0(static_cast<uint8_t*>(self) + 0x4, key, nullptr);
 }
-} // namespace lift_00736C90
 } // namespace lift_00789C40
 
 // [0x007895F0] sub_007895F0 (48 bytes)
@@ -3163,13 +3138,10 @@ void __thiscall fn_007895F0(void* self, void* a1, void* a2) {
 namespace lift_007895C0 {
 // @name StreamWrapper::dispatchTwoArgsViaField08OrField14
 // @summary Auto-lifted identical-shape clone of 0x007895F0 (dispatchTwoArgsViaField08OrField14).
-namespace lift_007895F0 {
 // Metadata-only callees: the bytes never call these directly (only vtable calls),
 // so they are referenced by address only (no code emitted, no call made).
 
-// @name StreamWrapper::dispatchTwoArgsViaField08OrField14
 // @class StreamWrapper
-// @summary Forwards two stack arguments to a virtual slot (+0x1C) of self->+0x08 if non-null, else to a virtual slot (+0x30) of self->+0x14.
 // @field Unknown +0x08 void* child08
 // @field Unknown +0x14 void* child14
 
@@ -3189,20 +3161,16 @@ void __thiscall fn_007895C0(void* self, void* a1, void* a2) {
     auto fn = reinterpret_cast<VirtualTwoArgFn>(lift_field<void*>(vtbl, 0x10));
     fn(child14, a1, a2);
 }
-} // namespace lift_007895F0
 } // namespace lift_007895C0
 
 // [0x00789620] sub_00789620 (48 bytes)
 namespace lift_00789620 {
 // @name StreamWrapper::dispatchTwoArgsViaField08OrField14
 // @summary Auto-lifted identical-shape clone of 0x007895F0 (dispatchTwoArgsViaField08OrField14).
-namespace lift_007895F0 {
 // Metadata-only callees: the bytes never call these directly (only vtable calls),
 // so they are referenced by address only (no code emitted, no call made).
 
-// @name StreamWrapper::dispatchTwoArgsViaField08OrField14
 // @class StreamWrapper
-// @summary Forwards two stack arguments to a virtual slot (+0x1C) of self->+0x08 if non-null, else to a virtual slot (+0x30) of self->+0x14.
 // @field Unknown +0x08 void* child08
 // @field Unknown +0x14 void* child14
 
@@ -3222,7 +3190,6 @@ void __thiscall fn_00789620(void* self, void* a1, void* a2) {
     auto fn = reinterpret_cast<VirtualTwoArgFn>(lift_field<void*>(vtbl, 0x34));
     fn(child14, a1, a2);
 }
-} // namespace lift_007895F0
 } // namespace lift_00789620
 
 // [0x0078BFD0] sub_0078BFD0 (48 bytes)
@@ -3245,20 +3212,16 @@ void fn_0078BFD0(void* self, int32_t arg1, int32_t arg2) {
 namespace lift_0078C000 {
 // @name StreamWrapper::forwardToSub_0078B450
 // @summary Auto-lifted identical-shape clone of 0x0078BFD0 (Unknown::forwardToSub_0078B450_0078BFD0).
-namespace lift_0078BFD0 {
 // Known callee 0x0078B450: sub_0078B450 (768B, cdecl, five stack arguments; semantics not yet identified).
 extern void ext_0078B750(void* a, void* b, int32_t c, int32_t d, int32_t e);
 
-// @name StreamWrapper::forwardToSub_0078B450
 // @class StreamWrapper
-// @summary Thiscall forwarder: passes this+0x4C and this+0x74 addresses, arg1, constant 0x80 and arg2 to sub_0078B450.
 // @field Unknown +0x4C uint8_t field_0x4C
 // @field Unknown +0x74 uint8_t field_0x74
 void fn_0078C000(void* self, int32_t arg1, int32_t arg2) {
     uint8_t* base = static_cast<uint8_t*>(self);
     ext_0078B750(base + 0x4C, base + 0x74, arg1, 0x80, arg2);
 }
-} // namespace lift_0078BFD0
 } // namespace lift_0078C000
 
 // [0x00784110] sub_00784110 (80 bytes)
@@ -3287,13 +3250,10 @@ extern void __fastcall fn_00784110(void* self, void* edx, char* other) {
 namespace lift_00784160 {
 // @name Container::processFlaggedChildren
 // @summary Auto-lifted identical-shape clone of 0x00784110 (Container::processFlaggedChildren).
-namespace lift_00784110 {
 extern void* __fastcall ext_0071E680(void* self);
 extern void __fastcall ext_007842E0(void* self, void* edx, void* item);
 
-// @name Container::processFlaggedChildren
 // @class Container
-// @summary Iterates the child array of other and calls sub_007841B0 for each child whose flag bit 4 is set.
 // @field Container +0xC0 int childCount
 // @field Container +0xD0 void** children
 extern void __fastcall fn_00784160(void* self, void* edx, char* other) {
@@ -3306,7 +3266,6 @@ extern void __fastcall fn_00784160(void* self, void* edx, char* other) {
         count = *(int*)(other + 0xC0);
     }
 }
-} // namespace lift_00784110
 } // namespace lift_00784160
 
 // [0x00789BB0] sub_00789BB0 (48 bytes)
@@ -5396,7 +5355,6 @@ namespace lift_0078BEF0 {
 // @field StreamWrapper +0x00 uint32_t vtable
 // @field StreamWrapper +0x1C uint32_t field_0x1C
 // @field StreamWrapper +0x24 uint32_t field_0x24
-namespace lift_0078BEF0 {
 
 extern uint32_t ext_00789670(void* self, uint32_t arg0);
 
@@ -5421,7 +5379,6 @@ void fn_0078BEF0(void* self, uint32_t arg0) {
     }
 }
 
-} // namespace lift_0078BEF0
 } // namespace lift_0078BEF0
 
 // [0x0078C1D0] sub_0078C1D0 (80 bytes)

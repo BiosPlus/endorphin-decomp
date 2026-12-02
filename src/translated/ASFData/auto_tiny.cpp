@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ASFData/auto_tiny.cpp
+// Translated C++20 unit: src/translated/ASFData/auto_tiny.cpp
 #include "lift_compat.h"
 
 // [0x00569FC0]

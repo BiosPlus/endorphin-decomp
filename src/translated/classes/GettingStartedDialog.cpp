@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GettingStartedDialog.cpp
+// Translated C++20 unit: src/translated/classes/GettingStartedDialog.cpp
 #include "lift_compat.h"
 
 // [0x0041B3C0] GettingStartedDialog::vfunc_71 (16 bytes)

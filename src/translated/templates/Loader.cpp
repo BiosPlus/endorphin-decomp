@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/Loader.cpp
+// Translated C++20 unit: src/translated/templates/Loader.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCHotKeyPropertiesFactory.cpp
+// Translated C++20 unit: src/translated/classes/GWCHotKeyPropertiesFactory.cpp
 #include "lift_compat.h"
 
 // [0x006B1840]

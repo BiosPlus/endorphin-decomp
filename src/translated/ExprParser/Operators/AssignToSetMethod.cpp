@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/AssignToSetMethod.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/AssignToSetMethod.cpp
 #include "lift_compat.h"
 
 // [0x006A1FB0]

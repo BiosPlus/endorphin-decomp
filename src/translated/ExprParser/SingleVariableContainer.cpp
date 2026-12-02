@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/SingleVariableContainer.cpp
+// Translated C++20 unit: src/translated/ExprParser/SingleVariableContainer.cpp
 #include "lift_compat.h"
+
 namespace {
 // 32-bit guest addresses are carried as uint32_t and converted to host pointers here.
 inline void* as_ptr(uint32_t a) { return reinterpret_cast<void*>(static_cast<uintptr_t>(a)); }

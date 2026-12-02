@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMCAutoCompleteList.cpp
+// Translated C++20 unit: src/translated/classes/NMCAutoCompleteList.cpp
 #include "lift_compat.h"
 
 // [0x006B8AB0]

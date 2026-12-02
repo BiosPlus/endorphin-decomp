@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ChangePrimarySelectionCommand.cpp
+// Translated C++20 unit: src/translated/classes/ChangePrimarySelectionCommand.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
@@ -14,15 +14,11 @@ namespace lift_004B0130 {
 // @field ChangePrimarySelectionCommand +0x38 void* field_0x38
 // @field ChangePrimarySelectionCommand +0x3C uint32_t field_0x3C
 // @field ChangePrimarySelectionCommand +0x40 uint32_t field_0x40
-namespace lift_0048F920 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(void* p);
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
 extern void ext_00665810(void* self);
 
-// @name SetTriggeredEventFrameRangeCommand::scalarDeletingDtor
-// @class Commands::SetTriggeredEventFrameRangeCommand
-// @summary Releases the owned pointers at +0x30 and +0x40, zeroes the range fields, resets the base via sub_00665810, and frees the object when flags bit 0 is set.
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x38 uint32_t field_0x38
@@ -53,7 +49,6 @@ void* fn_004B0130(void* self, uint8_t flags) {
     }
     return self;
 }
-} // namespace lift_0048F920
 } // namespace lift_004B0130
 
 // [0x004B00E0] ChangePrimarySelectionCommand::vfunc_3 (34 bytes)
@@ -64,20 +59,15 @@ extern const std::string mem_0092AB40;
 // @class ChangePrimarySelectionCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field ChangePrimarySelectionCommand +0x0 void** vptr
-namespace lift_005C3270 {
 // Static std::string object at VA 0x00B44944 (copy source).
 extern const std::string mem_0092AB40;
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
-// @name NMData::FluidObjectData::vfunc_62
-// @class NMData::FluidObjectData
-// @summary Copy-constructs a std::string from the static string at 0x00B44944 into the caller's sret buffer and returns that buffer.
 // @field NMData::FluidObjectData +0x00 void** vptr
 void* __thiscall fn_004B00E0(void* self, void* out) {
     (void)self;
     mem_00924FE4(out, mem_0092AB40);
     return out;
 }
-} // namespace lift_005C3270
 } // namespace lift_004B00E0

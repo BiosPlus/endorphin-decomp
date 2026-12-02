@@ -1,6 +1,7 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorAbsoluteTime.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorAbsoluteTime.cpp
 #include "lift_compat.h"
 #include <cstdint>
+
 // Base-class destructor body (0x005FF040), invoked with `this` in ECX.
 extern "C" void ext_005FF040(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)

@@ -1,13 +1,13 @@
-// Lifted C++ translation unit: lifted/NMData/PoseData.cpp
+// Translated C++20 unit: src/translated/NMData/PoseData.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-// Global string-literal pointer (value 0x00986778 in .data).
-extern "C" const char* mem_00A9F1A4;
 #include <cstdint>
 #include <cstring>
+#include <new>
+#include <string>
 
-#include <cstring>
+// Global string-literal pointer (value 0x00986778 in .data).
+extern "C" const char* mem_00A9F1A4;
+
 namespace lift_0048C120 {
 extern const char* mem_00A9F1A4;
 // IAT slot for MSVCP80 basic_string(const char*, allocator) ctor; the portable

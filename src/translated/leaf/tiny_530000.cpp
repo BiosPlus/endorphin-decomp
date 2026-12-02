@@ -1,13 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_530000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_530000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" int32_t mem_00A44B84;
 extern "C" void __fastcall ext_00531AE0(void* self);
 extern "C" int mem_00954474;
 extern "C" void __fastcall ext_00532B40(void* self);
 extern "C" void __fastcall ext_00541000(void* self);
 extern "C" void __fastcall ext_00533CF0(void* self);
-#include <cstdint>
-#include <cstring>
 
 // [0x0053F894] sub_0053F894 (5 bytes)
 // @name epilogueDiscardTwoAndRet4
@@ -85,22 +86,16 @@ uint32_t __thiscall sub_0053F550(uint32_t self) {
 
 // [0x00530650] sub_00530650 (12 bytes)
 namespace lift_00530650 {
-extern int32_t mem_00A44B84;
-
 // @name setGlobalU32FromArg
 // @summary Auto-lifted identical-shape clone of 0x004A24A0 (setGlobalU32FromArg).
-namespace lift_004A24A0 {
 extern uint32_t mem_00A44B84;
 
-// @name setGlobalU32FromArg
-// @summary Stores its single stack argument (stdcall, callee pops 4 bytes) into the global mem_00A35B7C.
 void fn_00530650(uint32_t value) {
     // mov eax, [esp+4]     -> eax = first argument
     // mov [0xa35b7c], eax  -> mem_00A35B7C = eax
     mem_00A44B84 = value;
     // ret 4                -> stdcall epilogue; handled by the calling convention
 }
-} // namespace lift_004A24A0
 } // namespace lift_00530650
 
 // [0x00533D40] sub_00533D40 (13 bytes)
@@ -145,54 +140,42 @@ void fn_00532B80() {
 namespace lift_00530690 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
-namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00540D00(void* self);
 
-// @name call_vfunc_9
-// @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530690(void* self) {
     void* inner = lift_field<void*>(self, 0x10);
     return ext_00540D00(static_cast<uint8_t*>(inner) + 0x9C);
 }
-} // namespace lift_00515840
 } // namespace lift_00530690
 
 // [0x00530720] sub_00530720 (14 bytes)
 namespace lift_00530720 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
-namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00542FE0(void* self);
 
-// @name call_vfunc_9
-// @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530720(void* self) {
     void* inner = lift_field<void*>(self, 0x10);
     return ext_00542FE0(static_cast<uint8_t*>(inner) + 0x9C);
 }
-} // namespace lift_00515840
 } // namespace lift_00530720
 
 // [0x00530730] sub_00530730 (14 bytes)
 namespace lift_00530730 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
-namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_00542740(void* self);
 
-// @name call_vfunc_9
-// @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00530730(void* self) {
     void* inner = lift_field<void*>(self, 0x10);
     return ext_00542740(static_cast<uint8_t*>(inner) + 0x9C);
 }
-} // namespace lift_00515840
 } // namespace lift_00530730
 
 // [0x005304A0]
@@ -217,12 +200,9 @@ void __thiscall fn_005304A0(Unknown* self, uint8_t value) {
 namespace lift_00532DB0 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
 
-// @name CompoundRenderable::vfunc_3
 // @class CompoundRenderable
-// @summary If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x18; otherwise do nothing.
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532DB0(void* self, void* arg) {
     if (arg == nullptr) {
@@ -231,19 +211,15 @@ void fn_00532DB0(void* self, void* arg) {
     // Original is a tail jump (jmp) to ext_0054C6E0 with ecx = self + 0x18 and the same stack argument.
     ext_0054C6E0(static_cast<char*>(self) + 0x224, arg);
 }
-} // namespace lift_00537A00
 } // namespace lift_00532DB0
 
 // [0x00532E00] sub_00532E00 (26 bytes)
 namespace lift_00532E00 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
 
-// @name CompoundRenderable::vfunc_3
 // @class CompoundRenderable
-// @summary If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x18; otherwise do nothing.
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532E00(void* self, void* arg) {
     if (arg == nullptr) {
@@ -252,19 +228,15 @@ void fn_00532E00(void* self, void* arg) {
     // Original is a tail jump (jmp) to ext_0054C6E0 with ecx = self + 0x18 and the same stack argument.
     ext_0054C6E0(static_cast<char*>(self) + 0x250, arg);
 }
-} // namespace lift_00537A00
 } // namespace lift_00532E00
 
 // [0x00532E20] sub_00532E20 (26 bytes)
 namespace lift_00532E20 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
 
-// @name CompoundRenderable::vfunc_3
 // @class CompoundRenderable
-// @summary If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x18; otherwise do nothing.
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532E20(void* self, void* arg) {
     if (arg == nullptr) {
@@ -273,19 +245,15 @@ void fn_00532E20(void* self, void* arg) {
     // Original is a tail jump (jmp) to ext_0054C6E0 with ecx = self + 0x18 and the same stack argument.
     ext_0054C6E0(static_cast<char*>(self) + 0x27C, arg);
 }
-} // namespace lift_00537A00
 } // namespace lift_00532E20
 
 // [0x00532E40] sub_00532E40 (26 bytes)
 namespace lift_00532E40 {
 // @name CompoundRenderable::vfunc_3
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
-namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
 
-// @name CompoundRenderable::vfunc_3
 // @class CompoundRenderable
-// @summary If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x18; otherwise do nothing.
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532E40(void* self, void* arg) {
     if (arg == nullptr) {
@@ -294,7 +262,6 @@ void fn_00532E40(void* self, void* arg) {
     // Original is a tail jump (jmp) to ext_0054C6E0 with ecx = self + 0x18 and the same stack argument.
     ext_0054C6E0(static_cast<char*>(self) + 0x2A8, arg);
 }
-} // namespace lift_00537A00
 } // namespace lift_00532E40
 
 // [0x00538CF0] sub_00538CF0 (24 bytes)
@@ -410,10 +377,7 @@ void fn_00538FA0(void* self, float f0, float f1, DWORD d0, DWORD d1) {
 namespace lift_005314C0 {
 // @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
-namespace lift_004023C0 {
-// @name AVIIO::vfunc_23
 // @class AVIIO
-// @summary Returns the dword at offset 0xD8 of the object referenced by this->+0x470.
 // @field AVIIO +0x470 uint32_t field_0x470
 // @field Unknown +0xD8 uint32_t field_0xD8
 uint32_t fn_005314C0(void* self) {
@@ -422,5 +386,4 @@ uint32_t fn_005314C0(void* self) {
     const void* inner_ptr = reinterpret_cast<const void*>(static_cast<uintptr_t>(inner));
     return lift_field<uint32_t>(inner_ptr, 0x1B0);
 }
-} // namespace lift_004023C0
 } // namespace lift_005314C0

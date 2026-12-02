@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/OptimizedMatrixStackManager.cpp
+// Translated C++20 unit: src/translated/classes/OptimizedMatrixStackManager.cpp
 #include "lift_compat.h"
 
 // [0x0054E9D0] OptimizedMatrixStackManager::vfunc_7 (30 bytes)

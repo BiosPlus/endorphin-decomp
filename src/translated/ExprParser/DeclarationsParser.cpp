@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/DeclarationsParser.cpp
+// Translated C++20 unit: src/translated/ExprParser/DeclarationsParser.cpp
 #include "lift_compat.h"
 
 // [0x00672EC0] ExprParser::DeclarationsParser::vfunc_7 (89 bytes)

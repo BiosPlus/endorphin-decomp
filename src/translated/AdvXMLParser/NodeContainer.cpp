@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/AdvXMLParser/NodeContainer.cpp
+// Translated C++20 unit: src/translated/AdvXMLParser/NodeContainer.cpp
 #include "lift_compat.h"
 
 // [0x00640EE0] AdvXMLParser::NodeContainer::vfunc_5 (104 bytes)

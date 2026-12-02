@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/XMLDocumentLoader.cpp
+// Translated C++20 unit: src/translated/classes/XMLDocumentLoader.cpp
 #include "lift_compat.h"
 
 // [0x00682100]

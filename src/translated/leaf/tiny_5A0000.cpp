@@ -1,9 +1,10 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_5A0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_5A0000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" int mem_0095EEC8;
 extern "C" void __fastcall ext_0065C660(void* self);
 extern "C" int mem_0095EEF4;
-#include <cstdint>
 
 // [0x005AA2A0] sub_005AA2A0 (11 bytes)
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadUserEditableParts(class AdvXMLParser::Element const &), 0}>::~Element const &), 0}>
@@ -27,24 +28,17 @@ extern "C" void __fastcall fn_005AA350(void* self) {
 namespace lift_005AA9E0 {
 // @name IndexedTableAddress
 // @summary Auto-lifted identical-shape clone of 0x004D0AF0 (Unknown::IndexedTableAddress).
-namespace lift_004D0AF0 {
-// @name IndexedTableAddress
-// @summary Returns 0xAE5C68 + 28 * self->field_0x190 (address of a 28-byte entry in a global table).
 // @field Unknown +0x190 DWORD field_0x190
 extern DWORD __fastcall fn_005AA9E0(void* self) {
     DWORD index = lift_field<DWORD>(self, 0x154);
     return 0xB42600u + 28u * index;
 }
-} // namespace lift_004D0AF0
 } // namespace lift_005AA9E0
 
 // [0x005AC840] sub_005AC840 (27 bytes)
 namespace lift_005AC840 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_005AC840(void* arg) {
@@ -56,7 +50,6 @@ void* fn_005AC840(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_005AC840
 
 // [0x005AC820]

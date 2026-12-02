@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/SeverEventTypes/EnableChildren.cpp
+// Translated C++20 unit: src/translated/SeverEventTypes/EnableChildren.cpp
 #include "lift_compat.h"
 
 // [0x004C8740] SeverEventTypes::EnableChildren::vfunc_0 (642 bytes)

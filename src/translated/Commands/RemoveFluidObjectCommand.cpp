@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Commands/RemoveFluidObjectCommand.cpp
+// Translated C++20 unit: src/translated/Commands/RemoveFluidObjectCommand.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
@@ -11,22 +11,17 @@ extern const std::string mem_0095F54C;
 // @class Commands::RemoveFluidObjectCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::RemoveFluidObjectCommand +0x0 void** vptr
-namespace lift_005C3270 {
 // Static std::string object at VA 0x00B44944 (copy source).
 extern const std::string mem_0095F54C;
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
-// @name NMData::FluidObjectData::vfunc_62
-// @class NMData::FluidObjectData
-// @summary Copy-constructs a std::string from the static string at 0x00B44944 into the caller's sret buffer and returns that buffer.
 // @field NMData::FluidObjectData +0x00 void** vptr
 void* __thiscall fn_005AC7F0(void* self, void* out) {
     (void)self;
     mem_00924FE4(out, mem_0095F54C);
     return out;
 }
-} // namespace lift_005C3270
 } // namespace lift_005AC7F0
 
 // [0x005ACF20] Commands::RemoveFluidObjectCommand::vfunc_1 (81 bytes)
@@ -38,7 +33,6 @@ namespace lift_005ACF20 {
 // @field Commands::RemoveFluidObjectCommand +0x10 void* object
 // @field Commands::RemoveFluidObjectCommand +0x14 void* owner
 // @field Commands::RemoveFluidObjectCommand +0x18 void* previousObject
-namespace lift_005ACC90 {
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
 extern int32_t ext_00468180(void);
 // Known callee 0x00468F70: sub_00468F70 (Auto-lifted identical-shape clone of 0x00468F90 (Unknown::forwardFieldsToSub004AF4D0).)
@@ -48,9 +42,6 @@ extern void ext_00528B60(void* self);
 // Known callee 0x005BF4A0: sub_005BF4A0 (Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).)
 extern void ext_005BF5B0(void* self, void* obj);
 
-// @name Commands::RemoveCollisionModelCommand::vfunc_1
-// @class Commands::RemoveCollisionModelCommand
-// @summary Replaces the stored target object at +0x18 with the one at +0x10, then notifies the owner and removes the object at +0x10 from the owner at +0x14.
 // @field Commands::RemoveCollisionModelCommand +0x00 void** vptr
 // @field Commands::RemoveCollisionModelCommand +0x10 void* object
 // @field Commands::RemoveCollisionModelCommand +0x14 void* owner
@@ -84,7 +75,6 @@ void fn_005ACF20(void* self) {
     void* ownerPtr = *reinterpret_cast<void**>(base + 0x14);
     ext_005BF5B0(ownerPtr, obj2);
 }
-} // namespace lift_005ACC90
 } // namespace lift_005ACF20
 
 // [0x005ACF80] Commands::RemoveFluidObjectCommand::vfunc_2 (49 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MetaXMLElement.cpp
+// Translated C++20 unit: src/translated/classes/MetaXMLElement.cpp
 #include "lift_compat.h"
 
 // [0x0068BA70]

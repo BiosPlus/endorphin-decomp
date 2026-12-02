@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Less.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Less.cpp
 #include "lift_compat.h"
+
 using FloatEvalFn = float (*)(void* thisp, void* arg);
 using BoolApplyFn = DWORD (*)(void* thisp, void* arg, DWORD flag);
 static inline void* lift_vslot(void* obj, size_t index) {

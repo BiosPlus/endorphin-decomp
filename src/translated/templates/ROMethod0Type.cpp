@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/templates/ROMethod0Type.cpp
+// Translated C++20 unit: src/translated/templates/ROMethod0Type.cpp
 #include "lift_compat.h"
+
 // Known callee 0x006720C0 (18B): invoked on self with a single zero argument.
 extern "C" void ext_006720C0(void* self, uint32_t flag);
 

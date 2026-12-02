@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_470000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_470000.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -25,9 +25,6 @@ void fn_004773B0(void* self, uint8_t flag, const void* rhs) {
 namespace lift_00476B80 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -43,7 +40,6 @@ void* fn_00476B80(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x2D) == 0);
     return eax;
 }
-} // namespace lift_005AC820
 } // namespace lift_00476B80
 
 // [0x00477500] sub_00477500 (29 bytes)

@@ -1,18 +1,18 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_480000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_480000.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
 extern "C" void __fastcall ext_004A66D0(void* self);
 extern "C" void __fastcall ext_004A6710(void* self);
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_004805E0
+// @name forwardMember_0x3B4
 // @summary Member forwarding thunk: loads subobject pointer at +0x3B4 and tail-calls sub_004A66D0.
 extern "C" void __fastcall fn_004805E0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x3B4);
     ext_004A66D0(delegate_obj);
 }
-#include <cstddef>
 
 // [0x004806C0] sub_004806C0 (11 bytes)
 // @name forwardMember_0x3B4
@@ -90,11 +90,8 @@ void Unknown::setField60IfChanged(uint32_t value) {
 namespace lift_0048ABF0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_0048A810(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0048ABF0(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x234);
@@ -102,7 +99,6 @@ void fn_0048ABF0(void* self) {
         ext_0048A810(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_0048ABF0
 
 // [0x004800A0] sub_004800A0 (21 bytes)
@@ -140,9 +136,6 @@ void* __thiscall fn_00481BB0(void* self, uint32_t value) {
 namespace lift_00486980 {
 // @name popReturnToEdiAndRet4
 // @summary Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).
-namespace lift_006722B0 {
-// @name popReturnToEdiAndRet4
-// @summary Forwards its single stack argument, together with this, to virtual slot 0x7C of the subobject at +0x4 and returns the result.
 // @field Unknown +0x04 ptr subobject
 
 struct Subobject;
@@ -161,16 +154,12 @@ int __thiscall fn_00486980(Unknown* self, int arg) {
     ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0xA4 / sizeof(void*)]);
     return fn(self, arg);
 }
-} // namespace lift_006722B0
 } // namespace lift_00486980
 
 // [0x00486D60] sub_00486D60 (27 bytes)
 namespace lift_00486D60 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_00486D60(void* arg) {
@@ -182,7 +171,6 @@ void* fn_00486D60(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_00486D60
 
 // [0x00489880] sub_00489880 (27 bytes)
@@ -207,9 +195,6 @@ void* fn_00489880(void* self) {
 namespace lift_00486D40 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -225,7 +210,6 @@ void* fn_00486D40(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x69) == 0);
     return eax;
 }
-} // namespace lift_005AC820
 } // namespace lift_00486D40
 
 // [0x00486AD0] sub_00486AD0 (30 bytes)
@@ -280,26 +264,19 @@ void* fn_00486C90(void* self) {
 namespace lift_0048FB00 {
 // @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
-namespace lift_0046F910 {
-// @name ReadF8ObjectByte12C
-// @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
 uint8_t fn_0048FB00(void* self) {
     void* inner = lift_field<void*>(self, 0x4);
     return lift_field<uint8_t>(inner, 0x1);
 }
-} // namespace lift_0046F910
 } // namespace lift_0048FB00
 
 // [0x00486AF0] sub_00486AF0 (17 bytes)
 namespace lift_00486AF0 {
 // @name AnimatableTransform::vfunc_37
 // @summary Auto-lifted identical-shape clone of 0x00402050 (AnimatableTransform::vfunc_37).
-namespace lift_00402050 {
-// @name AnimatableTransform::vfunc_37
 // @class AnimatableTransform
-// @summary Dispatches virtual slot 0x10 of the embedded base subobject at +0x0C, passing that subobject as this (tail call in the original).
 // @field AnimatableTransform +0x0C void* field_0x0C
 uint32_t fn_00486AF0(void* self) {
     // Embedded base subobject lives at self+0x0C; its first dword is its vtable pointer.
@@ -309,5 +286,4 @@ uint32_t fn_00486AF0(void* self) {
     Slot target = reinterpret_cast<Slot>(lift_field<void*>(vtbl, 0x1C));
     return target(subobject);
 }
-} // namespace lift_00402050
 } // namespace lift_00486AF0

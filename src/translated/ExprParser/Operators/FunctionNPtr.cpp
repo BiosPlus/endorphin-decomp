@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/FunctionNPtr.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/FunctionNPtr.cpp
 #include "lift_compat.h"
 
 // [0x006A2670] ExprParser::Operators::FunctionNPtr::vfunc_2 (718 bytes)

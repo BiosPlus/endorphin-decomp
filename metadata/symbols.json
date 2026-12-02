@@ -3253,7 +3253,7 @@
     "lifted_at": "2026-11-30T15:51:48Z"
   },
   "0x0040C1D0": {
-    "name": "~Unknown (ConstructorInit-style teardown; sub_0040C1D0)",
+    "name": "CharacterDialog::~CharacterDialog",
     "signature": "void fn_0040C1D0(void* self)",
     "summary": "Destructor body for a large object: installs vtables at +0x00, +0x74, +0x7C, +0x114 (only +0x00 and +0x74 are written here, +0x7C and +0x74 receive the 0x92A23C vtable), destroys the std::string members at +0x324/+0x308/+0x2EC/+0x2D0/+0x2B4/+0x298 and the subobjects at +0x224/+0x1B0/+0x13C/+0xE8/+0x84/+0x7C/+0x74, then tears down self via MFC80 ord_605. The SEH frame push/restore and the [esp+0x10] unwind-state writes from the original asm are not modeled.",
     "translated_path": "src/translated/leaf/decompiled_400000.cpp",
@@ -3513,7 +3513,7 @@
     "lifted_at": "2026-11-30T15:52:48Z"
   },
   "0x0040D1F0": {
-    "name": "NewCharacterDialog::~Unknown (sub_0040D1F0)",
+    "name": "NewCharacterDialog::~NewCharacterDialog",
     "class": "NewCharacterDialog",
     "signature": "extern void __thiscall fn_0040D1F0(void* self)",
     "summary": "Destructor for large object: sets vtable 0x0092af84, tears down subobjects at +0x49c/+0x428/+0x3b4/+0x360, destroys std::string at +0x340, then calls the base teardown fn_0040C1D0.",
@@ -8795,7 +8795,7 @@
     "lifted_at": "2026-11-27T13:28:47Z"
   },
   "0x0041E070": {
-    "name": "AdvXMLParser-style constructor (sub_0041E070)",
+    "name": "GWCPropertyEditFeel::initControlDriver",
     "class": "GWCPropertyEditFeel",
     "signature": "void* fn_0041E070(void* self)",
     "summary": "Constructor-like init: sets vptr to 0x92df58, zeroes members, sets a byte flag, calls ext_0041DCF0(this), returns this.",
@@ -12917,7 +12917,7 @@
     "lifted_at": "2026-11-27T03:36:21Z"
   },
   "0x00433680": {
-    "name": "BaseObject::invokeVirtual208_3 (sub_00433680)",
+    "name": "invokeSingletonSlot208Mode3",
     "class": "<Class> (no class recovered)",
     "signature": "extern \"C\" int mem_00924FE0;  // basic_string copy ctor (thiscall) extern \"C\" int mem_00924FF0;  // basic_string::c_str (thiscall) extern \"C\" int mem_00924FF4;  // basic_string dtor (thiscall) namespace",
     "summary": "Fetches an object from ext_00465B40 and invokes its vtable slot +0x208 with argument 3.",
@@ -111452,7 +111452,7 @@
     "lifted_at": "2026-11-25T01:16:20Z"
   },
   "0x00577500": {
-    "name": "std::_Tree::lower_bound-style search with insert-on-miss (sub_00577500)",
+    "name": "std::_Tree::findOrInsertStringKey",
     "class": "std::_Tree",
     "signature": "void fn_00577500(void* self, void* out, const void* key)",
     "summary": "Walks the string-keyed tree to find the insertion point for key; returns {iterator, inserted}.",
@@ -114525,7 +114525,7 @@
     "lifted_at": "2026-11-26T12:07:46Z"
   },
   "0x00586300": {
-    "name": "Node::sub_00586300",
+    "name": "Node::processChildrenRecursive",
     "class": "Node",
     "signature": "void __thiscall fn_00586300(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2)",
     "summary": "Recursively processes a node and its child nodes using vtable calls on subobject +0x04.",
@@ -180728,7 +180728,7 @@
     "lifted_at": "2026-11-29T12:41:17Z"
   },
   "0x0063F7B0": {
-    "name": "std::_Tree::insertUniqueStringKey (sub_0063F7B0)",
+    "name": "std::_Tree::insertUniqueStringKey",
     "class": "std::_Tree",
     "signature": "void fn_0063F7B0(void* self, void* out, const void* key)",
     "summary": "Finds the insertion point for a std::string key; returns {iterator, inserted} as pair<iterator,bool>.",
@@ -194772,7 +194772,7 @@
     "lifted_at": "2026-11-30T14:02:34Z"
   },
   "0x00663F90": {
-    "name": "StringBuilder-based string replace (sub_00663F90)",
+    "name": "replaceStringFromCharRange",
     "class": "<none>",
     "signature": "void* __thiscall fn_00663F90(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9)",
     "summary": "Builds a temporary std::string from a char range via ext_00663910, replaces the target string (this) with it, destroys the temporary, and returns this. Callee-cleans 9 stack dwords (ret 0x24).",
@@ -255555,7 +255555,7 @@
     "lifted_at": "2026-11-27T04:50:32Z"
   },
   "0x00710220": {
-    "name": "ListCopyAndRelease (sub_00710220)",
+    "name": "ListCopyAndRelease",
     "signature": "void* fn_00710220(void* self)",
     "summary": "Builds a temporary list, copies it into self, then frees each element of the temporary list and resets it; returns self.",
     "translated_path": "src/translated/leaf/decompiled_710000.cpp",
@@ -273091,7 +273091,7 @@
     "lifted_at": "2026-11-24T12:44:31Z"
   },
   "0x00782B80": {
-    "name": "descriptiveName: sub_00782B80 (selects \"Relative\"/\"Absolute\" label)",
+    "name": "GetRelativeAbsoluteName",
     "class": "(none; free function)",
     "signature": "const char* sub_00782B80(DWORD mode)",
     "summary": "Maps a mode selector (0 = \"Relative\", 1 = \"Absolute\") to a static label string; returns nullptr for other values.",

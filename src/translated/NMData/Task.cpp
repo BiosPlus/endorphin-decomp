@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/Task.cpp
+// Translated C++20 unit: src/translated/NMData/Task.cpp
 #include "lift_compat.h"
 
 // [0x0050AAB0] NMData::Task::vfunc_13 (69 bytes)

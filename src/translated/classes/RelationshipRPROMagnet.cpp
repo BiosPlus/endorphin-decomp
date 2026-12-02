@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RelationshipRPROMagnet.cpp
+// Translated C++20 unit: src/translated/classes/RelationshipRPROMagnet.cpp
 #include "lift_compat.h"
 
 // [0x00648EF0]
@@ -50,7 +50,6 @@ namespace lift_00648F50 {
 // @class RelationshipRPROMagnet
 // @summary Auto-lifted identical-shape clone of 0x00658B00 (RelationshipHinge::vfunc_7).
 // @field RelationshipRPROMagnet +0x94 uint32_t field_0x94
-namespace lift_00658B00 {
 // Known callee 0x007D8700: sub_007D8700 (identity: returns its first stack argument unchanged)
 extern uint32_t ext_007D8700(uint32_t arg0);
 // Known callee 0x007C9260: Unknown::getField9CBit0 (returns bit 0 of the 32-bit field at +0x9C of the object)
@@ -59,9 +58,6 @@ extern uint32_t ext_007C9260(uint32_t self);
 extern void ext_007C9860(uint32_t arg0);
 // Metadata-only callee: listed in CALLEES but never called by the 45 bytes below.
 
-// @name RelationshipHinge::vfunc_7
-// @class RelationshipHinge
-// @summary Passes field +0x64 through identity 0x007D8700; if 0x007C9260 on that value is nonzero, calls 0x007C9860 with the value passed through 0x007D8700 again.
 // @field RelationshipHinge +0x64 uint32_t field_0x64
 void fn_00648F50(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
@@ -72,7 +68,6 @@ void fn_00648F50(void* self) {
         ext_007C9860(second);
     }
 }
-} // namespace lift_00658B00
 } // namespace lift_00648F50
 
 // [0x00648F10] RelationshipRPROMagnet::vfunc_6 (51 bytes)

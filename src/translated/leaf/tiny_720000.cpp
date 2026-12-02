@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_720000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_720000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void __fastcall ext_00722F80(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" void ext_007892B0(void);
@@ -11,7 +13,7 @@ extern "C" int mem_00996810;
 extern "C" void __fastcall ext_006D7910(void* self);
 
 extern "C" void __fastcall ext_006D7910(void* self);
-// @name sub_00722F60
+// @name FbxImporter::scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00722F80 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00722F60(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -31,7 +33,6 @@ extern "C" int32_t mem_00B60298;
 extern "C" int mem_00B60290;
 extern "C" void __fastcall ext_0072CD20(void* self);
 extern "C" void __fastcall ext_0072CFB0(void* self);
-#include <cstdint>
 
 // [0x00723A30] sub_00723A30 (16 bytes)
 // @name FbxWriter::thunk_ReleaseOwnedObjects
@@ -241,11 +242,8 @@ DWORD __thiscall fn_0072DC50(void* self, DWORD arg) {
 namespace lift_00726690 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_00789BE0(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_00726690(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x250);
@@ -253,16 +251,12 @@ void fn_00726690(void* self) {
         ext_00789BE0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_00726690
 
 // [0x0072B1C0] sub_0072B1C0 (16 bytes)
 namespace lift_0072B1C0 {
 // @name GetVtableSlot3
 // @summary Auto-lifted identical-shape clone of 0x006BB7D0 (GetVtableSlot3).
-namespace lift_006BB7D0 {
-// @name GetVtableSlot3
-// @summary Returns the function pointer stored at vtable offset +0x0C (slot 3) of the object's vtable.
 // @field Unknown +0x00 uint32_t vtable (vptr)
 uint32_t fn_0072B1C0(void* self) {
     // mov eax, [ecx]        -> vtable = *(uint32_t*)self
@@ -271,22 +265,17 @@ uint32_t fn_0072B1C0(void* self) {
     void* vtable_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(vtable));
     return lift_field<uint32_t>(vtable_ptr, 0x4);
 }
-} // namespace lift_006BB7D0
 } // namespace lift_0072B1C0
 
 // [0x00722170] sub_00722170 (16 bytes)
 namespace lift_00722170 {
 // @name LoadConstantOne
 // @summary Auto-lifted identical-shape clone of 0x006D9020 (Unknown::LoadConstantOne).
-namespace lift_006D9020 {
 extern double mem_00AACAE0;
 
-// @name LoadConstantOne
-// @summary Returns the double constant 1.0 (loaded from .rdata mem_0092A270); result is the float return value.
 double fn_00722170(void) {
     return mem_00AACAE0;
 }
-} // namespace lift_006D9020
 } // namespace lift_00722170
 
 // [0x0072B1B0]
@@ -391,12 +380,6 @@ extern void __fastcall ext_00714570(void* self);
 
 // @name call_InitAndReturnSelf
 // @summary Auto-lifted identical-shape clone of 0x007142C0 (sub_007142C0).
-namespace lift_007142C0 {
-// @name call_InitAndReturnSelf
-// @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_InitAndReturnSelf
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714570(void);
@@ -407,8 +390,6 @@ extern void fn_0072B860(void) {
     (void)mem_00B60020;
     ext_00714570();
 }
-} // namespace lift_007AE0A0
-} // namespace lift_007142C0
 } // namespace lift_0072B860
 
 // [0x0072B880] sub_0072B880 (10 bytes)
@@ -417,12 +398,6 @@ extern void __fastcall ext_006D80A0(void* self);
 
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007142C0 (sub_007142C0).
-namespace lift_007142C0 {
-// @name call_thunk_detachAndRelease
-// @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_006D80A0(void);
@@ -433,6 +408,4 @@ extern void fn_0072B880(void) {
     (void)mem_00B60020;
     ext_006D80A0();
 }
-} // namespace lift_007AE0A0
-} // namespace lift_007142C0
 } // namespace lift_0072B880

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CSizingControlBar.cpp
+// Translated C++20 unit: src/translated/classes/CSizingControlBar.cpp
 #include "lift_compat.h"
 
 // [0x00456370] CSizingControlBar::vfunc_102 (275 bytes)

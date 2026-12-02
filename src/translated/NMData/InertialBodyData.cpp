@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/InertialBodyData.cpp
+// Translated C++20 unit: src/translated/NMData/InertialBodyData.cpp
 #include "lift_compat.h"
 
 // [0x005CE760] NMData::InertialBodyData::vfunc_14 (64 bytes)

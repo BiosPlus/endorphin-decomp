@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_6E0000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_6E0000.cpp
 #include "lift_compat.h"
 
 // [0x006EA3C0]

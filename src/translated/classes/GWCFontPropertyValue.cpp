@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCFontPropertyValue.cpp
+// Translated C++20 unit: src/translated/classes/GWCFontPropertyValue.cpp
 #include "lift_compat.h"
 
 // [0x006B4480] GWCFontPropertyValue::vfunc_5 (126 bytes)

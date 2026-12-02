@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SceneNotesFrame.cpp
+// Translated C++20 unit: src/translated/classes/SceneNotesFrame.cpp
 #include "lift_compat.h"
 
 // [0x004552A0] SceneNotesFrame::vfunc_108 (52 bytes)

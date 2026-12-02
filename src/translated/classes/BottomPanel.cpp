@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/BottomPanel.cpp
+// Translated C++20 unit: src/translated/classes/BottomPanel.cpp
 #include "lift_compat.h"
 #include <cmath>
 #include <cstdint>
 
-#include <cstdint>
 namespace lift_004086A0 {
 // @name BottomPanel::vfunc_92
 // @class BottomPanel

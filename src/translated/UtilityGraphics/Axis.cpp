@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/Axis.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/Axis.cpp
 #include "lift_compat.h"
 
 // [0x00538570]

@@ -1,40 +1,9 @@
-// Lifted C++ translation unit: lifted/ExprParser/StringType.cpp
+// Translated C++20 unit: src/translated/ExprParser/StringType.cpp
 #include "lift_compat.h"
-#include <string>
-// Known callee 0x00671840 (28B): called with the holder pointer, return ignored.
-extern "C" void ext_00671840(void* self);
 #include <cstdlib>
 #include <cstring>
-// String literals referenced by the original code (contents not recovered here).
-extern const char ext_0092F10C[];
-extern const char ext_0093A810[];
-
-// String literals referenced by the original code (contents not recovered here).
-extern const char ext_0092F10C[];
-extern const char ext_0093A810[];
-// @summary Call helper ext_00671840(self), then assign value to the std::string referenced by self->+0x00; returns that string by reference.
-// @field ExprParser::StringType +0x00 void* field_0x00
-std::string& fn_006718A0(void* self, const std::string& value) {
-    ext_00671840(self);
-    auto* str = static_cast<std::string*>(lift_field<void*>(self, 0x00));
-    return *str = value;
-}
-// Known callee 0x006720E0 (43B): called with the holder as implicit this, a
-// pointer to the +0x2C subobject of arg2, and a zero flag.
-extern "C" void ext_006720E0(void* self, void* subobject, int flag);
-
-// pointer to the +0x2C subobject of arg2, and a zero flag.
-extern "C" void ext_006720E0(void* self, void* subobject, int flag);
-// @class ExprParser::StringType
-// @summary Returns atof() of the held std::string as a float, or 0.0f if the string pointer is null.
-// @field ExprParser::StringType +0x00 std::string* field_0x00
-float fn_0066B240(void* self) {
-    auto* str = lift_field<std::string*>(self, 0);
-    if (!str)
-        return 0.0f;
-    return static_cast<float>(std::atof(str->c_str()));
-}
 #include <new>
+#include <string>
 
 // [0x0066B200]
 namespace lift_0066B200 {
@@ -248,10 +217,10 @@ bool fn_0066B290(void* self) {
     }
 
     const auto str_eq = *reinterpret_cast<StrEqFn*>(0x00924FC0);
-    if (str_eq(*s, reinterpret_cast<const char*>(0x0092F10C))) {
+    if (str_eq(*s, "true")) {
         return true;
     }
-    if (str_eq(*s, reinterpret_cast<const char*>(0x0093A810))) {
+    if (str_eq(*s, "TRUE")) {
         return true;
     }
     return false;

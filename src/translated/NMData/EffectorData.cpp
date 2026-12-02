@@ -1,20 +1,10 @@
-// Lifted C++ translation unit: lifted/NMData/EffectorData.cpp
+// Translated C++20 unit: src/translated/NMData/EffectorData.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
-extern "C" const char* mem_00A9EE64;
+
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_00622750(void* self);
-
-extern "C" void* ext_00622750(void* self);
-// @name NMData::EffectorData::vfunc_8
-// @class NMData::EffectorData
-// @summary Returns a std::string (via hidden out-pointer) constructed from the C string at global mem_00A9EE64; this is unused.
-std::string* fn_0060BBF0(void* self, std::string* out) {
-    (void)self;
-    new (out) std::string(mem_00A9EE64);
-    return out;
-}
 
 // [0x0060BEA0] NMData::EffectorData::vfunc_18 (86 bytes)
 // @name NMData::EffectorData::vfunc_18
@@ -92,27 +82,20 @@ void fn_0060BDF0(void* self) {
 
 // [0x0060BBF0] NMData::EffectorData::vfunc_8 (35 bytes)
 namespace lift_0060BBF0 {
-extern const char* mem_00A9EE64;
-
 // @name NMData::EffectorData::vfunc_8
 // @class NMData::EffectorData
 // @summary Auto-lifted identical-shape clone of 0x0047DB90 (NMData::SceneData::vfunc_6).
-namespace lift_0047DB90 {
 // Pointer-sized global holding the address of the C-string literal used below.
 extern const char* const mem_00A9EE64;
 // IAT slot for the MSVC std::string(const char*, allocator) constructor import.
 // The portable std::string constructor below replaces the call; the slot is only referenced here.
 extern int mem_00924FE4;
 
-// @name NMData::SceneData::vfunc_6
-// @class NMData::SceneData
-// @summary Returns a std::string constructed from the C-string pointer stored in mem_00A9F23C; does not read self.
 // (no self fields are accessed by this function)
 std::string fn_0060BBF0(const void* /*self*/) {
     static_cast<void>(&mem_00924FE4);
     return std::string(mem_00A9EE64);
 }
-} // namespace lift_0047DB90
 } // namespace lift_0060BBF0
 
 // [0x0060C5A0]
@@ -218,7 +201,6 @@ extern const uint32_t mem_00A9ED5C;
 extern const uint32_t mem_00A9F43C;
 extern const uint32_t mem_00A9EE38;
 
-namespace lift_0060C640 {
 
 // Sentinel values returned by the lookup helper (sub_0063F530 / sub_0063EFE0).
 constexpr uint32_t kSentinelNotFound = 0x00B53A34;
@@ -238,7 +220,6 @@ inline uint32_t normalize_sentinel(uint32_t v) {
     return is_sentinel(v) ? kSentinelDefault : v;
 }
 
-} // namespace lift_0060C640
 
 // @name NMData::EffectorData::vfunc_13
 // @class NMData::EffectorData
@@ -337,7 +318,7 @@ void* __thiscall fn_0060BCF0(void* self, void* parent) {
     ext_0060BAD0(self, node);
 
     void* child = ext_00640110(node, mem_00A9FA6C);
-    ext_00427550(&child, reinterpret_cast<const char*>(0x009719F0));
+    ext_00427550(&child, "Standard");
 
     void* id_child = ext_00640110(node, mem_00A9F5CC);
     ext_00640AA0(id_child, lift_field<uint32_t>(self, 0x44));

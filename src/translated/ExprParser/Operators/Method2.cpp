@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Method2.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Method2.cpp
 #include "lift_compat.h"
 
 // [0x006A2100]

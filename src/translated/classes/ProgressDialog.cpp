@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ProgressDialog.cpp
+// Translated C++20 unit: src/translated/classes/ProgressDialog.cpp
 #include "lift_compat.h"
 
 // [0x00447FA0] ProgressDialog::vfunc_3_off_74 (26 bytes)
@@ -27,10 +27,6 @@ namespace lift_00448000 {
 // @summary Auto-lifted identical-shape clone of 0x00449F80 (ReloadCharacterDialog::DoDataExchange).
 // @field ProgressDialog +0x78 uint32_t field_0x78
 // @field ProgressDialog +0xCC uint32_t field_0xCC
-namespace lift_00449F80 {
-// @name ReloadCharacterDialog::DoDataExchange
-// @class ReloadCharacterDialog
-// @summary Exchanges dialog data for ReloadCharacterDialog controls at +0x74 and +0x78.
 // @field ReloadCharacterDialog +0x74 uint32_t field_0x74
 // @field ReloadCharacterDialog +0x78 uint32_t field_0x78
 
@@ -42,7 +38,6 @@ void __thiscall fn_00448000(void* self, uint32_t pDX) {
     ext_006A5F44(pDX, 0x169, base + 0x78);
     ext_006A5F44(pDX, 0x16B, base + 0xCC);
 }
-} // namespace lift_00449F80
 } // namespace lift_00448000
 
 // [0x004481A0]

@@ -1,16 +1,16 @@
-// Lifted C++ translation unit: lifted/Primitives/Sphere.cpp
+// Translated C++20 unit: src/translated/Primitives/Sphere.cpp
 #include "lift_compat.h"
-// Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
-extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
 #include <cstdint>
 #include <cstring>
+
+// Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
+extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
 // sub_005B11D0 (thiscall, one stack arg, callee-cleaned): returns a pointer to a float.
 extern "C" float* ext_005B11D0(void* self, uint32_t arg);
 // Known callee 0x0063E036: thunk_GLU32_gluSphere (IAT jump thunk forwarding to GLU32!gluSphere.)
 // Signature: void gluSphere(GLUquadric* qobj, GLdouble radius, GLint slices, GLint stacks)
 extern "C" void ext_0063E036(void* qobj, double radius, int32_t slices, int32_t stacks);
 
-#include <cstring>
 // sub_005B11D0 (thiscall, one stack arg, callee-cleaned): returns a pointer to a float.
 extern "C" float* ext_005B11D0(void* self, uint32_t arg);
 // Known callee 0x0063E036: thunk_GLU32_gluSphere (IAT jump thunk forwarding to GLU32!gluSphere.)

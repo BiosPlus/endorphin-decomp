@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Chromosome/Descriptor.cpp
+// Translated C++20 unit: src/translated/Chromosome/Descriptor.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>

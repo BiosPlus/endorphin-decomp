@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ListBox.cpp
+// Translated C++20 unit: src/translated/classes/ListBox.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/Channel.cpp
+// Translated C++20 unit: src/translated/NMData/Channel.cpp
 #include "lift_compat.h"
 #include <string>
 

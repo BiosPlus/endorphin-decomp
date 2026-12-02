@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/ZoomState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ZoomState.cpp
 #include "lift_compat.h"
 
 // [0x00443390] MultiTrackView::MultiTrackViewStates::ZoomState::vfunc_1 (49 bytes)

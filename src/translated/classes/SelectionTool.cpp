@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SelectionTool.cpp
+// Translated C++20 unit: src/translated/classes/SelectionTool.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

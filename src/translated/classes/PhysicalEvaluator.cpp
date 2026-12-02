@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/PhysicalEvaluator.cpp
+// Translated C++20 unit: src/translated/classes/PhysicalEvaluator.cpp
 #include "lift_compat.h"
 
 // [0x00517DF0] PhysicalEvaluator::vfunc_1 (26 bytes)

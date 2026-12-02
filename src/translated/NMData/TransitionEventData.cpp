@@ -1,9 +1,10 @@
-// Lifted C++ translation unit: lifted/NMData/TransitionEventData.cpp
+// Translated C++20 unit: src/translated/NMData/TransitionEventData.cpp
 #include "lift_compat.h"
+#include <new>
 #include <string>
+
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9F358;
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_004D2F60(void* self, void* owner);
 

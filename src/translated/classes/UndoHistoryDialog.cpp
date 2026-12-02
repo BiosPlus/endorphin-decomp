@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/UndoHistoryDialog.cpp
+// Translated C++20 unit: src/translated/classes/UndoHistoryDialog.cpp
 #include "lift_compat.h"
 
 // [0x00460FB0] UndoHistoryDialog::vfunc_0_off_78 (141 bytes)

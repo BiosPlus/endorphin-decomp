@@ -1,9 +1,9 @@
-// Lifted C++ translation unit: lifted/classes/VIO.cpp
+// Translated C++20 unit: src/translated/classes/VIO.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <fstream>
 #include <string>
 
-#include <string>
 namespace lift_00574D00 {
 extern void* ext_00640390(void* object, const char* key, uint32_t flags);
 extern void ext_00553720(void* self, void* arg);
@@ -18,7 +18,6 @@ void* fn_00574D00(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_00574D00
-#include <cstdint>
 
 // [0x0057A4B0]
 namespace lift_0057A4B0 {

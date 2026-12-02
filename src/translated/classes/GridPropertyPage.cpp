@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GridPropertyPage.cpp
+// Translated C++20 unit: src/translated/classes/GridPropertyPage.cpp
 #include "lift_compat.h"
 
 // [0x0041BBB0] sub_0041BBB0 (64 bytes)

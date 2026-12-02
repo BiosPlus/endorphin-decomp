@@ -1,11 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_4F0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_4F0000.cpp
 #include "lift_compat.h"
-#include <stdexcept>
-#include <string>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
+#include <stdexcept>
+#include <string>
 
-#include <cstdint>
 namespace lift_004F28C0 {
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
 extern void __thiscall ext_0065C650(void* self);
@@ -25,7 +25,6 @@ void fn_004F28C0(void* self) {
     ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
 }
 } // namespace lift_004F28C0
-#include <cstdlib>
 
 // [0x004F27E0]
 namespace lift_004F27E0 {
@@ -1971,7 +1970,6 @@ extern void ext_004F1010(void* self, uint32_t a1, uint8_t insert_left, void* whe
 extern int mem_00925134;
 extern int mem_00924EF4;
 
-namespace lift_004F19C0 {
 
 typedef uint8_t (*StrLessFn)(const void* lhs, const void* rhs);
 
@@ -1994,7 +1992,6 @@ static uint32_t as_u32(const void* p) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
 }
 
-} // namespace lift_004F19C0
 
 // @name TreeMap::insertWithHint
 // @class TreeMap
@@ -3772,9 +3769,9 @@ void* __thiscall fn_004F21C0(void* self, uint32_t arg1, uint32_t arg2, uint32_t 
     void* sub70 = base + 0x70;
     ext_00689E20(sub70, arg2, 0);
 
-    std::string tmp_str(reinterpret_cast<const char*>(0x00928B5D));
+    std::string tmp_str("");
     void* tmp_obj = nullptr;
-    void* res_obj = ext_0041CE40(&tmp_obj, reinterpret_cast<const char*>(0x0094C1A4));
+    void* res_obj = ext_0041CE40(&tmp_obj, "Multi-Selection");
     ext_00673D00(base + 0x1C8, sub70, res_obj, &tmp_str);
 
     if (tmp_obj != nullptr) {

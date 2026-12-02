@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Modulus.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Modulus.cpp
 #include "lift_compat.h"
+#include <cmath>
 
 // [0x006A1240]
 // @name ExprParser::Operators::Modulus::vfunc_3
@@ -7,9 +8,7 @@
 // @summary Evaluates den (second arg) via its child's vfn1; if that is zero, returns child_of_num.vfn7(num, 0); otherwise computes fmod(child_of_num.vfn1(num), den_value) and passes the remainder to the same vfn7 call.
 // @field Unknown +0x04 void* field_0x04
 
-#include "lift_compat.h"
 
-#include <cmath>
 
 float __stdcall fn_006A1240(void* num, void* den) {
     using VFnEval = float (__thiscall*)(void*, void*);

@@ -1,36 +1,18 @@
-// Lifted C++ translation unit: lifted/Primitives/Animation.cpp
+// Translated C++20 unit: src/translated/Primitives/Animation.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include <stdexcept>
+#include <string>
+
 // Known callee 0x0053D2B0: Primitives::Cuboid::vfunc_25 (thiscall on self with three stack args, callee-cleans).
 extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
 
 extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
-// Original (ret 8): allSet = ((flags & mask) == mask); if (allSet != (uint8)set) flags ^= mask.
-// @name Primitives::Animation::vfunc_11
-// @class Primitives::Animation
-// @summary Toggles the mask bits in the flags word at +0x1C when "all mask bits set" disagrees with the low byte of set.
-// @field Primitives::Animation +0x1C uint32_t field_0x1C
-void fn_0053AE20(void* self, uint32_t mask, uint8_t set) {
-    uint32_t flags = lift_field<uint32_t>(self, 0x1C);
-    uint8_t allSet = ((flags & mask) == mask) ? 1 : 0;
-    if (allSet != set) {
-        flags ^= mask;
-        lift_field<uint32_t>(self, 0x1C) = flags;
-    }
-}
-#include <cstring>
-#include <new>
-#include <string>
-#include <cstdint>
-#include <stdexcept>
-#include <cstddef>
-#include <cstdlib>
 
-#include <new>
-#include <string>
-#include <cstdint>
-#include <stdexcept>
-#include <cstddef>
-#include <cstdlib>
 // @field ArgObject +0x0C void* field_0x0C
 // The vtable call at slot +0x2C is made portably as a function pointer taking the object as its first argument.
 void fn_0053E240(void* self, void* arg1, uint32_t arg2, uint32_t arg3) {
@@ -308,13 +290,8 @@ void fn_0053F410(void* self, void* arg0) {
 namespace lift_0053AE20 {
 // @name Primitives::Animation::vfunc_11
 // @class Primitives::Animation
-// @summary Auto-lifted identical-shape clone of 0x0053ACF0 (SetMaskBitsToMatchFlag).
+// @summary Toggles the mask bits in the flags word at +0x1C when "all mask bits set" disagrees with the low byte of flag.
 // @field Primitives::Animation +0x1C uint32_t field_0x1C
-namespace lift_0053ACF0 {
-// @name Primitives::Animation::vfunc_11
-// @class Primitives::Animation
-// @summary Tests whether all bits in mask are set in this+0x04; if that result differs from flag, toggles those mask bits in this+0x04.
-// @field Unknown +0x04 uint32_t field_0x04
 void fn_0053AE20(void* self, uint32_t mask, uint8_t flag) {
     uint32_t bits = lift_field<uint32_t>(self, 0x1C);
     uint8_t allSet = ((bits & mask) == mask) ? 1 : 0;
@@ -323,7 +300,6 @@ void fn_0053AE20(void* self, uint32_t mask, uint8_t flag) {
         lift_field<uint32_t>(self, 0x1C) = bits;
     }
 }
-} // namespace lift_0053ACF0
 } // namespace lift_0053AE20
 
 // [0x0053A8E0]

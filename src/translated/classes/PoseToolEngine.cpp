@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/PoseToolEngine.cpp
+// Translated C++20 unit: src/translated/classes/PoseToolEngine.cpp
 #include "lift_compat.h"
 
 // [0x004A6280]

@@ -1,8 +1,8 @@
-// Lifted C++ translation unit: lifted/Commands/SetTriggeredEventFrameRangeCommand.cpp
+// Translated C++20 unit: src/translated/Commands/SetTriggeredEventFrameRangeCommand.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <new>
 #include <string>
-#include <cstdint>
 
 // [0x0048F920] Commands::SetTriggeredEventFrameRangeCommand::vfunc_0 (86 bytes)
 namespace lift_0048F920 {
@@ -15,25 +15,17 @@ namespace lift_0048F920 {
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x40 void* field_0x40
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x44 uint32_t field_0x44
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x48 uint32_t field_0x48
-namespace lift_004B0130 {
-// @name ChangePrimarySelectionCommand::vfunc_0
-// @class ChangePrimarySelectionCommand
-// @summary Auto-lifted identical-shape clone of 0x0048F920 (SetTriggeredEventFrameRangeCommand::scalarDeletingDtor).
 // @field ChangePrimarySelectionCommand +0x18 void* field_0x18
 // @field ChangePrimarySelectionCommand +0x1C uint32_t field_0x1C
 // @field ChangePrimarySelectionCommand +0x20 uint32_t field_0x20
 // @field ChangePrimarySelectionCommand +0x38 void* field_0x38
 // @field ChangePrimarySelectionCommand +0x3C uint32_t field_0x3C
 // @field ChangePrimarySelectionCommand +0x40 uint32_t field_0x40
-namespace lift_0048F920 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(void* p);
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
 extern void ext_00665810(void* self);
 
-// @name SetTriggeredEventFrameRangeCommand::scalarDeletingDtor
-// @class Commands::SetTriggeredEventFrameRangeCommand
-// @summary Releases the owned pointers at +0x30 and +0x40, zeroes the range fields, resets the base via sub_00665810, and frees the object when flags bit 0 is set.
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x38 uint32_t field_0x38
@@ -64,8 +56,6 @@ void* fn_0048F920(void* self, uint8_t flags) {
     }
     return self;
 }
-} // namespace lift_0048F920
-} // namespace lift_004B0130
 } // namespace lift_0048F920
 
 // [0x0048ED30] Commands::SetTriggeredEventFrameRangeCommand::vfunc_2 (238 bytes)
@@ -258,11 +248,11 @@ void* __thiscall fn_0048E9D0(void* self, void* dst) {
     int val1 = static_cast<int>(lift_field<uint32_t>(self, 0x14));
     int val2 = static_cast<int>(lift_field<uint32_t>(self, 0x1C));
 
-    void* os = ext_00435D00(oss, reinterpret_cast<const char*>(0x0093E6DC));
+    void* os = ext_00435D00(oss, "Set Event Frame Range To ( ");
     os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, val1);
-    os = ext_00435D00(os, reinterpret_cast<const char*>(0x0093E6F8));
+    os = ext_00435D00(os, ", ");
     os = reinterpret_cast<ShiftIntFn>(static_cast<uintptr_t>(mem_00924E5C))(os, val2);
-    ext_00435D00(os, reinterpret_cast<const char*>(0x0093BF0C));
+    ext_00435D00(os, ")");
 
     reinterpret_cast<StrFn>(static_cast<uintptr_t>(mem_00924E54))(oss, dst);
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924E58))(oss);

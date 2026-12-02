@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropertyIteratorTypes/ConstStringType.cpp
+// Translated C++20 unit: src/translated/Properties/PropertyIteratorTypes/ConstStringType.cpp
 #include "lift_compat.h"
 
 // [0x00681B30] Properties::PropertyIteratorTypes::ConstStringType::vfunc_9 (30 bytes)

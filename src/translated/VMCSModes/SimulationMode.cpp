@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/VMCSModes/SimulationMode.cpp
+// Translated C++20 unit: src/translated/VMCSModes/SimulationMode.cpp
 #include "lift_compat.h"
 #include <cstddef>
 #include <cstdint>
 
-#include <cstdint>
 namespace lift_004F2DB0 {
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex (Bounds-checks an index into the pointer vector at +0x54 and calls virtual slot 1 of that element with the given argument.)
 extern void __thiscall ext_00469530(void* self, uint32_t index, int arg);
@@ -289,14 +288,14 @@ static void unwind_report_004F2A22(void* obj, void* exc_local) {
         void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
         // local+0xc is the message object; only dereferenced on this debug path
         void* msg = exc_local ? static_cast<uint8_t*>(exc_local) + 0x0c : nullptr;
-        void* r = ext_00435D00(os, reinterpret_cast<const char*>(0x0094C8FC), msg);
+        void* r = ext_00435D00(os, "Error during startSimulation: ", msg);
         (void)r;
         // operator<<(ostream&, const std::string&) via MSVCP80 import slot
         auto strOp = reinterpret_cast<void* (*)(void*, void*)>(static_cast<uintptr_t>(mem_00924E94));
         strOp(r, msg);
     } else {
         void* os = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
-        ext_00435D00(os, reinterpret_cast<const char*>(0x0094C8DC));
+        ext_00435D00(os, "Error during startSimulation");
     }
     // operator<<(ostream&, endl) via MSVCP80 import slot
     auto endlOp = reinterpret_cast<void* (*)(void*)>(static_cast<uintptr_t>(mem_00924E98));

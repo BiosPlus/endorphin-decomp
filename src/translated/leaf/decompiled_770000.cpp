@@ -1,27 +1,23 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_770000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_770000.cpp
 #include "lift_compat.h"
-#include <cstring>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <optional>
 #include <string>
-#include <cmath>
 
 // [0x0077FAC0] sub_0077FAC0 (32 bytes)
 namespace lift_0077FAC0 {
 // @name ForwardArgToCalleeReturnThis
 // @summary Auto-lifted identical-shape clone of 0x006D2390 (ForwardArgToCalleeReturnThis).
-namespace lift_006D2390 {
 extern void ext_0074AE20(void* self, uint32_t arg1);
 
-// @name ForwardArgToCalleeReturnThis
-// @summary Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.
 // Note: no member fields are accessed directly; `self` is only passed through.
 void* fn_0077FAC0(void* self, uint32_t arg1) {
     ext_0074AE20(self, arg1);
     return self;
 }
-} // namespace lift_006D2390
 } // namespace lift_0077FAC0
 
 // [0x0077FF70] sub_0077FF70 (32 bytes)
@@ -46,14 +42,12 @@ namespace lift_0077FFB0 {
 // @summary Returns the double at element index (16-byte stride, +8 within element) of the array referenced via self->field_0x00->field_0x04. Callee pops 8 bytes (ret 0x8); second stack arg is unused.
 // @field Unknown +0x00 void* field_0x00 (pointer to the array-owning object)
 // @field Unknown +0x04 void* field_0x04 (base pointer of the 16-byte element array, on the object at field_0x00)
-namespace lift_0077FFB0 {
 double fn_0077FFB0(void* self, DWORD index) {
     uint8_t* owner = *reinterpret_cast<uint8_t**>(self);
     uint8_t* base = *reinterpret_cast<uint8_t**>(owner + 0x04);
     DWORD offset = index << 4;
     return *reinterpret_cast<double*>(base + offset + 0x08);
 }
-} // namespace lift_0077FFB0
 } // namespace lift_0077FFB0
 
 // [0x0077FF90] sub_0077FF90 (32 bytes)
@@ -288,7 +282,6 @@ void* fn_00771F60() {
 namespace lift_007721F0 {
 // @name allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x00771F60 (allocAndConstructObject).
-namespace lift_00771F60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl, one argument (0x34 pushed by caller), returns an allocated block or NULL.
 extern void* ext_006A5C62(size_t size);
@@ -296,8 +289,6 @@ extern void* ext_006A5C62(size_t size);
 // __thiscall: object pointer in ecx, returns the object pointer.
 extern void* ext_007AC1C0(void* self);
 
-// @name allocAndConstructObject
-// @summary Allocates a 0x34-byte object; if allocation succeeds, runs its constructor and returns it, otherwise returns NULL.
 void* fn_007721F0() {
     void* obj = ext_006A5C62(0x7D8);
     if (obj == nullptr) {
@@ -305,55 +296,42 @@ void* fn_007721F0() {
     }
     return ext_007AC1C0(obj);
 }
-} // namespace lift_00771F60
 } // namespace lift_007721F0
 
 // [0x00778D50] sub_00778D50 (16 bytes)
 namespace lift_00778D50 {
 // @name initAndReturnArg
 // @summary Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).
-namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
 extern void* ext_00778930(void* self);
 
-// @name initAndReturnArg
-// @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_00778D50(void* arg) {
     return ext_00778930(arg);
 }
-} // namespace lift_007B2210
 } // namespace lift_00778D50
 
 // [0x0077CB00] sub_0077CB00 (16 bytes)
 namespace lift_0077CB00 {
 // @name initAndReturnArg
 // @summary Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).
-namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
 extern void* ext_0077CAE0(void* self);
 
-// @name initAndReturnArg
-// @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_0077CB00(void* arg) {
     return ext_0077CAE0(arg);
 }
-} // namespace lift_007B2210
 } // namespace lift_0077CB00
 
 // [0x0077F010] sub_0077F010 (16 bytes)
 namespace lift_0077F010 {
 // @name initAndReturnArg
 // @summary Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).
-namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
 extern void* ext_00775990(void* self);
 
-// @name initAndReturnArg
-// @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_0077F010(void* arg) {
     return ext_00775990(arg);
 }
-} // namespace lift_007B2210
 } // namespace lift_0077F010
 
 // [0x00774560]
@@ -781,10 +759,7 @@ extern void __thiscall fn_0077E760(void* self, void* arg) {
 namespace lift_0077E880 {
 // @name FbxExporter::configureMaterial
 // @summary Auto-lifted identical-shape clone of 0x0077E760 (Unknown::configureMaterial_0077E760).
-namespace lift_0077E760 {
-// @name FbxExporter::configureMaterial
 // @class FbxExporter
-// @summary Configures a "Material" entry on the sub-object at +0xAC+0x4 using properties from the passed object.
 // @field Unknown +0xAC void* field_0xAC
 
 
@@ -825,17 +800,13 @@ extern void __thiscall fn_0077E880(void* self, void* arg) {
     ext_007284D0(getTarget());
     ext_007283B0(getTarget());
 }
-} // namespace lift_0077E760
 } // namespace lift_0077E880
 
 // [0x0077E9A0] sub_0077E9A0 (208 bytes)
 namespace lift_0077E9A0 {
 // @name FbxExporter::configureMaterial
 // @summary Auto-lifted identical-shape clone of 0x0077E760 (Unknown::configureMaterial_0077E760).
-namespace lift_0077E760 {
-// @name FbxExporter::configureMaterial
 // @class FbxExporter
-// @summary Configures a "Material" entry on the sub-object at +0xAC+0x4 using properties from the passed object.
 // @field Unknown +0xAC void* field_0xAC
 
 
@@ -876,17 +847,13 @@ extern void __thiscall fn_0077E9A0(void* self, void* arg) {
     ext_007284D0(getTarget());
     ext_007283B0(getTarget());
 }
-} // namespace lift_0077E760
 } // namespace lift_0077E9A0
 
 // [0x0077EAB0] sub_0077EAB0 (208 bytes)
 namespace lift_0077EAB0 {
 // @name FbxExporter::configureMaterial
 // @summary Auto-lifted identical-shape clone of 0x0077E760 (Unknown::configureMaterial_0077E760).
-namespace lift_0077E760 {
-// @name FbxExporter::configureMaterial
 // @class FbxExporter
-// @summary Configures a "Material" entry on the sub-object at +0xAC+0x4 using properties from the passed object.
 // @field Unknown +0xAC void* field_0xAC
 
 
@@ -927,16 +894,12 @@ extern void __thiscall fn_0077EAB0(void* self, void* arg) {
     ext_007284D0(getTarget());
     ext_007283B0(getTarget());
 }
-} // namespace lift_0077E760
 } // namespace lift_0077EAB0
 
 // [0x0077EBC0] sub_0077EBC0 (208 bytes)
 namespace lift_0077EBC0 {
 // @name configureMaterial
 // @summary Auto-lifted identical-shape clone of 0x0077E760 (Unknown::configureMaterial_0077E760).
-namespace lift_0077E760 {
-// @name configureMaterial
-// @summary Configures a "Material" entry on the sub-object at +0xAC+0x4 using properties from the passed object.
 // @field Unknown +0xAC void* field_0xAC
 
 
@@ -977,17 +940,13 @@ extern void __thiscall fn_0077EBC0(void* self, void* arg) {
     ext_007284D0(getTarget());
     ext_007283B0(getTarget());
 }
-} // namespace lift_0077E760
 } // namespace lift_0077EBC0
 
 // [0x0077EDA0] sub_0077EDA0 (208 bytes)
 namespace lift_0077EDA0 {
 // @name FbxExporter::configureMaterial
 // @summary Auto-lifted identical-shape clone of 0x0077E760 (Unknown::configureMaterial_0077E760).
-namespace lift_0077E760 {
-// @name FbxExporter::configureMaterial
 // @class FbxExporter
-// @summary Configures a "Material" entry on the sub-object at +0xAC+0x4 using properties from the passed object.
 // @field Unknown +0xAC void* field_0xAC
 
 
@@ -1028,7 +987,6 @@ extern void __thiscall fn_0077EDA0(void* self, void* arg) {
     ext_007284D0(getTarget());
     ext_007283B0(getTarget());
 }
-} // namespace lift_0077E760
 } // namespace lift_0077EDA0
 
 // [0x0077E710] sub_0077E710 (80 bytes)
@@ -1068,7 +1026,6 @@ void fn_0077E710(void* self, void* arg) {
 namespace lift_0077E830 {
 // @name FbxExporter::configureMaterialsFromSource
 // @summary Auto-lifted identical-shape clone of 0x0077E710 (configureMaterialsFromSource).
-namespace lift_0077E710 {
 // Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
 extern int32_t ext_006B99C0(void* self);
 // Known callee 0x006D55F0: sub_006D55F0 (Getter returning int32_t field at offset +0x1C.)
@@ -1078,9 +1035,7 @@ extern DWORD ext_006E9000(void* self, int32_t index);
 // Known callee 0x0077E760: Unknown::configureMaterial_0077E760
 extern void ext_0077E880(void* self, void* arg);
 
-// @name FbxExporter::configureMaterialsFromSource
 // @class FbxExporter
-// @summary For each of N entries reported by the source object, fetches the entry's first DWORD and configures a material on self.
 // (no direct field accesses in this function; all data is reached through the callees above)
 
 static inline void* as_ptr(uintptr_t v) {
@@ -1098,14 +1053,12 @@ void fn_0077E830(void* self, void* arg) {
         ext_0077E880(self, as_ptr(static_cast<uintptr_t>(value)));
     }
 }
-} // namespace lift_0077E710
 } // namespace lift_0077E830
 
 // [0x0077E950] sub_0077E950 (80 bytes)
 namespace lift_0077E950 {
 // @name FbxExporter::configureMaterialsFromSource
 // @summary Auto-lifted identical-shape clone of 0x0077E710 (configureMaterialsFromSource).
-namespace lift_0077E710 {
 // Known callee 0x006B99C0: sub_006B99C0 (Getter returning int32_t field at offset +0x4.)
 extern int32_t ext_006B99C0(void* self);
 // Known callee 0x006D55F0: sub_006D55F0 (Getter returning int32_t field at offset +0x1C.)
@@ -1115,9 +1068,7 @@ extern DWORD ext_006E91E0(void* self, int32_t index);
 // Known callee 0x0077E760: Unknown::configureMaterial_0077E760
 extern void ext_0077E9A0(void* self, void* arg);
 
-// @name FbxExporter::configureMaterialsFromSource
 // @class FbxExporter
-// @summary For each of N entries reported by the source object, fetches the entry's first DWORD and configures a material on self.
 // (no direct field accesses in this function; all data is reached through the callees above)
 
 static inline void* as_ptr(uintptr_t v) {
@@ -1135,22 +1086,18 @@ void fn_0077E950(void* self, void* arg) {
         ext_0077E9A0(self, as_ptr(static_cast<uintptr_t>(value)));
     }
 }
-} // namespace lift_0077E710
 } // namespace lift_0077E950
 
 // [0x0077C990] sub_0077C990 (224 bytes)
 namespace lift_0077C990 {
 // @name RowArray::insertDistinctRows
 // @summary Auto-lifted identical-shape clone of 0x00763910 (RowArray::insertDistinctRows_00763910).
-namespace lift_00763910 {
 // Known callee 0x006D23F0: Unknown::GetAddressAt8 (Returns this + 8 * index (32-bit address of an 8-byte element in an array based at this); thiscall, one stack argument, callee pops 4.)
 extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
 // Known callee 0x006D2170: DynamicArray::InsertAt (Inserts an element at the given index (clamped to count), growing the buffer via realloc if needed.)
 extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
 
-// @name RowArray::insertDistinctRows
 // @class RowArray
-// @summary For each 0x20-byte row i below count, compares the first three 8-byte doubles of the rows in a1 and a2 (via GetAddressAt8); if any differ, calls InsertAt on a3 with index *a3 and elem &i.
 // @field RowArray +0x00 int32_t count
 // @field RowArray +0x10 uint32_t base
 // @field DynamicArray +0x00 int32_t field_0x00
@@ -1186,7 +1133,6 @@ void fn_0077C990(void* a1, void* a2, void* a3) {
         }
     }
 }
-} // namespace lift_00763910
 } // namespace lift_0077C990
 
 // [0x0077FEB0] sub_0077FEB0 (32 bytes)
@@ -1268,7 +1214,6 @@ __stdcall int32_t fn_0077A740(void* a1, void* a2, uint32_t a3) {
 namespace lift_0077A7C0 {
 // @name FbxExporter::FindEntryIndexByKey
 // @summary Auto-lifted identical-shape clone of 0x0077A740 (Unknown::FindEntryIndexByKey).
-namespace lift_0077A740 {
 // Known callee 0x006FA5A0 (63B): called with ecx = a1 and one stack arg (r1); returns table pointer.
 extern void* ext_006FA5A0(void* self, uint32_t key);
 // Known callee 0x006FC6E0: Unknown::GetEntryFieldC_ByIndex (Returns field +0x0C of the entry at index arg1 in the table pointed to by mem_00B5E434->+0x10, or 0 if the table, entry, or index slot is null.)
@@ -1276,9 +1221,7 @@ extern uint32_t ext_006FC6E0(uint32_t index);
 // Known callee 0x0070AB10: sub_0070AB10 (Returns global int32 value from mem_00B5EBA0.)
 extern int32_t ext_007021F0(void);
 
-// @name FbxExporter::FindEntryIndexByKey
 // @class FbxExporter
-// @summary Looks up a 3-arg entry for a2/a3, resolves a key via ext_006FA5A0 and a virtual call on the slot object, then scans a 12-byte-entry table backwards for a matching (key1,key2) pair; returns its index or -1.
 // @field Unknown +0x18 void** field_0x18
 // @field Unknown +0x30 uint32_t* field_0x30
 // @field Unknown +0x10 void* field_0x10
@@ -1321,20 +1264,16 @@ __stdcall int32_t fn_0077A7C0(void* a1, void* a2, uint32_t a3) {
     }
     return -1;
 }
-} // namespace lift_0077A740
 } // namespace lift_0077A7C0
 
 // [0x0077FED0] sub_0077FED0 (32 bytes)
 namespace lift_0077FED0 {
 // @name Table::readDoubleAt
 // @summary Auto-lifted identical-shape clone of 0x0077FEB0 (Table::readDoubleAt_0077FEB0).
-namespace lift_0077FEB0 {
 // Known callee 0x007802A0: sub_007802A0 (no arguments; returns a pointer in EAX to the object whose +4 holds the table base).
 extern void* ext_007802A0();
 
-// @name Table::readDoubleAt
 // @class Table
-// @summary Calls ext_007802A0 to get the table object, then returns the double at (table->+0x04) + 304*index + 0x110 (index = stack arg).
 // @field Table +0x04 void* base (table data pointer)
 // @field Table +0x110 double entry0_value (element stride 304 bytes; index scaled as idx*19*16)
 double fn_0077FED0(int32_t index) {
@@ -1344,14 +1283,12 @@ double fn_0077FED0(int32_t index) {
     void* base = lift_field<void*>(obj, 0x04);
     return lift_field<double>(base, static_cast<ptrdiff_t>(scaled) + 0x118);
 }
-} // namespace lift_0077FEB0
 } // namespace lift_0077FED0
 
 // [0x00776A20] sub_00776A20 (112 bytes)
 namespace lift_00776A20 {
 // @name FbxExporter::refreshSubobjectIfValid
 // @summary Auto-lifted identical-shape clone of 0x00757520 (Unknown::refreshSubobjectIfValid_00757520).
-namespace lift_00757520 {
 extern int32_t ext_006BC7D0(void* self);
 extern uint32_t ext_006E8810(void* self);
 extern void ext_007275F0(void* self, uint32_t arg);
@@ -1360,9 +1297,7 @@ extern void ext_00776A90(void* self, void* arg);
 extern void ext_007284D0(void* self);
 extern void ext_007283B0(void* self);
 
-// @name FbxExporter::refreshSubobjectIfValid
 // @class FbxExporter
-// @summary Gets a value from arg via fn_006BC7D0, validates it via fn_006E8810; if positive, runs five update calls on the subobject at this+0xAC+4 (plus fn_00757590 with arg).
 // @field Unknown +0xAC void* field_0xAC
 void fn_00776A20(void* self, void* arg) {
     int32_t v = ext_006BC7D0(arg);
@@ -1375,17 +1310,13 @@ void fn_00776A20(void* self, void* arg) {
         ext_007283B0(lift_field<uint8_t*>(self, 0xAC) + 4);
     }
 }
-} // namespace lift_00757520
 } // namespace lift_00776A20
 
 // [0x00776A90] sub_00776A90 (592 bytes)
 namespace lift_00776A90 {
 // @name FbxExporter::writeShadowPlanes
 // @summary Auto-lifted identical-shape clone of 0x00757590 (Unknown::writeShadowPlanes_00757590).
-namespace lift_00757590 {
-// @name FbxExporter::writeShadowPlanes
 // @class FbxExporter
-// @summary Writes the shadow-plane settings section (Version, Count, per-plane entries, UseShadow, ShadowIntensity) into the sub-object at this+0xAC+4, reading values from obj via its getter chain.
 // @field Unknown +0xAC uint32_t field_0xAC
 
 int32_t ext_006BC7D0(void* self);
@@ -1471,14 +1402,12 @@ extern void fn_00776A90(void* self, void* obj) {
     ext_00727FE0(section(), intensity);
     ext_007283B0(section());
 }
-} // namespace lift_00757590
 } // namespace lift_00776A90
 
 // [0x00777B90] sub_00777B90 (384 bytes)
 namespace lift_00777B90 {
 // @name FbxExporter::processEntries
 // @summary Auto-lifted identical-shape clone of 0x00759D40 (Unknown::processEntries_00759D40).
-namespace lift_00759D40 {
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
 extern void* __thiscall ext_006B9D80(void* self, const char* s);
 extern void __thiscall ext_00724BF0(void* self, uint32_t arg);
@@ -1496,9 +1425,7 @@ extern void* __thiscall ext_0072BDD0(void* self, int32_t index);
 // sub_0072BDF0 (32B): single stack argument, callee pops it (stdcall-style), returns a byte in AL.
 extern uint8_t __stdcall ext_0072BDF0(int32_t index);
 
-// @name FbxExporter::processEntries
 // @class FbxExporter
-// @summary Runs arg+0x150 iterations; each refreshes the sub-object at self+0xAC+4, reads an indexed table and feeds 16 dword pairs to ext_00727FE0, and (unless arg+0x14C == 'b') also feeds a byte from ext_0072BDF0 to ext_00727C80.
 // @field Unknown +0xAC void* field_0xAC
 // @field Unknown +0x14C uint8_t arg_field_0x14C
 // @field Unknown +0x150 int32_t arg_field_0x150
@@ -1548,35 +1475,29 @@ void fn_00777B90(void* self, void* arg) {
         ext_007283B0(sub());
     }
 }
-} // namespace lift_00759D40
 } // namespace lift_00777B90
 
 // [0x007769F0] sub_007769F0 (48 bytes)
 namespace lift_007769F0 {
 // @name FbxExporter::runSubobjectUpdates
 // @summary Auto-lifted identical-shape clone of 0x00757150 (Unknown::runSubobjectUpdates_00757150).
-namespace lift_00757150 {
 extern void ext_007573E0(void* arg);
 extern void ext_00757180(void* self, void* arg);
 // Known callee 0x00757520: Unknown::refreshSubobjectIfValid_00757520 (Gets a value from arg via fn_006BC7D0, validates it via fn_006E8810; if positive, runs five update calls on the subobject at this+0xAC+4 (plus fn_00757590 with arg).)
 extern void ext_00776A20(void* self, void* arg);
 
-// @name FbxExporter::runSubobjectUpdates
 // @class FbxExporter
-// @summary Forwards one stack argument to a free helper (0x007573E0) and to two thiscall helpers (0x00757180, 0x00757520) on the same this pointer.
 void fn_007769F0(void* self, void* arg) {
     ext_007573E0(arg);
     ext_00757180(self, arg);
     ext_00776A20(self, arg);
 }
-} // namespace lift_00757150
 } // namespace lift_007769F0
 
 // [0x00778030] sub_00778030 (47 bytes)
 namespace lift_00778030 {
 // @name FbxExporter::initShadowSectionDefaults
 // @summary Auto-lifted identical-shape clone of 0x0075B400 (Unknown::initShadowSectionDefaults_0075B400).
-namespace lift_0075B400 {
 extern void ext_007275F0(void* self, const char* name);
 extern void ext_00727C80(void* self, int32_t value);
 // Known callee 0x007283B0: Unknown::conditionalRefresh_007283B0 (If the getter at this+0xEF0 returns a value <= -1 and the object at +0x10 reports true via vslot 11, clears +0x25C, and if vslot 12 returns nonzero calls assignStringByIndex on this+0xEF0 with index 11.)
@@ -1584,9 +1505,7 @@ extern void ext_007283B0(void* self);
 
 extern const char mem_00AACD0C[];
 
-// @name FbxExporter::initShadowSectionDefaults
 // @class FbxExporter
-// @summary Takes the sub-object at this+0xAC+4, applies the string name at mem_00AACD0C and value 0xC2 to it, refreshes it via conditionalRefresh_007283B0, and returns true.
 // @field Unknown +0xAC void* field_0xAC
 bool fn_00778030(void* self) {
     uint8_t* sub = lift_field<uint8_t*>(self, 0xAC) + 4;
@@ -1595,14 +1514,12 @@ bool fn_00778030(void* self) {
     ext_007283B0(sub);
     return true;
 }
-} // namespace lift_0075B400
 } // namespace lift_00778030
 
 // [0x00779280] sub_00779280 (400 bytes)
 namespace lift_00779280 {
 // @name FbxExporter::emitTransformedVertices
 // @summary Auto-lifted identical-shape clone of 0x0075F810 (emitTransformedVertices_0075F810).
-namespace lift_0075F810 {
 // Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
 extern void ext_006D80A0(void* self);
 // Known callee 0x006D7A90: sub_006D7A90 (Getter returning int32_t field at offset +0x28.)
@@ -1620,9 +1537,7 @@ extern void ext_007283B0(void* self);
 extern void ext_008BCCEB();
 extern const char mem_00AADFB8[];
 
-// @name FbxExporter::emitTransformedVertices
 // @class FbxExporter
-// @summary Transforms each vertex of `other` by a 4x4 matrix built in a local, and appends the three transformed coordinates to the sub-object at this+0xAC+4 under the "Vertices" channel.
 // @field Self +0xAC void* field_0xac
 bool fn_00779280(void* self, void* other) {
     // Local 4x4 matrix (0x80 bytes), filled by ext_0070E390 and used as the transform.
@@ -1670,7 +1585,6 @@ bool fn_00779280(void* self, void* other) {
     ext_006D80A0(m);
     return true;
 }
-} // namespace lift_0075F810
 } // namespace lift_00779280
 
 // [0x0077EA70]
@@ -1714,7 +1628,6 @@ extern void __fastcall fn_0077EB80(void* self, void* /*edx*/, void* container)
 namespace lift_007752E0 {
 // @name FbxExporter::resolveChildLabels
 // @summary Auto-lifted identical-shape clone of 0x00755D70 (Unknown::resolveChildLabels_00755D70).
-namespace lift_00755D70 {
 // Callee prototypes (signatures inferred from the call sites in the original code).
 void ext_006A5C5C(void* p);                                  // IAT thunk -> MFC80 ord_764 (free-like, cdecl)
 uint8_t ext_006B9950(void* self);                            // returns bool (uint8)
@@ -1776,9 +1689,7 @@ static inline void* subq(void* self) {
     return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
 }
 
-// @name FbxExporter::resolveChildLabels
 // @class FbxExporter
-// @summary Builds a label list from the child array of argA, matches a ':'-suffix literal to set the flag at config +0x1A8, pushes state into the subobject at +0xAC, and returns false if the initial query fails.
 // @field Unknown +0xAC void* subobjHolder
 // @field Unknown +0xB4 void* configPtr
 // Calling convention: ecx = self; stack args: argA (ebx), argB; returns bool in al.
@@ -1968,7 +1879,6 @@ bool fn_007752E0(void* self, void* argA, int32_t argB) {
     ext_006D2160(arr);
     return true;
 }
-} // namespace lift_00755D70
 } // namespace lift_007752E0
 
 // [0x0077ED20]
@@ -2012,10 +1922,7 @@ extern void* __fastcall ext_006D2A30(void* self);
 
 // @name FbxExporter::writeTransformedPositionVelocityDiff
 // @summary Auto-lifted identical-shape clone of 0x00762ED0 (sub_00762ED0).
-namespace lift_00762ED0 {
-// @name FbxExporter::writeTransformedPositionVelocityDiff
 // @class FbxExporter
-// @summary Compares two objects' row arrays and writes transformed position/velocity differences to a target stream.
 // @field Self +0xAC void* field_0xAC
 // @field ArgObj +0x28 uint32_t field_0x28
 // @field ArgObj +0x38 uint8_t* field_0x38
@@ -2239,7 +2146,6 @@ uint8_t __thiscall fn_0077BF50(void* self, void* arg0, ArgBlock_00762ED0 arg1, v
 
     return 1;
 }
-} // namespace lift_00762ED0
 } // namespace lift_0077BF50
 
 // [0x0077FC70]

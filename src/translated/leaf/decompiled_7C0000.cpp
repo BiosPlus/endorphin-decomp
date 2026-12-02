@@ -1,11 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_7C0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_7C0000.cpp
 #include "lift_compat.h"
-#include <cstdint>
-#include <cmath>
 #include <bit>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
 #include <cstring>
 
-#include <cstring>
 namespace lift_007C97A0 {
 // @name Unknown::setField44IfBit0Clear
 // @class Unknown
@@ -21,7 +21,6 @@ void fn_007C97A0(void* self, uint32_t value) {
     }
 }
 } // namespace lift_007C97A0
-#include <cstdio>
 
 // [0x007C9930]
 namespace lift_007C9930 {
@@ -479,7 +478,6 @@ void* fn_007CC180(void* self, void* a2, float a3, float a4) {
 namespace lift_007CB5F0 {
 // @name ObjectField::InitFloatsFromArgs
 // @summary Auto-lifted identical-shape clone of 0x007CC180 (ObjectField::InitFloatsFromArgs).
-namespace lift_007CC180 {
 // Known callee 0x007CB940: setNonNegativeFloat_0x10 (Clamps a float to >= 0.0f and stores it at offset +0x10)
 extern void ext_007CAFD0(void* self, float value);
 // Known callee 0x007CB980: ObjectField::SetHalfOrZeroFloat14 (Stores x*0.5 at self+0x14 as float, or 0.0f when x < 0 (NaN takes the x*0.5 path).)
@@ -487,16 +485,13 @@ extern void ext_007CB010(void* self, float x);
 // Unlifted callee 0x007CC8E0 (68 bytes); called as (self, a2, 5) with cdecl-style pushes.
 extern void ext_007CC8E0(void* self, void* a2, int32_t mode);
 
-// @name ObjectField::InitFloatsFromArgs
 // @class ObjectField
-// @summary Runs the mode-5 setup helper on (self, a2), then forwards a3 to setNonNegativeFloat_0x10 and a4 to SetHalfOrZeroFloat14; returns self.
 void* fn_007CB5F0(void* self, void* a2, float a3, float a4) {
     ext_007CC8E0(self, a2, 4);
     ext_007CAFD0(self, a3);
     ext_007CB010(self, a4);
     return self;
 }
-} // namespace lift_007CC180
 } // namespace lift_007CB5F0
 
 // [0x007CB890] sub_007CB890 (61 bytes)
@@ -1388,10 +1383,7 @@ bool fn_007C8C50(void* first, void* second) {
 namespace lift_007C5FA0 {
 // @name <none>::CopyVec3FromOffset40
 // @summary Auto-lifted identical-shape clone of 0x007D8450 (CopyVec3FromOffset40).
-namespace lift_007D8450 {
-// @name <none>::CopyVec3FromOffset40
 // @class <none>
-// @summary Copies three consecutive floats from self+0x40..+0x48 into out[0..2].
 // @field self +0x40 float field_0x40
 // @field self +0x44 float field_0x44
 // @field self +0x48 float field_0x48
@@ -1408,7 +1400,6 @@ void fn_007C5FA0(const void* self, void* out) {
     std::memcpy(dst + 0x4, &v1, sizeof(float));
     std::memcpy(dst + 0x8, &v2, sizeof(float));
 }
-} // namespace lift_007D8450
 } // namespace lift_007C5FA0
 
 // [0x007C5B70]
@@ -2391,16 +2382,12 @@ void fn_007C6150(void* self, float* out) {
 namespace lift_007C71C0 {
 // @name GlobalFreeForwarder
 // @summary Auto-lifted identical-shape clone of 0x0080CA10 (GlobalFreeForwarder).
-namespace lift_0080CA10 {
 // Known callee 0x00859730: sub_00859730 (Auto-lifted identical-shape clone of 0x0079AF50 (GlobalFreeWrapper).)
 extern void* ext_007C7150(void* hMem);
 
-// @name GlobalFreeForwarder
-// @summary Forwards its single stack argument to ext_00859730 (GlobalFreeWrapper) and returns the callee's result unchanged.
 void* fn_007C71C0(void* hMem) {
     return ext_007C7150(hMem);
 }
-} // namespace lift_0080CA10
 } // namespace lift_007C71C0
 
 // [0x007C5D00] sub_007C5D00 (46 bytes)
@@ -2430,12 +2417,9 @@ void* fn_007C5D00(void* self) {
 namespace lift_007C9BC0 {
 // @name call_initObject2
 // @summary Auto-lifted identical-shape clone of 0x007C5D00 (sub_007C5D00).
-namespace lift_007C5D00 {
 extern void ext_007C9950(void* p, void* self);
 extern void* mem_00AB28C4;
 
-// @name call_initObject2
-// @summary Calls the IAT-imported resolver on this+0x15C; if it returns non-null, forwards (result, this) to ext_007C5760 and returns the result.
 // @field Unknown +0x15C uint8_t field_0x15C
 void* fn_007C9BC0(void* self) {
     // Address of the embedded subobject at this+0x15C is passed to the imported routine.
@@ -2450,19 +2434,15 @@ void* fn_007C9BC0(void* self) {
     }
     return p;
 }
-} // namespace lift_007C5D00
 } // namespace lift_007C9BC0
 
 // [0x007C9C60] sub_007C9C60 (46 bytes)
 namespace lift_007C9C60 {
 // @name call_initObject2
 // @summary Auto-lifted identical-shape clone of 0x007C5D00 (sub_007C5D00).
-namespace lift_007C5D00 {
 extern void ext_007C9BF0(void* p, void* self);
 extern void* mem_00AB28C4;
 
-// @name call_initObject2
-// @summary Calls the IAT-imported resolver on this+0x15C; if it returns non-null, forwards (result, this) to ext_007C5760 and returns the result.
 // @field Unknown +0x15C uint8_t field_0x15C
 void* fn_007C9C60(void* self) {
     // Address of the embedded subobject at this+0x15C is passed to the imported routine.
@@ -2477,7 +2457,6 @@ void* fn_007C9C60(void* self) {
     }
     return p;
 }
-} // namespace lift_007C5D00
 } // namespace lift_007C9C60
 
 // [0x007CD780]
@@ -3933,7 +3912,6 @@ namespace lift_007C1480 {
 //   reproduces that forward, dword-then-byte order so overlapping ranges behave
 //   the same. Shift counts are masked to 5 bits, as x86 `shl` does.
 
-namespace lift_007C1480 {
 
 namespace {
 
@@ -4016,7 +3994,6 @@ int fn_007C1480(void* self, uint32_t n) {
     return 0;
 }
 
-} // namespace lift_007C1480
 } // namespace lift_007C1480
 
 // [0x007C9130] sub_007C9130 (296 bytes)
@@ -7078,7 +7055,6 @@ extern int mem_0099CE58;
 extern int mem_0099C788;
 extern int mem_0099D0D0;
 
-namespace lift_007C4FB0 {
 
 // One Huffman/deflate-style code table entry: {u16 code; u16 len;}.
 struct BitCode {
@@ -7110,7 +7086,6 @@ inline void putBits(void* self, uint32_t value, int len) {
     bitCount = b + len - 16;
 }
 
-} // namespace lift_007C4FB0
 
 // @name BitWriter::encodeLzSymbols_007C4FB0
 // @class BitWriter

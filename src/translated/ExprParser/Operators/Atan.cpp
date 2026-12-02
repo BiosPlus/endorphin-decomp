@@ -1,12 +1,11 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Atan.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Atan.cpp
 #include "lift_compat.h"
+#include <cmath>
 
 // [0x006A18D0]
 // @name ExprParser::Operators::Atan::vfunc_3
 // @class ExprParser::Operators::Atan
 // @summary Evaluates unary operand via vfunc_1, applies atan, and stores result via vfunc_7
-#include "lift_compat.h"
-#include <cmath>
 
 void __thiscall fn_006A18D0(void* self, void* ctx) {
     (void)self;

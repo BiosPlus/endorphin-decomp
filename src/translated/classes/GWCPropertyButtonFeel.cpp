@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyButtonFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyButtonFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B22A0] GWCPropertyButtonFeel::vfunc_5 (352 bytes)

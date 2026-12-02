@@ -1,13 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_680000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_680000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+#include <string>
+
 extern "C" uintptr_t mem_00924FDC;
 extern "C" void __fastcall ext_00682FD0(void* self);
 extern "C" uintptr_t mem_00924FF4;
 extern "C" void __fastcall ext_00508680(void* self);
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
 // @name VirtualSlot9Thunk
 // @class Object (unidentified; receiver is passed in ecx)
 // @summary Virtual dispatch thunk: loads the vtable pointer from the receiver and returns the code address stored at vtable byte offset 0x24 (slot 9 on x86). The original tail-jumps to that address with the same this; this lift returns the target so the caller performs the call.
@@ -27,7 +28,6 @@ void* fn_00682ED0(void* self) {
         *reinterpret_cast<void**>(reinterpret_cast<char*>(vtable) + 0x24));
     return target(self);
 }
-#include <string>
 
 // [0x00682990] sub_00682990 (9 bytes)
 // @name thisAdjustor_0x6C_mem_00924FDC
@@ -110,10 +110,7 @@ void* fn_00687250(void* self) {
 namespace lift_00681FE0 {
 // @name XMLDocumentLoader::initVtableAndZeroFields
 // @summary Auto-lifted identical-shape clone of 0x005B1830 (initVtableAndZeroFields_005B1830).
-namespace lift_005B1830 {
-// @name XMLDocumentLoader::initVtableAndZeroFields
 // @class XMLDocumentLoader
-// @summary Thiscall initializer: stores the vtable address 0x0095F83C at [this+0], zeroes [this+4] and [this+8], and returns this.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -123,16 +120,12 @@ void* fn_00681FE0(void* self) {
     lift_field<uint32_t>(self, 0x08) = 0u;
     return self;
 }
-} // namespace lift_005B1830
 } // namespace lift_00681FE0
 
 // [0x00682DE0] sub_00682DE0 (19 bytes)
 namespace lift_00682DE0 {
 // @name descriptiveName_0041C710 (delegateToChildVirtual19)
 // @summary Auto-lifted identical-shape clone of 0x0041C710 (descriptiveName_0041C710 (delegateToChildVirtual19)).
-namespace lift_0041C710 {
-// @name descriptiveName_0041C710 (delegateToChildVirtual19)
-// @summary If the pointer at +0x08 is null return 0; otherwise tail-call virtual slot 19 (vtable +0x4C) of that child object and return its result.
 // @field Unknown +0x08 void* child
 
 namespace {
@@ -154,25 +147,20 @@ uint8_t fn_00682DE0(void* self) {
     auto fn = reinterpret_cast<ChildVirtual19>(target);
     return fn(child);
 }
-} // namespace lift_0041C710
 } // namespace lift_00682DE0
 
 // [0x0068EE60] sub_0068EE60 (23 bytes)
 namespace lift_0068EE60 {
 // @name GetRecordByIndex
 // @summary Auto-lifted identical-shape clone of 0x004CE810 (Unknown::GetRecordByIndex).
-namespace lift_004CE810 {
 // Table of 28-byte records at 0x00AE5290.
 extern uint8_t mem_00B5AE40[];
 
-// @name GetRecordByIndex
-// @summary Returns the address of record `index` in the 28-byte-stride table at 0x00AE5290 (stdcall, ret 4).
 // (no @class / @field: the function touches no struct fields)
 void* __stdcall fn_0068EE60(uint32_t index) {
     // ecx = 8*eax - eax = 7*index; eax = 4*ecx + 0xAE5290 = 28*index + 0xAE5290
     return mem_00B5AE40 + static_cast<size_t>(index) * 28u;
 }
-} // namespace lift_004CE810
 } // namespace lift_0068EE60
 
 // [0x00687280]
@@ -227,32 +215,24 @@ void fn_00687230(void* self) {
 namespace lift_006872C0 {
 // @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
-namespace lift_0046F910 {
-// @name ReadF8ObjectByte12C
-// @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
 uint8_t fn_006872C0(void* self) {
     void* inner = lift_field<void*>(self, 0x48);
     return lift_field<uint8_t>(inner, 0xAA2FAC);
 }
-} // namespace lift_0046F910
 } // namespace lift_006872C0
 
 // [0x006872D0] sub_006872D0 (10 bytes)
 namespace lift_006872D0 {
 // @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
-namespace lift_0046F910 {
-// @name ReadF8ObjectByte12C
-// @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
 uint8_t fn_006872D0(void* self) {
     void* inner = lift_field<void*>(self, 0x48);
     return lift_field<uint8_t>(inner, 0xAA2FC8);
 }
-} // namespace lift_0046F910
 } // namespace lift_006872D0
 
 // [0x00687260] sub_00687260 (30 bytes)
@@ -275,16 +255,12 @@ void fn_00687260(void* self, const std::string* src, std::string* dst, uint32_t 
 namespace lift_0068B7E0 {
 // @name OglRenderer::vfunc_115
 // @summary Auto-lifted identical-shape clone of 0x005356F0 (OglRenderer::vfunc_115).
-namespace lift_005356F0 {
 extern void ext_0068AE30(void* self);
 
-// @name OglRenderer::vfunc_115
 // @class OglRenderer
-// @summary Clears the byte flag at this+0x37, then tail-calls sub_00534F30 with the same this.
 // @field OglRenderer +0x37 uint8_t field_0x37
 void fn_0068B7E0(void* self) {
     lift_field<uint8_t>(self, 0x50) = 1;
     ext_0068AE30(self);
 }
-} // namespace lift_005356F0
 } // namespace lift_0068B7E0

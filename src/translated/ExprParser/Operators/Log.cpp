@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Log.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Log.cpp
 #include "lift_compat.h"
 #include <cmath>
 

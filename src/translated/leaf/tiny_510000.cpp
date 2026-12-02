@@ -1,10 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_510000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_510000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" int mem_00951934;
 extern "C" void __fastcall ext_0065F440(void* self);
 
 extern "C" void __fastcall ext_0065F440(void* self);
-// @name sub_00511290
+// @name setField_0x40
 // @summary Setter storing float argument into field at offset +0x40.
 extern "C" void __fastcall fn_00511290(void* self, int edx_unused, float value) {
     (void)edx_unused;
@@ -14,14 +16,13 @@ extern "C" int mem_0094F084;
 extern "C" void __fastcall ext_00503CD0(void* self);
 
 extern "C" void __fastcall ext_00503CD0(void* self);
-// @name sub_005112A0
+// @name setField_0x44
 // @summary Setter storing float argument into field at offset +0x44.
 extern "C" void __fastcall fn_005112A0(void* self, int edx_unused, float value) {
     (void)edx_unused;
     lift_field<float>(self, 0x44) = value;
 }
 extern "C" void __fastcall ext_00680800(void* self);
-#include <cstdint>
 
 // [0x00515820] sub_00515820 (11 bytes)
 // @name NMData::EvolverRuntimeOptions::~EvolverRuntimeOptions
@@ -132,10 +133,7 @@ void fn_005184D0(void* self, int32_t* value) {
 namespace lift_00515830 {
 // @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
-namespace lift_004023C0 {
-// @name AVIIO::vfunc_23
 // @class AVIIO
-// @summary Returns the dword at offset 0xD8 of the object referenced by this->+0x470.
 // @field AVIIO +0x470 uint32_t field_0x470
 // @field Unknown +0xD8 uint32_t field_0xD8
 uint32_t fn_00515830(void* self) {
@@ -144,7 +142,6 @@ uint32_t fn_00515830(void* self) {
     const void* inner_ptr = reinterpret_cast<const void*>(static_cast<uintptr_t>(inner));
     return lift_field<uint32_t>(inner_ptr, 0x30);
 }
-} // namespace lift_004023C0
 } // namespace lift_00515830
 
 // [0x00519CE0]

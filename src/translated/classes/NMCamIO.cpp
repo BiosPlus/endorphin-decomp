@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMCamIO.cpp
+// Translated C++20 unit: src/translated/classes/NMCamIO.cpp
 #include "lift_compat.h"
 
 // [0x0055D640] NMCamIO::vfunc_3 (37 bytes)

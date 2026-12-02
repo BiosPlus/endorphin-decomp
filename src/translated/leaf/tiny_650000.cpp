@@ -1,11 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_650000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_650000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" void __fastcall ext_0065F2A0(void* self);
 extern "C" int mem_009848CC;
 extern "C" void __fastcall ext_0065C660(void* self);
 
 extern "C" void __fastcall ext_0065C660(void* self);
-// @name sub_0065ACB0
+// @name thisAdjustor_0x4
 // @summary This-adjustor thunk: adjusts `this` by +0x4 and tail-calls sub_0065F2A0.
 extern "C" void __fastcall fn_0065ACB0(void* self) {
     ext_0065F2A0(static_cast<char*>(self) + 0x4);
@@ -15,15 +18,13 @@ extern "C" int mem_009849C8;
 extern "C" void __fastcall ext_00401BB0(void* self);
 
 extern "C" void __fastcall ext_00401BB0(void* self);
-// @name sub_0065BB60
+// @name Space::~Space
 // @summary Destructor tail-call: restores vtable mem_009848CC and tail-calls base destructor sub_0065C660.
 extern "C" void __fastcall fn_0065BB60(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009848CC;
     ext_0065C660(self);
 }
 extern "C" int mem_0093BF24;
-#include <cstring>
-#include <cstdint>
 
 // [0x0065C660] sub_0065C660 (7 bytes)
 // @name LoadableFromXMLBase::initVtable
@@ -107,9 +108,6 @@ void fn_0065F280(void** dst_holder, const void* const* src_holder) {
 namespace lift_0065B120 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -125,7 +123,6 @@ void* fn_0065B120(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x11) == 0);
     return eax;
 }
-} // namespace lift_005AC820
 } // namespace lift_0065B120
 
 // [0x0065D0C0]
@@ -158,15 +155,11 @@ void __thiscall fn_0065D0A0(void* ecx, FLOAT value) {
 namespace lift_0065A8B0 {
 // @name setVtable
 // @summary Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).
-namespace lift_00661980 {
-// @name setVtable
-// @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 
 void fn_0065A8B0(void* self) {
     *static_cast<uint32_t*>(self) = 0x0u;
 }
-} // namespace lift_00661980
 } // namespace lift_0065A8B0
 
 // [0x0065C640] sub_0065C640 (10 bytes)

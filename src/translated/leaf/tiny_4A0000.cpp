@@ -1,5 +1,9 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_4A0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_4A0000.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
 extern "C" int32_t mem_00A35B7C;
 extern "C" void __fastcall ext_004E81C0(void* self);
 extern "C" int mem_00941484;
@@ -22,12 +26,7 @@ extern "C" void __fastcall ext_00668D80(void* self);
 extern "C" void __fastcall ext_00678110(void* self);
 extern "C" void __fastcall ext_00676C70(void* self);
 extern "C" void __fastcall ext_004E78B0(void* self);
-#include <cstdint>
-#include <cstddef>
-#include <cstring>
 
-#include <cstddef>
-#include <cstring>
 // @summary Returns global int32 value from mem_00A35B7C.
 extern "C" int32_t __cdecl fn_004A2490(void) {
     return mem_00A35B7C;
@@ -149,13 +148,10 @@ int fn_004AECC0(void* self) {
 
 // [0x004A5900] sub_004A5900 (30 bytes)
 namespace lift_004A5900 {
-// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
-// @summary Auto-lifted identical-shape clone of 0x004442C0 (descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)).
-namespace lift_004442C0 {
-// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
-// @summary Starting from the object at arg, follows the dword at offset 0 of each node (linked chain) until it reaches a node whose byte at +0xC1 is nonzero; returns the node preceding that node (or arg itself if the first node already matches).
+// @name getSubobjectElementCount
+// @summary Auto-lifted identical-shape clone of 0x004442C0 (descriptiveName: fn_004A5900 (walk first-link chain until flag at +0xC1 is set)).
 // @field field_0xC1 +0xC1 uint8_t flag
-void fn_004442C0(void* self) {
+void fn_004A5900(void* self) {
     // Mirrors the 32-bit original: nodes are addressed by 32-bit pointers stored at offset 0.
     DWORD eax = (DWORD)(uintptr_t)self;
     DWORD ecx = *reinterpret_cast<const DWORD*>(static_cast<uintptr_t>(eax));
@@ -168,7 +164,6 @@ void fn_004442C0(void* self) {
     } while (*reinterpret_cast<const BYTE*>(static_cast<uintptr_t>(ecx + 0xAD)) == 0);
     (void)eax;
 }
-} // namespace lift_004442C0
 } // namespace lift_004A5900
 
 // [0x004A58E0]
@@ -200,15 +195,8 @@ void sub_004A58E0(Node* arg) {
 namespace lift_004A5880 {
 // @name ReshapeTool::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x00544C50 (ReshapeTool::vfunc_23).
-namespace lift_00544C50 {
-// @name ReshapeTool::vfunc_23
 // @class ReshapeTool
-// @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00536CE0 {
-// @name ReshapeTool::vfunc_23
-// @class ReshapeTool
-// @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_004A5880(void* self) {
     // Load the forwarded sub-object pointer, then its vtable entry at byte offset 0x3C.
@@ -217,6 +205,4 @@ void fn_004A5880(void* self) {
     // Tail-call (jmp) in the original; here a direct call with the sub-object as receiver.
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
-} // namespace lift_00536CE0
-} // namespace lift_00544C50
 } // namespace lift_004A5880

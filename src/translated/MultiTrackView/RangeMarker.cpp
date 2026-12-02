@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/RangeMarker.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/RangeMarker.cpp
 #include "lift_compat.h"
 
 // [0x00441D40] MultiTrackView::RangeMarker::vfunc_1 (228 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_660000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_660000.cpp
 #include "lift_compat.h"
 
 // [0x00667BB0] sub_00667BB0 (176 bytes)

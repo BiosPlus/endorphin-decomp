@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RenderOptionsPropertyPage.cpp
+// Translated C++20 unit: src/translated/classes/RenderOptionsPropertyPage.cpp
 #include "lift_compat.h"
 
 // [0x0044AF40]

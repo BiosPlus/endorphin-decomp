@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/FileProject.cpp
+// Translated C++20 unit: src/translated/classes/FileProject.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <cstring>
 
-#include <cstring>
 namespace lift_00666FC0 {
 // @name FileProject::vfunc_4
 // @class FileProject

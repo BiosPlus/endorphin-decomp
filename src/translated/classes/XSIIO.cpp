@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/XSIIO.cpp
+// Translated C++20 unit: src/translated/classes/XSIIO.cpp
 #include "lift_compat.h"
 
 // [0x00563600] XSIIO::vfunc_3 (37 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropertyIteratorTypes/PropertySourceType.cpp
+// Translated C++20 unit: src/translated/Properties/PropertyIteratorTypes/PropertySourceType.cpp
 #include "lift_compat.h"
 
 // [0x00681B50] Properties::PropertyIteratorTypes::PropertySourceType::vfunc_0 (60 bytes)

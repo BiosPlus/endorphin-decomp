@@ -1,19 +1,19 @@
-// Lifted C++ translation unit: lifted/classes/RigEditorAddRenameDialog.cpp
+// Translated C++20 unit: src/translated/classes/RigEditorAddRenameDialog.cpp
 #include "lift_compat.h"
-#include <cstdint>
-#include <cstring>
-#include <new>
-#include <string>
 #include <bit>
-#include <istream>
-#include <exception>
-#include <cstddef>
-#include <stdexcept>
-#include <iostream>
-#include <streambuf>
-#include <cstdio>
-#include <memory>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <exception>
+#include <iostream>
+#include <istream>
+#include <memory>
+#include <new>
+#include <stdexcept>
+#include <streambuf>
+#include <string>
 
 // [0x0044FE30] RigEditorAddRenameDialog::vfunc_89 (214 bytes)
 namespace lift_0044FE30 {
@@ -22,7 +22,6 @@ namespace lift_0044FE30 {
 // @summary Auto-lifted identical-shape clone of 0x0040CCC0 (descriptiveName_0040CCC0).
 // @field RigEditorAddRenameDialog +0x78 uint32_t field_0x78
 // @field RigEditorAddRenameDialog +0x80 uint32_t field_0x80
-namespace lift_0040CCC0 {
 // Known callee 0x006A6010: thunk_MFC80_ord_5731 (IAT jump thunk forwarding to MFC80!ord_5731.)
 extern void ext_006A6010();
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
@@ -31,9 +30,6 @@ extern int mem_0093A0CC;
 extern int mem_0093A0C8;
 extern int mem_0093A0C4;
 
-// @name RigEditorAddRenameDialog::vfunc_89
-// @class RigEditorAddRenameDialog
-// @summary If p is non-null and dynamic-casts to one of three RTTI types, prime a1 (MFC80 call + two vfunc calls with "MOV") and return [self+0x7c+4]; otherwise prime a1 with "bfu" and return [self+0x74+4]. Returns 0 if the selected pointer is null.
 // @field Unknown +0x78 uint32_t field_0x78
 // @field Unknown +0x80 uint32_t field_0x80
 int __thiscall fn_0044FE30(void* self, void* a1, void* p, void* a3) {
@@ -89,5 +85,4 @@ int __thiscall fn_0044FE30(void* self, void* a1, void* p, void* a3) {
     }
     return 0;
 }
-} // namespace lift_0040CCC0
 } // namespace lift_0044FE30

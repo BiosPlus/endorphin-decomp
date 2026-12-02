@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_790000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_790000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" void __fastcall ext_00792900(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" int32_t mem_00B60F58;
@@ -10,7 +13,7 @@ extern "C" int mem_00997530;
 extern "C" void __fastcall ext_00705450(void* self);
 
 extern "C" void __fastcall ext_00705450(void* self);
-// @name sub_007928E0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00792900 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007928E0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -29,7 +32,7 @@ extern "C" int mem_009976F8;
 extern "C" void __fastcall ext_00785430(void* self);
 
 extern "C" void __fastcall ext_00785430(void* self);
-// @name sub_0079BA40
+// @name getGlobal_00B60F58
 // @summary Returns global int32 value from mem_00B60F58.
 extern "C" int32_t __cdecl fn_0079BA40(void) {
     return mem_00B60F58;
@@ -46,13 +49,11 @@ extern "C" int mem_009977F0;
 extern "C" void __fastcall ext_007AA880(void* self);
 
 extern "C" void __fastcall ext_007AA880(void* self);
-// @name sub_0079BA50
+// @name getGlobal_00B60FB8
 // @summary Returns global int32 value from mem_00B60FB8.
 extern "C" int32_t __cdecl fn_0079BA50(void) {
     return mem_00B60FB8;
 }
-#include <cstdint>
-#include <cstring>
 
 // [0x0079BA60] sub_0079BA60 (6 bytes)
 // @name getGlobalPtr_00B60FB0

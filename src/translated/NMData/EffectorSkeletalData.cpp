@@ -1,23 +1,7 @@
-// Lifted C++ translation unit: lifted/NMData/EffectorSkeletalData.cpp
+// Translated C++20 unit: src/translated/NMData/EffectorSkeletalData.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
-// .rdata string literal at 0x0097778C (contents not recovered).
-extern "C" const char mem_0097778C[];
-// .rdata string literal at 0x009777A0 (contents not recovered).
-extern "C" const char mem_009777A0[];
-// .rdata string literal at 0x0093BF0C (contents not recovered).
-extern "C" const char mem_0093BF0C[];
-
-extern "C" const char mem_009777A0[];
-// .rdata string literal at 0x0093BF0C (contents not recovered).
-extern "C" const char mem_0093BF0C[];
-// @summary Constructs a std::string from the literal at 0x0097778C in the caller's result slot (first stack argument) and returns that slot. The incoming this (ecx) is overwritten and unused.
-void* fn_00626820(void* self, void* dst) {
-    (void)self;
-    new (dst) std::string(mem_0097778C);
-    return dst;
-}
 
 // [0x00626820] NMData::EffectorSkeletalData::vfunc_8 (34 bytes)
 namespace lift_00626820 {
@@ -134,7 +118,6 @@ namespace lift_00626A00 {
 // @name NMData::EffectorSkeletalData::vfunc_18
 // @class NMData::EffectorSkeletalData
 // @summary Auto-lifted identical-shape clone of 0x00626900 (NMData::EffectorSkeletalData::vfunc_17).
-namespace lift_00626900 {
 // Known callee 0x00622290: sub_00622290 (constructor-like init; returns self)
 extern void* ext_00622290(void* self);
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762, operator new-style allocator)
@@ -153,9 +136,6 @@ static inline void call_float_vmethod(void* self, ptrdiff_t slot, float value) {
     reinterpret_cast<FloatSetterFn>(method)(self, value);
 }
 
-// @name NMData::EffectorSkeletalData::vfunc_17
-// @class NMData::EffectorSkeletalData
-// @summary Allocates a 0x2C-byte object, constructs it, applies nine float-valued vtable setters (1000 or 10000), and returns it (or null if allocation returned null).
 void* fn_00626A00(void* self) {
     (void)self; // incoming ecx is only saved/restored for the SEH frame
 
@@ -177,7 +157,6 @@ void* fn_00626A00(void* self) {
 
     return obj;
 }
-} // namespace lift_00626900
 } // namespace lift_00626A00
 
 // [0x00626D20]

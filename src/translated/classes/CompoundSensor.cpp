@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CompoundSensor.cpp
+// Translated C++20 unit: src/translated/classes/CompoundSensor.cpp
 #include "lift_compat.h"
 
 // [0x005FF100]
@@ -30,7 +30,6 @@ float __thiscall fn_005FF100(void* self)
 
 // [0x005FF150]
 namespace lift_005FF150 {
-namespace lift_005FF150 {
 // @name CompoundSensor::vfunc_23
 // @class CompoundSensor
 // @summary Queries a virtual double via vtable slot +0x40 using a caller-supplied argument, then forwards it with two member doubles and constants (-1.0, 1.0) to ext_005FF080, returning the result as float.
@@ -54,5 +53,4 @@ float __thiscall fn_005FF150(void* self, uint32_t arg0)
     float result = ext_005FF080(f18, f20, mem_00993830, 1.0, queried);
     return result;
 }
-} // namespace lift_005FF150
 } // namespace lift_005FF150

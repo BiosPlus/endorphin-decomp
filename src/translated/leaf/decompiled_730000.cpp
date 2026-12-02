@@ -1,9 +1,9 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_730000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_730000.cpp
 #include "lift_compat.h"
-#include <cstring>
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 #include <cstdio>
+#include <cstring>
 
 // [0x00736C90] sub_00736C90 (32 bytes)
 namespace lift_00736C90 {
@@ -327,7 +327,6 @@ void fn_007336A0(void* self, DWORD arg1, DWORD arg2) {
 namespace lift_00731C60 {
 // @name FbxImporter::applyToIndexedChildren
 // @summary Auto-lifted identical-shape clone of 0x00731BE0 (Unknown::applyToIndexedChildren_00731BE0).
-namespace lift_00731BE0 {
 // Known callee 0x00782F70: sub_00782F70 (175B). Called on the embedded object at this+0xCC with no stack args.
 extern void __fastcall ext_00782F70(void* self, int edx_unused);
 // Known callee 0x00782F00: sub_00782F00 (32B). Element accessor on this+0xCC; takes index, returns pointer to slot.
@@ -339,9 +338,7 @@ extern void* __fastcall ext_006C2990(void* self, int edx_unused, int32_t out, in
 // Known callee 0x006C2B60: Unknown::SyncChildByName_006C2B60 (Looks up a child by a fixed name in this->+0xF0 and, if the arg's +0xF0 object is not yet handled, applies it to the child.)
 extern void __fastcall ext_006C2CE0(void* self, int edx_unused, void* arg);
 
-// @name FbxImporter::applyToIndexedChildren
 // @class FbxImporter
-// @summary Refreshes the embedded container at +0xCC, then for each of the +0xD0 entries looks up the element, computes a value from arg via sub_006C2990 and applies it to the element through sub_006C2B60; returns TRUE.
 // @field Unknown +0xCC EmbeddedObject field_0xCC
 // @field Unknown +0xD0 int32_t count
 extern BOOL __fastcall fn_00731C60(void* self, int edx_unused, void* arg) {
@@ -360,14 +357,12 @@ extern BOOL __fastcall fn_00731C60(void* self, int edx_unused, void* arg) {
     }
     return 1;
 }
-} // namespace lift_00731BE0
 } // namespace lift_00731C60
 
 // [0x00734530] sub_00734530 (576 bytes)
 namespace lift_00734530 {
 // @name FbxImporter::processIndexedEntries
 // @summary Auto-lifted identical-shape clone of 0x007336A0 (Unknown::processIndexedEntries_007336A0).
-namespace lift_007336A0 {
 extern uint8_t mem_00AAD6AC[];
 
 // Known callee 0x006B9950: returns bool (test al after call), receives object pointer in ecx.
@@ -399,9 +394,7 @@ extern bool __thiscall ext_00726860(void* self);
 // Known callee 0x007268D0: sub_007268D0 (void, no args).
 extern void __thiscall ext_007268D0(void* self);
 
-// @name FbxImporter::processIndexedEntries
 // @class FbxImporter
-// @summary Walks the subobject at this+0xAC+4 and, for each entry from table[arg2], calls 0x007338E0 with arg1 while the key lookup succeeds.
 // @field Unknown +0xAC DWORD field_0xAC
 void fn_00734530(void* self, DWORD arg1, DWORD arg2) {
     // Subobject pointer: *(self+0xAC) + 4.
@@ -461,7 +454,6 @@ void fn_00734530(void* self, DWORD arg1, DWORD arg2) {
         ++index;
     } while (ext_00726770(sub, key));
 }
-} // namespace lift_007336A0
 } // namespace lift_00734530
 
 // [0x00732BF0]

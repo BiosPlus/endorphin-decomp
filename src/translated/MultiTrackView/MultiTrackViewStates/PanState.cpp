@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/PanState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/PanState.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_0041C880(void* target, int32_t flag);
 // Callee: receives the field at +0x08 as its implicit `this`, plus one stack argument (0).
 extern "C" void ext_0043C900(void* self, int arg);

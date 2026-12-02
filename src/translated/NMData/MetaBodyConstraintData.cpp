@@ -1,6 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/MetaBodyConstraintData.cpp
+// Translated C++20 unit: src/translated/NMData/MetaBodyConstraintData.cpp
 #include "lift_compat.h"
+#include <new>
 #include <string>
+
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9F314;
 
@@ -14,7 +16,6 @@ extern "C" void __thiscall fn_004CA380(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-#include <new>
 
 // [0x004CCFB0]
 // @name NMData::MetaBodyConstraintData::assignFrom
@@ -22,7 +23,6 @@ extern "C" void __thiscall fn_004CA380(void* self, void* a) {
 // @summary Dynamically casts the source object and, if compatible, destroys this instance in-place and copy-constructs from it.
 // @field NMData::MetaBodyConstraintData +0x00 void** vptr
 
-#include "lift_compat.h"
 
 extern "C" void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
 extern "C" void __thiscall ext_004CCE20(void* self, void* src);

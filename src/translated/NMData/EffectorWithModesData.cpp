@@ -1,27 +1,7 @@
-// Lifted C++ translation unit: lifted/NMData/EffectorWithModesData.cpp
+// Translated C++20 unit: src/translated/NMData/EffectorWithModesData.cpp
 #include "lift_compat.h"
-#include <string>
-// Literal strings at 0x00972290 and 0x0093BF0C are .rdata constants whose
-// contents are not recovered; they are referenced here by their VA-derived names.
-extern "C" const char str_00972290[];
-extern "C" const char str_0093BF0C[];
-// Base-class vfunc_19 (NMData::EffectorData::vfunc_19), called on the same object first.
-extern "C" void ext_0060BDF0(void* self);
-// .rdata C string literal at 0x009719C4; contents not recovered.
-extern "C" const char str_009719C4[];
-
-extern "C" void ext_0060BDF0(void* self);
-// .rdata C string literal at 0x009719C4; contents not recovered.
-extern "C" const char str_009719C4[];
-// @summary Builds a descriptive std::string: literal prefix + this member string at +0x04 + literal suffix, returned by value.
-// @field NMData::EffectorWithModesData +0x04 std::string field_0x04
-std::string fn_0060C3D0(void* self) {
-    auto* base = static_cast<unsigned char*>(self);
-    const auto& member = *reinterpret_cast<const std::string*>(base + 0x04);
-    std::string result = std::string(str_00972290) + member;
-    return result + std::string(str_0093BF0C);
-}
 #include <new>
+#include <string>
 
 // [0x0060C490] NMData::EffectorWithModesData::vfunc_19 (48 bytes)
 namespace lift_0060C490 {
@@ -60,7 +40,6 @@ extern const char mem_0093BF0C[];
 // @class NMData::EffectorWithModesData
 // @summary Auto-lifted identical-shape clone of 0x00626850 (NMData::EffectorSkeletalData::vfunc_20).
 // @field NMData::EffectorWithModesData +0x4 std::string field_0x04
-namespace lift_00626850 {
 // .rdata string literals (contents not recovered).
 extern const char mem_00972290[];
 extern const char mem_0093BF0C[];
@@ -71,9 +50,6 @@ extern int mem_00924ECC;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name NMData::EffectorSkeletalData::vfunc_20
-// @class NMData::EffectorSkeletalData
-// @summary Builds the string (literal 0x009777A0 + this->field_0x04 + literal 0x0093BF0C) into the caller's result slot and returns that slot.
 // @field NMData::EffectorSkeletalData +0x04 std::string field_0x04
 // Stack arg 2 (ret 8) is never read by the original.
 std::string* fn_0060C3D0(void* self, std::string* ret, void* unused) {
@@ -87,7 +63,6 @@ std::string* fn_0060C3D0(void* self, std::string* ret, void* unused) {
     new (ret) std::string(prefixed + mem_0093BF0C);
     return ret;
 }
-} // namespace lift_00626850
 } // namespace lift_0060C3D0
 
 // [0x0060DC00] NMData::EffectorWithModesData::vfunc_15 (184 bytes)
@@ -274,7 +249,7 @@ void* __thiscall fn_0060BF80(void* self, void* arg1) {
     void* edi = ext_0060BCF0(self, arg1);
 
     void* tmp = ext_00640110(edi, mem_00A9FA6C);
-    ext_00427550(&tmp, reinterpret_cast<const char*>(0x009719CC));
+    ext_00427550(&tmp, "WithModes");
 
     void* node_5c = ext_00640390(edi, mem_00A9F0BC, 0);
     ext_00640AA0(node_5c, lift_field<uint32_t>(self, 0x5C));

@@ -1,11 +1,13 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_610000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_610000.cpp
 #include "lift_compat.h"
+#include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <new>
+#include <stdint.h>
 #include <string>
 
-#include <string>
 namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
@@ -17,10 +19,7 @@ float fn_00611160(uint32_t ecx) {
     return ext_005B11E0(ecx + 0x8u, 3u);
 }
 } // namespace lift_00611160
-#include <cmath>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_00610B20 {
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
 extern int32_t __cdecl ext_00594000();
@@ -43,7 +42,6 @@ extern void __thiscall fn_00610B20(void* self) {
     ext_00678130(subobject, value);
 }
 } // namespace lift_00610B20
-#include <stdint.h>
 
 // [0x00610B40] sub_00610B40 (34 bytes)
 namespace lift_00610B40 {
@@ -249,15 +247,12 @@ void fn_006118A0(void* self, float value) {
 namespace lift_00611980 {
 // @name ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing2(float), 0}>::forwardFloatThroughChildAndVirtualF0
 // @summary Auto-lifted identical-shape clone of 0x00611910 (Unknown::forwardFloatThroughChildAndVirtualF0).
-namespace lift_00611910 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
 extern int32_t __cdecl ext_00594000(void);
 // Callee 0x006781B0: thiscall, one float stack arg (callee pops 4), returns float in st(0).
 extern float __thiscall ext_006781B0(void* self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing2(float), 0}>::forwardFloatThroughChildAndVirtualF0
 // @class ExprParser::ReadWriteMethodType<NMData::SecondaryTwistAndSwingConstraint, float, {private: float __thiscall NMData::SecondaryTwistAndSwingConstraint::getUserInitialSwing2(void) const, 0}, float, {private: void __thiscall NMData::SecondaryTwistAndSwingConstraint::setUserInitialSwing2(float), 0}>
-// @summary Gets an int32 handle from ext_00594000, passes (handle + 0x2E0) and the float argument to ext_006781B0, then calls the object's vtable slot at +0xF0 as (this, 1, result).
 // @field Unknown +0x00 void* vtable
 void __thiscall fn_00611980(void* self, float value) {
     uintptr_t child = static_cast<uint32_t>(ext_00594000()) + 0x2E0;
@@ -269,7 +264,6 @@ void __thiscall fn_00611980(void* self, float value) {
     VSlot slot = reinterpret_cast<VSlot>(lift_field<void*>(vtable, 0xF0));
     slot(self, 2, result);
 }
-} // namespace lift_00611910
 } // namespace lift_00611980
 
 // [0x006123C0]
@@ -609,10 +603,6 @@ void fn_00612310(void* self, const uint8_t* src, uint32_t index) {
 namespace lift_0061DC40 {
 // @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -623,9 +613,7 @@ extern DWORD mem_00B490D8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B490D4;
 
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @class NMData::JointLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DC40() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -646,18 +634,12 @@ void* fn_0061DC40() {
     mem_fs_0 = frame[0];
     return &mem_00B490D4;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DC40
 
 // [0x0061DCA0] sub_0061DCA0 (87 bytes)
 namespace lift_0061DCA0 {
 // @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -668,9 +650,7 @@ extern DWORD mem_00B490E0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B490DC;
 
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @class NMData::JointLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DCA0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -691,18 +671,12 @@ void* fn_0061DCA0() {
     mem_fs_0 = frame[0];
     return &mem_00B490DC;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DCA0
 
 // [0x0061DD00] sub_0061DD00 (87 bytes)
 namespace lift_0061DD00 {
 // @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -713,9 +687,7 @@ extern DWORD mem_00B490E8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B490E4;
 
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @class NMData::JointLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DD00() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -736,18 +708,12 @@ void* fn_0061DD00() {
     mem_fs_0 = frame[0];
     return &mem_00B490E4;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DD00
 
 // [0x0061DD60] sub_0061DD60 (87 bytes)
 namespace lift_0061DD60 {
 // @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -758,9 +724,7 @@ extern DWORD mem_00B490F0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B490EC;
 
-// @name NMData::JointLimit::call_storeArgIntoFirstDword
 // @class NMData::JointLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DD60() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -781,18 +745,12 @@ void* fn_0061DD60() {
     mem_fs_0 = frame[0];
     return &mem_00B490EC;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DD60
 
 // [0x0061DDC0] sub_0061DDC0 (87 bytes)
 namespace lift_0061DDC0 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -803,9 +761,7 @@ extern DWORD mem_00B490F8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B490F4;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DDC0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -826,18 +782,12 @@ void* fn_0061DDC0() {
     mem_fs_0 = frame[0];
     return &mem_00B490F4;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DDC0
 
 // [0x0061DE20] sub_0061DE20 (87 bytes)
 namespace lift_0061DE20 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -848,9 +798,7 @@ extern DWORD mem_00B49100;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B490FC;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DE20() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -871,18 +819,12 @@ void* fn_0061DE20() {
     mem_fs_0 = frame[0];
     return &mem_00B490FC;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DE20
 
 // [0x0061DE80] sub_0061DE80 (87 bytes)
 namespace lift_0061DE80 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -893,9 +835,7 @@ extern DWORD mem_00B49108;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49104;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DE80() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -916,18 +856,12 @@ void* fn_0061DE80() {
     mem_fs_0 = frame[0];
     return &mem_00B49104;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DE80
 
 // [0x0061DEE0] sub_0061DEE0 (87 bytes)
 namespace lift_0061DEE0 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -938,9 +872,7 @@ extern DWORD mem_00B49110;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4910C;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DEE0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -961,18 +893,12 @@ void* fn_0061DEE0() {
     mem_fs_0 = frame[0];
     return &mem_00B4910C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DEE0
 
 // [0x0061DF40] sub_0061DF40 (87 bytes)
 namespace lift_0061DF40 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -983,9 +909,7 @@ extern DWORD mem_00B49118;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49114;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DF40() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1006,18 +930,12 @@ void* fn_0061DF40() {
     mem_fs_0 = frame[0];
     return &mem_00B49114;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DF40
 
 // [0x0061DFA0] sub_0061DFA0 (87 bytes)
 namespace lift_0061DFA0 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1028,9 +946,7 @@ extern DWORD mem_00B49120;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4911C;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061DFA0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1051,18 +967,12 @@ void* fn_0061DFA0() {
     mem_fs_0 = frame[0];
     return &mem_00B4911C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061DFA0
 
 // [0x0061E000] sub_0061E000 (87 bytes)
 namespace lift_0061E000 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1073,9 +983,7 @@ extern DWORD mem_00B49128;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49124;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E000() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1096,18 +1004,12 @@ void* fn_0061E000() {
     mem_fs_0 = frame[0];
     return &mem_00B49124;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E000
 
 // [0x0061E060] sub_0061E060 (87 bytes)
 namespace lift_0061E060 {
 // @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1118,9 +1020,7 @@ extern DWORD mem_00B49130;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4912C;
 
-// @name NMData::HingeLimit::call_storeArgIntoFirstDword
 // @class NMData::HingeLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E060() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1141,18 +1041,12 @@ void* fn_0061E060() {
     mem_fs_0 = frame[0];
     return &mem_00B4912C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E060
 
 // [0x0061E0C0] sub_0061E0C0 (87 bytes)
 namespace lift_0061E0C0 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1163,9 +1057,7 @@ extern DWORD mem_00B49138;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49134;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E0C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1186,18 +1078,12 @@ void* fn_0061E0C0() {
     mem_fs_0 = frame[0];
     return &mem_00B49134;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E0C0
 
 // [0x0061E120] sub_0061E120 (87 bytes)
 namespace lift_0061E120 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1208,9 +1094,7 @@ extern DWORD mem_00B49140;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4913C;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E120() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1231,18 +1115,12 @@ void* fn_0061E120() {
     mem_fs_0 = frame[0];
     return &mem_00B4913C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E120
 
 // [0x0061E180] sub_0061E180 (87 bytes)
 namespace lift_0061E180 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1253,9 +1131,7 @@ extern DWORD mem_00B49148;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49144;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E180() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1276,18 +1152,12 @@ void* fn_0061E180() {
     mem_fs_0 = frame[0];
     return &mem_00B49144;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E180
 
 // [0x0061E1E0] sub_0061E1E0 (87 bytes)
 namespace lift_0061E1E0 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1298,9 +1168,7 @@ extern DWORD mem_00B49150;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4914C;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E1E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1321,18 +1189,12 @@ void* fn_0061E1E0() {
     mem_fs_0 = frame[0];
     return &mem_00B4914C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E1E0
 
 // [0x0061E240] sub_0061E240 (87 bytes)
 namespace lift_0061E240 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1343,9 +1205,7 @@ extern DWORD mem_00B49158;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49154;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E240() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1366,18 +1226,12 @@ void* fn_0061E240() {
     mem_fs_0 = frame[0];
     return &mem_00B49154;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E240
 
 // [0x0061E2A0] sub_0061E2A0 (87 bytes)
 namespace lift_0061E2A0 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1388,9 +1242,7 @@ extern DWORD mem_00B49160;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4915C;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E2A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1411,18 +1263,12 @@ void* fn_0061E2A0() {
     mem_fs_0 = frame[0];
     return &mem_00B4915C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E2A0
 
 // [0x0061E300] sub_0061E300 (87 bytes)
 namespace lift_0061E300 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1433,9 +1279,7 @@ extern DWORD mem_00B49168;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49164;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E300() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1456,18 +1300,12 @@ void* fn_0061E300() {
     mem_fs_0 = frame[0];
     return &mem_00B49164;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E300
 
 // [0x0061E360] sub_0061E360 (87 bytes)
 namespace lift_0061E360 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1478,9 +1316,7 @@ extern DWORD mem_00B49170;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4916C;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E360() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1501,18 +1337,12 @@ void* fn_0061E360() {
     mem_fs_0 = frame[0];
     return &mem_00B4916C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E360
 
 // [0x0061E3C0] sub_0061E3C0 (87 bytes)
 namespace lift_0061E3C0 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1523,9 +1353,7 @@ extern DWORD mem_00B49178;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49174;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E3C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1546,18 +1374,12 @@ void* fn_0061E3C0() {
     mem_fs_0 = frame[0];
     return &mem_00B49174;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E3C0
 
 // [0x0061E420] sub_0061E420 (87 bytes)
 namespace lift_0061E420 {
 // @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1568,9 +1390,7 @@ extern DWORD mem_00B49180;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4917C;
 
-// @name NMData::TwistAndSwingLimit::call_storeArgIntoFirstDword
 // @class NMData::TwistAndSwingLimit
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E420() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1591,18 +1411,12 @@ void* fn_0061E420() {
     mem_fs_0 = frame[0];
     return &mem_00B4917C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E420
 
 // [0x0061E480] sub_0061E480 (87 bytes)
 namespace lift_0061E480 {
 // @name NMData::HingeConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1613,9 +1427,7 @@ extern DWORD mem_00B49188;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49184;
 
-// @name NMData::HingeConstraint::call_storeArgIntoFirstDword
 // @class NMData::HingeConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E480() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1636,18 +1448,12 @@ void* fn_0061E480() {
     mem_fs_0 = frame[0];
     return &mem_00B49184;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E480
 
 // [0x0061E4E0] sub_0061E4E0 (87 bytes)
 namespace lift_0061E4E0 {
 // @name NMData::HingeConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::HingeConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1658,9 +1464,7 @@ extern DWORD mem_00B49190;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4918C;
 
-// @name NMData::HingeConstraint::call_storeArgIntoFirstDword
 // @class NMData::HingeConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E4E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1681,18 +1485,12 @@ void* fn_0061E4E0() {
     mem_fs_0 = frame[0];
     return &mem_00B4918C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E4E0
 
 // [0x0061E540] sub_0061E540 (87 bytes)
 namespace lift_0061E540 {
 // @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1703,9 +1501,7 @@ extern DWORD mem_00B49198;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B49194;
 
-// @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @class NMData::SecondaryTwistAndSwingConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E540() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1726,18 +1522,12 @@ void* fn_0061E540() {
     mem_fs_0 = frame[0];
     return &mem_00B49194;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E540
 
 // [0x0061E5A0] sub_0061E5A0 (87 bytes)
 namespace lift_0061E5A0 {
 // @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1748,9 +1538,7 @@ extern DWORD mem_00B491A0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B4919C;
 
-// @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @class NMData::SecondaryTwistAndSwingConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E5A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1771,18 +1559,12 @@ void* fn_0061E5A0() {
     mem_fs_0 = frame[0];
     return &mem_00B4919C;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E5A0
 
 // [0x0061E600] sub_0061E600 (87 bytes)
 namespace lift_0061E600 {
 // @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1793,9 +1575,7 @@ extern DWORD mem_00B491A8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B491A4;
 
-// @name NMData::SecondaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @class NMData::SecondaryTwistAndSwingConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E600() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1816,18 +1596,12 @@ void* fn_0061E600() {
     mem_fs_0 = frame[0];
     return &mem_00B491A4;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E600
 
 // [0x0061E660] sub_0061E660 (87 bytes)
 namespace lift_0061E660 {
 // @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1838,9 +1612,7 @@ extern DWORD mem_00B491B0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B491AC;
 
-// @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @class NMData::PrimaryTwistAndSwingConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E660() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1861,18 +1633,12 @@ void* fn_0061E660() {
     mem_fs_0 = frame[0];
     return &mem_00B491AC;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E660
 
 // [0x0061E6C0] sub_0061E6C0 (87 bytes)
 namespace lift_0061E6C0 {
 // @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1883,9 +1649,7 @@ extern DWORD mem_00B491B8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B491B4;
 
-// @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @class NMData::PrimaryTwistAndSwingConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E6C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1906,18 +1670,12 @@ void* fn_0061E6C0() {
     mem_fs_0 = frame[0];
     return &mem_00B491B4;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E6C0
 
 // [0x0061E720] sub_0061E720 (87 bytes)
 namespace lift_0061E720 {
 // @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B0C0 (sub_0064B0C0).
-namespace lift_0064B0C0 {
-// @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1928,9 +1686,7 @@ extern DWORD mem_00B491C0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B491BC;
 
-// @name NMData::PrimaryTwistAndSwingConstraint::call_storeArgIntoFirstDword
 // @class NMData::PrimaryTwistAndSwingConstraint
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0061E720() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1951,23 +1707,15 @@ void* fn_0061E720() {
     mem_fs_0 = frame[0];
     return &mem_00B491BC;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B0C0
 } // namespace lift_0061E720
 
 // [0x0061ECD0] sub_0061ECD0 (30 bytes)
 namespace lift_0061ECD0 {
 // @name NMData::JointLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::JointLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DC40();  // ConstructOnce_0046F580
 
-// @name NMData::JointLimit::StoreValueAndSingleton
 // @class NMData::JointLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -1977,23 +1725,15 @@ DWORD* fn_0061ECD0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ECD0
 
 // [0x0061ECF0] sub_0061ECF0 (30 bytes)
 namespace lift_0061ECF0 {
 // @name NMData::JointLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::JointLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DCA0();  // ConstructOnce_0046F580
 
-// @name NMData::JointLimit::StoreValueAndSingleton
 // @class NMData::JointLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2003,23 +1743,15 @@ DWORD* fn_0061ECF0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ECF0
 
 // [0x0061ED10] sub_0061ED10 (30 bytes)
 namespace lift_0061ED10 {
 // @name NMData::JointLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::JointLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DD00();  // ConstructOnce_0046F580
 
-// @name NMData::JointLimit::StoreValueAndSingleton
 // @class NMData::JointLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2029,23 +1761,15 @@ DWORD* fn_0061ED10(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ED10
 
 // [0x0061ED30] sub_0061ED30 (30 bytes)
 namespace lift_0061ED30 {
 // @name NMData::JointLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::JointLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DD60();  // ConstructOnce_0046F580
 
-// @name NMData::JointLimit::StoreValueAndSingleton
 // @class NMData::JointLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2055,23 +1779,15 @@ DWORD* fn_0061ED30(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ED30
 
 // [0x0061ED50] sub_0061ED50 (30 bytes)
 namespace lift_0061ED50 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DDC0();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2081,23 +1797,15 @@ DWORD* fn_0061ED50(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ED50
 
 // [0x0061ED70] sub_0061ED70 (30 bytes)
 namespace lift_0061ED70 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DE20();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2107,23 +1815,15 @@ DWORD* fn_0061ED70(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ED70
 
 // [0x0061ED90] sub_0061ED90 (30 bytes)
 namespace lift_0061ED90 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DE80();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2133,23 +1833,15 @@ DWORD* fn_0061ED90(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061ED90
 
 // [0x0061EDB0] sub_0061EDB0 (30 bytes)
 namespace lift_0061EDB0 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DEE0();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2159,23 +1851,15 @@ DWORD* fn_0061EDB0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EDB0
 
 // [0x0061EDD0] sub_0061EDD0 (30 bytes)
 namespace lift_0061EDD0 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DF40();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2185,23 +1869,15 @@ DWORD* fn_0061EDD0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EDD0
 
 // [0x0061EDF0] sub_0061EDF0 (30 bytes)
 namespace lift_0061EDF0 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061DFA0();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2211,23 +1887,15 @@ DWORD* fn_0061EDF0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EDF0
 
 // [0x0061EE10] sub_0061EE10 (30 bytes)
 namespace lift_0061EE10 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E000();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2237,23 +1905,15 @@ DWORD* fn_0061EE10(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EE10
 
 // [0x0061EE30] sub_0061EE30 (30 bytes)
 namespace lift_0061EE30 {
 // @name NMData::HingeLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E060();  // ConstructOnce_0046F580
 
-// @name NMData::HingeLimit::StoreValueAndSingleton
 // @class NMData::HingeLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2263,23 +1923,15 @@ DWORD* fn_0061EE30(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EE30
 
 // [0x0061EE50] sub_0061EE50 (30 bytes)
 namespace lift_0061EE50 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E0C0();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2289,23 +1941,15 @@ DWORD* fn_0061EE50(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EE50
 
 // [0x0061EE70] sub_0061EE70 (30 bytes)
 namespace lift_0061EE70 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E120();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2315,23 +1959,15 @@ DWORD* fn_0061EE70(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EE70
 
 // [0x0061EE90] sub_0061EE90 (30 bytes)
 namespace lift_0061EE90 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E180();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2341,23 +1977,15 @@ DWORD* fn_0061EE90(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EE90
 
 // [0x0061EEB0] sub_0061EEB0 (30 bytes)
 namespace lift_0061EEB0 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E1E0();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2367,23 +1995,15 @@ DWORD* fn_0061EEB0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EEB0
 
 // [0x0061EED0] sub_0061EED0 (30 bytes)
 namespace lift_0061EED0 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E240();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2393,23 +2013,15 @@ DWORD* fn_0061EED0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EED0
 
 // [0x0061EEF0] sub_0061EEF0 (30 bytes)
 namespace lift_0061EEF0 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E2A0();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2419,23 +2031,15 @@ DWORD* fn_0061EEF0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EEF0
 
 // [0x0061EF10] sub_0061EF10 (30 bytes)
 namespace lift_0061EF10 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E300();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2445,23 +2049,15 @@ DWORD* fn_0061EF10(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EF10
 
 // [0x0061EF30] sub_0061EF30 (30 bytes)
 namespace lift_0061EF30 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E360();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2471,23 +2067,15 @@ DWORD* fn_0061EF30(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EF30
 
 // [0x0061EF50] sub_0061EF50 (30 bytes)
 namespace lift_0061EF50 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E3C0();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2497,23 +2085,15 @@ DWORD* fn_0061EF50(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EF50
 
 // [0x0061EF70] sub_0061EF70 (30 bytes)
 namespace lift_0061EF70 {
 // @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E420();  // ConstructOnce_0046F580
 
-// @name NMData::TwistAndSwingLimit::StoreValueAndSingleton
 // @class NMData::TwistAndSwingLimit
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2523,23 +2103,15 @@ DWORD* fn_0061EF70(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EF70
 
 // [0x0061EF90] sub_0061EF90 (30 bytes)
 namespace lift_0061EF90 {
 // @name NMData::HingeConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E480();  // ConstructOnce_0046F580
 
-// @name NMData::HingeConstraint::StoreValueAndSingleton
 // @class NMData::HingeConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2549,23 +2121,15 @@ DWORD* fn_0061EF90(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EF90
 
 // [0x0061EFB0] sub_0061EFB0 (30 bytes)
 namespace lift_0061EFB0 {
 // @name NMData::HingeConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::HingeConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E4E0();  // ConstructOnce_0046F580
 
-// @name NMData::HingeConstraint::StoreValueAndSingleton
 // @class NMData::HingeConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2575,23 +2139,15 @@ DWORD* fn_0061EFB0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EFB0
 
 // [0x0061EFD0] sub_0061EFD0 (30 bytes)
 namespace lift_0061EFD0 {
 // @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E540();  // ConstructOnce_0046F580
 
-// @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @class NMData::SecondaryTwistAndSwingConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2601,23 +2157,15 @@ DWORD* fn_0061EFD0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EFD0
 
 // [0x0061EFF0] sub_0061EFF0 (30 bytes)
 namespace lift_0061EFF0 {
 // @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E5A0();  // ConstructOnce_0046F580
 
-// @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @class NMData::SecondaryTwistAndSwingConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2627,23 +2175,15 @@ DWORD* fn_0061EFF0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061EFF0
 
 // [0x0061F010] sub_0061F010 (30 bytes)
 namespace lift_0061F010 {
 // @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E600();  // ConstructOnce_0046F580
 
-// @name NMData::SecondaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @class NMData::SecondaryTwistAndSwingConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2653,23 +2193,15 @@ DWORD* fn_0061F010(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061F010
 
 // [0x0061F030] sub_0061F030 (30 bytes)
 namespace lift_0061F030 {
 // @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E660();  // ConstructOnce_0046F580
 
-// @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @class NMData::PrimaryTwistAndSwingConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2679,23 +2211,15 @@ DWORD* fn_0061F030(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061F030
 
 // [0x0061F050] sub_0061F050 (30 bytes)
 namespace lift_0061F050 {
 // @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E6C0();  // ConstructOnce_0046F580
 
-// @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @class NMData::PrimaryTwistAndSwingConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2705,23 +2229,15 @@ DWORD* fn_0061F050(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061F050
 
 // [0x0061F070] sub_0061F070 (30 bytes)
 namespace lift_0061F070 {
 // @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0058D8D0 (sub_0058D8D0).
-namespace lift_0058D8D0 {
-// @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
-// @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0061E720();  // ConstructOnce_0046F580
 
-// @name NMData::PrimaryTwistAndSwingConstraint::StoreValueAndSingleton
 // @class NMData::PrimaryTwistAndSwingConstraint
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -2731,8 +2247,6 @@ DWORD* fn_0061F070(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
-} // namespace lift_0058D8D0
 } // namespace lift_0061F070
 
 // [0x00610D10]
@@ -2848,7 +2362,6 @@ void fn_006125B0(void* self) {
 namespace lift_00610480 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).
-namespace lift_004C9860 {
 // TEB exception-list head (fs:[0]); modeled as a global because the header has no TEB accessor.
 extern DWORD mem_fs_0;
 // Guard word: bit 0 marks that the static object below has been initialized.
@@ -2861,8 +2374,6 @@ extern void __thiscall ext_0060FEB0(void* self);
 // __cdecl: one stack argument (0x00918AE0), caller pops.
 extern void ext_006A6C87(DWORD arg);
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE3D94: under a local SEH frame, runs ext_004C94E0 on the object and ext_006A6C87(0x918AE0) on first call, marks the guard bit, and returns the object's address.
 void* fn_00610480() {
     // Local SEH registration record: [0] = previous frame, [1] = handler (0x0088BD3E), [2] = trylevel.
     DWORD frame[3];
@@ -2881,17 +2392,13 @@ void* fn_00610480() {
     mem_fs_0 = frame[0];
     return &mem_00B485DC;
 }
-} // namespace lift_004C9860
 } // namespace lift_00610480
 
 // [0x00610630] sub_00610630 (246 bytes)
 namespace lift_00610630 {
 // @name NMData::CompoundSensorData::findAndInvokeFactory
 // @summary Auto-lifted identical-shape clone of 0x004C98C0 (findAndInvokeFactory_004C98C0).
-namespace lift_004C98C0 {
-// @name NMData::CompoundSensorData::findAndInvokeFactory
 // @class NMData::CompoundSensorData
-// @summary Looks up a factory/creator entry by key in the static registry, invokes it with arg2 if found, or throws/returns nullptr if not found.
 // @field StaticRegistry +0x04 void* lookupTable
 
 
@@ -2937,7 +2444,6 @@ void* fn_00610630(void* key, void* arg2, uint8_t throwIfNotFound) {
 
     return nullptr;
 }
-} // namespace lift_004C98C0
 } // namespace lift_00610630
 
 // [0x006105E0] sub_006105E0 (68 bytes)
@@ -2980,7 +2486,6 @@ void* fn_006105E0(void* out, DWORD arg) {
 namespace lift_00610090 {
 // @name registerTypeNameIntoStaticRegistry
 // @summary Auto-lifted identical-shape clone of 0x004C3640 (registerTypeNameIntoStaticRegistry_004C3640).
-namespace lift_004C3640 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uint8_t flag);
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
@@ -2997,8 +2502,6 @@ extern int mem_00924FEC;
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
-// @name registerTypeNameIntoStaticRegistry
-// @summary Builds a type-name string (flag-gated: when set, also runs the type-name path into the output string), stores the argument string into the static registry if it is empty, and inserts it into the sorted vector and a second container of the static singleton. The code value 0x004C2960 is passed as the exception code.
 // @field Unknown +0x04 Vector field_0x04
 // @field Unknown +0x14 void* field_0x14
 void fn_00610090(std::string arg, uint32_t flag) {
@@ -3025,14 +2528,12 @@ void fn_00610090(std::string arg, uint32_t flag) {
     ext_0060FC60(singleton + 0x04, &arg, &code, 1);
     ext_0043A910(singleton + 0x14, &arg, &out, 1);
 }
-} // namespace lift_004C3640
 } // namespace lift_00610090
 
 // [0x00610190] sub_00610190 (244 bytes)
 namespace lift_00610190 {
 // @name registerTypeNameIntoStaticRegistry
 // @summary Auto-lifted identical-shape clone of 0x004C3640 (registerTypeNameIntoStaticRegistry_004C3640).
-namespace lift_004C3640 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uint8_t flag);
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
@@ -3049,8 +2550,6 @@ extern int mem_00924FEC;
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
-// @name registerTypeNameIntoStaticRegistry
-// @summary Builds a type-name string (flag-gated: when set, also runs the type-name path into the output string), stores the argument string into the static registry if it is empty, and inserts it into the sorted vector and a second container of the static singleton. The code value 0x004C2960 is passed as the exception code.
 // @field Unknown +0x04 Vector field_0x04
 // @field Unknown +0x14 void* field_0x14
 void fn_00610190(std::string arg, uint32_t flag) {
@@ -3077,14 +2576,12 @@ void fn_00610190(std::string arg, uint32_t flag) {
     ext_0060FC60(singleton + 0x04, &arg, &code, 1);
     ext_0043A910(singleton + 0x14, &arg, &out, 1);
 }
-} // namespace lift_004C3640
 } // namespace lift_00610190
 
 // [0x00610290] sub_00610290 (244 bytes)
 namespace lift_00610290 {
 // @name registerTypeNameIntoStaticRegistry
 // @summary Auto-lifted identical-shape clone of 0x004C3640 (registerTypeNameIntoStaticRegistry_004C3640).
-namespace lift_004C3640 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
 extern void* ext_0066AD10(void* out_str, uint8_t flag);
 // Known callee 0x0041CDA0: ExprParser::GetTypeNameInto (Copy the type_info name of the global type object into dst via a temporary std::string, then return dst.)
@@ -3101,8 +2598,6 @@ extern int mem_00924FEC;
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
-// @name registerTypeNameIntoStaticRegistry
-// @summary Builds a type-name string (flag-gated: when set, also runs the type-name path into the output string), stores the argument string into the static registry if it is empty, and inserts it into the sorted vector and a second container of the static singleton. The code value 0x004C2960 is passed as the exception code.
 // @field Unknown +0x04 Vector field_0x04
 // @field Unknown +0x14 void* field_0x14
 void fn_00610290(std::string arg, uint32_t flag) {
@@ -3129,14 +2624,12 @@ void fn_00610290(std::string arg, uint32_t flag) {
     ext_0060FC60(singleton + 0x04, &arg, &code, 1);
     ext_0043A910(singleton + 0x14, &arg, &out, 1);
 }
-} // namespace lift_004C3640
 } // namespace lift_00610290
 
 // [0x00610730] sub_00610730 (68 bytes)
 namespace lift_00610730 {
 // @name NMData::CompoundSensorData::GetSingletonStringOrEmpty
 // @summary Auto-lifted identical-shape clone of 0x006105E0 (GetSingletonStringOrEmpty).
-namespace lift_006105E0 {
 // Known callee 0x005FFFB0: getSingleton_00B47078 (Lazily constructs and returns the static singleton instance at 0x00B47078, registering its destructor via atexit.)
 extern void* ext_00610480();
 // Known callee 0x0060F3B0: sub_0060F3B0 (Auto-lifted identical-shape clone of 0x00501140 (ValidatedCursorAdvance_00501140).)
@@ -3149,9 +2642,7 @@ extern uint32_t mem_00924FE4;
 // Read-only literal "" in .rdata; the asm pushes its address (0x00928B5D), not its contents.
 extern uint8_t mem_00928B5D;
 
-// @name NMData::CompoundSensorData::GetSingletonStringOrEmpty
 // @class NMData::CompoundSensorData
-// @summary Gets a pointer from the singleton's +0x14 subobject via 0x0060F3B0; if non-null, copy-constructs out from it, otherwise constructs out from "". Returns out.
 // @field Singleton_00B47078 +0x14 uint8_t field_0x14
 void* fn_00610730(void* out, DWORD arg) {
     void* singleton = ext_00610480();
@@ -3169,14 +2660,12 @@ void* fn_00610730(void* out, DWORD arg) {
     }
     return out;
 }
-} // namespace lift_006105E0
 } // namespace lift_00610730
 
 // [0x00610400] sub_00610400 (118 bytes)
 namespace lift_00610400 {
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::LookupAndInvokeWithStringKey
 // @summary Auto-lifted identical-shape clone of 0x00589CC0 (LookupAndInvokeWithStringKey_00589CC0).
-namespace lift_00589CC0 {
 // Known callee 0x00589190: LookupAndInvokeOrThrow (Looks up a key in the guarded static registry; invokes the found entry's callback, else optionally throws a StringExceptionWithMember built from the key.)
 extern void* ext_0060FF90(void* key, void* arg2, uint8_t flag);
 
@@ -3184,9 +2673,7 @@ extern void* ext_0060FF90(void* key, void* arg2, uint8_t flag);
 extern void (__thiscall* mem_00924FE0)(void* self, const void* src);
 extern void (__thiscall* mem_00924FF4)(void* self);
 
-// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::LookupAndInvokeWithStringKey
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
-// @summary Copies the std::string at self+0x04 into a temporary, looks it up via ext_00589190, invokes the entry's vtable slot 21 with self, destroys the temporary, and returns the entry.
 // @field field_0x04 +0x04 std::string key
 void* fn_00610400(void* self) {
     unsigned char key_str[0x1c];
@@ -3202,7 +2689,6 @@ void* fn_00610400(void* self) {
     mem_00924FF4(key_str);
     return entry;
 }
-} // namespace lift_00589CC0
 } // namespace lift_00610400
 
 // [0x0061D990] sub_0061D990 (95 bytes)

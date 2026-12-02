@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropInPlaceList.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropInPlaceList.cpp
 #include "lift_compat.h"
 
 // [0x006B70B0]

@@ -1,12 +1,13 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_540000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_540000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" void __fastcall ext_00548AB0(void* self);
 extern "C" int mem_009560E4;
 extern "C" void __fastcall ext_00541AB0(void* self);
 extern "C" void __fastcall ext_005DC420(void* self);
 extern "C" int mem_00956F94;
-#include <cstdint>
-#include <cstring>
 
 // [0x00548FBB] sub_00548FBB (5 bytes)
 // @name epiloguePopEsiAddEsp30
@@ -63,10 +64,7 @@ extern "C" void __fastcall fn_0054E890(void* self) {
 namespace lift_00548260 {
 // @name <ClassName> (unknown; receiver type not yet identified)::GetPointerChainDword10
 // @summary Auto-lifted identical-shape clone of 0x004407B0 (GetPointerChainDword10).
-namespace lift_004407B0 {
-// @name <ClassName> (unknown; receiver type not yet identified)::GetPointerChainDword10
 // @class <ClassName> (unknown; receiver type not yet identified)
-// @summary Returns the DWORD at +0x10 of the pointer stored at self+0x44, or 0 if that pointer is null.
 // @field <ClassName> +0x44 void* field_0x44
 // @field void +0x10 DWORD field_0x10
 DWORD fn_00548260(void* self) {
@@ -76,7 +74,6 @@ DWORD fn_00548260(void* self) {
     }
     return *reinterpret_cast<DWORD*>(static_cast<uint8_t*>(p) + 0x208);
 }
-} // namespace lift_004407B0
 } // namespace lift_00548260
 
 // [0x00543630] sub_00543630 (14 bytes)
@@ -321,10 +318,7 @@ BYTE sub_005481E0(BYTE* self) {
 namespace lift_00543210 {
 // @name PoseTool::vfunc_28
 // @summary Auto-lifted identical-shape clone of 0x005455F0 (PoseTool::vfunc_28).
-namespace lift_005455F0 {
-// @name PoseTool::vfunc_28
 // @class PoseTool
-// @summary Forwards the call to virtual slot +0x70 of the object held at PoseTool +0xA0, returning its result.
 // @field PoseTool +0xA0 void* field_0xA0
 void* fn_00543210(void* self) {
     // mov ecx, [self+0xA0]; mov eax, [ecx]; mov eax, [eax+0x70]; jmp eax
@@ -335,7 +329,6 @@ void* fn_00543210(void* self) {
     VFn target = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x6C));
     return target(obj);
 }
-} // namespace lift_005455F0
 } // namespace lift_00543210
 
 // [0x00543620] sub_00543620 (7 bytes)

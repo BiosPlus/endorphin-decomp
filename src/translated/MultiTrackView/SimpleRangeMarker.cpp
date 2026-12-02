@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/SimpleRangeMarker.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/SimpleRangeMarker.cpp
 #include "lift_compat.h"
 
 // [0x00442860]

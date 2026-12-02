@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Geometry/ArrowType.cpp
+// Translated C++20 unit: src/translated/Geometry/ArrowType.cpp
 #include "lift_compat.h"
 
 // [0x005B4470]
@@ -6,7 +6,6 @@
 // @class Geometry::ArrowType
 // @summary Dispatches to ext_005B3FF0 when arg2 equals 0x29e, otherwise calls ext_00671F30, returning arg1.
 
-#include "lift_compat.h"
 
 extern "C" void ext_005B3FF0(uint32_t, uint32_t);
 extern "C" void ext_00671F30(uint32_t);

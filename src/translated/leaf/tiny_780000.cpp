@@ -1,11 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_780000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_780000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" void ext_00782D30(void);
 extern "C" void __fastcall ext_00783270(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_0078CBD0
+// @name incrementCounterAt1C
 // @class UnknownObject
 // @summary Increments the 32-bit counter at offset +0x1C of the object passed in ecx; no other effect.
 // @field UnknownObject +0x1c int32_t field_0x1c
@@ -26,11 +29,8 @@ extern "C" void __fastcall ext_00723A30(void* self);
 extern "C" void __fastcall ext_0078BB30(void* self);
 extern "C" int mem_00997028;
 extern "C" void __fastcall ext_0078D850(void* self);
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_00782D20
+// @name OwnedPtrArray::thunk_clearAndFree
 // @summary Pure jump thunk forwarding to sub_00782D30.
 extern "C" void fn_00782D20(void) {
     ext_00782D30();
@@ -220,9 +220,6 @@ extern "C" void* __fastcall fn_0078D830(void* self, int edx_unused, unsigned int
 namespace lift_00780290 {
 // @name call_destroyField04
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_destroyField04
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00780250(void);
@@ -233,61 +230,48 @@ extern void fn_00780290(void) {
     (void)mem_00B608A0;
     ext_00780250();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00780290
 
 // [0x00784510] sub_00784510 (13 bytes)
 namespace lift_00784510 {
 // @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
-namespace lift_00705250 {
 extern int mem_00B608F4;
 extern int mem_00B608F0;
 
-// @name ClearGlobalDwordPair
-// @summary Zeroes two global DWORD variables at 0x00B5EB44 and 0x00B5EB40.
 void fn_00784510(void* self) {
     (void)self;
     mem_00B608F4 = 0;
     mem_00B608F0 = 0;
 }
-} // namespace lift_00705250
 } // namespace lift_00784510
 
 // [0x00784530] sub_00784530 (13 bytes)
 namespace lift_00784530 {
 // @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
-namespace lift_00705250 {
 extern int mem_00B608FC;
 extern int mem_00B608F8;
 
-// @name ClearGlobalDwordPair
-// @summary Zeroes two global DWORD variables at 0x00B5EB44 and 0x00B5EB40.
 void fn_00784530(void* self) {
     (void)self;
     mem_00B608FC = 0;
     mem_00B608F8 = 0;
 }
-} // namespace lift_00705250
 } // namespace lift_00784530
 
 // [0x00784550] sub_00784550 (13 bytes)
 namespace lift_00784550 {
 // @name ClearGlobalDwordPair
 // @summary Auto-lifted identical-shape clone of 0x00705250 (ClearGlobalDwordPair).
-namespace lift_00705250 {
 extern int mem_00B60904;
 extern int mem_00B60900;
 
-// @name ClearGlobalDwordPair
-// @summary Zeroes two global DWORD variables at 0x00B5EB44 and 0x00B5EB40.
 void fn_00784550(void* self) {
     (void)self;
     mem_00B60904 = 0;
     mem_00B60900 = 0;
 }
-} // namespace lift_00705250
 } // namespace lift_00784550
 
 // [0x0078C220] sub_0078C220 (15 bytes)
@@ -332,9 +316,6 @@ DWORD sub_0078C3A0(const void* ecx) {
 namespace lift_00785430 {
 // @name InitZeroAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).
-namespace lift_006F8AC0 {
-// @name InitZeroAndDelegate
-// @summary Zeroes the first dword of this and tail-calls fn_006B9960 on this + 4.
 // @field Unknown +0x00 uint32_t field_0x00
 
 extern void* ext_007641C0(void* ecx);
@@ -343,7 +324,6 @@ void* fn_00785430(void* ecx) {
     *static_cast<uint32_t*>(ecx) = 10055388;
     return ext_007641C0(static_cast<uint8_t*>(ecx) + 32);
 }
-} // namespace lift_006F8AC0
 } // namespace lift_00785430
 
 // [0x00783790] sub_00783790 (16 bytes)
@@ -471,16 +451,12 @@ void fn_00788D10(void* self) {
 namespace lift_007835F0 {
 // @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
-namespace lift_0046F910 {
-// @name ReadF8ObjectByte12C
-// @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
 uint8_t fn_007835F0(void* self) {
     void* inner = lift_field<void*>(self, 0x4);
     return lift_field<uint8_t>(inner, 0x4);
 }
-} // namespace lift_0046F910
 } // namespace lift_007835F0
 
 // [0x0078D1E0]

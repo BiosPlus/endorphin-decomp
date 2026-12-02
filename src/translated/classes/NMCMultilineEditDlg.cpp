@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMCMultilineEditDlg.cpp
+// Translated C++20 unit: src/translated/classes/NMCMultilineEditDlg.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

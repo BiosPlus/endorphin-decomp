@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMCSingleLineLook.cpp
+// Translated C++20 unit: src/translated/classes/NMCSingleLineLook.cpp
 #include "lift_compat.h"
 #include <cstring>
 

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/PrimitivesPropertyPage.cpp
+// Translated C++20 unit: src/translated/classes/PrimitivesPropertyPage.cpp
 #include "lift_compat.h"
 
 // [0x00447AD0]

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/TranslateTool.cpp
+// Translated C++20 unit: src/translated/classes/TranslateTool.cpp
 #include "lift_compat.h"
 
 // [0x00547110] TranslateTool::vfunc_31 (142 bytes)

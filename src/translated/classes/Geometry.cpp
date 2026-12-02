@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Geometry.cpp
+// Translated C++20 unit: src/translated/classes/Geometry.cpp
 #include "lift_compat.h"
 
 // [0x005B5C30]

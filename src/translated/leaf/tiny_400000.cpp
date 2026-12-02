@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_400000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_400000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" int mem_00929A44;
 extern "C" int mem_00928A98;
 extern "C" int mem_0092A0E0;
@@ -22,7 +24,7 @@ extern "C" int mem_00928EC0;
 extern "C" uintptr_t mem_009251C0;
 
 extern "C" uintptr_t mem_009251C0;
-// @name sub_00401840
+// @name getStringConst928A98
 // @class (none)
 // @summary Returns the address of the read-only string constant at 0x00928A98.
 // (no field offsets accessed)
@@ -33,7 +35,7 @@ extern "C" int mem_00928F28;
 extern "C" void __fastcall ext_00401BB0(void* self);
 
 extern "C" void __fastcall ext_00401BB0(void* self);
-// @name sub_004076E0
+// @name thunk_MFC80_ord_3641
 // @class (none)
 // @summary Returns the address of the .rdata constant 0x006A5FCE at 0x0092A0E0.
 // (no field offsets accessed)
@@ -73,13 +75,12 @@ extern "C" int mem_0092B7F4;
 extern "C" void __fastcall ext_006A5DFA(void* self);
 
 extern "C" void __fastcall ext_006A5DFA(void* self);
-// @name sub_0040D4D0
+// @name NewCharacterDialog::vfunc_92
 // @summary Returns the address of the read-only global mem_0092B0F4 (.rdata slot holding 0x0040CDF0) in eax; no other side effects.
 int* fn_0040D4D0(void) {
     return &mem_0092B0F4;
 }
 extern "C" int mem_0092B9D4;
-#include <cstdint>
 
 // [0x0040F5C0] sub_0040F5C0 (6 bytes)
 // @name getStringConstAj92B968
@@ -224,10 +225,7 @@ void fn_0040FD90(void* self, DWORD /*discarded_arg0*/, DWORD /*discarded_arg1*/)
 namespace lift_00401730 {
 // @name PoseTool::vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x00545610 (PoseTool::vfunc_14).
-namespace lift_00545610 {
-// @name PoseTool::vfunc_14
 // @class PoseTool
-// @summary Forwards the call to the virtual method at vtable slot 14 (offset 0x38) of the object stored at this+0xA0, passing that object as `this`, and returns its result.
 // @field PoseTool +0xA0 void* field_0xa0
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
@@ -238,7 +236,6 @@ uintptr_t fn_00401730(void* self) {
     lift_vfn_t fn = reinterpret_cast<lift_vfn_t>(lift_field<void*>(vtable, 0x16C));
     return fn(target);
 }
-} // namespace lift_00545610
 } // namespace lift_00401730
 
 // [0x00401940] sub_00401940 (14 bytes)
@@ -390,9 +387,6 @@ bool fn_0040B880(void* self) {
 namespace lift_0040B860 {
 // @name callChildSlot148NonZero
 // @summary Auto-lifted identical-shape clone of 0x0040B880 (callChildSlot148NonZero).
-namespace lift_0040B880 {
-// @name callChildSlot148NonZero
-// @summary Calls the function pointer stored at child+0x148 (child = self+0x428), passing &self->child as this; returns true if it yields nonzero.
 // @field Unknown +0x428 void* field_0x428
 bool fn_0040B860(void* self) {
     void* child = lift_field<void*>(self, 0x3B4);
@@ -400,7 +394,6 @@ bool fn_0040B860(void* self) {
     void* thisArg = static_cast<uint8_t*>(self) + 0x3B4;
     return fn(thisArg) != 0;
 }
-} // namespace lift_0040B880
 } // namespace lift_0040B860
 
 // [0x00401EF0]

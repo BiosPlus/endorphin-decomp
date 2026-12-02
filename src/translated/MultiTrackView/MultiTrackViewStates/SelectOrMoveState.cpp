@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/SelectOrMoveState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/SelectOrMoveState.cpp
 #include "lift_compat.h"
 
 // [0x004435D0]

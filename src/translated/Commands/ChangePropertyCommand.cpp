@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/Commands/ChangePropertyCommand.cpp
+// Translated C++20 unit: src/translated/Commands/ChangePropertyCommand.cpp
 #include "lift_compat.h"
 #include <sstream>
 #include <string>
 
-#include <string>
 namespace lift_006A0460 {
 // @name Commands::ChangePropertyCommand::vfunc_1
 // @class Commands::ChangePropertyCommand

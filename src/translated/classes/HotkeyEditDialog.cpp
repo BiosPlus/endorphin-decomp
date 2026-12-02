@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/HotkeyEditDialog.cpp
+// Translated C++20 unit: src/translated/classes/HotkeyEditDialog.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>
 
-#include <string>
 namespace lift_00422130 {
 // Known callee 0x006A5F7A: thunk_MFC80_ord_5203 (IAT jump thunk forwarding to MFC80!ord_5203.)
 extern void ext_006A5F7A();

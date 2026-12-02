@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MarkerTrack.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MarkerTrack.cpp
 #include "lift_compat.h"
 
 // [0x0043BD40]

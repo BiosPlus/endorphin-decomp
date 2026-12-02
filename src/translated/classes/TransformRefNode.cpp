@@ -1,7 +1,7 @@
-// Lifted C++ translation unit: lifted/classes/TransformRefNode.cpp
+// Translated C++20 unit: src/translated/classes/TransformRefNode.cpp
 #include "lift_compat.h"
-#include <string>
 #include <new>
+#include <string>
 
 // [0x006264A0] TransformRefNode::vfunc_17_off_C (99 bytes)
 namespace lift_006264A0 {
@@ -26,7 +26,6 @@ namespace lift_00626650 {
 // @name TransformRefNode::vfunc_12_off_4
 // @class TransformRefNode
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-namespace lift_00593D90 {
 extern void ext_006A6C87(const void* arg);
 extern const char mem_0091F1D0;
 extern int mem_00B4B860;
@@ -47,9 +46,6 @@ extern float mem_00B4B854;
 extern float mem_00B4B858;
 extern float mem_00B4B85C;
 
-// @name IdentityNode::initIdentityMatrixOnce
-// @class IdentityNode
-// @summary One-time init of a global 4x4 identity float matrix at mem_00B40C78 (guarded by bit 0 of mem_00B40CB8); calls ext_006A6C87 on first init. Returns the matrix address.
 void* fn_00626650(void* self) {
     (void)self;
     if ((mem_00B4B860 & 1) != 0) {
@@ -78,7 +74,6 @@ void* fn_00626650(void* self) {
     ext_006A6C87(&mem_0091F1D0);
     return &mem_00B4B820;
 }
-} // namespace lift_00593D90
 } // namespace lift_00626650
 
 // [0x006266E0] TransformRefNode::vfunc_11_off_4 (138 bytes)
@@ -86,7 +81,6 @@ namespace lift_006266E0 {
 // @name TransformRefNode::vfunc_11_off_4
 // @class TransformRefNode
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-namespace lift_00593D90 {
 extern void ext_006A6C87(const void* arg);
 extern const char mem_0091F1C0;
 extern int mem_00B4B8A8;
@@ -107,9 +101,6 @@ extern float mem_00B4B89C;
 extern float mem_00B4B8A0;
 extern float mem_00B4B8A4;
 
-// @name IdentityNode::initIdentityMatrixOnce
-// @class IdentityNode
-// @summary One-time init of a global 4x4 identity float matrix at mem_00B40C78 (guarded by bit 0 of mem_00B40CB8); calls ext_006A6C87 on first init. Returns the matrix address.
 void* fn_006266E0(void* self) {
     (void)self;
     if ((mem_00B4B8A8 & 1) != 0) {
@@ -138,7 +129,6 @@ void* fn_006266E0(void* self) {
     ext_006A6C87(&mem_0091F1C0);
     return &mem_00B4B868;
 }
-} // namespace lift_00593D90
 } // namespace lift_006266E0
 
 // [0x006265C0] TransformRefNode::vfunc_3_off_4 (140 bytes)

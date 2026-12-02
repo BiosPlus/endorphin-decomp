@@ -1,13 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_4D0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_4D0000.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-#include <cstring>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
+#include <new>
+#include <string>
 
-#include <cstdlib>
 namespace lift_004DE130 {
 extern void* mem_00AE29D0;
 extern void __thiscall ext_0047C480(void* self, uint32_t arg);
@@ -15,7 +14,7 @@ extern void ext_004C1AC0(void* self, const int32_t* range);
 extern void __thiscall ext_004C1AC0(void* self, const int32_t* range);
 extern void __thiscall ext_0047C480(void* self, uint32_t value);
 
-// @name sub_004DE130
+// @name NMData::BehaviourData::vfunc_73
 // @summary Auto-lifted identical-shape clone of 0x004A9C90 (NMData::BehaviourData::vfunc_73).
 void __thiscall fn_004DE130(void* self, const int32_t* range) {
     ext_004C1AC0(self, range);
@@ -58,9 +57,6 @@ extern void* fn_004D0E00(void* self) {
 namespace lift_004D2C70 {
 // @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
-namespace lift_00594790 {
-// @name releaseHeldObject (descriptive; owner class not identified)
-// @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
 // Callee: sub_00675650 is a thiscall-style forwarder; ecx carries the object.
@@ -75,16 +71,12 @@ void fn_004D2C70(void* self) {
         ext_006A5C5C(held);
     }
 }
-} // namespace lift_00594790
 } // namespace lift_004D2C70
 
 // [0x004DA800] sub_004DA800 (25 bytes)
 namespace lift_004DA800 {
 // @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
-namespace lift_00594790 {
-// @name releaseHeldObject (descriptive; owner class not identified)
-// @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
 // Callee: sub_00675650 is a thiscall-style forwarder; ecx carries the object.
@@ -99,7 +91,6 @@ void fn_004DA800(void* self) {
         ext_006A5C5C(held);
     }
 }
-} // namespace lift_00594790
 } // namespace lift_004DA800
 
 // [0x004DE330] sub_004DE330 (55 bytes)
@@ -746,7 +737,6 @@ void* fn_004D9CE0(void* self, uint8_t flag) {
 namespace lift_004D5560 {
 // @name copyStringFromDocumentOrThrow
 // @summary Auto-lifted identical-shape clone of 0x004C0280 (Unknown::copyStringFromDocumentOrThrow).
-namespace lift_004C0280 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs an ExceptionWithMessage-derived exception with a fixed message and installs its vtable).
 extern void ext_0046C3C0(void* self);
 // Known callee 0x0065F5E0: AdvXMLParser::Document::vfunc_1 (__thiscall: self in ECX, out pointer on stack; returns pointer to the filled string).
@@ -757,8 +747,6 @@ extern void ext_006A6DD2();
 extern int mem_00924FE0;
 extern int mem_00924FF4;
 
-// @name copyStringFromDocumentOrThrow
-// @summary If the second argument is null, throws a DerivedException; otherwise copies the string produced by Document::vfunc_1 into the first argument and returns it.
 // @field  none (no class-relative field offsets accessed)
 void* __stdcall fn_004D5560(void* arg1, void* arg2) {
     if (arg2 == nullptr) {
@@ -782,7 +770,6 @@ void* __stdcall fn_004D5560(void* arg1, void* arg2) {
     (void)&mem_00924FF4; // dtor IAT slot (metadata only)
     return arg1;
 }
-} // namespace lift_004C0280
 } // namespace lift_004D5560
 
 // [0x004D9BC0]
@@ -899,7 +886,7 @@ extern int ext_00593710(StdStringValue value);
 extern int mem_00924FE0;
 extern int mem_00924FF4;
 
-// @name ClassifyStringFieldStore (sub_004D3940)
+// @name ClassifyStringToken
 // @class Unknown
 // @summary Copies the by-value std::string argument, classifies it via ClassifyStringToken (0x00593710), stores the int result at this+0x394, then destroys the argument; thiscall, callee pops 0x1C.
 // @field Unknown +0x394 int32_t classifyResult
@@ -923,7 +910,6 @@ void __thiscall fn_004D3940(void* self, void* arg) {
 namespace lift_004D3880 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x0049A930 (Unknown::lookupStringKeyedValue_0049A930).
-namespace lift_0049A930 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -935,8 +921,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Clone of Unknown::lookupStringKeyedValue (0x00476430) using literal 0x00A34FEC: builds a std::string, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_004D3880(void* self, uint32_t* out, uint32_t key) {
@@ -963,14 +947,12 @@ uint32_t* fn_004D3880(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_0049A930
 } // namespace lift_004D3880
 
 // [0x004DDB40] sub_004DDB40 (140 bytes)
 namespace lift_004DDB40 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x0049A930 (Unknown::lookupStringKeyedValue_0049A930).
-namespace lift_0049A930 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -982,8 +964,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Clone of Unknown::lookupStringKeyedValue (0x00476430) using literal 0x00A34FEC: builds a std::string, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_004DDB40(void* self, uint32_t* out, uint32_t key) {
@@ -1010,7 +990,6 @@ uint32_t* fn_004DDB40(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_0049A930
 } // namespace lift_004DDB40
 
 // [0x004D3910] sub_004D3910 (24 bytes)
@@ -1583,7 +1562,6 @@ int fn_004D8C30(void* self, const void* param) {
 namespace lift_004D8D70 {
 // @name findFirstNonMatchingEntry
 // @summary Auto-lifted identical-shape clone of 0x004D8C30 (findFirstNonMatchingEntry_004D8C30).
-namespace lift_004D8C30 {
 // Element count of the owning vector (sub_004D4160, returns size()).
 extern int ext_004D4190(void* self);
 // Known callee 0x00665010: StringBeginEndDispatch (Takes begin() and end() iterators of the std::string at self, packs them into a pair, calls 0x00664D40 with the string twice, and returns self.)
@@ -1625,8 +1603,6 @@ inline bool msvc_str_equal(const void* a, const void* b) {
 
 } // namespace
 
-// @name findFirstNonMatchingEntry
-// @summary Scans the 28-byte std::string vector at +0x448/+0x44c and returns the index of the first entry that differs from the argument string, or the element count if none differ.
 // @field Unknown +0x448 void* entriesBegin
 // @field Unknown +0x44c void* entriesEnd
 int fn_004D8D70(void* self, const void* param) {
@@ -1658,7 +1634,6 @@ int fn_004D8D70(void* self, const void* param) {
     }
     return count;
 }
-} // namespace lift_004D8C30
 } // namespace lift_004D8D70
 
 // [0x004D26B0] sub_004D26B0 (56 bytes)
@@ -4317,7 +4292,6 @@ extern const char mem_0092B4B0[];  // "\\"
 extern const char mem_0092AB70[];  // "."
 extern uint8_t mem_00B59208[];     // global std::string constant
 
-namespace lift_004DB940 {
 
 constexpr bool kAltFunclet = false; // 4DB9DC..4DBAAE is only entered via an EH funclet; the normal path jumps over it (4DB9D7)
 
@@ -4355,7 +4329,6 @@ inline void invalid_parameter_noinfo() {
     reinterpret_cast<void (*)(void)>(as_ptr(slot_value(mem_00925134)))();
 }
 
-} // namespace lift_004DB940
 
 void __thiscall fn_004DB940(void* self, void* arg) {
     using namespace lift_004DB940;

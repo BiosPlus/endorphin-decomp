@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/Line.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/Line.cpp
 #include "lift_compat.h"
 
 // [0x00538E40]

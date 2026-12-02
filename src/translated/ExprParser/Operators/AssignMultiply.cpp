@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/AssignMultiply.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/AssignMultiply.cpp
 #include "lift_compat.h"
 
 // [0x006A1000] ExprParser::Operators::AssignMultiply::vfunc_3 (235 bytes)
@@ -6,7 +6,6 @@ namespace lift_006A1000 {
 // @name ExprParser::Operators::AssignMultiply::vfunc_3
 // @class ExprParser::Operators::AssignMultiply
 // @summary Auto-lifted identical-shape clone of 0x006A0E20 (ExprParser::Operators::AssignAdd::vfunc_3).
-namespace lift_006A0E20 {
 // Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (thiscall; copies a (value, object) pair into self from src)
 extern void* ext_0041CF00(void* self, void* src);
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (thiscall; self-assignment guarded copy, returns self)
@@ -25,9 +24,6 @@ inline R vcall(void* obj, std::size_t offset, A... args) {
     return fn(obj, args...);
 }
 
-// @name ExprParser::Operators::AssignAdd::vfunc_3
-// @class ExprParser::Operators::AssignAdd
-// @summary Assign-add step: if the rhs object reports type 0xF, copy the pair from self, call its vslot 0xAC with rhs, then release it; otherwise run the fallback path. Finishes with the guarded self-assignment copy.
 // @field AssignAdd +0x04 void* field_0x04
 void fn_006A1000(void* self, void* rhs) {
     void* obj = lift_field<void*>(self, 0x04);
@@ -63,5 +59,4 @@ void fn_006A1000(void* self, void* rhs) {
         vcall<void>(released, 0x78, &tmp);
     }
 }
-} // namespace lift_006A0E20
 } // namespace lift_006A1000

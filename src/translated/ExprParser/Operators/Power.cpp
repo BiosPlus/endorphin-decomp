@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Power.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Power.cpp
 #include "lift_compat.h"
 
 // [0x006A12C0] ExprParser::Operators::Power::vfunc_3 (190 bytes)

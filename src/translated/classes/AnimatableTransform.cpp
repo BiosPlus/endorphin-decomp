@@ -1,9 +1,9 @@
-// Lifted C++ translation unit: lifted/classes/AnimatableTransform.cpp
+// Translated C++20 unit: src/translated/classes/AnimatableTransform.cpp
 #include "lift_compat.h"
-#include <string>
-#include <new>
-#include <cstring>
 #include <cstdint>
+#include <cstring>
+#include <new>
+#include <string>
 
 // [0x005DF1F0] AnimatableTransform::vfunc_15 (30 bytes)
 namespace lift_005DF1F0 {
@@ -101,7 +101,6 @@ namespace lift_00593D00 {
 // @field AnimatableTransform +0x00 uint32_t vtable
 // @field AnimatableTransform +0xE0 uint32_t field_0xE0
 // @field AnimatableTransform +0xE4 uint32_t field_0xE4
-namespace lift_00593D00 {
 extern uint8_t ext_00661B10(void* self);
 extern void* ext_0053E290(void* self, uint32_t index);
 
@@ -129,7 +128,6 @@ uint32_t fn_00593D00(void* self, void* it) {
     const uint32_t index = ld32(self_u, 0xE4);
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0053E290(it, index)));
 }
-} // namespace lift_00593D00
 } // namespace lift_00593D00
 
 // [0x005936B0] AnimatableTransform::vfunc_43 (82 bytes)
@@ -284,14 +282,10 @@ extern uint32_t __thiscall ext_0058A2B0(void* self, uint32_t arg);
 // @class AnimatableTransform
 // @summary Auto-lifted identical-shape clone of 0x005CFE70 (NMData::CameraData::vfunc_2).
 // @field AnimatableTransform +0xF4 uint8_t field_0xF4
-namespace lift_005CFE70 {
 uint32_t __stdcall ext_0058A2B0(const void* arg);
 void* __cdecl ext_006721F0(void* self, uintptr_t value);
 void* __thiscall ext_0065F450(void* self, void* out, const void* name);
 
-// @name NMData::CameraData::vfunc_2
-// @class NMData::CameraData
-// @summary Resolves a named camera property pointer at +0x264 + idx*8, or delegates to AnimatableTransform::vfunc_2.
 // @field NMData::CameraData +0x264 uint8_t field_0x264
 void* __thiscall fn_0058A370(void* self, void* out, const void* name) {
     uint32_t idx = ext_0058A2B0(name);
@@ -303,7 +297,6 @@ void* __thiscall fn_0058A370(void* self, void* out, const void* name) {
     ext_0065F450(self, out, name);
     return out;
 }
-} // namespace lift_005CFE70
 } // namespace lift_0058A370
 
 // [0x00593C80] AnimatableTransform::vfunc_14_off_4 (126 bytes)

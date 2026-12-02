@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Asin.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Asin.cpp
 #include "lift_compat.h"
+#include <cmath>
 
 // [0x006A1860]
 // @name ExprParser::Operators::Asin::vfunc_3
@@ -7,8 +8,6 @@
 // @summary Evaluates the unary operand via vfunc_1, clamps it to [-1, 1], applies asin, and stores the result via vfunc_7.
 // @field ExprParser::Operators::Asin +0x04 void* field_0x04
 
-#include "lift_compat.h"
-#include <cmath>
 
 void __thiscall fn_006A1860(void* self, void* ctx) {
     (void)self;

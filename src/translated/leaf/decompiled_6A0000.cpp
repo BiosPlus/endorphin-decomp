@@ -1,14 +1,13 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_6A0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_6A0000.cpp
 #include "lift_compat.h"
-#include <cstdint>
-#include <cstdarg>
-#include <string>
-#include <cstring>
 #include <algorithm>
+#include <cstdarg>
+#include <cstdint>
 #include <cstdlib>
+#include <cstring>
+#include <string>
 #include <vector>
 
-#include <vector>
 namespace lift_006AD0A0 {
 // Known callee 0x006AD950: fn_006AD950 (Increments the 32-bit counter at offset +0x38 of the object passed in ecx.)
 extern void ext_006AD950(void* self);
@@ -69,7 +68,6 @@ namespace lift_006A9340 {
 // @summary Forwards this+0x9C as the thiscall receiver, this->field_0xA4 and arg1 to ext_006A6796 and returns its result.
 // @field Unknown +0xA4 uint32_t field_0xA4
 
-namespace lift_006A9340 {
 
 // IAT thunk to MFC80!ord_5714. Receiver in ecx, then two stack args
 // (pushed as eax then edx, so the first stack param is edx).
@@ -80,7 +78,6 @@ uint32_t __thiscall sub_006A9340(void* self, uint32_t arg1) {
     return ext_006A6796(static_cast<uint8_t*>(self) + 0x9C, field_a4, arg1);
 }
 
-} // namespace lift_006A9340
 } // namespace lift_006A9340
 
 // [0x006AD130] sub_006AD130 (29 bytes)
@@ -112,19 +109,15 @@ uint32_t fn_006AD130(void* self, uint32_t target) {
 namespace lift_006AD010 {
 // @name getDeviceContext
 // @summary Auto-lifted identical-shape clone of 0x0040A910 (sub_00407830).
-namespace lift_0040A910 {
 // Imported MFC80 ordinal 297 (thiscall: self = first arg, then 2 stack args), via indirect slot.
 extern void (*mem_00924494)(void* self, void* subobject, int flags);
 
-// @name getDeviceContext
-// @summary Calls MFC80 ordinal 297 on the argument with (this+0x68, 0) and returns the argument.
 // @field Unknown +0x68 void* subobject
 void* fn_006AD010(void* self, void* arg1) {
     void* subobject = reinterpret_cast<uint8_t*>(self) + 0x8;
     mem_00924494(arg1, subobject, 0);
     return arg1;
 }
-} // namespace lift_0040A910
 } // namespace lift_006AD010
 
 // [0x006A88A0]
@@ -1557,14 +1550,11 @@ void* fn_006ABF00(void* self, void* arg1, void* arg2, void* arg3) {
 namespace lift_006AF9F0 {
 // @name Properties::GWCPropertiesControlDriver::wrapperWithTempString
 // @summary Auto-lifted identical-shape clone of 0x006ABF00 (wrapperWithTempString).
-namespace lift_006ABF00 {
 extern void* ext_006AF670(void* self, void* a, void* b, void* c);
 extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
-// @name Properties::GWCPropertiesControlDriver::wrapperWithTempString
 // @class Properties::GWCPropertiesControlDriver
-// @summary Builds a temporary MFC string from arg2, forwards to sub_006AA260 and destroys the temporary.
 void* fn_006AF9F0(void* self, void* arg1, void* arg2, void* arg3) {
     typedef void* (__attribute__((thiscall)) *CtorFn)(void*, void*);
     typedef void (__attribute__((thiscall)) *DtorFn)(void*);
@@ -1574,7 +1564,6 @@ void* fn_006AF9F0(void* self, void* arg1, void* arg2, void* arg3) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_009242F4))(&tmp);
     return r;
 }
-} // namespace lift_006ABF00
 } // namespace lift_006AF9F0
 
 // [0x006AC230] sub_006AC230 (163 bytes)
@@ -1969,7 +1958,7 @@ void __thiscall fn_006A8560(void* self, int32_t arg0, int32_t arg1) {
         alignas(4) uint8_t str[4] = {0, 0, 0, 0};
         int32_t size[2] = {0, 0};
 
-        (*reinterpret_cast<PFN_CStringCtor*>(&mem_009242F0))(str, reinterpret_cast<const char*>(0x00990AD4));
+        (*reinterpret_cast<PFN_CStringCtor*>(&mem_009242F0))(str, "A0j");
         int32_t length = (*reinterpret_cast<PFN_CStringGetLength*>(&mem_0092431C))(str);
         const char* text = (*reinterpret_cast<PFN_CStringToPtr*>(&mem_00924300))(str);
         (*reinterpret_cast<PFN_GetTextExtentPoint32A*>(&mem_00924080))(
@@ -7281,7 +7270,7 @@ std::string* __thiscall fn_006A4040(void* self, std::string* ret_str, int32_t ke
     StringVec lines{nullptr, nullptr, nullptr};
     StringVec parts{nullptr, nullptr, nullptr};
 
-    std::string sep1(reinterpret_cast<const char*>(0x009499C4));
+    std::string sep1("!");
     ext_00665570(
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&buf)),
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sep1)),
@@ -7290,7 +7279,7 @@ std::string* __thiscall fn_006A4040(void* self, std::string* ret_str, int32_t ke
     );
 
     for (std::string* it = lines.begin; it != lines.end; ++it) {
-        std::string sep2(reinterpret_cast<const char*>(0x0092B494));
+        std::string sep2("|");
         uint32_t count = ext_00665570(
             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(it)),
             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sep2)),
@@ -7387,7 +7376,7 @@ void fn_006A3A30(const MsvcString* in_str, MsvcString* out_str, void* key_src, i
         MsvcString err_msg{};
         uint8_t exc[0x28]{};
         ext_00404F00(&err_num, enc_len);
-        mem_00924FCC(&err_msg, reinterpret_cast<const char*>(0x009904BC), &err_num);
+        mem_00924FCC(&err_msg, "File save failed due to error :", &err_num);
         ext_00403560(exc, &err_msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x009904B4;
         ext_006A6DD2(exc, reinterpret_cast<void*>(0x00A1B424));

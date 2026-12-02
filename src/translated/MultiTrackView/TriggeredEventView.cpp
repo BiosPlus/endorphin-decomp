@@ -1,31 +1,18 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/TriggeredEventView.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/TriggeredEventView.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <new>
 #include <string>
+
 // Callee sub_0043DCF0 (99B): single stack arg (-1), no caller cleanup, returns a pointer in eax.
 extern "C" void* ext_0043DCF0(int32_t arg);
 
-extern "C" void* ext_0043DCF0(int32_t arg);
-// @name MultiTrackView::TriggeredEventView::GetTypeName
-// @class MultiTrackView::TriggeredEventView
-// @summary Constructs std::string "TriggeredEventView" in the caller's return slot and returns that slot (self is unused).
-// @field MultiTrackView::TriggeredEventView +0x00 (unused) self is not dereferenced
-void* fn_004602B0(void* self, void* ret_slot) {
-    (void)self;
-    std::string* out = static_cast<std::string*>(ret_slot);
-    new (out) std::string("TriggeredEventView");
-    return out;
-}
 // Callees use MSVC thiscall (ecx = member object, one stack argument).
 // Portable form: the object is passed explicitly as the first parameter.
 extern "C" void ext_00460540(void* self, void* arg);
 // Known callee 0x006A5E72: thunk_MFC80_ord_6090 (IAT jump thunk forwarding to MFC80!ord_6090.)
 extern "C" void ext_006A5E72(void* self, uint32_t arg);
 
-// Portable form: the object is passed explicitly as the first parameter.
-extern "C" void ext_00460540(void* self, void* arg);
-// Known callee 0x006A5E72: thunk_MFC80_ord_6090 (IAT jump thunk forwarding to MFC80!ord_6090.)
-extern "C" void ext_006A5E72(void* self, uint32_t arg);
 // @field MultiTrackView::TriggeredEventView +0x00 (unused) self is not dereferenced
 void fn_0045D8B0(void* self, void* ret_slot) {
     (void)self;
@@ -34,7 +21,6 @@ void fn_0045D8B0(void* self, void* ret_slot) {
     lift_field<uint32_t>(ret_slot, 0) = 0u;
     lift_field<int32_t>(ret_slot, 4) = value + 9;
 }
-#include <cstdint>
 
 // [0x0045E470] MultiTrackView::TriggeredEventView::vfunc_80 (36 bytes)
 // @name MultiTrackView::TriggeredEventView::ForwardToMemberWithArg
@@ -382,10 +368,10 @@ uint32_t __thiscall fn_0045FB00(void* self, void* arg1, void* arg2) {
             0
         );
         if (cast_res != nullptr) {
-            reinterpret_cast<str_ctor_cstr_t>(mem_00924FE4)(str, reinterpret_cast<const char*>(0x00938018));
+            reinterpret_cast<str_ctor_cstr_t>(mem_00924FE4)(str, "Time Slider");
             push_cstr(arg2, str);
 
-            reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, reinterpret_cast<const char*>(0x00938010));
+            reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, "Frame: ");
             append_int(str, ext_00441020(arg1));
             push_cstr(arg2, str);
 
@@ -401,9 +387,9 @@ uint32_t __thiscall fn_0045FB00(void* self, void* arg1, void* arg2) {
             int32_t v1 = ext_00441020(arg1);
             int32_t v2 = ext_00441040(arg1);
             if (v1 != v2) {
-                reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, reinterpret_cast<const char*>(0x00938004));
+                reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, "Frames: ");
                 append_int(str, ext_00441020(arg1));
-                reinterpret_cast<str_append_cstr_t>(mem_00924ED0)(str, reinterpret_cast<const char*>(0x0092F150));
+                reinterpret_cast<str_append_cstr_t>(mem_00924ED0)(str, "-");
                 append_int(str, ext_00441040(arg1));
                 push_cstr(arg2, str);
             }
@@ -420,12 +406,12 @@ uint32_t __thiscall fn_0045FB00(void* self, void* arg1, void* arg2) {
         void** vtable = *reinterpret_cast<void***>(edi);
         int32_t kind = reinterpret_cast<vfn_t>(vtable[0xF8 / sizeof(void*)])(edi);
         if (kind == 0 || kind == 3 || kind == 5) {
-            reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, reinterpret_cast<const char*>(0x00938010));
+            reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, "Frame: ");
             append_int(str, lift_field<int32_t>(edi, 0x15C));
         } else {
-            reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, reinterpret_cast<const char*>(0x00938004));
+            reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, "Frames: ");
             append_int(str, lift_field<int32_t>(edi, 0x15C));
-            reinterpret_cast<str_append_cstr_t>(mem_00924ED0)(str, reinterpret_cast<const char*>(0x0092F150));
+            reinterpret_cast<str_append_cstr_t>(mem_00924ED0)(str, "-");
             append_int(str, lift_field<int32_t>(edi, 0x160));
         }
 
@@ -954,7 +940,7 @@ extern void __thiscall fn_0045EAF0(void* self, void* arg1, void* arg2) {
     uint8_t cstring_buf[16] = {};
     if (item_mem != nullptr) {
         typedef void(__thiscall* cstr_ctor_lit_t)(void*, const char*);
-        reinterpret_cast<cstr_ctor_lit_t>(mem_00924C28)(cstring_buf, reinterpret_cast<const char*>(0x00938000));
+        reinterpret_cast<cstr_ctor_lit_t>(mem_00924C28)(cstring_buf, "");
         flags |= 1;
         void* base_view = static_cast<uint8_t*>(self) - 0x248;
         item = ext_004114D0(item_mem, track_list, cstring_buf, base_view, event_val);

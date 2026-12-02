@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_4D0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_4D0000.cpp
 #include "lift_compat.h"
 
 // [0x004D0AE0] sub_004D0AE0 (13 bytes)

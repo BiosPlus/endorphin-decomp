@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/PoseTool.cpp
+// Translated C++20 unit: src/translated/classes/PoseTool.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -29,10 +29,6 @@ namespace lift_00545140 {
 // @class PoseTool
 // @summary Auto-lifted identical-shape clone of 0x00544070 (ForceApplicationTool::vfunc_24).
 // @field PoseTool +0x88 void* field_0x88
-namespace lift_00544070 {
-// @name ForceApplicationTool::vfunc_24
-// @class ForceApplicationTool
-// @summary Calls virtual method at +0x74 on this and tail-calls virtual method at +0x3c on field_0x88 if non-null
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
@@ -46,7 +42,6 @@ void __thiscall fn_00545140(void* self) {
         reinterpret_cast<void(__thiscall*)(void*)>(obj_vtable[0x8C / 4])(field_0x88);
     }
 }
-} // namespace lift_00544070
 } // namespace lift_00545140
 
 // [0x00545170] PoseTool::vfunc_25 (38 bytes)
@@ -55,10 +50,6 @@ namespace lift_00545170 {
 // @class PoseTool
 // @summary Auto-lifted identical-shape clone of 0x00544070 (ForceApplicationTool::vfunc_24).
 // @field PoseTool +0x88 void* field_0x88
-namespace lift_00544070 {
-// @name ForceApplicationTool::vfunc_24
-// @class ForceApplicationTool
-// @summary Calls virtual method at +0x74 on this and tail-calls virtual method at +0x3c on field_0x88 if non-null
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
@@ -72,7 +63,6 @@ void __thiscall fn_00545170(void* self) {
         reinterpret_cast<void(__thiscall*)(void*)>(obj_vtable[0x90 / 4])(field_0x88);
     }
 }
-} // namespace lift_00544070
 } // namespace lift_00545170
 
 // [0x005453D0] PoseTool::vfunc_18_off_98 (45 bytes)

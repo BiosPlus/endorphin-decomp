@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/templates/ROWriteMethodType.cpp
+// Translated C++20 unit: src/translated/templates/ROWriteMethodType.cpp
 #include "lift_compat.h"
+
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
 extern "C" void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference);
@@ -17,133 +18,20 @@ void* fn_004FDB20(void* self) {
     return ext_006A6E9E(self, 0, reinterpret_cast<const void*>(&mem_00A2E2F8),
                         reinterpret_cast<const void*>(&mem_00A402C4), 0);
 }
-// Lifted from 0x005F35A0: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-extern "C" int mem_00A912F8;
 
-// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-extern "C" int mem_00A912F8;
 // @summary Runtime type check: dynamic-casts self to the type at mem_00A2FB54 (source type mem_00A2E2F8) and returns the result or NULL.
 void* fn_0059EB40(void* self) {
     return ext_006A6E9E(self, 0, reinterpret_cast<const void*>(&mem_00A2E2F8),
                         reinterpret_cast<const void*>(&mem_00A2FB54), 0);
 }
-// Lifted from 0x00603420: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-extern "C" int mem_00A93714;
-
-// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-extern "C" int mem_00A93714;
-// @class ExprParser::ROWriteMethodType<Effector, float, &[thunk]: __thiscall Effector::`vcall'{100, {flat}}>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A93750), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_006035B0(void* self) {
-    return self;
-}
-// Lifted from 0x0063CA50: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Lifted from 0x0064B0A0: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Lifted from 0x0064F1F0: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Lifted from 0x0051A4D0: ROWriteMethodType vfunc_13 stub forwarding to shared dispatcher sub_00671100.
 // Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
 // single stack argument sits directly after the selector, so it is passed through as the second parameter.
 extern "C" void ext_00671100(int selector, void* arg);
-
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-extern "C" void ext_00671100(int selector, void* arg);
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A93424), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_006274D0(void* self) {
-    return self;
-}
-// Lifted from 0x0059E9B0: ROWriteMethodType vfunc_13 stub forwarding to shared dispatcher sub_00671100.
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-// @class ExprParser::ROWriteMethodType<Sensors::SensorMetaBodyRelativeTime, float, &public: void __thiscall Sensors::SensorMetaBodyRelativeTime::resetTime(float)>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A93644), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_0062A0A0(void* self) {
-    return self;
-}
-// Lifted from 0x0064F830: ROWriteMethodType vfunc_13 stub forwarding to shared dispatcher sub_00671100.
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-// @class ExprParser::ROWriteMethodType<Sensors::SensorRelativeTime, float, &public: void __thiscall Sensors::SensorRelativeTime::resetTime(float)>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A97CF8), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_0062A0F0(void* self) {
-    return self;
-}
-// Lifted from 0x005F35A0: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Lifted from 0x00603420: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Lifted from 0x005F35A0: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
-// Lifted from 0x00603420: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
 extern "C" int mem_00A947F0;
-
-// Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
-extern "C" int mem_00A947F0;
-// @class ExprParser::ROWriteMethodType<Sensors::SensorIntegral, float, &public: void __thiscall Sensors::SensorIntegral::insert(float)>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A93678), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_0062A560(void* self) {
-    return self;
-}
-// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-// Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
 extern "C" int mem_00A9BD54;
-
-// Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
-extern "C" int mem_00A9BD54;
-// @class ExprParser::ROWriteMethodType<EffectorSkeletal, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, &[thunk]: __thiscall EffectorSkeletal::`vcall'{60, {flat}}>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A947D0), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_00630CE0(void* self) {
-    return self;
-}
-// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
-// Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
 extern "C" int mem_00A9BDC8;
-
-// Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
-extern "C" int mem_00A9BDC8;
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-// @name ExprParser::ROWriteMethodType::vfunc_16 (EffectorGroup vcall 84)
-// @class ExprParser::ROWriteMethodType<EffectorGroup, float, &[thunk]: __thiscall EffectorGroup::`vcall'{84, {flat}}>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A912F8), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_005F35A0(void* self) {
-    return self;
-}
-// Shared dispatcher sub_00671100 (911 bytes, not yet lifted). Called as push <selector>; call; the wrapper's
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-
-// single stack argument sits directly after the selector, so it is passed through as the second parameter.
-// @name ExprParser::ROWriteMethodType::vfunc_16 (EffectorBase vcall 76)
-// @class ExprParser::ROWriteMethodType<EffectorBase, NM::Vector4 const &, &[thunk]: __thiscall EffectorBase::`vcall'{76, {flat}}>
-// @summary Returns self after a dynamic_cast-style RTTI check to the ROWriteMethodType type; identity for valid objects.
-// No object fields are accessed directly. The original calls MSVCR80 __RTDynamicCast(self, 0, src, dst, 0) with
-// MSVC type descriptors (0x00A2E2F8, 0x00A93714), which have no portable equivalent; the cast succeeds for a valid self, so it returns self.
-void* fn_00603420(void* self) {
-    return self;
-}
 
 // [0x0063CA50] ExprParser::ROWriteMethodType<EffectorWithMemory, float, &public: void __thiscall EffectorWithMemory::setIntegralGradient(float)>::vfunc_16 (30 bytes)
 // @name ExprParser::ROWriteMethodType::vfunc_16 (EffectorWithMemory::setIntegralGradient)

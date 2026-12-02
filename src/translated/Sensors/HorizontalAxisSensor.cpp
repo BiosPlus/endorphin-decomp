@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/Sensors/HorizontalAxisSensor.cpp
+// Translated C++20 unit: src/translated/Sensors/HorizontalAxisSensor.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
+
 // @name Sensors::HorizontalAxisSensor::vfunc_27
 // @class Sensors::HorizontalAxisSensor
 // @summary Sums (B - A) vector deltas over an element array (A via objA->vfunc_5(elem), B via objB->vfunc_5(&elem->field_0x08)), and if the sum's magnitude is > 0 stores sub_0067B7F0's returned float[3] into self+0x30.
@@ -20,8 +23,6 @@ typedef float* (__thiscall* Vec3GetterFn)(void* self, void* arg);
 static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
-#include <cmath>
-#include <cstdint>
 
 // [0x0062BDC0]
 namespace lift_0062BDC0 {

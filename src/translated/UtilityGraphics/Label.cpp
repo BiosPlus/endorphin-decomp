@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/Label.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/Label.cpp
 #include "lift_compat.h"
 
 // [0x00539340] UtilityGraphics::Label::vfunc_22 (101 bytes)

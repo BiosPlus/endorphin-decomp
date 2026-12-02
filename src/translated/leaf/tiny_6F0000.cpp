@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_6F0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_6F0000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void __fastcall ext_006F24E0(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" void __fastcall ext_006F7280(void* self);
@@ -28,7 +30,7 @@ extern "C" int mem_00995180;
 extern "C" void __fastcall ext_006FC830(void* self);
 
 extern "C" void __fastcall ext_006FC830(void* self);
-// @name sub_006F24C0
+// @name Node::scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006F24E0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006F24C0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -38,7 +40,6 @@ extern "C" void* __fastcall fn_006F24C0(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-#include <cstdint>
 
 // [0x006F7260] sub_006F7260 (30 bytes)
 // @name scalarDeletingDestructor
@@ -2676,9 +2677,6 @@ DWORD fn_006FC1E0(void* self) {
 namespace lift_006F22E0 {
 // @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
-namespace lift_006C12B0 {
-// @name ForwardArgToSubobjectSlotB0
-// @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F22E0(void* self, int edx_unused, int arg) {
     (void)edx_unused;
@@ -2691,16 +2689,12 @@ extern int __fastcall fn_006F22E0(void* self, int edx_unused, int arg) {
     SlotFn target = *reinterpret_cast<SlotFn*>(vtbl + 0xB0); // call dword ptr [eax+0xb0]
     return target(sub, 0, arg);                             // push edx; ret 4 pops caller's arg
 }
-} // namespace lift_006C12B0
 } // namespace lift_006F22E0
 
 // [0x006F2350] sub_006F2350 (26 bytes)
 namespace lift_006F2350 {
 // @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
-namespace lift_006C12B0 {
-// @name ForwardArgToSubobjectSlotB0
-// @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F2350(void* self, int edx_unused, int arg) {
     (void)edx_unused;
@@ -2713,16 +2707,12 @@ extern int __fastcall fn_006F2350(void* self, int edx_unused, int arg) {
     SlotFn target = *reinterpret_cast<SlotFn*>(vtbl + 0xB0); // call dword ptr [eax+0xb0]
     return target(sub, 0, arg);                             // push edx; ret 4 pops caller's arg
 }
-} // namespace lift_006C12B0
 } // namespace lift_006F2350
 
 // [0x006F23C0] sub_006F23C0 (26 bytes)
 namespace lift_006F23C0 {
 // @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
-namespace lift_006C12B0 {
-// @name ForwardArgToSubobjectSlotB0
-// @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F23C0(void* self, int edx_unused, int arg) {
     (void)edx_unused;
@@ -2735,16 +2725,12 @@ extern int __fastcall fn_006F23C0(void* self, int edx_unused, int arg) {
     SlotFn target = *reinterpret_cast<SlotFn*>(vtbl + 0xB0); // call dword ptr [eax+0xb0]
     return target(sub, 0, arg);                             // push edx; ret 4 pops caller's arg
 }
-} // namespace lift_006C12B0
 } // namespace lift_006F23C0
 
 // [0x006F2430] sub_006F2430 (26 bytes)
 namespace lift_006F2430 {
 // @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
-namespace lift_006C12B0 {
-// @name ForwardArgToSubobjectSlotB0
-// @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F2430(void* self, int edx_unused, int arg) {
     (void)edx_unused;
@@ -2757,16 +2743,12 @@ extern int __fastcall fn_006F2430(void* self, int edx_unused, int arg) {
     SlotFn target = *reinterpret_cast<SlotFn*>(vtbl + 0xB0); // call dword ptr [eax+0xb0]
     return target(sub, 0, arg);                             // push edx; ret 4 pops caller's arg
 }
-} // namespace lift_006C12B0
 } // namespace lift_006F2430
 
 // [0x006F24A0] sub_006F24A0 (26 bytes)
 namespace lift_006F24A0 {
 // @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
-namespace lift_006C12B0 {
-// @name ForwardArgToSubobjectSlotB0
-// @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006F24A0(void* self, int edx_unused, int arg) {
     (void)edx_unused;
@@ -2779,7 +2761,6 @@ extern int __fastcall fn_006F24A0(void* self, int edx_unused, int arg) {
     SlotFn target = *reinterpret_cast<SlotFn*>(vtbl + 0xB0); // call dword ptr [eax+0xb0]
     return target(sub, 0, arg);                             // push edx; ret 4 pops caller's arg
 }
-} // namespace lift_006C12B0
 } // namespace lift_006F24A0
 
 // [0x006FA920] sub_006FA920 (26 bytes)
@@ -2894,9 +2875,6 @@ DWORD fn_006F23A0(void* self, DWORD arg1, DWORD arg2) {
 namespace lift_006F2410 {
 // @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
-namespace lift_006C12D0 {
-// @name ForwardToSubobjectVirtual0xB8
-// @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
 // Original: thiscall-style, two stack args, callee cleans up (ret 8).
@@ -2911,16 +2889,12 @@ DWORD fn_006F2410(void* self, DWORD arg1, DWORD arg2) {
     VirtualFn fn = reinterpret_cast<VirtualFn>(slot);
     return fn(sub, arg1, arg2);
 }
-} // namespace lift_006C12D0
 } // namespace lift_006F2410
 
 // [0x006F2480] sub_006F2480 (31 bytes)
 namespace lift_006F2480 {
 // @name ForwardToSubobjectVirtual0xB8
 // @summary Auto-lifted identical-shape clone of 0x006C12D0 (Unknown::ForwardToSubobjectVirtual0xB8).
-namespace lift_006C12D0 {
-// @name ForwardToSubobjectVirtual0xB8
-// @summary Forwards two stack arguments (in original order) to virtual slot 0xB8 of the embedded sub-object at +0x1B78 and returns its result.
 // @field Unknown +0x1B78 void* subobjVtbl
 
 // Original: thiscall-style, two stack args, callee cleans up (ret 8).
@@ -2935,7 +2909,6 @@ DWORD fn_006F2480(void* self, DWORD arg1, DWORD arg2) {
     VirtualFn fn = reinterpret_cast<VirtualFn>(slot);
     return fn(sub, arg1, arg2);
 }
-} // namespace lift_006C12D0
 } // namespace lift_006F2480
 
 // [0x006FC680] sub_006FC680 (31 bytes)
@@ -2944,12 +2917,9 @@ extern int32_t mem_00B608B4;
 
 // @name IsValueOneOfGlobalSentinels
 // @summary Auto-lifted identical-shape clone of 0x006C03A0 (IsValueOneOfGlobalSentinels).
-namespace lift_006C03A0 {
 extern int mem_00B608B4;
 extern int mem_00B5E400;
 
-// @name IsValueOneOfGlobalSentinels
-// @summary Returns 1 if the stack argument equals mem_00B5F1F8; otherwise returns 1 only if it equals mem_00B5E400. Callee cleans 4 bytes (ret 4).
 // @field none (no struct member accesses; operates on globals only)
 extern uint8_t __stdcall fn_006FC680(DWORD value) {
     if (value == static_cast<DWORD>(mem_00B608B4)) {
@@ -2957,7 +2927,6 @@ extern uint8_t __stdcall fn_006FC680(DWORD value) {
     }
     return static_cast<uint8_t>(value == static_cast<DWORD>(mem_00B5E400));
 }
-} // namespace lift_006C03A0
 } // namespace lift_006FC680
 
 // [0x006FC6E0]

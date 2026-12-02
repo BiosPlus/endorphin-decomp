@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_7C0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_7C0000.cpp
 #include "lift_compat.h"
 #include <bit>
 #include <cstdint>
@@ -220,368 +220,268 @@ void setField7C_007C6FE0(uint32_t* self, uint32_t value) {
 namespace lift_007C5A20 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C5A20(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x1A0) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C5A20
 
 // [0x007C5A30] sub_007C5A30 (15 bytes)
 namespace lift_007C5A30 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C5A30(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x1A4) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C5A30
 
 // [0x007C5AB0] sub_007C5AB0 (15 bytes)
 namespace lift_007C5AB0 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C5AB0(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x1B8) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C5AB0
 
 // [0x007C5C50] sub_007C5C50 (15 bytes)
 namespace lift_007C5C50 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C5C50(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x1E4) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C5C50
 
 // [0x007C5C60] sub_007C5C60 (15 bytes)
 namespace lift_007C5C60 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C5C60(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x1F4) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C5C60
 
 // [0x007C76D0] sub_007C76D0 (15 bytes)
 namespace lift_007C76D0 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C76D0(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x210) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C76D0
 
 // [0x007C8A70] sub_007C8A70 (15 bytes)
 namespace lift_007C8A70 {
 // @name setField20
 // @summary Auto-lifted identical-shape clone of 0x007D5BB0 (setField20_007D5BB0).
-namespace lift_007D5BB0 {
-// @name setField20
-// @summary Stores a 32-bit value (second stack arg) into the object's +0x20 field.
 // @field <unknown> +0x20 DWORD field_20
 void fn_007C8A70(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x94) = value;
 }
-} // namespace lift_007D5BB0
 } // namespace lift_007C8A70
 
 // [0x007C5A40] sub_007C5A40 (15 bytes)
 namespace lift_007C5A40 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5A40(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1A8, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5A40
 
 // [0x007C5AC0] sub_007C5AC0 (15 bytes)
 namespace lift_007C5AC0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5AC0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1BC, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5AC0
 
 // [0x007C5B30] sub_007C5B30 (15 bytes)
 namespace lift_007C5B30 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5B30(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1C0, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5B30
 
 // [0x007C5B40] sub_007C5B40 (15 bytes)
 namespace lift_007C5B40 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5B40(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1DC, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5B40
 
 // [0x007C5B50] sub_007C5B50 (15 bytes)
 namespace lift_007C5B50 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5B50(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1C4, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5B50
 
 // [0x007C5B60] sub_007C5B60 (15 bytes)
 namespace lift_007C5B60 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5B60(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1E0, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5B60
 
 // [0x007C5C70] sub_007C5C70 (15 bytes)
 namespace lift_007C5C70 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5C70(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1E8, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5C70
 
 // [0x007C5C80] sub_007C5C80 (15 bytes)
 namespace lift_007C5C80 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5C80(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1F8, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5C80
 
 // [0x007C5C90] sub_007C5C90 (15 bytes)
 namespace lift_007C5C90 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5C90(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x204, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5C90
 
 // [0x007C5CA0] sub_007C5CA0 (15 bytes)
 namespace lift_007C5CA0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5CA0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1EC, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5CA0
 
 // [0x007C5CB0] sub_007C5CB0 (15 bytes)
 namespace lift_007C5CB0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5CB0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1FC, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5CB0
 
 // [0x007C5CC0] sub_007C5CC0 (15 bytes)
 namespace lift_007C5CC0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5CC0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x208, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5CC0
 
 // [0x007C5CD0] sub_007C5CD0 (15 bytes)
 namespace lift_007C5CD0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5CD0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1F0, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5CD0
 
 // [0x007C5CE0] sub_007C5CE0 (15 bytes)
 namespace lift_007C5CE0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5CE0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x200, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5CE0
 
 // [0x007C5CF0] sub_007C5CF0 (15 bytes)
 namespace lift_007C5CF0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C5CF0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x20C, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C5CF0
 
 // [0x007C6310] sub_007C6310 (15 bytes)
 namespace lift_007C6310 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C6310(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1CC, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C6310
 
 // [0x007C6320] sub_007C6320 (15 bytes)
 namespace lift_007C6320 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C6320(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x1D0, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C6320
 
 // [0x007C76A0] sub_007C76A0 (15 bytes)
 namespace lift_007C76A0 {
 // @name setField58
 // @summary Auto-lifted identical-shape clone of 0x007D85D0 (setField58_007D85D0).
-namespace lift_007D85D0 {
-// @name setField58
-// @summary Stores a float argument into the object's +0x58 float slot.
 // @field <unknown> +0x58 float field_0x58
 void fn_007C76A0(void* self, float value) {
     auto* base = static_cast<uint8_t*>(self);
     std::memcpy(base + 0x264, &value, sizeof(float));
 }
-} // namespace lift_007D85D0
 } // namespace lift_007C76A0
 
 // [0x007C2E70]
@@ -685,15 +585,11 @@ uint32_t sub_007C6F70(uint32_t arg0) {
 namespace lift_007C6F40 {
 // @name call_transformPointByMatrix
 // @summary Auto-lifted identical-shape clone of 0x007C6F50 (sub_007C6F50_adjustThisAndTailCall).
-namespace lift_007C6F50 {
 extern void __cdecl ext_007D5A40(void* self);
 
-// @name call_transformPointByMatrix
-// @summary Adds 0x44 to the first argument and tail-calls ext_007D5B60 with the adjusted pointer (thunk).
 void fn_007C6F40(void* self) {
     ext_007D5A40(static_cast<unsigned char*>(self) + 0x44);
 }
-} // namespace lift_007C6F50
 } // namespace lift_007C6F40
 
 // [0x007C70C0]
@@ -750,7 +646,6 @@ uint32_t sub_007C9300_getIndexedField94(const void* self, uint32_t idx) {
 
 // [0x007C6F80]
 namespace lift_007C6F80 {
-namespace lift_007C6F80 {
 // @name call_setField04
 // @summary Adds 0x44 to the first argument and tail-calls ext_007D5BA0 (setField04) with the adjusted pointer, so the 32-bit value lands at object offset +0x48.
 
@@ -761,7 +656,6 @@ void __cdecl sub_007C6F80(void* self, uint32_t value) {
     uint8_t* adjusted = static_cast<uint8_t*>(self) + 0x44;
     ext_007D5BA0(adjusted, value);
 }
-} // namespace lift_007C6F80
 } // namespace lift_007C6F80
 
 // [0x007C9480] sub_007C9480 (16 bytes)
@@ -1097,9 +991,6 @@ bool fn_007C8BB0(void* self, void* cur, void* out) {
 namespace lift_007CD530 {
 // @name ClearOwnerBackref
 // @summary Auto-lifted identical-shape clone of 0x007CD510 (Unknown::ClearOwnerBackref).
-namespace lift_007CD510 {
-// @name ClearOwnerBackref
-// @summary If self's owner (self+0x28) points back to self (owner+0x210), clear both links.
 // @field Unknown +0x28 uint32_t field_0x28
 // @field Unknown +0x210 uint32_t field_0x210
 void fn_007CD530(void* self) {
@@ -1118,7 +1009,6 @@ void fn_007CD530(void* self) {
     lift_field<uint32_t>(owner, 0x28) = 0;
     lift_field<uint32_t>(self, 0x210) = 0;
 }
-} // namespace lift_007CD510
 } // namespace lift_007CD530
 
 // [0x007C9270]
@@ -1210,84 +1100,60 @@ uint32_t fn_007CC9F0(void* self) {
 namespace lift_007C5900 {
 // @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
-namespace lift_007CC9F0 {
-// @name readDwordAt0x0C
-// @summary Returns the 32-bit value stored at offset 0x0C of the object passed as the first argument.
 // @field Unknown +0x0C uint32_t field_0x0C
 uint32_t fn_007C5900(void* self) {
     return lift_field<uint32_t>(self, 0x1A4);
 }
-} // namespace lift_007CC9F0
 } // namespace lift_007C5900
 
 // [0x007C5910] sub_007C5910 (11 bytes)
 namespace lift_007C5910 {
 // @name readFloatAt10
 // @summary Auto-lifted identical-shape clone of 0x007CB970 (readFloatAt10).
-namespace lift_007CB970 {
-// @name readFloatAt10
-// @summary Returns the float stored at offset 0x10 of the object passed as the first argument.
 // @field self +0x10 float field_0x10
 float fn_007C5910(void* self) {
     return lift_field<float>(self, 0x1A8);
 }
-} // namespace lift_007CB970
 } // namespace lift_007C5910
 
 // [0x007C59B0] sub_007C59B0 (11 bytes)
 namespace lift_007C59B0 {
 // @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
-namespace lift_007CC9F0 {
-// @name readDwordAt0x0C
-// @summary Returns the 32-bit value stored at offset 0x0C of the object passed as the first argument.
 // @field Unknown +0x0C uint32_t field_0x0C
 uint32_t fn_007C59B0(void* self) {
     return lift_field<uint32_t>(self, 0x1B8);
 }
-} // namespace lift_007CC9F0
 } // namespace lift_007C59B0
 
 // [0x007C5F90] sub_007C5F90 (11 bytes)
 namespace lift_007C5F90 {
 // @name readFloatAt10
 // @summary Auto-lifted identical-shape clone of 0x007CB970 (readFloatAt10).
-namespace lift_007CB970 {
-// @name readFloatAt10
-// @summary Returns the float stored at offset 0x10 of the object passed as the first argument.
 // @field self +0x10 float field_0x10
 float fn_007C5F90(void* self) {
     return lift_field<float>(self, 0x1C8);
 }
-} // namespace lift_007CB970
 } // namespace lift_007C5F90
 
 // [0x007C6120] sub_007C6120 (11 bytes)
 namespace lift_007C6120 {
 // @name readFloatAt10
 // @summary Auto-lifted identical-shape clone of 0x007CB970 (readFloatAt10).
-namespace lift_007CB970 {
-// @name readFloatAt10
-// @summary Returns the float stored at offset 0x10 of the object passed as the first argument.
 // @field self +0x10 float field_0x10
 float fn_007C6120(void* self) {
     return lift_field<float>(self, 0x1D0);
 }
-} // namespace lift_007CB970
 } // namespace lift_007C6120
 
 // [0x007C8880] sub_007C8880 (11 bytes)
 namespace lift_007C8880 {
 // @name readDwordAt0x0C
 // @summary Auto-lifted identical-shape clone of 0x007CC9F0 (readDwordAt0x0C).
-namespace lift_007CC9F0 {
-// @name readDwordAt0x0C
-// @summary Returns the 32-bit value stored at offset 0x0C of the object passed as the first argument.
 // @field Unknown +0x0C uint32_t field_0x0C
 uint32_t fn_007C8880(void* self) {
     return lift_field<uint32_t>(self, 0xA8);
 }
-} // namespace lift_007CC9F0
 } // namespace lift_007C8880
 
 // [0x007C6C10]

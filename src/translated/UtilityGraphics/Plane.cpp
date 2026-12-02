@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/Plane.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/Plane.cpp
 #include "lift_compat.h"
 
 // [0x005393B0] UtilityGraphics::Plane::vfunc_22 (216 bytes)

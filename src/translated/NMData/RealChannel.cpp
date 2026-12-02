@@ -1,9 +1,12 @@
-// Lifted C++ translation unit: lifted/NMData/RealChannel.cpp
+// Translated C++20 unit: src/translated/NMData/RealChannel.cpp
 #include "lift_compat.h"
+#include <cstdlib>
+#include <string>
+#include <vector>
+
 // Invalid-parameter handler pointer (MSVCR80 _invalid_parameter_noinfo), loaded from the IAT slot.
 extern "C" void (*mem_00925134)();
 
-extern "C" void (*mem_00925134)();
 // Original: if begin > end (unsigned) calls the CRT invalid-parameter handler (mem_00925134, which terminates by default);
 // then stores &self->+0x2C into +0x3C and begin into +0x40.
 // @name NMData::RealChannel::vfunc_16
@@ -53,29 +56,6 @@ float fn_0051AB80(void* self) {
 // Callee takes two stack arguments (caller cleans up with add esp,8).
 extern "C" void ext_0051AE20(void* self, uint32_t arg2);
 
-extern "C" void ext_0051AE20(void* self, uint32_t arg2);
-// @name NMData::RealChannel::vfunc_13
-// @class NMData::RealChannel
-// @summary Multiplies the float at +4 of each 8-byte entry in the [begin, end) range by the scale argument.
-// @field RealChannel +0x30 int32_t begin
-// @field RealChannel +0x34 int32_t end
-void fn_0051ABD0(void* self, float scale) {
-    // The MSVCRT _invalid_parameter_noinfo guard calls in the original are
-    // invariant checks (begin <= end, cur < end) and are omitted here.
-    uint32_t cur = lift_field<uint32_t>(self, 0x30);
-    const uint32_t end = lift_field<uint32_t>(self, 0x34);
-
-    while (cur != end) {
-        float* value = reinterpret_cast<float*>(static_cast<uintptr_t>(cur) + 4);
-        *value = *value * scale;
-        cur += 8;
-    }
-}
-#include <string>
-#include <cstdlib>
-#include <vector>
-
-#include <vector>
 // @name NMData::RealChannel::vfunc_8
 // @class NMData::RealChannel
 // @summary Forwards self and the entry ecx value to ext_0051AE20, then returns self.
@@ -125,10 +105,6 @@ namespace lift_0051C6D0 {
 // @name NMData::RealChannel::vfunc_4
 // @class NMData::RealChannel
 // @summary Auto-lifted identical-shape clone of 0x0051CDE0 (NMData::QuatChannel::clone).
-namespace lift_0051CDE0 {
-// @name NMData::QuatChannel::clone
-// @class NMData::QuatChannel
-// @summary Allocates and copy-constructs a clone of this QuatChannel instance.
 
 
 void* __cdecl ext_006A5C62(uint32_t size);
@@ -141,7 +117,6 @@ void* __thiscall fn_0051C6D0(const void* self) {
     }
     return ext_0051C640(copy, self);
 }
-} // namespace lift_0051CDE0
 } // namespace lift_0051C6D0
 
 // [0x0051BEF0]

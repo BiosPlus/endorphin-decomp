@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/VectorConstructor.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/VectorConstructor.cpp
 #include "lift_compat.h"
+
 namespace {
 // Operand evaluation: child->vfunc_1(operand) returns a float.
 using OperandEvalFn = float (*)(void* self, void* operand);

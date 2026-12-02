@@ -1,17 +1,27 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_400000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_400000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
+#include <cstddef>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <exception>
+#include <iostream>
+#include <istream>
+#include <memory>
 #include <new>
+#include <stdexcept>
+#include <streambuf>
 #include <string>
 
-#include <string>
 namespace lift_00407830 {
 // Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
 extern void ext_006A6004();
 extern int mem_00925658;
 
-// @name sub_00407830
+// @name thunk_MFC80_ord_2367
 // @class unknown
 // @summary Passes the field at self+0x20 to USER32!GetDC, then forwards the returned HDC to MFC80 ord_2367.
 // @field unknown +0x20 DWORD field_0x20
@@ -23,11 +33,7 @@ void fn_00407830(void* self) {
     reinterpret_cast<ForwardFn>(&ext_006A6004)(hdc);
 }
 } // namespace lift_00407830
-#include <bit>
-#include <cstring>
-#include <istream>
 
-#include <istream>
 namespace lift_00407850 {
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
 extern void* ext_006A5E00(void* wnd);
@@ -43,11 +49,7 @@ void* fn_00407850(void* self) {
     return ext_006A5E00(parent);
 }
 } // namespace lift_00407850
-#include <exception>
-#include <cstddef>
-#include <stdexcept>
 
-#include <stdexcept>
 namespace lift_0040F0B0 {
 // Known callee 0x006A5C6E: thunk_MFC80_ord_572 (IAT jump thunk forwarding to MFC80!ord_572.)
 extern void ext_006A5C6E();
@@ -65,17 +67,11 @@ void* fn_0040F0B0(void* self) {
     return self;
 }
 } // namespace lift_0040F0B0
-#include <iostream>
-#include <streambuf>
 
-#include <streambuf>
 namespace lift_00401DE0 {
-// @name sub_00401DE0
+// @name initVtableAndInit
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
-namespace lift_00594790 {
-// @name Unknown::releaseHeldObject (descriptive; owner class not identified)
 // @class Unknown
-// @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
 // Callee: sub_00675650 is a thiscall-style forwarder; ecx carries the object.
@@ -90,29 +86,19 @@ void fn_00401DE0(void* self) {
         ext_006A5C5C(held);
     }
 }
-} // namespace lift_00594790
 } // namespace lift_00401DE0
-#include <cstdio>
-#include <memory>
 
-#include <memory>
 namespace lift_004064B0 {
-// @name sub_004064B0
+// @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).
-namespace lift_005694F0 {
 extern void __cdecl ext_00406380(int a1, int a2, void* self, int a4);
 
-// @name DestroyRangeForward_005694F0
 // @class (none)
-// @summary Forwards two stack arguments plus the incoming ECX value to ext_005693E0 (range destroy helper).
 void fn_004064B0(void* self, int edx_unused, int a1, int a2) {
     // Original: push a2, push ecx, push a2, push a1, call ext_005693E0(a1, a2, self, a2).
     ext_00406380(a1, a2, self, a2);
 }
-} // namespace lift_005694F0
 } // namespace lift_004064B0
-#include <cmath>
-#include <cstdlib>
 
 // [0x00403400] sub_00403400 (30 bytes)
 namespace lift_00403400 {
@@ -157,19 +143,15 @@ void* fn_0040A910(void* self, void* arg1) {
 namespace lift_0040AB30 {
 // @name getDeviceContext
 // @summary Auto-lifted identical-shape clone of 0x0040A910 (sub_00407830).
-namespace lift_0040A910 {
 // Imported MFC80 ordinal 297 (thiscall: self = first arg, then 2 stack args), via indirect slot.
 extern void (*mem_00924FE0)(void* self, void* subobject, int flags);
 
-// @name getDeviceContext
-// @summary Calls MFC80 ordinal 297 on the argument with (this+0x68, 0) and returns the argument.
 // @field Unknown +0x68 void* subobject
 void* fn_0040AB30(void* self, void* arg1) {
     void* subobject = reinterpret_cast<uint8_t*>(self) + 0x2B4;
     mem_00924FE0(arg1, subobject, 0);
     return arg1;
 }
-} // namespace lift_0040A910
 } // namespace lift_0040AB30
 
 // [0x0040A8E0]
@@ -273,10 +255,7 @@ uintptr_t __stdcall fn_0040B220(uintptr_t out_ptr, uintptr_t rhs_ptr) {
 namespace lift_00406480 {
 // @name StringVector::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name StringVector::DWORD_RangeCopy_thiscall
 // @class StringVector
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_004023D0(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -284,17 +263,13 @@ DWORD* __thiscall fn_00406480(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_004023D0(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_00406480
 
 // [0x00406610] sub_00406610 (41 bytes)
 namespace lift_00406610 {
 // @name DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
 // @class BatchModeDialog
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_004062C0(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -302,17 +277,13 @@ DWORD* __thiscall fn_00406610(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_004062C0(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_00406610
 
 // [0x0040E860] sub_0040E860 (41 bytes)
 namespace lift_0040E860 {
 // @name StringVector::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name StringVector::DWORD_RangeCopy_thiscall
 // @class StringVector
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_0040E230(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -320,7 +291,6 @@ DWORD* __thiscall fn_0040E860(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_0040E230(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_0040E860
 
 // [0x0040FDC0] sub_0040FDC0 (46 bytes)
@@ -457,13 +427,10 @@ uint32_t __thiscall sub_00401080(void* this_ptr, void* font, uint32_t redraw) {
 namespace lift_004064D0 {
 // @name initArrayElement
 // @summary Auto-lifted identical-shape clone of 0x0054F2C0 (ComputeRecordAddress).
-namespace lift_0054F2C0 {
 extern void ext_004063F0(std::uintptr_t a0, std::uint32_t a1, std::uint32_t a2,
                              std::uint32_t a3, std::uint32_t a4, std::uint32_t a5);
 
-// @name initArrayElement
 // @class BatchModeDialog
-// @summary Calls helper sub_0054F1E0 with the arguments and a zeroed flag word, then returns base + index * 0x68.
 // (no direct struct field accesses in this function)
 __stdcall std::uint8_t* fn_004064D0(std::uint8_t* base, std::uint32_t index, std::uint32_t arg2) {
     // The original stores 0 into the low byte of a stack slot that previously held ECX,
@@ -476,7 +443,6 @@ __stdcall std::uint8_t* fn_004064D0(std::uint8_t* base, std::uint32_t index, std
 
     return base + static_cast<std::size_t>(index) * 0x58u;
 }
-} // namespace lift_0054F2C0
 } // namespace lift_004064D0
 
 // [0x00403290] sub_00403290 (57 bytes)
@@ -601,14 +567,11 @@ extern bool __thiscall fn_00405160(void* self) {
 namespace lift_004028B0 {
 // @name ReleaseAndThrowNull
 // @summary Auto-lifted identical-shape clone of 0x00559B00 (Unknown::ReleaseAndThrowNull).
-namespace lift_00559B00 {
 // Known callee 0x00559B20: sub_00559B20 (Auto-lifted identical-shape clone of 0x00569970 (Unknown::ReleaseHandleAndClear).)
 extern void ext_004026E0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 extern void ext_006A6DD2(void);
 
-// @name ReleaseAndThrowNull
-// @summary Releases the handle held in the caller's local (passed in ecx), then raises a null-object exception via CxxThrowException.
 // @field none
 void fn_004028B0(void* self) {
     // mov ecx, [ebp-0x18]: self is the caller's stack local, supplied as ecx
@@ -616,7 +579,6 @@ void fn_004028B0(void* self) {
     // push 0; push 0; call _CxxThrowException(NULL, NULL): raises a null throw.
     ext_006A6DD2();
 }
-} // namespace lift_00559B00
 } // namespace lift_004028B0
 
 // [0x0040BE90] sub_0040BE90 (73 bytes)
@@ -669,17 +631,13 @@ void fn_0040C330(void* self) {
 namespace lift_00406350 {
 // @name RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
-namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_00406140(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name RelocateRangeBackwardWrapper
 // @class BatchModeDialog
-// @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_00406350(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_00406140(begin, end, value);
 }
-} // namespace lift_0054F290
 } // namespace lift_00406350
 
 // [0x00401A10]
@@ -929,20 +887,16 @@ extern uint32_t fn_00406290(uint32_t first, uint32_t last, uint32_t dest) {
 namespace lift_0040E6C0 {
 // @name StringVector::copyStringRange
 // @summary Auto-lifted identical-shape clone of 0x00406290 (copyStringRange_00406290).
-namespace lift_00406290 {
 // Known callee 0x00406090: std::copy<std::string*, std::string*> (Copies a range of std::string objects from [first, last) to dest and returns the end of the destination range.)
 extern uint32_t ext_0040E1D0(uint32_t first, uint32_t last, uint32_t dest);
 
-// @name StringVector::copyStringRange
 // @class StringVector
-// @summary Forwards (first, last, dest) to the std::string range-copy helper and returns its result.
 extern uint32_t fn_0040E6C0(uint32_t first, uint32_t last, uint32_t dest) {
     // The original's stack shuffling (a dead zeroed byte local and redundant
     // argument pushes) has no observable effect; only the three arguments
     // reach the callee, and its return value is passed through in eax.
     return ext_0040E1D0(first, last, dest);
 }
-} // namespace lift_00406290
 } // namespace lift_0040E6C0
 
 // [0x00401C60]
@@ -1393,10 +1347,6 @@ void fn_0040CAC0(uint8_t* self) {
 namespace lift_004065D0 {
 // @name Vector::call_copyStringRangeTruncate
 // @summary Auto-lifted identical-shape clone of 0x0051FEB0 (sub_0051FEB0).
-namespace lift_0051FEB0 {
-// @name Vector::call_copyStringRangeTruncate
-// @summary Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).
-namespace lift_0044C500 {
 // Known callee 0x0044C460: Vector::eraseRange (Validates an owner/range pair, moves [last,end) down to first, shrinks end, and writes {first_or_owner, first} to out.)
 extern void ext_00406510(void* ecx, uint32_t* out, uint32_t owner, uint32_t first,
                          uint32_t owner_expected, uint32_t last);
@@ -1404,9 +1354,7 @@ extern void ext_00406510(void* ecx, uint32_t* out, uint32_t owner, uint32_t firs
 // IAT slot for MSVCR80!_invalid_parameter_noinfo, called through a pointer when a range check fails.
 extern void (*mem_00925134)(void);
 
-// @name Vector::call_copyStringRangeTruncate
 // @class Vector
-// @summary Validates begin <= end, then calls Vector::eraseRange(begin, end) so the vector's end is reset to begin.
 // @field Vector +0x04 uint32_t field_0x04
 // @field Vector +0x08 uint32_t field_0x08
 void fn_004065D0(void* self) {
@@ -1426,17 +1374,12 @@ void fn_004065D0(void* self) {
     uint32_t out[2] = {0, 0};
     ext_00406510(self, out, self_addr, begin, self_addr, end);
 }
-} // namespace lift_0044C500
-} // namespace lift_0051FEB0
 } // namespace lift_004065D0
 
 // [0x0040B640] sub_0040B640 (108 bytes)
 namespace lift_0040B640 {
 // @name call_thunk_MFC80_ord_3761
 // @summary Auto-lifted identical-shape clone of 0x0040B930 (sub_0040B930).
-namespace lift_0040B930 {
-// @name call_thunk_MFC80_ord_3761
-// @summary Reads window text from control at +0x360 into std::string at +0x340
 // @field Unknown +0x340 uint8_t[0x20] field_0x340
 // @field Unknown +0x360 uint8_t[0x04] field_0x360
 
@@ -1455,27 +1398,22 @@ extern void __thiscall fn_0040B640(void* self) {
     mem_00924FD4(base + 0x298, text);
     mem_009242F4(cstring_buf);
 }
-} // namespace lift_0040B930
 } // namespace lift_0040B640
 
 // [0x0040D9C0] sub_0040D9C0 (23 bytes)
 namespace lift_0040D9C0 {
 // @name OpenReferenceCharacterDialog::InitWithDefaultMode
 // @summary Auto-lifted identical-shape clone of 0x00415ED0 (InitWithDefaultMode).
-namespace lift_00415ED0 {
 // Known callee 0x00404BE0: InitWithMode (Initializes the object's vtable and state fields, applies mode via sub_00404720, and returns self.)
 extern void* ext_0040C050(void* self, uint32_t mode);
 
-// @name OpenReferenceCharacterDialog::InitWithDefaultMode
 // @class OpenReferenceCharacterDialog
-// @summary Calls InitWithMode(self, 0), then stores the constant 0x0092C764 into the first dword of self (vtable slot), and returns self.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0040D9C0(void* self) {
     ext_0040C050(self, 0);
     lift_field<uint32_t>(self, 0x24F) = 0x92B50C;
     return self;
 }
-} // namespace lift_00415ED0
 } // namespace lift_0040D9C0
 
 // [0x0040BF00] sub_0040BF00 (20 bytes)
@@ -1584,7 +1522,6 @@ void fn_0040FE70(void *self) {
 namespace lift_00406590 {
 // @name clearStringVectorRecord
 // @summary Auto-lifted identical-shape clone of 0x005597C0 (clearStringVectorRecord).
-namespace lift_005597C0 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // cdecl, one stack argument (the buffer pointer), caller cleans up.
 extern void ext_006A5C5C(void* buffer);
@@ -1592,8 +1529,6 @@ extern void ext_006A5C5C(void* buffer);
 // The call site pushes four cdecl arguments (first, last, self, flag) and the caller cleans them up.
 extern void ext_00406380(void* first, void* last, void* self, uint32_t flag);
 
-// @name clearStringVectorRecord
-// @summary Thiscall: if field_0x04 is non-null, destroys the range [field_0x04, field_0x08) via ext_00558F20, releases field_0x04 via ext_006A5C5C, then zeroes fields 0x04, 0x08 and 0x0C.
 // @field <unknown> +0x04 uint32_t field_0x04
 // @field <unknown> +0x08 uint32_t field_0x08
 // @field <unknown> +0x0C uint32_t field_0x0C
@@ -1611,7 +1546,6 @@ void fn_00406590(void* self, uint32_t flag) {
     lift_field<uint32_t>(self, 0x08) = 0;
     lift_field<uint32_t>(self, 0x0C) = 0;
 }
-} // namespace lift_005597C0
 } // namespace lift_00406590
 
 // [0x00404770]
@@ -2339,7 +2273,7 @@ void* __stdcall fn_0040AC20(void* out_str) {
 
     reinterpret_cast<OpPlusFn>(mem_00924FCC)(
         temp_str,
-        reinterpret_cast<const char*>(0x0092AB70),
+        ".",
         &mem_00B59208);
 
     void* dispatched = ext_00665010(temp_str);
@@ -2760,7 +2694,6 @@ void __thiscall fn_00407170(void* self, void* out, void* arg2, void* arg3, uint3
 namespace lift_00402CF0 {
 // @name TreeNode::ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
-namespace lift_004151D0 {
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
 extern void ext_004027B0(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 // Callee 0x005DF840 (thiscall: ecx = this, then five stack words; a0 is an out-slot pointer).
@@ -2770,8 +2703,6 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
-// @name TreeNode::ReleaseOwnedNode
-// @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
 // @class TreeNode
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
@@ -2796,14 +2727,12 @@ void fn_00402CF0(void* self) {
     lift_field<uint32_t>(self, 0x04) = 0;
     lift_field<uint32_t>(self, 0x08) = 0;
 }
-} // namespace lift_004151D0
 } // namespace lift_00402CF0
 
 // [0x00402DD0] sub_00402DD0 (126 bytes)
 namespace lift_00402DD0 {
 // @name ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
-namespace lift_004151D0 {
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
 extern void ext_00402D70(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 // Callee 0x005DF840 (thiscall: ecx = this, then five stack words; a0 is an out-slot pointer).
@@ -2813,8 +2742,6 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00872E38;
 
-// @name ReleaseOwnedNode
-// @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_00402DD0(void* self) {
@@ -2838,7 +2765,6 @@ void fn_00402DD0(void* self) {
     lift_field<uint32_t>(self, 0x04) = 0;
     lift_field<uint32_t>(self, 0x08) = 0;
 }
-} // namespace lift_004151D0
 } // namespace lift_00402DD0
 
 // [0x0040ECB0] sub_0040ECB0 (166 bytes)
@@ -3090,10 +3016,7 @@ void __thiscall fn_0040DA90(uintptr_t self) {
 namespace lift_0040E780 {
 // @name ListBox::addDefaultItems
 // @summary Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).
-namespace lift_0040DA90 {
-// @name ListBox::addDefaultItems
 // @class ListBox
-// @summary Adds two default string items to the ListBox control.
 
 
 extern void __thiscall ext_0040C510(uintptr_t self, uintptr_t arg);
@@ -3106,17 +3029,13 @@ void __thiscall fn_0040E780(uintptr_t self) {
     ext_0040C510(self, (uintptr_t)&mem_00AC87F8);
     ext_0040E420(self, (uintptr_t)&mem_00000000);
 }
-} // namespace lift_0040DA90
 } // namespace lift_0040E780
 
 // [0x0040E7A0] sub_0040E7A0 (24 bytes)
 namespace lift_0040E7A0 {
 // @name ListBox::addDefaultItems
 // @summary Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).
-namespace lift_0040DA90 {
-// @name ListBox::addDefaultItems
 // @class ListBox
-// @summary Adds two default string items to the ListBox control.
 
 
 extern void __thiscall ext_0040C510(uintptr_t self, uintptr_t arg);
@@ -3129,17 +3048,13 @@ void __thiscall fn_0040E7A0(uintptr_t self) {
     ext_0040C510(self, (uintptr_t)&mem_00AC8814);
     ext_0040E420(self, (uintptr_t)&mem_00000001);
 }
-} // namespace lift_0040DA90
 } // namespace lift_0040E7A0
 
 // [0x0040E7C0] sub_0040E7C0 (24 bytes)
 namespace lift_0040E7C0 {
 // @name ListBox::addDefaultItems
 // @summary Auto-lifted identical-shape clone of 0x0040DA90 (ListBox::addDefaultItems).
-namespace lift_0040DA90 {
-// @name ListBox::addDefaultItems
 // @class ListBox
-// @summary Adds two default string items to the ListBox control.
 
 
 extern void __thiscall ext_0040C510(uintptr_t self, uintptr_t arg);
@@ -3152,7 +3067,6 @@ void __thiscall fn_0040E7C0(uintptr_t self) {
     ext_0040C510(self, (uintptr_t)&mem_00AC8830);
     ext_0040E420(self, (uintptr_t)&mem_00000002);
 }
-} // namespace lift_0040DA90
 } // namespace lift_0040E7C0
 
 // [0x0040CCC0] sub_0040CCC0 (204 bytes)
@@ -3550,7 +3464,6 @@ void fn_0040B5B0(void* self) {
 namespace lift_0040B8A0 {
 // @name Dialog::applyStringFromHelper
 // @summary Auto-lifted identical-shape clone of 0x0040B5B0 (Unknown::applyStringFromHelper).
-namespace lift_0040B5B0 {
 extern void* ext_00664F50(void* ret_buf);
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
 extern void ext_006A5F50(void* self, const char* s);
@@ -3559,9 +3472,7 @@ extern int mem_00924FE4;
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
-// @name Dialog::applyStringFromHelper
 // @class Dialog
-// @summary Copies the string returned by sub_00664F50 into a temporary, then passes this+0xE8 the C string of the temporary to the thunk.
 // @field Unknown +0x298 std::string field_0x298
 // @field Unknown +0xE8 void* field_0xe8
 
@@ -3593,7 +3504,6 @@ void fn_0040B8A0(void* self) {
 
     slot_fn<dtor_fn>(&mem_00924FF4)(tmp_b);
 }
-} // namespace lift_0040B5B0
 } // namespace lift_0040B8A0
 
 // [0x00401A70]
@@ -4968,7 +4878,7 @@ extern void ext_006A5F6E(void* self);
 // MSVCP80 IAT slot 0x00924FF4: std::basic_string<char> destructor (thiscall, this in ECX).
 extern void* mem_00924FF4;
 
-// @name ~Unknown (ConstructorInit-style teardown; sub_0040C1D0)
+// @name CharacterDialog::~CharacterDialog
 // @summary Destructor body for a large object: installs vtables at +0x00, +0x74, +0x7C, +0x114 (only +0x00 and +0x74 are written here, +0x7C and +0x74 receive the 0x92A23C vtable), destroys the std::string members at +0x324/+0x308/+0x2EC/+0x2D0/+0x2B4/+0x298 and the subobjects at +0x224/+0x1B0/+0x13C/+0xE8/+0x84/+0x7C/+0x74, then tears down self via MFC80 ord_605. The SEH frame push/restore and the [esp+0x10] unwind-state writes from the original asm are not modeled.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x74 uint32_t field_0x74
@@ -5015,7 +4925,7 @@ void fn_0040C1D0(void* self) {
 
 // [0x0040D1F0]
 namespace lift_0040D1F0 {
-// @name NewCharacterDialog::~Unknown (sub_0040D1F0)
+// @name NewCharacterDialog::~NewCharacterDialog
 // @class NewCharacterDialog
 // @summary Destructor for large object: sets vtable 0x0092af84, tears down subobjects at +0x49c/+0x428/+0x3b4/+0x360, destroys std::string at +0x340, then calls the base teardown fn_0040C1D0.
 // @field Unknown +0x00 uint32_t vftable
@@ -6239,7 +6149,7 @@ void __thiscall fn_004041F0(void* self, const void* filename) {
     const char* path = reinterpret_cast<c_str_t>(mem_00924FF0)(filename);
     if (ext_006A349C(pavi, path, 0x73646976u, 0, 0, nullptr) != 0) {
         uint8_t msg[0x1C];
-        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x00929770));
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, "Failed To Open The AVI Stream");
         uint8_t exc[0x28];
         ext_00403560(exc, msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x00928F28u;
@@ -6279,7 +6189,7 @@ void __thiscall fn_004041F0(void* self, const void* filename) {
     lift_field<void*>(base, 0x90) = get_frame;
     if (get_frame == nullptr) {
         uint8_t msg[0x1C];
-        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x00929750));
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, "Failed To Open The AVI Frame");
         uint8_t exc[0x28];
         ext_00403560(exc, msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x00928F28u;
@@ -6518,18 +6428,18 @@ void __thiscall fn_004035D0(void* self, int32_t hr) {
     const char* msg = nullptr;
     if (hr > static_cast<int32_t>(0x80044067)) {
         if (hr == static_cast<int32_t>(0x8004406d)) {
-            msg = reinterpret_cast<const char*>(0x00929544);
+            msg = "Error: Disc error occurred during reading.";
         } else if (hr == static_cast<int32_t>(0x8004406f)) {
-            msg = reinterpret_cast<const char*>(0x00929570);
+            msg = "Error: Disc error occurred during opening.";
         } else {
             return;
         }
     } else if (hr == static_cast<int32_t>(0x80044067)) {
-        msg = reinterpret_cast<const char*>(0x0092959c);
+        msg = "Error: AVI cannot be opened due to insufficient memory.";
     } else if (hr == static_cast<int32_t>(0x80040154)) {
-        msg = reinterpret_cast<const char*>(0x009295d4);
+        msg = "Error: No handler can be found in the registry for this file.";
     } else if (hr == static_cast<int32_t>(0x80044066)) {
-        msg = reinterpret_cast<const char*>(0x00929614);
+        msg = "Error: AVI is either corrupt or format is not recognised.";
     } else {
         return;
     }
@@ -7302,18 +7212,18 @@ void __thiscall fn_00403980(void* self) {
     const char* msg = nullptr;
     if (hr > static_cast<int32_t>(0x80044067)) {
         if (hr == static_cast<int32_t>(0x8004406D)) {
-            msg = reinterpret_cast<const char*>(0x00929544);
+            msg = "Error: Disc error occurred during reading.";
         } else if (hr == static_cast<int32_t>(0x8004406F)) {
-            msg = reinterpret_cast<const char*>(0x00929570);
+            msg = "Error: Disc error occurred during opening.";
         } else {
             return;
         }
     } else if (hr == static_cast<int32_t>(0x80044067)) {
-        msg = reinterpret_cast<const char*>(0x0092959C);
+        msg = "Error: AVI cannot be opened due to insufficient memory.";
     } else if (hr == static_cast<int32_t>(0x80040154)) {
-        msg = reinterpret_cast<const char*>(0x009295D4);
+        msg = "Error: No handler can be found in the registry for this file.";
     } else if (hr == static_cast<int32_t>(0x80044066)) {
-        msg = reinterpret_cast<const char*>(0x00929614);
+        msg = "Error: AVI is either corrupt or format is not recognised.";
     } else {
         return;
     }
@@ -8998,7 +8908,7 @@ void __thiscall fn_00403BA0(void* self, int32_t width, int32_t height, uint32_t 
     };
 
     if (hr == static_cast<int32_t>(0x80044072)) {
-        throw_error(reinterpret_cast<const char*>(0x009296E8));
+        throw_error("Error: File specififed is read-only.");
     }
 
     uint8_t opts[0x2C]{};
@@ -9006,7 +8916,7 @@ void __thiscall fn_00403BA0(void* self, int32_t width, int32_t height, uint32_t 
     if (show_options != 0) {
         int32_t ok = ext_006A3472(hwnd, 3, 1, avi_stream_ptr, &lpOptions);
         if (ok != 1) {
-            throw_error(reinterpret_cast<const char*>(0x009296B4));
+            throw_error("Error: Unknown error occurred in selecting codec.");
         }
     } else {
         ext_006A6E8C(opts, 0, 0x2C);
@@ -9015,9 +8925,9 @@ void __thiscall fn_00403BA0(void* self, int32_t width, int32_t height, uint32_t 
 
     hr = ext_006A346C(base + 0x500, *avi_stream_ptr, opts, nullptr);
     if (hr == static_cast<int32_t>(0x80044065) || hr == static_cast<int32_t>(0x80044071)) {
-        throw_error(reinterpret_cast<const char*>(0x00929688));
+        throw_error("Error: Suitable compressor cannot be found.");
     } else if (hr == static_cast<int32_t>(0x80044067)) {
-        throw_error(reinterpret_cast<const char*>(0x00929658));
+        throw_error("Error: Not enough memory to create AVI stream.");
     }
 }
 } // namespace lift_00403BA0

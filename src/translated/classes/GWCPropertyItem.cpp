@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyItem.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyItem.cpp
 #include "lift_compat.h"
 
 // [0x006AD600]

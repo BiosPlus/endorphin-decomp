@@ -1,9 +1,10 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_790000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_790000.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <cstring>
+#include <new>
+#include <string>
 
-#include <cstring>
 namespace lift_0079B8F0 {
 extern uint32_t mem_00B60F48;
 extern uint32_t mem_00B60F50;
@@ -20,10 +21,7 @@ void fn_0079B8F0(void* self) {
     mem_00B60F54 = 0u;
 }
 } // namespace lift_0079B8F0
-#include <new>
-#include <string>
 
-#include <string>
 namespace lift_0079B960 {
 // Globals written by this initializer (32-bit storage slots).
 extern DWORD mem_00B60FB0;
@@ -90,7 +88,6 @@ void fn_0079BBD0(void* self) {
 namespace lift_0079BC10 {
 // @name CopyHugeValueToGlobals
 // @summary Auto-lifted identical-shape clone of 0x007747F0 (CopyHugeValueToGlobals_007747F0).
-namespace lift_007747F0 {
 extern uint32_t mem_00925284;
 extern uint32_t mem_00B61000;
 extern uint32_t mem_00B61004;
@@ -101,8 +98,6 @@ extern uint32_t mem_00B61014;
 extern uint32_t mem_00B61018;
 extern uint32_t mem_00B6101C;
 
-// @name CopyHugeValueToGlobals
-// @summary Copies the 8-byte value pointed to by the _HUGE pointer into four consecutive 8-byte globals (0xB605E0..0xB605FC).
 void fn_0079BC10() {
     // mem_00925284 holds the address of the MSVCR _HUGE double.
     const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
@@ -117,21 +112,17 @@ void fn_0079BC10() {
     mem_00B61018 = src[0];
     mem_00B6101C = src[1];
 }
-} // namespace lift_007747F0
 } // namespace lift_0079BC10
 
 // [0x0079F1D0] sub_0079F1D0 (41 bytes)
 namespace lift_0079F1D0 {
 // @name initGlobalsA
 // @summary Auto-lifted identical-shape clone of 0x0079B8F0 (initGlobalsA_0079B8F0).
-namespace lift_0079B8F0 {
 extern uint32_t mem_00B61158;
 extern uint32_t mem_00B61160;
 extern uint32_t mem_00B6115C;
 extern uint32_t mem_00B61164;
 
-// @name initGlobalsA
-// @summary Stores three constant addresses and a zero into four DWORD globals (static init).
 void fn_0079F1D0(void* self) {
     (void)self;
     mem_00B61158 = 0xB61168u;
@@ -139,7 +130,6 @@ void fn_0079F1D0(void* self) {
     mem_00B6115C = 0xB61220u;
     mem_00B61164 = 0u;
 }
-} // namespace lift_0079B8F0
 } // namespace lift_0079F1D0
 
 // [0x0079BA10] sub_0079BA10 (44 bytes)
@@ -183,7 +173,6 @@ bool fn_0079BA10(int value) {
 namespace lift_0079BB80 {
 // @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
-namespace lift_0072D210 {
 extern uint32_t mem_00925284;
 extern uint32_t mem_00B60FD0;
 extern uint32_t mem_00B60FD4;
@@ -208,8 +197,6 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_0079BB80(void)
 {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
@@ -239,7 +226,6 @@ void __cdecl fn_0079BB80(void)
     (void)&mem_00B602F8;
     (void)&mem_00B602FC;
 }
-} // namespace lift_0072D210
 } // namespace lift_0079BB80
 
 // [0x0079B9C0]
@@ -264,7 +250,6 @@ extern void* __fastcall fn_0079B9C0(void* self)
 namespace lift_0079BCB0 {
 // @name FillGlobalBlockFromPointedQword
 // @summary Auto-lifted identical-shape clone of 0x0070F8B0 (FillGlobalBlockFromPointedQword).
-namespace lift_0070F8B0 {
 // Pointer (stored as u32 in .rdata) to the 8-byte source value.
 extern uint32_t mem_00925284;
 
@@ -302,8 +287,6 @@ extern uint32_t mem_00B610B4;
 extern uint32_t mem_00B610B8;
 extern uint32_t mem_00B610BC;
 
-// @name FillGlobalBlockFromPointedQword
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 and writes it into each of the 16 consecutive 8-byte slots starting at mem_00B5EF50.
 void fn_0079BCB0(void) {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
 
@@ -325,29 +308,24 @@ void fn_0079BCB0(void) {
     mem_00B610B0 = src[0]; mem_00B610B4 = src[1];
     mem_00B610B8 = src[0]; mem_00B610BC = src[1];
 }
-} // namespace lift_0070F8B0
 } // namespace lift_0079BCB0
 
 // [0x0079F290] sub_0079F290 (73 bytes)
 namespace lift_0079F290 {
 // @name Scene3dsImporter::ObjectInitWithVtable
 // @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
-namespace lift_007ABF40 {
 // Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
 extern void __fastcall ext_007AA710(void* self);
 // Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
 extern void __fastcall ext_0079F390(void* self);
 
-// @name Scene3dsImporter::ObjectInitWithVtable
 // @class Scene3dsImporter
-// @summary Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.
 // @field ObjectInitWithVtable +0x00 void* vptr
 void fn_0079F290(void* self) {
     ext_007AA710(self);
     *reinterpret_cast<std::uint32_t*>(self) = 0x9977F0u;
     ext_0079F390(self);
 }
-} // namespace lift_007ABF40
 } // namespace lift_0079F290
 
 // [0x0079B960] sub_0079B960 (41 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorTreeCentreOfMassVelocity.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorTreeCentreOfMassVelocity.cpp
 #include "lift_compat.h"
 #include <cstring>
 

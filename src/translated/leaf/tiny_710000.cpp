@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_710000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_710000.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_007100F0(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" void __fastcall ext_00711220(void* self);
@@ -853,9 +854,6 @@ void sub_00713A40() {
 namespace lift_00713760 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -866,16 +864,12 @@ extern void fn_00713760(void) {
     (void)mem_00B5F810;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713760
 
 // [0x007137A0] sub_007137A0 (10 bytes)
 namespace lift_007137A0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -886,16 +880,12 @@ extern void fn_007137A0(void) {
     (void)mem_00B5F7B0;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007137A0
 
 // [0x00713A80] sub_00713A80 (10 bytes)
 namespace lift_00713A80 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -906,16 +896,12 @@ extern void fn_00713A80(void) {
     (void)mem_00B5F650;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713A80
 
 // [0x00713AC0] sub_00713AC0 (10 bytes)
 namespace lift_00713AC0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -926,16 +912,12 @@ extern void fn_00713AC0(void) {
     (void)mem_00B5F608;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713AC0
 
 // [0x00713B00] sub_00713B00 (10 bytes)
 namespace lift_00713B00 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -946,16 +928,12 @@ extern void fn_00713B00(void) {
     (void)mem_00B5F620;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713B00
 
 // [0x00713B40] sub_00713B40 (10 bytes)
 namespace lift_00713B40 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -966,16 +944,12 @@ extern void fn_00713B40(void) {
     (void)mem_00B5F428;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713B40
 
 // [0x00713B80] sub_00713B80 (10 bytes)
 namespace lift_00713B80 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -986,16 +960,12 @@ extern void fn_00713B80(void) {
     (void)mem_00B5F440;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713B80
 
 // [0x00713BC0] sub_00713BC0 (10 bytes)
 namespace lift_00713BC0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1006,16 +976,12 @@ extern void fn_00713BC0(void) {
     (void)mem_00B5F6D8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713BC0
 
 // [0x00713C00] sub_00713C00 (10 bytes)
 namespace lift_00713C00 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1026,16 +992,12 @@ extern void fn_00713C00(void) {
     (void)mem_00B5F4C8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713C00
 
 // [0x00713C40] sub_00713C40 (10 bytes)
 namespace lift_00713C40 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1046,16 +1008,12 @@ extern void fn_00713C40(void) {
     (void)mem_00B5F398;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713C40
 
 // [0x00713C80] sub_00713C80 (10 bytes)
 namespace lift_00713C80 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1066,16 +1024,12 @@ extern void fn_00713C80(void) {
     (void)mem_00B5F738;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713C80
 
 // [0x00713CC0] sub_00713CC0 (10 bytes)
 namespace lift_00713CC0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1086,16 +1040,12 @@ extern void fn_00713CC0(void) {
     (void)mem_00B5F720;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713CC0
 
 // [0x00713D00] sub_00713D00 (10 bytes)
 namespace lift_00713D00 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1106,16 +1056,12 @@ extern void fn_00713D00(void) {
     (void)mem_00B5F5D8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713D00
 
 // [0x00713E20] sub_00713E20 (10 bytes)
 namespace lift_00713E20 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1126,16 +1072,12 @@ extern void fn_00713E20(void) {
     (void)mem_00B5F870;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713E20
 
 // [0x00713EB0] sub_00713EB0 (10 bytes)
 namespace lift_00713EB0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1146,16 +1088,12 @@ extern void fn_00713EB0(void) {
     (void)mem_00B5F768;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713EB0
 
 // [0x00713F20] sub_00713F20 (10 bytes)
 namespace lift_00713F20 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1166,16 +1104,12 @@ extern void fn_00713F20(void) {
     (void)mem_00B5F750;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00713F20
 
 // [0x00714050] sub_00714050 (10 bytes)
 namespace lift_00714050 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1186,16 +1120,12 @@ extern void fn_00714050(void) {
     (void)mem_00B5F668;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714050
 
 // [0x007140A0] sub_007140A0 (10 bytes)
 namespace lift_007140A0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1206,16 +1136,12 @@ extern void fn_007140A0(void) {
     (void)mem_00B5F5A8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007140A0
 
 // [0x00714110] sub_00714110 (10 bytes)
 namespace lift_00714110 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1226,16 +1152,12 @@ extern void fn_00714110(void) {
     (void)mem_00B5F698;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714110
 
 // [0x00714150] sub_00714150 (10 bytes)
 namespace lift_00714150 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1246,16 +1168,12 @@ extern void fn_00714150(void) {
     (void)mem_00B5F828;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714150
 
 // [0x00714190] sub_00714190 (10 bytes)
 namespace lift_00714190 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1266,16 +1184,12 @@ extern void fn_00714190(void) {
     (void)mem_00B5F4F8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714190
 
 // [0x007141D0] sub_007141D0 (10 bytes)
 namespace lift_007141D0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1286,16 +1200,12 @@ extern void fn_007141D0(void) {
     (void)mem_00B5F3C8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007141D0
 
 // [0x00714210] sub_00714210 (10 bytes)
 namespace lift_00714210 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1306,16 +1216,12 @@ extern void fn_00714210(void) {
     (void)mem_00B5F6C0;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714210
 
 // [0x00714250] sub_00714250 (10 bytes)
 namespace lift_00714250 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1326,16 +1232,12 @@ extern void fn_00714250(void) {
     (void)mem_00B5F7C8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714250
 
 // [0x007142C0] sub_007142C0 (10 bytes)
 namespace lift_007142C0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1346,16 +1248,12 @@ extern void fn_007142C0(void) {
     (void)mem_00B5F5C0;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007142C0
 
 // [0x00714300] sub_00714300 (10 bytes)
 namespace lift_00714300 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1366,16 +1264,12 @@ extern void fn_00714300(void) {
     (void)mem_00B5F6F0;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714300
 
 // [0x00714340] sub_00714340 (10 bytes)
 namespace lift_00714340 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1386,16 +1280,12 @@ extern void fn_00714340(void) {
     (void)mem_00B5F680;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714340
 
 // [0x00714380] sub_00714380 (10 bytes)
 namespace lift_00714380 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1406,16 +1296,12 @@ extern void fn_00714380(void) {
     (void)mem_00B5F638;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714380
 
 // [0x007143C0] sub_007143C0 (10 bytes)
 namespace lift_007143C0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1426,16 +1312,12 @@ extern void fn_007143C0(void) {
     (void)mem_00B5F3F8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007143C0
 
 // [0x00714430] sub_00714430 (10 bytes)
 namespace lift_00714430 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1446,16 +1328,12 @@ extern void fn_00714430(void) {
     (void)mem_00B5F3B0;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714430
 
 // [0x007144A0] sub_007144A0 (10 bytes)
 namespace lift_007144A0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1466,16 +1344,12 @@ extern void fn_007144A0(void) {
     (void)mem_00B5F550;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007144A0
 
 // [0x007144E0] sub_007144E0 (10 bytes)
 namespace lift_007144E0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1486,16 +1360,12 @@ extern void fn_007144E0(void) {
     (void)mem_00B5F4B0;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007144E0
 
 // [0x00714520] sub_00714520 (10 bytes)
 namespace lift_00714520 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1506,16 +1376,12 @@ extern void fn_00714520(void) {
     (void)mem_00B5F840;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714520
 
 // [0x00714560] sub_00714560 (10 bytes)
 namespace lift_00714560 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_00714060(void);
@@ -1526,160 +1392,123 @@ extern void fn_00714560(void) {
     (void)mem_00B5F7F8;
     ext_00714060();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_00714560
 
 // [0x00715560] sub_00715560 (16 bytes)
 namespace lift_00715560 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_00715560(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0x10);
     lift_field<uint32_t>(target, 0x160) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_00715560
 
 // [0x0071B100] sub_0071B100 (16 bytes)
 namespace lift_0071B100 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071B100(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x1850) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071B100
 
 // [0x0071BFB0] sub_0071BFB0 (16 bytes)
 namespace lift_0071BFB0 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071BFB0(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x408) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071BFB0
 
 // [0x0071C350] sub_0071C350 (16 bytes)
 namespace lift_0071C350 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071C350(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0xF48) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071C350
 
 // [0x0071C370] sub_0071C370 (16 bytes)
 namespace lift_0071C370 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071C370(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x1498) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071C370
 
 // [0x0071C4B0] sub_0071C4B0 (16 bytes)
 namespace lift_0071C4B0 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071C4B0(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x1058) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071C4B0
 
 // [0x0071C5F0] sub_0071C5F0 (16 bytes)
 namespace lift_0071C5F0 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071C5F0(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x16B8) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071C5F0
 
 // [0x0071C930] sub_0071C930 (16 bytes)
 namespace lift_0071C930 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071C930(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x1D18) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071C930
 
 // [0x0071C990] sub_0071C990 (16 bytes)
 namespace lift_0071C990 {
 // @name VMCSModes::DefaultImplementation::vfunc_16
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
 // @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_0071C990(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0xC);
     lift_field<uint32_t>(target, 0x19E8) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_0071C990
 
 // [0x007126A0] sub_007126A0 (14 bytes)
@@ -1714,9 +1543,6 @@ void fn_0071E660(void* self, DWORD index, BYTE value) {
 namespace lift_00715650 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1729,16 +1555,12 @@ void __thiscall fn_00715650(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x310] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_00715650
 
 // [0x0071B900] sub_0071B900 (16 bytes)
 namespace lift_0071B900 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1751,16 +1573,12 @@ void __thiscall fn_0071B900(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x1168] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071B900
 
 // [0x0071C390] sub_0071C390 (16 bytes)
 namespace lift_0071C390 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1773,16 +1591,12 @@ void __thiscall fn_0071C390(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x15A8] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C390
 
 // [0x0071C4D0] sub_0071C4D0 (16 bytes)
 namespace lift_0071C4D0 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1795,16 +1609,12 @@ void __thiscall fn_0071C4D0(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x10E0] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C4D0
 
 // [0x0071C4F0] sub_0071C4F0 (16 bytes)
 namespace lift_0071C4F0 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1817,16 +1627,12 @@ void __thiscall fn_0071C4F0(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0xEC0] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C4F0
 
 // [0x0071C510] sub_0071C510 (16 bytes)
 namespace lift_0071C510 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1839,16 +1645,12 @@ void __thiscall fn_0071C510(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x860] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C510
 
 // [0x0071C540] sub_0071C540 (16 bytes)
 namespace lift_0071C540 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1861,16 +1663,12 @@ void __thiscall fn_0071C540(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x970] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C540
 
 // [0x0071C550] sub_0071C550 (16 bytes)
 namespace lift_0071C550 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1883,16 +1681,12 @@ void __thiscall fn_0071C550(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x7D8] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C550
 
 // [0x0071C590] sub_0071C590 (16 bytes)
 namespace lift_0071C590 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1905,16 +1699,12 @@ void __thiscall fn_0071C590(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x9F8] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C590
 
 // [0x0071C5B0] sub_0071C5B0 (16 bytes)
 namespace lift_0071C5B0 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1927,16 +1717,12 @@ void __thiscall fn_0071C5B0(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x1630] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C5B0
 
 // [0x0071C730] sub_0071C730 (16 bytes)
 namespace lift_0071C730 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1949,16 +1735,12 @@ void __thiscall fn_0071C730(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x6B0] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C730
 
 // [0x0071C8C0] sub_0071C8C0 (16 bytes)
 namespace lift_0071C8C0 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1971,16 +1753,12 @@ void __thiscall fn_0071C8C0(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x1B80] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C8C0
 
 // [0x0071C950] sub_0071C950 (16 bytes)
 namespace lift_0071C950 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1993,16 +1771,12 @@ void __thiscall fn_0071C950(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x1C90] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C950
 
 // [0x0071C980] sub_0071C980 (16 bytes)
 namespace lift_0071C980 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -2015,272 +1789,204 @@ void __thiscall fn_0071C980(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0x1960] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_0071C980
 
 // [0x007155A0] sub_007155A0 (16 bytes)
 namespace lift_007155A0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_007155A0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x10u);
     return *reinterpret_cast<double*>(inner + 0x1E8u);
 }
-} // namespace lift_006D9010
 } // namespace lift_007155A0
 
 // [0x0071B6D0] sub_0071B6D0 (16 bytes)
 namespace lift_0071B6D0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071B6D0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x518u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071B6D0
 
 // [0x0071B6E0] sub_0071B6E0 (16 bytes)
 namespace lift_0071B6E0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071B6E0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x5A0u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071B6E0
 
 // [0x0071B770] sub_0071B770 (16 bytes)
 namespace lift_0071B770 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071B770(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x628u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071B770
 
 // [0x0071B860] sub_0071B860 (16 bytes)
 namespace lift_0071B860 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071B860(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0xA80u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071B860
 
 // [0x0071B8F0] sub_0071B8F0 (16 bytes)
 namespace lift_0071B8F0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071B8F0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0xB08u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071B8F0
 
 // [0x0071BFC0] sub_0071BFC0 (16 bytes)
 namespace lift_0071BFC0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071BFC0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0xB90u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071BFC0
 
 // [0x0071C020] sub_0071C020 (16 bytes)
 namespace lift_0071C020 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C020(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0xC18u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C020
 
 // [0x0071C080] sub_0071C080 (16 bytes)
 namespace lift_0071C080 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C080(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0xD28u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C080
 
 // [0x0071C100] sub_0071C100 (16 bytes)
 namespace lift_0071C100 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C100(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x2F8u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C100
 
 // [0x0071C3D0] sub_0071C3D0 (16 bytes)
 namespace lift_0071C3D0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C3D0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x1520u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C3D0
 
 // [0x0071C4A0] sub_0071C4A0 (16 bytes)
 namespace lift_0071C4A0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C4A0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0xFD0u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C4A0
 
 // [0x0071C900] sub_0071C900 (16 bytes)
 namespace lift_0071C900 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C900(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x1C08u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C900
 
 // [0x0071C9D0] sub_0071C9D0 (16 bytes)
 namespace lift_0071C9D0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071C9D0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x1AF8u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071C9D0
 
 // [0x0071CA00] sub_0071CA00 (16 bytes)
 namespace lift_0071CA00 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071CA00(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x0Cu);
     return *reinterpret_cast<double*>(inner + 0x1A70u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071CA00
 
 // [0x0071DEA0] sub_0071DEA0 (16 bytes)
 namespace lift_0071DEA0 {
 // @name GetInnerDouble
 // @summary Auto-lifted identical-shape clone of 0x006D9010 (Unknown::GetInnerDouble).
-namespace lift_006D9010 {
-// @name GetInnerDouble
-// @summary Returns the double at +0x1E8 of the object pointed to by this+0x0C (thiscall, no stack args, result in st0).
 // @field Unknown +0x0C uint32_t field_0x0C
 // @field Unknown +0x1E8 double field_0x1E8
 double fn_0071DEA0(uint32_t self) {
     uint32_t inner = *reinterpret_cast<uint32_t*>(self + 0x10u);
     return *reinterpret_cast<double*>(inner + 0x160u);
 }
-} // namespace lift_006D9010
 } // namespace lift_0071DEA0
 
 // [0x00715570] sub_00715570 (16 bytes)
 namespace lift_00715570 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2289,16 +1995,12 @@ extern uint32_t __fastcall fn_00715570(void* self) {
     void* inner = lift_field<void*>(self, 0x10);
     return lift_field<uint32_t>(inner, 0x160);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_00715570
 
 // [0x0071B0F0] sub_0071B0F0 (16 bytes)
 namespace lift_0071B0F0 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2307,16 +2009,12 @@ extern uint32_t __fastcall fn_0071B0F0(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x1850);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071B0F0
 
 // [0x0071B4F0] sub_0071B4F0 (16 bytes)
 namespace lift_0071B4F0 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2325,16 +2023,12 @@ extern uint32_t __fastcall fn_0071B4F0(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x490);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071B4F0
 
 // [0x0071B6C0] sub_0071B6C0 (16 bytes)
 namespace lift_0071B6C0 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2343,16 +2037,12 @@ extern uint32_t __fastcall fn_0071B6C0(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x380);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071B6C0
 
 // [0x0071BF90] sub_0071BF90 (16 bytes)
 namespace lift_0071BF90 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2361,16 +2051,12 @@ extern uint32_t __fastcall fn_0071BF90(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0xDB0);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071BF90
 
 // [0x0071BFA0] sub_0071BFA0 (16 bytes)
 namespace lift_0071BFA0 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2379,16 +2065,12 @@ extern uint32_t __fastcall fn_0071BFA0(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x408);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071BFA0
 
 // [0x0071C360] sub_0071C360 (16 bytes)
 namespace lift_0071C360 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2397,16 +2079,12 @@ extern uint32_t __fastcall fn_0071C360(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0xF48);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071C360
 
 // [0x0071C380] sub_0071C380 (16 bytes)
 namespace lift_0071C380 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2415,16 +2093,12 @@ extern uint32_t __fastcall fn_0071C380(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x1498);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071C380
 
 // [0x0071C4C0] sub_0071C4C0 (16 bytes)
 namespace lift_0071C4C0 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2433,16 +2107,12 @@ extern uint32_t __fastcall fn_0071C4C0(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x1058);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071C4C0
 
 // [0x0071C600] sub_0071C600 (16 bytes)
 namespace lift_0071C600 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2451,16 +2121,12 @@ extern uint32_t __fastcall fn_0071C600(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x16B8);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071C600
 
 // [0x0071C940] sub_0071C940 (16 bytes)
 namespace lift_0071C940 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2469,16 +2135,12 @@ extern uint32_t __fastcall fn_0071C940(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x1D18);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071C940
 
 // [0x0071C9A0] sub_0071C9A0 (16 bytes)
 namespace lift_0071C9A0 {
 // @name GetIndirectUInt32At98
 // @summary Auto-lifted identical-shape clone of 0x006DE3E0 (Unknown::GetIndirectUInt32At98).
-namespace lift_006DE3E0 {
-// @name GetIndirectUInt32At98
-// @summary Loads the pointer at self+0x14 and returns the uint32 stored at that object's +0x98 offset.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x98 uint32_t field_0x98
 
@@ -2487,7 +2149,6 @@ extern uint32_t __fastcall fn_0071C9A0(void* self) {
     void* inner = lift_field<void*>(self, 0xC);
     return lift_field<uint32_t>(inner, 0x19E8);
 }
-} // namespace lift_006DE3E0
 } // namespace lift_0071C9A0
 
 // [0x007110B0]
@@ -2504,9 +2165,6 @@ uint8_t __stdcall sub_007110B0(uint8_t ch) {
 namespace lift_0071F060 {
 // @name InitZeroAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).
-namespace lift_006F8AC0 {
-// @name InitZeroAndDelegate
-// @summary Zeroes the first dword of this and tail-calls fn_006B9960 on this + 4.
 // @field Unknown +0x00 uint32_t field_0x00
 
 extern void* ext_006D2160(void* ecx);
@@ -2515,7 +2173,6 @@ void* fn_0071F060(void* ecx) {
     *static_cast<uint32_t*>(ecx) = 10053548;
     return ext_006D2160(static_cast<uint8_t*>(ecx) + 8);
 }
-} // namespace lift_006F8AC0
 } // namespace lift_0071F060
 
 // [0x0071F100]
@@ -2575,32 +2232,24 @@ uint8_t __thiscall fn_0071C970(uint8_t* self) {
 namespace lift_0071C740 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C740(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x6B0];
 }
-} // namespace lift_0071C970
 } // namespace lift_0071C740
 
 // [0x0071C8D0] sub_0071C8D0 (16 bytes)
 namespace lift_0071C8D0 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C8D0(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x1B80];
 }
-} // namespace lift_0071C970
 } // namespace lift_0071C8D0
 
 // [0x007131C0] sub_007131C0 (22 bytes)
@@ -2620,180 +2269,108 @@ extern uint8_t __stdcall fn_007131C0(void* self) {
 namespace lift_00715660 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_00715660(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x10);
     return inner[0x310];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_00715660
 
 // [0x0071B910] sub_0071B910 (16 bytes)
 namespace lift_0071B910 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071B910(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x1168];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071B910
 
 // [0x0071C3A0] sub_0071C3A0 (16 bytes)
 namespace lift_0071C3A0 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C3A0(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x15A8];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C3A0
 
 // [0x0071C4E0] sub_0071C4E0 (16 bytes)
 namespace lift_0071C4E0 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C4E0(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x10E0];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C4E0
 
 // [0x0071C500] sub_0071C500 (16 bytes)
 namespace lift_0071C500 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C500(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0xEC0];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C500
 
 // [0x0071C530] sub_0071C530 (16 bytes)
 namespace lift_0071C530 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C530(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x970];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C530
 
 // [0x0071C560] sub_0071C560 (16 bytes)
 namespace lift_0071C560 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C560(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x7D8];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C560
 
 // [0x0071C5A0] sub_0071C5A0 (16 bytes)
 namespace lift_0071C5A0 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C5A0(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x9F8];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C5A0
 
 // [0x0071C5C0] sub_0071C5C0 (16 bytes)
 namespace lift_0071C5C0 {
 // @name getByteViaPtr0x0C_0x1960
 // @summary Auto-lifted identical-shape clone of 0x0071C8D0 (sub_0071C8D0).
-namespace lift_0071C8D0 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Auto-lifted identical-shape clone of 0x0071C970 (Unknown::getByteViaPtr0x0C_0x1960).
-namespace lift_0071C970 {
-// @name getByteViaPtr0x0C_0x1960
-// @summary Loads the pointer at self+0x0C and returns the byte at offset 0x1960 within the pointed-to object.
 // @field Unknown +0x0C void* field_0x0c
 // @field Unknown +0x1960 uint8_t field_0x1960
 uint8_t __thiscall fn_0071C5C0(uint8_t* self) {
     uint8_t* inner = *reinterpret_cast<uint8_t**>(self + 0x0C);
     return inner[0x1630];
 }
-} // namespace lift_0071C970
-} // namespace lift_0071C8D0
 } // namespace lift_0071C5C0
 
 // [0x007101E0] sub_007101E0 (11 bytes)

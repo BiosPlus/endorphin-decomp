@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/SeverEventTypes/Sever.cpp
+// Translated C++20 unit: src/translated/SeverEventTypes/Sever.cpp
 #include "lift_compat.h"
 
 // [0x004C78A0] SeverEventTypes::Sever::vfunc_0 (165 bytes)

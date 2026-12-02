@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/BatchModeDialog.cpp
+// Translated C++20 unit: src/translated/classes/BatchModeDialog.cpp
 #include "lift_compat.h"
 
 // [0x00407470] BatchModeDialog::vfunc_84 (337 bytes)

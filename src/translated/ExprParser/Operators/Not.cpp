@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Not.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Not.cpp
 #include "lift_compat.h"
+
 // Virtual dispatch helper: calls vtable slot `Slot` of `obj`, passing obj as the implicit this.
 template <typename R, std::size_t Slot, typename... A>
 inline R lift_vcall(void* obj, A... args) {

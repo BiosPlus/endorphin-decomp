@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/GreaterEqual.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/GreaterEqual.cpp
 #include "lift_compat.h"
 #include <bit>
 

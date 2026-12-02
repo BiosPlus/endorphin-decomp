@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/Method2Type.cpp
+// Translated C++20 unit: src/translated/templates/Method2Type.cpp
 #include "lift_compat.h"
 
 // [0x005B7F50]
@@ -87,7 +87,6 @@ void* fn_005C48E0(void* out, void* a1, DWORD a2, void* a3) {
 
 // [0x005C4890] ExprParser::Method2Type<NMData::CollisionModelDataBase, NM::Vector3 const &, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForceAtPostion(class NM::Vector3 const &, NM::Vector3 const &), 0}>::vfunc_49 (75 bytes)
 namespace lift_005C4890 {
-namespace lift_005C4890 {
 // Known callee 0x005C3070: ext_005C3070 (Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).)
 extern void ext_005C3070(void* self, uint32_t stackArg0, uint32_t stackArg1);
 // Known callee 0x00671F30: ext_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
@@ -140,17 +139,12 @@ void* fn_005C4890(void* out, void* a1, uint32_t a2, void* a3) {
     return out;
 }
 } // namespace lift_005C4890
-} // namespace lift_005C4890
 
 // [0x0066C060] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TS(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
 namespace lift_0066C060 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TS(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TS(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CD30(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -190,7 +184,6 @@ extern uint32_t fn_0066C060(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C060
 
 // [0x0066C100] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -198,10 +191,6 @@ namespace lift_0066C100 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CDC0(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -241,7 +230,6 @@ extern uint32_t fn_0066C100(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C100
 
 // [0x0066C150] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_SE(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -249,10 +237,6 @@ namespace lift_0066C150 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_SE(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_SE(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CE50(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -292,7 +276,6 @@ extern uint32_t fn_0066C150(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C150
 
 // [0x0066C1B0] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_E(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -300,10 +283,6 @@ namespace lift_0066C1B0 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_E(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_E(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CEE0(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -343,7 +322,6 @@ extern uint32_t fn_0066C1B0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C1B0
 
 // [0x0066C200] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -351,10 +329,6 @@ namespace lift_0066C200 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067C940(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -394,7 +368,6 @@ extern uint32_t fn_0066C200(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C200
 
 // [0x0066C250] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAnglesAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -402,10 +375,6 @@ namespace lift_0066C250 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAnglesAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAnglesAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CA30(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -445,7 +414,6 @@ extern uint32_t fn_0066C250(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C250
 
 // [0x0066C2B0] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -453,10 +421,6 @@ namespace lift_0066C2B0 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CB20(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -496,7 +460,6 @@ extern uint32_t fn_0066C2B0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C2B0
 
 // [0x0066C300] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49 (75 bytes)
@@ -504,10 +467,6 @@ namespace lift_0066C300 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_0067CC10(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -547,7 +506,6 @@ extern uint32_t fn_0066C300(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
 } // namespace lift_0066C300
 
 // [0x00692380]
@@ -799,7 +757,6 @@ void fn_0066D2B0(void* self) {
 
 // [0x0066D330]
 namespace lift_0066D330 {
-namespace lift_0066D330 {
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &NM::Vector3::cartesianAtoB_SE>::vfunc_40
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &NM::Vector3::cartesianAtoB_SE>
 // @summary Lazily constructs the function-local static type object at mem_00B59698 (guarded by mem_00B5969C) and stores its address at out+4.
@@ -833,7 +790,6 @@ extern void fn_0066D330(void* self, uint32_t outAddr)
     out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(staticObj));
 }
 
-} // namespace lift_0066D330
 } // namespace lift_0066D330
 
 // [0x005C6130]
@@ -968,14 +924,6 @@ namespace lift_005B7E80 {
 // @name ExprParser::Method2Type<NMData::MetaBodyData, NM::Vector3 const &, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForceAtPostion(class NM::Vector3 const &, NM::Vector3 const &), 0}>::vfunc_49
 // @class ExprParser::Method2Type<NMData::MetaBodyData, NM::Vector3 const &, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForceAtPostion(class NM::Vector3 const &, NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0066C2B0 (ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49).
-namespace lift_0066C2B0 {
-// @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49
-// @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
-// @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
-namespace lift_005B7E80 {
-// @name ExprParser::Method2Type::vfunc_49
-// @class ExprParser::Method2Type
-// @summary Calls virtual slot 5 twice on the object held by arg4 (first with 0, then with the first result), forwards the second result to the child at *arg2, zeroes the out buffer at arg2, and returns arg2.
 
 extern void ext_005B7260(void* self, uint32_t stackArg0);
 extern void ext_00671F30(uint32_t* out);
@@ -1015,8 +963,6 @@ extern uint32_t fn_005B7E80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 
     return a2;
 }
-} // namespace lift_005B7E80
-} // namespace lift_0066C2B0
 } // namespace lift_005B7E80
 
 // [0x0066DED0] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, float, &public: void __thiscall NM::Vector3::radArbitraryRotateE(class NM::Vector3 const &, float)>::vfunc_40 (122 bytes)

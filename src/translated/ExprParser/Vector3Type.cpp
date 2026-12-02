@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Vector3Type.cpp
+// Translated C++20 unit: src/translated/ExprParser/Vector3Type.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_0066C030(void* self, void* arg);
 extern "C" void ext_00672110(void* self, void* arg);
 
@@ -95,7 +96,6 @@ int fn_0066B620(void* self, void* a1, void* a2) {
 // @summary Replaces the float[3] at *a1 with the cross product of itself and the vector returned by a2->+0x04->vfunc_5(a2).
 // @field Unknown +0x04 void* field_0x04
 
-#include "lift_compat.h"
 
 void fn_0066D120(void* self, void** a1, void* a2) {
     (void)self;
@@ -119,7 +119,6 @@ void fn_0066D120(void* self, void** a1, void* a2) {
 // @class ExprParser::Vector3Type
 // @summary Returns the address of a function-local static zero-valued vector, constructing it (and registering its destructor) on first call.
 
-#include "lift_compat.h"
 
 extern uint8_t mem_00B59684; // function-local static init guard (bit 0)
 extern uint8_t mem_00B5967C; // function-local static vector object

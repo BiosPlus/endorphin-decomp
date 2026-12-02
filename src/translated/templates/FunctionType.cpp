@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/templates/FunctionType.cpp
+// Translated C++20 unit: src/translated/templates/FunctionType.cpp
 #include "lift_compat.h"
+
 // Lifted from 0x005B8660: RTTI type-guard vfunc (MSVC __RTDynamicCast wrapper).
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk to MSVCR80!__RTDynamicCast, cdecl, 5 args).
 extern "C" void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference);
@@ -199,13 +200,9 @@ namespace lift_0062E3E0 {
 // @name ExprParser::FunctionType<Sensors::CompoundSensorPlanes, float, NM::Vector3 const &, &public: float __thiscall Sensors::CompoundSensorPlanes::checkDistance(class NM::Vector3 const &)>::vfunc_48
 // @class ExprParser::FunctionType<Sensors::CompoundSensorPlanes, float, NM::Vector3 const &, &public: float __thiscall Sensors::CompoundSensorPlanes::checkDistance(class NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B8130 (FunctionType_MetaBodyData_getAreaToNormal_vfunc_48).
-namespace lift_005B8130 {
 extern float ext_0062E2D0(void* self, uint32_t value);
 extern void ext_00672080(void* self, float value);
 
-// @name FunctionType_MetaBodyData_getAreaToNormal_vfunc_48
-// @class ExprParser::FunctionType<NMData::MetaBodyData, float, NM::Vector3 const &, {public: float __thiscall NMData::MetaBodyData::getAreaToNormal(class NM::Vector3 const &), 0}>
-// @summary Evaluates the value argument through its owner's vtable slot 5, feeds the result to ext_005B71E0 to get a float, stores it via ext_00672080 on the target object, and returns the target object (eax).
 // @field UnknownArg +0x00 void* field_0x00
 // @field UnknownArg +0x04 void* field_0x04
 void* fn_0062E3E0(void* thisPtr, void* unusedArg, void* argRef, void* valueArg) {
@@ -230,7 +227,6 @@ void* fn_0062E3E0(void* thisPtr, void* unusedArg, void* argRef, void* valueArg) 
     // (fld/fstp pairs), so the declared float return is not produced here.
     return obj;
 }
-} // namespace lift_005B8130
 } // namespace lift_0062E3E0
 
 // [0x005C5EE0] ExprParser::FunctionType<NMData::CollisionModelDataBase, float, NM::Vector3 const &, {public: float __thiscall NMData::CollisionModelDataBase::getAreaToNormal(class NM::Vector3 const &), 0}>::vfunc_48 (69 bytes)
@@ -290,13 +286,9 @@ namespace lift_0068C190 {
 // @name ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randDblExcN(float), 0}>::vfunc_48
 // @class ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randDblExcN(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0068C1E0 (ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randExcN(float), 0}>::vfunc_48).
-namespace lift_0068C1E0 {
 float __thiscall ext_0068BF00(uint32_t self, float val);
 void __thiscall ext_00672080(uint32_t self, float val);
 
-// @name ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randExcN(float), 0}>::vfunc_48
-// @class ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randExcN(float), 0}>
-// @summary Evaluates an argument expression, invokes Randomizer::randExcN(float), and stores the float result into the output value.
 // @field ExprParser::ValuePtrType +0x4 uint32_t field_0x4
 uint32_t __thiscall fn_0068C190(uint32_t self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     (void)self;
@@ -309,7 +301,6 @@ uint32_t __thiscall fn_0068C190(uint32_t self, uint32_t arg1, uint32_t arg2, uin
     ext_00672080(arg1, result);
     return arg1;
 }
-} // namespace lift_0068C1E0
 } // namespace lift_0068C190
 
 // [0x0068C230] ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randN(float), 0}>::vfunc_48 (80 bytes)
@@ -317,13 +308,9 @@ namespace lift_0068C230 {
 // @name ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randN(float), 0}>::vfunc_48
 // @class ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randN(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0068C1E0 (ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randExcN(float), 0}>::vfunc_48).
-namespace lift_0068C1E0 {
 float __thiscall ext_0068BE40(uint32_t self, float val);
 void __thiscall ext_00672080(uint32_t self, float val);
 
-// @name ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randExcN(float), 0}>::vfunc_48
-// @class ExprParser::FunctionType<Randomizer, float, float, {public: float __thiscall Randomizer::randExcN(float), 0}>
-// @summary Evaluates an argument expression, invokes Randomizer::randExcN(float), and stores the float result into the output value.
 // @field ExprParser::ValuePtrType +0x4 uint32_t field_0x4
 uint32_t __thiscall fn_0068C230(uint32_t self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     (void)self;
@@ -336,7 +323,6 @@ uint32_t __thiscall fn_0068C230(uint32_t self, uint32_t arg1, uint32_t arg2, uin
     ext_00672080(arg1, result);
     return arg1;
 }
-} // namespace lift_0068C1E0
 } // namespace lift_0068C230
 
 // [0x0068BF40] ExprParser::FunctionType<Randomizer, int, int, {public: int __thiscall Randomizer::randIntExcN(int), 0}>::vfunc_48 (58 bytes)

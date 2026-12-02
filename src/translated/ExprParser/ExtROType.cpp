@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/ExtROType.cpp
+// Translated C++20 unit: src/translated/ExprParser/ExtROType.cpp
 #include "lift_compat.h"
+
 // Forwards its single argument (this) to ext_00672000; no fields accessed here.
 extern "C" void ext_00672000(void* self);
 // Virtual-call forwarder: reads the wrapped object pointer at +0x04, replaces the
@@ -155,7 +156,6 @@ uint32_t fn_0066B9E0(void* self) {
 // @summary Calls ext_0066BA00 on the object, then invokes vtable slot 47 (+0xBC) of the inner object at +0x4 with the object as argument.
 // @field ExprParser::ExtROType +0x04 void* field_0x04
 
-#include "lift_compat.h"
 
 void __cdecl ext_0066BA00(void* arg);
 

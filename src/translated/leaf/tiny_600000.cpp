@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_600000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_600000.cpp
 #include "lift_compat.h"
+
 // Lifted WIP: lifted/wip/fn_006036B0.cpp -> lifted/leaf/tiny_600000.cpp
 extern "C" int mem_0096F81C;
 extern "C" void __fastcall ext_0065F440(void* self);
@@ -125,9 +126,6 @@ void* fn_00602F00(void* self) {
 namespace lift_00602F20 {
 // @name GetSubobject14ViaVirtual28
 // @summary Auto-lifted identical-shape clone of 0x00602F00 (UnknownClass::GetSubobject14ViaVirtual28).
-namespace lift_00602F00 {
-// @name GetSubobject14ViaVirtual28
-// @summary Calls the vtable slot at +0x28 of the object pointed to by this+0x04, passing the address this+0x14 as its single argument (callee pops), then returns this+0x14; thiscall.
 // @field UnknownClass +0x04 void* field_0x04
 void* fn_00602F20(void* self) {
     void* subobject = static_cast<uint8_t*>(self) + 0x20;
@@ -138,7 +136,6 @@ void* fn_00602F20(void* self) {
     fn(obj, subobject);
     return subobject;
 }
-} // namespace lift_00602F00
 } // namespace lift_00602F20
 
 // [0x0060BCD0]

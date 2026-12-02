@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/keaFunctions_Vanilla.cpp
+// Translated C++20 unit: src/translated/classes/keaFunctions_Vanilla.cpp
 #include "lift_compat.h"
 
 // [0x007F1AA0]

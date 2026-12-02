@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/EventViewIndicator.cpp
+// Translated C++20 unit: src/translated/classes/EventViewIndicator.cpp
 #include "lift_compat.h"
 
 // [0x00416950]

@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/templates/auto_tiny.cpp
+// Translated C++20 unit: src/translated/templates/auto_tiny.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_0065C660(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" void __fastcall ext_004B5030(void* self);

@@ -1,6 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/NMCIO.cpp
+// Translated C++20 unit: src/translated/classes/NMCIO.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <string>
+
 extern "C" int mem_00B37F40;
 extern const std::string mem_00B3B084;
 extern const std::string mem_00B3B1D4;
@@ -10,7 +12,6 @@ static inline void* vtbl_slot(void* obj, size_t index) {
     return vtbl[index];
 }
 extern "C" void ext_006619D0(void* self, void* arg);
-#include <cstdint>
 
 // [0x0056D920] NMCIO::vfunc_13 (61 bytes)
 namespace lift_0056D920 {
@@ -59,7 +60,6 @@ extern int mem_00B37F40;
 extern char mem_00B3B084[];
 extern char mem_00B3B1D4[];
 
-namespace lift_0056D860 {
 using StrCopyCtorFn = void(__thiscall*)(void* self, const void* src);
 using StrDtorFn     = void(__thiscall*)(void* self);
 using Slot7Fn       = void(__thiscall*)(void* self, void* arg);
@@ -104,5 +104,4 @@ void __thiscall fn_0056D860(void* self, void* arg) {
     strDtor(strB);
     strDtor(strA);
 }
-} // namespace lift_0056D860
 } // namespace lift_0056D860

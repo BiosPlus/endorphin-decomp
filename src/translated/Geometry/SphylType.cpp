@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/Geometry/SphylType.cpp
+// Translated C++20 unit: src/translated/Geometry/SphylType.cpp
 #include "lift_compat.h"
-extern "C" uint32_t __thiscall ext_006484A0(uint32_t self, uint32_t arg);
 #include <cmath>
+
+extern "C" uint32_t __thiscall ext_006484A0(uint32_t self, uint32_t arg);
 extern "C" float __thiscall ext_005B11E0(void* self, int index);
 extern "C" const double mem_009576E8;
 

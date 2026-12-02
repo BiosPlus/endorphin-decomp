@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/HandleGraphic.cpp
+// Translated C++20 unit: src/translated/classes/HandleGraphic.cpp
 #include "lift_compat.h"
 
 // [0x005528D0] HandleGraphic::vfunc_1 (16 bytes)

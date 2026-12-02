@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/DriveFrame.cpp
+// Translated C++20 unit: src/translated/NMData/DriveFrame.cpp
 #include "lift_compat.h"
+
 // Callee: sub_006125B0 (147 bytes). Its return value is used as an array base pointer (eax).
 extern "C" float* ext_006125B0();
 // @name NMData::DriveFrame::vfunc_67

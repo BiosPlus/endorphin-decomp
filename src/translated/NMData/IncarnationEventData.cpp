@@ -1,12 +1,11 @@
-// Lifted C++ translation unit: lifted/NMData/IncarnationEventData.cpp
+// Translated C++20 unit: src/translated/NMData/IncarnationEventData.cpp
 #include "lift_compat.h"
+#include <new>
 #include <string>
+
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9EFB8;
-#include <new>
-extern "C" void __thiscall ext_004C2070(void* self, void* a, void* b);
 
-extern "C" void __thiscall ext_004C2070(void* self, void* a, void* b);
 // @name NMData::IncarnationEventData::vfunc_59
 // @class NMData::IncarnationEventData
 // @summary Auto-lifted identical-shape clone of 0x004DDED0 (NMData::AnimationEventData::vfunc_59).
@@ -24,24 +23,12 @@ extern "C" void ext_004CE8D0(void* self);
 // cdecl, single pointer argument (pushed as edi, then add esp,4).
 extern "C" void ext_006A5C5C(void* p);
 
-extern "C" void ext_004CE8D0(void* self);
-// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764).
-// cdecl, single pointer argument (pushed as edi, then add esp,4).
-extern "C" void ext_006A5C5C(void* p);
-void* __thiscall fn_004CE830(void* self, void* a, void* b) {
-    ext_004C2070(self, a, b);
-    return a;
-}
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Used here as operator new(size_t): called cdecl with the allocation size (0x190).
 extern "C" void* ext_006A5C62(size_t size);
 // Callee 0x004CFB10: constructor-style initializer, thiscall (this in ECX), one stack arg.
 extern "C" void* ext_004CFB10(void* self, void* owner);
 
-// Used here as operator new(size_t): called cdecl with the allocation size (0x190).
-extern "C" void* ext_006A5C62(size_t size);
-// Callee 0x004CFB10: constructor-style initializer, thiscall (this in ECX), one stack arg.
-extern "C" void* ext_004CFB10(void* self, void* owner);
 // @field NMData::IncarnationEventData +0x184 void* field_0x184
 void fn_004CFCA0(void* self) {
     void* obj = lift_field<void*>(self, 0x184);

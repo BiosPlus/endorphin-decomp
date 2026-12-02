@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropInPlaceFontButton.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropInPlaceFontButton.cpp
 #include "lift_compat.h"
 
 // [0x006B60E0]

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCCategoryWithButtonsItem.cpp
+// Translated C++20 unit: src/translated/classes/GWCCategoryWithButtonsItem.cpp
 #include "lift_compat.h"
 
 // [0x006B3980] GWCCategoryWithButtonsItem::vfunc_13 (271 bytes)

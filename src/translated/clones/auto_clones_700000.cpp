@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_700000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_700000.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <cstring>
@@ -7,29 +7,22 @@
 namespace lift_00704BE0 {
 // @name initWithDefaultsAndRegisterAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-namespace lift_007AE0F0 {
 extern void ext_00704BF0(void);
 extern void ext_00704C10(void);
 
-// @name initWithDefaultsAndRegisterAtExit
-// @summary Calls ext_007AE100 and tail-calls ext_007AE110.
 void fn_00704BE0(void) {
     ext_00704BF0();
     ext_00704C10();
 }
-} // namespace lift_007AE0F0
 } // namespace lift_00704BE0
 
 // [0x00702F60] sub_00702F60 (35 bytes)
 namespace lift_00702F60 {
 // @name CallArgWithSubObjectAddr0x10
 // @summary Auto-lifted identical-shape clone of 0x0071B020 (Unknown::CallArgWithSubObjectAddr0x10).
-namespace lift_0071B020 {
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
 extern void* ext_006B9D20(void* self, uint32_t arg1);
 
-// @name CallArgWithSubObjectAddr0x10
-// @summary Calls 0x006D2390 with arg as this and (self + 0x10) as its stack argument, then returns arg.
 // @field Unknown +0x10 BYTE field_0x10
 void* fn_00702F60(void* self, void* arg) {
     const uint32_t sub_addr =
@@ -37,7 +30,6 @@ void* fn_00702F60(void* self, void* arg) {
     ext_006B9D20(arg, sub_addr);
     return arg;
 }
-} // namespace lift_0071B020
 } // namespace lift_00702F60
 
 // [0x00701100]
@@ -215,7 +207,6 @@ void fn_0070F810(void* self) {
 namespace lift_0070C970 {
 // @name CopyHugeValueToGlobals
 // @summary Auto-lifted identical-shape clone of 0x007747F0 (CopyHugeValueToGlobals_007747F0).
-namespace lift_007747F0 {
 extern uint32_t mem_00925284;
 extern uint32_t mem_00B5ED78;
 extern uint32_t mem_00B5ED7C;
@@ -226,8 +217,6 @@ extern uint32_t mem_00B5ED8C;
 extern uint32_t mem_00B5ED90;
 extern uint32_t mem_00B5ED94;
 
-// @name CopyHugeValueToGlobals
-// @summary Copies the 8-byte value pointed to by the _HUGE pointer into four consecutive 8-byte globals (0xB605E0..0xB605FC).
 void fn_0070C970() {
     // mem_00925284 holds the address of the MSVCR _HUGE double.
     const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
@@ -242,14 +231,12 @@ void fn_0070C970() {
     mem_00B5ED90 = src[0];
     mem_00B5ED94 = src[1];
 }
-} // namespace lift_007747F0
 } // namespace lift_0070C970
 
 // [0x0070F780] sub_0070F780 (57 bytes)
 namespace lift_0070F780 {
 // @name copyHugeConstantToGlobals
 // @summary Auto-lifted identical-shape clone of 0x0072D210 (copyHugeConstantToGlobals_0072D210).
-namespace lift_0072D210 {
 extern uint32_t mem_00925284;
 extern uint32_t mem_00B5EEE0;
 extern uint32_t mem_00B5EEE4;
@@ -274,8 +261,6 @@ extern uint32_t mem_00B602F4;
 extern uint32_t mem_00B602F8;
 extern uint32_t mem_00B602FC;
 
-// @name copyHugeConstantToGlobals
-// @summary Reads the 8-byte value at the pointer stored in mem_00925284 (_HUGE) and copies it into three 8-byte globals at 0x00B602B0, 0x00B602B8 and 0x00B602C0.
 void __cdecl fn_0070F780(void)
 {
     const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
@@ -305,7 +290,6 @@ void __cdecl fn_0070F780(void)
     (void)&mem_00B602F8;
     (void)&mem_00B602FC;
 }
-} // namespace lift_0072D210
 } // namespace lift_0070F780
 
 // [0x00703D90] sub_00703D90 (278 bytes)

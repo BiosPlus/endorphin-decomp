@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/keaFunctions_SSE.cpp
+// Translated C++20 unit: src/translated/classes/keaFunctions_SSE.cpp
 #include "lift_compat.h"
 #include <xmmintrin.h>
 

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/DesiredPoseData.cpp
+// Translated C++20 unit: src/translated/NMData/DesiredPoseData.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>

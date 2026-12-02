@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/Constraint.cpp
+// Translated C++20 unit: src/translated/NMData/Constraint.cpp
 #include "lift_compat.h"
+
 // Lazily-initialised static triple (x, y, z) plus a one-shot init flag word.
 extern "C" uint32_t mem_00AE5598;  // init flag; bit 0 = "defaults initialised"
 extern "C" float    mem_00AE558C;  // default component 0

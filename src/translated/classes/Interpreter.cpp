@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Interpreter.cpp
+// Translated C++20 unit: src/translated/classes/Interpreter.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>

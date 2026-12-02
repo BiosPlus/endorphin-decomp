@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_550000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_550000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" int mem_00957534;
 extern "C" uintptr_t mem_00924FDC;
 extern "C" void __fastcall ext_004026E0(void* self);
@@ -9,16 +12,13 @@ extern "C" int mem_0095841C;
 extern "C" void __fastcall ext_0065C660(void* self);
 
 extern "C" void __fastcall ext_0065C660(void* self);
-// @name sub_00552850
+// @name HandleGraphic::initVtable
 // @summary Stores address of mem_00957534 into field at offset +0x0.
 extern "C" void __fastcall fn_00552850(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00957534;
 }
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_00553750
+// @name HandleGraphic::initVtable
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_00553750(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -198,9 +198,6 @@ void fn_00553A10(void* self, DWORD index, float value) {
 namespace lift_0055E8C0 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_0055E8C0(void* arg) {
@@ -212,7 +209,6 @@ void* fn_0055E8C0(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_0055E8C0
 
 // [0x00553E80]
@@ -261,9 +257,6 @@ void fn_00554510(const void* self, float* out) {
 namespace lift_00553E60 {
 // @name ElementCountFromRange
 // @summary Auto-lifted identical-shape clone of 0x00404D50 (ElementCountFromRange).
-namespace lift_00404D50 {
-// @name ElementCountFromRange
-// @summary Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
 int32_t fn_00553E60(void* self) {
@@ -283,7 +276,6 @@ int32_t fn_00553E60(void* self) {
     const int32_t sign = static_cast<int32_t>(static_cast<uint32_t>(shifted) >> 31);
     return shifted + sign;
 }
-} // namespace lift_00404D50
 } // namespace lift_00553E60
 
 // [0x00553F70] sub_00553F70 (31 bytes)

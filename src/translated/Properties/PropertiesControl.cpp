@@ -1,8 +1,7 @@
-// Lifted C++ translation unit: lifted/Properties/PropertiesControl.cpp
+// Translated C++20 unit: src/translated/Properties/PropertiesControl.cpp
 #include "lift_compat.h"
 
 // [0x0041D010]
-namespace lift_0041D010 {
 namespace lift_0041D010 {
 
 // Known callee 0x006AC160: GWCPropertiesCtrl::vfunc_79 (lifted as fn_006AC160).
@@ -20,7 +19,6 @@ void fn_0041D010(void* self, uint32_t arg0, uint32_t arg1) {
     ext_0041CA90(delegate, arg0, arg1);
 }
 
-} // namespace lift_0041D010
 } // namespace lift_0041D010
 
 // [0x0041DAA0]

@@ -1,6 +1,9 @@
-// Lifted C++ translation unit: lifted/NMData/AxisDefineSensorData.cpp
+// Translated C++20 unit: src/translated/NMData/AxisDefineSensorData.cpp
 #include "lift_compat.h"
+#include <cstdint>
 #include <cstring>
+#include <string>
+
 extern "C" const DWORD* ext_00480920();
 // sub_00661650: thiscall with no stack args.
 extern "C" void ext_00661650(void* self);
@@ -16,8 +19,6 @@ void fn_0060F0B0(void* dst) {
     std::memcpy(dst, src, 16 * sizeof(DWORD));
 }
 extern "C" void ext_0062CC10(void* arg, void* tm);
-#include <string>
-#include <cstdint>
 
 // [0x0058F6B0] NMData::AxisDefineSensorData::vfunc_14 (54 bytes)
 // @name NMData::AxisDefineSensorData::vfunc_14
@@ -112,10 +113,10 @@ void __fastcall fn_0060F420(void* this_ptr, void* /*edx*/, void* /*arg1*/, void*
     const void* field_154 = self + 0x154;
     auto op_ne = reinterpret_cast<OpNotEqualFn>(mem_00924FC8);
 
-    if (op_ne(field_154, reinterpret_cast<const char*>(0x0096F57C)) &&
-        op_ne(field_154, reinterpret_cast<const char*>(0x0096F568)) &&
-        op_ne(field_154, reinterpret_cast<const char*>(0x0096F554)) &&
-        op_ne(field_154, reinterpret_cast<const char*>(0x0096F540))) {
+    if (op_ne(field_154, "TreeCentreOfMass") &&
+        op_ne(field_154, "TreeCentreOfMassX") &&
+        op_ne(field_154, "TreeCentreOfMassY") &&
+        op_ne(field_154, "TreeCentreOfMassZ")) {
         return;
     }
 

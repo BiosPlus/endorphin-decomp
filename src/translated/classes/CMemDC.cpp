@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CMemDC.cpp
+// Translated C++20 unit: src/translated/classes/CMemDC.cpp
 #include "lift_compat.h"
 
 // [0x0041B740] CMemDC::vfunc_27 (68 bytes)

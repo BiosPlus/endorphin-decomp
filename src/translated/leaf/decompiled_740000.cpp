@@ -1,20 +1,20 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_740000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_740000.cpp
 #include "lift_compat.h"
-#include <cstring>
+#include <bit>
+#include <climits>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
 #include <cstdlib>
-#include <cstdint>
+#include <cstring>
 
-#include <cstdint>
 namespace lift_0074F820 {
-// @name sub_0074F820
+// @name ForwardIndexedElementToCallee
 // @summary Auto-lifted identical-shape clone of 0x006D2AA0 (ForwardIndexedElementToCallee).
-namespace lift_006D2AA0 {
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
 extern void* __thiscall ext_0077FAC0(void* self, uint32_t arg1);
 
-// @name ForwardIndexedElementToCallee
 // @class Unknown
-// @summary Computes the address of element `index` (32-byte stride) in the table at self+0x10, forwards it to ext_006D2390 on obj, and returns obj.
 // @field Unknown +0x10 uint32_t field_0x10
 void* __thiscall fn_0074F820(void* self, void* obj, uint32_t index) {
     const uint32_t table = *reinterpret_cast<const uint32_t*>(static_cast<const char*>(self) + 0x10);
@@ -23,12 +23,7 @@ void* __thiscall fn_0074F820(void* self, void* obj, uint32_t index) {
     ext_0077FAC0(obj, element);
     return obj;
 }
-} // namespace lift_006D2AA0
 } // namespace lift_0074F820
-#include <cstdio>
-#include <bit>
-#include <cmath>
-#include <climits>
 
 // [0x0074F650] sub_0074F650 (48 bytes)
 namespace lift_0074F650 {
@@ -649,7 +644,6 @@ uint8_t fn_0074A300(void* self, void* owner, uint32_t n, void* recs, const float
 namespace lift_0074A670 {
 // @name ProcessRecordsAndDispatch
 // @summary Auto-lifted identical-shape clone of 0x0074A300 (Unknown::ProcessRecordsAndDispatch).
-namespace lift_0074A300 {
 // Helpers: the original code is 32-bit; addresses are carried as uint32_t and
 // converted to real pointers only at the point of dereference.
 static inline uint32_t addr_of(const void* p) {
@@ -699,8 +693,6 @@ extern void ext_007AB450(void* self, uint32_t a1, uint32_t a2);
 // Known callee 0x007AB740: sub_007AB740 (32B)
 extern void ext_007AB740(void* self, double a1);
 
-// @name ProcessRecordsAndDispatch
-// @summary Walks a 28-byte record array (key, flags, three floats) with a float scale array, feeds each record through the entry/field setters, then conditionally sends a default or scaled value and always returns true.
 // @field Unknown +0xae uint8_t field_0xae
 // @field Unknown +0xb2 uint8_t field_0xb2
 
@@ -789,7 +781,6 @@ uint8_t fn_0074A670(void* self, void* owner, uint32_t n, void* recs, const float
     ext_006D80A0(tmp);
     return 1;
 }
-} // namespace lift_0074A300
 } // namespace lift_0074A670
 
 // [0x0074B950] sub_0074B950 (94 bytes)
@@ -822,7 +813,6 @@ __stdcall void* fn_0074B950(void* unused_arg) {
 namespace lift_0074F9F0 {
 // @name InitIfThreadObjectAvailable
 // @summary Auto-lifted identical-shape clone of 0x0074B950 (InitIfThreadObjectAvailable_0074B950).
-namespace lift_0074B950 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one argument (0x7D4); the asm uses the returned eax as a pointer.
 extern void* ext_006A5C62(uint32_t arg);
@@ -830,8 +820,6 @@ extern void* ext_006A5C62(uint32_t arg);
 // Called with self passed in ecx in the asm; lifted here as a plain pointer argument.
 extern void ext_007AC1C0(void* self);
 
-// @name InitIfThreadObjectAvailable
-// @summary Fetches a 0x7D4-keyed object via MFC80 ord_762; if non-null, runs ObjectInitWithVtable on it. Returns 0 when the object is null.
 // (No struct fields are accessed directly by this function; self is an unused stdcall argument.)
 // The fs:[0] SEH frame push/pop in the asm is not reproduced; it only guards the calls.
 // Return value: the asm leaves eax as whatever the callee chain left behind on the non-null path.
@@ -845,7 +833,6 @@ __stdcall void* fn_0074F9F0(void* unused_arg) {
     ext_007AC1C0(obj);
     return obj;
 }
-} // namespace lift_0074B950
 } // namespace lift_0074F9F0
 
 // [0x00743480] sub_00743480 (288 bytes)
@@ -871,12 +858,9 @@ int fn_00743480(const char* arg) {
 // [0x00743630] sub_00743630 (288 bytes)
 namespace lift_00743630 {
 // @name mapStringToIndex
-// @summary Auto-lifted identical-shape clone of 0x00743480 (fn_00743480).
-namespace lift_00743480 {
-// @name mapStringToIndex
-// @summary Compares the string argument against four constant strings (0xaadfe0, 0xaae0d4, 0xaadfd4, 0xaadfcc) in order and returns 1, 2, 3 for the first three matches; the fourth yields 4 on match, else 0.
+// @summary Auto-lifted identical-shape clone of 0x00743480 (fn_00743630).
 // (Function has no member context and accesses no struct fields; only the argument string and constant data are read.)
-int fn_00743480(const char* arg) {
+int fn_00743630(const char* arg) {
     // Data tables at fixed image addresses; read as NUL-terminated strings.
     static const char* const kStr1 = reinterpret_cast<const char*>(uintptr_t{0xAAE5D4});
     static const char* const kStr2 = reinterpret_cast<const char*>(uintptr_t{0xAABB60});
@@ -889,7 +873,6 @@ int fn_00743480(const char* arg) {
     if (std::strcmp(arg, kStr4) == 0) return 4;
     return 0;
 }
-} // namespace lift_00743480
 } // namespace lift_00743630
 
 // [0x00743C80] sub_00743C80 (38 bytes)
@@ -946,13 +929,10 @@ extern unsigned char __fastcall fn_00747F00(void* self, void* edx, void* arg) {
 namespace lift_00747FD0 {
 // @name processEntries
 // @summary Auto-lifted identical-shape clone of 0x00747F00 (Unknown::processEntries).
-namespace lift_00747F00 {
 extern void* __fastcall ext_006BC370(void* self);
 extern void __fastcall ext_006C27E0(void* self, void* edx, void* arg);
 extern unsigned char __fastcall ext_00747FA0(void* self, void* edx, void* item, const char** pName);
 
-// @name processEntries
-// @summary Iterates entries, resolving a target object and calling sub_006C27E0 for each entry not handled by sub_00747FA0.
 // @field Unknown +0xB5 uint8_t flag_b5
 // @field Unknown +0x110 uint32_t count
 // @field Unknown +0x124 char** names
@@ -980,7 +960,6 @@ extern unsigned char __fastcall fn_00747FD0(void* self, void* edx, void* arg) {
     }
     return 1;
 }
-} // namespace lift_00747F00
 } // namespace lift_00747FD0
 
 // [0x0074AE40] sub_0074AE40 (175 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VMCSEngine.cpp
+// Translated C++20 unit: src/translated/classes/VMCSEngine.cpp
 #include "lift_compat.h"
 
 // [0x00468690] VMCSEngine::vfunc_1 (16 bytes)

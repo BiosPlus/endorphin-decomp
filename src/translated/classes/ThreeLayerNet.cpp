@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/ThreeLayerNet.cpp
+// Translated C++20 unit: src/translated/classes/ThreeLayerNet.cpp
 #include "lift_compat.h"
 #include <cmath>
 #include <cstdint>
 
-#include <cstdint>
 namespace lift_00522160 {
 // @name ThreeLayerNet::vfunc_25
 // @class ThreeLayerNet

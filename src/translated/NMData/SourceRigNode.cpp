@@ -1,7 +1,7 @@
-// Lifted C++ translation unit: lifted/NMData/SourceRigNode.cpp
+// Translated C++20 unit: src/translated/NMData/SourceRigNode.cpp
 #include "lift_compat.h"
-#include <string>
 #include <cstdint>
+#include <string>
 
 // [0x005ABF30]
 namespace lift_005ABF30 {
@@ -49,7 +49,6 @@ extern int mem_00924FE4;
 // Import slot 0x00924FF4 holds MSVCP80 std::basic_string<char>::~basic_string(); read via its address below.
 extern int mem_00924FF4;
 
-namespace lift_005AAAB0 {
 // @name NMData::SourceRigNode::vfunc_59
 // @class NMData::SourceRigNode
 // @summary Builds a temporary std::string from a fixed .rdata literal and copy-assigns it into the target object via AssignStringAndSetFlag; self is read from the first stack argument.
@@ -71,5 +70,4 @@ void __stdcall fn_005AAAB0(void* self) {
     const auto str_dtor = *reinterpret_cast<StrDtorFn*>(static_cast<uintptr_t>(0x00924FF4));
     str_dtor(tmp);
 }
-} // namespace lift_005AAAB0
 } // namespace lift_005AAAB0

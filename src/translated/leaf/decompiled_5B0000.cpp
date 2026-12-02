@@ -1,39 +1,25 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_5B0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_5B0000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <fstream>
+#include <iostream>
+#include <istream>
+#include <memory>
 #include <new>
-#include <string>
-#include <cmath>
-#include <cstdlib>
-#include <cstring>
-#include <cstddef>
+#include <sstream>
 #include <stdexcept>
-#include <utility>
-#include <istream>
-#include <bit>
-#include <exception>
-#include <iostream>
 #include <streambuf>
-#include <cstdio>
-#include <memory>
-
 #include <string>
-#include <cmath>
-#include <cstdlib>
-#include <cstring>
-#include <cstddef>
-#include <stdexcept>
 #include <utility>
-#include <istream>
-#include <bit>
-#include <exception>
-#include <iostream>
-#include <streambuf>
-#include <cstdio>
-#include <memory>
-#include <cstdarg>
 
-#include <cstdarg>
 namespace lift_005B67C0 {
 void __thiscall ext_00647F50(void* self, float value);
 
@@ -50,19 +36,14 @@ void __thiscall fn_005B67C0(uint8_t* self, float value) {
     ext_00647F50(target, value);
 }
 } // namespace lift_005B67C0
-#include <sstream>
-#include <fstream>
 
 // [0x005B7000] sub_005B7000 (32 bytes)
 namespace lift_005B7000 {
 // @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>::ForwardFloatToNestedAc
 // @summary Auto-lifted identical-shape clone of 0x005B67C0 (ForwardFloatToNestedAc).
-namespace lift_005B67C0 {
 void __thiscall ext_00648180(void* self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>::ForwardFloatToNestedAc
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getAngularVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setAngularVelocityDamping(float), 0}>
-// @summary If self+0x158 is non-null, forwards the float argument to the object at (self+0x158)->+0xAC via 0x00647F50.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0xAC void* field_0xAC
 void __thiscall fn_005B7000(uint8_t* self, float value) {
@@ -73,19 +54,15 @@ void __thiscall fn_005B7000(uint8_t* self, float value) {
     uint8_t* target = *reinterpret_cast<uint8_t**>(sub + 0xAC);
     ext_00648180(target, value);
 }
-} // namespace lift_005B67C0
 } // namespace lift_005B7000
 
 // [0x005B7020] sub_005B7020 (32 bytes)
 namespace lift_005B7020 {
 // @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>::ForwardFloatToNestedAc
 // @summary Auto-lifted identical-shape clone of 0x005B67C0 (ForwardFloatToNestedAc).
-namespace lift_005B67C0 {
 void __thiscall ext_006481A0(void* self, float value);
 
-// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>::ForwardFloatToNestedAc
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, float, {public: float __thiscall NMData::MetaBodyData::getLinearVelocityDamping(void) const, 0}, float, {public: void __thiscall NMData::MetaBodyData::setLinearVelocityDamping(float), 0}>
-// @summary If self+0x158 is non-null, forwards the float argument to the object at (self+0x158)->+0xAC via 0x00647F50.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0xAC void* field_0xAC
 void __thiscall fn_005B7020(uint8_t* self, float value) {
@@ -96,7 +73,6 @@ void __thiscall fn_005B7020(uint8_t* self, float value) {
     uint8_t* target = *reinterpret_cast<uint8_t**>(sub + 0xAC);
     ext_006481A0(target, value);
 }
-} // namespace lift_005B67C0
 } // namespace lift_005B7020
 
 // [0x005B6BC0] sub_005B6BC0 (33 bytes)
@@ -299,7 +275,6 @@ float fn_005B68F0(void* self) {
 
 // [0x005B1B90]
 namespace lift_005B1B90 {
-namespace lift_005B1B90 {
 // @name ForwardQuadToSubobjectOrZero
 // @summary For index < 3, copies four floats from +0x10..+0x1C into a local array and forwards (index, array) to vtable slot 9 of the subobject at +0x0C; otherwise returns 0.0f.
 // @field Unknown +0x0C void* field_0x0C
@@ -328,7 +303,6 @@ float fn_005B1B90(void* self, int32_t index) {
     auto slot9 = reinterpret_cast<Slot9Fn>(vtable[9]);
     return slot9(child, index, values);
 }
-} // namespace lift_005B1B90
 } // namespace lift_005B1B90
 
 // [0x005B51E0]
@@ -752,7 +726,6 @@ void fn_005B4130(void* out, uint32_t value) {
 
 // [0x005B8420]
 namespace lift_005B8420 {
-namespace lift_005B8420 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
 extern DWORD ext_0067A670(void* self, DWORD value);
 extern DWORD mem_00B43CD8; // init guard flags (bit 0 = initialized)
@@ -771,7 +744,6 @@ void* fn_005B8420() {
     }
     return &mem_00B43CD4;
 }
-} // namespace lift_005B8420
 } // namespace lift_005B8420
 
 // [0x005B8480] sub_005B8480 (87 bytes)
@@ -932,16 +904,13 @@ void* fn_005B6A10(void* self) {
 namespace lift_005B6AF0 {
 // @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, 0>::applyIdentityAndGetSubobject
 // @summary Auto-lifted identical-shape clone of 0x005B6A80 (Unknown::applyIdentityAndGetSubobject).
-namespace lift_005B6A80 {
 // Known callee 0x00647F20: sub_00647F20 (Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_0065A980.)
 // Takes the subobject at [child+0xAC] in the thiscall register and a pointer to a 3x3 float matrix on the stack.
 extern void ext_00647F20(void* self, float* matrix);
 // Known callee 0x00694880: sub_00694880 (51B). Matrix pointer in the thiscall register, destination on the stack.
 extern void ext_00694D80(float* matrix, void* dst);
 
-// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, 0>::applyIdentityAndGetSubobject
 // @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, 0>
-// @summary If the pointer at +0x158 is set, forwards an identity 3x3 float matrix through the child at +0xAC and ext_00694880; always returns the address of the subobject at +0x1A0.
 // @field Unknown +0x158 void* field_0x158
 // @field Unknown +0x1A0 uint8_t field_0x1A0 (subobject; only its address is taken)
 void* fn_005B6AF0(void* self) {
@@ -967,7 +936,6 @@ void* fn_005B6AF0(void* self) {
 
     return subobject;
 }
-} // namespace lift_005B6A80
 } // namespace lift_005B6AF0
 
 // [0x005B0E60]
@@ -1317,13 +1285,7 @@ void fn_005BEDD0(void* self, uint32_t arg) {
 namespace lift_005BEE60 {
 // @name Registrar::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x005A2540 (sub_005A2540).
-namespace lift_005A2540 {
-// @name Registrar::validateStateAndDelegate
-// @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name Registrar::validateStateAndDelegate
 // @class Registrar
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -1369,18 +1331,13 @@ extern void* fn_005BEE60(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
-} // namespace lift_005A2540
 } // namespace lift_005BEE60
 
 // [0x005BEF60] sub_005BEF60 (247 bytes)
 namespace lift_005BEF60 {
 // @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
-namespace lift_00541630 {
-// @name TreeMap::eraseAndDeleteByKey
 // @class TreeMap
-// @summary Finds a key in a std::map<std::string, T*>, throws if missing, otherwise deletes the mapped pointer and erases the entry.
 // @field TreeMap +0x04 void* head
 // @field TreeNode +0x28 void* value
 
@@ -1444,20 +1401,13 @@ void __thiscall fn_005BEF60(void* self, uint8_t key_buf[28]) {
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(key_buf);
 }
-} // namespace lift_00541630
 } // namespace lift_005BEF60
 
 // [0x005BF130] sub_005BF130 (254 bytes)
 namespace lift_005BF130 {
 // @name Registrar::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x005A2540 (sub_005A2540).
-namespace lift_005A2540 {
-// @name Registrar::validateStateAndDelegate
-// @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name Registrar::validateStateAndDelegate
 // @class Registrar
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -1503,18 +1453,13 @@ extern void* fn_005BF130(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
-} // namespace lift_005A2540
 } // namespace lift_005BF130
 
 // [0x005BF230] sub_005BF230 (247 bytes)
 namespace lift_005BF230 {
 // @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
-namespace lift_00541630 {
-// @name TreeMap::eraseAndDeleteByKey
 // @class TreeMap
-// @summary Finds a key in a std::map<std::string, T*>, throws if missing, otherwise deletes the mapped pointer and erases the entry.
 // @field TreeMap +0x04 void* head
 // @field TreeNode +0x28 void* value
 
@@ -1578,17 +1523,13 @@ void __thiscall fn_005BF230(void* self, uint8_t key_buf[28]) {
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(key_buf);
 }
-} // namespace lift_00541630
 } // namespace lift_005BF230
 
 // [0x005BFDE0] sub_005BFDE0 (247 bytes)
 namespace lift_005BFDE0 {
 // @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
-namespace lift_00541630 {
-// @name TreeMap::eraseAndDeleteByKey
 // @class TreeMap
-// @summary Finds a key in a std::map<std::string, T*>, throws if missing, otherwise deletes the mapped pointer and erases the entry.
 // @field TreeMap +0x04 void* head
 // @field TreeNode +0x28 void* value
 
@@ -1652,17 +1593,13 @@ void __thiscall fn_005BFDE0(void* self, uint8_t key_buf[28]) {
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(key_buf);
 }
-} // namespace lift_00541630
 } // namespace lift_005BFDE0
 
 // [0x005BFEE0] sub_005BFEE0 (247 bytes)
 namespace lift_005BFEE0 {
 // @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
-namespace lift_00541630 {
-// @name TreeMap::eraseAndDeleteByKey
 // @class TreeMap
-// @summary Finds a key in a std::map<std::string, T*>, throws if missing, otherwise deletes the mapped pointer and erases the entry.
 // @field TreeMap +0x04 void* head
 // @field TreeNode +0x28 void* value
 
@@ -1726,17 +1663,13 @@ void __thiscall fn_005BFEE0(void* self, uint8_t key_buf[28]) {
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(key_buf);
 }
-} // namespace lift_00541630
 } // namespace lift_005BFEE0
 
 // [0x005BFFE0] sub_005BFFE0 (247 bytes)
 namespace lift_005BFFE0 {
 // @name TreeMap::eraseAndDeleteByKey
 // @summary Auto-lifted identical-shape clone of 0x00541630 (TreeMap::eraseAndDeleteByKey).
-namespace lift_00541630 {
-// @name TreeMap::eraseAndDeleteByKey
 // @class TreeMap
-// @summary Finds a key in a std::map<std::string, T*>, throws if missing, otherwise deletes the mapped pointer and erases the entry.
 // @field TreeMap +0x04 void* head
 // @field TreeNode +0x28 void* value
 
@@ -1800,7 +1733,6 @@ void __thiscall fn_005BFFE0(void* self, uint8_t key_buf[28]) {
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(key_buf);
 }
-} // namespace lift_00541630
 } // namespace lift_005BFFE0
 
 // [0x005BF460]
@@ -1832,7 +1764,6 @@ void __thiscall fn_005BF460(void* self, void* obj)
 namespace lift_005BF4A0 {
 // @name Commands::RemoveCollisionModelCommand::removeObjectByName
 // @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
-namespace lift_005BF460 {
 extern void __stdcall ext_00587470(void* obj);
 void __thiscall ext_005BF060(void* self, uint8_t key_buf[28]);
 extern uint32_t mem_00924FE0;
@@ -1840,9 +1771,7 @@ extern uint32_t mem_00924FE0;
 typedef void* (__thiscall* GetNameFn)(void* self);
 typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
 
-// @name Commands::RemoveCollisionModelCommand::removeObjectByName
 // @class Commands::RemoveCollisionModelCommand
-// @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
 // @field Owner +0x15C TreeMap nameMap
 void __thiscall fn_005BF4A0(void* self, void* obj)
 {
@@ -1855,14 +1784,12 @@ void __thiscall fn_005BF4A0(void* self, void* obj)
     reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
     ext_005BF060(reinterpret_cast<uint8_t*>(self) + 0x15C, key_buf);
 }
-} // namespace lift_005BF460
 } // namespace lift_005BF4A0
 
 // [0x005BF570] sub_005BF570 (59 bytes)
 namespace lift_005BF570 {
 // @name removeObjectByName
 // @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
-namespace lift_005BF460 {
 extern void __stdcall ext_00587470(void* obj);
 void __thiscall ext_005BF230(void* self, uint8_t key_buf[28]);
 extern uint32_t mem_00924FE0;
@@ -1870,8 +1797,6 @@ extern uint32_t mem_00924FE0;
 typedef void* (__thiscall* GetNameFn)(void* self);
 typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
 
-// @name removeObjectByName
-// @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
 // @field Owner +0x15C TreeMap nameMap
 void __thiscall fn_005BF570(void* self, void* obj)
 {
@@ -1884,14 +1809,12 @@ void __thiscall fn_005BF570(void* self, void* obj)
     reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
     ext_005BF230(reinterpret_cast<uint8_t*>(self) + 0x168, key_buf);
 }
-} // namespace lift_005BF460
 } // namespace lift_005BF570
 
 // [0x005BF5B0] sub_005BF5B0 (59 bytes)
 namespace lift_005BF5B0 {
 // @name Commands::RemoveFluidObjectCommand::removeObjectByName
 // @summary Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).
-namespace lift_005BF460 {
 extern void __stdcall ext_00587470(void* obj);
 void __thiscall ext_005BF330(void* self, uint8_t key_buf[28]);
 extern uint32_t mem_00924FE0;
@@ -1899,9 +1822,7 @@ extern uint32_t mem_00924FE0;
 typedef void* (__thiscall* GetNameFn)(void* self);
 typedef void* (__thiscall* StrCopyCtorFn)(void* self, const void* src);
 
-// @name Commands::RemoveFluidObjectCommand::removeObjectByName
 // @class Commands::RemoveFluidObjectCommand
-// @summary If obj is non-null, notify it, then erase its name key from the map at +0x15C.
 // @field Owner +0x15C TreeMap nameMap
 void __thiscall fn_005BF5B0(void* self, void* obj)
 {
@@ -1914,7 +1835,6 @@ void __thiscall fn_005BF5B0(void* self, void* obj)
     reinterpret_cast<StrCopyCtorFn>(*reinterpret_cast<void**>(&mem_00924FE0))(key_buf, name);
     ext_005BF330(reinterpret_cast<uint8_t*>(self) + 0x168, key_buf);
 }
-} // namespace lift_005BF460
 } // namespace lift_005BF5B0
 
 // [0x005B1BE0] sub_005B1BE0 (178 bytes)
@@ -2003,10 +1923,7 @@ extern void __thiscall fn_005B6D20(void* self, float a1) {
 namespace lift_005B6D90 {
 // @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // @summary Auto-lifted identical-shape clone of 0x005B6D20 (Unknown::updateIdentityTransform).
-namespace lift_005B6D20 {
-// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationTSA(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationTSA(class NM::Vector3 const &), 0}>
-// @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
 // @field Unknown +0x158 void* field_0x158
 
 extern void __thiscall ext_006951E0(void* self, float a1);
@@ -2034,17 +1951,13 @@ extern void __thiscall fn_005B6D90(void* self, float a1) {
     void* target = *reinterpret_cast<void**>(obj + 0xAC);
     ext_00647FB0(target, m);
 }
-} // namespace lift_005B6D20
 } // namespace lift_005B6D90
 
 // [0x005B6E00] sub_005B6E00 (98 bytes)
 namespace lift_005B6E00 {
 // @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // @summary Auto-lifted identical-shape clone of 0x005B6D20 (Unknown::updateIdentityTransform).
-namespace lift_005B6D20 {
-// @name ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>::updateIdentityTransform
 // @class ExprParser::ReadWriteMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getOrientationSE(void) const, 0}, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::setOrientationSE(class NM::Vector3 const &), 0}>
-// @summary If field +0x158 is set, builds a 3x3 identity matrix, calls sub_006951A0 with it and a1, then calls sub_00647FB0 on the object at +0x158 (+0xAC) with the matrix.
 // @field Unknown +0x158 void* field_0x158
 
 extern void __thiscall ext_00694C10(void* self, float a1);
@@ -2072,7 +1985,6 @@ extern void __thiscall fn_005B6E00(void* self, float a1) {
     void* target = *reinterpret_cast<void**>(obj + 0xAC);
     ext_00647FB0(target, m);
 }
-} // namespace lift_005B6D20
 } // namespace lift_005B6E00
 
 // [0x005B1CA0]
@@ -2224,7 +2136,6 @@ void fn_005BF060(void* self) {
 namespace lift_005BF330 {
 // @name TreeMap::eraseEmptyKey
 // @summary Auto-lifted identical-shape clone of 0x005BF060 (TreeMap::eraseEmptyKey).
-namespace lift_005BF060 {
 // Known callee 0x0041FF30: sub_0041FF30 (314B). thiscall(self, str, key_flag).
 extern void ext_0041FF30(void* self, void* msg_str, void* key_str);
 // Known callee 0x005A07A0: sub_005A07A0 (Auto-lifted identical-shape clone of 0x0059B2E0 (TreeMap::find).)
@@ -2252,9 +2163,7 @@ inline Fn iat(const int& slot) {
 
 } // namespace
 
-// @name TreeMap::eraseEmptyKey
 // @class TreeMap
-// @summary Finds the empty-string key in a TreeMap; throws if the found index equals the map's stored value at +0x04, otherwise erases the found node.
 // @field TreeMap +0x04 uint32_t field_0x04
 void fn_005BF330(void* self) {
     // Stack-local std::string key (zeroed) at frame slot E+0x84.
@@ -2296,7 +2205,6 @@ void fn_005BF330(void* self) {
 
     iat<StrDtor>(mem_00924FF4)(key_str);
 }
-} // namespace lift_005BF060
 } // namespace lift_005BF330
 
 // [0x005BF400] sub_005BF400
@@ -2331,15 +2239,12 @@ void fn_005BF400(void* self, void** obj) {
 namespace lift_005BF510 {
 // @name Registrar::attach
 // @summary Auto-lifted identical-shape clone of 0x005BF400 (Registrar::attach).
-namespace lift_005BF400 {
 extern void ext_00587920(void* self, void* obj, int flag);
 extern void ext_005BE710(void* dst, void* name);
 extern void ext_005BF130(void* self);
 extern uint32_t mem_00924FE0; // IAT: std::string copy constructor
 
-// @name Registrar::attach
 // @class Registrar
-// @summary Registers an object: stores its name in the member at +0x15c, sets its owner back-pointer to this, and adds it.
 // @field Registrar +0x15c uint8_t name_slot
 // @field Registrar +0x164 void* owner_unused
 void fn_005BF510(void* self, void** obj) {
@@ -2356,7 +2261,6 @@ void fn_005BF510(void* self, void** obj) {
     lift_field<void*>(obj, 0x164) = self;
     ext_00587920(self, obj, 0);
 }
-} // namespace lift_005BF400
 } // namespace lift_005BF510
 
 // [0x005B4070]
@@ -3063,12 +2967,12 @@ void fn_005B28E0(void* self, float* begin1, float* end1, float* begin2, float* e
         void* s = ext_00476630(ctx_str, static_cast<const char*>(context));
 
         alignas(8) unsigned char concat_str[32] = {};
-        iat<StrPlusCStrFn>(mem_00924ECC)(concat_str, s, reinterpret_cast<const char*>(0x0093C028));
+        iat<StrPlusCStrFn>(mem_00924ECC)(concat_str, s, ".size");
 
         iat<StrDtorFn>(mem_00924FF4)(ctx_str);
 
         alignas(8) unsigned char prefix_str[32] = {};
-        iat<StrCtorFn>(mem_00924FE4)(prefix_str, reinterpret_cast<const char*>(0x0093C008));
+        iat<StrCtorFn>(mem_00924FE4)(prefix_str, "Comparable objects don't match");
 
         alignas(8) unsigned char exc_obj[64] = {};
         ext_00476530(exc_obj, prefix_str, concat_str);

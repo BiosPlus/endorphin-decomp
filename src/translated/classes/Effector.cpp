@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/Effector.cpp
+// Translated C++20 unit: src/translated/classes/Effector.cpp
 #include "lift_compat.h"
 #include <cstddef>
 #include <cstdint>
 
-#include <cstdint>
 namespace lift_006033B0 {
 // @name Effector::vfunc_30
 // @class Effector
@@ -31,7 +30,6 @@ namespace lift_00603370 {
 // @summary Forwards one float argument to virtual slots 25, 26 and 27 of the same object, in that order.
 // @field Effector +0x00 void** vtable
 
-namespace lift_00603370 {
 
 // Virtual slot signature: thiscall-style method taking one float, callee pops it.
 // Modeled portably as a plain function taking the object pointer first.
@@ -49,7 +47,6 @@ void __thiscall fn_00603370(void* self, float value) {
     call_vslot(self, 27, value);
 }
 
-} // namespace lift_00603370
 } // namespace lift_00603370
 
 // [0x00603020] Effector::vfunc_12 (100 bytes)
@@ -118,7 +115,6 @@ void ext_00603130(void* self, float t);
 // @field Effector +0x04 void* field_0x04
 // @field Effector +0x34 uint32_t field_0x34
 // @field Effector +0x54 float field_0x54
-namespace lift_00603720 {
 
 // Virtual slot signatures (thiscall; modeled portably with the object as first arg).
 using VSlotGateFn = bool (*)(void* self);
@@ -151,7 +147,6 @@ std::uint32_t fn_00603720(void* self) {
     return tail(base);
 }
 
-} // namespace lift_00603720
 } // namespace lift_00603720
 
 // [0x00603770]

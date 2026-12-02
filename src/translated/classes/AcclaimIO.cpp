@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/AcclaimIO.cpp
+// Translated C++20 unit: src/translated/classes/AcclaimIO.cpp
 #include "lift_compat.h"
 #include <cstddef>
 #include <cstdint>
 
-#include <cstdint>
 // @name AcclaimIO::IsFlaggedAndEnabled
 // @class AcclaimIO
 // @summary Returns true when virtual slot 57 (vtable +0xE4) reports bit 0x02 and the byte at +0x428 is nonzero.
@@ -125,7 +124,6 @@ uint32_t fn_005846F0(void* self) {
 // @field AcclaimIO +0x87C uint32_t field_0x87C
 // @field AcclaimIO +0x88C uint32_t field_0x88C
 
-#include "lift_compat.h"
 
 extern "C" int mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const basic_string&)
 extern "C" void __thiscall ext_00521350(void* self, void* arg);

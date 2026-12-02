@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GuiBaseElement.cpp
+// Translated C++20 unit: src/translated/classes/GuiBaseElement.cpp
 #include "lift_compat.h"
 
 // [0x004EBA00] GuiBaseElement::vfunc_14 (82 bytes)

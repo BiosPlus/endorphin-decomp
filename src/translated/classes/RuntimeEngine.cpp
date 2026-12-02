@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/classes/RuntimeEngine.cpp
+// Translated C++20 unit: src/translated/classes/RuntimeEngine.cpp
 #include "lift_compat.h"
+
 // Known callee 0x0046F930: sub_0046F930 (65B). Signature not recovered; passed the adjusted this.
 extern "C" void ext_0046F930(void* self);
 

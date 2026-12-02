@@ -1,9 +1,9 @@
-// Lifted C++ translation unit: lifted/classes/keaMatrix_pcSparse_vanilla.cpp
+// Translated C++20 unit: src/translated/classes/keaMatrix_pcSparse_vanilla.cpp
 #include "lift_compat.h"
+#include <cmath>
 #include <cstring>
 #include <vector>
 
-#include <vector>
 namespace lift_007FEFF0 {
 extern uint32_t ext_007D9680(uint32_t cursor, uint32_t n, uint32_t arg3, uint32_t arg4);
 
@@ -81,7 +81,6 @@ void __thiscall fn_007FEFF0(void* self, int32_t n, uint32_t cursor, uint32_t arg
     lift_field<uint32_t>(self, 0x30) = r7;
 }
 } // namespace lift_007FEFF0
-#include <cmath>
 
 // [0x007FF160]
 namespace lift_007FF160 {

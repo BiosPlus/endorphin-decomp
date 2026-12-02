@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VMCActionDocManager.cpp
+// Translated C++20 unit: src/translated/classes/VMCActionDocManager.cpp
 #include "lift_compat.h"
 
 // [0x00467F00] VMCActionDocManager::vfunc_13 (30 bytes)

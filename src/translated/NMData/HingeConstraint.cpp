@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/HingeConstraint.cpp
+// Translated C++20 unit: src/translated/NMData/HingeConstraint.cpp
 #include "lift_compat.h"
+#include <new>
+#include <string>
+
 // Known callee 0x0061E780: member function (thiscall, 2 stack args) invoked on the subobject at self+0x164.
 extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c);
 
@@ -15,10 +18,7 @@ void fn_006116B0(void* self, int32_t index, float value) {
         reinterpret_cast<void (*)(void*, const float*)>(vtbl[0xF4 / 4])(self, vec);
     }
 }
-#include <new>
-#include <string>
 
-#include <string>
 // @name NMData::HingeConstraint::getValueAtIndex
 // @class NMData::HingeConstraint
 // @summary When index < 1, calls virtual slot 68 (offset 0x110) to obtain a float array and returns element[index]; otherwise returns 0.0.

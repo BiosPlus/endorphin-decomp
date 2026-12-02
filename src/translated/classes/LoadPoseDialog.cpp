@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/LoadPoseDialog.cpp
+// Translated C++20 unit: src/translated/classes/LoadPoseDialog.cpp
 #include "lift_compat.h"
 
 // [0x0042F5A0] LoadPoseDialog::vfunc_84 (169 bytes)

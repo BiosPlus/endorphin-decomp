@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_7F0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_7F0000.cpp
 #include "lift_compat.h"
 
 // [0x007FC290]

@@ -1,5 +1,9 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_590000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_590000.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
 extern "C" int32_t mem_00B40D08;
 extern "C" void __fastcall ext_00642650(void* self);
 extern "C" void __fastcall ext_00642620(void* self);
@@ -10,16 +14,12 @@ extern "C" void __fastcall ext_0047A580(void* self);
 extern "C" void __fastcall ext_004969D0(void* self);
 extern "C" void __fastcall ext_00496D00(void* self);
 extern "C" void __fastcall ext_006750B0(void* self);
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_00594000
+// @name getGlobal_00B40D08
 // @summary Returns global int32 value from mem_00B40D08.
 extern "C" int32_t __cdecl fn_00594000(void) {
     return mem_00B40D08;
 }
-#include <cstddef>
 
 // [0x00594010] sub_00594010 (11 bytes)
 // @name forwardMember_0xF8
@@ -143,9 +143,6 @@ extern "C" void __fastcall fn_0059DED0(void* self) {
 namespace lift_00594700 {
 // @name GetFieldF138ViaF8
 // @summary Auto-lifted identical-shape clone of 0x0046C110 (Unknown::GetFieldF138ViaF8).
-namespace lift_0046C110 {
-// @name GetFieldF138ViaF8
-// @summary Returns the float at +0x138 of the sub-object pointed to by self+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x138 float field_0x138
 float fn_00594700(void* self) {
@@ -153,25 +150,20 @@ float fn_00594700(void* self) {
     auto* sub = *reinterpret_cast<unsigned char**>(base + 0x26C);
     return *reinterpret_cast<float*>(sub + 0x1D0);
 }
-} // namespace lift_0046C110
 } // namespace lift_00594700
 
 // [0x005946C0] sub_005946C0 (14 bytes)
 namespace lift_005946C0 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
-namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
 extern int __thiscall ext_004C49C0(void* self);
 
-// @name call_vfunc_9
-// @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_005946C0(void* self) {
     void* inner = lift_field<void*>(self, 0x26C);
     return ext_004C49C0(static_cast<uint8_t*>(inner) + 0x8);
 }
-} // namespace lift_00515840
 } // namespace lift_005946C0
 
 // [0x00594020] sub_00594020 (21 bytes)
@@ -228,9 +220,6 @@ float* __cdecl sub_0059DE40(float* a, float* b) {
 namespace lift_00594310 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_00594310(void* arg) {
@@ -242,16 +231,12 @@ void* fn_00594310(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_00594310
 
 // [0x0059DE00] sub_0059DE00 (27 bytes)
 namespace lift_0059DE00 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_0059DE00(void* arg) {
@@ -263,7 +248,6 @@ void* fn_0059DE00(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_0059DE00
 
 // [0x00594600] sub_00594600 (28 bytes)
@@ -307,13 +291,10 @@ void* fn_005942F0(void* self) {
 
 // [0x00594810] sub_00594810 (30 bytes)
 namespace lift_00594810 {
-// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
-// @summary Auto-lifted identical-shape clone of 0x004442C0 (descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)).
-namespace lift_004442C0 {
-// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
-// @summary Starting from the object at arg, follows the dword at offset 0 of each node (linked chain) until it reaches a node whose byte at +0xC1 is nonzero; returns the node preceding that node (or arg itself if the first node already matches).
+// @name findLastBeforeFlaggedLink
+// @summary Auto-lifted identical-shape clone of 0x004442C0 (descriptiveName: fn_00594810 (walk first-link chain until flag at +0xC1 is set)).
 // @field field_0xC1 +0xC1 uint8_t flag
-void fn_004442C0(void* self) {
+void fn_00594810(void* self) {
     // Mirrors the 32-bit original: nodes are addressed by 32-bit pointers stored at offset 0.
     DWORD eax = (DWORD)(uintptr_t)self;
     DWORD ecx = *reinterpret_cast<const DWORD*>(static_cast<uintptr_t>(eax));
@@ -326,7 +307,6 @@ void fn_004442C0(void* self) {
     } while (*reinterpret_cast<const BYTE*>(static_cast<uintptr_t>(ecx + 0xB9)) == 0);
     (void)eax;
 }
-} // namespace lift_004442C0
 } // namespace lift_00594810
 
 // [0x005942D0] sub_005942D0 (31 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RenderView.cpp
+// Translated C++20 unit: src/translated/classes/RenderView.cpp
 #include "lift_compat.h"
 
 // [0x0044BF40] RenderView::vfunc_28 (33 bytes)

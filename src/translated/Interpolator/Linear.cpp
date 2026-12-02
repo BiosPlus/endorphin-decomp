@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Interpolator/Linear.cpp
+// Translated C++20 unit: src/translated/Interpolator/Linear.cpp
 #include "lift_compat.h"
 
 // [0x00528640] Interpolator::Linear::vfunc_3 (232 bytes)

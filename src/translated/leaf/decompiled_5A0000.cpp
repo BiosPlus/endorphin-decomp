@@ -1,30 +1,22 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_5A0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_5A0000.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-#include <cstdint>
+#include <bit>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
 #include <cstdlib>
-
-#include <cstdlib>
-namespace lift_005A3610 {
-// @name sub_005A3610
-// @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
-
-extern void ext_005A1070(void* arg);
-
-void fn_005A3610() {
-    ext_005A1070(reinterpret_cast<void*>(static_cast<uintptr_t>(3)));
-}
-} // namespace lift_00437DE0
-} // namespace lift_005A3610
 #include <cstring>
-#include <cstddef>
+#include <exception>
+#include <iostream>
+#include <istream>
+#include <memory>
+#include <new>
+#include <stdexcept>
+#include <streambuf>
+#include <string>
+#include <utility>
 
-#include <cstddef>
 namespace lift_005AD1C0 {
 // @name fillRangeWith8ByteValue
 // @summary Writes the 8-byte value at *src into every 8-byte slot in [dst_begin, dst_end). Source pointer is not advanced.
@@ -43,12 +35,7 @@ void fillRangeWith8ByteValue(uint32_t* dst_begin, uint32_t* dst_end, const uint3
     } while (dst != dst_end);
 }
 } // namespace lift_005AD1C0
-#include <stdexcept>
-#include <utility>
-#include <istream>
-#include <bit>
 
-#include <bit>
 namespace lift_005A3DC0 {
 extern uint32_t mem_00924E90;
 extern uint32_t mem_00924FA0;
@@ -77,16 +64,12 @@ uint32_t sub_005A3DC0(uint32_t ebp) {
     return 0x005A3DADu;
 }
 } // namespace lift_005A3DC0
-#include <exception>
-#include <iostream>
-#include <streambuf>
 
-#include <streambuf>
 namespace lift_005AA8D0 {
 // Import slot for std::basic_string<char> copy-assignment (MSVCP80), used as thiscall.
 extern int mem_00924FDC;
 
-// @name sub_005AA8D0
+// @name NMData::RigEventData::setNameAndNotify
 // @summary Assigns the incoming string to the member at +0x170, then if the object at +0x190 is non-null invokes its vtable slot 0.
 // @field <ClassName> +0x170 std::string field_0x170
 // @field <ClassName> +0x190 void* field_0x190
@@ -107,10 +90,7 @@ void __thiscall fn_005AA8D0(void* self, const void* src) {
     }
 }
 } // namespace lift_005AA8D0
-#include <cstdio>
-#include <memory>
 
-#include <memory>
 namespace lift_005AA890 {
 // @name CopyVec3ToSelfAndNotifyChild
 // @summary Copies a 3-float vector into self+0x164..0x16c, then calls virtual slot 0 on the child at self+0x190 if present.
@@ -158,13 +138,10 @@ void fn_005AA850(void* self, const float* src) {
 namespace lift_005AD180 {
 // @name AllocAndInitRecord
 // @summary Auto-lifted identical-shape clone of 0x0043D780 (AllocAndInitRecord).
-namespace lift_0043D780 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl allocator: takes one size argument (pushed by caller), returns the block address in eax.
 extern void* ext_006A5C62(uint32_t size);
 
-// @name AllocAndInitRecord
-// @summary Allocates a 0x18-byte record, zeroes its three dword slots at +0x00/+0x04/+0x08, sets the flag bytes at +0x14=1 and +0x15=0, and returns the record.
 // @field AllocAndInitRecord +0x00 uint32_t field_0x00
 // @field AllocAndInitRecord +0x04 uint32_t field_0x04
 // @field AllocAndInitRecord +0x08 uint32_t field_0x08
@@ -194,7 +171,6 @@ void* fn_005AD180() {
 
     return rec;
 }
-} // namespace lift_0043D780
 } // namespace lift_005AD180
 
 // [0x005ACC50] sub_005ACC50 (57 bytes)
@@ -552,15 +528,12 @@ void* __thiscall sub_005AC360(void* self, const float* row0, const float* row1, 
 namespace lift_005A0380 {
 // @name StringVector::advanceIteratorCounted
 // @summary Auto-lifted identical-shape clone of 0x0046A4D0 (advanceIteratorCounted).
-namespace lift_0046A4D0 {
 // Known callee 0x00474FF0: sub_00474FF0 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
 extern void ext_00673C20(void* self);
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo (called with no arguments).
 extern void (*mem_00925134)();
 
-// @name StringVector::advanceIteratorCounted
 // @class StringVector
-// @summary Advances an iterator with TreeIterator::increment until it equals `last`, incrementing `*counter` once per step; asserts the iterator is non-null and equal to `guard` before each step.
 void fn_005A0380(void* it, void* last, void* guard, void* end, int32_t* counter) {
     for (;;) {
         if (it == nullptr || it != guard) {
@@ -573,17 +546,13 @@ void fn_005A0380(void* it, void* last, void* guard, void* end, int32_t* counter)
         ext_00673C20(&it);
     }
 }
-} // namespace lift_0046A4D0
 } // namespace lift_005A0380
 
 // [0x005A07A0] sub_005A07A0 (105 bytes)
 namespace lift_005A07A0 {
 // @name TreeMap::find
 // @summary Auto-lifted identical-shape clone of 0x0059B2E0 (TreeMap::find).
-namespace lift_0059B2E0 {
-// @name TreeMap::find
 // @class TreeMap
-// @summary Finds a string key in the red-black tree map and writes an iterator pair (map, node) to out_iter.
 // @field TreeMap +0x04 void* head
 
 
@@ -609,42 +578,30 @@ void* fn_005A07A0(void* self, void* out_iter, const void* key) {
     iter[1] = result_node;
     return out_iter;
 }
-} // namespace lift_0059B2E0
 } // namespace lift_005A07A0
 
 // [0x005A3610] sub_005A3610 (8 bytes)
 namespace lift_005A3610 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x0044C940 (sub_0044C940).
-namespace lift_0044C940 {
-// @name callSub00437DC0WithOne
-// @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_005A1070(void* arg);
 
 void fn_005A3610() {
     ext_005A1070(reinterpret_cast<void*>(static_cast<uintptr_t>(3)));
 }
-} // namespace lift_00437DE0
-} // namespace lift_0044C940
 } // namespace lift_005A3610
 
 // [0x005A9E70] sub_005A9E70 (89 bytes)
 namespace lift_005A9E70 {
 // @name XMLConverterSubclass::XMLConverterSubclass
 // @summary Auto-lifted identical-shape clone of 0x005A9F50 (XMLConverterSubclass::XMLConverterSubclass).
-namespace lift_005A9F50 {
 // Known callee 0x00678520: XMLConverter::XMLConverter (Constructor: installs XMLConverter primary vtable and default-constructs the std::string member at +0x04; returns this.)
 extern void* ext_00678520(void* self);
 // Import slot 0x00924FE8: std::string default constructor (MSVCP80, __thiscall, ecx = this).
 extern void (*mem_00924FE8)(void* self);
 
-// @name XMLConverterSubclass::XMLConverterSubclass
 // @class XMLConverterSubclass
-// @summary Constructor: runs the XMLConverter base constructor, installs this class's vtable (0x0095EE74), and default-constructs two std::string members at +0x2C and +0x48. Returns this.
 // @field XMLConverterSubclass +0x00 void* vtable
 // @field XMLConverterSubclass +0x2C std::string field_0x2C
 // @field XMLConverterSubclass +0x48 std::string field_0x48
@@ -655,22 +612,18 @@ void* fn_005A9E70(void* self) {
     mem_00924FE8(static_cast<uint8_t*>(self) + 0x48);
     return self;
 }
-} // namespace lift_005A9F50
 } // namespace lift_005A9E70
 
 // [0x005A9EE0] sub_005A9EE0 (97 bytes)
 namespace lift_005A9EE0 {
 // @name ClassVt95EE74::~ClassVt95EE74
 // @summary Auto-lifted identical-shape clone of 0x005A9FB0 (ClassVt95EE74::~ClassVt95EE74).
-namespace lift_005A9FB0 {
 // Known callee 0x00678280: Unknown::~Unknown (Destructor: sets the derived vtable, destroys the string member at +0x04, then runs the base-class reset via sub_0065C660.)
 extern void ext_00678280(void* self);
 // Holds the address of the MSVCP std::string destructor (value 0x00628FF0).
 extern uintptr_t mem_00924FF4;
 
-// @name ClassVt95EE74::~ClassVt95EE74
 // @class ClassVt95EE74
-// @summary Derived destructor: restores this class's vtable, destroys two std::string members (+0x48, then +0x2C), then chains to the Unknown base destructor.
 // @field ClassVt95EE74 +0x00 uint32_t vtable
 // @field ClassVt95EE74 +0x2C std::string field_0x2c
 // @field ClassVt95EE74 +0x48 std::string field_0x48
@@ -688,14 +641,12 @@ void fn_005A9EE0(void* self) {
     // Chain to the base-class destructor Unknown::~Unknown.
     ext_00678280(self);
 }
-} // namespace lift_005A9FB0
 } // namespace lift_005A9EE0
 
 // [0x005AC8C0] sub_005AC8C0 (108 bytes)
 namespace lift_005AC8C0 {
 // @name TreeConstIterator::operator++
 // @summary Auto-lifted identical-shape clone of 0x00624DC0 (TreeConstIterator::operator++).
-namespace lift_00624DC0 {
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called on debug-iterator misuse).
 extern void (*mem_00925134)();
 
@@ -704,9 +655,7 @@ static inline void* node_ptr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
 }
 
-// @name TreeConstIterator::operator++
 // @class TreeConstIterator
-// @summary Debug-checked MSVC std::_Tree const iterator increment: advances to the in-order successor node.
 // @field TreeConstIterator +0x00 uint32_t container
 // @field TreeConstIterator +0x04 uint32_t node
 // @field TreeNode +0x00 uint32_t left
@@ -758,20 +707,16 @@ void fn_005AC8C0(void* self) {
     }
     lift_field<uint32_t>(self, 4) = par;
 }
-} // namespace lift_00624DC0
 } // namespace lift_005AC8C0
 
 // [0x005ACD80] sub_005ACD80 (83 bytes)
 namespace lift_005ACD80 {
 // @name Commands::MirrorCollisionModelCommand::resetChildAndRefresh
 // @summary Auto-lifted identical-shape clone of 0x0048E310 (Unknown::resetChildAndRefresh_0048E310).
-namespace lift_0048E310 {
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
 extern void ext_00665810(void* self);
 
-// @name Commands::MirrorCollisionModelCommand::resetChildAndRefresh
 // @class Commands::MirrorCollisionModelCommand
-// @summary Releases the object held at +0x14 (via its vtable slot 0 with flag 1) and then calls ext_00665810 on self.
 // @field Unknown +0x14 void* field_0x14
 struct Unknown {
     unsigned char _pad_0000[0x1C];
@@ -787,22 +732,18 @@ void fn_005ACD80(void* self) {
     }
     ext_00665810(self);
 }
-} // namespace lift_0048E310
 } // namespace lift_005ACD80
 
 // [0x005AD010] sub_005AD010 (70 bytes)
 namespace lift_005AD010 {
 // @name Tree::lowerBound
 // @summary Auto-lifted identical-shape clone of 0x00472730 (Tree::lowerBound).
-namespace lift_00472730 {
 // Imported string less-than comparator (function address stored in .rdata).
 extern uint32_t mem_00924EF4;
 
 using KeyLess = bool (__cdecl*)(const void* a, const void* b);
 
-// @name Tree::lowerBound
 // @class Tree
-// @summary MSVC-style std::_Tree lower_bound: walks from the root to the first node whose key is not less than the argument; returns the head (end) sentinel if none.
 // @field Tree +0x04 void* head
 // @field TreeNode +0x00 void* left
 // @field TreeNode +0x04 void* parent_or_root
@@ -831,17 +772,13 @@ void* __thiscall fn_005AD010(void* self, const void* key) {
     }
     return result;
 }
-} // namespace lift_00472730
 } // namespace lift_005AD010
 
 // [0x005AE100] sub_005AE100 (105 bytes)
 namespace lift_005AE100 {
 // @name TreeMap::find
 // @summary Auto-lifted identical-shape clone of 0x0059B2E0 (TreeMap::find).
-namespace lift_0059B2E0 {
-// @name TreeMap::find
 // @class TreeMap
-// @summary Finds a string key in the red-black tree map and writes an iterator pair (map, node) to out_iter.
 // @field TreeMap +0x04 void* head
 
 
@@ -867,7 +804,6 @@ void* fn_005AE100(void* self, void* out_iter, const void* key) {
     iter[1] = result_node;
     return out_iter;
 }
-} // namespace lift_0059B2E0
 } // namespace lift_005AE100
 
 // [0x005AD1C0]
@@ -1083,15 +1019,12 @@ void* fn_005AC4D0(void* dst, void* src) {
 namespace lift_005A6E20 {
 // @name resetAndRelease
 // @summary Auto-lifted identical-shape clone of 0x0042E820 (UnknownClass::resetAndRelease).
-namespace lift_0042E820 {
 // Callee 0x0042C770: sub_0042C770 (thiscall-style, 5 stack args, callee-cleaned)
 extern void ext_005A5690(void* self, void* out, void* a2, uint32_t a3, void* a4, void* a5);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(uint32_t arg);
 extern int mem_0095E808;
 
-// @name resetAndRelease
-// @summary Installs vtable at +0x00, calls sub_0042C770 with the pointer at +0x08, passes that pointer to thunk_MFC80_ord_764, then clears +0x08 and +0x0C.
 // @field UnknownClass +0x00 uint32_t field_0x00
 // @field UnknownClass +0x08 void* field_0x08
 // @field UnknownClass +0x0C uint32_t field_0x0C
@@ -1117,14 +1050,12 @@ void fn_005A6E20(void* self) {
     lift_field<uint32_t>(self, 0x08) = 0;
     lift_field<uint32_t>(self, 0x0C) = 0;
 }
-} // namespace lift_0042E820
 } // namespace lift_005A6E20
 
 // [0x005A6E60] sub_005A6E60 (114 bytes)
 namespace lift_005A6E60 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_0059E9C0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1134,8 +1065,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6E60(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1154,14 +1083,12 @@ extern void fn_005A6E60(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_005A6E60
 
 // [0x005A6EE0] sub_005A6EE0 (114 bytes)
 namespace lift_005A6EE0 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_0059EA20();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1171,8 +1098,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6EE0(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1191,14 +1116,12 @@ extern void fn_005A6EE0(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_005A6EE0
 
 // [0x005A6F60] sub_005A6F60 (114 bytes)
 namespace lift_005A6F60 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_0059EA80();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1208,8 +1131,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6F60(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1228,14 +1149,12 @@ extern void fn_005A6F60(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_005A6F60
 
 // [0x005A6FE0] sub_005A6FE0 (114 bytes)
 namespace lift_005A6FE0 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
-namespace lift_0048C1A0 {
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
 extern uint32_t ext_0059EAE0();
 extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2);
@@ -1245,8 +1164,6 @@ extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 using std_string_ctor_fn = void (__thiscall*)(uint32_t, const char*);
 using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 
-// @name InvokeWithStaticInitAndStringArg
-// @summary Takes a const char* name, builds a temporary std::string from it, and calls ext_00475960 with (*this, &str, &static_init_slot, 1).
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6FE0(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
@@ -1265,14 +1182,12 @@ extern void fn_005A6FE0(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
-} // namespace lift_0048C1A0
 } // namespace lift_005A6FE0
 
 // [0x005A9C90] sub_005A9C90 (140 bytes)
 namespace lift_005A9C90 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
-namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -1284,8 +1199,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_005A9C90(void* self, uint32_t* out, uint32_t key) {
@@ -1312,14 +1225,12 @@ uint32_t* fn_005A9C90(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_00476430
 } // namespace lift_005A9C90
 
 // [0x005AC190] sub_005AC190 (140 bytes)
 namespace lift_005AC190 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
-namespace lift_00476430 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -1331,8 +1242,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A3273C, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_005AC190(void* self, uint32_t* out, uint32_t key) {
@@ -1359,22 +1268,18 @@ uint32_t* fn_005AC190(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_00476430
 } // namespace lift_005AC190
 
 // [0x005AFAF0] sub_005AFAF0 (59 bytes)
 namespace lift_005AFAF0 {
 // @name resetAndRelease
 // @summary Auto-lifted identical-shape clone of 0x0042E820 (UnknownClass::resetAndRelease).
-namespace lift_0042E820 {
 // Callee 0x0042C770: sub_0042C770 (thiscall-style, 5 stack args, callee-cleaned)
 extern void ext_005AEC70(void* self, void* out, void* a2, uint32_t a3, void* a4, void* a5);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(uint32_t arg);
 extern int mem_0095F6C4;
 
-// @name resetAndRelease
-// @summary Installs vtable at +0x00, calls sub_0042C770 with the pointer at +0x08, passes that pointer to thunk_MFC80_ord_764, then clears +0x08 and +0x0C.
 // @field UnknownClass +0x00 uint32_t field_0x00
 // @field UnknownClass +0x08 void* field_0x08
 // @field UnknownClass +0x0C uint32_t field_0x0C
@@ -1400,7 +1305,6 @@ void fn_005AFAF0(void* self) {
     lift_field<uint32_t>(self, 0x08) = 0;
     lift_field<uint32_t>(self, 0x0C) = 0;
 }
-} // namespace lift_0042E820
 } // namespace lift_005AFAF0
 
 // [0x005AED40] sub_005AED40 (52 bytes)
@@ -1409,7 +1313,6 @@ extern void ext_006A5C5C(void* arg);
 
 // @name SubObject::ResetSubObjectLinks
 // @summary Auto-lifted identical-shape clone of 0x0048AFE0 (ResetSubObjectLinks_0048AFE0).
-namespace lift_0048AFE0 {
 // Callee 0x0048AC80 (sub_0048AC80): __thiscall, ecx = this, five stack args
 // (out buffer, this, *(this+4) dword, this, this+4 pointer). Callee cleans stack.
 extern void __thiscall ext_005AE4E0(uint32_t self, uint32_t out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
@@ -1417,9 +1320,7 @@ extern void __thiscall ext_005AE4E0(uint32_t self, uint32_t out, uint32_t a1, ui
 // cdecl, one stack argument, caller cleans.
 extern void ext_006A5C5C(uint32_t arg);
 
-// @name SubObject::ResetSubObjectLinks
 // @class SubObject
-// @summary Calls 0x0048AC80 with the object's linked pointer, passes the linked pointer to 0x006A5C5C, then zeroes the two link dwords at +0x4 and +0x8.
 // @field SubObject +0x04 uint32_t field_0x04
 // @field SubObject +0x08 uint32_t field_0x08
 void fn_005AED40(void* self) {
@@ -1445,14 +1346,12 @@ void fn_005AED40(void* self) {
     lift_field<uint32_t>(self, 0x4) = 0;
     lift_field<uint32_t>(self, 0x8) = 0;
 }
-} // namespace lift_0048AFE0
 } // namespace lift_005AED40
 
 // [0x005A0640] sub_005A0640 (168 bytes)
 namespace lift_005A0640 {
 // @name ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
-namespace lift_00479620 {
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
 extern void* __thiscall ext_005DF5C0(void* self);
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
@@ -1473,8 +1372,6 @@ using CharCtorFn = void(__thiscall*)(void* self, const char* src);
 using DtorFn = void(__thiscall*)(void* self);
 } // namespace
 
-// @name ResolveOrThrowMissing
-// @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 void* fn_005A0640(void* self, const void* arg0) {
     // Local frame, addressed with the same offsets as the original esp-relative slots:
     //   +0x00 string copy of arg0, +0x08 message string, +0x24 exception object,
@@ -1498,14 +1395,12 @@ void* fn_005A0640(void* self, const void* arg0) {
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
-} // namespace lift_00479620
 } // namespace lift_005A0640
 
 // [0x005A06F0] sub_005A06F0 (168 bytes)
 namespace lift_005A06F0 {
 // @name NMData::BackGroundData::ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
-namespace lift_00479620 {
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
 extern void* __thiscall ext_005DF5C0(void* self);
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
@@ -1526,9 +1421,7 @@ using CharCtorFn = void(__thiscall*)(void* self, const char* src);
 using DtorFn = void(__thiscall*)(void* self);
 } // namespace
 
-// @name NMData::BackGroundData::ResolveOrThrowMissing
 // @class NMData::BackGroundData
-// @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 void* fn_005A06F0(void* self, const void* arg0) {
     // Local frame, addressed with the same offsets as the original esp-relative slots:
     //   +0x00 string copy of arg0, +0x08 message string, +0x24 exception object,
@@ -1552,14 +1445,12 @@ void* fn_005A06F0(void* self, const void* arg0) {
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
-} // namespace lift_00479620
 } // namespace lift_005A06F0
 
 // [0x005A1F90] sub_005A1F90 (168 bytes)
 namespace lift_005A1F90 {
 // @name Endorphin::ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
-namespace lift_00479620 {
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
 extern void* __thiscall ext_005DF5C0(void* self);
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
@@ -1580,9 +1471,7 @@ using CharCtorFn = void(__thiscall*)(void* self, const char* src);
 using DtorFn = void(__thiscall*)(void* self);
 } // namespace
 
-// @name Endorphin::ResolveOrThrowMissing
 // @class Endorphin
-// @summary Copies the std::string argument into a local, calls sub_005DF5C0(self); returns its non-null result, otherwise builds an error string from a global and throws it.
 void* fn_005A1F90(void* self, const void* arg0) {
     // Local frame, addressed with the same offsets as the original esp-relative slots:
     //   +0x00 string copy of arg0, +0x08 message string, +0x24 exception object,
@@ -1606,14 +1495,12 @@ void* fn_005A1F90(void* self, const void* arg0) {
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
-} // namespace lift_00479620
 } // namespace lift_005A1F90
 
 // [0x005A6650] sub_005A6650 (126 bytes)
 namespace lift_005A6650 {
 // @name ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
-namespace lift_004151D0 {
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
 extern void ext_005A0910(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 // Callee 0x005DF840 (thiscall: ecx = this, then five stack words; a0 is an out-slot pointer).
@@ -1623,8 +1510,6 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
-// @name ReleaseOwnedNode
-// @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_005A6650(void* self) {
@@ -1648,14 +1533,12 @@ void fn_005A6650(void* self) {
     lift_field<uint32_t>(self, 0x04) = 0;
     lift_field<uint32_t>(self, 0x08) = 0;
 }
-} // namespace lift_004151D0
 } // namespace lift_005A6650
 
 // [0x005A66D0] sub_005A66D0 (126 bytes)
 namespace lift_005A66D0 {
 // @name ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
-namespace lift_004151D0 {
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
 extern void ext_005A0970(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 // Callee 0x005DF840 (thiscall: ecx = this, then five stack words; a0 is an out-slot pointer).
@@ -1665,8 +1548,6 @@ extern void ext_006A5C5C(uint32_t p);
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
-// @name ReleaseOwnedNode
-// @summary Thiscall: reads the owned pointer at +0x04, walks it via ext_00414E60 and ext_005DF840 (re-reading the pointer and its first dword before each), releases the pointer via ext_006A5C5C, then zeroes +0x04 and +0x08.
 // @field Unknown +0x04 uint32_t ownedPtr
 // @field Unknown +0x08 uint32_t field_0x08
 void fn_005A66D0(void* self) {
@@ -1690,14 +1571,12 @@ void fn_005A66D0(void* self) {
     lift_field<uint32_t>(self, 0x04) = 0;
     lift_field<uint32_t>(self, 0x08) = 0;
 }
-} // namespace lift_004151D0
 } // namespace lift_005A66D0
 
 // [0x005A4640] sub_005A4640 (117 bytes)
 namespace lift_005A4640 {
 // @name Tree::assignFrom
 // @summary Auto-lifted identical-shape clone of 0x00402730 (Tree::assignFrom).
-namespace lift_00402730 {
 // Known callee 0x00402500: Tree::cloneSubtree (Recursively clones a red-black tree subtree (non-nil nodes) into newly allocated nodes, linking child pointers; on unwind erases the partial clone and rethrows.)
 extern void* ext_005A27F0(void* self, void* rec, void* arg1);
 
@@ -1706,9 +1585,7 @@ static inline bool tree_node_isnil(const void* node) {
     return lift_field<uint8_t>(node, 0x45) != 0;
 }
 
-// @name Tree::assignFrom
 // @class Tree
-// @summary Replaces this tree's root with a deep clone of the source tree's root, re-establishes the header's leftmost/rightmost links, and copies the source's +0x08 word.
 // @field Tree +0x04 void* head
 // @field Tree +0x08 void* field_0x08
 void fn_005A4640(void* self, void* arg1) {
@@ -1751,7 +1628,6 @@ void fn_005A4640(void* self, void* arg1) {
     }
     lift_field<void*>(dstHead, 0x08) = c;
 }
-} // namespace lift_00402730
 } // namespace lift_005A4640
 
 // [0x005A2900] sub_005A2900 (709 bytes)
@@ -1760,10 +1636,7 @@ extern void ext_006A5C5C(void* arg);
 
 // @name std::_Tree_std_string::erase
 // @summary Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).
-namespace lift_00489E10 {
-// @name std::_Tree_std_string::erase
 // @class std::_Tree_std_string
-// @summary Removes the element at the given iterator from a red-black tree keyed by std::string and returns the next iterator.
 // @field std::_Tree_std_string +0x04 void* myhead
 // @field std::_Tree_std_string +0x08 uint32_t mysize
 // @field RBNode +0x00 RBNode* left
@@ -1802,7 +1675,7 @@ void* fn_005A2900(void* self, void* out_iter, void* it_proxy, void* it_node) {
         using StrCtorCStr = void (*)(void*, const char*);
         using ExcCtor = void (*)(void*);
         using StrCtorCopy = void (*)(void*, void*);
-        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, reinterpret_cast<const char*>(0x00929218));
+        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, "invalid map/set<T> iterator");
         reinterpret_cast<ExcCtor>(mem_009251C4)(exc_buf);
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
         reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
@@ -1960,7 +1833,6 @@ rebalance:
     lift_field<void*>(out_iter, 0x04) = it_node;
     return out_iter;
 }
-} // namespace lift_00489E10
 } // namespace lift_005A2900
 
 // [0x005ADE30] sub_005ADE30 (709 bytes)
@@ -1969,10 +1841,7 @@ extern void ext_006A5C5C(void* arg);
 
 // @name std::_Tree_std_string::erase
 // @summary Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).
-namespace lift_00489E10 {
-// @name std::_Tree_std_string::erase
 // @class std::_Tree_std_string
-// @summary Removes the element at the given iterator from a red-black tree keyed by std::string and returns the next iterator.
 // @field std::_Tree_std_string +0x04 void* myhead
 // @field std::_Tree_std_string +0x08 uint32_t mysize
 // @field RBNode +0x00 RBNode* left
@@ -2011,7 +1880,7 @@ void* fn_005ADE30(void* self, void* out_iter, void* it_proxy, void* it_node) {
         using StrCtorCStr = void (*)(void*, const char*);
         using ExcCtor = void (*)(void*);
         using StrCtorCopy = void (*)(void*, void*);
-        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, reinterpret_cast<const char*>(0x00929218));
+        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, "invalid map/set<T> iterator");
         reinterpret_cast<ExcCtor>(mem_009251C4)(exc_buf);
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
         reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
@@ -2169,7 +2038,6 @@ rebalance:
     lift_field<void*>(out_iter, 0x04) = it_node;
     return out_iter;
 }
-} // namespace lift_00489E10
 } // namespace lift_005ADE30
 
 // [0x005AE1B0] sub_005AE1B0 (709 bytes)
@@ -2178,10 +2046,7 @@ extern void ext_006A5C5C(void* arg);
 
 // @name std::_Tree_std_string::erase
 // @summary Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).
-namespace lift_00489E10 {
-// @name std::_Tree_std_string::erase
 // @class std::_Tree_std_string
-// @summary Removes the element at the given iterator from a red-black tree keyed by std::string and returns the next iterator.
 // @field std::_Tree_std_string +0x04 void* myhead
 // @field std::_Tree_std_string +0x08 uint32_t mysize
 // @field RBNode +0x00 RBNode* left
@@ -2220,7 +2085,7 @@ void* fn_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node) {
         using StrCtorCStr = void (*)(void*, const char*);
         using ExcCtor = void (*)(void*);
         using StrCtorCopy = void (*)(void*, void*);
-        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, reinterpret_cast<const char*>(0x00929218));
+        reinterpret_cast<StrCtorCStr>(mem_00924FE4)(str_buf, "invalid map/set<T> iterator");
         reinterpret_cast<ExcCtor>(mem_009251C4)(exc_buf);
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
         reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
@@ -2378,7 +2243,6 @@ rebalance:
     lift_field<void*>(out_iter, 0x04) = it_node;
     return out_iter;
 }
-} // namespace lift_00489E10
 } // namespace lift_005AE1B0
 
 // [0x005A6220]
@@ -2421,10 +2285,7 @@ void* __thiscall fn_005A6220(void* self, const void* other) {
 namespace lift_005A1C90 {
 // @name Owner::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name Owner::validateStateAndDelegate
 // @class Owner
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2468,16 +2329,12 @@ extern void* fn_005A1C90(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A1C90
 
 // [0x005A1D90] sub_005A1D90 (254 bytes)
 namespace lift_005A1D90 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name validateStateAndDelegate
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2521,17 +2378,13 @@ extern void* fn_005A1D90(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A1D90
 
 // [0x005A1E90] sub_005A1E90 (254 bytes)
 namespace lift_005A1E90 {
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::validateStateAndDelegate
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2575,16 +2428,12 @@ extern void* fn_005A1E90(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A1E90
 
 // [0x005A2040] sub_005A2040 (254 bytes)
 namespace lift_005A2040 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name validateStateAndDelegate
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2628,17 +2477,13 @@ extern void* fn_005A2040(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A2040
 
 // [0x005A2140] sub_005A2140 (254 bytes)
 namespace lift_005A2140 {
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::validateStateAndDelegate
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2682,16 +2527,12 @@ extern void* fn_005A2140(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A2140
 
 // [0x005A2340] sub_005A2340 (254 bytes)
 namespace lift_005A2340 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name validateStateAndDelegate
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2735,16 +2576,12 @@ extern void* fn_005A2340(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A2340
 
 // [0x005A2440] sub_005A2440 (254 bytes)
 namespace lift_005A2440 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name validateStateAndDelegate
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2788,17 +2625,13 @@ extern void* fn_005A2440(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A2440
 
 // [0x005A2540] sub_005A2540 (254 bytes)
 namespace lift_005A2540 {
 // @name NMData::CharacterData::validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
-namespace lift_004796D0 {
-// @name NMData::CharacterData::validateStateAndDelegate
 // @class NMData::CharacterData
-// @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);
 extern void* ext_00478910(void* self, void* out, void* str);
@@ -2842,7 +2675,6 @@ extern void* fn_005A2540(void* self, void* out, MsvcString arg_str) {
     dtor(&arg_str);
     return out;
 }
-} // namespace lift_004796D0
 } // namespace lift_005A2540
 
 // [0x005A34C0] sub_005A34C0 (50 bytes)
@@ -2936,7 +2768,6 @@ void* __thiscall fn_005A27F0(void* self, void* srcNode, void* parent) {
 namespace lift_005A0810 {
 // @name TreeMap::insertUnique
 // @summary Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).
-namespace lift_0042C0D0 {
 extern void __thiscall ext_0059E2B0(void* self);
 extern void* __thiscall ext_005A0000(void* self, void* outIter, bool addLeft, void* whereNode, const void* val);
 extern void* mem_00924EF4; // MSVCP80 operator<(const string&, const string&)
@@ -2946,9 +2777,7 @@ typedef bool (__cdecl *StrLessFn)(const void*, const void*);
 struct TreeIter { void* cont; uint8_t* node; };
 struct InsertResult { void* cont; void* node; bool inserted; };
 
-// @name TreeMap::insertUnique
 // @class TreeMap
-// @summary std::map<std::string,...>::insert (unique): finds slot, inserts if key absent, returns pair<iterator,bool>.
 // @field TreeMap +0x04 void* head
 extern InsertResult* __thiscall fn_005A0810(void* self, InsertResult* ret, const void* val) {
     StrLessFn strLess = (StrLessFn)mem_00924EF4;
@@ -2987,14 +2816,12 @@ extern InsertResult* __thiscall fn_005A0810(void* self, InsertResult* ret, const
     ret->inserted = false;
     return ret;
 }
-} // namespace lift_0042C0D0
 } // namespace lift_005A0810
 
 // [0x005A3500] sub_005A3500 (50 bytes)
 namespace lift_005A3500 {
 // @name forwardVirtualStringToMember
 // @summary Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).
-namespace lift_005A34C0 {
 struct MsvcString {
     uint8_t data[0x1C];
 };
@@ -3003,8 +2830,6 @@ struct MsvcString {
 extern void* ext_005A2440(void* self, void* out, MsvcString arg_str);
 extern int mem_00924FE0;
 
-// @name forwardVirtualStringToMember
-// @summary If arg is non-null, calls arg's vtable slot 0x24 to get a std::string, copy-constructs it, and forwards it to the member at this+0x550 via ext_005A1E90.
 // @field Unknown +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)
 void fn_005A3500(void* self, void* arg) {
     using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
@@ -3025,14 +2850,12 @@ void fn_005A3500(void* self, void* arg) {
     // Callee takes ownership of the by-value string argument; the asm does not destroy tmp here.
     ext_005A2440(static_cast<uint8_t*>(self) + 0x55C, &tmp, tmp);
 }
-} // namespace lift_005A34C0
 } // namespace lift_005A3500
 
 // [0x005A3540] sub_005A3540 (50 bytes)
 namespace lift_005A3540 {
 // @name forwardVirtualStringToMember
 // @summary Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).
-namespace lift_005A34C0 {
 struct MsvcString {
     uint8_t data[0x1C];
 };
@@ -3041,8 +2864,6 @@ struct MsvcString {
 extern void* ext_005A1D90(void* self, void* out, MsvcString arg_str);
 extern int mem_00924FE0;
 
-// @name forwardVirtualStringToMember
-// @summary If arg is non-null, calls arg's vtable slot 0x24 to get a std::string, copy-constructs it, and forwards it to the member at this+0x550 via ext_005A1E90.
 // @field Unknown +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)
 void fn_005A3540(void* self, void* arg) {
     using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
@@ -3063,14 +2884,12 @@ void fn_005A3540(void* self, void* arg) {
     // Callee takes ownership of the by-value string argument; the asm does not destroy tmp here.
     ext_005A1D90(static_cast<uint8_t*>(self) + 0x598, &tmp, tmp);
 }
-} // namespace lift_005A34C0
 } // namespace lift_005A3540
 
 // [0x005A5690] sub_005A5690 (203 bytes)
 namespace lift_005A5690 {
 // @name _Tree::eraseRange
 // @summary Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).
-namespace lift_0046A810 {
 extern void __thiscall ext_005A2BD0(void* self, void* node);
 extern void* __thiscall ext_005A2900(void* self, void* outIter, void* cont, void* node);
 extern void __thiscall ext_00667030(void* self);
@@ -3081,9 +2900,7 @@ struct TreeIter {
     void* node;
 };
 
-// @name _Tree::eraseRange
 // @class _Tree
-// @summary Erases nodes in [first,last); clears whole tree fast-path when range is begin..end; returns iterator.
 // @field _Tree +0x04 void* head
 // @field _Tree +0x08 uint32_t size
 extern TreeIter* __thiscall fn_005A5690(void* self, TreeIter* ret, void* firstCont, void* firstNode,
@@ -3128,14 +2945,12 @@ extern TreeIter* __thiscall fn_005A5690(void* self, TreeIter* ret, void* firstCo
     ret->node = first.node;
     return ret;
 }
-} // namespace lift_0046A810
 } // namespace lift_005A5690
 
 // [0x005ADD30] sub_005ADD30 (243 bytes)
 namespace lift_005ADD30 {
 // @name TreeMap::insertUnique
 // @summary Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).
-namespace lift_0042C0D0 {
 extern void __thiscall ext_005AC930(void* self);
 extern void* __thiscall ext_005AD1F0(void* self, void* outIter, bool addLeft, void* whereNode, const void* val);
 extern void* mem_00924EF4; // MSVCP80 operator<(const string&, const string&)
@@ -3145,9 +2960,7 @@ typedef bool (__cdecl *StrLessFn)(const void*, const void*);
 struct TreeIter { void* cont; uint8_t* node; };
 struct InsertResult { void* cont; void* node; bool inserted; };
 
-// @name TreeMap::insertUnique
 // @class TreeMap
-// @summary std::map<std::string,...>::insert (unique): finds slot, inserts if key absent, returns pair<iterator,bool>.
 // @field TreeMap +0x04 void* head
 extern InsertResult* __thiscall fn_005ADD30(void* self, InsertResult* ret, const void* val) {
     StrLessFn strLess = (StrLessFn)mem_00924EF4;
@@ -3186,14 +2999,12 @@ extern InsertResult* __thiscall fn_005ADD30(void* self, InsertResult* ret, const
     ret->inserted = false;
     return ret;
 }
-} // namespace lift_0042C0D0
 } // namespace lift_005ADD30
 
 // [0x005AE4E0] sub_005AE4E0 (203 bytes)
 namespace lift_005AE4E0 {
 // @name _Tree::eraseRange
 // @summary Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).
-namespace lift_0046A810 {
 extern void __thiscall ext_005AE170(void* self, void* node);
 extern void* __thiscall ext_005ADE30(void* self, void* outIter, void* cont, void* node);
 extern void __thiscall ext_005AC8C0(void* self);
@@ -3204,9 +3015,7 @@ struct TreeIter {
     void* node;
 };
 
-// @name _Tree::eraseRange
 // @class _Tree
-// @summary Erases nodes in [first,last); clears whole tree fast-path when range is begin..end; returns iterator.
 // @field _Tree +0x04 void* head
 // @field _Tree +0x08 uint32_t size
 extern TreeIter* __thiscall fn_005AE4E0(void* self, TreeIter* ret, void* firstCont, void* firstNode,
@@ -3251,14 +3060,12 @@ extern TreeIter* __thiscall fn_005AE4E0(void* self, TreeIter* ret, void* firstCo
     ret->node = first.node;
     return ret;
 }
-} // namespace lift_0046A810
 } // namespace lift_005AE4E0
 
 // [0x005AEC70] sub_005AEC70 (203 bytes)
 namespace lift_005AEC70 {
 // @name _Tree::eraseRange
 // @summary Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).
-namespace lift_0046A810 {
 extern void __thiscall ext_005AE480(void* self, void* node);
 extern void* __thiscall ext_005AE1B0(void* self, void* outIter, void* cont, void* node);
 extern void __thiscall ext_00673C20(void* self);
@@ -3269,9 +3076,7 @@ struct TreeIter {
     void* node;
 };
 
-// @name _Tree::eraseRange
 // @class _Tree
-// @summary Erases nodes in [first,last); clears whole tree fast-path when range is begin..end; returns iterator.
 // @field _Tree +0x04 void* head
 // @field _Tree +0x08 uint32_t size
 extern TreeIter* __thiscall fn_005AEC70(void* self, TreeIter* ret, void* firstCont, void* firstNode,
@@ -3316,14 +3121,12 @@ extern TreeIter* __thiscall fn_005AEC70(void* self, TreeIter* ret, void* firstCo
     ret->node = first.node;
     return ret;
 }
-} // namespace lift_0046A810
 } // namespace lift_005AEC70
 
 // [0x005A0000] sub_005A0000 (508 bytes)
 namespace lift_005A0000 {
 // @name RBTree::insertAt
 // @summary Auto-lifted identical-shape clone of 0x00475E50 (RBTree::insertAt_00475E50).
-namespace lift_00475E50 {
 // Lifted callee 0x00475A40: allocNode_00475A40 (allocates and initializes a 0x3C-byte tree node).
 extern void* ext_00489390(uint32_t a1, uint32_t a2, uint32_t a3, const void* a4, uint8_t a5);
 // Lifted callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
@@ -3354,9 +3157,7 @@ inline uint8_t getByte(void* n, ptrdiff_t off) { return lift_field<uint8_t>(n, o
 inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, off) = v; }
 } // namespace
 
-// @name RBTree::insertAt
 // @class RBTree
-// @summary Allocates a red node for val, links it under `node` (left child if left_flag is set, else right), updates head's leftmost/rightmost/root, increments size, and rebalances; writes {tree, newNode} to out and returns out.
 // @field RBTree +0x04 void* head
 // @field RBTree +0x08 uint32_t size
 // @field Node +0x00 void* left
@@ -3475,14 +3276,12 @@ void* fn_005A0000(void* self, void* out, uint32_t left_flag, void* node, void* v
     setPtr(out, 0x00, self);
     return out;
 }
-} // namespace lift_00475E50
 } // namespace lift_005A0000
 
 // [0x005AD1F0] sub_005AD1F0 (508 bytes)
 namespace lift_005AD1F0 {
 // @name RBTree::insertAt
 // @summary Auto-lifted identical-shape clone of 0x00475E50 (RBTree::insertAt_00475E50).
-namespace lift_00475E50 {
 // Lifted callee 0x00475A40: allocNode_00475A40 (allocates and initializes a 0x3C-byte tree node).
 extern void* ext_005AD0E0(uint32_t a1, uint32_t a2, uint32_t a3, const void* a4, uint8_t a5);
 // Lifted callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
@@ -3513,9 +3312,7 @@ inline uint8_t getByte(void* n, ptrdiff_t off) { return lift_field<uint8_t>(n, o
 inline void setByte(void* n, ptrdiff_t off, uint8_t v) { lift_field<uint8_t>(n, off) = v; }
 } // namespace
 
-// @name RBTree::insertAt
 // @class RBTree
-// @summary Allocates a red node for val, links it under `node` (left child if left_flag is set, else right), updates head's leftmost/rightmost/root, increments size, and rebalances; writes {tree, newNode} to out and returns out.
 // @field RBTree +0x04 void* head
 // @field RBTree +0x08 uint32_t size
 // @field Node +0x00 void* left
@@ -3634,7 +3431,6 @@ void* fn_005AD1F0(void* self, void* out, uint32_t left_flag, void* node, void* v
     setPtr(out, 0x00, self);
     return out;
 }
-} // namespace lift_00475E50
 } // namespace lift_005AD1F0
 
 // [0x005A4740]
@@ -3700,21 +3496,17 @@ void* fn_005AD060(void) {
 namespace lift_005A2CB0 {
 // @name StringVector::thunkCopyTreeRangeStringValues
 // @summary Auto-lifted identical-shape clone of 0x00599BD0 (thunkCopyTreeRangeStringValues_00599BD0).
-namespace lift_00599BD0 {
 // Known callee 0x00596B80: copyTreeRangeStringValues (Walks a red-black-tree range [iter, endNode), copy-constructing each node's std::string value (node+0x0c) into consecutive 0x1c-byte slots starting at out, advancing the iterator; returns the one-past-last output slot. On exception, destroys the slots already constructed and rethrows.)
 // Call site in 0x00599BD0 pushes 8 cdecl dwords (caller cleans up 36 bytes).
 extern void ext_005A03C0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
                              uint32_t a5, uint32_t self, uint32_t a5Again,
                              uint32_t flagWord);
 
-// @name StringVector::thunkCopyTreeRangeStringValues
 // @class StringVector
-// @summary Thiscall-style forwarder: re-pushes 5 stack args plus self and a low-byte-cleared self word into ext_00596B80, then returns (ret 0x14).
 void fn_005A2CB0(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
     // Argument order matches the asm: a1..a5, self, a5 (again), (self & ~0xFF).
     ext_005A03C0(a1, a2, a3, a4, a5, self, a5, self & 0xFFFFFF00u);
 }
-} // namespace lift_00599BD0
 } // namespace lift_005A2CB0
 
 // [0x005A6750] sub_005A6750 (165 bytes)
@@ -4076,7 +3868,6 @@ uint32_t fn_005A09D0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
 namespace lift_005A0AC0 {
 // @name NMData::BackGroundData::DispatchToCircularNodesSlot58
 // @summary Auto-lifted identical-shape clone of 0x005A09D0 (Unknown::DispatchToCircularNodesSlot58_005A09D0).
-namespace lift_005A09D0 {
 // Known callee 0x006404E0: sub_006404E0 (thiscall-style: ecx = first arg, one stack arg, callee cleans).
 extern uint32_t ext_006404E0(uint32_t self, uint32_t arg);
 // Known callee 0x00673C20: sub_00673C20 (advanceCursorSkipFlagged). Takes the address of a cursor (container, node) pair.
@@ -4100,9 +3891,7 @@ static inline void invalid_parameter() {
     (*reinterpret_cast<void (**)()>(&mem_00925134))();
 }
 
-// @name NMData::BackGroundData::DispatchToCircularNodesSlot58
 // @class NMData::BackGroundData
-// @summary Returns a2 (or sub_006404E0(a2, a3) when a3 is non-zero) if self+0x08 is non-zero, else returns 0x00B53B30; then walks the circular list at self+0x04, invoking vtable slot 22 (+0x58) on each node's object at +0x28 with the transformed value, releasing a5 via its vtable slot 0 when non-null, and advancing the cursor via ext_00673C20.
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
 // @field CircularNode +0x00 uint32_t field_0x00
@@ -4160,7 +3949,6 @@ uint32_t fn_005A0AC0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
 
     return base;
 }
-} // namespace lift_005A09D0
 } // namespace lift_005A0AC0
 
 // [0x005A2240] sub_005A2240 (254 bytes)
@@ -4224,7 +4012,6 @@ extern void ext_005A3500(void* self, void* arg);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
 extern int mem_00925134;
 
-namespace lift_005A4FE0 {
 namespace {
 // Checked iterator layout used by advanceIteratorUntilMatch: owner, owner copy, element cursor.
 struct CheckedIter {
@@ -4269,7 +4056,6 @@ bool IsSentinel(void* p) {
 // @field Unknown +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)
 // @field Unknown +0x560 void* field_0x560
 // @field Unknown +0x564 uint32_t field_0x564
-} // namespace lift_005A4FE0
 
 void __thiscall fn_005A4FE0(void* self, void* arg) {
     using namespace lift_005A4FE0;
@@ -4330,7 +4116,6 @@ void __thiscall fn_005A4FE0(void* self, void* arg) {
 namespace lift_005A5110 {
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::rebuildFromRange
 // @summary Auto-lifted identical-shape clone of 0x005A4FE0 (Unknown::rebuildFromRange_005A4FE0).
-namespace lift_005A4FE0 {
 extern void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4);
 // Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
 extern void ext_005AE480(void* self, void* chain);
@@ -4342,7 +4127,6 @@ extern void ext_005A34C0(void* self, void* arg);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
 extern int mem_00925134;
 
-namespace lift_005A4FE0 {
 namespace {
 // Checked iterator layout used by advanceIteratorUntilMatch: owner, owner copy, element cursor.
 struct CheckedIter {
@@ -4381,13 +4165,10 @@ bool IsSentinel(void* p) {
 }
 } // namespace
 
-// @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::rebuildFromRange
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
-// @summary Resets the list head at this+0x560 (sentinel links and size), then unless arg is one of five sentinel values, walks the vector at arg+0x24 with a checked iterator pair and forwards each element's ext_0060E4A0 result to ext_005A3500(this, ...).
 // @field Unknown +0x55C uint8_t[8] field_0x55c (address only; passed as self to list callees)
 // @field Unknown +0x560 void* field_0x560
 // @field Unknown +0x564 uint32_t field_0x564
-} // namespace lift_005A4FE0
 
 void __thiscall fn_005A5110(void* self, void* arg) {
     using namespace lift_005A4FE0;
@@ -4442,7 +4223,6 @@ void __thiscall fn_005A5110(void* self, void* arg) {
         ext_00427A60(&it);
     }
 }
-} // namespace lift_005A4FE0
 } // namespace lift_005A5110
 
 // [0x005A2F30]
@@ -7449,9 +7229,9 @@ void* __thiscall fn_005A4150(void* self, const void* key) {
         return *reinterpret_cast<void**>(static_cast<uint8_t*>(found) + 0x3C);
     }
 
-    void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x0095E78C));
+    void* os = ext_00435D00(mem_00924FA0, "Effector with the name ");
     os = reinterpret_cast<OstreamInsertStringFn>(mem_00924E94)(os, key);
-    os = ext_00435D00(os, reinterpret_cast<const char*>(0x0095E7A4));
+    os = ext_00435D00(os, " could not be found.");
     reinterpret_cast<OstreamManipFn>(mem_00924E98)(os, mem_00924E90);
 
     uint8_t msgBuf[0x1C]{};
@@ -7514,7 +7294,7 @@ void __thiscall fn_005AED80(uint8_t* self, uint8_t* node) {
     strDtor(trimmedStr);
 
     if (!nonEmpty) {
-        void* os = ext_00435D00(coutPtr, reinterpret_cast<const char*>(0x0095F668));
+        void* os = ext_00435D00(coutPtr, "Found unnamed node");
         ostreamManip(os, endlManip);
         strDtor(nameStr);
         return;
@@ -7523,9 +7303,9 @@ void __thiscall fn_005AED80(uint8_t* self, uint8_t* node) {
     uint8_t insertRes[12];
     void* res = ext_005ADD30(self + 0x1c, insertRes, nameStr);
     if (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(res) + 0x8) == 0) {
-        void* os = ext_00435D00(coutPtr, reinterpret_cast<const char*>(0x0095F67C));
+        void* os = ext_00435D00(coutPtr, "Node ");
         os = ostreamStr(os, nameStr);
-        os = ext_00435D00(os, reinterpret_cast<const char*>(0x0095F684));
+        os = ext_00435D00(os, " is not unique!");
         ostreamManip(os, endlManip);
         strDtor(nameStr);
         return;
@@ -8663,7 +8443,7 @@ extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
                 auto esi_vfunc_0c = *reinterpret_cast<Vfunc0CFn*>(static_cast<char*>(esi_vtable) + 0xc);
                 void* name_str = esi_vfunc_0c(esi, str_5c);
 
-                void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), reinterpret_cast<const char*>(0x0095F694));
+                void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), "Removed ");
                 os = ostream_str(os, name_str);
                 ostream_manip(os, reinterpret_cast<void*>(mem_00924E90));
                 string_dtor(str_5c);
@@ -8680,7 +8460,7 @@ extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
                 auto esi_vfunc_0c = *reinterpret_cast<Vfunc0CFn*>(static_cast<char*>(esi_vtable) + 0xc);
                 void* name_str = esi_vfunc_0c(esi, str_78);
 
-                void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), reinterpret_cast<const char*>(0x0095F694));
+                void* os = ext_00435D00(reinterpret_cast<void*>(mem_00924FA0), "Removed ");
                 os = ostream_str(os, name_str);
                 ostream_manip(os, reinterpret_cast<void*>(mem_00924E90));
                 string_dtor(str_78);
@@ -10033,10 +9813,10 @@ extern void __thiscall fn_005A5AD0(void* self, void* arg0) {
     char* ebx = static_cast<char*>(self);
     void* esi = arg0;
 
-    uint32_t r0 = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E770));
+    uint32_t r0 = ext_0063EFE0(esi, "pathName");
     ext_004275E0(ebx + 0x490, r0);
 
-    uint32_t r1 = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E768));
+    uint32_t r1 = ext_0063EFE0(esi, "asfPath");
     ext_004275E0(ebx + 0x4AC, r1);
 
     void* sub_5f8 = *reinterpret_cast<void**>(ebx + 0x5F8);
@@ -10064,21 +9844,21 @@ extern void __thiscall fn_005A5AD0(void* self, void* arg0) {
         ext_00427640(ebx + 0x4E6, &tmp);
     }
 
-    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E754));
+    v = ext_0063EFE0(esi, "timelineTrackCount");
     if (!is_sentinel_005A5AD0(v)) {
-        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E754));
+        uint32_t tmp = ext_0063EFE0(esi, "timelineTrackCount");
         ext_0053F5F0(ebx + 0x4E8, &tmp);
     }
 
-    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E748));
+    v = ext_0063EFE0(esi, "scaleFactor");
     if (!is_sentinel_005A5AD0(v)) {
-        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E748));
+        uint32_t tmp = ext_0063EFE0(esi, "scaleFactor");
         ext_0046C0A0(ebx + 0x4EC, &tmp);
     }
 
-    v = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E738));
+    v = ext_0063EFE0(esi, "refScaleFactor");
     if (!is_sentinel_005A5AD0(v)) {
-        uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(0x0095E738));
+        uint32_t tmp = ext_0063EFE0(esi, "refScaleFactor");
         ext_0046C0A0(ebx + 0x4F0, &tmp);
     }
 
@@ -10794,7 +10574,7 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
         uint8_t* geom_node = reinterpret_cast<uint8_t*>(mem_geom ? ext_005CF150(mem_geom) : nullptr);
 
         MsvcpString tmp_str;
-        msvcp_str_concat_cstr(&tmp_str, vcall_0x24(src), reinterpret_cast<const char*>(0x0095e8a4));
+        msvcp_str_concat_cstr(&tmp_str, vcall_0x24(src), "IB");
         msvcp_str_assign(geom_node + 0x08, &tmp_str);
         msvcp_str_dtor(&tmp_str);
 
@@ -10815,14 +10595,14 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
         void* col_data = mem_col ? ext_005CC2F0(mem_col) : nullptr;
 
         MsvcpString col_name;
-        msvcp_str_ctor_cstr(&col_name, reinterpret_cast<const char*>(0x0095e8a0));
+        msvcp_str_ctor_cstr(&col_name, "col");
         vcall_0x5c(col_data, &col_name);
         msvcp_str_dtor(&col_name);
 
         ext_005BF400(anim_sub, col_data);
 
         MsvcpString anim_name;
-        msvcp_str_concat_cstr(&anim_name, vcall_0x24(src), reinterpret_cast<const char*>(0x0095771c));
+        msvcp_str_concat_cstr(&anim_name, vcall_0x24(src), "Mass");
         vcall_0x5c(anim_sub, &anim_name);
         msvcp_str_dtor(&anim_name);
     } else {
@@ -11302,7 +11082,7 @@ void* __thiscall sub_005A9BC0(void* self) {
     assign(base + 0x34, reinterpret_cast<const char*>(mem_0093BEDC));
 
     *reinterpret_cast<uint8_t*>(base + 0x4E2) = 1;
-    assign(base + 0x458, reinterpret_cast<const char*>(0x0095EAF0));
+    assign(base + 0x458, "environmentCharacter");
 
     return self;
 }

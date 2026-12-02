@@ -1,7 +1,14 @@
-// Lifted C++ translation unit: lifted/NMData/FixedPathJointData.cpp
+// Translated C++20 unit: src/translated/NMData/FixedPathJointData.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <ios>
 #include <new>
+#include <ostream>
+#include <sstream>
 #include <string>
+
 // C string literal at VA 0x0096B92C.
 extern "C" const char mem_0096B92C[];
 // Known callee 0x0058F6B0: NMData::AxisDefineSensorData::vfunc_14 (self, arg1, arg2); returns arg1 in the default path.
@@ -28,7 +35,6 @@ extern "C" int mem_00924FE4;
 // @field NMData::FixedPathJointData +0xE0 void* field_0xe0 (object pointer; its vtable slot at +0xAC is called)
 // @field NMData::FixedPathJointData +0x140 int32_t field_0x140 (non-zero disables the function)
 
-#include <cstdint>
 
 namespace {
 
@@ -63,7 +69,6 @@ void __fastcall NMData_FixedPathJointData_vfunc_0_off_154(void* ecx, std::uint32
     auto forwardFn = reinterpret_cast<SlotSetFn>(objVptr[0xAC / sizeof(void*)]);
     forwardFn(obj, result);
 }
-#include <cstddef>
 extern "C" void ext_0058F670(void* self, void* arg);
 
 extern "C" void ext_0058F670(void* self, void* arg);
@@ -94,13 +99,7 @@ void* fn_005E29F0(void* self, void* arg1, uint32_t arg2) {
     ext_0058F6B0(self, arg1, arg2);
     return arg1;
 }
-#include <cstring>
-#include <ios>
-#include <ostream>
-#include <sstream>
 
-#include <ostream>
-#include <sstream>
 // @class NMData::FixedPathJointData
 // @summary Forwards arg to HelperGraphic::vfunc_15_off_4 on self, then, if the sub-object at +0x178 is set, invokes its interface vtable slot 15 with arg.
 // @field NMData::FixedPathJointData +0x178 void* field_0x178

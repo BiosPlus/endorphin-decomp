@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/TopLevelState.cpp
+// Translated C++20 unit: src/translated/NMData/TopLevelState.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_004EBC80(uint32_t value, void* subobject);
 
 // [0x004EBE10] NMData::TopLevelState::vfunc_1 (20 bytes)

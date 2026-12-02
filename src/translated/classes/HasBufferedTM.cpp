@@ -1,14 +1,13 @@
-// Lifted C++ translation unit: lifted/classes/HasBufferedTM.cpp
+// Translated C++20 unit: src/translated/classes/HasBufferedTM.cpp
 #include "lift_compat.h"
-#include <string>
 #include <new>
+#include <string>
 
 // [0x0065D190] HasBufferedTM::vfunc_2 (138 bytes)
 namespace lift_0065D190 {
 // @name HasBufferedTM::vfunc_2
 // @class HasBufferedTM
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-namespace lift_00593D90 {
 extern void ext_006A6C87(const void* arg);
 extern const char mem_009213A0;
 extern int mem_00B58EE0;
@@ -29,9 +28,6 @@ extern float mem_00B58ED4;
 extern float mem_00B58ED8;
 extern float mem_00B58EDC;
 
-// @name IdentityNode::initIdentityMatrixOnce
-// @class IdentityNode
-// @summary One-time init of a global 4x4 identity float matrix at mem_00B40C78 (guarded by bit 0 of mem_00B40CB8); calls ext_006A6C87 on first init. Returns the matrix address.
 void* fn_0065D190(void* self) {
     (void)self;
     if ((mem_00B58EE0 & 1) != 0) {
@@ -60,7 +56,6 @@ void* fn_0065D190(void* self) {
     ext_006A6C87(&mem_009213A0);
     return &mem_00B58EA0;
 }
-} // namespace lift_00593D90
 } // namespace lift_0065D190
 
 // [0x0065D220] HasBufferedTM::vfunc_1 (138 bytes)
@@ -68,7 +63,6 @@ namespace lift_0065D220 {
 // @name HasBufferedTM::vfunc_1
 // @class HasBufferedTM
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-namespace lift_00593D90 {
 extern void ext_006A6C87(const void* arg);
 extern const char mem_009213B0;
 extern int mem_00B58F28;
@@ -89,9 +83,6 @@ extern float mem_00B58F1C;
 extern float mem_00B58F20;
 extern float mem_00B58F24;
 
-// @name IdentityNode::initIdentityMatrixOnce
-// @class IdentityNode
-// @summary One-time init of a global 4x4 identity float matrix at mem_00B40C78 (guarded by bit 0 of mem_00B40CB8); calls ext_006A6C87 on first init. Returns the matrix address.
 void* fn_0065D220(void* self) {
     (void)self;
     if ((mem_00B58F28 & 1) != 0) {
@@ -120,5 +111,4 @@ void* fn_0065D220(void* self) {
     ext_006A6C87(&mem_009213B0);
     return &mem_00B58EE8;
 }
-} // namespace lift_00593D90
 } // namespace lift_0065D220

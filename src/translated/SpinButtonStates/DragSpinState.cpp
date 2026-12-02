@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/SpinButtonStates/DragSpinState.cpp
+// Translated C++20 unit: src/translated/SpinButtonStates/DragSpinState.cpp
 #include "lift_compat.h"
 
 // [0x00458810]

@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Geometry/AnimationType.cpp
+// Translated C++20 unit: src/translated/Geometry/AnimationType.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_006A6C87(void* arg);
 extern void ext_006A6C87(const void* arg);
 extern uint32_t mem_00B43574;

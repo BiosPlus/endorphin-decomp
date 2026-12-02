@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ASFData/Bone.cpp
+// Translated C++20 unit: src/translated/ASFData/Bone.cpp
 #include "lift_compat.h"
 
 // [0x00569FD0]

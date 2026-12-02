@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/SymbolPtrMap.cpp
+// Translated C++20 unit: src/translated/templates/SymbolPtrMap.cpp
 #include "lift_compat.h"
 
 // [0x0047B120] SymbolPtrMap<SearchableMap<NMData::TriggeredEventData *, GetNameFromAttribute<NMData::TriggeredEventData *>>>::vfunc_6 (74 bytes)

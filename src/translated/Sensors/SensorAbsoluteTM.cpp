@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorAbsoluteTM.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorAbsoluteTM.cpp
 #include "lift_compat.h"
+
 // @name Sensors::SensorAbsoluteTM::vfunc_15
 // @class Sensors::SensorAbsoluteTM
 // @summary Initialises the base sub-object via ext_00627450(self), then calls ext_0067DAD0 on the self+0x60 member with self+0x30 as its argument, and returns self+0x30.

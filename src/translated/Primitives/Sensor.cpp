@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Primitives/Sensor.cpp
+// Translated C++20 unit: src/translated/Primitives/Sensor.cpp
 #include "lift_compat.h"
+
 // External callee: Primitives::Plane::vfunc_25 (0x0053A610).
 // Takes `self` in ECX plus three stack arguments; callee cleans up.
 void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);

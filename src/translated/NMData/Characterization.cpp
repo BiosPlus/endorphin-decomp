@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/Characterization.cpp
+// Translated C++20 unit: src/translated/NMData/Characterization.cpp
 #include "lift_compat.h"
+
 extern "C" uint32_t mem_00A9ED9C;
 extern "C" void* ext_006404E0(void* arg, uint32_t value);
 extern "C" void ext_0058F650(void* self, void* arg);

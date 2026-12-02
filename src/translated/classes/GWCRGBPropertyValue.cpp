@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCRGBPropertyValue.cpp
+// Translated C++20 unit: src/translated/classes/GWCRGBPropertyValue.cpp
 #include "lift_compat.h"
 #include <cstdio>
 
@@ -150,7 +150,7 @@ void __thiscall fn_006B3BB0(void* self, uint32_t arg0) {
     const char* str = reinterpret_cast<FnGetStr>(mem_00924300)(&arg0);
     reinterpret_cast<FnSscanf>(mem_0092521C)(
         str,
-        reinterpret_cast<const char*>(0x009919D4),
+        "%02X%02X%02X",
         &local2,
         &local1,
         &local0

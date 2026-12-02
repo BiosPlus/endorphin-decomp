@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Character.cpp
+// Translated C++20 unit: src/translated/classes/Character.cpp
 #include "lift_compat.h"
 
 // [0x0065F450] sub_0065F450 (42 bytes)

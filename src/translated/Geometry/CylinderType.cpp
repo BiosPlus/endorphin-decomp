@@ -1,28 +1,11 @@
-// Lifted C++ translation unit: lifted/Geometry/CylinderType.cpp
+// Translated C++20 unit: src/translated/Geometry/CylinderType.cpp
 #include "lift_compat.h"
-extern "C" void ext_00647C50(void* self);
-extern "C" uint32_t __thiscall ext_00648490(uint32_t self, uint32_t arg);
 #include <algorithm>
 #include <cmath>
-// @name Geometry::CylinderType::vfunc_4
-// @class Geometry::CylinderType
-// @summary Clamps a 3D point to a cylinder and returns the distance from the original point.
-extern "C" float __thiscall ext_005B11E0(void* this_, int index);
-extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, const float* other);
-
-// @class Geometry::CylinderType
-// @summary Clamps a 3D point to a cylinder and returns the distance from the original point.
-extern "C" float __thiscall ext_005B11E0(void* this_, int index);
-extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, const float* other);
-uint32_t __stdcall fn_005B1050(uint32_t first, uint32_t second) {
-    // mov ecx, [esp+4]  -> this for the callee = first stack argument
-    // mov eax, [esp+8]  -> second stack argument
-    // push eax          -> argument pushed for the callee
-    // call ext_006720C0 -> result left in eax
-    // ret 8             -> callee-cleans-two-arguments (stdcall)
-    return ext_00648490(first, second);
-}
 #include <cstdint>
+
+extern "C" float __thiscall ext_005B11E0(void* this_, int index);
+extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, const float* other);
 
 // [0x005B1740]
 // @name Geometry::CylinderType::vfunc_5
@@ -32,8 +15,6 @@ uint32_t __stdcall fn_005B1050(uint32_t first, uint32_t second) {
 // @field Vec3 +0x04 float y
 // @field Vec3 +0x08 float z
 
-#include "lift_compat.h"
-#include <cmath>
 
 extern float __thiscall ext_005B11E0(void* self, int index);
 extern double mem_009576E8;
@@ -55,7 +36,6 @@ float __thiscall fn_005B1740(void* self, void* geom, const float* dir) {
 // @class Geometry::CylinderType
 // @summary Dispatches CylinderType factory/type action by selector id and returns arg0
 
-#include "lift_compat.h"
 
 extern "C" {
 void ext_005B3FF0(uint32_t, uint32_t);

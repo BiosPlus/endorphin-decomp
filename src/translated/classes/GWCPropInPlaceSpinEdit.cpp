@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropInPlaceSpinEdit.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropInPlaceSpinEdit.cpp
 #include "lift_compat.h"
 
 // [0x006B6720]

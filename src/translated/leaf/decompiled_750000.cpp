@@ -1,15 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_750000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_750000.cpp
 #include "lift_compat.h"
+#include <bit>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <optional>
-#include <cmath>
-#include <cstring>
-#include <bit>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <optional>
 
-#include <cstdlib>
 namespace lift_00751368 {
 // @name DataBlob::Lookup00751368
 // @summary Static 72-byte lookup table (mostly 0x04 entries, 0x90 padding); not executable code.
@@ -170,9 +169,6 @@ unsigned char fn_00752160(unsigned int index) {
 namespace lift_00751BBC {
 // @name switchIndexTable
 // @summary Auto-lifted identical-shape clone of 0x00752160 (switchIndexTable_00752160).
-namespace lift_00752160 {
-// @name switchIndexTable
-// @summary Byte lookup table (data, not code) mapping switch case values to jump-table indices; default 0x0b.
 static const unsigned char g_switchIndexTable_00752160[224] = {
     0x00, 0x0b, 0x01, 0x02, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x03, 0x04, 0x0b, 0x0b,
     0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x05, 0x06, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b,
@@ -193,16 +189,12 @@ static const unsigned char g_switchIndexTable_00752160[224] = {
 unsigned char fn_00751BBC(unsigned int index) {
     return index < 224 ? g_switchIndexTable_00752160[index] : 0x0b;
 }
-} // namespace lift_00752160
 } // namespace lift_00751BBC
 
 // [0x007526D8] sub_007526D8 (232 bytes)
 namespace lift_007526D8 {
 // @name switchIndexTable
 // @summary Auto-lifted identical-shape clone of 0x00752160 (switchIndexTable_00752160).
-namespace lift_00752160 {
-// @name switchIndexTable
-// @summary Byte lookup table (data, not code) mapping switch case values to jump-table indices; default 0x0b.
 static const unsigned char g_switchIndexTable_00752160[224] = {
     0x00, 0x0b, 0x01, 0x02, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x03, 0x04, 0x0b, 0x0b,
     0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x05, 0x06, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b, 0x0b,
@@ -223,7 +215,6 @@ static const unsigned char g_switchIndexTable_00752160[224] = {
 unsigned char fn_007526D8(unsigned int index) {
     return index < 224 ? g_switchIndexTable_00752160[index] : 0x0b;
 }
-} // namespace lift_00752160
 } // namespace lift_007526D8
 
 // [0x00757520] sub_00757520 (112 bytes)
@@ -349,7 +340,6 @@ extern void fn_00757590(void* self, void* obj) {
 namespace lift_0075B310 {
 // @name Class_0073xxxx::InitSubsystems
 // @summary Auto-lifted identical-shape clone of 0x00738C70 (Class_0073xxxx::InitSubsystems).
-namespace lift_00738C70 {
 // Thiscall callees: `self` goes in ECX, `arg` is pushed on the stack (callee cleans up, ret 4).
 extern void __thiscall ext_0075B350(void* self, void* arg);
 extern void __thiscall ext_0075B3A0(void* self, void* arg);
@@ -357,9 +347,7 @@ extern void __thiscall ext_0075D230(void* self, void* arg);
 extern void __thiscall ext_0075D2E0(void* self, void* arg);
 extern void __thiscall ext_00777FC0(void* self, void* arg);
 
-// @name Class_0073xxxx::InitSubsystems
 // @class Class_0073xxxx
-// @summary Forwards one stack argument to five sibling initialization routines on the same object, then returns TRUE.
 // @field Class_0073xxxx +0x00 void* self (implicit this; no fields accessed directly)
 bool __thiscall fn_0075B310(void* self, void* arg)
 {
@@ -370,7 +358,6 @@ bool __thiscall fn_0075B310(void* self, void* arg)
     ext_00777FC0(self, arg);
     return true;
 }
-} // namespace lift_00738C70
 } // namespace lift_0075B310
 
 // [0x00757150] sub_00757150 (48 bytes)

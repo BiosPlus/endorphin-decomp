@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/classes/NMFileIO.cpp
+// Translated C++20 unit: src/translated/classes/NMFileIO.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_00552B00(void* self, void* arg);
 
 // [0x00553720] NMFileIO::vfunc_3 (36 bytes)

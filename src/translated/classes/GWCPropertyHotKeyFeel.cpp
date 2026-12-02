@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyHotKeyFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyHotKeyFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B1C50] GWCPropertyHotKeyFeel::vfunc_5 (521 bytes)
@@ -23,7 +23,6 @@ extern void* mem_00924080; // GDI32!GetTextExtentPoint32A
 extern void* mem_009242F4; // MFC80!ord_578
 extern void* mem_00925620; // USER32!ReleaseDC
 
-namespace lift_006B1C50 {
 using CreateCtrlFn = void (*)(void*, DWORD, DWORD*, void*, DWORD);
 using SelectObjFn = void* (*)(void*, void*);
 using SendMessageAFn = LRESULT (*)(HWND, UINT, WPARAM, LPARAM);
@@ -34,7 +33,6 @@ using CStringLenFn = int (*)(void*, void*);
 using CStringBufFn = const char* (*)(void*, void*);
 using CStringDtorFn = void (*)(void*);
 using GetTextExtentFn = BOOL (*)(HDC, const char*, int, SIZE*);
-} // namespace lift_006B1C50
 
 // @name GWCPropertyHotKeyFeel::vfunc_5
 // @class GWCPropertyHotKeyFeel

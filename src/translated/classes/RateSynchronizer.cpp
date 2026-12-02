@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RateSynchronizer.cpp
+// Translated C++20 unit: src/translated/classes/RateSynchronizer.cpp
 #include "lift_compat.h"
 
 // [0x0067B330] RateSynchronizer::vfunc_0 (81 bytes)

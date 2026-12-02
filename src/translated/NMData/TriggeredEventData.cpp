@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/TriggeredEventData.cpp
+// Translated C++20 unit: src/translated/NMData/TriggeredEventData.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

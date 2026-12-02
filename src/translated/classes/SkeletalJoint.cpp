@@ -1,10 +1,9 @@
-// Lifted C++ translation unit: lifted/classes/SkeletalJoint.cpp
+// Translated C++20 unit: src/translated/classes/SkeletalJoint.cpp
 #include "lift_compat.h"
-#include <cstring>
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 
-#include <cstdint>
 namespace lift_0064E3F0 {
 // Known callee 0x007C5900: getField0x1A4 (Returns the 32-bit field at offset 0x1A4 of the given object.)
 extern uint32_t ext_007C5900(uint32_t obj);
@@ -98,7 +97,6 @@ namespace lift_00650710 {
 // @summary Auto-lifted identical-shape clone of 0x0065A590 (MagnetJoint::vfunc_47).
 // @field SkeletalJoint +0x64 void* field_0x64
 // @field SkeletalJoint +0x88 void* field_0x88
-namespace lift_0065A590 {
 // Original calls with cdecl-style stack arguments (callers pop via the single
 // `add esp, 0x20` in the prologue region) and thiscall for the ecx-based helpers.
 extern void* __cdecl ext_007D8700(void* arg0);
@@ -110,9 +108,6 @@ extern void __thiscall ext_0067E880(void* self);
 extern void* __thiscall ext_004875A0(void* self, void* out_slot, void* arg0);
 extern const double mem_00A9CE00;
 
-// @name MagnetJoint::vfunc_47
-// @class MagnetJoint
-// @summary Computes the cross product of arg0's vectors at +0x00 and +0x10, transforms it through helper calls into arg0+0x20, and, if self+0x78 is set, replaces arg0's 64-byte block with a helper-produced matrix.
 // @field MagnetJoint +0x6C void* field_0x6c
 // @field MagnetJoint +0x78 void* field_0x78
 void fn_00650710(void* self, void* arg0) {
@@ -148,7 +143,6 @@ void fn_00650710(void* self, void* arg0) {
         std::memcpy(arg0, out, 16 * sizeof(uint32_t));
     }
 }
-} // namespace lift_0065A590
 } // namespace lift_00650710
 
 // [0x00650040] SkeletalJoint::vfunc_8 (401 bytes)

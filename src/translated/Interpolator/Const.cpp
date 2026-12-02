@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Interpolator/Const.cpp
+// Translated C++20 unit: src/translated/Interpolator/Const.cpp
 #include "lift_compat.h"
 
 // [0x00528570] Interpolator::Const::vfunc_1 (39 bytes)

@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/HingeCalibrationVariables.cpp
+// Translated C++20 unit: src/translated/NMData/HingeCalibrationVariables.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
+
 // .rdata string literal at 0x009770F4 (contents not recovered).
 extern "C" const char mem_009770F4[];
 

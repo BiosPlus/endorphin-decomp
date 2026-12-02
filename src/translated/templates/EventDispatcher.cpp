@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/EventDispatcher.cpp
+// Translated C++20 unit: src/translated/templates/EventDispatcher.cpp
 #include "lift_compat.h"
 
 // [0x0046A400] EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{4, {flat}}>::vfunc_3 (111 bytes)
@@ -119,7 +119,6 @@ namespace lift_0046AD60 {
 // @name EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{4, {flat}}>::vfunc_1
 // @class EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{4, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x0043A3F0 (EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>::vfunc_1).
-namespace lift_0043A3F0 {
 // Guest-address helpers: pointer-valued node links are stored as 32-bit guest addresses.
 static inline uint8_t* guest_ptr(uint32_t v) {
     return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
@@ -142,9 +141,6 @@ extern TreeIter* __thiscall ext_0046A810(void* self, TreeIter* ret, void* firstC
 // Known callee 0x00678D70: BaseEventDispatcher::vfunc_1 (Invokes virtual slot 0 on every object pointer in the dispatcher's [begin, end) list, passing the single argument.)
 extern void ext_00678D70(void* self, uint32_t arg);
 
-// @name EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>::vfunc_1
-// @class EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>
-// @summary Allocates a temporary sentinel tree node, calls the vcall thunk on each object yielded from the listener list at +0x14, dispatches BaseEventDispatcher::vfunc_1 with 0, then erases the empty tree and releases the sentinel.
 // @field EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}> +0x14 uint8_t field_0x14
 // @field _Tree +0x00 uint32_t field_0x00
 // @field _Tree +0x04 uint32_t field_0x04
@@ -187,7 +183,6 @@ void fn_0046AD60(uint8_t* self, uint32_t arg) {
     // Release sentinel head node.
     ext_006A5C5C(head);
 }
-} // namespace lift_0043A3F0
 } // namespace lift_0046AD60
 
 // [0x0046AE30] EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{8, {flat}}>::vfunc_1 (203 bytes)
@@ -195,7 +190,6 @@ namespace lift_0046AE30 {
 // @name EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{8, {flat}}>::vfunc_1
 // @class EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{8, {flat}}>
 // @summary Auto-lifted identical-shape clone of 0x0043A3F0 (EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>::vfunc_1).
-namespace lift_0043A3F0 {
 // Guest-address helpers: pointer-valued node links are stored as 32-bit guest addresses.
 static inline uint8_t* guest_ptr(uint32_t v) {
     return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v));
@@ -218,9 +212,6 @@ extern TreeIter* __thiscall ext_0046A810(void* self, TreeIter* ret, void* firstC
 // Known callee 0x00678D70: BaseEventDispatcher::vfunc_1 (Invokes virtual slot 0 on every object pointer in the dispatcher's [begin, end) list, passing the single argument.)
 extern void ext_00678D70(void* self, uint32_t arg);
 
-// @name EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>::vfunc_1
-// @class EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>
-// @summary Allocates a temporary sentinel tree node, calls the vcall thunk on each object yielded from the listener list at +0x14, dispatches BaseEventDispatcher::vfunc_1 with 0, then erases the empty tree and releases the sentinel.
 // @field EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}> +0x14 uint8_t field_0x14
 // @field _Tree +0x00 uint32_t field_0x00
 // @field _Tree +0x04 uint32_t field_0x04
@@ -263,5 +254,4 @@ void fn_0046AE30(uint8_t* self, uint32_t arg) {
     // Release sentinel head node.
     ext_006A5C5C(head);
 }
-} // namespace lift_0043A3F0
 } // namespace lift_0046AE30

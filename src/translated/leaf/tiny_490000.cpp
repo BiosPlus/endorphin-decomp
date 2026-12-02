@@ -1,12 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_490000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_490000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" void __fastcall ext_00491A90(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 extern "C" int mem_0093EB28;
 extern "C" void __fastcall ext_0065C660(void* self);
 
 extern "C" void __fastcall ext_0065C660(void* self);
-// @name sub_00491FC0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00491A90 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00491FC0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -18,7 +20,6 @@ extern "C" void* __fastcall fn_00491FC0(void* self, int edx_unused, unsigned int
 }
 extern "C" uintptr_t mem_00924FDC;
 extern "C" void __fastcall ext_0049EB50(void* self);
-#include <cstdint>
 
 // [0x004947D0] sub_004947D0 (11 bytes)
 // @name Loader<NMData::RigRoot>::~RigRoot>
@@ -401,9 +402,6 @@ DWORD dispatchThroughSlot0xCC_00493DE0(void* ecxSlot, DWORD a1, DWORD a2) {
 namespace lift_00493F20 {
 // @name descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
 // @summary Auto-lifted identical-shape clone of 0x00493DA0 (descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)).
-namespace lift_00493DA0 {
-// @name descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
-// @summary Dereferences the pointer stored at *self; if non-null, tail-jumps to vtable slot 0x150 of that object (passing the one stack arg through), else returns 4-byte stack cleanup.
 // @field field_0x00 <void*> object (pointer loaded from *self; object's first DWORD is its vtable)
 // @field field_0x00 <void**> vtable (object+0x00 vtable pointer; slot at +0x150 is the forward target)
 uint32_t fn_00493F20(void** self, uint32_t arg) {
@@ -420,16 +418,12 @@ uint32_t fn_00493F20(void** self, uint32_t arg) {
     auto fn = reinterpret_cast<Slot>(static_cast<uintptr_t>(target));
     return fn(object, arg);
 }
-} // namespace lift_00493DA0
 } // namespace lift_00493F20
 
 // [0x00493F40] sub_00493F40 (19 bytes)
 namespace lift_00493F40 {
 // @name descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
 // @summary Auto-lifted identical-shape clone of 0x00493DA0 (descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)).
-namespace lift_00493DA0 {
-// @name descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
-// @summary Dereferences the pointer stored at *self; if non-null, tail-jumps to vtable slot 0x150 of that object (passing the one stack arg through), else returns 4-byte stack cleanup.
 // @field field_0x00 <void*> object (pointer loaded from *self; object's first DWORD is its vtable)
 // @field field_0x00 <void**> vtable (object+0x00 vtable pointer; slot at +0x150 is the forward target)
 uint32_t fn_00493F40(void** self, uint32_t arg) {
@@ -446,16 +440,12 @@ uint32_t fn_00493F40(void** self, uint32_t arg) {
     auto fn = reinterpret_cast<Slot>(static_cast<uintptr_t>(target));
     return fn(object, arg);
 }
-} // namespace lift_00493DA0
 } // namespace lift_00493F40
 
 // [0x00493F60] sub_00493F60 (19 bytes)
 namespace lift_00493F60 {
 // @name descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
 // @summary Auto-lifted identical-shape clone of 0x00493DA0 (descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)).
-namespace lift_00493DA0 {
-// @name descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
-// @summary Dereferences the pointer stored at *self; if non-null, tail-jumps to vtable slot 0x150 of that object (passing the one stack arg through), else returns 4-byte stack cleanup.
 // @field field_0x00 <void*> object (pointer loaded from *self; object's first DWORD is its vtable)
 // @field field_0x00 <void**> vtable (object+0x00 vtable pointer; slot at +0x150 is the forward target)
 uint32_t fn_00493F60(void** self, uint32_t arg) {
@@ -472,7 +462,6 @@ uint32_t fn_00493F60(void** self, uint32_t arg) {
     auto fn = reinterpret_cast<Slot>(static_cast<uintptr_t>(target));
     return fn(object, arg);
 }
-} // namespace lift_00493DA0
 } // namespace lift_00493F60
 
 // [0x00492550] sub_00492550 (20 bytes)
@@ -544,9 +533,6 @@ void* fn_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
 namespace lift_004928E0 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_004928E0(void* arg) {
@@ -558,7 +544,6 @@ void* fn_004928E0(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_004928E0
 
 // [0x004925B0]
@@ -582,9 +567,6 @@ int fn_004925B0(void* self, DWORD arg0) {
 namespace lift_004928C0 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -600,7 +582,6 @@ void* fn_004928C0(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x21) == 0);
     return eax;
 }
-} // namespace lift_005AC820
 } // namespace lift_004928C0
 
 // [0x00492520] sub_00492520 (30 bytes)
@@ -660,9 +641,6 @@ int32_t fn_0049AD70(void* self) {
 namespace lift_00493E30 {
 // @name forwardVtableSlot19C
 // @summary Auto-lifted identical-shape clone of 0x00493E80 (forwardVtableSlot19C).
-namespace lift_00493E80 {
-// @name forwardVtableSlot19C
-// @summary Tail-forwards the call to vtable slot 0x19C of the object referenced by self's first field.
 // @field Unknown +0x00 void* field_0x00
 
 using VtableSlotFn = uintptr_t (*)(void* thisPtr);
@@ -677,7 +655,6 @@ uintptr_t fn_00493E30(void* self) {
     // jmp eax                 ; tail-call with ecx == inner
     return target(inner);
 }
-} // namespace lift_00493E80
 } // namespace lift_00493E30
 
 // [0x00493F00] sub_00493F00 (24 bytes)

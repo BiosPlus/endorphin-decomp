@@ -1,13 +1,20 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_580000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_580000.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <istream>
 #include <new>
+#include <stdexcept>
 #include <string>
 
-#include <string>
 namespace lift_0058F590 {
 extern float ext_0058B5A0(float value);
 
-// @name sub_0058F590
+// @name ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerZ(float), 0}>::call_setScaledEulerZ
 // @class (none)
 // @summary Stdcall thunk: forwards its single float argument to sub_0058B5A0 and returns that call's result.
 // @field (none)
@@ -15,58 +22,40 @@ float fn_0058F590(float value) {
     return ext_0058B5A0(value);
 }
 } // namespace lift_0058F590
-#include <cstring>
-#include <cstdint>
-#include <cmath>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_0058F570 {
 extern void __thiscall ext_0058B4E0(void* self, float value);
 
-// @name sub_0058F570
+// @name ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerX(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerX(float), 0}>::call_setScaledEulerValue
 // @summary Thiscall float forwarder: passes its single float argument and `this` unchanged to sub_0058B4E0.
 extern void __thiscall fn_0058F570(void* self, float value) {
     ext_0058B4E0(self, value);
 }
 } // namespace lift_0058F570
-#include <cstddef>
-#include <stdexcept>
 
-#include <stdexcept>
 namespace lift_0058F600 {
-// @name sub_0058F600
+// @name ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserEulerX(void) const, 0}, float, {public: void __thiscall TransformNode::setUserEulerX(float), 0}>::call_setScaledEulerValue
 // @summary Auto-lifted identical-shape clone of 0x0058F590 (sub_0058F590).
-namespace lift_0058F590 {
 extern float ext_0058ABC0(float value);
 
-// @name sub_0058F590
 // @class (none)
-// @summary Stdcall thunk: forwards its single float argument to sub_0058B5A0 and returns that call's result.
 // @field (none)
 float fn_0058F600(float value) {
     return ext_0058ABC0(value);
 }
-} // namespace lift_0058F590
 } // namespace lift_0058F600
-#include <istream>
-#include <fstream>
 
 // [0x0058F620] sub_0058F620 (16 bytes)
 namespace lift_0058F620 {
 // @name ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTZ(float), 0}>::call_runLockedVtableSequence
 // @summary Auto-lifted identical-shape clone of 0x0058F590 (sub_0058F590).
-namespace lift_0058F590 {
 extern float ext_0058AD80(float value);
 
-// @name ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTZ(float), 0}>::call_runLockedVtableSequence
 // @class ExprParser::ReadWriteMethodType<TransformNode, float, {public: float __thiscall TransformNode::getUserTZ(void) const, 0}, float, {public: void __thiscall TransformNode::setUserTZ(float), 0}>
-// @summary Stdcall thunk: forwards its single float argument to sub_0058B5A0 and returns that call's result.
 // @field (none)
 float fn_0058F620(float value) {
     return ext_0058AD80(value);
 }
-} // namespace lift_0058F590
 } // namespace lift_0058F620
 
 // [0x0058F550] sub_0058F550 (27 bytes)
@@ -107,10 +96,7 @@ void* fn_00584BD0(void* self) {
 namespace lift_005817F0 {
 // @name DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
 // @class Acclaim2MotionIO
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00581610(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -118,7 +104,6 @@ DWORD* __thiscall fn_005817F0(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_00581610(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_005817F0
 
 // [0x0058AB30] sub_0058AB30 (44 bytes)
@@ -265,7 +250,6 @@ float __thiscall sub_0058A960(uintptr_t this_ptr) {
 
 // [0x0058A920] sub_0058A920 (49 bytes)
 namespace lift_0058A920 {
-namespace lift_0058A920 {
 
 // Known callee ext_00552130: Matrix4::getRow (copies a 4-float row/element at index from this into out; returns out).
 extern uint32_t ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
@@ -318,7 +302,6 @@ float fn_0058A920(uintptr_t self) {
     return load_f32(static_cast<uintptr_t>(row) + 4);
 }
 
-} // namespace lift_0058A920
 } // namespace lift_0058A920
 
 // [0x0058A9A0] sub_0058A9A0 (62 bytes)
@@ -403,13 +386,10 @@ void __thiscall Owner_ForwardFloatToSubobject(void* self, float value) {
 namespace lift_0058AA20 {
 // @name ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTZ(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setTZ(float), 0}>::SetFloatAndDispatch
 // @summary Auto-lifted identical-shape clone of 0x0058A9A0 (SetFloatAndDispatch).
-namespace lift_0058A9A0 {
 extern uint8_t mem_00A85D54;   // .data flag, compared as a byte (0 selects the +0x24 slot)
 extern uint32_t mem_00B40640;  // global passed as the single argument to the +0x0c slot
 
-// @name ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTZ(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setTZ(float), 0}>::SetFloatAndDispatch
 // @class ExprParser::ReadWriteMethodType<AnimatableTransform, float, {protected: float __thiscall AnimatableTransform::getTZ(void) const, 0}, float, {protected: void __thiscall AnimatableTransform::setTZ(float), 0}>
-// @summary Calls one of two callbacks on the sub-object at +0x04, stores a float at its +0x30, calls its +0x0c callback with a global, then stores the float again.
 // @field Unknown +0x04 void* field_0x04
 // @field Unknown +0x0c void* field_0x0c
 // @field Unknown +0x24 void* field_0x24
@@ -439,7 +419,6 @@ void fn_0058AA20(void* self, float value) {
     fn1(esi, static_cast<uintptr_t>(mem_00B40640));
     *reinterpret_cast<float*>(obj + 0x38) = value;
 }
-} // namespace lift_0058A9A0
 } // namespace lift_0058AA20
 
 // [0x005851E0]
@@ -493,17 +472,13 @@ bool IsIdentityMatrix3x3_00582A20(const float* m) {
 namespace lift_00581750 {
 // @name RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
-namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_005815A0(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name RelocateRangeBackwardWrapper
 // @class Acclaim2MotionIO
-// @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_00581750(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_005815A0(begin, end, value);
 }
-} // namespace lift_0054F290
 } // namespace lift_00581750
 
 // [0x00585120] sub_00585120 (78 bytes)
@@ -546,12 +521,9 @@ void fn_00585120(void* self, uintptr_t arg1, float arg2) {
 namespace lift_0058D850 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D560();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -561,19 +533,15 @@ DWORD* fn_0058D850(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D850
 
 // [0x0058D870] sub_0058D870 (30 bytes)
 namespace lift_0058D870 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D5C0();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -583,19 +551,15 @@ DWORD* fn_0058D870(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D870
 
 // [0x0058D890] sub_0058D890 (30 bytes)
 namespace lift_0058D890 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D620();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -605,19 +569,15 @@ DWORD* fn_0058D890(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D890
 
 // [0x0058D8B0] sub_0058D8B0 (30 bytes)
 namespace lift_0058D8B0 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D680();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -627,19 +587,15 @@ DWORD* fn_0058D8B0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D8B0
 
 // [0x0058D8D0] sub_0058D8D0 (30 bytes)
 namespace lift_0058D8D0 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D6E0();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -649,19 +605,15 @@ DWORD* fn_0058D8D0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D8D0
 
 // [0x0058D8F0] sub_0058D8F0 (30 bytes)
 namespace lift_0058D8F0 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D740();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -671,19 +623,15 @@ DWORD* fn_0058D8F0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D8F0
 
 // [0x0058D910] sub_0058D910 (30 bytes)
 namespace lift_0058D910 {
 // @name AnimatableTransform::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0058D7A0();  // ConstructOnce_0046F580
 
-// @name AnimatableTransform::StoreValueAndSingleton
 // @class AnimatableTransform
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -693,14 +641,12 @@ DWORD* fn_0058D910(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0058D910
 
 // [0x0058D560] sub_0058D560 (87 bytes)
 namespace lift_0058D560 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -711,9 +657,7 @@ extern DWORD mem_00B3F938;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F934;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D560() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -734,14 +678,12 @@ void* fn_0058D560() {
     mem_fs_0 = frame[0];
     return &mem_00B3F934;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D560
 
 // [0x0058D5C0] sub_0058D5C0 (87 bytes)
 namespace lift_0058D5C0 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -752,9 +694,7 @@ extern DWORD mem_00B3F940;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F93C;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D5C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -775,14 +715,12 @@ void* fn_0058D5C0() {
     mem_fs_0 = frame[0];
     return &mem_00B3F93C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D5C0
 
 // [0x0058D620] sub_0058D620 (87 bytes)
 namespace lift_0058D620 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -793,9 +731,7 @@ extern DWORD mem_00B3F948;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F944;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D620() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -816,14 +752,12 @@ void* fn_0058D620() {
     mem_fs_0 = frame[0];
     return &mem_00B3F944;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D620
 
 // [0x0058D680] sub_0058D680 (87 bytes)
 namespace lift_0058D680 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -834,9 +768,7 @@ extern DWORD mem_00B3F950;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F94C;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D680() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -857,14 +789,12 @@ void* fn_0058D680() {
     mem_fs_0 = frame[0];
     return &mem_00B3F94C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D680
 
 // [0x0058D6E0] sub_0058D6E0 (87 bytes)
 namespace lift_0058D6E0 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -875,9 +805,7 @@ extern DWORD mem_00B3F958;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F954;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D6E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -898,14 +826,12 @@ void* fn_0058D6E0() {
     mem_fs_0 = frame[0];
     return &mem_00B3F954;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D6E0
 
 // [0x0058D740] sub_0058D740 (87 bytes)
 namespace lift_0058D740 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -916,9 +842,7 @@ extern DWORD mem_00B3F960;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F95C;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D740() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -939,14 +863,12 @@ void* fn_0058D740() {
     mem_fs_0 = frame[0];
     return &mem_00B3F95C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D740
 
 // [0x0058D7A0] sub_0058D7A0 (87 bytes)
 namespace lift_0058D7A0 {
 // @name AnimatableTransform::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -957,9 +879,7 @@ extern DWORD mem_00B3F968;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B3F964;
 
-// @name AnimatableTransform::initStaticObjectOnce
 // @class AnimatableTransform
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0058D7A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -980,7 +900,6 @@ void* fn_0058D7A0() {
     mem_fs_0 = frame[0];
     return &mem_00B3F964;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0058D7A0
 
 // [0x00586660] sub_00586660 (94 bytes)
@@ -2001,7 +1920,7 @@ namespace lift_00586300 {
 extern uint32_t mem_00B40640;
 extern void (*mem_00925134)();
 
-// @name Node::sub_00586300
+// @name Node::processChildrenRecursive
 // @class Node
 // @summary Recursively processes a node and its child nodes using vtable calls on subobject +0x04.
 // @field Node +0x04 void* subobject_0x04
@@ -4072,18 +3991,15 @@ void fn_0058ACA0(void* self, float arg) {
 // [0x00587E30] sub_00587E30 (66 bytes)
 namespace lift_00587E30 {
 // @name call_AnimatableTransform
-// @summary Auto-lifted identical-shape clone of 0x00450AB0 (fn_00450AB0).
-namespace lift_00450AB0 {
+// @summary Auto-lifted identical-shape clone of 0x00450AB0 (fn_00587E30).
 extern void __stdcall ext_0058F2F0(void* arg, void* self);
 
-// @name call_AnimatableTransform
-// @summary Initializes an object's base vtable pointers, forwards its argument to ext_0058F2F0, and returns self.
 // @field <ClassName> +0x00 uint32_t field_0x00
 // @field <ClassName> +0x04 uint32_t field_0x04
 // @field <ClassName> +0x08 uint32_t field_0x08
 // @field <ClassName> +0x0C uint32_t field_0x0C
 // @field <ClassName> +0x150 uint32_t field_0x150
-void* __thiscall fn_00450AB0(void* self_raw, void* arg) {
+void* __thiscall fn_00587E30(void* self_raw, void* arg) {
     uint8_t* self = static_cast<uint8_t*>(self_raw);
 
     ext_0058F2F0(arg, self);
@@ -4097,14 +4013,12 @@ void* __thiscall fn_00450AB0(void* self_raw, void* arg) {
 
     return self;
 }
-} // namespace lift_00450AB0
 } // namespace lift_00587E30
 
 // [0x0058D040] sub_0058D040 (37 bytes)
 namespace lift_0058D040 {
 // @name ForwardFloatToSubobject2E0
 // @summary Auto-lifted identical-shape clone of 0x0058D010 (ForwardFloatToSubobject2E0).
-namespace lift_0058D010 {
 // Known callee 0x0058B600: sub_0058B600 (160B). Returns a pointer; the original reads a float at +0x04 of it.
 extern void* __cdecl ext_0058B600(void);
 // Known callee 0x00594000: sub_00594000. Returns a pointer (the original uses eax as the base for +0x2E0),
@@ -4113,8 +4027,6 @@ extern void* __cdecl ext_00594000(void);
 // Known callee 0x00678130: sub_00678130 (61B). thiscall (this in ecx), one float stack argument, callee-cleans.
 extern void __thiscall ext_00678130(void* self, float value);
 
-// @name ForwardFloatToSubobject2E0
-// @summary Reads a float at +0x04 of the pointer returned by ext_0058B600, calls ext_00594000 for a base pointer, then passes that float to ext_00678130 on base+0x2E0.
 // @field Unknown +0x04 float field_0x04
 // @field Unknown +0x2E0 void* field_0x2E0
 extern void __cdecl fn_0058D040(void) {
@@ -4124,7 +4036,6 @@ extern void __cdecl fn_0058D040(void) {
     uint8_t* base = static_cast<uint8_t*>(ext_00594000());
     ext_00678130(base + 0x2E0, value);
 }
-} // namespace lift_0058D010
 } // namespace lift_0058D040
 
 // [0x0058B190]
@@ -4980,7 +4891,7 @@ void* __stdcall fn_0058AFF0(void* self, void* arg1, void* arg2, [[maybe_unused]]
         (void)mem_00924FF4;
         std::string msg;
         ext_0058A170(&msg, self);
-        msg += reinterpret_cast<const char*>(0x0092F144);
+        msg += "[";
         std::string num_str;
         ext_00476660(&num_str, arg4);
         msg += num_str;
@@ -5362,7 +5273,6 @@ extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
 extern int mem_00925134;
 
-namespace lift_00589D40 {
 namespace {
 struct CheckedIter {
     void* owner;   // +0x00
@@ -5448,7 +5358,6 @@ void __thiscall fn_00589D40(void* self, void* arg) {
         ext_00427A60(&beginIter);
     }
 }
-} // namespace lift_00589D40
 
 using lift_00589D40::fn_00589D40;
 } // namespace lift_00589D40
@@ -5498,12 +5407,12 @@ void fn_0058BF00(void* self, uint8_t* begin1, uint8_t* end1, uint8_t* begin2, ui
         void* s = ext_00476630(ctx_str, static_cast<const char*>(context));
 
         alignas(8) unsigned char concat_str[32] = {};
-        iat<StrPlusCStrFn>(mem_00924ECC)(concat_str, s, reinterpret_cast<const char*>(0x0093C028));
+        iat<StrPlusCStrFn>(mem_00924ECC)(concat_str, s, ".size");
 
         iat<StrDtorFn>(mem_00924FF4)(ctx_str);
 
         alignas(8) unsigned char prefix_str[32] = {};
-        iat<StrCtorFn>(mem_00924FE4)(prefix_str, reinterpret_cast<const char*>(0x0093C008));
+        iat<StrCtorFn>(mem_00924FE4)(prefix_str, "Comparable objects don't match");
 
         alignas(8) unsigned char exc_obj[64] = {};
         ext_00476530(exc_obj, prefix_str, concat_str);
@@ -6752,12 +6661,12 @@ void* __thiscall fn_005839A0(void* self) {
 
     alignas(8) uint8_t str[0x18];
     reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(
-        str, reinterpret_cast<const char*>(0x009590EC));
+        str, " %14.3f");
     ext_005535B0(base + 0x3D4, str);
     reinterpret_cast<StrDtorFn>(iat_target(mem_00924FF4))(str);
 
     reinterpret_cast<StrCtorFn>(iat_target(mem_00924FE4))(
-        str, reinterpret_cast<const char*>(0x00957700));
+        str, "%6d");
     ext_00553520(base + 0x3D4, str);
     reinterpret_cast<StrDtorFn>(iat_target(mem_00924FF4))(str);
 
@@ -6922,8 +6831,8 @@ void* __thiscall fn_00587FD0(void* self, const void* src) {
     auto* selfBytes = static_cast<uint8_t*>(self);
     const auto* srcBytes = static_cast<const uint8_t*>(src);
     reinterpret_cast<StringCopyCtor>(mem_00924FE0)(selfBytes + 0x14, srcBytes + 0x14);
-    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(selfBytes + 0x30, reinterpret_cast<const char*>(0x00928B5D));
-    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(selfBytes + 0x4C, reinterpret_cast<const char*>(0x00928B5D));
+    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(selfBytes + 0x30, "");
+    reinterpret_cast<StringCStrCtor>(mem_00924FE4)(selfBytes + 0x4C, "");
 
     void* vec = selfBytes + 0x6C;
     lift_field<uint8_t>(self, 0x68) = 1;
@@ -8104,12 +8013,12 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
         if (tok_is(*tok, 0x0095A04C) || tok_is(*tok, 0x00958BDC)) {
             *stream >> *reinterpret_cast<float*>(obj);
         } else if (tok_is(*tok, 0x00959BEC)) {
-            std::string sep(reinterpret_cast<const char*>(0x00959BFC));
+            std::string sep(":END-DOCUMENTATION");
             if (!ext_00696C30(*stream, *reinterpret_cast<std::string*>(obj + 0x04), sep)) {
                 return false;
             }
         } else if (tok_is(*tok, 0x00958D0C)) {
-            std::string sep(reinterpret_cast<const char*>(0x0095A038));
+            std::string sep(":end-documentation");
             if (!ext_00696C30(*stream, *reinterpret_cast<std::string*>(obj + 0x04), sep)) {
                 return false;
             }
@@ -8151,7 +8060,7 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
                     lift_field<float>(obj, 0x3C) = 1.0f;
                     ext_00696BD0(stream, tok);
                     StringVec vec{};
-                    std::string sep(reinterpret_cast<const char*>(0x00958F40));
+                    std::string sep("*/ \t");
                     ext_00665570(tok, &sep, &vec);
                     auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
                     if (tok_is(*first, 0x00958CD0)) {
@@ -8165,7 +8074,7 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
                     lift_field<float>(obj, 0x44) = 1.0f;
                     ext_00696BD0(stream, tok);
                     StringVec vec{};
-                    std::string sep(reinterpret_cast<const char*>(0x00958F40));
+                    std::string sep("*/ \t");
                     ext_00665570(tok, &sep, &vec);
                     auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
                     if (tok_is(*first, 0x0093F8FC)) {
@@ -8187,7 +8096,7 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
                     lift_field<float>(obj, 0x40) = 1.0f;
                     ext_00696BD0(stream, tok);
                     StringVec vec{};
-                    std::string sep(reinterpret_cast<const char*>(0x00958F40));
+                    std::string sep("*/ \t");
                     ext_00665570(tok, &sep, &vec);
                     auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
                     if (tok_is(*first, 0x00958CD8)) {
@@ -8222,7 +8131,7 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
         } else if (tok_is(*tok, 0x00959F3C) || tok_is(*tok, 0x00959F2C)) {
             ext_00696BD0(stream, tok);
             StringVec vec{};
-            std::string sep(reinterpret_cast<const char*>(0x00959E0C));
+            std::string sep("- \t");
             ext_00665570(tok, &sep, &vec);
             auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
             lift_field<int32_t>(obj, 0x60) = std::atol(first->c_str());
@@ -8239,8 +8148,8 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
             lift_field<int32_t>(obj, 0xE0) = 1;
         } else if (tok_is(*tok, 0x00959EE8) || tok_is(*tok, 0x00959ED4)) {
             *stream >> *tok;
-            std::string msg = std::string(reinterpret_cast<const char*>(0x00959CD8)) +
-                              *tok + reinterpret_cast<const char*>(0x00941F08);
+            std::string msg = std::string("Error in \"int loadAMC(const String& file) \": Keyword :CUSTOM-SPECIFIED used with unsupported structure - ") +
+                              *tok + "\n";
             throw_string_exc(msg);
         } else if (tok_is(*tok, 0x00959EC4) || tok_is(*tok, 0x00959EB4)) {
             *stream >> *tok;
@@ -8290,14 +8199,14 @@ bool __thiscall fn_00580100(void* self, std::istream* stream) {
                    tok_is(*tok, 0x00959E98) || tok_is(*tok, 0x00959E8C)) {
             *stream >> lift_field<std::string>(obj, 0xC4);
         } else if (tok_is(*tok, 0x00959E74)) {
-            std::string term(reinterpret_cast<const char*>(0x00959DF8));
+            std::string term(":ASF-REFERENCE-END");
             ext_00696980(stream, &term);
-            std::string msg(reinterpret_cast<const char*>(0x00959D58));
+            std::string msg("Error in \"int loadAMC(const String& file) \": Local ASF declaration using the keywords :ASF-REFERENCE-BEGIN <asf> :ASF-REFERENCE-END not currently supported \n");
             throw_string_exc(msg);
         } else if (tok_is(*tok, 0x00959E5C)) {
-            std::string term(reinterpret_cast<const char*>(0x00959D44));
+            std::string term(":asf-reference-end");
             ext_00696980(stream, &term);
-            std::string msg(reinterpret_cast<const char*>(0x00959D58));
+            std::string msg("Error in \"int loadAMC(const String& file) \": Local ASF declaration using the keywords :ASF-REFERENCE-BEGIN <asf> :ASF-REFERENCE-END not currently supported \n");
             throw_string_exc(msg);
         } else if (tok_is(*tok, 0x00959E54) || tok_is(*tok, 0x00958BF4)) {
             *stream >> lift_field<std::string>(obj, 0x20);

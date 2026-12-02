@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VideoGeneratorDialog.cpp
+// Translated C++20 unit: src/translated/classes/VideoGeneratorDialog.cpp
 #include "lift_compat.h"
 
 // [0x004636E0]

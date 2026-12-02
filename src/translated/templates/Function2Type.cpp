@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/templates/Function2Type.cpp
+// Translated C++20 unit: src/translated/templates/Function2Type.cpp
 #include "lift_compat.h"
+#include <stdexcept>
+
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
 extern "C" void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference);
@@ -17,7 +19,6 @@ void* fn_004ECA70(void* self) {
     return ext_006A6E9E(self, 0, reinterpret_cast<const void*>(&mem_00A2E2F8),
                         reinterpret_cast<const void*>(&mem_00A398B0), 0);
 }
-#include <stdexcept>
 // Known callee 0x0067AB10: sub_0067AB10 (105 bytes). Thiscall: receives the exception-object buffer in ecx.
 extern "C" void ext_0067AB10(void* self);
 

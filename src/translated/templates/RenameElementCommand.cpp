@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/RenameElementCommand.cpp
+// Translated C++20 unit: src/translated/templates/RenameElementCommand.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -35,10 +35,6 @@ namespace lift_004BC9C0 {
 // @name PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_2
 // @class PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand
 // @summary Auto-lifted identical-shape clone of 0x004BC980 (PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_1).
-namespace lift_004BC980 {
-// @name PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_1
-// @class PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand
-// @summary Removes an element from the set, updates its name string, and re-inserts it.
 // @field RenameElementCommand +0x10 void* field_0x10
 // @field RenameElementCommand +0x14 void* field_0x14
 // @field RenameElementCommand +0x34 char field_0x34
@@ -60,7 +56,6 @@ void __thiscall fn_004BC9C0(void* self) {
 
     ext_004BC5B0(container, element, 0);
 }
-} // namespace lift_004BC980
 } // namespace lift_004BC9C0
 
 // [0x00502130] PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RenameElementCommand::vfunc_1 (56 bytes)
@@ -68,10 +63,6 @@ namespace lift_00502130 {
 // @name PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RenameElementCommand::vfunc_1
 // @class PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RenameElementCommand
 // @summary Auto-lifted identical-shape clone of 0x004BC980 (PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_1).
-namespace lift_004BC980 {
-// @name PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_1
-// @class PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand
-// @summary Removes an element from the set, updates its name string, and re-inserts it.
 // @field RenameElementCommand +0x10 void* field_0x10
 // @field RenameElementCommand +0x14 void* field_0x14
 // @field RenameElementCommand +0x34 char field_0x34
@@ -93,7 +84,6 @@ void __thiscall fn_00502130(void* self) {
 
     ext_00501970(container, element, 0);
 }
-} // namespace lift_004BC980
 } // namespace lift_00502130
 
 // [0x00502170] PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RenameElementCommand::vfunc_2 (56 bytes)
@@ -101,10 +91,6 @@ namespace lift_00502170 {
 // @name PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RenameElementCommand::vfunc_2
 // @class PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::RenameElementCommand
 // @summary Auto-lifted identical-shape clone of 0x004BC980 (PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_1).
-namespace lift_004BC980 {
-// @name PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand::vfunc_1
-// @class PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::RenameElementCommand
-// @summary Removes an element from the set, updates its name string, and re-inserts it.
 // @field RenameElementCommand +0x10 void* field_0x10
 // @field RenameElementCommand +0x14 void* field_0x14
 // @field RenameElementCommand +0x34 char field_0x34
@@ -126,7 +112,6 @@ void __thiscall fn_00502170(void* self) {
 
     ext_00501970(container, element, 0);
 }
-} // namespace lift_004BC980
 } // namespace lift_00502170
 
 // [0x004BC900] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_1 (55 bytes)
@@ -168,7 +153,6 @@ namespace lift_004BC940 {
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x10 void* container
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x14 void* target_string
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x18 void* field_0x18
-namespace lift_004BC900 {
 // Known callee 0x004BBEB0: std::vector<std::string*>::find_and_erase_null (Finds an element in a vector of std::string*, nulls it out, erases it, and returns its index.)
 extern int32_t __thiscall ext_004BBEB0(void* self, uint32_t* elem_ptr);
 // Callee 0x004BC4B0 (253 bytes, not yet lifted): thiscall taking (string*, 0).
@@ -176,9 +160,6 @@ extern void __thiscall ext_004BC4B0(void* self, void* arg, int32_t flag);
 // IAT slot for MSVCP80 std::basic_string<char>::operator=(const basic_string&).
 extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
 
-// @name PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_1
-// @class PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand
-// @summary Removes the current string pointer from the container at +0x10 (nulling its slot), copies the string at +0x34 into the string referenced by +0x14, then calls 0x004BC4B0 on the container with that string and a zero flag.
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x10 void* container
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x14 void* target_string
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand +0x34 void* field_0x34
@@ -196,7 +177,6 @@ void fn_004BC940(void* self) {
 
     ext_004BC4B0(container, target, 0);
 }
-} // namespace lift_004BC900
 } // namespace lift_004BC940
 
 // [0x004BA4C0] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::RenameElementCommand::vfunc_3 (191 bytes)

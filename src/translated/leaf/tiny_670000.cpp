@@ -1,10 +1,15 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_670000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_670000.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+
 extern "C" void __fastcall ext_00671040(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_0067AEE8
+// @name popReturnToEdiAndRet4
 // @summary Pops the return address into edi and returns, releasing 4 bytes of stack arguments.
 extern "C" void __stdcall fn_0067AEE8() {
     // Branchless tiny leaf: restores edi from the stack, then returns popping 4 bytes of arguments.
@@ -24,11 +29,8 @@ extern "C" void __stdcall fn_0067AF28(void* arg) {
 extern "C" void __fastcall ext_00679990(void* self);
 extern "C" void __fastcall ext_0067A080(void* self);
 extern "C" int mem_0098C5E4;
-#include <cstddef>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_006710E0
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00671040 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006710E0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -38,8 +40,6 @@ extern "C" void* __fastcall fn_006710E0(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-#include <cstdio>
-#include <cstring>
 
 // [0x00675670] sub_00675670 (6 bytes)
 // @name getGlobal_00B59DB8
@@ -163,10 +163,7 @@ void SetIntValueAndSetFlag(void* self, DWORD value) {
 namespace lift_00672020 {
 // @name CompoundRenderable::vfunc_7
 // @summary Auto-lifted identical-shape clone of 0x0052EF20 (CompoundRenderable::vfunc_7).
-namespace lift_0052EF20 {
-// @name CompoundRenderable::vfunc_7
 // @class CompoundRenderable
-// @summary Forwards to vtable slot 6 of the object at this+0x10, passing this as the single argument.
 // @field CompoundRenderable +0x10 void* field_0x10
 void fn_00672020(void* self) {
     // Child object pointer stored at this+0x10.
@@ -182,17 +179,13 @@ void fn_00672020(void* self) {
     using SlotFn = void (*)(void* self_obj, void* arg);
     reinterpret_cast<SlotFn>(slot)(child, self);
 }
-} // namespace lift_0052EF20
 } // namespace lift_00672020
 
 // [0x00672040] sub_00672040 (17 bytes)
 namespace lift_00672040 {
 // @name CompoundRenderable::vfunc_7
 // @summary Auto-lifted identical-shape clone of 0x0052EF20 (CompoundRenderable::vfunc_7).
-namespace lift_0052EF20 {
-// @name CompoundRenderable::vfunc_7
 // @class CompoundRenderable
-// @summary Forwards to vtable slot 6 of the object at this+0x10, passing this as the single argument.
 // @field CompoundRenderable +0x10 void* field_0x10
 void fn_00672040(void* self) {
     // Child object pointer stored at this+0x10.
@@ -208,17 +201,13 @@ void fn_00672040(void* self) {
     using SlotFn = void (*)(void* self_obj, void* arg);
     reinterpret_cast<SlotFn>(slot)(child, self);
 }
-} // namespace lift_0052EF20
 } // namespace lift_00672040
 
 // [0x00672060] sub_00672060 (17 bytes)
 namespace lift_00672060 {
 // @name CompoundRenderable::vfunc_7
 // @summary Auto-lifted identical-shape clone of 0x0052EF20 (CompoundRenderable::vfunc_7).
-namespace lift_0052EF20 {
-// @name CompoundRenderable::vfunc_7
 // @class CompoundRenderable
-// @summary Forwards to vtable slot 6 of the object at this+0x10, passing this as the single argument.
 // @field CompoundRenderable +0x10 void* field_0x10
 void fn_00672060(void* self) {
     // Child object pointer stored at this+0x10.
@@ -234,7 +223,6 @@ void fn_00672060(void* self) {
     using SlotFn = void (*)(void* self_obj, void* arg);
     reinterpret_cast<SlotFn>(slot)(child, self);
 }
-} // namespace lift_0052EF20
 } // namespace lift_00672060
 
 // [0x00673B60] sub_00673B60 (17 bytes)
@@ -369,9 +357,6 @@ int __thiscall fn_006722B0(Unknown* self, int arg) {
 namespace lift_006721D0 {
 // @name popReturnToEdiAndRet4
 // @summary Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).
-namespace lift_006722B0 {
-// @name popReturnToEdiAndRet4
-// @summary Forwards its single stack argument, together with this, to virtual slot 0x7C of the subobject at +0x4 and returns the result.
 // @field Unknown +0x04 ptr subobject
 
 struct Subobject;
@@ -390,16 +375,12 @@ int __thiscall fn_006721D0(Unknown* self, int arg) {
     ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x9C / sizeof(void*)]);
     return fn(self, arg);
 }
-} // namespace lift_006722B0
 } // namespace lift_006721D0
 
 // [0x006722D0] sub_006722D0 (26 bytes)
 namespace lift_006722D0 {
 // @name popReturnToEdiAndRet4
 // @summary Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).
-namespace lift_006722B0 {
-// @name popReturnToEdiAndRet4
-// @summary Forwards its single stack argument, together with this, to virtual slot 0x7C of the subobject at +0x4 and returns the result.
 // @field Unknown +0x04 ptr subobject
 
 struct Subobject;
@@ -418,7 +399,6 @@ int __thiscall fn_006722D0(Unknown* self, int arg) {
     ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x80 / sizeof(void*)]);
     return fn(self, arg);
 }
-} // namespace lift_006722B0
 } // namespace lift_006722D0
 
 // [0x0067B310] sub_0067B310 (24 bytes)
@@ -512,10 +492,7 @@ int __stdcall fn_0067ADB0(void* self) {
 namespace lift_00672410 {
 // @name <ClassName> (unknown; accessed fields are raw offsets)::ScaledRangeDivide160
 // @summary Auto-lifted identical-shape clone of 0x00553F70 (ScaledRangeDivide160).
-namespace lift_00553F70 {
-// @name <ClassName> (unknown; accessed fields are raw offsets)::ScaledRangeDivide160
 // @class <ClassName> (unknown; accessed fields are raw offsets)
-// @summary Returns 0 if field +0x04 is zero; otherwise returns (field +0x08 - field +0x04) / 160 using a 0x66666667 magic-multiply with sign fix-up.
 // @field <ClassName> +0x04 int32_t field_0x04
 // @field <ClassName> +0x08 int32_t field_0x08
 int32_t fn_00672410(void* self) {
@@ -542,17 +519,13 @@ int32_t fn_00672410(void* self) {
     uint32_t signBit = static_cast<uint32_t>(q) >> 31;
     return static_cast<int32_t>(static_cast<uint32_t>(signBit) + static_cast<uint32_t>(q));
 }
-} // namespace lift_00553F70
 } // namespace lift_00672410
 
 // [0x00675DB0] sub_00675DB0 (31 bytes)
 namespace lift_00675DB0 {
 // @name <ClassName> (unknown; accessed fields are raw offsets)::ScaledRangeDivide160
 // @summary Auto-lifted identical-shape clone of 0x00553F70 (ScaledRangeDivide160).
-namespace lift_00553F70 {
-// @name <ClassName> (unknown; accessed fields are raw offsets)::ScaledRangeDivide160
 // @class <ClassName> (unknown; accessed fields are raw offsets)
-// @summary Returns 0 if field +0x04 is zero; otherwise returns (field +0x08 - field +0x04) / 160 using a 0x66666667 magic-multiply with sign fix-up.
 // @field <ClassName> +0x04 int32_t field_0x04
 // @field <ClassName> +0x08 int32_t field_0x08
 int32_t fn_00675DB0(void* self) {
@@ -579,7 +552,6 @@ int32_t fn_00675DB0(void* self) {
     uint32_t signBit = static_cast<uint32_t>(q) >> 31;
     return static_cast<int32_t>(static_cast<uint32_t>(signBit) + static_cast<uint32_t>(q));
 }
-} // namespace lift_00553F70
 } // namespace lift_00675DB0
 
 // [0x00679A30] sub_00679A30 (10 bytes)
@@ -614,7 +586,6 @@ namespace lift_0067ADE0 {
 // IAT slot for KERNEL32!GetCurrentThreadId
 extern DWORD(__stdcall* mem_00924244)();
 
-namespace lift_0067ADE0 {
 // @name isOwnedByCurrentThread
 // @summary Returns 1 if the current thread id equals the owner thread id stored at +0x14 of the object referenced by this->+0x0C, else 0.
 // @field Unknown +0x0C void* field_0x0C
@@ -623,7 +594,6 @@ extern BOOLEAN __fastcall fn_0067ADE0(void* self) {
     DWORD currentThreadId = mem_00924244();
     return currentThreadId == lift_field<DWORD>(inner, 0x14) ? 1 : 0;
 }
-} // namespace lift_0067ADE0
 } // namespace lift_0067ADE0
 
 // [0x0067ECF0] sub_0067ECF0 (30 bytes)

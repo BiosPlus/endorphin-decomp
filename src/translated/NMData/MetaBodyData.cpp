@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/MetaBodyData.cpp
+// Translated C++20 unit: src/translated/NMData/MetaBodyData.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
+
 extern "C" void __thiscall ext_0058A370(void* self, void* a, void* b);
 extern "C" const float* ext_005B11F0(void* self);
 extern "C" const float* __thiscall ext_005B11F0(void* self);
@@ -83,7 +84,6 @@ void __thiscall fn_005B6E70(void* this_ptr, const float* scale) {
 // @field NMData::MetaBodyData +0x10 void* field_0x10
 // @field NMData::MetaBodyData +0x158 void* field_0x158
 
-#include "lift_compat.h"
 
 extern "C" const float* __thiscall ext_005B11F0(void* self);
 
@@ -1016,7 +1016,7 @@ void __thiscall fn_005C0A50(void* self, void* arg0) {
         void* raw = ext_006A5C62(0x1A0);
         void* obj = raw ? ext_005CC2F0(raw) : nullptr;
         MsvcStringStorage default_str{};
-        mem_00924FE4(&default_str, reinterpret_cast<const char*>(0x0095E8A0));
+        mem_00924FE4(&default_str, "col");
         using Vfunc5C = void (__thiscall*)(void*, void*);
         void** vtable = *reinterpret_cast<void***>(obj);
         reinterpret_cast<Vfunc5C>(vtable[0x5C / 4])(obj, &default_str);

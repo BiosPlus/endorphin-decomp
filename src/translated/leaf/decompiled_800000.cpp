@@ -1,10 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_800000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_800000.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdarg>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
-#include <cstdio>
+#include <vector>
 
-#include <cstdio>
 namespace lift_0080FC40 {
 extern uint32_t ext_008596E0(uint32_t size);
 
@@ -14,9 +16,6 @@ uint32_t fn_0080FC40(uint32_t size) {
     return ext_008596E0(size);
 }
 } // namespace lift_0080FC40
-#include <cstdarg>
-#include <cmath>
-#include <vector>
 
 // [0x0080B530] sub_0080B530 (16 bytes)
 namespace lift_0080B530 {
@@ -59,24 +58,17 @@ void* fn_0080B560(void* hMem) {
 namespace lift_0080B670 {
 // @name GlobalAllocZeroWrapper
 // @summary Auto-lifted identical-shape clone of 0x0080FC40 (GlobalAllocZeroWrapper).
-namespace lift_0080FC40 {
 extern uint32_t ext_008599F0(uint32_t size);
 
-// @name GlobalAllocZeroWrapper
-// @summary Forwards its single uint32_t size argument to ext_008596E0 (GlobalAllocZeroFlags clone) and returns the result.
 uint32_t fn_0080B670(uint32_t size) {
     return ext_008599F0(size);
 }
-} // namespace lift_0080FC40
 } // namespace lift_0080B670
 
 // [0x0080C690] sub_0080C690 (16 bytes)
 namespace lift_0080C690 {
 // @name GlobalFreeForwarder
 // @summary Auto-lifted identical-shape clone of 0x0085BFE0 (GlobalFreeForwarder_0085BFE0).
-namespace lift_0085BFE0 {
-// @name GlobalFreeForwarder
-// @summary Forwards its single stack argument (an HGLOBAL) to ext_00859730 (GlobalFree wrapper) and returns the result.
 
 extern HGLOBAL ext_0085A650(HGLOBAL hMem);
 
@@ -84,7 +76,6 @@ uint32_t __cdecl fn_0080C690(uint32_t hMem) {
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
         ext_0085A650(reinterpret_cast<HGLOBAL>(static_cast<uintptr_t>(hMem)))));
 }
-} // namespace lift_0085BFE0
 } // namespace lift_0080C690
 
 // [0x0080FC50]
@@ -320,80 +311,60 @@ DWORD fn_0080B5B0(DWORD a, DWORD b, DWORD c) {
 namespace lift_0080B5D0 {
 // @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
-namespace lift_0080B590 {
-// @name copyMemoryDwordThenBytesForward
-// @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_008597E0(void* dst, const void* src, size_t n);
 
 void* fn_0080B5D0(void* dst, const void* src, size_t n) {
     return ext_008597E0(dst, src, n);
 }
-} // namespace lift_0080B590
 } // namespace lift_0080B5D0
 
 // [0x0080B630] sub_0080B630 (32 bytes)
 namespace lift_0080B630 {
 // @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
-namespace lift_0080B590 {
-// @name copyMemoryDwordThenBytesForward
-// @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_008598E0(void* dst, const void* src, size_t n);
 
 void* fn_0080B630(void* dst, const void* src, size_t n) {
     return ext_008598E0(dst, src, n);
 }
-} // namespace lift_0080B590
 } // namespace lift_0080B630
 
 // [0x0080B650] sub_0080B650 (32 bytes)
 namespace lift_0080B650 {
 // @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
-namespace lift_0080B590 {
-// @name copyMemoryDwordThenBytesForward
-// @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_00859930(void* dst, const void* src, size_t n);
 
 void* fn_0080B650(void* dst, const void* src, size_t n) {
     return ext_00859930(dst, src, n);
 }
-} // namespace lift_0080B590
 } // namespace lift_0080B650
 
 // [0x0080B6A0] sub_0080B6A0 (32 bytes)
 namespace lift_0080B6A0 {
 // @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
-namespace lift_0080B590 {
-// @name copyMemoryDwordThenBytesForward
-// @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_00859A50(void* dst, const void* src, size_t n);
 
 void* fn_0080B6A0(void* dst, const void* src, size_t n) {
     return ext_00859A50(dst, src, n);
 }
-} // namespace lift_0080B590
 } // namespace lift_0080B6A0
 
 // [0x0080EBB0] sub_0080EBB0 (32 bytes)
 namespace lift_0080EBB0 {
 // @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
-namespace lift_0080B590 {
-// @name copyMemoryDwordThenBytesForward
-// @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_0085C2E0(void* dst, const void* src, size_t n);
 
 void* fn_0080EBB0(void* dst, const void* src, size_t n) {
     return ext_0085C2E0(dst, src, n);
 }
-} // namespace lift_0080B590
 } // namespace lift_0080EBB0
 
 // [0x00809540] sub_00809540 (64 bytes)
@@ -503,7 +474,6 @@ uint32_t __cdecl fn_0080B540(uint32_t handle, uint32_t size) {
 
 // [0x00803B60] sub_00803B60 (67 bytes)
 namespace lift_00803B60 {
-namespace lift_00803B60 {
 // @name distanceManhattan3D_00803B60
 // @summary Returns |a.x-b.x| + |a.y-b.y| + |a.z-b.z| for two float vectors at ecx and eax (Manhattan distance), rounding each step to float as the x87 code did.
 // @field Unknown +0x00 float field_0x00
@@ -521,15 +491,11 @@ float fn_00803B60(const void* ecx, const void* eax) {
     return sumXY + dz;
 }
 } // namespace lift_00803B60
-} // namespace lift_00803B60
 
 // [0x0080B5F0] sub_0080B5F0 (32 bytes)
 namespace lift_0080B5F0 {
 // @name LocalBlockResizeThunk
 // @summary Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).
-namespace lift_0080B540 {
-// @name LocalBlockResizeThunk
-// @summary Forwards handle and size arguments to LocalBlockResize.
 
 
 extern uint32_t __cdecl ext_00859830(uint32_t handle, uint32_t size);
@@ -537,16 +503,12 @@ extern uint32_t __cdecl ext_00859830(uint32_t handle, uint32_t size);
 uint32_t __cdecl fn_0080B5F0(uint32_t handle, uint32_t size) {
     return ext_00859830(handle, size);
 }
-} // namespace lift_0080B540
 } // namespace lift_0080B5F0
 
 // [0x0080B610] sub_0080B610 (32 bytes)
 namespace lift_0080B610 {
 // @name LocalBlockResizeThunk
 // @summary Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).
-namespace lift_0080B540 {
-// @name LocalBlockResizeThunk
-// @summary Forwards handle and size arguments to LocalBlockResize.
 
 
 extern uint32_t __cdecl ext_008598C0(uint32_t handle, uint32_t size);
@@ -554,7 +516,6 @@ extern uint32_t __cdecl ext_008598C0(uint32_t handle, uint32_t size);
 uint32_t __cdecl fn_0080B610(uint32_t handle, uint32_t size) {
     return ext_008598C0(handle, size);
 }
-} // namespace lift_0080B540
 } // namespace lift_0080B610
 
 // [0x00802D40]
@@ -1445,7 +1406,6 @@ uint32_t fn_0080DC60(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
 namespace lift_00806CC0 {
 // @name classic_read_dispatch
 // @summary Auto-lifted identical-shape clone of 0x00806940 (classic_read_dispatch).
-namespace lift_00806940 {
 extern uint32_t __cdecl ext_008071E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
                                          uint32_t a5, uint32_t a6, uint32_t a7);
 extern void __cdecl ext_0080A800(const char* fmt, ...);
@@ -1456,8 +1416,6 @@ extern const char mem_00AB4198[];
 extern const char mem_00AB41C4[];
 extern const char mem_00AB4204[];
 
-// @name classic_read_dispatch
-// @summary Dispatches a classic-file read by fileid: 0xFFF2 forwards to ext_00807150; 0xFFF0 fetches key info via ext_00809A50, then reads bytes via ext_00806AB0 (splitting at the 0x30-byte boundary); other fileids log an error and return 10.
 uint32_t fn_00806CC0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
                      uint32_t a5, uint32_t a6, uint32_t a7) {
     if (a3 == 0xFFF2u) {
@@ -1512,7 +1470,6 @@ uint32_t fn_00806CC0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     const uint32_t ecx2 = esi2 + (a5 << 2);
     return ext_00806E30(a1, a4 + ecx2, ebp2, a6);
 }
-} // namespace lift_00806940
 } // namespace lift_00806CC0
 
 // [0x00809480]
@@ -1574,14 +1531,11 @@ uint32_t fn_0080F860(uint32_t a1, uint32_t a2, uint32_t a3) {
 namespace lift_0080A480 {
 // @name BitStreamCtx::setup
 // @summary Auto-lifted identical-shape clone of 0x00809480 (BitStreamCtx::setup).
-namespace lift_00809480 {
 extern uint32_t ext_0080A800(uint32_t a, uint32_t b);
 extern uint32_t ext_0080ACF0(uint32_t a, void* obj);
 extern uint32_t ext_0080B060(uint32_t a);
 
-// @name BitStreamCtx::setup
 // @class BitStreamCtx
-// @summary Validates a 0xFFF1 request and configures bit-count fields, then runs read helpers and maps the result to a code.
 // @field BitStreamCtx +0x10 uint16_t width
 // @field BitStreamCtx +0x12 uint32_t param
 // @field BitStreamCtx +0x16 uint16_t byteCount
@@ -1608,7 +1562,6 @@ uint32_t fn_0080A480(uint8_t* ctx, uint32_t tag, uint32_t width, uint32_t bits, 
     ext_0080A800(0xAB5C08, r & 0xffff);
     return ext_0080B060(r);
 }
-} // namespace lift_00809480
 } // namespace lift_0080A480
 
 // [0x0080F890] sub_0080F890 (40 bytes)

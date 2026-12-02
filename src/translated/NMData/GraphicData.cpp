@@ -1,16 +1,16 @@
-// Lifted C++ translation unit: lifted/NMData/GraphicData.cpp
+// Translated C++20 unit: src/translated/NMData/GraphicData.cpp
 #include "lift_compat.h"
+#include <new>
+#include <string>
+
 // Known callee 0x0058F6B0: NMData::AxisDefineSensorData::vfunc_14 (Returns arg1; if arg2 == 0x199 calls sub_00661650 on arg1, otherwise calls AnimatableTransform::vfunc_13 on self with (arg1, arg2).)
 extern "C" void ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
 // Known callee 0x00661650 (35B): sub_00661650, thiscall-style with one stack argument.
 extern "C" void ext_00661650(void* self, void* arg);
 extern "C" void* __cdecl ext_005B11F0(void* self);
-#include <string>
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_00587C80(void* self, void* owner);
 
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_00587C80(void* self, void* owner);
 // @summary If arg2 == 0x9C, forwards arg1 to sub_00661650 with the subobject at this+0x154; otherwise forwards (arg1, arg2) to AxisDefineSensorData::vfunc_14. Always returns arg1.

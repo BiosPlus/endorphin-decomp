@@ -1,33 +1,34 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_650000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_650000.cpp
 #include "lift_compat.h"
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <istream>
+#include <memory>
 #include <new>
+#include <stdexcept>
 #include <string>
 
-#include <string>
 namespace lift_005136C0 {
-// @name sub_005136C0
+// @name Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>::DwordPairInitFromCall
 // @summary Auto-lifted identical-shape clone of 0x00500310 (DwordPairInitFromCall_00500310).
-namespace lift_00500310 {
 // Callee 0x004FFD60: sub_004FFD60 (35B). Called with ECX passed through as `this`, two stack args, DWORD result in EAX.
 extern DWORD ext_00511E40(void* self, DWORD a, DWORD b);
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
 extern void* ext_0055DA20(void* self, DWORD a, DWORD b);
 
-// @name DwordPairInitFromCall_00500310
-// @summary Calls ext_004FFD60 with the incoming this and second argument, then initialises the pair object (first argument) with that result and the second argument via initDwordPair; returns the pair object.
 void* fn_005136C0(void* self, void* pair, DWORD b) {
     const DWORD value = ext_00511E40(self, b, 0);
     ext_0055DA20(pair, value, b);
     return pair;
 }
-} // namespace lift_00500310
 } // namespace lift_005136C0
-#include <cstring>
-#include <cstdint>
-#include <cmath>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_005142F0 {
 // Known callee 0x005136C0: sub_005136C0 (Auto-lifted identical-shape clone of 0x00500310 (DwordPairInitFromCall_00500310).)
 extern void* ext_005136C0(void* self, void* pair, DWORD b);
@@ -42,19 +43,10 @@ void* fn_005142F0(void* self, void* pair) {
     return self;
 }
 } // namespace lift_005142F0
-#include <stdexcept>
-#include <bit>
-#include <cstddef>
-#include <istream>
-#include <memory>
 
-#include <memory>
 namespace lift_0051E7D0 {
-// @name sub_0051E7D0
+// @name WrapPairInit_005142F0
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name DWORD_RangeCopy_thiscall
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00500430(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -62,12 +54,8 @@ DWORD* __thiscall fn_0051E7D0(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_00500430(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_0051E7D0
-#include <cstdio>
-#include <algorithm>
 
-#include <algorithm>
 namespace lift_00519D10 {
 // @name checkStringMatchIndex
 // @summary Returns 0 if the string matches the first global string, 1 if it matches the second, or 0 otherwise.
@@ -174,7 +162,6 @@ extern int mem_00AECC44;  // .data table of two const char* keys (2 x uint32_t)
 
 // @name MatchStringAgainstKeyTable
 // @summary Compares a std::string argument against the two key strings in the table at mem_00AECC44 and returns the index of the first match (0 or 1), or 3 if neither matches.
-namespace lift_00519C40 {
 // Original behavior (cdecl; caller cleans up the two pushed args):
 //   for i in 0..1:
 //       if (operator==(*str, table[i])) return i;
@@ -193,13 +180,11 @@ extern uint32_t __cdecl fn_00519C40(void* str) {
     return 3;
 }
 } // namespace lift_00519C40
-} // namespace lift_00519C40
 
 // [0x0051AE90] sub_0051AE90 (57 bytes)
 namespace lift_0051AE90 {
 // @name ExprParser::ReadMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, 0>::GetFloatFromSubobjectAndForward
 // @summary Auto-lifted identical-shape clone of 0x0051AEF0 (GetFloatFromSubobjectAndForward_0051AEF0).
-namespace lift_0051AEF0 {
 // Known callee 0x0051AD40: sub_0051AD40 (thiscall taking one float argument; signature inferred from the call site, 127 bytes).
 extern void ext_0051AC30(void* self, float value);
 
@@ -216,9 +201,7 @@ static float call_vslot1_float(void* obj, void* arg) {
     return fn(obj, arg);
 }
 
-// @name ExprParser::ReadMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, 0>::GetFloatFromSubobjectAndForward
 // @class ExprParser::ReadMethodType<NMData::RealChannel, float, &public: float __thiscall NMData::RealChannel::getValue(void) const, 0>
-// @summary Queries a float from the object at self->+0x24 (or a global fallback object) via vtable slot 1, then forwards that float to sub_0051AD40 on self.
 // @field Unknown +0x24 void* subobject
 // @field Subobject +0x04 void* object
 void fn_0051AE90(void* self) {
@@ -236,7 +219,6 @@ void fn_0051AE90(void* self) {
 
     ext_0051AC30(self, value);
 }
-} // namespace lift_0051AEF0
 } // namespace lift_0051AE90
 
 // [0x00516EB0] sub_00516EB0 (59 bytes)
@@ -432,12 +414,9 @@ void* fn_00510830(uint8_t* first, uint8_t* last, uint8_t* d_last) {
 namespace lift_0051E560 {
 // @name StateMachine::State::DestroyElementsAndReset
 // @summary Auto-lifted identical-shape clone of 0x00505DC0 (Unknown::DestroyElementsAndReset_00505DC0).
-namespace lift_00505DC0 {
 extern void ext_006A5C5C(void* ptr);
 
-// @name StateMachine::State::DestroyElementsAndReset
 // @class StateMachine::State
-// @summary Destroys each 0x28-byte element in the vector at this+0x4..this+0x8 via its vtable slot 0 (deleting flag 0), frees the storage, and clears begin/end/capacity.
 // @field Unknown +0x04 void* m_begin
 // @field Unknown +0x08 void* m_end
 // @field Unknown +0x0C void* m_capacity
@@ -456,18 +435,14 @@ void fn_0051E560(void* self) {
     lift_field<void*>(self, 0x8) = nullptr;
     lift_field<void*>(self, 0xC) = nullptr;
 }
-} // namespace lift_00505DC0
 } // namespace lift_0051E560
 
 // [0x00510880] sub_00510880 (74 bytes)
 namespace lift_00510880 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-namespace lift_00481C90 {
 extern void ext_0050FD30(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
 
-// @name SortHeapRange
-// @summary Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.
 void fn_00510880(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
     while (n > 1) {
@@ -478,18 +453,14 @@ void fn_00510880(uint32_t* first, uint32_t* last, uint32_t pred) {
         n = last - first;
     }
 }
-} // namespace lift_00481C90
 } // namespace lift_00510880
 
 // [0x005108D0] sub_005108D0 (74 bytes)
 namespace lift_005108D0 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-namespace lift_00481C90 {
 extern void ext_0050FE00(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
 
-// @name SortHeapRange
-// @summary Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.
 void fn_005108D0(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
     while (n > 1) {
@@ -500,18 +471,14 @@ void fn_005108D0(uint32_t* first, uint32_t* last, uint32_t pred) {
         n = last - first;
     }
 }
-} // namespace lift_00481C90
 } // namespace lift_005108D0
 
 // [0x00519060] sub_00519060 (74 bytes)
 namespace lift_00519060 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-namespace lift_00481C90 {
 extern void ext_00518A00(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
 
-// @name SortHeapRange
-// @summary Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.
 void fn_00519060(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
     while (n > 1) {
@@ -522,18 +489,14 @@ void fn_00519060(uint32_t* first, uint32_t* last, uint32_t pred) {
         n = last - first;
     }
 }
-} // namespace lift_00481C90
 } // namespace lift_00519060
 
 // [0x005190B0] sub_005190B0 (74 bytes)
 namespace lift_005190B0 {
 // @name SortHeapRange
 // @summary Auto-lifted identical-shape clone of 0x00481C90 (SortHeapRange).
-namespace lift_00481C90 {
 extern void ext_00518A80(uint32_t* first, ptrdiff_t hole, ptrdiff_t count, uint32_t value, uint32_t pred);
 
-// @name SortHeapRange
-// @summary Heap-sorts a range of 4-byte elements in place (pop-heap loop); pred is forwarded to the sift-down helper.
 void fn_005190B0(uint32_t* first, uint32_t* last, uint32_t pred) {
     ptrdiff_t n = last - first;
     while (n > 1) {
@@ -544,7 +507,6 @@ void fn_005190B0(uint32_t* first, uint32_t* last, uint32_t pred) {
         n = last - first;
     }
 }
-} // namespace lift_00481C90
 } // namespace lift_005190B0
 
 // [0x00518030] sub_00518030 (74 bytes)
@@ -579,17 +541,13 @@ void* fn_00518030(void* self) {
 namespace lift_0051AE60 {
 // @name Vector20::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
-namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_0051A6D0(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Vector20::RelocateRangeBackwardWrapper
 // @class Vector20
-// @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_0051AE60(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_0051A6D0(begin, end, value);
 }
-} // namespace lift_0054F290
 } // namespace lift_0051AE60
 
 // [0x00518080] sub_00518080 (76 bytes)
@@ -768,12 +726,9 @@ uint8_t* fn_0051DF60(uint8_t* begin, uint8_t* end, uint32_t key) {
 namespace lift_0051AE20 {
 // @name NMData::RealChannel::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0051A9A0();  // ConstructOnce_0046F580
 
-// @name NMData::RealChannel::StoreValueAndSingleton
 // @class NMData::RealChannel
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -783,19 +738,15 @@ DWORD* fn_0051AE20(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0051AE20
 
 // [0x0051AE40] sub_0051AE40 (30 bytes)
 namespace lift_0051AE40 {
 // @name NMData::QuatChannel::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_0051AA00();  // ConstructOnce_0046F580
 
-// @name NMData::QuatChannel::StoreValueAndSingleton
 // @class NMData::QuatChannel
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -805,14 +756,12 @@ DWORD* fn_0051AE40(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_0051AE40
 
 // [0x00511A80] sub_00511A80 (87 bytes)
 namespace lift_00511A80 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -823,8 +772,6 @@ extern DWORD mem_00AEBDA8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDA4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511A80() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -845,14 +792,12 @@ void* fn_00511A80() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDA4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511A80
 
 // [0x00511AE0] sub_00511AE0 (87 bytes)
 namespace lift_00511AE0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -863,8 +808,6 @@ extern DWORD mem_00AEBDB0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDAC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511AE0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -885,14 +828,12 @@ void* fn_00511AE0() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDAC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511AE0
 
 // [0x00511B40] sub_00511B40 (87 bytes)
 namespace lift_00511B40 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -903,8 +844,6 @@ extern DWORD mem_00AEBDB8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDB4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511B40() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -925,14 +864,12 @@ void* fn_00511B40() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDB4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511B40
 
 // [0x00511BA0] sub_00511BA0 (87 bytes)
 namespace lift_00511BA0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -943,8 +880,6 @@ extern DWORD mem_00AEBDC0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDBC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511BA0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -965,14 +900,12 @@ void* fn_00511BA0() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDBC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511BA0
 
 // [0x00511C00] sub_00511C00 (87 bytes)
 namespace lift_00511C00 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -983,8 +916,6 @@ extern DWORD mem_00AEBDC8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDC4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511C00() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1005,14 +936,12 @@ void* fn_00511C00() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDC4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511C00
 
 // [0x00511C60] sub_00511C60 (87 bytes)
 namespace lift_00511C60 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1023,8 +952,6 @@ extern DWORD mem_00AEBDD0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDCC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511C60() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1045,14 +972,12 @@ void* fn_00511C60() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDCC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511C60
 
 // [0x00511CC0] sub_00511CC0 (87 bytes)
 namespace lift_00511CC0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1063,8 +988,6 @@ extern DWORD mem_00AEBDD8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDD4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511CC0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1085,14 +1008,12 @@ void* fn_00511CC0() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDD4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511CC0
 
 // [0x00511D20] sub_00511D20 (87 bytes)
 namespace lift_00511D20 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1103,8 +1024,6 @@ extern DWORD mem_00AEBDE0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDDC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511D20() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1125,14 +1044,12 @@ void* fn_00511D20() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDDC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511D20
 
 // [0x00511D80] sub_00511D80 (87 bytes)
 namespace lift_00511D80 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1143,8 +1060,6 @@ extern DWORD mem_00AEBDE8;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDE4;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511D80() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1165,14 +1080,12 @@ void* fn_00511D80() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDE4;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511D80
 
 // [0x00511DE0] sub_00511DE0 (87 bytes)
 namespace lift_00511DE0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1183,8 +1096,6 @@ extern DWORD mem_00AEBDF0;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEBDEC;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_00511DE0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1205,14 +1116,12 @@ void* fn_00511DE0() {
     mem_fs_0 = frame[0];
     return &mem_00AEBDEC;
 }
-} // namespace lift_004CAE30
 } // namespace lift_00511DE0
 
 // [0x0051A9A0] sub_0051A9A0 (87 bytes)
 namespace lift_0051A9A0 {
 // @name NMData::RealChannel::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1223,9 +1132,7 @@ extern DWORD mem_00AEC780;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEC77C;
 
-// @name NMData::RealChannel::initStaticObjectOnce
 // @class NMData::RealChannel
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0051A9A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1246,14 +1153,12 @@ void* fn_0051A9A0() {
     mem_fs_0 = frame[0];
     return &mem_00AEC77C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0051A9A0
 
 // [0x0051AA00] sub_0051AA00 (87 bytes)
 namespace lift_0051AA00 {
 // @name NMData::QuatChannel::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1264,9 +1169,7 @@ extern DWORD mem_00AEC788;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00AEC784;
 
-// @name NMData::QuatChannel::initStaticObjectOnce
 // @class NMData::QuatChannel
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_0051AA00() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1287,7 +1190,6 @@ void* fn_0051AA00() {
     mem_fs_0 = frame[0];
     return &mem_00AEC784;
 }
-} // namespace lift_004CAE30
 } // namespace lift_0051AA00
 
 // [0x0051A6D0]
@@ -1307,14 +1209,11 @@ extern void* fn_0051A6D0(void* first, void* last, void* destEnd) {
 namespace lift_00658CF0 {
 // @name ResetVtablesAndRelease
 // @summary Auto-lifted identical-shape clone of 0x00649840 (Unknown::ResetVtablesAndRelease).
-namespace lift_00649840 {
 // Known callee 0x00648F90: RelationshipRPROMagnet::vfunc_50 (Releases and clears field_0x94 if non-null after invoking vtable+0x1c)
 extern void __thiscall ext_00658BC0(void* self);
 // Known callee 0x00645EB0: Unknown::ResetHandleAndForwardSubobject (Writes three rdata pointers into the object, releases the handle at +0x10 if non-null, zeroes +0x10..+0x18, then tail-calls fn_0065F440 on the subobject at +0x8.)
 extern void __fastcall ext_00645EB0(void* self);
 
-// @name ResetVtablesAndRelease
-// @summary Installs three vtable pointers into the object, calls vfunc_50 on it via ext_00648F90, then runs ext_00645EB0 to release the handle at +0x10 and forward to the subobject.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -1328,21 +1227,17 @@ void fn_00658CF0(void* self) {
     ext_00658BC0(self);
     ext_00645EB0(self);
 }
-} // namespace lift_00649840
 } // namespace lift_00658CF0
 
 // [0x0065A200] sub_0065A200 (93 bytes)
 namespace lift_0065A200 {
 // @name ResetVtablesAndRelease
 // @summary Auto-lifted identical-shape clone of 0x00649840 (Unknown::ResetVtablesAndRelease).
-namespace lift_00649840 {
 // Known callee 0x00648F90: RelationshipRPROMagnet::vfunc_50 (Releases and clears field_0x94 if non-null after invoking vtable+0x1c)
 extern void __thiscall ext_0065A160(void* self);
 // Known callee 0x00645EB0: Unknown::ResetHandleAndForwardSubobject (Writes three rdata pointers into the object, releases the handle at +0x10 if non-null, zeroes +0x10..+0x18, then tail-calls fn_0065F440 on the subobject at +0x8.)
 extern void __fastcall ext_00645EB0(void* self);
 
-// @name ResetVtablesAndRelease
-// @summary Installs three vtable pointers into the object, calls vfunc_50 on it via ext_00648F90, then runs ext_00645EB0 to release the handle at +0x10 and forward to the subobject.
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x08 uint32_t field_0x08
@@ -1356,7 +1251,6 @@ void fn_0065A200(void* self) {
     ext_0065A160(self);
     ext_00645EB0(self);
 }
-} // namespace lift_00649840
 } // namespace lift_0065A200
 
 // [0x005184F0] sub_005184F0 (95 bytes)
@@ -2535,7 +2429,6 @@ void fn_00518CC0(uint32_t* first, uint32_t* last, void* container) {
 namespace lift_00518F30 {
 // @name SortedRangeInsert
 // @summary Auto-lifted identical-shape clone of 0x004E7D40 (SortedRangeInsert_004E7D40).
-namespace lift_004E7D40 {
 // Known callee 0x004E7390: compareObjectsByTypeOrName (Compares two polymorphic objects by dynamic-casted fields (+0x98, +0x9C) or falls back to comparing their vtable+0x24 string pointers.)
 extern bool __stdcall ext_005185D0(void* lhs, void* rhs);
 // Callee 0x00609850 (151B, unlifted): element-shift/rotate helper over 4-byte slots.
@@ -2549,8 +2442,6 @@ static inline bool cmp_slots(uint32_t lhs, uint32_t rhs) {
     return ext_005185D0(slot_ptr(lhs), slot_ptr(rhs));
 }
 
-// @name SortedRangeInsert
-// @summary Insertion-sort pass over a 4-byte-slot range [begin,end) using compareObjectsByTypeOrName; out-of-order elements are moved via ext_00609850.
 void fn_00518F30(uint32_t* begin, uint32_t* end) {
     if (begin == end) return;
     uint32_t* mid = begin + 1;
@@ -2583,14 +2474,12 @@ void fn_00518F30(uint32_t* begin, uint32_t* end) {
             ext_00609850(pos, mid, last, 0, 0);
     }
 }
-} // namespace lift_004E7D40
 } // namespace lift_00518F30
 
 // [0x006508C0] sub_006508C0 (191 bytes)
 namespace lift_006508C0 {
 // @name ExprParser::ReadMethodType<SkeletalJoint, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall SkeletalJoint::getSecondaryConstraintOrientationTSA(void) const, 0}, 1>::applyDerivedProducts
 // @summary Auto-lifted identical-shape clone of 0x00650800 (Unknown::applyDerivedProducts_00650800).
-namespace lift_00650800 {
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
 extern uint32_t ext_007D8700(uint32_t arg0);
 // Unlifted callee 0x007C93E0: cdecl, five stack args (value, 1, &slot0C, &slot18, value); caller cleans up.
@@ -2599,9 +2488,7 @@ extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1, 
 extern void ext_00694880(void* sub, void* self, float p, float q, float r, float g, float b, float d,
                              float e, float c, float a, float p2, float q2, float r2);
 
-// @name ExprParser::ReadMethodType<SkeletalJoint, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall SkeletalJoint::getSecondaryConstraintOrientationTSA(void) const, 0}, 1>::applyDerivedProducts
 // @class ExprParser::ReadMethodType<SkeletalJoint, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall SkeletalJoint::getSecondaryConstraintOrientationTSA(void) const, 0}, 1>
-// @summary Passes this+0x64 through fn_007D8700 and ext_007C93E0 to fill two float slots, forms three 2x2 products P,Q,R from the slots, calls ext_00694880 with this+0x8C, this and P,Q,R, and returns this+0x8C.
 // @field Unknown +0x64 uint32_t field_0x64
 void* __thiscall fn_006508C0(void* self) {
     const uint32_t value = lift_field<uint32_t>(self, 0x64);
@@ -2633,17 +2520,13 @@ void* __thiscall fn_006508C0(void* self) {
     ext_00694880(sub, self, p, q, r, g, b, d, e, c, a, p, q, r);
     return sub;
 }
-} // namespace lift_00650800
 } // namespace lift_006508C0
 
 // [0x0065AE40] sub_0065AE40 (69 bytes)
 namespace lift_0065AE40 {
 // @name FloatPairHolder::InitFromFloatArray
 // @summary Auto-lifted identical-shape clone of 0x0065ADF0 (FloatPairHolder::InitFromFloatArray).
-namespace lift_0065ADF0 {
-// @name FloatPairHolder::InitFromFloatArray
 // @class FloatPairHolder
-// @summary Reads floats [0],[1] from the given array object, allocates an object via a global's sub-object, and stores the processed result in this[0].
 // @field FloatPairHolder +0x00 void* result
 
 extern void* mem_00B55748;
@@ -2661,14 +2544,12 @@ void __thiscall fn_0065AE40(void* self, void* arr)
     void* obj = ext_007CC1C0(edi, f0, f1);
     *(void**)self = ext_007C7100(obj);
 }
-} // namespace lift_0065ADF0
 } // namespace lift_0065AE40
 
 // [0x00656FF0] sub_00656FF0 (114 bytes)
 namespace lift_00656FF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006542C0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2676,8 +2557,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2702,14 +2581,12 @@ void fn_00656FF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00656FF0
 
 // [0x00657070] sub_00657070 (114 bytes)
 namespace lift_00657070 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654320();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2717,8 +2594,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2743,14 +2618,12 @@ void fn_00657070(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657070
 
 // [0x006570F0] sub_006570F0 (114 bytes)
 namespace lift_006570F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654380();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2758,8 +2631,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2784,14 +2655,12 @@ void fn_006570F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006570F0
 
 // [0x00657170] sub_00657170 (114 bytes)
 namespace lift_00657170 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006543E0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2799,8 +2668,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2825,14 +2692,12 @@ void fn_00657170(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657170
 
 // [0x006571F0] sub_006571F0 (114 bytes)
 namespace lift_006571F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654440();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2840,8 +2705,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2866,14 +2729,12 @@ void fn_006571F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006571F0
 
 // [0x00657270] sub_00657270 (114 bytes)
 namespace lift_00657270 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006544A0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2881,8 +2742,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2907,14 +2766,12 @@ void fn_00657270(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657270
 
 // [0x006572F0] sub_006572F0 (114 bytes)
 namespace lift_006572F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654500();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2922,8 +2779,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2948,14 +2803,12 @@ void fn_006572F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006572F0
 
 // [0x00657370] sub_00657370 (114 bytes)
 namespace lift_00657370 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654560();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -2963,8 +2816,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -2989,14 +2840,12 @@ void fn_00657370(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657370
 
 // [0x006573F0] sub_006573F0 (114 bytes)
 namespace lift_006573F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006545C0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3004,8 +2853,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3030,14 +2877,12 @@ void fn_006573F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006573F0
 
 // [0x00657470] sub_00657470 (114 bytes)
 namespace lift_00657470 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654620();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3045,8 +2890,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3071,14 +2914,12 @@ void fn_00657470(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657470
 
 // [0x006574F0] sub_006574F0 (114 bytes)
 namespace lift_006574F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654680();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3086,8 +2927,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3112,14 +2951,12 @@ void fn_006574F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006574F0
 
 // [0x00657570] sub_00657570 (114 bytes)
 namespace lift_00657570 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006546E0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3127,8 +2964,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3153,14 +2988,12 @@ void fn_00657570(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657570
 
 // [0x006575F0] sub_006575F0 (114 bytes)
 namespace lift_006575F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654740();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3168,8 +3001,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3194,14 +3025,12 @@ void fn_006575F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006575F0
 
 // [0x00657670] sub_00657670 (114 bytes)
 namespace lift_00657670 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006547A0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3209,8 +3038,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3235,14 +3062,12 @@ void fn_00657670(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657670
 
 // [0x006576F0] sub_006576F0 (114 bytes)
 namespace lift_006576F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654800();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3250,8 +3075,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3276,14 +3099,12 @@ void fn_006576F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006576F0
 
 // [0x00657770] sub_00657770 (114 bytes)
 namespace lift_00657770 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654860();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3291,8 +3112,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3317,14 +3136,12 @@ void fn_00657770(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657770
 
 // [0x006577F0] sub_006577F0 (114 bytes)
 namespace lift_006577F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006548C0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3332,8 +3149,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3358,14 +3173,12 @@ void fn_006577F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006577F0
 
 // [0x00657870] sub_00657870 (114 bytes)
 namespace lift_00657870 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654920();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3373,8 +3186,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3399,14 +3210,12 @@ void fn_00657870(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657870
 
 // [0x006578F0] sub_006578F0 (114 bytes)
 namespace lift_006578F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654980();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3414,8 +3223,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3440,14 +3247,12 @@ void fn_006578F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006578F0
 
 // [0x00657970] sub_00657970 (114 bytes)
 namespace lift_00657970 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006549E0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3455,8 +3260,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3481,14 +3284,12 @@ void fn_00657970(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657970
 
 // [0x006579F0] sub_006579F0 (114 bytes)
 namespace lift_006579F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654A40();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3496,8 +3297,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3522,14 +3321,12 @@ void fn_006579F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006579F0
 
 // [0x00657A70] sub_00657A70 (114 bytes)
 namespace lift_00657A70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654AA0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3537,8 +3334,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3563,14 +3358,12 @@ void fn_00657A70(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657A70
 
 // [0x00657AF0] sub_00657AF0 (114 bytes)
 namespace lift_00657AF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654B00();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3578,8 +3371,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3604,14 +3395,12 @@ void fn_00657AF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657AF0
 
 // [0x00657B70] sub_00657B70 (114 bytes)
 namespace lift_00657B70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654B60();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3619,8 +3408,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3645,14 +3432,12 @@ void fn_00657B70(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657B70
 
 // [0x00657BF0] sub_00657BF0 (114 bytes)
 namespace lift_00657BF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654BC0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3660,8 +3445,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3686,14 +3469,12 @@ void fn_00657BF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657BF0
 
 // [0x00657C70] sub_00657C70 (114 bytes)
 namespace lift_00657C70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654C20();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3701,8 +3482,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3727,14 +3506,12 @@ void fn_00657C70(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657C70
 
 // [0x00657CF0] sub_00657CF0 (114 bytes)
 namespace lift_00657CF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654C80();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3742,8 +3519,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3768,14 +3543,12 @@ void fn_00657CF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657CF0
 
 // [0x00657D70] sub_00657D70 (114 bytes)
 namespace lift_00657D70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654CE0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3783,8 +3556,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3809,14 +3580,12 @@ void fn_00657D70(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657D70
 
 // [0x00657DF0] sub_00657DF0 (114 bytes)
 namespace lift_00657DF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654D40();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3824,8 +3593,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3850,14 +3617,12 @@ void fn_00657DF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657DF0
 
 // [0x00657E70] sub_00657E70 (114 bytes)
 namespace lift_00657E70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654DA0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3865,8 +3630,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3891,14 +3654,12 @@ void fn_00657E70(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657E70
 
 // [0x00657EF0] sub_00657EF0 (114 bytes)
 namespace lift_00657EF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654E00();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3906,8 +3667,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3932,14 +3691,12 @@ void fn_00657EF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657EF0
 
 // [0x00657F70] sub_00657F70 (114 bytes)
 namespace lift_00657F70 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654E60();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3947,8 +3704,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -3973,14 +3728,12 @@ void fn_00657F70(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657F70
 
 // [0x00657FF0] sub_00657FF0 (114 bytes)
 namespace lift_00657FF0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654EC0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -3988,8 +3741,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4014,14 +3765,12 @@ void fn_00657FF0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00657FF0
 
 // [0x00658070] sub_00658070 (114 bytes)
 namespace lift_00658070 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654F20();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4029,8 +3778,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4055,14 +3802,12 @@ void fn_00658070(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00658070
 
 // [0x006580F0] sub_006580F0 (114 bytes)
 namespace lift_006580F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654F80();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4070,8 +3815,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4096,14 +3839,12 @@ void fn_006580F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006580F0
 
 // [0x00658170] sub_00658170 (114 bytes)
 namespace lift_00658170 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00654FE0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4111,8 +3852,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4137,14 +3876,12 @@ void fn_00658170(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00658170
 
 // [0x006581F0] sub_006581F0 (114 bytes)
 namespace lift_006581F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00655040();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4152,8 +3889,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4178,14 +3913,12 @@ void fn_006581F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006581F0
 
 // [0x00658270] sub_00658270 (114 bytes)
 namespace lift_00658270 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006550A0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4193,8 +3926,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4219,14 +3950,12 @@ void fn_00658270(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00658270
 
 // [0x006582F0] sub_006582F0 (114 bytes)
 namespace lift_006582F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00655100();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4234,8 +3963,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4260,14 +3987,12 @@ void fn_006582F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006582F0
 
 // [0x00658370] sub_00658370 (114 bytes)
 namespace lift_00658370 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00655160();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4275,8 +4000,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4301,14 +4024,12 @@ void fn_00658370(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00658370
 
 // [0x006583F0] sub_006583F0 (114 bytes)
 namespace lift_006583F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_006551C0();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4316,8 +4037,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4342,14 +4061,12 @@ void fn_006583F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006583F0
 
 // [0x00658470] sub_00658470 (114 bytes)
 namespace lift_00658470 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00655220();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4357,8 +4074,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4383,14 +4098,12 @@ void fn_00658470(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_00658470
 
 // [0x006584F0] sub_006584F0 (114 bytes)
 namespace lift_006584F0 {
 // @name addUniqueStringToSortedVector
 // @summary Auto-lifted identical-shape clone of 0x005CDA10 (addUniqueStringToSortedVector_005CDA10).
-namespace lift_005CDA10 {
 // Known callee 0x005C7220: sub_005C7220 (Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).)
 extern void* ext_00655280();
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
@@ -4398,8 +4111,6 @@ extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3);
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name addUniqueStringToSortedVector
-// @summary Copies a C string into a temporary std::string and inserts it into the sorted vector at *self, throwing if already present.
 
 namespace {
 // MSVC 2005 std::string (basic_string<char>) is 28 bytes; used only as opaque storage.
@@ -4424,16 +4135,12 @@ void fn_006584F0(void* self, const char* msg) {
 
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(tmp.bytes);
 }
-} // namespace lift_005CDA10
 } // namespace lift_006584F0
 
 // [0x00658570] sub_00658570 (140 bytes)
 namespace lift_00658570 {
-extern uintptr_t mem_00924FF4;
-
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x0050E140 (Unknown::lookupStringKeyedValue_0050E140).
-namespace lift_0050E140 {
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up import call)
 extern void* ext_00474F00(void* self, void* str, uint32_t key);
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
@@ -4445,8 +4152,6 @@ extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
 extern int mem_00924FF4;
 
-// @name lookupStringKeyedValue
-// @summary Builds a std::string from literal 0x00A41A38, and when key is nonzero passes it through this+0x18 and the import at mem_00924FD4; then stores the 32-bit result of this+0x08 applied to the string into *out, destroys the string, and returns out.
 // @field Unknown +0x08 subobject field_0x08
 // @field Unknown +0x18 subobject field_0x18
 uint32_t* fn_00658570(void* self, uint32_t* out, uint32_t key) {
@@ -4473,20 +4178,16 @@ uint32_t* fn_00658570(void* self, uint32_t* out, uint32_t key) {
 
     return out;
 }
-} // namespace lift_0050E140
 } // namespace lift_00658570
 
 // [0x0051F670] sub_0051F670 (38 bytes)
 namespace lift_0051F670 {
 // @name RecordVector192::destroyStringPairRange
 // @summary Auto-lifted identical-shape clone of 0x00559C50 (destroyStringPairRange).
-namespace lift_00559C50 {
 // Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
 extern void ext_0051EC40(void* self);
 
-// @name RecordVector192::destroyStringPairRange
 // @class RecordVector192
-// @summary Calls fn_00558B90 on each 0x2C-byte record in [first, last) and returns (stdcall, ret 8).
 void __stdcall fn_0051F670(void* first, void* last) {
     auto* cur = static_cast<unsigned char*>(first);
     auto* end = static_cast<unsigned char*>(last);
@@ -4498,7 +4199,6 @@ void __stdcall fn_0051F670(void* first, void* last) {
         cur += 0xC0;
     } while (cur != end);
 }
-} // namespace lift_00559C50
 } // namespace lift_0051F670
 
 // [0x0051AC30]
@@ -4614,15 +4314,12 @@ int32_t __thiscall fn_00518650(void* self, int32_t index, int32_t dir) {
 namespace lift_0051F6A0 {
 // @name destroyRecordVectorAndReset
 // @summary Auto-lifted identical-shape clone of 0x00559C80 (destroyRecordVectorAndReset).
-namespace lift_00559C80 {
 // Known callee 0x00558B90: destroyStringAndRecordVector (Destroys a vector of 0x3C-byte string-pair records and the owning std::string.)
 extern void ext_0051EC40(void* self);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 extern void ext_006A5C5C(uint32_t arg);
 
-// @name destroyRecordVectorAndReset
 // @class ElementVector
-// @summary Destroys each 0x2C-byte record in the vector at [+4, +8), releases the buffer via MFC80 ord_764 when it is non-null, then clears the three vector pointers.
 // @field self +0x04 uint32_t begin
 // @field self +0x08 uint32_t end
 // @field self +0x0C uint32_t capacity
@@ -4645,7 +4342,6 @@ void fn_0051F6A0(void* self) {
     end = 0;
     capacity = 0;
 }
-} // namespace lift_00559C80
 } // namespace lift_0051F6A0
 
 // [0x0065BE20] sub_0065BE20 (176 bytes)

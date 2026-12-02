@@ -1,5 +1,11 @@
-// Lifted C++ translation unit: lifted/ExprParser/BoolType.cpp
+// Translated C++20 unit: src/translated/ExprParser/BoolType.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+#include <new>
+#include <string>
+
 extern "C" uint32_t __thiscall ext_0041CF50(uint32_t self, uint32_t arg);
 // RTTI type lookup (MSVCR80 __RTtypeid); returns the type_info pointer for the object.
 extern "C" void* __cdecl ext_006A724A(void* obj);
@@ -63,16 +69,8 @@ uint8_t __stdcall fn_0066B1A0(void* obj, void* other) {
     uint8_t rhs = reinterpret_cast<VFn3>(vtbl[3])(sub, obj);
     return lhs == rhs ? 1 : 0;
 }
-#include <cstdint>
 extern "C" void ext_0046C460(void* self, uint8_t flag);
-#include <new>
-#include <string>
-#include <cmath>
-#include <cstdlib>
 
-#include <string>
-#include <cmath>
-#include <cstdlib>
 // @summary Sets *flag to 1 if it is already nonzero or if sub->vfn3(other) is nonzero (sub = other->field_0x04); otherwise sets *flag to 0.
 // @field Unknown +0x04 void* field_0x04
 void __stdcall fn_0066B1D0(uint8_t* flag, void* other) {
@@ -196,7 +194,6 @@ void* __thiscall fn_0066CF70(void* self, uint32_t arg) {
 // @summary Takes two ValuePtr operands (a, b). If b's child (slot 15) reports true, it scales b's child vector (slot 5) by a's child scalar (slot 1) and passes the result to a's child (slot 11); otherwise it multiplies a's child scalar (slot 1) by b's child scalar (slot 1) and passes that to a's child (slot 7). The incoming this (ecx) is unused.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 
-#include "lift_compat.h"
 
 namespace {
 
@@ -247,7 +244,6 @@ uint32_t __stdcall fn_0067A700(const uint32_t* first, uint32_t self) {
 }
 
 // [0x0067AA30]
-#include "lift_compat.h"
 
 extern "C" void ext_0041CEB0(void* a, uintptr_t b, uint32_t c);
 
@@ -325,7 +321,6 @@ namespace lift_005B65E0 {
 // @name ExprParser::BoolType::vfunc_5
 // @class ExprParser::BoolType
 // @summary Auto-lifted identical-shape clone of 0x0046C4E0 (ExceptionWithMessage::throwDefaultMessage_0046C4E0).
-namespace lift_0046C4E0 {
 // Known callee 0x0046C320: ExceptionWithMessage::constructDefaultMessage (Constructs an ExceptionWithMessage-derived exception with a default message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk forwarding to MSVCR80!_CxxThrowException.)
@@ -333,15 +328,11 @@ extern void* ext_0046C3C0(void* self);
 // RDATA 0x009DEBA4: .rdata throw info (u32 0x00000000), passed by address as the ThrowInfo argument.
 extern uint32_t mem_009DEC1C;
 
-// @name ExceptionWithMessage::throwDefaultMessage_0046C4E0
-// @class ExceptionWithMessage
-// @summary Builds a default-message ExceptionWithMessage on the stack and throws it via _CxxThrowException.
 void fn_005B65E0(void) {
     alignas(8) uint8_t exception[0x28] = {};
     ext_0046C3C0(exception);
     ext_006A6DD2(exception, reinterpret_cast<const void*>(&mem_009DEC1C));
 }
-} // namespace lift_0046C4E0
 } // namespace lift_005B65E0
 
 // [0x0066AE90] ExprParser::BoolType::vfunc_0 (36 bytes)

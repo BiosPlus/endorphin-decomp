@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/StateMachine/State.cpp
+// Translated C++20 unit: src/translated/StateMachine/State.cpp
 #include "lift_compat.h"
 
 // [0x0051F9C0] StateMachine::State::vfunc_9 (17 bytes)

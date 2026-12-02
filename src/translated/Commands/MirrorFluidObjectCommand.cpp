@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Commands/MirrorFluidObjectCommand.cpp
+// Translated C++20 unit: src/translated/Commands/MirrorFluidObjectCommand.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
@@ -11,22 +11,17 @@ extern const std::string mem_0095F538;
 // @class Commands::MirrorFluidObjectCommand
 // @summary Auto-lifted identical-shape clone of 0x005C3270 (NMData::FluidObjectData::vfunc_62).
 // @field Commands::MirrorFluidObjectCommand +0x0 void** vptr
-namespace lift_005C3270 {
 // Static std::string object at VA 0x00B44944 (copy source).
 extern const std::string mem_0095F538;
 // MSVCP80 import slot [0x924FE0]: address of std::basic_string copy constructor (thiscall).
 extern void (__thiscall* mem_00924FE4)(void* self, const std::string& rhs);
 
-// @name NMData::FluidObjectData::vfunc_62
-// @class NMData::FluidObjectData
-// @summary Copy-constructs a std::string from the static string at 0x00B44944 into the caller's sret buffer and returns that buffer.
 // @field NMData::FluidObjectData +0x00 void** vptr
 void* __thiscall fn_005AC7C0(void* self, void* out) {
     (void)self;
     mem_00924FE4(out, mem_0095F538);
     return out;
 }
-} // namespace lift_005C3270
 } // namespace lift_005AC7C0
 
 // [0x005AC780] Commands::MirrorFluidObjectCommand::vfunc_2 (50 bytes)
@@ -37,7 +32,6 @@ namespace lift_005AC780 {
 // @field Commands::MirrorFluidObjectCommand +0x0 void** vptr
 // @field Commands::MirrorFluidObjectCommand +0x10 void* field_0x10
 // @field Commands::MirrorFluidObjectCommand +0x14 void* field_0x14
-namespace lift_005AC6E0 {
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
 extern int32_t ext_00468180(void* arg);
 // Known callee 0x00468F70: sub_00468F70 (Auto-lifted identical-shape clone of 0x00468F90 (Unknown::forwardFieldsToSub004AF4D0).)
@@ -45,9 +39,6 @@ extern void ext_00468F70(void* self);
 // Known callee 0x005BF460: Owner::removeObjectByName (If obj is non-null, notify it, then erase its name key from the map at +0x15C.)
 extern void ext_005BF570(void* self, void* obj);
 
-// @name Commands::MirrorCollisionModelCommand::vfunc_2
-// @class Commands::MirrorCollisionModelCommand
-// @summary If the field at +0x14 and the field at +0x10 are both non-null, forward the +0x10 object through the helpers, remove it from the +0x14 owner, then clear +0x10.
 // @field Commands::MirrorCollisionModelCommand +0x00 void** vptr
 // @field Commands::MirrorCollisionModelCommand +0x10 void* field_0x10
 // @field Commands::MirrorCollisionModelCommand +0x14 void* field_0x14
@@ -69,7 +60,6 @@ void __thiscall fn_005AC780(void* self) {
 
     lift_field<void*>(self, 0x10) = nullptr;
 }
-} // namespace lift_005AC6E0
 } // namespace lift_005AC780
 
 // [0x005ACDE0] Commands::MirrorFluidObjectCommand::vfunc_1 (253 bytes)
@@ -82,7 +72,6 @@ namespace lift_005ACDE0 {
 // @field Commands::MirrorFluidObjectCommand +0x18 void* field_0x18
 // @field Commands::MirrorFluidObjectCommand +0x1C void* field_0x1c
 // @field Commands::MirrorFluidObjectCommand +0x20 void* field_0x20
-namespace lift_005ACB50 {
 // Known callee 0x00587180: sub_00587180 (140 bytes, unlifted). Called with (+0x14 object, +0x10 value).
 extern void ext_00587180(void* self, void* arg);
 // Known callee 0x005AC560: Commands::MirrorCommand::vfunc_1 (Calls vfunc+0xA0 on the target at +0x14 with (+0x10 value, &+0x18), then vfunc+0x8C on the target, then vfunc+0x8C on the child at +0x94 and tail-calls vfunc+0x8C on its +0x94 child.)
@@ -98,9 +87,6 @@ extern void ext_00665810(void* self);
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocates 0x1a0 bytes, returns pointer or null.)
 extern void* ext_006A5C62(size_t size);
 
-// @name Commands::MirrorCollisionModelCommand::vfunc_1
-// @class Commands::MirrorCollisionModelCommand
-// @summary Returns early unless +0x14 and +0x18 are set; otherwise allocates a 0x1a0-byte object, constructs it from +0x18, swaps it into +0x1c (deleting the previous one), then registers it, runs the follow-up calls, and tears down a local helper.
 // @field Commands::MirrorCollisionModelCommand +0x10 void* field_0x10
 // @field Commands::MirrorCollisionModelCommand +0x14 void* field_0x14
 // @field Commands::MirrorCollisionModelCommand +0x18 void* field_0x18
@@ -144,5 +130,4 @@ void fn_005ACDE0(void* self) {
     ext_005AC560(objA);
     ext_00665810(objA);
 }
-} // namespace lift_005ACB50
 } // namespace lift_005ACDE0

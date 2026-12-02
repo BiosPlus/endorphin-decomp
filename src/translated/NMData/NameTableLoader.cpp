@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/NameTableLoader.cpp
+// Translated C++20 unit: src/translated/NMData/NameTableLoader.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_004EBC80(void* self, void* a, void* b);
 
 // [0x0049CCC0] NMData::NameTableLoader::vfunc_1 (20 bytes)

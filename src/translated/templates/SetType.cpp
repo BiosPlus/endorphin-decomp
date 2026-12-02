@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/SetType.cpp
+// Translated C++20 unit: src/translated/templates/SetType.cpp
 #include "lift_compat.h"
 
 // [0x004BAF90] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_3 (208 bytes)
@@ -6,14 +6,10 @@ namespace lift_004BAF90 {
 // @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_3
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x004B4D90 (PointainerVectorType::vfunc_3).
-namespace lift_004B4D90 {
 void* __stdcall ext_004BA920(void* out_pair, DWORD elem);
     void __thiscall ext_00493D90(void* self);
     extern void (__cdecl* mem_00925134)();
 
-// @name PointainerVectorType::vfunc_3
-// @class Properties::PointainerVectorType
-// @summary Iterates over a vector of pointers, transforms each element via ext_004B4C00, and invokes visitor vfunc_0 until it returns false.
 // @field VectorContainer +0x04 uint32_t* begin
 // @field VectorContainer +0x08 uint32_t* end
 void __stdcall fn_004BAF90(void* arg1, void* arg2) {
@@ -54,7 +50,6 @@ void __stdcall fn_004BAF90(void* arg1, void* arg2) {
         ++it;
     }
 }
-} // namespace lift_004B4D90
 } // namespace lift_004BAF90
 
 // [0x00500C50] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_3 (208 bytes)
@@ -62,14 +57,10 @@ namespace lift_00500C50 {
 // @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_3
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x004B4D90 (PointainerVectorType::vfunc_3).
-namespace lift_004B4D90 {
 void* __stdcall ext_005007C0(void* out_pair, DWORD elem);
     void __thiscall ext_00493D90(void* self);
     extern void (__cdecl* mem_00925134)();
 
-// @name PointainerVectorType::vfunc_3
-// @class Properties::PointainerVectorType
-// @summary Iterates over a vector of pointers, transforms each element via ext_004B4C00, and invokes visitor vfunc_0 until it returns false.
 // @field VectorContainer +0x04 uint32_t* begin
 // @field VectorContainer +0x08 uint32_t* end
 void __stdcall fn_00500C50(void* arg1, void* arg2) {
@@ -110,7 +101,6 @@ void __stdcall fn_00500C50(void* arg1, void* arg2) {
         ++it;
     }
 }
-} // namespace lift_004B4D90
 } // namespace lift_00500C50
 
 // [0x004BB060] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_10 (126 bytes)
@@ -178,7 +168,6 @@ namespace lift_004BB0E0 {
 // @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_10
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x004BB060 (Properties::SetType::vfunc_10).
-namespace lift_004BB060 {
 // Known callee 0x004BA440: AllocAndInitDynCast_004BA440 (Allocates a 0x28-byte object; if allocation succeeds, initializes it via ext_004BA0D0 with (self, a1, a2, a3), then passes the result and the global value from ext_00665870 to ext_00666670 and returns its result.)
 extern uint32_t ext_004B77E0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
 // Known callee 0x006616B0: sub_006616B0 (Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).)
@@ -196,9 +185,6 @@ static void invalid_parameter_noinfo() {
     reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
 }
 
-// @name Properties::SetType::vfunc_10
-// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
-// @summary If ext_006616B0(arg3) is true, selects the last element of the PointainerSet referenced by *arg1 (or the early-out value when empty); otherwise selects arg3->+0x04. Then dynamic-casts arg4 and forwards to ext_004BA440.
 // @field Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent> +0x00 void* field_0x00
 // @field PointainerSet<NMData::MaterialInteraction> +0x04 uint32_t field_0x04
 // @field PointainerSet<NMData::MaterialInteraction> +0x08 uint32_t field_0x08
@@ -235,7 +221,6 @@ uint32_t fn_004BB0E0(void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
         ext_006A6E9E(as_ptr(arg4), 0, as_ptr(0x00A2E2D8u), as_ptr(0xA39448u), 0));
     return ext_004B77E0(self, arg2, esi, static_cast<uint32_t>(cast));
 }
-} // namespace lift_004BB060
 } // namespace lift_004BB0E0
 
 // [0x00500D20] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_10 (126 bytes)
@@ -243,7 +228,6 @@ namespace lift_00500D20 {
 // @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_10
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x004BB060 (Properties::SetType::vfunc_10).
-namespace lift_004BB060 {
 // Known callee 0x004BA440: AllocAndInitDynCast_004BA440 (Allocates a 0x28-byte object; if allocation succeeds, initializes it via ext_004BA0D0 with (self, a1, a2, a3), then passes the result and the global value from ext_00665870 to ext_00666670 and returns its result.)
 extern uint32_t ext_004FDF80(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
 // Known callee 0x006616B0: sub_006616B0 (Auto-lifted identical-shape clone of 0x00493E00 (forwardVtable0B4_viaFirstField).)
@@ -261,9 +245,6 @@ static void invalid_parameter_noinfo() {
     reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
 }
 
-// @name Properties::SetType::vfunc_10
-// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
-// @summary If ext_006616B0(arg3) is true, selects the last element of the PointainerSet referenced by *arg1 (or the early-out value when empty); otherwise selects arg3->+0x04. Then dynamic-casts arg4 and forwards to ext_004BA440.
 // @field Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent> +0x00 void* field_0x00
 // @field PointainerSet<NMData::MaterialInteraction> +0x04 uint32_t field_0x04
 // @field PointainerSet<NMData::MaterialInteraction> +0x08 uint32_t field_0x08
@@ -300,7 +281,6 @@ uint32_t fn_00500D20(void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
         ext_006A6E9E(as_ptr(arg4), 0, as_ptr(0x00A2E2D8u), as_ptr(0xA40728u), 0));
     return ext_004FDF80(self, arg2, esi, static_cast<uint32_t>(cast));
 }
-} // namespace lift_004BB060
 } // namespace lift_00500D20
 
 // [0x004B9D30] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11 (32 bytes)
@@ -325,13 +305,9 @@ namespace lift_004B9D50 {
 // @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_11
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x004B9D30 (Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11).
-namespace lift_004B9D30 {
 // Known callee 0x004B7620: Object::InitAndRegister_004B7620 (Allocates a 0x50-byte object, initializes it via InitVtblAndCopyStrings when allocation succeeds, then calls the two follow-up helpers and returns the last helper's result.)
 void* __thiscall ext_004B7860(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
 
-// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11
-// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
-// @summary Loads the object pointer from *arg1 and forwards it with arg2, arg3->+0x04 and arg4 to ext_004B7620, returning its result.
 // @field arg1 +0x00 void* object (dereferenced to pass as self)
 // @field arg3 +0x04 uint32_t field_0x04
 void* __stdcall fn_004B9D50(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4) {
@@ -339,7 +315,6 @@ void* __stdcall fn_004B9D50(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4
     uint32_t a2 = lift_field<uint32_t>(arg3, 0x4);
     return ext_004B7860(self, arg2, a2, arg4);
 }
-} // namespace lift_004B9D30
 } // namespace lift_004B9D50
 
 // [0x00500030] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_11 (32 bytes)
@@ -347,13 +322,9 @@ namespace lift_00500030 {
 // @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>::vfunc_11
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x004B9D30 (Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11).
-namespace lift_004B9D30 {
 // Known callee 0x004B7620: Object::InitAndRegister_004B7620 (Allocates a 0x50-byte object, initializes it via InitVtblAndCopyStrings when allocation succeeds, then calls the two follow-up helpers and returns the last helper's result.)
 void* __thiscall ext_004FE000(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
 
-// @name Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>::vfunc_11
-// @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>, Properties::GetTerminalParent>
-// @summary Loads the object pointer from *arg1 and forwards it with arg2, arg3->+0x04 and arg4 to ext_004B7620, returning its result.
 // @field arg1 +0x00 void* object (dereferenced to pass as self)
 // @field arg3 +0x04 uint32_t field_0x04
 void* __stdcall fn_00500030(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4) {
@@ -361,7 +332,6 @@ void* __stdcall fn_00500030(void* arg1, uint32_t arg2, void* arg3, uint32_t arg4
     uint32_t a2 = lift_field<uint32_t>(arg3, 0x4);
     return ext_004FE000(self, arg2, a2, arg4);
 }
-} // namespace lift_004B9D30
 } // namespace lift_00500030
 
 // [0x004BBD10]
@@ -394,13 +364,9 @@ namespace lift_004BBD60 {
 // @class Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x004BBD10 (Properties::SetType::vfunc_12).
 // @field Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource> +0x0 void* container
-namespace lift_004BBD10 {
 extern unsigned int* ext_004BB230(void* self, void* out, unsigned int key);
 extern void (*mem_00925134)();
 
-// @name Properties::SetType::vfunc_12
-// @class Properties::SetType
-// @summary Looks up a key in the set container and returns whether the found node's value equals the container's field at +0x8.
 // @field Properties::SetType +0x00 void* container
 // @field Container +0x04 unsigned int field_0x04
 // @field Container +0x08 unsigned int field_0x08
@@ -415,7 +381,6 @@ int fn_004BBD60(void** arg1, unsigned int key) {
     if (node[0] == 0 || (unsigned int*)(uintptr_t)node[0] != cont) mem_00925134();
     return node[1] == ref;
 }
-} // namespace lift_004BBD10
 } // namespace lift_004BBD60
 
 // [0x004BC140] Properties::SetType<PointainerWithUndo<PointainerSet<NMData::MaterialPair>>, Properties::GetPropertySource>::vfunc_9 (255 bytes)

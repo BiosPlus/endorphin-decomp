@@ -2,7 +2,7 @@
 
 // Portable C++20 compatibility header for lifted Endorphin 2.7.1 code.
 // Allows lifted functions to be syntax- and type-checked natively on Linux
-// with g++/clang++ (-std=c++20 -fsyntax-only -Ilifted/include -Iinclude).
+// with g++/clang++ (-std=c++20 -fsyntax-only -Iinclude/translated -Iinclude/matched).
 
 #include <algorithm>
 #include <bit>

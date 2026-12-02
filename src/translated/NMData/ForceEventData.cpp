@@ -1,7 +1,12 @@
-// Lifted C++ translation unit: lifted/NMData/ForceEventData.cpp
+// Translated C++20 unit: src/translated/NMData/ForceEventData.cpp
 #include "lift_compat.h"
-extern "C" void __thiscall ext_004C64D0(void* self, uint32_t arg);
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <new>
 #include <string>
+
+extern "C" void __thiscall ext_004C64D0(void* self, uint32_t arg);
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9EF28;
 
@@ -16,7 +21,6 @@ void fn_004C66F0(void* self) {
         ext_004C64D0(sub, 0);
     }
 }
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_004C6520(void* self, void* owner);
 
@@ -32,9 +36,6 @@ extern "C" void __thiscall fn_004C4DD0(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-#include <cstdint>
-#include <cstddef>
-#include <cstring>
 
 // [0x004C4E40] NMData::ForceEventData::vfunc_60 (34 bytes)
 // @name NMData::ForceEventData::NotifyEvent0x266

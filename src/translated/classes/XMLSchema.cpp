@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/XMLSchema.cpp
+// Translated C++20 unit: src/translated/classes/XMLSchema.cpp
 #include "lift_compat.h"
 
 // [0x0067A390] XMLSchema::vfunc_1 (722 bytes)

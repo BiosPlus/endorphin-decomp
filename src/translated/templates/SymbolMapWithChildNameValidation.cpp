@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/SymbolMapWithChildNameValidation.cpp
+// Translated C++20 unit: src/translated/templates/SymbolMapWithChildNameValidation.cpp
 #include "lift_compat.h"
 
 // [0x005A27B0]

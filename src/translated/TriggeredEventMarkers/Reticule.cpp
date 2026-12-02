@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/TriggeredEventMarkers/Reticule.cpp
+// Translated C++20 unit: src/translated/TriggeredEventMarkers/Reticule.cpp
 #include "lift_compat.h"
 
 // [0x0045A570]

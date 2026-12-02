@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/DiamondMarker.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/DiamondMarker.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
+
 // Virtual dispatch helper: calls vtable slot `Slot` of `obj`, passing obj as the implicit this.
 template <typename R, std::size_t Slot, typename... A>
 inline R lift_vcall(void* obj, A... args) {
@@ -7,10 +10,7 @@ inline R lift_vcall(void* obj, A... args) {
     using Fn = R (*)(void*, A...);
     return reinterpret_cast<Fn>(vt[Slot])(obj, args...);
 }
-#include <cmath>
-#include <cstdint>
 
-#include <cstdint>
 // @name MultiTrackView::DiamondMarker::vfunc_3
 // @class MultiTrackView::DiamondMarker
 // @summary Maps r = this->vfunc_4(arg) through a fixed table: r<0 -> 0, r in {0,1} -> 3, r==2 -> 1, r>=3 -> 0.

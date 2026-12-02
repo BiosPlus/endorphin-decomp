@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/AdvXMLParser/Element.cpp
+// Translated C++20 unit: src/translated/AdvXMLParser/Element.cpp
 #include "lift_compat.h"
 
 // [0x0063E3C0] AdvXMLParser::Element::vfunc_3 (23 bytes)

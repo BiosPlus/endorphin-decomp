@@ -1,8 +1,7 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyCheckboxFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyCheckboxFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B1AF0] GWCPropertyCheckboxFeel::vfunc_5 (268 bytes)
-namespace lift_006B1AF0 {
 namespace lift_006B1AF0 {
 extern void* ext_006A5C62(size_t size);
 extern void* ext_006B4840(void* self);
@@ -15,7 +14,6 @@ extern void* mem_00925694;
 extern DWORD mem_00B5D20C;
 
 using SendMessageAFn = LRESULT(*)(HWND, UINT, WPARAM, LPARAM);
-} // namespace lift_006B1AF0
 
 // @name GWCPropertyCheckboxFeel::vfunc_5
 // @class GWCPropertyCheckboxFeel

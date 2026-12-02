@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/TestControl.cpp
+// Translated C++20 unit: src/translated/Properties/TestControl.cpp
 #include "lift_compat.h"
 
 // [0x004F0530]

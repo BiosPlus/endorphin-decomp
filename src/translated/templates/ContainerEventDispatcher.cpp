@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/ContainerEventDispatcher.cpp
+// Translated C++20 unit: src/translated/templates/ContainerEventDispatcher.cpp
 #include "lift_compat.h"
 
 // [0x0047AF80]

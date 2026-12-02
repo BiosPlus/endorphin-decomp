@@ -1,10 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_7E0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_7E0000.cpp
 #include "lift_compat.h"
 #include <bit>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <vector>
 
-#include <cstdint>
 namespace lift_007EC6E0 {
 extern uint32_t mem_0099EC8C;
 
@@ -21,9 +23,6 @@ float fn_007EC6E0(float x) {
     return 1.0f / x;
 }
 } // namespace lift_007EC6E0
-#include <cstring>
-#include <vector>
-#include <cstdlib>
 
 // [0x007E51F0] sub_007E51F0 (57 bytes)
 namespace lift_007E51F0 {

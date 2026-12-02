@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropertySelectionEngine.cpp
+// Translated C++20 unit: src/translated/Properties/PropertySelectionEngine.cpp
 #include "lift_compat.h"
 
 // [0x004AEE40] Properties::PropertySelectionEngine::vfunc_2 (28 bytes)

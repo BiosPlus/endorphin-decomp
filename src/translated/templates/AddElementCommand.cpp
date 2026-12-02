@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/AddElementCommand.cpp
+// Translated C++20 unit: src/translated/templates/AddElementCommand.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -68,7 +68,6 @@ namespace lift_004BC6D0 {
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand +0x1C uint32_t field_0x1c
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand +0x20 uint32_t field_0x20
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand +0x24 uint32_t field_0x24
-namespace lift_00528370 {
 // Known callee 0x00528310 (sub_00528310): called with this = [self+0x10] (ecx) and two stack args; callee pops its arguments.
 extern void ext_004BC4B0(void* self, void* arg1, void* arg2);
 // Known callee 0x00527AC0: Unknown::forwardDispatchThenVfunc1 (forwards two stack args to dispatchToElements_00527690, then BaseEventDispatcher::vfunc_1 with flag 1).
@@ -82,9 +81,6 @@ static inline void* to_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand::vfunc_1
-// @class PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand
-// @summary Takes field +0x18 (clearing it), calls 0x528310 on the object at +0x10 with (old +0x18, +0x20); then calls vtable slot 0 of the object at +0x24 with (+0x1c, +0x20) if non-null; then calls 0x527AC0 on the object at +0x14 with (+0x1c, 0) if non-null.
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x10 uint32_t field_0x10
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x14 uint32_t field_0x14
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x18 uint32_t field_0x18
@@ -120,7 +116,6 @@ void fn_004BC6D0(void* self) {
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
-} // namespace lift_00528370
 } // namespace lift_004BC6D0
 
 // [0x004BC720] PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand::vfunc_1 (69 bytes)
@@ -134,7 +129,6 @@ namespace lift_004BC720 {
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand +0x1C uint32_t field_0x1c
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand +0x20 uint32_t field_0x20
 // @field PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand +0x24 uint32_t field_0x24
-namespace lift_00528370 {
 // Known callee 0x00528310 (sub_00528310): called with this = [self+0x10] (ecx) and two stack args; callee pops its arguments.
 extern void ext_004BC5B0(void* self, void* arg1, void* arg2);
 // Known callee 0x00527AC0: Unknown::forwardDispatchThenVfunc1 (forwards two stack args to dispatchToElements_00527690, then BaseEventDispatcher::vfunc_1 with flag 1).
@@ -148,9 +142,6 @@ static inline void* to_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand::vfunc_1
-// @class PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand
-// @summary Takes field +0x18 (clearing it), calls 0x528310 on the object at +0x10 with (old +0x18, +0x20); then calls vtable slot 0 of the object at +0x24 with (+0x1c, +0x20) if non-null; then calls 0x527AC0 on the object at +0x14 with (+0x1c, 0) if non-null.
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x10 uint32_t field_0x10
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x14 uint32_t field_0x14
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x18 uint32_t field_0x18
@@ -186,7 +177,6 @@ void fn_004BC720(void* self) {
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
-} // namespace lift_00528370
 } // namespace lift_004BC720
 
 // [0x00501ED0] PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand::vfunc_1 (69 bytes)
@@ -200,7 +190,6 @@ namespace lift_00501ED0 {
 // @field PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand +0x1C uint32_t field_0x1c
 // @field PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand +0x20 uint32_t field_0x20
 // @field PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand +0x24 uint32_t field_0x24
-namespace lift_00528370 {
 // Known callee 0x00528310 (sub_00528310): called with this = [self+0x10] (ecx) and two stack args; callee pops its arguments.
 extern void ext_00501970(void* self, void* arg1, void* arg2);
 // Known callee 0x00527AC0: Unknown::forwardDispatchThenVfunc1 (forwards two stack args to dispatchToElements_00527690, then BaseEventDispatcher::vfunc_1 with flag 1).
@@ -214,9 +203,6 @@ static inline void* to_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
 }
 
-// @name PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand::vfunc_1
-// @class PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand
-// @summary Takes field +0x18 (clearing it), calls 0x528310 on the object at +0x10 with (old +0x18, +0x20); then calls vtable slot 0 of the object at +0x24 with (+0x1c, +0x20) if non-null; then calls 0x527AC0 on the object at +0x14 with (+0x1c, 0) if non-null.
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x10 uint32_t field_0x10
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x14 uint32_t field_0x14
 // @field PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand +0x18 uint32_t field_0x18
@@ -252,7 +238,6 @@ void fn_00501ED0(void* self) {
         ext_00527AC0(to_ptr(f14), to_ptr(f1c), nullptr);
     }
 }
-} // namespace lift_00528370
 } // namespace lift_00501ED0
 
 // [0x00517910]
@@ -270,7 +255,6 @@ namespace lift_00517910 {
 extern int32_t __thiscall ext_00527EC0(void* self, uintptr_t* target_ptr);
 extern void __thiscall ext_00517510(void* self, void* arg);
 
-namespace lift_00517910 {
 
 void __thiscall fn_00517910(void* self) {
     auto* esi = static_cast<unsigned char*>(self);
@@ -305,7 +289,6 @@ void __thiscall fn_00517910(void* self) {
     }
 }
 
-} // namespace lift_00517910
 } // namespace lift_00517910
 
 // [0x00501450] PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand::vfunc_2 (94 bytes)
@@ -485,7 +468,6 @@ namespace lift_0049EA80 {
 // @name PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_0049D190(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -494,9 +476,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_0049EA80(void* self, void* /*edx*/, void* result)
 {
@@ -518,7 +497,6 @@ void* __fastcall fn_0049EA80(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_0049EA80
 
 // [0x004B5090] PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -526,7 +504,6 @@ namespace lift_004B5090 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_004B4AA0(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -535,9 +512,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_004B5090(void* self, void* /*edx*/, void* result)
 {
@@ -559,7 +533,6 @@ void* __fastcall fn_004B5090(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_004B5090
 
 // [0x004BB810] PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -567,7 +540,6 @@ namespace lift_004BB810 {
 // @name PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<PointainerSet<NMData::MaterialInteraction>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_004BA5A0(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -576,9 +548,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_004BB810(void* self, void* /*edx*/, void* result)
 {
@@ -600,7 +569,6 @@ void* __fastcall fn_004BB810(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_004BB810
 
 // [0x004BBA30] PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -608,7 +576,6 @@ namespace lift_004BBA30 {
 // @name PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<PointainerSet<NMData::MaterialPair>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_004BA670(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -617,9 +584,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_004BBA30(void* self, void* /*edx*/, void* result)
 {
@@ -641,7 +605,6 @@ void* __fastcall fn_004BBA30(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_004BBA30
 
 // [0x00500FC0] PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -649,7 +612,6 @@ namespace lift_00500FC0 {
 // @name PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<PointainerSet<NMData::ValuePtrData>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_00500050(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -658,9 +620,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_00500FC0(void* self, void* /*edx*/, void* result)
 {
@@ -682,7 +641,6 @@ void* __fastcall fn_00500FC0(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_00500FC0
 
 // [0x0050BB00] PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -690,7 +648,6 @@ namespace lift_0050BB00 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_00509F10(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -699,9 +656,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_0050BB00(void* self, void* /*edx*/, void* result)
 {
@@ -723,7 +677,6 @@ void* __fastcall fn_0050BB00(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_0050BB00
 
 // [0x0050BD20] PointainerWithUndo<UndoablePointainerVector<NMData::Task>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -731,7 +684,6 @@ namespace lift_0050BD20 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::Task>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::Task>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_00509F40(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -740,9 +692,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_0050BD20(void* self, void* /*edx*/, void* result)
 {
@@ -764,7 +713,6 @@ void* __fastcall fn_0050BD20(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_0050BD20
 
 // [0x00517750] PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -772,7 +720,6 @@ namespace lift_00517750 {
 // @name PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<Interpreter>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_00517070(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -781,9 +728,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_00517750(void* self, void* /*edx*/, void* result)
 {
@@ -805,7 +749,6 @@ void* __fastcall fn_00517750(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_00517750
 
 // [0x00527C90] PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -813,7 +756,6 @@ namespace lift_00527C90 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_00527570(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -822,9 +764,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_00527C90(void* self, void* /*edx*/, void* result)
 {
@@ -846,7 +785,6 @@ void* __fastcall fn_00527C90(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_00527C90
 
 // [0x0060AE40] PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>::AddElementCommand::vfunc_3 (205 bytes)
@@ -854,7 +792,6 @@ namespace lift_0060AE40 {
 // @name PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>::AddElementCommand::vfunc_3
 // @class PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>::AddElementCommand
 // @summary Auto-lifted identical-shape clone of 0x0049E370 (RemoveElementCommand::describe).
-namespace lift_0049E370 {
 extern void* ext_0060A4F0(void* out, uint32_t value);
 extern void* ext_00435D00(void* out, const char* lit, void* str);
 extern uint32_t mem_00924E4C; // ostringstream::ostringstream(int)
@@ -863,9 +800,6 @@ extern uint32_t mem_00924E58; // ostringstream::~ostringstream (vbase dtor)
 extern uint32_t mem_00924E94; // operator<<(ostream&, const string&)
 extern uint32_t mem_00924FF4; // string::~string
 
-// @name RemoveElementCommand::describe
-// @class PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>::RemoveElementCommand
-// @summary Builds a description string from a literal and the element at +0x1C via an ostringstream, returning it by value.
 // @field RemoveElementCommand +0x1C uint32_t field_0x1C
 void* __fastcall fn_0060AE40(void* self, void* /*edx*/, void* result)
 {
@@ -887,5 +821,4 @@ void* __fastcall fn_0060AE40(void* self, void* /*edx*/, void* result)
     ((DtorFn)(uintptr_t)mem_00924E58)(oss);
     return result;
 }
-} // namespace lift_0049E370
 } // namespace lift_0060AE40

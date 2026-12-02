@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_6C0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_6C0000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" int32_t mem_00B5F1F8;
 extern "C" int32_t mem_00B5F208;
 extern "C" int mem_00B5F200;
@@ -13,7 +15,7 @@ extern "C" void __fastcall ext_006C1670(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_006C03C0
+// @name getGlobal_00B5F1F8
 // @summary Returns global int32 value from mem_00B5F1F8.
 extern "C" int32_t __cdecl fn_006C03C0(void) {
     return mem_00B5F1F8;
@@ -22,7 +24,6 @@ extern "C" void __fastcall ext_006C1DD0(void* self);
 extern "C" void __fastcall ext_006D80A0(void* self);
 extern "C" void ext_006E7460(void);
 extern "C" void __fastcall ext_006CA250(void* self);
-#include <cstdint>
 
 // [0x006C03D0] sub_006C03D0 (6 bytes)
 // @name getGlobal_00B5F208
@@ -1275,9 +1276,6 @@ void Unknown::sub_006C9E70(int idx, float value) {
 namespace lift_006C78B0 {
 // @name SetByteAt1D8
 // @summary Auto-lifted identical-shape clone of 0x005304A0 (Unknown::SetByteAt1D8).
-namespace lift_005304A0 {
-// @name SetByteAt1D8
-// @summary Stores a byte argument into the sub-object at this->+0x10 at offset +0x1D8.
 // @field Unknown +0x10 void* field_0x10
 // @field Unknown +0x1D8 uint8_t field_0x1D8
 
@@ -1290,7 +1288,6 @@ void __thiscall fn_006C78B0(Unknown* self, uint8_t value) {
     uint8_t* sub = self->field_0x10;
     sub[0xD78] = value;
 }
-} // namespace lift_005304A0
 } // namespace lift_006C78B0
 
 // [0x006C9C30]
@@ -1476,9 +1473,6 @@ extern int __fastcall fn_006C12B0(void* self, int edx_unused, int arg) {
 namespace lift_006C12F0 {
 // @name ForwardArgToSubobjectSlotB0
 // @summary Auto-lifted identical-shape clone of 0x006C12B0 (Unknown::ForwardArgToSubobjectSlotB0).
-namespace lift_006C12B0 {
-// @name ForwardArgToSubobjectSlotB0
-// @summary Forwards its single stack argument to virtual slot +0xB0 of the object at this+0x1AE8, passing (this+0x1AE8) as the callee's this, and returns the callee's result.
 // @field Unknown +0x1AE8 void* field_1AE8
 extern int __fastcall fn_006C12F0(void* self, int edx_unused, int arg) {
     (void)edx_unused;
@@ -1491,7 +1485,6 @@ extern int __fastcall fn_006C12F0(void* self, int edx_unused, int arg) {
     SlotFn target = *reinterpret_cast<SlotFn*>(vtbl + 0xB0); // call dword ptr [eax+0xb0]
     return target(sub, 0, arg);                             // push edx; ret 4 pops caller's arg
 }
-} // namespace lift_006C12B0
 } // namespace lift_006C12F0
 
 // [0x006C03A0] sub_006C03A0 (31 bytes)

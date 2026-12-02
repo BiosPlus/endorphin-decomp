@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/SymbolMap.cpp
+// Translated C++20 unit: src/translated/templates/SymbolMap.cpp
 #include "lift_compat.h"
 
 // [0x005A62B0] SymbolMap<PointainerMap<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, NMData::EffectorBaseData>>::vfunc_6 (71 bytes)

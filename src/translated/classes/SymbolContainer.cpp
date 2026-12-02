@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SymbolContainer.cpp
+// Translated C++20 unit: src/translated/classes/SymbolContainer.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
@@ -10,15 +10,11 @@ namespace lift_00687100 {
 // @summary Auto-lifted identical-shape clone of 0x005A5400 (NMData::BackGroundData::vfunc_6_off_4).
 // @field SymbolContainer +0x28 void* field_0x28
 // @field SymbolContainer +0x2C void* field_0x2C
-namespace lift_005A5400 {
 // Imports / externals used by this function.
 extern void ext_00479C80(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
                              void* a5, void* a6, void* a7);
 extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 
-// @name NMData::BackGroundData::vfunc_6_off_4
-// @class NMData::BackGroundData
-// @summary Validates the argument's range fields (+4 <= +8), then forwards the argument and this-owned state to ext_00479C80.
 // @field NMData::BackGroundData +0x540 void* field_0x540
 // @field NMData::BackGroundData +0x544 void* field_0x544
 void fn_00687100(void* self, void* arg) {
@@ -34,7 +30,6 @@ void fn_00687100(void* self, void* arg) {
 
     ext_00479C80(arg, arg, ebx, esi, local, esi, ebp, arg);
 }
-} // namespace lift_005A5400
 } // namespace lift_00687100
 
 // [0x006870A0] SymbolContainer::vfunc_1 (37 bytes)

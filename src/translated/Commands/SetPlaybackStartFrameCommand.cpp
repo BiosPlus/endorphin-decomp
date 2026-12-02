@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Commands/SetPlaybackStartFrameCommand.cpp
+// Translated C++20 unit: src/translated/Commands/SetPlaybackStartFrameCommand.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -51,7 +51,7 @@ extern void (__thiscall *mem_00924E58)(void*);
 void* __thiscall fn_0048E4D0(void* self, void* out) {
     alignas(8) uint8_t oss[0x80]{};
     mem_00924E4C(oss, 2, 1);
-    void* stream = ext_00435D00(oss, reinterpret_cast<const char*>(0x0093E60C));
+    void* stream = ext_00435D00(oss, "Set Loop Range Start Frame To ");
     mem_00924E5C(stream, lift_field<int32_t>(self, 0x14));
     mem_00924E54(oss, out);
     mem_00924E58(oss);

@@ -1,21 +1,20 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_490000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_490000.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <new>
+#include <stdexcept>
 #include <string>
 
-#include <string>
 namespace lift_00495A20 {
-extern void (*mem_00925134)();
-
-// @name sub_00495A20
+// @name NMData::RealChannel::clear
 // @summary Auto-lifted identical-shape clone of 0x0051BF10 (NMData::RealChannel::clear).
-namespace lift_0051BF10 {
 extern uint32_t mem_00925134;
 void __thiscall ext_00596660(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
-// @name NMData::RealChannel::clear
 // @class NMData::RealChannel
-// @summary Clears the RealChannel data vector by erasing from begin to end.
 // @field NMData::RealChannel +0x30 uint32_t begin
 // @field NMData::RealChannel +0x34 uint32_t end
 void __thiscall fn_00495A20(uint8_t* self) {
@@ -36,13 +35,7 @@ void __thiscall fn_00495A20(uint8_t* self) {
     uint32_t local_iter[2] = {};
     ext_00596660(vec, local_iter, vec, begin_val, vec, end_val);
 }
-} // namespace lift_0051BF10
 } // namespace lift_00495A20
-#include <cstdint>
-#include <cstdlib>
-#include <stdexcept>
-#include <cmath>
-#include <cstring>
 
 // [0x004940D0] sub_004940D0 (8 bytes)
 namespace lift_004940D0 {
@@ -114,33 +107,25 @@ void fn_004940E0(void* self, uint32_t mask, uint8_t flag) {
 namespace lift_00491870 {
 // @name Vector124::DestroyRangeForward
 // @summary Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).
-namespace lift_005694F0 {
 extern void __cdecl ext_00491730(int a1, int a2, void* self, int a4);
 
-// @name Vector124::DestroyRangeForward
 // @class Vector124
-// @summary Forwards two stack arguments plus the incoming ECX value to ext_005693E0 (range destroy helper).
 void fn_00491870(void* self, int edx_unused, int a1, int a2) {
     // Original: push a2, push ecx, push a2, push a1, call ext_005693E0(a1, a2, self, a2).
     ext_00491730(a1, a2, self, a2);
 }
-} // namespace lift_005694F0
 } // namespace lift_00491870
 
 // [0x0049F2E0] sub_0049F2E0 (27 bytes)
 namespace lift_0049F2E0 {
 // @name DestroyRangeForward
 // @summary Auto-lifted identical-shape clone of 0x005694F0 (DestroyRangeForward_005694F0).
-namespace lift_005694F0 {
 extern void __cdecl ext_0049ECB0(int a1, int a2, void* self, int a4);
 
-// @name DestroyRangeForward
-// @summary Forwards two stack arguments plus the incoming ECX value to ext_005693E0 (range destroy helper).
 void fn_0049F2E0(void* self, int edx_unused, int a1, int a2) {
     // Original: push a2, push ecx, push a2, push a1, call ext_005693E0(a1, a2, self, a2).
     ext_0049ECB0(a1, a2, self, a2);
 }
-} // namespace lift_005694F0
 } // namespace lift_0049F2E0
 
 // [0x00494FF0]
@@ -255,10 +240,7 @@ uint32_t fn_00497650(uint32_t self, uint32_t a1) {
 namespace lift_00491980 {
 // @name Vector124::DWORD_RangeCopy_thiscall
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
-namespace lift_0044C4D0 {
-// @name Vector124::DWORD_RangeCopy_thiscall
 // @class Vector124
-// @summary Copies DWORDs from [first, last) to out via ext_0044C2A0 and returns out + count.
 
 extern DWORD* ext_00491620(const DWORD* first, const DWORD* last, DWORD* out);
 
@@ -266,7 +248,6 @@ DWORD* __thiscall fn_00491980(void* self, const DWORD* first, const DWORD* last,
     (void)self;
     return ext_00491620(first, last, out);
 }
-} // namespace lift_0044C4D0
 } // namespace lift_00491980
 
 // [0x00497860] sub_00497860 (33 bytes)
@@ -286,17 +267,13 @@ void* fn_00497860(void* out_str, uint8_t flag) {
 namespace lift_00497830 {
 // @name ExprParser::PrimitiveProxyType<std::string>::forwardMakeBoolString
 // @summary Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).
-namespace lift_00497860 {
 extern void ext_0046C500(void* self, uint8_t flag);
 
-// @name ExprParser::PrimitiveProxyType<std::string>::forwardMakeBoolString
 // @class ExprParser::PrimitiveProxyType<std::string>
-// @summary Forwards out_str and flag to makeBoolString (0x0046C460) and returns out_str.
 void* fn_00497830(void* out_str, uint8_t flag) {
     ext_0046C500(out_str, flag);
     return out_str;
 }
-} // namespace lift_00497860
 } // namespace lift_00497830
 
 // [0x00492CC0]
@@ -448,10 +425,7 @@ void fn_0049DB60(uint32_t out, uint32_t head, uint32_t first, uint32_t unused, u
 namespace lift_00496CE0 {
 // @name ObjectWithChild::SetValueFromStringKey
 // @summary Auto-lifted identical-shape clone of 0x005AAD10 (ObjectWithChild::SetValueFromStringKey).
-namespace lift_005AAD10 {
-// @name ObjectWithChild::SetValueFromStringKey
 // @class ObjectWithChild
-// @summary Looks up a key in a 7-entry string table and stores the resulting index on the object via setValueAndNotifyChild.
 
 extern int __stdcall ext_004948C0(const void* key);
 extern void ext_00496CC0(uint8_t* self, int32_t value);
@@ -460,7 +434,6 @@ void fn_00496CE0(uint8_t* self, const void* key) {
     int32_t index = ext_004948C0(key);
     ext_00496CC0(self, index);
 }
-} // namespace lift_005AAD10
 } // namespace lift_00496CE0
 
 // [0x004976D0] sub_004976D0 (71 bytes)
@@ -493,17 +466,13 @@ uint8_t __thiscall fn_004976D0(const void* self, const void* point) {
 namespace lift_00491840 {
 // @name Vector124::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
-namespace lift_0054F290 {
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
 extern uint32_t ext_004915C0(uint32_t begin, uint32_t end, uint32_t value);
 
-// @name Vector124::RelocateRangeBackwardWrapper
 // @class Vector124
-// @summary Forwards its three stack arguments unchanged to RelocateRangeBackward (0x0054F120) and returns that result; the original stack shuffling only reorders copies of the arguments.
 uint32_t fn_00491840(uint32_t begin, uint32_t end, uint32_t value) {
     return ext_004915C0(begin, end, value);
 }
-} // namespace lift_0054F290
 } // namespace lift_00491840
 
 // [0x00495A60] sub_00495A60 (77 bytes)
@@ -1035,7 +1004,6 @@ void* fn_00497890(void* dst, void* src) {
 namespace lift_00490920 {
 // @name Vector::clear
 // @summary Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).
-namespace lift_0044C500 {
 // Known callee 0x0044C460: Vector::eraseRange (Validates an owner/range pair, moves [last,end) down to first, shrinks end, and writes {first_or_owner, first} to out.)
 extern void ext_0048EF80(void* ecx, uint32_t* out, uint32_t owner, uint32_t first,
                          uint32_t owner_expected, uint32_t last);
@@ -1043,9 +1011,7 @@ extern void ext_0048EF80(void* ecx, uint32_t* out, uint32_t owner, uint32_t firs
 // IAT slot for MSVCR80!_invalid_parameter_noinfo, called through a pointer when a range check fails.
 extern void (*mem_00925134)(void);
 
-// @name Vector::clear
 // @class Vector
-// @summary Validates begin <= end, then calls Vector::eraseRange(begin, end) so the vector's end is reset to begin.
 // @field Vector +0x04 uint32_t field_0x04
 // @field Vector +0x08 uint32_t field_0x08
 void fn_00490920(void* self) {
@@ -1065,14 +1031,12 @@ void fn_00490920(void* self) {
     uint32_t out[2] = {0, 0};
     ext_0048EF80(self, out, self_addr, begin, self_addr, end);
 }
-} // namespace lift_0044C500
 } // namespace lift_00490920
 
 // [0x00490B80] sub_00490B80 (59 bytes)
 namespace lift_00490B80 {
 // @name Vector::clear
 // @summary Auto-lifted identical-shape clone of 0x0044C500 (Vector::clear).
-namespace lift_0044C500 {
 // Known callee 0x0044C460: Vector::eraseRange (Validates an owner/range pair, moves [last,end) down to first, shrinks end, and writes {first_or_owner, first} to out.)
 extern void ext_00490960(void* ecx, uint32_t* out, uint32_t owner, uint32_t first,
                          uint32_t owner_expected, uint32_t last);
@@ -1080,9 +1044,7 @@ extern void ext_00490960(void* ecx, uint32_t* out, uint32_t owner, uint32_t firs
 // IAT slot for MSVCR80!_invalid_parameter_noinfo, called through a pointer when a range check fails.
 extern void (*mem_00925134)(void);
 
-// @name Vector::clear
 // @class Vector
-// @summary Validates begin <= end, then calls Vector::eraseRange(begin, end) so the vector's end is reset to begin.
 // @field Vector +0x04 uint32_t field_0x04
 // @field Vector +0x08 uint32_t field_0x08
 void fn_00490B80(void* self) {
@@ -1102,7 +1064,6 @@ void fn_00490B80(void* self) {
     uint32_t out[2] = {0, 0};
     ext_00490960(self, out, self_addr, begin, self_addr, end);
 }
-} // namespace lift_0044C500
 } // namespace lift_00490B80
 
 // [0x004939B0] sub_004939B0 (111 bytes)
@@ -8402,7 +8363,6 @@ void fn_00495B20(void* self) {
 
 // [0x004923A0] sub_004923A0 (222 bytes)
 namespace lift_004923A0 {
-namespace lift_004923A0 {
 extern void __thiscall ext_0040ECB0(void* self, const void* value);
 extern void* ext_00681AA0(void);
 extern void __thiscall ext_00681970(void* self, void* other);
@@ -8443,7 +8403,6 @@ void fn_004923A0(const void* value) {
         ext_006A5C5C(begin);
     }
 }
-} // namespace lift_004923A0
 } // namespace lift_004923A0
 
 // [0x0049E580] sub_0049E580 (383 bytes)

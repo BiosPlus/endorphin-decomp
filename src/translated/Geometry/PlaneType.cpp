@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/Geometry/PlaneType.cpp
+// Translated C++20 unit: src/translated/Geometry/PlaneType.cpp
 #include "lift_compat.h"
-extern "C" uint32_t __thiscall ext_006484E0(uint32_t self, uint32_t arg);
 #include <cstdint>
+
+extern "C" uint32_t __thiscall ext_006484E0(uint32_t self, uint32_t arg);
 
 // [0x005B4270] Geometry::PlaneType::vfunc_18 (90 bytes)
 namespace lift_005B4270 {

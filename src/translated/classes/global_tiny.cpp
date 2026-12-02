@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/global_tiny.cpp
+// Translated C++20 unit: src/translated/classes/global_tiny.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" int mem_0092CE00;
 extern "C" int mem_0092D178;
 extern "C" int mem_00929B20;
@@ -342,8 +345,6 @@ extern "C" void __fastcall ext_006B86E0(void* self);
 extern "C" int mem_009931A4;
 extern "C" void __fastcall ext_006B95D0(void* self);
 extern "C" void __fastcall ext_007DD020(void* self);
-#include <cstdint>
-#include <cstring>
 
 // [0x00419720] ExportUnavailableDialog::vfunc_0 (6 bytes)
 // @name ExportUnavailableDialog::vfunc_0
@@ -608,7 +609,6 @@ int* fn_00454B60(void* self) {
 }
 
 // [0x00454550] CSizingControlBarCF::vfunc_0
-#include "lift_compat.h"
 
 // @name CSizingControlBarCF::vfunc_0
 // @class CSizingControlBarCF
@@ -4551,10 +4551,6 @@ namespace lift_00545650 {
 // @class PoseTool
 // @summary Auto-lifted identical-shape clone of 0x00544E00 (ReshapeTool::vfunc_8_off_98).
 // @field PoseTool +0x88 void* field_0x88
-namespace lift_00544E00 {
-// @name ReshapeTool::vfunc_8_off_98
-// @class ReshapeTool
-// @summary Forwards ToolClient::vfunc_8 to the target object stored at offset -0x10 from the ToolClient subobject (ReshapeTool + 0x88)
 // @field ReshapeTool +0x88 void* field_0x88
 
 void __fastcall fn_00545650(void* ecx) {
@@ -4563,7 +4559,6 @@ void __fastcall fn_00545650(void* ecx) {
     uint32_t fn = *(uint32_t*)(uintptr_t)(vtable + 0x94);
     ((void(__thiscall*)(void*))(uintptr_t)fn)((void*)(uintptr_t)target);
 }
-} // namespace lift_00544E00
 } // namespace lift_00545650
 
 // [0x00402070]
@@ -4736,17 +4731,12 @@ namespace lift_00402380 {
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
 // @field AVIIO +0x470 void* field_0x470
 // @field AVIIO +0xD0 uint32_t field_0xD0
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
-// @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_00402380(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0x470);
     lift_field<uint32_t>(target, 0xD0) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_00402380
 
 // [0x004023A0] AVIIO::vfunc_22 (19 bytes)
@@ -4756,17 +4746,12 @@ namespace lift_004023A0 {
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
 // @field AVIIO +0x470 void* field_0x470
 // @field AVIIO +0xD4 uint32_t field_0xD4
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
-// @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_004023A0(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0x470);
     lift_field<uint32_t>(target, 0xD4) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_004023A0
 
 // [0x005353F0] OglRenderer::vfunc_11 (16 bytes)
@@ -4776,17 +4761,12 @@ namespace lift_005353F0 {
 // @summary Auto-lifted identical-shape clone of 0x004F9840 (VMCSModes::DefaultImplementation::vfunc_16).
 // @field OglRenderer +0x38 void* field_0x38
 // @field OglRenderer +0x80 uint32_t field_0x80
-namespace lift_004F9840 {
-// @name VMCSModes::DefaultImplementation::vfunc_16
-// @class VMCSModes::DefaultImplementation
-// @summary Stores the argument into the field at +0x3c of the object referenced by this->+0x8.
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 // @field VMCSModes::DefaultImplementation +0x3c uint32_t field_0x3c
 void fn_005353F0(void* self, uint32_t value) {
     void* target = lift_field<void*>(self, 0x38);
     lift_field<uint32_t>(target, 0x80) = value;
 }
-} // namespace lift_004F9840
 } // namespace lift_005353F0
 
 // [0x00546860] RotateTool::vfunc_7 (13 bytes)
@@ -5211,16 +5191,11 @@ namespace lift_005331F0 {
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x0042FAA0 (Unknown::toggleFlagF5).
 // @field OglRenderer +0x378 uint8_t field_0x378
-namespace lift_0042FAA0 {
-// @name OglRenderer::vfunc_88
-// @class OglRenderer
-// @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_005331F0(void* self) {
     uint8_t& flag = lift_field<uint8_t>(self, 0x378);
     flag = static_cast<uint8_t>(flag == 0);
 }
-} // namespace lift_0042FAA0
 } // namespace lift_005331F0
 
 // [0x00536CC0] OglRenderer::vfunc_90 (17 bytes)
@@ -5229,16 +5204,11 @@ namespace lift_00536CC0 {
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x0042FAA0 (Unknown::toggleFlagF5).
 // @field OglRenderer +0x288 uint8_t field_0x288
-namespace lift_0042FAA0 {
-// @name OglRenderer::vfunc_90
-// @class OglRenderer
-// @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_00536CC0(void* self) {
     uint8_t& flag = lift_field<uint8_t>(self, 0x288);
     flag = static_cast<uint8_t>(flag == 0);
 }
-} // namespace lift_0042FAA0
 } // namespace lift_00536CC0
 
 // [0x00536D70] OglRenderer::vfunc_7 (17 bytes)
@@ -5247,16 +5217,11 @@ namespace lift_00536D70 {
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x0042FAA0 (Unknown::toggleFlagF5).
 // @field OglRenderer +0x1DA uint8_t field_0x1DA
-namespace lift_0042FAA0 {
-// @name OglRenderer::vfunc_7
-// @class OglRenderer
-// @summary Logically negates the byte flag at this+0xF5 in place (sets it to 1 if it was 0, otherwise 0).
 // @field Unknown +0xF5 uint8_t field_0xF5
 void fn_00536D70(void* self) {
     uint8_t& flag = lift_field<uint8_t>(self, 0x1DA);
     flag = static_cast<uint8_t>(flag == 0);
 }
-} // namespace lift_0042FAA0
 } // namespace lift_00536D70
 
 // [0x0052EF50] CompoundRenderable::vfunc_20 (17 bytes)
@@ -5313,7 +5278,6 @@ namespace lift_00537C30 {
 // @class CompoundRenderable
 // @summary Loads this->field_0x14; if null returns 0 (ret 4 pops one stack arg), otherwise tail-calls vtable slot 8 (+0x20) of that object with the same this and stack argument.
 // @field CompoundRenderable +0x14 void* field_0x14
-namespace lift_00537C30 {
 
 // Slot 8 of the subobject's vtable, invoked with the original stack argument.
 using SlotFn = uint32_t(__fastcall*)(void* self, void* edx_unused, uint32_t arg0);
@@ -5335,7 +5299,6 @@ uint32_t __fastcall fn_00537C30(void* self, void* edx_unused, uint32_t arg0) {
 }
 
 } // namespace lift_00537C30
-} // namespace lift_00537C30
 
 // [0x00537C50] CompoundRenderable::vfunc_10 (17 bytes)
 namespace lift_00537C50 {
@@ -5343,12 +5306,7 @@ namespace lift_00537C50 {
 // @class CompoundRenderable
 // @summary Auto-lifted identical-shape clone of 0x00537C30 (CompoundRenderable::forwardSlot8ToField14).
 // @field CompoundRenderable +0x14 void* field_0x14
-namespace lift_00537C30 {
-// @name CompoundRenderable::forwardSlot8ToField14
-// @class CompoundRenderable
-// @summary Loads this->field_0x14; if null returns 0 (ret 4 pops one stack arg), otherwise tail-calls vtable slot 8 (+0x20) of that object with the same this and stack argument.
 // @field CompoundRenderable +0x14 void* field_0x14
-namespace lift_00537C30 {
 
 // Slot 8 of the subobject's vtable, invoked with the original stack argument.
 using SlotFn = uint32_t(__fastcall*)(void* self, void* edx_unused, uint32_t arg0);
@@ -5369,8 +5327,6 @@ uint32_t __fastcall fn_00537C50(void* self, void* edx_unused, uint32_t arg0) {
     return target(sub, nullptr, arg0);
 }
 
-} // namespace lift_00537C30
-} // namespace lift_00537C30
 } // namespace lift_00537C50
 
 // [0x005449A0] ReshapeTool::vfunc_29 (17 bytes)
@@ -5379,10 +5335,6 @@ namespace lift_005449A0 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00536CE0 {
-// @name OglRenderer::vfunc_91
-// @class OglRenderer
-// @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_005449A0(void* self) {
     // Load the forwarded sub-object pointer, then its vtable entry at byte offset 0x3C.
@@ -5391,7 +5343,6 @@ void fn_005449A0(void* self) {
     // Tail-call (jmp) in the original; here a direct call with the sub-object as receiver.
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
-} // namespace lift_00536CE0
 } // namespace lift_005449A0
 
 // [0x005449C0] ReshapeTool::vfunc_14 (17 bytes)
@@ -5400,10 +5351,6 @@ namespace lift_005449C0 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00536CE0 {
-// @name OglRenderer::vfunc_91
-// @class OglRenderer
-// @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_005449C0(void* self) {
     // Load the forwarded sub-object pointer, then its vtable entry at byte offset 0x3C.
@@ -5412,7 +5359,6 @@ void fn_005449C0(void* self) {
     // Tail-call (jmp) in the original; here a direct call with the sub-object as receiver.
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
-} // namespace lift_00536CE0
 } // namespace lift_005449C0
 
 // [0x005449E0] ReshapeTool::vfunc_24 (17 bytes)
@@ -5421,10 +5367,6 @@ namespace lift_005449E0 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00536CE0 {
-// @name OglRenderer::vfunc_91
-// @class OglRenderer
-// @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_005449E0(void* self) {
     // Load the forwarded sub-object pointer, then its vtable entry at byte offset 0x3C.
@@ -5433,7 +5375,6 @@ void fn_005449E0(void* self) {
     // Tail-call (jmp) in the original; here a direct call with the sub-object as receiver.
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
-} // namespace lift_00536CE0
 } // namespace lift_005449E0
 
 // [0x00544A70] ReshapeTool::vfunc_26 (17 bytes)
@@ -5442,10 +5383,6 @@ namespace lift_00544A70 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00536CE0 {
-// @name OglRenderer::vfunc_91
-// @class OglRenderer
-// @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_00544A70(void* self) {
     // Load the forwarded sub-object pointer, then its vtable entry at byte offset 0x3C.
@@ -5454,7 +5391,6 @@ void fn_00544A70(void* self) {
     // Tail-call (jmp) in the original; here a direct call with the sub-object as receiver.
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
-} // namespace lift_00536CE0
 } // namespace lift_00544A70
 
 // [0x00544C50] ReshapeTool::vfunc_23 (17 bytes)
@@ -5463,10 +5399,6 @@ namespace lift_00544C50 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00536CE0 (OglRenderer::vfunc_91).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00536CE0 {
-// @name OglRenderer::vfunc_91
-// @class OglRenderer
-// @summary Forwards the call to virtual slot +0x3C of the object held at this+0x27C, passing this+0x27C as the receiver.
 // @field OglRenderer +0x27C void* field_0x27C
 void fn_00544C50(void* self) {
     // Load the forwarded sub-object pointer, then its vtable entry at byte offset 0x3C.
@@ -5475,7 +5407,6 @@ void fn_00544C50(void* self) {
     // Tail-call (jmp) in the original; here a direct call with the sub-object as receiver.
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
-} // namespace lift_00536CE0
 } // namespace lift_00544C50
 
 // [0x0053A750] HasRelativeTMPtr::vfunc_6 (17 bytes)
@@ -5910,12 +5841,8 @@ namespace lift_00532E60 {
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 // @field OglRenderer +0x2D4 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced field_0x2D4
-namespace lift_00537A00 {
 extern void ext_0054C6E0(void* self, void* arg);
 
-// @name CompoundRenderable::vfunc_3
-// @class CompoundRenderable
-// @summary If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x18; otherwise do nothing.
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532E60(void* self, void* arg) {
     if (arg == nullptr) {
@@ -5924,7 +5851,6 @@ void fn_00532E60(void* self, void* arg) {
     // Original is a tail jump (jmp) to ext_0054C6E0 with ecx = self + 0x18 and the same stack argument.
     ext_0054C6E0(static_cast<char*>(self) + 0x2D4, arg);
 }
-} // namespace lift_00537A00
 } // namespace lift_00532E60
 
 // [0x0053A680] HasConstantTMPtr::vfunc_2 (23 bytes)
@@ -6332,18 +6258,12 @@ void fn_00401D00(void* self, void* str) {
 
 // [0x00477EA0] EvolvedIndividual::vfunc_8 (31 bytes)
 namespace lift_00477EA0 {
-extern uintptr_t mem_00924FF0;
-
 // @name EvolvedIndividual::vfunc_8
 // @class EvolvedIndividual
 // @summary Auto-lifted identical-shape clone of 0x00401D00 (AVIIO::vfunc_7).
 // @field EvolvedIndividual +0x0 void* vtable
-namespace lift_00401D00 {
 extern int mem_00924FF0;
 
-// @name AVIIO::vfunc_7
-// @class AVIIO
-// @summary Passes the C string of a std::string argument to the object's vtable slot +0x20.
 // @field AVIIO +0x00 void* vtable
 
 namespace {
@@ -6365,7 +6285,6 @@ void fn_00477EA0(void* self, void* str) {
     VirtualStrFn target = reinterpret_cast<VirtualStrFn>(vtbl[0x28 / sizeof(void*)]);
     target(self, text);
 }
-} // namespace lift_00401D00
 } // namespace lift_00477EA0
 
 // [0x00528C50]
@@ -6446,13 +6365,6 @@ namespace lift_00437E70 {
 // @class BaseEventDispatcher
 // @summary Auto-lifted identical-shape clone of 0x00648ED0 (sub_00648ED0).
 // @field BaseEventDispatcher +0x0 void** vtable
-namespace lift_00648ED0 {
-// @name sub_00648ED0
-// @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
-namespace lift_00629B00 {
-// @name CompoundSensor::vfunc_19
-// @class CompoundSensor
-// @summary Calls vtable slot 16 (offset 0x40) on this with argument 1
 // @field CompoundSensor +0x0 void** vtable
 
 
@@ -6462,8 +6374,6 @@ uint32_t __thiscall fn_00437E70(void* self) {
     using vfunc_t = uint32_t(__thiscall*)(void*, uint32_t);
     return reinterpret_cast<vfunc_t>(static_cast<uintptr_t>(fn_addr))(self, 0);
 }
-} // namespace lift_00629B00
-} // namespace lift_00648ED0
 } // namespace lift_00437E70
 
 // [0x00544B00] ReshapeTool::vfunc_19_off_98 (10 bytes)
@@ -6472,10 +6382,6 @@ namespace lift_00544B00 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00544B10 (ForceApplicationTool::vfunc_18_off_98).
 // @field ReshapeTool +0x88 void* field_0x88
-namespace lift_00544B10 {
-// @name ForceApplicationTool::vfunc_18_off_98
-// @class ForceApplicationTool
-// @summary Thunk that loads the delegate object at -0x10 from ToolClient subobject (+0x88) and tail-calls its vtable slot +0x48 (vfunc 18).
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
@@ -6486,7 +6392,6 @@ void __thiscall fn_00544B00(void* self) {
     Vfunc18 fn = *reinterpret_cast<Vfunc18*>(vtable + 0x7C);
     fn(obj);
 }
-} // namespace lift_00544B10
 } // namespace lift_00544B00
 
 // [0x00544B20] ReshapeTool::vfunc_50_off_98 (13 bytes)
@@ -6495,10 +6400,6 @@ namespace lift_00544B20 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00544B10 (ForceApplicationTool::vfunc_18_off_98).
 // @field ReshapeTool +0x88 void* field_0x88
-namespace lift_00544B10 {
-// @name ForceApplicationTool::vfunc_18_off_98
-// @class ForceApplicationTool
-// @summary Thunk that loads the delegate object at -0x10 from ToolClient subobject (+0x88) and tail-calls its vtable slot +0x48 (vfunc 18).
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
@@ -6509,7 +6410,6 @@ void __thiscall fn_00544B20(void* self) {
     Vfunc18 fn = *reinterpret_cast<Vfunc18*>(vtable + 0xC8);
     fn(obj);
 }
-} // namespace lift_00544B10
 } // namespace lift_00544B20
 
 // [0x00544E10] SnapTranslateTool::vfunc_19_off_98 (10 bytes)
@@ -6518,10 +6418,6 @@ namespace lift_00544E10 {
 // @class SnapTranslateTool
 // @summary Auto-lifted identical-shape clone of 0x00544B10 (ForceApplicationTool::vfunc_18_off_98).
 // @field SnapTranslateTool +0x88 void* field_0x88
-namespace lift_00544B10 {
-// @name ForceApplicationTool::vfunc_18_off_98
-// @class ForceApplicationTool
-// @summary Thunk that loads the delegate object at -0x10 from ToolClient subobject (+0x88) and tail-calls its vtable slot +0x48 (vfunc 18).
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
@@ -6532,7 +6428,6 @@ void __thiscall fn_00544E10(void* self) {
     Vfunc18 fn = *reinterpret_cast<Vfunc18*>(vtable + 0x4C);
     fn(obj);
 }
-} // namespace lift_00544B10
 } // namespace lift_00544E10
 
 // [0x00627270] CompoundSensor::vfunc_18 (10 bytes)
@@ -6541,13 +6436,6 @@ namespace lift_00627270 {
 // @class CompoundSensor
 // @summary Auto-lifted identical-shape clone of 0x00648ED0 (sub_00648ED0).
 // @field CompoundSensor +0x0 void** vtable
-namespace lift_00648ED0 {
-// @name sub_00648ED0
-// @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
-namespace lift_00629B00 {
-// @name CompoundSensor::vfunc_19
-// @class CompoundSensor
-// @summary Calls vtable slot 16 (offset 0x40) on this with argument 1
 // @field CompoundSensor +0x0 void** vtable
 
 
@@ -6557,8 +6445,6 @@ uint32_t __thiscall fn_00627270(void* self) {
     using vfunc_t = uint32_t(__thiscall*)(void*, uint32_t);
     return reinterpret_cast<vfunc_t>(static_cast<uintptr_t>(fn_addr))(self, 0);
 }
-} // namespace lift_00629B00
-} // namespace lift_00648ED0
 } // namespace lift_00627270
 
 // [0x006B0480] GWCCategoryWithButtonsItem::vfunc_11 (7 bytes)
@@ -6582,10 +6468,6 @@ namespace lift_00402060 {
 // @class AnimatableTransform
 // @summary Auto-lifted identical-shape clone of 0x006B0480 (GWCCategoryWithButtonsItem::vfunc_11).
 // @field AnimatableTransform +0x0 void* vtable
-namespace lift_006B0480 {
-// @name GWCCategoryWithButtonsItem::vfunc_11
-// @class GWCCategoryWithButtonsItem
-// @summary Tail-dispatch thunk: loads this->vtable[+0x28] and returns that slot's code address (asm jmp target).
 // @field GWCCategoryWithButtonsItem +0x00 void* vtable
 void* fn_00402060(void* self) {
     // mov eax, [ecx]        ; eax = this->vtable
@@ -6594,7 +6476,6 @@ void* fn_00402060(void* self) {
     // jmp eax               ; tail-jump to slot target (caller receives the target address)
     return lift_field<void*>(vtbl, 0x90);
 }
-} // namespace lift_006B0480
 } // namespace lift_00402060
 
 // [0x00646220] NullRelationship::vfunc_52 (10 bytes)
@@ -6603,10 +6484,6 @@ namespace lift_00646220 {
 // @class NullRelationship
 // @summary Auto-lifted identical-shape clone of 0x006B0480 (GWCCategoryWithButtonsItem::vfunc_11).
 // @field NullRelationship +0x0 void* vtable
-namespace lift_006B0480 {
-// @name GWCCategoryWithButtonsItem::vfunc_11
-// @class GWCCategoryWithButtonsItem
-// @summary Tail-dispatch thunk: loads this->vtable[+0x28] and returns that slot's code address (asm jmp target).
 // @field GWCCategoryWithButtonsItem +0x00 void* vtable
 void* fn_00646220(void* self) {
     // mov eax, [ecx]        ; eax = this->vtable
@@ -6615,7 +6492,6 @@ void* fn_00646220(void* self) {
     // jmp eax               ; tail-jump to slot target (caller receives the target address)
     return lift_field<void*>(vtbl, 0xC0);
 }
-} // namespace lift_006B0480
 } // namespace lift_00646220
 
 // [0x00545630] CameraTool::vfunc_27 (10 bytes)
@@ -6657,10 +6533,6 @@ namespace lift_005379F0 {
 // @class CompoundRenderable
 // @summary Auto-lifted identical-shape clone of 0x00402050 (AnimatableTransform::vfunc_37).
 // @field CompoundRenderable +0x18 void* field_0x18
-namespace lift_00402050 {
-// @name AnimatableTransform::vfunc_37
-// @class AnimatableTransform
-// @summary Dispatches virtual slot 0x10 of the embedded base subobject at +0x0C, passing that subobject as this (tail call in the original).
 // @field AnimatableTransform +0x0C void* field_0x0C
 uint32_t fn_005379F0(void* self) {
     // Embedded base subobject lives at self+0x0C; its first dword is its vtable pointer.
@@ -6670,7 +6542,6 @@ uint32_t fn_005379F0(void* self) {
     Slot target = reinterpret_cast<Slot>(lift_field<void*>(vtbl, 0x20));
     return target(subobject);
 }
-} // namespace lift_00402050
 } // namespace lift_005379F0
 
 // [0x00544980] ReshapeTool::vfunc_28 (17 bytes)
@@ -6679,10 +6550,6 @@ namespace lift_00544980 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00402050 (AnimatableTransform::vfunc_37).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00402050 {
-// @name AnimatableTransform::vfunc_37
-// @class AnimatableTransform
-// @summary Dispatches virtual slot 0x10 of the embedded base subobject at +0x0C, passing that subobject as this (tail call in the original).
 // @field AnimatableTransform +0x0C void* field_0x0C
 uint32_t fn_00544980(void* self) {
     // Embedded base subobject lives at self+0x0C; its first dword is its vtable pointer.
@@ -6692,7 +6559,6 @@ uint32_t fn_00544980(void* self) {
     Slot target = reinterpret_cast<Slot>(lift_field<void*>(vtbl, 0x70));
     return target(subobject);
 }
-} // namespace lift_00402050
 } // namespace lift_00544980
 
 // [0x00544A90] ReshapeTool::vfunc_31 (17 bytes)
@@ -6701,10 +6567,6 @@ namespace lift_00544A90 {
 // @class ReshapeTool
 // @summary Auto-lifted identical-shape clone of 0x00402050 (AnimatableTransform::vfunc_37).
 // @field ReshapeTool +0x9C void* field_0x9C
-namespace lift_00402050 {
-// @name AnimatableTransform::vfunc_37
-// @class AnimatableTransform
-// @summary Dispatches virtual slot 0x10 of the embedded base subobject at +0x0C, passing that subobject as this (tail call in the original).
 // @field AnimatableTransform +0x0C void* field_0x0C
 uint32_t fn_00544A90(void* self) {
     // Embedded base subobject lives at self+0x0C; its first dword is its vtable pointer.
@@ -6714,7 +6576,6 @@ uint32_t fn_00544A90(void* self) {
     Slot target = reinterpret_cast<Slot>(lift_field<void*>(vtbl, 0x7C));
     return target(subobject);
 }
-} // namespace lift_00402050
 } // namespace lift_00544A90
 
 // [0x004010C0]

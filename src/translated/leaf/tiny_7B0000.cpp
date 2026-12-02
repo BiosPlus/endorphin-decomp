@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_7B0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_7B0000.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_007B22B0(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
@@ -20,9 +21,6 @@ extern "C" void* __fastcall fn_007B2290(void* self, int edx_unused, unsigned int
 namespace lift_007B1E90 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_006B9D10(void);
@@ -33,16 +31,12 @@ extern void fn_007B1E90(void) {
     (void)mem_00B61D38;
     ext_006B9D10();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007B1E90
 
 // [0x007B1EB0] sub_007B1EB0 (10 bytes)
 namespace lift_007B1EB0 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_006B9D70(void);
@@ -53,16 +47,12 @@ extern void fn_007B1EB0(void) {
     (void)mem_00B61D38;
     ext_006B9D70();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007B1EB0
 
 // [0x007B1F70] sub_007B1F70 (10 bytes)
 namespace lift_007B1F70 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_007B1FA0(void);
@@ -73,16 +63,12 @@ extern void fn_007B1F70(void) {
     (void)mem_00B61D20;
     ext_007B1FA0();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007B1F70
 
 // [0x007B1F90] sub_007B1F90 (10 bytes)
 namespace lift_007B1F90 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_007B1FC0(void);
@@ -93,16 +79,12 @@ extern void fn_007B1F90(void) {
     (void)mem_00B61D20;
     ext_007B1FC0();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007B1F90
 
 // [0x007B2080] sub_007B2080 (10 bytes)
 namespace lift_007B2080 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_007B22B0(void);
@@ -113,7 +95,6 @@ extern void fn_007B2080(void) {
     (void)mem_00B61D98;
     ext_007B22B0();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_007B2080
 
 // [0x007B2310]

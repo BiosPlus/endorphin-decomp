@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/PhysicsDebug.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/PhysicsDebug.cpp
 #include "lift_compat.h"
 
 // [0x00539DF0]

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCCategoryItem.cpp
+// Translated C++20 unit: src/translated/classes/GWCCategoryItem.cpp
 #include "lift_compat.h"
 
 // [0x006AF890] GWCCategoryItem::vfunc_6 (64 bytes)

@@ -1,10 +1,11 @@
-// Lifted C++ translation unit: lifted/classes/keaMatrix_pcSparse_SSE.cpp
+// Translated C++20 unit: src/translated/classes/keaMatrix_pcSparse_SSE.cpp
 #include "lift_compat.h"
-#include <xmmintrin.h>
+#include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <vector>
+#include <xmmintrin.h>
 
-#include <vector>
 namespace lift_00800EC0 {
 // @name keaMatrix_pcSparse_SSE::vfunc_0
 // @class keaMatrix_pcSparse_SSE
@@ -75,10 +76,7 @@ void fn_00800EC0(void* self, int32_t dim, void* cursor, uint32_t arg3) {
     lift_field<uint32_t>(self, 0x30) = ext_007D9680(cursor, align16(blk) * 4, mem_0099EE78, arg3);
 }
 } // namespace lift_00800EC0
-#include <cmath>
-#include <cstring>
 
-#include <cstring>
 namespace lift_00801380 {
 // @name keaMatrix_pcSparse_SSE::vfunc_5
 // @class keaMatrix_pcSparse_SSE

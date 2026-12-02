@@ -1,10 +1,13 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_6A0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_6A0000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" int mem_0098FB84;
 extern "C" void __fastcall ext_00401BB0(void* self);
 
 extern "C" void __fastcall ext_00401BB0(void* self);
-// @name fn_006AD950
+// @name incrementCounterAt38
 // @class UnknownObject
 // @summary Increments the 32-bit counter at offset +0x38 of the object passed in ecx.
 // @field UnknownObject +0x38 int32_t field_0x38
@@ -15,8 +18,6 @@ void fn_006AD950(void* self) {
 extern "C" int mem_00990D38;
 extern "C" uintptr_t mem_009244D4;
 extern "C" uintptr_t mem_009242F8;
-#include <cstdint>
-#include <cstring>
 
 // [0x006A2C20] sub_006A2C20 (11 bytes)
 // @name ExprParser::ParseException::~ParseException
@@ -448,63 +449,47 @@ extern void fn_006ACEE0(void* self, uint8_t flag, const uint8_t* src) {
 namespace lift_006A4CD0 {
 // @name setVtable
 // @summary Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).
-namespace lift_00661980 {
-// @name setVtable
-// @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 
 void fn_006A4CD0(void* self) {
     *static_cast<uint32_t*>(self) = 0x1u;
 }
-} // namespace lift_00661980
 } // namespace lift_006A4CD0
 
 // [0x006ACFC0] sub_006ACFC0 (7 bytes)
 namespace lift_006ACFC0 {
 // @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
-namespace lift_0046F910 {
-// @name ReadF8ObjectByte12C
-// @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
 uint8_t fn_006ACFC0(void* self) {
     void* inner = lift_field<void*>(self, 0x4);
     return lift_field<uint8_t>(inner, 0x4);
 }
-} // namespace lift_0046F910
 } // namespace lift_006ACFC0
 
 // [0x006AD090] sub_006AD090 (7 bytes)
 namespace lift_006AD090 {
 // @name ReadF8ObjectByte12C
 // @summary Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).
-namespace lift_0046F910 {
-// @name ReadF8ObjectByte12C
-// @summary Returns the low byte at +0x12C of the object referenced by this+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x12C uint8_t field_0x12C
 uint8_t fn_006AD090(void* self) {
     void* inner = lift_field<void*>(self, 0x4);
     return lift_field<uint8_t>(inner, 0x5);
 }
-} // namespace lift_0046F910
 } // namespace lift_006AD090
 
 // [0x006AFDC0] sub_006AFDC0 (9 bytes)
 namespace lift_006AFDC0 {
 // @name NMCSingleLineLook::setVtable
 // @summary Auto-lifted identical-shape clone of 0x00661980 (setVtable_0093BFB4).
-namespace lift_00661980 {
-// @name NMCSingleLineLook::setVtable
 // @class NMCSingleLineLook
-// @summary Stores the vtable address 0x0093BFB4 into the first dword of the object pointed to by ECX (this).
 // @field Unknown +0x00 uint32_t field_0x00
 
 void fn_006AFDC0(void* self) {
     *static_cast<uint32_t*>(self) = 0x991178u;
 }
-} // namespace lift_00661980
 } // namespace lift_006AFDC0
 
 // [0x006AEC70]

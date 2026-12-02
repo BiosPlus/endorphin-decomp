@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/VMCActionApp.cpp
+// Translated C++20 unit: src/translated/classes/VMCActionApp.cpp
 #include "lift_compat.h"
 
 // [0x00465010] VMCActionApp::vfunc_26 (148 bytes)

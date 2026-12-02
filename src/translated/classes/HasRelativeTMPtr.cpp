@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/HasRelativeTMPtr.cpp
+// Translated C++20 unit: src/translated/classes/HasRelativeTMPtr.cpp
 #include "lift_compat.h"
 
 // [0x00532240] HasRelativeTMPtr::vfunc_13 (73 bytes)

@@ -1,31 +1,25 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_5D0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_5D0000.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstddef>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <new>
 #include <string>
 
-#include <string>
 namespace lift_005D06D0 {
-// @name sub_005D06D0
+// @name ExprParser::ReadMethodType<NMData::CameraData, float, {private: float __thiscall NMData::CameraData::getVPFocalLength(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
-namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name readFloatAtIndex3
-// @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005D06D0(uint32_t ecx) {
     return ext_005B11E0(ecx + 0x210u, 0u);
 }
-} // namespace lift_00611160
 } // namespace lift_005D06D0
-#include <cstring>
-#include <cmath>
-#include <cstddef>
-#include <cstdlib>
 
-#include <cstdlib>
 namespace lift_005D07E0 {
 extern uint32_t ext_005CFCB0();
 // Known callee 0x005CFCC0: sub_005CFCC0 (Auto-lifted identical-shape clone of 0x004CE810 (Unknown::GetRecordByIndex).)
@@ -220,10 +214,6 @@ extern float __thiscall fn_005D0670(void* self) {
 namespace lift_005DA7C0 {
 // @name NMData::CameraData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B120 (sub_0064B120).
-namespace lift_0064B120 {
-// @name NMData::CameraData::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -234,9 +224,7 @@ extern DWORD mem_00B45A84;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45A80;
 
-// @name NMData::CameraData::call_storeArgIntoFirstDword
 // @class NMData::CameraData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005DA7C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -257,18 +245,12 @@ void* fn_005DA7C0() {
     mem_fs_0 = frame[0];
     return &mem_00B45A80;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B120
 } // namespace lift_005DA7C0
 
 // [0x005DA820] sub_005DA820 (87 bytes)
 namespace lift_005DA820 {
 // @name NMData::CameraData::call_storeArgIntoFirstDword
 // @summary Auto-lifted identical-shape clone of 0x0064B120 (sub_0064B120).
-namespace lift_0064B120 {
-// @name NMData::CameraData::call_storeArgIntoFirstDword
-// @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -279,9 +261,7 @@ extern DWORD mem_00B45A8C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B45A88;
 
-// @name NMData::CameraData::call_storeArgIntoFirstDword
 // @class NMData::CameraData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005DA820() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -302,46 +282,36 @@ void* fn_005DA820() {
     mem_fs_0 = frame[0];
     return &mem_00B45A88;
 }
-} // namespace lift_004CAE30
-} // namespace lift_0064B120
 } // namespace lift_005DA820
 
 // [0x005DC4D0] sub_005DC4D0 (30 bytes)
 namespace lift_005DC4D0 {
 // @name NMData::CameraData::storeValueWithStaticSingleton
 // @summary Auto-lifted identical-shape clone of 0x005B4030 (storeValueWithStaticSingleton).
-namespace lift_005B4030 {
 // Known callee 0x005B3D70: getStaticSingleton_005B3D70 (Initializes and returns a pointer to the static singleton at 0x00B4355C.)
 extern void* ext_005DA7C0();
 
-// @name NMData::CameraData::storeValueWithStaticSingleton
 // @class NMData::CameraData
-// @summary Writes a 32-bit value into out[0] and the static singleton pointer into out[1].
 void fn_005DC4D0(uint32_t* out, uint32_t value) {
     void* singleton = ext_005DA7C0();
     out[0] = value;
     out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(singleton));
 }
-} // namespace lift_005B4030
 } // namespace lift_005DC4D0
 
 // [0x005DC4F0] sub_005DC4F0 (30 bytes)
 namespace lift_005DC4F0 {
 // @name NMData::CameraData::storeValueWithStaticSingleton
 // @summary Auto-lifted identical-shape clone of 0x005B4030 (storeValueWithStaticSingleton).
-namespace lift_005B4030 {
 // Known callee 0x005B3D70: getStaticSingleton_005B3D70 (Initializes and returns a pointer to the static singleton at 0x00B4355C.)
 extern void* ext_005DA820();
 
-// @name NMData::CameraData::storeValueWithStaticSingleton
 // @class NMData::CameraData
-// @summary Writes a 32-bit value into out[0] and the static singleton pointer into out[1].
 void fn_005DC4F0(uint32_t* out, uint32_t value) {
     void* singleton = ext_005DA820();
     out[0] = value;
     out[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(singleton));
 }
-} // namespace lift_005B4030
 } // namespace lift_005DC4F0
 
 // [0x005DC6C0] sub_005DC6C0 (107 bytes)
@@ -740,15 +710,12 @@ void fn_005D0760(void* self, void* str) {
 namespace lift_005DD310 {
 // @name ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore
 // @summary Auto-lifted identical-shape clone of 0x005D0760 (Unknown::conditionalFindAndStore_005D0760).
-namespace lift_005D0760 {
 // Known callee 0x005CFDB0: findStringInTable (Compares the std::string at arg to literal mem_0092F10C (returns 1 on match), else to 4 table entries at mem_00B45938 (stride 0x1C) returning the matching index, else 0.)
 extern int __stdcall ext_005CFCE0(void* str);
 // Known callee 0x005D02D0: Unknown::storeArgAfterEnterAndDispatch_005D02D0 (stores its int argument at self+0x208 and dispatches; see leaf).
 extern void ext_005DD2D0(void* self, int32_t arg);
 
-// @name ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::conditionalFindAndStore
 // @class ExprParser::ReadWriteMethodType<NMData::CameraData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::CameraData::getCameraTypeName(void) const, 0}, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: void __thiscall NMData::CameraData::setCameraTypeName(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
-// @summary If the byte at self+0x1f1 is zero, looks up the string argument with findStringInTable and forwards the resulting index to storeArgAfterEnterAndDispatch; otherwise does nothing. Callee cleans the one stack argument.
 // @field Unknown +0x1f1 uint8_t flag1f1
 void fn_005DD310(void* self, void* str) {
     if (lift_field<uint8_t>(self, 0x1f1) != 0) {
@@ -757,7 +724,6 @@ void fn_005DD310(void* self, void* str) {
     int32_t index = ext_005CFCE0(str);
     ext_005DD2D0(self, index);
 }
-} // namespace lift_005D0760
 } // namespace lift_005DD310
 
 // [0x005D0240] sub_005D0240 (136 bytes)
@@ -938,10 +904,7 @@ void __thiscall fn_005DC270(void* self, uint32_t value) {
 namespace lift_005DC390 {
 // @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::setValueAndNotify
 // @summary Auto-lifted identical-shape clone of 0x005DC270 (Unknown::setValueAndNotify).
-namespace lift_005DC270 {
-// @name ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>::setValueAndNotify
 // @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, int, &public: int __thiscall NMData::VideoPlaneData::getFrameOffset(void) const, int, &public: void __thiscall NMData::VideoPlaneData::setFrameOffset(int)>
-// @summary Sets field_0x24 and child field_0x60 under a critical section lock, then dispatches vtable slot +0x154 on the global object's +0x258 member.
 // @field Unknown +0x24 uint32_t field_0x24
 // @field Unknown +0x44 void* field_0x44
 
@@ -965,7 +928,6 @@ void __thiscall fn_005DC390(void* self, uint32_t value) {
     ext_00493EE0(slot258);
     ext_0065C650(lock);
 }
-} // namespace lift_005DC270
 } // namespace lift_005DC390
 
 // [0x005DC430] sub_005DC430 (65 bytes)
@@ -4625,12 +4587,12 @@ void* fn_005DDAE0(void* self) {
     *reinterpret_cast<uint32_t*>(base + 0x2C4) = 0;
 
     {
-        std::string tmp(reinterpret_cast<const char*>(0x00965CF8));
+        std::string tmp("cam");
         ext_005DDA40(self, &tmp);
     }
 
     {
-        std::string tmp(reinterpret_cast<const char*>(0x00965D14));
+        std::string tmp("camera01");
         void* inner = *reinterpret_cast<void**>(sub15c + 0x0C);
         using VFunc1C = void (*)(void*, const std::string*);
         VFunc1C* vtbl = *reinterpret_cast<VFunc1C**>(inner);
@@ -4639,12 +4601,12 @@ void* fn_005DDAE0(void* self) {
     }
 
     {
-        std::string tmp(reinterpret_cast<const char*>(0x00953918));
+        std::string tmp("camera");
         ext_005B18E0(sub15c, &tmp);
     }
 
     {
-        std::string tmp(reinterpret_cast<const char*>(0x00953918));
+        std::string tmp("camera");
         ext_005B18E0(base + 0x210, &tmp);
     }
 

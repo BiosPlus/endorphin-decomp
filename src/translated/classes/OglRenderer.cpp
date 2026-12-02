@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/OglRenderer.cpp
+// Translated C++20 unit: src/translated/classes/OglRenderer.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -460,10 +460,6 @@ namespace lift_00535C30 {
 // @name OglRenderer::vfunc_101
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00534D20 (OglRenderer::vfunc_96).
-namespace lift_00534D20 {
-// @name OglRenderer::vfunc_96
-// @class OglRenderer
-// @summary Creates or retrieves an object via ext_005343A0, initializes it via ext_0053AFA0, and links its +0x38 field into the object returned by ext_00532E90 at +0x1C.
 
 
 extern uint8_t* __thiscall ext_00534E60(uint8_t* self, uint32_t arg1, uint32_t arg3, uint32_t arg4);
@@ -485,7 +481,6 @@ uint8_t* __thiscall fn_00535C30(uint8_t* self, uint32_t arg1, uint32_t arg2, uin
 
     return obj;
 }
-} // namespace lift_00534D20
 } // namespace lift_00535C30
 
 // [0x00535C80] OglRenderer::vfunc_99 (71 bytes)
@@ -493,10 +488,6 @@ namespace lift_00535C80 {
 // @name OglRenderer::vfunc_99
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00534D20 (OglRenderer::vfunc_96).
-namespace lift_00534D20 {
-// @name OglRenderer::vfunc_96
-// @class OglRenderer
-// @summary Creates or retrieves an object via ext_005343A0, initializes it via ext_0053AFA0, and links its +0x38 field into the object returned by ext_00532E90 at +0x1C.
 
 
 extern uint8_t* __thiscall ext_00534E60(uint8_t* self, uint32_t arg1, uint32_t arg3, uint32_t arg4);
@@ -518,7 +509,6 @@ uint8_t* __thiscall fn_00535C80(uint8_t* self, uint32_t arg1, uint32_t arg2, uin
 
     return obj;
 }
-} // namespace lift_00534D20
 } // namespace lift_00535C80
 
 // [0x00535CD0] OglRenderer::vfunc_98 (76 bytes)
@@ -526,14 +516,10 @@ namespace lift_00535CD0 {
 // @name OglRenderer::vfunc_98
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00534D70 (OglRenderer::vfunc_95).
-namespace lift_00534D70 {
 extern void* ext_00534E60(void* self, uint32_t a1, uint32_t a4, uint32_t a5);
 extern void* ext_0053B090(void* self, uint32_t a2, uint32_t a3);
 extern void* ext_00532E90(void* self, uint32_t a5);
 
-// @name OglRenderer::vfunc_95
-// @class OglRenderer
-// @summary Creates/looks up an object via sub_005343A0, initializes it with (a2,a3), and copies its +0x38 into +0x1C of the entry found by sub_00532E90(a5).
 void* fn_00535CD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     uint8_t* obj = (uint8_t*)ext_00534E60(self, a1, a4, a5);
@@ -545,7 +531,6 @@ void* fn_00535CD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
         lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     return obj;
 }
-} // namespace lift_00534D70
 } // namespace lift_00535CD0
 
 // [0x00535D20] OglRenderer::vfunc_100 (76 bytes)
@@ -553,14 +538,10 @@ namespace lift_00535D20 {
 // @name OglRenderer::vfunc_100
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00534D70 (OglRenderer::vfunc_95).
-namespace lift_00534D70 {
 extern void* ext_00534E60(void* self, uint32_t a1, uint32_t a4, uint32_t a5);
 extern void* ext_0053AFF0(void* self, uint32_t a2, uint32_t a3);
 extern void* ext_00532E90(void* self, uint32_t a5);
 
-// @name OglRenderer::vfunc_95
-// @class OglRenderer
-// @summary Creates/looks up an object via sub_005343A0, initializes it with (a2,a3), and copies its +0x38 into +0x1C of the entry found by sub_00532E90(a5).
 void* fn_00535D20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     uint8_t* obj = (uint8_t*)ext_00534E60(self, a1, a4, a5);
@@ -572,7 +553,6 @@ void* fn_00535D20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
         lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     return obj;
 }
-} // namespace lift_00534D70
 } // namespace lift_00535D20
 
 // [0x00534350] OglRenderer::vfunc_104 (34 bytes)

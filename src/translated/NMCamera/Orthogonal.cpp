@@ -1,9 +1,10 @@
-// Lifted C++ translation unit: lifted/NMCamera/Orthogonal.cpp
+// Translated C++20 unit: src/translated/NMCamera/Orthogonal.cpp
 #include "lift_compat.h"
+#include <string>
+
 extern "C" unsigned char __fastcall ext_00546520(void* self, void* edx_unused, void* arg);
 extern "C" unsigned char __fastcall ext_00551960(void* self, void* edx_unused, void* arg);
 extern "C" void ext_005480D0(uint32_t arg);
-#include <string>
 
 // [0x00551AF0] NMCamera::Orthogonal::vfunc_8 (88 bytes)
 // @name NMCamera::Orthogonal::vfunc_8

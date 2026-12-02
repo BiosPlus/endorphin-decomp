@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ReloadCharacterDialog.cpp
+// Translated C++20 unit: src/translated/classes/ReloadCharacterDialog.cpp
 #include "lift_compat.h"
 
 // [0x00449F80]

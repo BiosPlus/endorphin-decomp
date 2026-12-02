@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/thunks/jmp_thunks.cpp
+// Translated C++20 unit: src/translated/thunks/jmp_thunks.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_00419700(void);
 extern "C" void ext_0043D360(void);
 extern "C" void ext_00440680(void);

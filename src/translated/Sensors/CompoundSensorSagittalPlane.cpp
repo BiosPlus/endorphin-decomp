@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Sensors/CompoundSensorSagittalPlane.cpp
+// Translated C++20 unit: src/translated/Sensors/CompoundSensorSagittalPlane.cpp
 #include "lift_compat.h"
+
 // IAT slot holding the MSVCR80 invalid-parameter handler (called on failed assertions).
 extern "C" void (*mem_00925134)();
 // Callee 0x005B6930: returns a pointer to a 3-float vector for the object passed as self.

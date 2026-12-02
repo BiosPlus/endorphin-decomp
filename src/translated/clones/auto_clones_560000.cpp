@@ -1,24 +1,21 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_560000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_560000.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-#include <cstdint>
-#include <cstddef>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <new>
+#include <string>
 
 // [0x00560270] sub_00560270 (143 bytes)
 namespace lift_00560270 {
 // @name Vector::InsertAndGetIterator
 // @summary Auto-lifted identical-shape clone of 0x00475710 (Vector::InsertAndGetIterator_00475710).
-namespace lift_00475710 {
 extern void ext_0055F850(void* self, void* a2, uint8_t* a3, uint32_t one, uint32_t a4);
 extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
 
-// @name Vector::InsertAndGetIterator
 // @class Vector
-// @summary Validates the vector range, calls ext_00475240 to insert one element at a3, then writes {container, iterator} to out.
 // @field Vector +0x04 uint8_t* begin
 // @field Vector +0x08 uint8_t* end
 
@@ -72,5 +69,4 @@ void fn_00560270(void* self, IterResult* out, void* a2, uint8_t* a3, uint32_t a4
     out->pos = newpos;
     out->container = self;
 }
-} // namespace lift_00475710
 } // namespace lift_00560270

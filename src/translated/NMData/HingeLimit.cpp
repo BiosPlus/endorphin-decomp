@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/HingeLimit.cpp
+// Translated C++20 unit: src/translated/NMData/HingeLimit.cpp
 #include "lift_compat.h"
 
 // [0x006120D0]

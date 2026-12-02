@@ -1,11 +1,12 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/CompositeEventTrack.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/CompositeEventTrack.cpp
 #include "lift_compat.h"
+#include <string>
+
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
 extern "C" int32_t __cdecl ext_00594000();
 // Callee 0x00597630: sub_00597630 (99B, not yet lifted). Called with ecx = int32 result from
 // ext_00594000 and returns a pointer in eax, so modelled as thiscall returning an object pointer.
 extern "C" void* __thiscall ext_00597630(void* self);
-#include <string>
 
 // [0x004104E0] MultiTrackView::CompositeEventTrack::vfunc_2 (47 bytes)
 // @name MultiTrackView::CompositeEventTrack::vfunc_2
@@ -427,28 +428,28 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
     AppendMenuAFn append_menu = (AppendMenuAFn)mem_00925634;
 
     if (ext_004409C0(arg0) != 0) {
-        append_menu(menu_buf[1], 0, 0x6F, reinterpret_cast<const char*>(0x0092BE0C));
+        append_menu(menu_buf[1], 0, 0x6F, "&Disable Event");
     } else {
-        append_menu(menu_buf[1], 0, 0x6F, reinterpret_cast<const char*>(0x0092BDFC));
+        append_menu(menu_buf[1], 0, 0x6F, "&Enable Event");
     }
 
     if (ext_004410C0(arg0) > 1) {
         if (ext_00442430(arg0) != 0) {
-            append_menu(menu_buf[1], 0, 0x69, reinterpret_cast<const char*>(0x0092BDE8));
+            append_menu(menu_buf[1], 0, 0x69, "Send Event To &Back");
         }
         if (ext_004424E0(arg0) != 0) {
-            append_menu(menu_buf[1], 0, 0x6A, reinterpret_cast<const char*>(0x0092BDD0));
+            append_menu(menu_buf[1], 0, 0x6A, "Send Event To &Front");
         }
     }
 
     if (item_type == 4) {
         append_menu(menu_buf[1], 0x800, 0, nullptr);
-        append_menu(menu_buf[1], 0, 0x6D, reinterpret_cast<const char*>(0x0092BDC0));
-        append_menu(menu_buf[1], 0, 0x6C, reinterpret_cast<const char*>(0x0092BDB0));
+        append_menu(menu_buf[1], 0, 0x6D, "Load &Pose...");
+        append_menu(menu_buf[1], 0, 0x6C, "Save &Pose...");
     }
 
     append_menu(menu_buf[1], 0x800, 0, nullptr);
-    append_menu(menu_buf[1], 0, 0x6E, reinterpret_cast<const char*>(0x0092BD98));
+    append_menu(menu_buf[1], 0, 0x6E, "&Delete Selected Events");
 
     int32_t cmd = ext_0043C930(lift_field<void*>(self, 0x30), menu_buf, pt);
     switch (cmd) {
@@ -678,21 +679,21 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
     void* parent_view = lift_field<void*>(self, 0x30);
     int32_t divider_x = lift_field<int32_t>(parent_view, 0xFC);
     if (pt.x <= divider_x) {
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x75, reinterpret_cast<const char*>(0x0092C170));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x76, reinterpret_cast<const char*>(0x0092C160));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x75, "Show Character");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x76, "Hide Character");
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6F, reinterpret_cast<const char*>(0x0092C150));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6F, "Add Event Track");
         if (ext_00412CC0(self) > 1) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x70, reinterpret_cast<const char*>(0x0092C13C));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x70, "Delete Event Track");
         }
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
         if (lift_field<uint8_t>(self, 0x37) != 0) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x71, reinterpret_cast<const char*>(0x0092C12C));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x71, "Expand Timeline");
         } else {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x72, reinterpret_cast<const char*>(0x0092C118));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x72, "Collapse Timeline");
         }
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x73, reinterpret_cast<const char*>(0x0092C100));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x74, reinterpret_cast<const char*>(0x0092C0E8));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x73, "Expand All Timelines");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x74, "Collapse All Timelines");
 
         if (item != nullptr) {
             using PredFn = uint8_t(__thiscall*)(void*);
@@ -700,13 +701,13 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             if (!reinterpret_cast<PredFn>(vtbl[0x28 / 4])(item)) {
                 if (lift_field<uint8_t>(item, 0x4E2) != 0) {
                     mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-                    mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x84, reinterpret_cast<const char*>(0x0092C0D0));
+                    mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x84, "Exit Character Editing");
                 } else {
                     mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-                    mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x83, reinterpret_cast<const char*>(0x0092C0B4));
+                    mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x83, "Edit Character In Scene...");
                 }
                 mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-                mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x77, reinterpret_cast<const char*>(0x0092BF14));
+                mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x77, "Zoom To Fit");
             }
         }
     } else {
@@ -715,29 +716,29 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
         bool pred1 = reinterpret_cast<PredFn>(vtbl[0x28 / 4])(item) != 0;
         bool pred2 = ext_00410390(item) != 0;
         if (!pred1 && !pred2) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x66, reinterpret_cast<const char*>(0x0092C098));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x66, "Create Active Pose Event");
         } else if (!pred2) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x66, reinterpret_cast<const char*>(0x0092C098));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x66, "Create Active Pose Event");
         }
 
         if (reinterpret_cast<PredFn>(vtbl[0x28 / 4])(item) == 0 && ext_00410390(item) == 0) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x65, reinterpret_cast<const char*>(0x0092A9B8));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x65, "Create Behaviour Event");
         }
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x68, reinterpret_cast<const char*>(0x0092A9A0));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6D, reinterpret_cast<const char*>(0x0092A98C));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x68, "Create Constraint Event");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6D, "Create Force Event");
 
         if ((reinterpret_cast<PredFn>(vtbl[0x28 / 4])(item) == 0 && ext_00410390(item) == 0) || ext_00410390(item) == 0) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6C, reinterpret_cast<const char*>(0x0092A978));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6C, "Create Sever Event");
         }
 
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x67, reinterpret_cast<const char*>(0x0092C080));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x67, "Create Animation Event");
         if (ext_005A6130(item) != 0) {
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x69, reinterpret_cast<const char*>(0x0092C060));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x69, "Create Motion Transfer Event");
         }
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6A, reinterpret_cast<const char*>(0x0092C048));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6B, reinterpret_cast<const char*>(0x0092C030));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6A, "Create Simulation Event");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6B, "Create Transition Event");
 
         void* doc3 = ext_00594000();
         void* sub_obj = lift_field<void*>(doc3, 0x26C);
@@ -747,16 +748,16 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             int32_t count = static_cast<int32_t>(vec_end - vec_begin) >> 2;
             if (count > 0) {
                 mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-                mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6E, reinterpret_cast<const char*>(0x0092C01C));
+                mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6E, "&Delete All Events");
             }
         }
 
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x79, reinterpret_cast<const char*>(0x0092C008));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7A, reinterpret_cast<const char*>(0x0092BFF8));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7B, reinterpret_cast<const char*>(0x0092BFD0));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7C, reinterpret_cast<const char*>(0x0092BFAC));
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7D, reinterpret_cast<const char*>(0x0092BF74));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x79, "Create Single Key");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7A, "Create All Keys");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7B, "Create All Keys With Simulation Events");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7C, "Create All Keys (All Characters)");
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7D, "Create All Keys With Simulation Events (All Characters)");
 
         uint32_t vec_data[4] = { 0, 0, 0, 0 };
         ext_0059D740(item, vec_data);
@@ -764,19 +765,19 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             uint32_t cstr1[1] = { 0 };
             uint32_t cstr2[1] = { 0 };
             uint8_t std_str[32] = {};
-            mem_009242F0(cstr1, reinterpret_cast<const char*>(0x0092BF5C));
+            mem_009242F0(cstr1, "Delete Key At Frame ");
             ext_00404F00(std_str, frame);
             mem_00924518(cstr1, mem_00924FF0(std_str));
             mem_00924FF4(std_str);
 
-            mem_009242F0(cstr2, reinterpret_cast<const char*>(0x0092BF44));
+            mem_009242F0(cstr2, "Delete Keys From Frame ");
             ext_00404F00(std_str, frame);
             mem_00924518(cstr2, mem_00924FF0(std_str));
             mem_00924FF4(std_str);
 
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7F, reinterpret_cast<const char*>(0x0092BF34));
-            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x82, reinterpret_cast<const char*>(0x0092BF20));
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7F, "Delete All Keys");
+            mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x82, "Delete Key Range...");
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x81, mem_00924300(cstr1));
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x80, mem_00924300(cstr2));
 
@@ -787,7 +788,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec_data[1])));
         }
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
-        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x77, reinterpret_cast<const char*>(0x0092BF14));
+        mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x77, "Zoom To Fit");
     }
 
     mem_0092562C(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 1);

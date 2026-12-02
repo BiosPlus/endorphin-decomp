@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/NullJoint.cpp
+// Translated C++20 unit: src/translated/Primitives/NullJoint.cpp
 #include "lift_compat.h"
 
 // [0x0053DD90]

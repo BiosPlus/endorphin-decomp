@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Acos.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Acos.cpp
 #include "lift_compat.h"
 #include <cmath>
 

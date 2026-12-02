@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/AssignDivide.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/AssignDivide.cpp
 #include "lift_compat.h"
 
 // [0x006A10F0] ExprParser::Operators::AssignDivide::vfunc_3 (324 bytes)

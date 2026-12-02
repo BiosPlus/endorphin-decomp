@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropInPlaceDateTime.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropInPlaceDateTime.cpp
 #include "lift_compat.h"
 
 // [0x006B4F20]

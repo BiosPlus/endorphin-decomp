@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NullRelationship.cpp
+// Translated C++20 unit: src/translated/classes/NullRelationship.cpp
 #include "lift_compat.h"
 
 // [0x00645570] NullRelationship::vfunc_43 (49 bytes)
@@ -33,7 +33,6 @@ namespace lift_00645A80 {
 // @summary Clears this->field_0x68, loads it from obj->+0x22C->+0x158->+0xAC when that chain is non-null, then calls embedded-base vslot 5 with arg2 and passes the result to this vslot 0x2B; returns that call's result.
 // @field NullRelationship +0x00 uint32_t vtable
 // @field NullRelationship +0x68 uint32_t field_0x68
-namespace lift_00645A80 {
 
 uint32_t fn_00645A80(void* self, void* obj, uint32_t arg2) {
     // Thiscall signatures: (void* this, uint32_t a) -> uint32_t.
@@ -65,7 +64,6 @@ uint32_t fn_00645A80(void* self, void* obj, uint32_t arg2) {
     return second(self, result);
 }
 
-} // namespace lift_00645A80
 } // namespace lift_00645A80
 
 // [0x00645880] NullRelationship::vfunc_41 (179 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyDateTimeFeel.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyDateTimeFeel.cpp
 #include "lift_compat.h"
 
 // [0x006B1EB0] GWCPropertyDateTimeFeel::vfunc_5 (485 bytes)
@@ -24,7 +24,6 @@ extern void* mem_00924080; // GDI32!GetTextExtentPoint32A
 extern void* mem_009242F4; // MFC80!ord_578
 extern void* mem_00925620; // USER32!ReleaseDC
 
-namespace lift_006B1EB0 {
 using VDestructorFn = void (*)(void*, int32_t);
 using CreateCtrlFn = void (*)(void*, DWORD, DWORD*, void*, DWORD);
 using SelectObjFn = void* (*)(void*, void*);
@@ -36,7 +35,6 @@ using CStringLenFn = int (*)(void*, void*);
 using CStringBufFn = const char* (*)(void*, void*);
 using CStringDtorFn = void (*)(void*);
 using GetTextExtentFn = BOOL (*)(HDC, const char*, int, SIZE*);
-} // namespace lift_006B1EB0
 
 // @name GWCPropertyDateTimeFeel::vfunc_5
 // @class GWCPropertyDateTimeFeel
@@ -89,7 +87,7 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
 
     DWORD cstr[1] = {0};
     SIZE sz = {0, 0};
-    reinterpret_cast<CStringCtorFn>(mem_009242F0)(cstr, reinterpret_cast<const char*>(0x009334D0));
+    reinterpret_cast<CStringCtorFn>(mem_009242F0)(cstr, "0j");
     int len = reinterpret_cast<CStringLenFn>(mem_0092431C)(cstr, &sz);
     const char* buf = reinterpret_cast<CStringBufFn>(mem_00924300)(cstr, &len);
     reinterpret_cast<GetTextExtentFn>(mem_00924080)(lift_field<HDC>(cdc, 0x08), buf, len, &sz);

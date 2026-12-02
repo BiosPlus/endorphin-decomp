@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CEnTabCtrl.cpp
+// Translated C++20 unit: src/translated/classes/CEnTabCtrl.cpp
 #include "lift_compat.h"
 
 // [0x00416010] CEnTabCtrl::vfunc_85 (46 bytes)

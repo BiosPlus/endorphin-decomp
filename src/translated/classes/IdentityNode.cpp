@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/IdentityNode.cpp
+// Translated C++20 unit: src/translated/classes/IdentityNode.cpp
 #include "lift_compat.h"
+#include <new>
 #include <string>
-#include <new>
 
-#include <new>
 namespace lift_0059CC60 {
 extern void ext_00480920(uint32_t arg);
 
@@ -93,7 +92,6 @@ namespace lift_00593E20 {
 // @name IdentityNode::vfunc_9_off_4
 // @class IdentityNode
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-namespace lift_00593D90 {
 extern void ext_006A6C87(const void* arg);
 extern const char mem_0091D550;
 extern int mem_00B40D00;
@@ -114,9 +112,6 @@ extern float mem_00B40CF4;
 extern float mem_00B40CF8;
 extern float mem_00B40CFC;
 
-// @name IdentityNode::initIdentityMatrixOnce
-// @class IdentityNode
-// @summary One-time init of a global 4x4 identity float matrix at mem_00B40C78 (guarded by bit 0 of mem_00B40CB8); calls ext_006A6C87 on first init. Returns the matrix address.
 void* fn_00593E20(void* self) {
     (void)self;
     if ((mem_00B40D00 & 1) != 0) {
@@ -145,7 +140,6 @@ void* fn_00593E20(void* self) {
     ext_006A6C87(&mem_0091D550);
     return &mem_00B40CC0;
 }
-} // namespace lift_00593D90
 } // namespace lift_00593E20
 
 // [0x0059CBD0] IdentityNode::vfunc_3_off_4 (140 bytes)
@@ -153,7 +147,6 @@ namespace lift_0059CBD0 {
 // @name IdentityNode::vfunc_3_off_4
 // @class IdentityNode
 // @summary Auto-lifted identical-shape clone of 0x006265C0 (TransformRefNode::vfunc_3_off_4).
-namespace lift_006265C0 {
 extern void ext_006A6C87(uint32_t arg);
 
 extern uint32_t mem_00B41458;
@@ -174,9 +167,6 @@ extern float mem_00B4144C;
 extern float mem_00B41450;
 extern float mem_00B41454;
 
-// @name TransformRefNode::vfunc_3_off_4
-// @class TransformRefNode
-// @summary One-time initialisation of a set of shared float constants (1.0/0.0 table), then calls ext_006A6C87 with 0x91F1E0; always returns &mem_00B4B7D8.
 void* fn_0059CBD0(void* self) {
     (void)self;
 
@@ -205,7 +195,6 @@ void* fn_0059CBD0(void* self) {
 
     return static_cast<void*>(&mem_00B41418);
 }
-} // namespace lift_006265C0
 } // namespace lift_0059CBD0
 
 // [0x00587880] IdentityNode::vfunc_33 (125 bytes)

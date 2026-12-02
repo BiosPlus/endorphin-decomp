@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/RightParenthesis.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/RightParenthesis.cpp
 #include "lift_compat.h"
 
 // [0x006A1EA0] ExprParser::Operators::RightParenthesis::vfunc_2 (271 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/LoadableFromXMLStrict.cpp
+// Translated C++20 unit: src/translated/classes/LoadableFromXMLStrict.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

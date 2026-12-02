@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/TriangleMarker.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/TriangleMarker.cpp
 #include "lift_compat.h"
 
 // [0x004413E0] MultiTrackView::TriangleMarker::vfunc_1 (586 bytes)

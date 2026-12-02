@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ButtonPanel.cpp
+// Translated C++20 unit: src/translated/classes/ButtonPanel.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -325,7 +325,7 @@ void __thiscall fn_00456960(void* self, uint32_t info) {
     int32_t ctrlId = ext_006A5EC0(self);
 
     char section[256];
-    mem_009256AC(section, reinterpret_cast<const char*>(0x00936F44), info, ctrlId);
+    mem_009256AC(section, "%s-SCBar-%d", info, ctrlId);
 
     struct SizeEntry {
         uint32_t sizeOff;

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/GraphEngineData.cpp
+// Translated C++20 unit: src/translated/NMData/GraphEngineData.cpp
 #include "lift_compat.h"
 
 // [0x004B48E0] NMData::GraphEngineData::vfunc_13 (69 bytes)

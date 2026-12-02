@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMColourSwatch.cpp
+// Translated C++20 unit: src/translated/classes/NMColourSwatch.cpp
 #include "lift_compat.h"
 
 // [0x0044A570] NMColourSwatch::vfunc_84 (188 bytes)

@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Sensors/CompoundSensorFrontalPlane.cpp
+// Translated C++20 unit: src/translated/Sensors/CompoundSensorFrontalPlane.cpp
 #include "lift_compat.h"
+
 extern "C" int mem_00925134;                                  // MSVCR80!_invalid_parameter_noinfo IAT slot
 extern "C" const void* __thiscall ext_005B6930(void* self);   // sub_005B6930: returns const float[3]*
 

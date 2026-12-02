@@ -1,8 +1,10 @@
-// Lifted C++ translation unit: lifted/Geometry/SphereType.cpp
+// Translated C++20 unit: src/translated/Geometry/SphereType.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstdint>
+
 extern "C" float ext_005B11E0(void* self, int32_t arg);
 extern "C" double mem_0095FFC0;
-#include <cmath>
 
 // [0x005B1990] Geometry::SphereType::vfunc_3 (42 bytes)
 // @name Geometry::SphereType::vfunc_3
@@ -21,7 +23,6 @@ float fn_005B1990(void* self) {
 // @class Geometry::SphereType
 // @summary Dispatches to SphereType helper when tag == 0x2f7 or fallback otherwise, returning arg1
 
-#include "lift_compat.h"
 
 extern "C" void __cdecl ext_005B3FF0(uint32_t, uint32_t);
 extern "C" void __cdecl ext_00671F30(uint32_t);
@@ -39,9 +40,6 @@ uint32_t __thiscall fn_005B4150(void* /*this*/, uint32_t arg1, uint32_t arg2, ui
 // @name Geometry::SphereType::vfunc_4
 // @class Geometry::SphereType
 // @summary Computes distance from a point to a sphere surface/center via transformed local coordinates
-#include "lift_compat.h"
-#include <cmath>
-#include <cstdint>
 
 extern void __thiscall ext_00540D60(void* self);
 extern float __thiscall ext_005B11E0(void* self, uint32_t arg0);

@@ -1,5 +1,7 @@
-// Lifted C++ translation unit: lifted/NMData/BehaviourData.cpp
+// Translated C++20 unit: src/translated/NMData/BehaviourData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
 #include <new>
 #include <string>
 
@@ -56,7 +58,6 @@ extern "C" void __thiscall ext_0047D300(void* self, uint32_t value);
 // Global object pointer loaded into ecx before the tail jump.
 // @field NMData::BehaviourData +0x168 uint32_t field_0x168
 
-#include "lift_compat.h"
 
 extern "C" void* mem_00AE29D0;
 extern "C" void __thiscall ext_004C1AF0(void* self, uint32_t arg);
@@ -67,8 +68,6 @@ void __thiscall fn_004A9C60(void* self, uint32_t arg) {
     uint32_t field_0x168 = lift_field<uint32_t>(self, 0x168);
     ext_0047D300(mem_00AE29D0, field_0x168);
 }
-#include <cstdint>
-#include <cstring>
 
 // [0x004A9C90] NMData::BehaviourData::vfunc_73 (35 bytes)
 // @name NMData::BehaviourData::vfunc_73

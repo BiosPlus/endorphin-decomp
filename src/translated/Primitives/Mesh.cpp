@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Primitives/Mesh.cpp
+// Translated C++20 unit: src/translated/Primitives/Mesh.cpp
 #include "lift_compat.h"
+
 // External callee (OglRenderer::vfunc_118): returns pointer to a float[3] scale vector.
 extern "C" const float* ext_005B11F0(const void* self);
 // GL entry points, reached through their import-address-table slots.

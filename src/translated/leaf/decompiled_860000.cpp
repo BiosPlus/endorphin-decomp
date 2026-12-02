@@ -1,8 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_860000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_860000.cpp
 #include "lift_compat.h"
-#include <cstdint>
 #include <bit>
 #include <cpuid.h>
+#include <cstdint>
 #include <cstring>
 
 // [0x0086086B] sub_0086086B (5 bytes)
@@ -1506,13 +1506,10 @@ void fn_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_di
 namespace lift_00864B80 {
 // @name chunkedRangeDispatch
 // @summary Auto-lifted identical-shape clone of 0x00864AF0 (chunkedRangeDispatch).
-namespace lift_00864AF0 {
 extern int32_t ext_00864790(uint32_t, uint32_t, uint32_t, uint32_t,
                                 uint32_t, uint32_t, uint32_t, uint32_t);
 extern int mem_00AB98EC;
 
-// @name chunkedRangeDispatch
-// @summary Clears mem_00AB98EC, then splits a 16-bit count into chunks of at most 48 units, calling sub_00864430 per chunk and advancing a cursor and an offset; returns the first nonzero callee result, else 0.
 int32_t fn_00864B80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
                     uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
 {
@@ -1550,7 +1547,6 @@ int32_t fn_00864B80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
     }
     return 0;
 }
-} // namespace lift_00864AF0
 } // namespace lift_00864B80
 
 // [0x0086F1A0]
@@ -3452,7 +3448,6 @@ uint32_t sub_00868180() {
 
 // [0x00867FC0] sub_00867FC0 (240 bytes)
 namespace lift_00867FC0 {
-namespace lift_00867FC0 {
 
 // Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
 extern void __cdecl sub_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
@@ -3513,7 +3508,6 @@ int32_t __cdecl fn_00867FC0(uint32_t* outSocket) {
     return 0;
 }
 
-} // namespace lift_00867FC0
 } // namespace lift_00867FC0
 
 // [0x00867E30]

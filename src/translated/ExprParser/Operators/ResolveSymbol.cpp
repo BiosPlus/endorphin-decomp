@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/ResolveSymbol.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/ResolveSymbol.cpp
 #include "lift_compat.h"
 
 // [0x006A0D80] ExprParser::Operators::ResolveSymbol::vfunc_3 (158 bytes)

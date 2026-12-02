@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/Cuboid.cpp
+// Translated C++20 unit: src/translated/Primitives/Cuboid.cpp
 #include "lift_compat.h"
 
 // [0x0053B4F0]

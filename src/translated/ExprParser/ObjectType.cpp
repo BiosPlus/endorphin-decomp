@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/ObjectType.cpp
+// Translated C++20 unit: src/translated/ExprParser/ObjectType.cpp
 #include "lift_compat.h"
 
 // [0x006990C0]

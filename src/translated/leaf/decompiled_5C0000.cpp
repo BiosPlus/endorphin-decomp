@@ -1,24 +1,19 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_5C0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_5C0000.cpp
 #include "lift_compat.h"
-#include <string>
-#include <new>
-#include <cstdint>
+#include <bit>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <cstdlib>
+#include <cstring>
+#include <new>
+#include <string>
 
-#include <cstdlib>
 namespace lift_005CF3E0 {
-// @name sub_005CF3E0
-// @summary Auto-lifted identical-shape clone of 0x0048DE30 (NMData::DesiredPoseEventData::vfunc_87).
-namespace lift_0048DE30 {
 // @name NMData::DesiredPoseEventData::vfunc_87
+// @summary Auto-lifted identical-shape clone of 0x0048DE30 (NMData::DesiredPoseEventData::vfunc_87).
 // @class NMData::DesiredPoseEventData
-// @summary Auto-lifted identical-shape clone of 0x004CD090 (NMData::MetaBodyConstraintData::vfunc_87).
 // @field NMData::DesiredPoseEventData +0x234 void* field_0x234
-namespace lift_004CD090 {
-// @name NMData::MetaBodyConstraintData::vfunc_87
-// @class NMData::MetaBodyConstraintData
-// @summary Cleans up, destroys, and clears the subobject at +0x180 if non-null.
 // @field NMData::MetaBodyConstraintData +0x180 void* field_0x180
 
 
@@ -38,38 +33,26 @@ extern void __thiscall fn_005CF3E0(void* self) {
         lift_field<void*>(self, 0xAC) = nullptr;
     }
 }
-} // namespace lift_004CD090
-} // namespace lift_0048DE30
 } // namespace lift_005CF3E0
-#include <cstddef>
-#include <cstring>
-#include <bit>
 
 // [0x005CF930] sub_005CF930 (14 bytes)
 namespace lift_005CF930 {
 // @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>::readFloatAtIndex3
 // @summary Auto-lifted identical-shape clone of 0x00611160 (readFloatAtIndex3).
-namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_005B11E0(uint32_t ecx, uint32_t index);
 
-// @name ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>::readFloatAtIndex3
 // @class ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getApertureX(void) const, 0}, 0>
-// @summary Returns element 3 of the float array held by the sub-object at this+0x08.
 // @field Unknown +0x08 uint32_t field_0x08
 float fn_005CF930(uint32_t ecx) {
     return ext_005B11E0(ecx + 0x210u, 1u);
 }
-} // namespace lift_00611160
 } // namespace lift_005CF930
 
 // [0x005C4780] sub_005C4780 (25 bytes)
 namespace lift_005C4780 {
 // @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
-namespace lift_00594790 {
-// @name releaseHeldObject (descriptive; owner class not identified)
-// @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
 // Callee: sub_00675650 is a thiscall-style forwarder; ecx carries the object.
@@ -84,16 +67,12 @@ void fn_005C4780(void* self) {
         ext_006A5C5C(held);
     }
 }
-} // namespace lift_00594790
 } // namespace lift_005C4780
 
 // [0x005CEA30] sub_005CEA30 (25 bytes)
 namespace lift_005CEA30 {
 // @name releaseHeldObject (descriptive; owner class not identified)
 // @summary Auto-lifted identical-shape clone of 0x00594790 (Unknown::releaseHeldObject (descriptive; owner class not identified)).
-namespace lift_00594790 {
-// @name releaseHeldObject (descriptive; owner class not identified)
-// @summary Reads a pointer at +0x00 of self; if non-null, invokes ext_00675650 with it as the this-pointer, then passes it to ext_006A5C5C as a single cdecl argument.
 // @field Unknown +0x00 void* heldPtr
 
 // Callee: sub_00675650 is a thiscall-style forwarder; ecx carries the object.
@@ -108,7 +87,6 @@ void fn_005CEA30(void* self) {
         ext_006A5C5C(held);
     }
 }
-} // namespace lift_00594790
 } // namespace lift_005CEA30
 
 // [0x005CFC80] sub_005CFC80 (37 bytes)
@@ -435,12 +413,9 @@ uint32_t __stdcall findNamedEntryIndex(const void* arg) {
 namespace lift_005CC750 {
 // @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_005CBF80();  // ConstructOnce_0046F580
 
-// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @class NMData::CollisionModelData
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -450,19 +425,15 @@ DWORD* fn_005CC750(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_005CC750
 
 // [0x005CC770] sub_005CC770 (30 bytes)
 namespace lift_005CC770 {
 // @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_005CBFE0();  // ConstructOnce_0046F580
 
-// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @class NMData::CollisionModelData
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -472,19 +443,15 @@ DWORD* fn_005CC770(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_005CC770
 
 // [0x005CC790] sub_005CC790 (30 bytes)
 namespace lift_005CC790 {
 // @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_005CC040();  // ConstructOnce_0046F580
 
-// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @class NMData::CollisionModelData
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -494,19 +461,15 @@ DWORD* fn_005CC790(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_005CC790
 
 // [0x005CC7B0] sub_005CC7B0 (30 bytes)
 namespace lift_005CC7B0 {
 // @name NMData::CollisionModelData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_005CC0A0();  // ConstructOnce_0046F580
 
-// @name NMData::CollisionModelData::StoreValueAndSingleton
 // @class NMData::CollisionModelData
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -516,19 +479,15 @@ DWORD* fn_005CC7B0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_005CC7B0
 
 // [0x005CF4A0] sub_005CF4A0 (30 bytes)
 namespace lift_005CF4A0 {
 // @name NMData::InertialBodyData::StoreValueAndSingleton
 // @summary Auto-lifted identical-shape clone of 0x0046F6A0 (StoreValueAndSingleton).
-namespace lift_0046F6A0 {
 DWORD ext_005CF420();  // ConstructOnce_0046F580
 
-// @name NMData::InertialBodyData::StoreValueAndSingleton
 // @class NMData::InertialBodyData
-// @summary Stores a value into dst[0], stores the one-time-constructed global object pointer into dst[1], and returns dst.
 // @field <none> +0x00 DWORD field_0x00 (written from the value argument)
 // @field <none> +0x04 DWORD field_0x04 (written from ext_0046F580() result)
 
@@ -538,14 +497,12 @@ DWORD* fn_005CF4A0(DWORD* dst, DWORD value) {
     dst[1] = obj;
     return dst;
 }
-} // namespace lift_0046F6A0
 } // namespace lift_005CF4A0
 
 // [0x005C6E00] sub_005C6E00 (87 bytes)
 namespace lift_005C6E00 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -556,8 +513,6 @@ extern DWORD mem_00B4445C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44458;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6E00() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -578,14 +533,12 @@ void* fn_005C6E00() {
     mem_fs_0 = frame[0];
     return &mem_00B44458;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C6E00
 
 // [0x005C6E60] sub_005C6E60 (87 bytes)
 namespace lift_005C6E60 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -596,8 +549,6 @@ extern DWORD mem_00B44464;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44460;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6E60() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -618,14 +569,12 @@ void* fn_005C6E60() {
     mem_fs_0 = frame[0];
     return &mem_00B44460;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C6E60
 
 // [0x005C6EC0] sub_005C6EC0 (87 bytes)
 namespace lift_005C6EC0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -636,8 +585,6 @@ extern DWORD mem_00B4446C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44468;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6EC0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -658,14 +605,12 @@ void* fn_005C6EC0() {
     mem_fs_0 = frame[0];
     return &mem_00B44468;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C6EC0
 
 // [0x005C6F20] sub_005C6F20 (87 bytes)
 namespace lift_005C6F20 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -676,8 +621,6 @@ extern DWORD mem_00B44474;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44470;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6F20() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -698,14 +641,12 @@ void* fn_005C6F20() {
     mem_fs_0 = frame[0];
     return &mem_00B44470;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C6F20
 
 // [0x005C6F80] sub_005C6F80 (87 bytes)
 namespace lift_005C6F80 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -716,8 +657,6 @@ extern DWORD mem_00B4447C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44478;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6F80() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -738,14 +677,12 @@ void* fn_005C6F80() {
     mem_fs_0 = frame[0];
     return &mem_00B44478;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C6F80
 
 // [0x005C6FE0] sub_005C6FE0 (87 bytes)
 namespace lift_005C6FE0 {
 // @name Vector::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -756,9 +693,7 @@ extern DWORD mem_00B44484;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44480;
 
-// @name Vector::initStaticObjectOnce
 // @class Vector
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C6FE0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -779,14 +714,12 @@ void* fn_005C6FE0() {
     mem_fs_0 = frame[0];
     return &mem_00B44480;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C6FE0
 
 // [0x005C7040] sub_005C7040 (87 bytes)
 namespace lift_005C7040 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -797,8 +730,6 @@ extern DWORD mem_00B4448C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44488;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7040() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -819,14 +750,12 @@ void* fn_005C7040() {
     mem_fs_0 = frame[0];
     return &mem_00B44488;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C7040
 
 // [0x005C70A0] sub_005C70A0 (87 bytes)
 namespace lift_005C70A0 {
 // @name Vector::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -837,9 +766,7 @@ extern DWORD mem_00B44494;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44490;
 
-// @name Vector::initStaticObjectOnce
 // @class Vector
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C70A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -860,14 +787,12 @@ void* fn_005C70A0() {
     mem_fs_0 = frame[0];
     return &mem_00B44490;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C70A0
 
 // [0x005C7100] sub_005C7100 (87 bytes)
 namespace lift_005C7100 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -878,8 +803,6 @@ extern DWORD mem_00B4449C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44498;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7100() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -900,14 +823,12 @@ void* fn_005C7100() {
     mem_fs_0 = frame[0];
     return &mem_00B44498;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C7100
 
 // [0x005C7160] sub_005C7160 (87 bytes)
 namespace lift_005C7160 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -918,8 +839,6 @@ extern DWORD mem_00B444A4;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444A0;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7160() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -940,14 +859,12 @@ void* fn_005C7160() {
     mem_fs_0 = frame[0];
     return &mem_00B444A0;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C7160
 
 // [0x005C71C0] sub_005C71C0 (87 bytes)
 namespace lift_005C71C0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -958,8 +875,6 @@ extern DWORD mem_00B444AC;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444A8;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C71C0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -980,14 +895,12 @@ void* fn_005C71C0() {
     mem_fs_0 = frame[0];
     return &mem_00B444A8;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C71C0
 
 // [0x005C7220] sub_005C7220 (87 bytes)
 namespace lift_005C7220 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -998,8 +911,6 @@ extern DWORD mem_00B444B4;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444B0;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7220() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1020,14 +931,12 @@ void* fn_005C7220() {
     mem_fs_0 = frame[0];
     return &mem_00B444B0;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C7220
 
 // [0x005C7280] sub_005C7280 (87 bytes)
 namespace lift_005C7280 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1038,8 +947,6 @@ extern DWORD mem_00B444BC;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444B8;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7280() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1060,14 +967,12 @@ void* fn_005C7280() {
     mem_fs_0 = frame[0];
     return &mem_00B444B8;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C7280
 
 // [0x005C72E0] sub_005C72E0 (87 bytes)
 namespace lift_005C72E0 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1078,8 +983,6 @@ extern DWORD mem_00B444C4;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444C0;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C72E0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1100,14 +1003,12 @@ void* fn_005C72E0() {
     mem_fs_0 = frame[0];
     return &mem_00B444C0;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C72E0
 
 // [0x005C7340] sub_005C7340 (87 bytes)
 namespace lift_005C7340 {
 // @name initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1118,8 +1019,6 @@ extern DWORD mem_00B444CC;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B444C8;
 
-// @name initStaticObjectOnce
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005C7340() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1140,14 +1039,12 @@ void* fn_005C7340() {
     mem_fs_0 = frame[0];
     return &mem_00B444C8;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005C7340
 
 // [0x005CBF80] sub_005CBF80 (87 bytes)
 namespace lift_005CBF80 {
 // @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1158,9 +1055,7 @@ extern DWORD mem_00B4451C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44518;
 
-// @name NMData::CollisionModelData::initStaticObjectOnce
 // @class NMData::CollisionModelData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CBF80() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1181,14 +1076,12 @@ void* fn_005CBF80() {
     mem_fs_0 = frame[0];
     return &mem_00B44518;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005CBF80
 
 // [0x005CBFE0] sub_005CBFE0 (87 bytes)
 namespace lift_005CBFE0 {
 // @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1199,9 +1092,7 @@ extern DWORD mem_00B44524;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44520;
 
-// @name NMData::CollisionModelData::initStaticObjectOnce
 // @class NMData::CollisionModelData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CBFE0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1222,14 +1113,12 @@ void* fn_005CBFE0() {
     mem_fs_0 = frame[0];
     return &mem_00B44520;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005CBFE0
 
 // [0x005CC040] sub_005CC040 (87 bytes)
 namespace lift_005CC040 {
 // @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1240,9 +1129,7 @@ extern DWORD mem_00B4452C;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44528;
 
-// @name NMData::CollisionModelData::initStaticObjectOnce
 // @class NMData::CollisionModelData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CC040() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1263,14 +1150,12 @@ void* fn_005CC040() {
     mem_fs_0 = frame[0];
     return &mem_00B44528;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005CC040
 
 // [0x005CC0A0] sub_005CC0A0 (87 bytes)
 namespace lift_005CC0A0 {
 // @name NMData::CollisionModelData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1281,9 +1166,7 @@ extern DWORD mem_00B44534;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44530;
 
-// @name NMData::CollisionModelData::initStaticObjectOnce
 // @class NMData::CollisionModelData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CC0A0() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1304,14 +1187,12 @@ void* fn_005CC0A0() {
     mem_fs_0 = frame[0];
     return &mem_00B44530;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005CC0A0
 
 // [0x005CF420] sub_005CF420 (87 bytes)
 namespace lift_005CF420 {
 // @name NMData::InertialBodyData::initStaticObjectOnce
 // @summary Auto-lifted identical-shape clone of 0x004CAE30 (initStaticObjectOnce_004CAE30).
-namespace lift_004CAE30 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1322,9 +1203,7 @@ extern DWORD mem_00B44C20;
 // Static object (global) whose address is returned; its first DWORD is set to a vtable-like pointer.
 extern DWORD mem_00B44C1C;
 
-// @name NMData::InertialBodyData::initStaticObjectOnce
 // @class NMData::InertialBodyData
-// @summary One-time initializer for the static object at mem_00AE44A8: under a local SEH frame, runs the helper on first call, marks the guard bit, sets the object's first DWORD to 0x946754, and returns its address.
 // @field Unknown +0x00 DWORD field_0x00
 void* fn_005CF420() {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1345,7 +1224,6 @@ void* fn_005CF420() {
     mem_fs_0 = frame[0];
     return &mem_00B44C1C;
 }
-} // namespace lift_004CAE30
 } // namespace lift_005CF420
 
 // [0x005C7D20] sub_005C7D20 (95 bytes)
@@ -1430,10 +1308,7 @@ float fn_005C3AA0(void* self) {
 namespace lift_005C38F0 {
 // @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearVelocity(void) const, 0}, 1>::getDefaultZeroVec3
 // @summary Auto-lifted identical-shape clone of 0x005C3970 (Unknown::getDefaultZeroVec3).
-namespace lift_005C3970 {
-// @name ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearVelocity(void) const, 0}, 1>::getDefaultZeroVec3
 // @class ExprParser::ReadMethodType<NMData::CollisionModelDataBase, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::CollisionModelDataBase::getLinearVelocity(void) const, 0}, 1>
-// @summary If the pointer at +0x164 is set, tail-forwards to ext_005B6BC0 with it; otherwise lazily zeroes a static 3-float block (once, guarded by a flag bit) and returns its address.
 // @field Unknown +0x164 void* field_0x164
 
 // Known callee 0x005B6BC0: Unknown::forwardToSubobjectAt1D0IfSet
@@ -1459,7 +1334,6 @@ void* fn_005C38F0(void* self) {
     }
     return &mem_00AE558C;
 }
-} // namespace lift_005C3970
 } // namespace lift_005C38F0
 
 // [0x005CFE10]
@@ -3860,14 +3734,11 @@ void fn_005C1A70(void* self, const char* name) {
 namespace lift_005CC520 {
 // @name NMData::CollisionModelData::ctor
 // @summary Auto-lifted identical-shape clone of 0x005CC2F0 (NMData::CollisionModelData::ctor_005CC2F0).
-namespace lift_005CC2F0 {
 // Known callee 0x005C4020: NMData::CollisionModelData::vfunc_33 (Sets the string at +0x17C from a literal, clears the u32 at +0x198, sets three flag bytes to 1 and clears one, then chains to the base class vfunc_33.)
 extern void ext_005C44A0(void* self);
 extern void ext_005CC100(void* self);
 
-// @name NMData::CollisionModelData::ctor
 // @class NMData::CollisionModelData
-// @summary Constructor body: runs base init (ext_005CC100), installs the vtable pointers at +0x00..+0x0C and +0x150..+0x158, then calls ext_005C4020 (vfunc_33).
 // @field NMData::CollisionModelData +0x00 uint32_t vptr_primary
 // @field NMData::CollisionModelData +0x04 uint32_t vptr_base1
 // @field NMData::CollisionModelData +0x08 uint32_t vptr_base2
@@ -3888,7 +3759,6 @@ void fn_005CC520(void* self) {
 
     ext_005C44A0(self);
 }
-} // namespace lift_005CC2F0
 } // namespace lift_005CC520
 
 // [0x005C1B20] sub_005C1B20 (165 bytes)

@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/Geometry/FrustumType.cpp
+// Translated C++20 unit: src/translated/Geometry/FrustumType.cpp
 #include "lift_compat.h"
-extern "C" uint32_t __thiscall ext_006484B0(uint32_t self, uint32_t arg);
 #include <cstdint>
+
+extern "C" uint32_t __thiscall ext_006484B0(uint32_t self, uint32_t arg);
 
 // [0x005B10B0] Geometry::FrustumType::vfunc_2 (17 bytes)
 // @name Geometry::FrustumType::vfunc_2

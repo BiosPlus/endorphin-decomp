@@ -1,5 +1,9 @@
-// Lifted C++ translation unit: lifted/ExprParser/auto_tiny.cpp
+// Translated C++20 unit: src/translated/ExprParser/auto_tiny.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <new>
+#include <string>
+
 extern "C" void __fastcall ext_00420070(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
@@ -19,11 +23,7 @@ extern "C" void __fastcall ext_006991A0(void* self);
 extern "C" void __fastcall ext_0069AA80(void* self);
 extern "C" void __fastcall ext_0069A830(void* self);
 extern "C" void __fastcall ext_006A2C20(void* self);
-#include <cstdint>
-#include <new>
-#include <string>
 
-#include <string>
 // @name ExprParser::RealType::vfunc_1
 // @class ExprParser::RealType
 // @summary Returns the single-precision float stored at the pointed-to value slot (stdcall, one stack argument).

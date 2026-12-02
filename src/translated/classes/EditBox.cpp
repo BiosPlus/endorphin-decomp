@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/EditBox.cpp
+// Translated C++20 unit: src/translated/classes/EditBox.cpp
 #include "lift_compat.h"
 
 // [0x004154A0]

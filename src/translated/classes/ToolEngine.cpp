@@ -1,41 +1,23 @@
-// Lifted C++ translation unit: lifted/classes/ToolEngine.cpp
+// Translated C++20 unit: src/translated/classes/ToolEngine.cpp
 #include "lift_compat.h"
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
 #include <cstdio>
-#include <new>
-#include <string>
-#include <cstdint>
-#include <bit>
-#include <cmath>
 #include <cstdlib>
 #include <cstring>
-#include <istream>
-#include <cstddef>
-#include <algorithm>
-#include <stdexcept>
-#include <memory>
-#include <iostream>
-#include <utility>
 #include <exception>
-#include <streambuf>
-#include <cstdarg>
-
+#include <iostream>
+#include <istream>
+#include <memory>
 #include <new>
-#include <string>
-#include <cstdint>
-#include <bit>
-#include <cmath>
-#include <cstdlib>
-#include <cstring>
-#include <istream>
-#include <cstddef>
-#include <algorithm>
 #include <stdexcept>
-#include <memory>
-#include <iostream>
-#include <utility>
-#include <exception>
 #include <streambuf>
-#include <cstdarg>
+#include <string>
+#include <utility>
 
 // [0x00480100]
 namespace lift_00480100 {
@@ -439,24 +421,15 @@ namespace lift_00485150 {
 // @name ToolEngine::vfunc_1
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x00676C70 (sub_00676C70).
-namespace lift_00676C70 {
-// @name ToolEngine::vfunc_1
-// @summary Auto-lifted identical-shape clone of 0x004758A0 (SubObject_004758A0).
-namespace lift_004758A0 {
 // Callee 0x005A6300 (sub_005A6300): thiscall, ECX = sub-object, one stack arg = pointer to value.
 extern void ext_005A6300(void* self, DWORD* value);
 
-// @name ToolEngine::vfunc_1
-// @class ToolEngine
-// @summary Forwards the stack argument by address to the sub-object at self+0x50 via sub_005A6300.
 // @field Unknown +0x50 <opaque subobject> field_0x50
 void fn_00485150(void* self, DWORD arg) {
     DWORD value = arg;
     void* sub = static_cast<uint8_t*>(self) + 0x22C;
     ext_005A6300(sub, &value);
 }
-} // namespace lift_004758A0
-} // namespace lift_00676C70
 } // namespace lift_00485150
 
 // [0x004866B0] ToolEngine::vfunc_32 (136 bytes)
@@ -468,16 +441,12 @@ namespace lift_004866B0 {
 // @field ToolEngine +0x10 void* field_0x10
 // @field ToolEngine +0x218 void* field_0x218
 // @field ToolEngine +0x608 void* field_0x608
-namespace lift_00486230 {
 // Thiscall callee 0x00485C90 (sub_00485C90): this = new object, 3 stack args.
 extern void* ext_00486430(void* self, void* p1, void* p2, void* p3);
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one size argument; returns allocated pointer.
 extern void* ext_006A5C62(uint32_t size);
 
-// @name ToolEngine::vfunc_20
-// @class ToolEngine
-// @summary Allocates a 0x60-byte object, initializes it via sub_00485C90, then replaces the object held at +0x600 (deleting the old one through its vtable slot 0).
 // @field ToolEngine +0x04 void* field_0x04
 // @field ToolEngine +0x10 void* field_0x10
 // @field ToolEngine +0x218 void* field_0x218
@@ -501,7 +470,6 @@ void fn_004866B0(void* self) {
     }
     slot = result;
 }
-} // namespace lift_00486230
 } // namespace lift_004866B0
 
 // [0x00486740] ToolEngine::vfunc_33 (49 bytes)
@@ -510,7 +478,6 @@ namespace lift_00486740 {
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x004862C0 (ToolEngine::vfunc_21).
 // @field ToolEngine +0x608 void* field_0x608
-namespace lift_004862C0 {
 // Callee 0x00485E40: sub_00485E40 (110B), thiscall; ECX = the object at self+0x600.
 extern void ext_00486680(void* ecx);
 // Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
@@ -518,9 +485,6 @@ extern int32_t ext_00665870();
 // Callee 0x00666670: sub_00666670 (292B), thiscall; ECX = the int32 result of ext_00665870.
 extern void ext_00666670(void* ecx);
 
-// @name ToolEngine::vfunc_21
-// @class ToolEngine
-// @summary If the object at +0x600 is non-null, releases it via sub_00485E40, clears the slot, and passes the int32 global result to sub_00666670.
 // @field ToolEngine +0x600 void* field_0x600
 void fn_00486740(void* self) {
     void*& slot = lift_field<void*>(self, 0x608);
@@ -537,7 +501,6 @@ void fn_00486740(void* self) {
     int32_t global = ext_00665870();
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global))));
 }
-} // namespace lift_004862C0
 } // namespace lift_00486740
 
 // [0x00486780] ToolEngine::vfunc_28 (136 bytes)
@@ -549,16 +512,12 @@ namespace lift_00486780 {
 // @field ToolEngine +0x10 void* field_0x10
 // @field ToolEngine +0x218 void* field_0x218
 // @field ToolEngine +0x604 void* field_0x604
-namespace lift_00486230 {
 // Thiscall callee 0x00485C90 (sub_00485C90): this = new object, 3 stack args.
 extern void* ext_00486300(void* self, void* p1, void* p2, void* p3);
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one size argument; returns allocated pointer.
 extern void* ext_006A5C62(uint32_t size);
 
-// @name ToolEngine::vfunc_20
-// @class ToolEngine
-// @summary Allocates a 0x60-byte object, initializes it via sub_00485C90, then replaces the object held at +0x600 (deleting the old one through its vtable slot 0).
 // @field ToolEngine +0x04 void* field_0x04
 // @field ToolEngine +0x10 void* field_0x10
 // @field ToolEngine +0x218 void* field_0x218
@@ -582,7 +541,6 @@ void fn_00486780(void* self) {
     }
     slot = result;
 }
-} // namespace lift_00486230
 } // namespace lift_00486780
 
 // [0x00486810] ToolEngine::vfunc_29 (49 bytes)
@@ -591,7 +549,6 @@ namespace lift_00486810 {
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x004862C0 (ToolEngine::vfunc_21).
 // @field ToolEngine +0x604 void* field_0x604
-namespace lift_004862C0 {
 // Callee 0x00485E40: sub_00485E40 (110B), thiscall; ECX = the object at self+0x600.
 extern void ext_00486400(void* ecx);
 // Known callee 0x00665870: sub_00665870 (Returns global int32 value from mem_00B59420.)
@@ -599,9 +556,6 @@ extern int32_t ext_00665870();
 // Callee 0x00666670: sub_00666670 (292B), thiscall; ECX = the int32 result of ext_00665870.
 extern void ext_00666670(void* ecx);
 
-// @name ToolEngine::vfunc_21
-// @class ToolEngine
-// @summary If the object at +0x600 is non-null, releases it via sub_00485E40, clears the slot, and passes the int32 global result to sub_00666670.
 // @field ToolEngine +0x600 void* field_0x600
 void fn_00486810(void* self) {
     void*& slot = lift_field<void*>(self, 0x604);
@@ -618,7 +572,6 @@ void fn_00486810(void* self) {
     int32_t global = ext_00665870();
     ext_00666670(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(global))));
 }
-} // namespace lift_004862C0
 } // namespace lift_00486810
 
 // [0x00485320] ToolEngine::vfunc_58 (267 bytes)
@@ -684,7 +637,6 @@ namespace lift_00485430 {
 // @name ToolEngine::vfunc_57
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x00485320 (ToolEngine::vfunc_58).
-namespace lift_00485320 {
 extern void ext_0041A920(void* self, void* value);
 extern void ext_00483D20(void* self, void* a, void* b);
 // Known callee 0x00531AE0: PointerVector::destroyAndFree (Destroys every non-null object in the pointer range, frees the buffer, and zeroes begin/end/capacity.)
@@ -702,9 +654,6 @@ extern int mem_00A9F664;
 extern int mem_00924FE4;
 extern int mem_00924FF4;
 
-// @name ToolEngine::vfunc_58
-// @class ToolEngine
-// @summary Allocates a 0x1A0-byte object, builds a name string from a global default, dispatches a virtual call on the new object, then hands the result to ToolEngine.
 void fn_00485430(void* self, void* arg1, void* arg2) {
     // Local pointer vector (begin/end/capacity) on the stack.
     alignas(8) unsigned char vecBuf[0x14] = {};
@@ -739,7 +688,6 @@ void fn_00485430(void* self, void* arg1, void* arg2) {
     ext_00483D20(self, vecBuf, arg2);
     ext_00531AE0(vecBuf);
 }
-} // namespace lift_00485320
 } // namespace lift_00485430
 
 // [0x004810B0]
@@ -1885,12 +1833,10 @@ extern float ext_004AFC60(uint32_t ecx, uint32_t index);
 // @class ToolEngine
 // @summary Auto-lifted identical-shape clone of 0x005478D0 (ExprParser::ReadMethodType<NMData::CameraData, float, {public: float __thiscall NMData::CameraData::getBackCutPlane(void) const, 0}, 0>::readFloatAtIndex3).
 // @field ToolEngine +0x8 uint32_t field_0x08
-namespace lift_00611160 {
 // Known callee 0x005B11E0: getFloatAt (Returns a float from a 32-bit float array at offset +0x10 indexed by the argument)
 extern float ext_004AFC60(uint32_t ecx, uint32_t index);
 
 float fn_004800C0(uint32_t ecx) {
     return ext_004AFC60(ecx + 0x8u, 0u);
 }
-} // namespace lift_00611160
 } // namespace lift_004800C0

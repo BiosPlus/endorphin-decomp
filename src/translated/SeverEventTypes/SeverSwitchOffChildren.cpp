@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/SeverEventTypes/SeverSwitchOffChildren.cpp
+// Translated C++20 unit: src/translated/SeverEventTypes/SeverSwitchOffChildren.cpp
 #include "lift_compat.h"
 
 // [0x004C7CD0] SeverEventTypes::SeverSwitchOffChildren::vfunc_0 (575 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RelationshipRPROJoint.cpp
+// Translated C++20 unit: src/translated/classes/RelationshipRPROJoint.cpp
 #include "lift_compat.h"
 
 // [0x006595F0] RelationshipRPROJoint::vfunc_52 (24 bytes)

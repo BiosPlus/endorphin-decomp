@@ -1,9 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_760000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_760000.cpp
 #include "lift_compat.h"
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
 #include <cstring>
-#include <cstddef>
 
-#include <cstddef>
 namespace lift_00766210 {
 // Known callee 0x006D2A30: sub_006D2A30 (Returns `this` pointer unchanged.)
 extern void* __fastcall ext_006D2A30(void* self);
@@ -17,9 +19,6 @@ void __stdcall fn_00766210(void* self, double scale) {
     }
 }
 } // namespace lift_00766210
-#include <cstdint>
-#include <cmath>
-#include <cstdio>
 
 // [0x007648F0] sub_007648F0 (64 bytes)
 namespace lift_007648F0 {
@@ -115,7 +114,6 @@ extern bool __stdcall fn_00764620(void* self) {
 namespace lift_00764400 {
 // @name allocAndConstructObject
 // @summary Auto-lifted identical-shape clone of 0x00771F60 (allocAndConstructObject).
-namespace lift_00771F60 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl, one argument (0x34 pushed by caller), returns an allocated block or NULL.
 extern void* ext_006A5C62(size_t size);
@@ -123,8 +121,6 @@ extern void* ext_006A5C62(size_t size);
 // __thiscall: object pointer in ecx, returns the object pointer.
 extern void* ext_007ABF40(void* self);
 
-// @name allocAndConstructObject
-// @summary Allocates a 0x34-byte object; if allocation succeeds, runs its constructor and returns it, otherwise returns NULL.
 void* fn_00764400() {
     void* obj = ext_006A5C62(0x7D4);
     if (obj == nullptr) {
@@ -132,23 +128,18 @@ void* fn_00764400() {
     }
     return ext_007ABF40(obj);
 }
-} // namespace lift_00771F60
 } // namespace lift_00764400
 
 // [0x00761710] sub_00761710 (16 bytes)
 namespace lift_00761710 {
 // @name initAndReturnArg
 // @summary Auto-lifted identical-shape clone of 0x007B2210 (Unknown::initAndReturnArg).
-namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
 extern void* ext_00761230(void* self);
 
-// @name initAndReturnArg
-// @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_00761710(void* arg) {
     return ext_00761230(arg);
 }
-} // namespace lift_007B2210
 } // namespace lift_00761710
 
 // [0x00763E40]

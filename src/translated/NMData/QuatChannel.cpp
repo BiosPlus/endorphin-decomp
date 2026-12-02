@@ -1,29 +1,11 @@
-// Lifted C++ translation unit: lifted/NMData/QuatChannel.cpp
+// Translated C++20 unit: src/translated/NMData/QuatChannel.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
+
 // External helper sub_0051AE40 (ext_0051AE40). Cdecl-style call with four
 // stack words: arg1, this (ecx), arg1 again, and 0.
 uint32_t __cdecl ext_0051AE40(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
-
-// stack words: arg1, this (ecx), arg1 again, and 0.
-uint32_t __cdecl ext_0051AE40(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
-// @class NMData::QuatChannel
-// @summary Auto-lifted identical-shape clone of 0x0051BEF0 (NMData::RealChannel::vfunc_16).
-// @field NMData::QuatChannel +0x30 int32_t begin
-// @field NMData::QuatChannel +0x34 int32_t end
-// @field NMData::QuatChannel +0x5C void* field_0x5C
-// @field NMData::QuatChannel +0x60 int32_t field_0x60
-void fn_0051C7C0(void* self) {
-    int32_t begin = lift_field<int32_t>(self, 0x30);
-    int32_t end = lift_field<int32_t>(self, 0x34);
-    if (static_cast<uint32_t>(begin) > static_cast<uint32_t>(end)) {
-        // CRT _invalid_parameter_noinfo: the default handler terminates the process.
-        std::abort();
-    }
-    lift_field<void*>(self, 0x5C) = static_cast<uint8_t*>(self) + 0x2C;
-    lift_field<int32_t>(self, 0x60) = begin;
-}
-#include <cstdint>
-#include <string>
 
 // [0x0051D8C0]
 // @name NMData::QuatChannel::vfunc_8
@@ -316,16 +298,16 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
         0.0f, 0.0f, 1.0f
     };
 
-    void* mode_item = ext_0063EFE0(owner, reinterpret_cast<const char*>(0x0095261C));
+    void* mode_item = ext_0063EFE0(owner, "format");
     MsvcString mode_str{};
     void** mode_vtbl = *reinterpret_cast<void***>(mode_item);
     void* mode_str_ret = reinterpret_cast<get_str_vfn>(mode_vtbl[2])(mode_item, &mode_str);
     uint32_t mode = ext_00519D10(mode_str_ret);
     reinterpret_cast<dtor_fn>(mem_00924FF4)(&mode_str);
 
-    void* data_item = ext_0063EFE0(owner, reinterpret_cast<const char*>(0x009525C0));
+    void* data_item = ext_0063EFE0(owner, "values");
     if (!is_sentinel(data_item)) {
-        void* step_item = ext_0063EFE0(owner, reinterpret_cast<const char*>(0x0094539C));
+        void* step_item = ext_0063EFE0(owner, "timeStep");
         if (!is_sentinel(step_item)) {
             ext_0046C0A0(&arg2, &step_item);
         }
@@ -337,7 +319,7 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
         MsvcStringVec vec{nullptr, nullptr, nullptr, nullptr};
         MsvcString delim{};
         reinterpret_cast<ctor_cstr_fn>(mem_00924FE4)(
-            &delim, reinterpret_cast<const char*>(0x009525BC));
+            &delim, " \t");
         ext_00665570(&str, &delim, &vec);
         reinterpret_cast<dtor_fn>(mem_00924FF4)(&delim);
 

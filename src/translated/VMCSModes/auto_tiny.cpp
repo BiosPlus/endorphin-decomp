@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/VMCSModes/auto_tiny.cpp
+// Translated C++20 unit: src/translated/VMCSModes/auto_tiny.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_004690F0(void* self);
 extern "C" void __fastcall ext_00469150(void* self);
 extern "C" void __fastcall ext_004F9820(void* self);
@@ -129,10 +130,6 @@ namespace lift_004F2890 {
 // @class VMCSModes::SimulationMode
 // @summary Auto-lifted identical-shape clone of 0x004F9BD0 (VMCSModes::DefaultImplementation::vfunc_33).
 // @field VMCSModes::SimulationMode +0x8 void* delegate_0x8
-namespace lift_004F9BD0 {
-// @name VMCSModes::DefaultImplementation::vfunc_33
-// @class VMCSModes::DefaultImplementation
-// @summary Tail-calls sub_0046F890 on the object at delegate_0x8 + 0x14.
 // @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
 
 
@@ -144,7 +141,6 @@ uint32_t __thiscall fn_004F2890(void* this_ptr) {
     void* target = *reinterpret_cast<void* const*>(delegate + 0x14);
     return ext_00472350(target);
 }
-} // namespace lift_004F9BD0
 } // namespace lift_004F2890
 
 // [0x004F9840] VMCSModes::DefaultImplementation::vfunc_16 (13 bytes)
@@ -213,10 +209,6 @@ namespace lift_004F9BE0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004F9BD0 (VMCSModes::DefaultImplementation::vfunc_33).
 // @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
-namespace lift_004F9BD0 {
-// @name VMCSModes::DefaultImplementation::vfunc_33
-// @class VMCSModes::DefaultImplementation
-// @summary Tail-calls sub_0046F890 on the object at delegate_0x8 + 0x14.
 // @field VMCSModes::DefaultImplementation +0x8 void* delegate_0x8
 
 
@@ -228,7 +220,6 @@ uint32_t __thiscall fn_004F9BE0(void* this_ptr) {
     void* target = *reinterpret_cast<void* const*>(delegate + 0x14);
     return ext_0046F8A0(target);
 }
-} // namespace lift_004F9BD0
 } // namespace lift_004F9BE0
 
 // [0x004F9D20] VMCSModes::DefaultImplementation::vfunc_98 (14 bytes)

@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Max.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Max.cpp
 #include "lift_compat.h"
+
 namespace {
 // Vtable slot signatures as used by the original call sites.
 using OperandEvalFn = float (*)(void* self, void* operand);

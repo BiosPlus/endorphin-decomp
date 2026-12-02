@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Equals.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Equals.cpp
 #include "lift_compat.h"
 
 // [0x006A07D0] ExprParser::Operators::Equals::vfunc_3 (48 bytes)

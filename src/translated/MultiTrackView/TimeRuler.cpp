@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/TimeRuler.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/TimeRuler.cpp
 #include "lift_compat.h"
 
 // [0x004593B0]

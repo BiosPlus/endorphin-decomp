@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/Transform.cpp
+// Translated C++20 unit: src/translated/classes/Transform.cpp
 #include "lift_compat.h"
 
 // [0x00593630]

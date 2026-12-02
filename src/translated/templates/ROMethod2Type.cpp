@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/templates/ROMethod2Type.cpp
+// Translated C++20 unit: src/translated/templates/ROMethod2Type.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_00671F30(uint32_t);
 
 // [0x006922F0]

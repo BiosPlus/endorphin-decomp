@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCDateTimePropertiesFactory.cpp
+// Translated C++20 unit: src/translated/classes/GWCDateTimePropertiesFactory.cpp
 #include "lift_compat.h"
 
 // [0x006B1910]

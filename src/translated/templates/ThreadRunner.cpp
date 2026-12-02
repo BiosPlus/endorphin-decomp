@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/ThreadRunner.cpp
+// Translated C++20 unit: src/translated/templates/ThreadRunner.cpp
 #include "lift_compat.h"
 
 // [0x0046FAB0] ThreadRunner<RuntimeEngine>::vfunc_1 (13 bytes)

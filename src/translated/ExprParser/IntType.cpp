@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/IntType.cpp
+// Translated C++20 unit: src/translated/ExprParser/IntType.cpp
 #include "lift_compat.h"
+
 extern "C" void __thiscall ext_006720C0(void* self, int32_t value);
 extern "C" int __cdecl ext_006A6C87(void (*fn)(void));
 extern "C" void ext_00921750(void);

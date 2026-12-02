@@ -1,11 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_4B0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_4B0000.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_004AFF30(void* self);
 extern "C" int mem_0094200C;
 extern "C" void __fastcall ext_0065C660(void* self);
 
 extern "C" void __fastcall ext_0065C660(void* self);
-// @name sub_004B01B0
+// @name Vector::thisAdjustor_0x200_assignFrom_004AFF30
 // @summary This-adjustor thunk: adjusts `this` by +0x200 and tail-calls sub_004AFF30.
 extern "C" void __fastcall fn_004B01B0(void* self) {
     ext_004AFF30(static_cast<char*>(self) + 0x200);

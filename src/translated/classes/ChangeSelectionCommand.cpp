@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ChangeSelectionCommand.cpp
+// Translated C++20 unit: src/translated/classes/ChangeSelectionCommand.cpp
 #include "lift_compat.h"
 
 // [0x004E9820] ChangeSelectionCommand::vfunc_0 (77 bytes)

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/ManagedDisplayList.cpp
+// Translated C++20 unit: src/translated/templates/ManagedDisplayList.cpp
 #include "lift_compat.h"
 
 // [0x00533E90] sub_00533E90 (54 bytes)
@@ -46,7 +46,6 @@ namespace lift_00533ED0 {
 // @summary Auto-lifted identical-shape clone of 0x00533E90 (ManagedDisplayList<UtilityGraphics::Grid>::vfunc_0).
 // @field ManagedDisplayList<RenderableList> +0x0 void* vptr
 // @field ManagedDisplayList<RenderableList> +0x2C GLuint field_0x2C
-namespace lift_00533E90 {
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
 extern void ext_0054C5E0(void* self);
 
@@ -56,9 +55,6 @@ extern void ext_006A5C5C(void* p);
 // IAT slot 0x009253E8 -> OPENGL32!glDeleteLists
 extern void (*mem_009253E8)(GLuint list, GLsizei range);
 
-// @name ManagedDisplayList<UtilityGraphics::Grid>::vfunc_0
-// @class ManagedDisplayList<UtilityGraphics::Grid>
-// @summary Scalar deleting destructor: releases the GL display list, runs the base dtor, optionally frees the object, and returns this.
 // @field ManagedDisplayList<UtilityGraphics::Grid> +0x00 void* vptr
 // @field ManagedDisplayList<UtilityGraphics::Grid> +0x30 GLuint displayList
 void* fn_00533ED0(void* self, uint32_t flags) {
@@ -81,7 +77,6 @@ void* fn_00533ED0(void* self, uint32_t flags) {
 
     return self;
 }
-} // namespace lift_00533E90
 } // namespace lift_00533ED0
 
 // [0x0054C090]
@@ -135,12 +130,8 @@ namespace lift_0054C030 {
 // @summary Auto-lifted identical-shape clone of 0x0054C090 (ManagedDisplayList<RenderableList>::vfunc_17).
 // @field ManagedDisplayList<RenderableList> +0x18 void** field_0x18
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
-namespace lift_0054C090 {
 extern void (*mem_00925134)();
 
-// @name ManagedDisplayList<RenderableList>::vfunc_17
-// @class ManagedDisplayList<RenderableList>
-// @summary Sums vfunc_17() across all elements in the RenderableList vector
 // @field ManagedDisplayList<RenderableList> +0x18 void** field_0x18
 // @field ManagedDisplayList<RenderableList> +0x1C void** field_0x1C
 uint32_t __thiscall fn_0054C030(void* self) {
@@ -176,7 +167,6 @@ uint32_t __thiscall fn_0054C030(void* self) {
 
     return sum;
 }
-} // namespace lift_0054C090
 } // namespace lift_0054C030
 
 // [0x0054C260]

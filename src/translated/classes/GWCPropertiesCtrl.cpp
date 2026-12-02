@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertiesCtrl.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertiesCtrl.cpp
 #include "lift_compat.h"
 
 // [0x006A7A60] GWCPropertiesCtrl::vfunc_22 (37 bytes)
@@ -66,7 +66,7 @@ void __thiscall fn_006A83E0(void* self) {
     void* old_font = ext_006A5EC6(dc, static_cast<uint8_t*>(self) + 0xDC);
 
     void* str = nullptr;
-    reinterpret_cast<CStringCtorFn>(mem_009242F0)(&str, reinterpret_cast<const char*>(0x00990AD4));
+    reinterpret_cast<CStringCtorFn>(mem_009242F0)(&str, "A0j");
 
     int32_t size[2] = {0, 0};
     ext_004077E0(dc, size, &str);

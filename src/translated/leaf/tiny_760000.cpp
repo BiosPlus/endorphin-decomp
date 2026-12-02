@@ -1,11 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_760000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_760000.cpp
 #include "lift_compat.h"
+
 extern "C" void __fastcall ext_006B9D70(void* self);
 extern "C" void __fastcall ext_007642D0(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_007641C0
+// @name FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.
 extern "C" void __fastcall fn_007641C0(void* self) {
     ext_006B9D70(static_cast<char*>(self) + 0x8);

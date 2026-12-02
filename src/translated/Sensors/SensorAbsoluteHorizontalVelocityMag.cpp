@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorAbsoluteHorizontalVelocityMag.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorAbsoluteHorizontalVelocityMag.cpp
 #include "lift_compat.h"
 #include <cmath>
 

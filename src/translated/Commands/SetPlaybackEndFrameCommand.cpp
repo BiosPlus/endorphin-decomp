@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Commands/SetPlaybackEndFrameCommand.cpp
+// Translated C++20 unit: src/translated/Commands/SetPlaybackEndFrameCommand.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -40,10 +40,6 @@ namespace lift_0048E580 {
 // @class Commands::SetPlaybackEndFrameCommand
 // @summary Auto-lifted identical-shape clone of 0x0048E4D0 (Commands::SetPlaybackStartFrameCommand::vfunc_3).
 // @field Commands::SetPlaybackEndFrameCommand +0x14 int32_t field_0x14
-namespace lift_0048E4D0 {
-// @name Commands::SetPlaybackStartFrameCommand::vfunc_3
-// @class Commands::SetPlaybackStartFrameCommand
-// @summary Formats the command description string with the playback start frame.
 // @field Commands::SetPlaybackStartFrameCommand +0x14 int32_t field_0x14
 
 
@@ -62,5 +58,4 @@ void* __thiscall fn_0048E580(void* self, void* out) {
     mem_00924E58(oss);
     return out;
 }
-} // namespace lift_0048E4D0
 } // namespace lift_0048E580

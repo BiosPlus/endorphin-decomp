@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/RPROJointData.cpp
+// Translated C++20 unit: src/translated/NMData/RPROJointData.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
+
 extern "C" const char* mem_00A9F1E4;
 extern "C" void ext_005EB920(void* self, int32_t kind, int32_t arg2);
 

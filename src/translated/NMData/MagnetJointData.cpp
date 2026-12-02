@@ -1,13 +1,13 @@
-// Lifted C++ translation unit: lifted/NMData/MagnetJointData.cpp
+// Translated C++20 unit: src/translated/NMData/MagnetJointData.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-// C string literal at VA 0x0096AFE8.
-extern "C" const char mem_0096AFE8[];
 #include <cstddef>
 #include <cstdint>
+#include <new>
+#include <string>
 
-#include <cstdint>
+// C string literal at VA 0x0096AFE8.
+extern "C" const char mem_0096AFE8[];
+
 // Original (ret 4): calls vtable slot 59 (+0xEC) on self with (arg, 0), ignores its result, returns arg.
 // The original also pushes the saved esi as a stack word; that word is not modelled here.
 // @name NMData::MagnetJointData::vfunc_8
@@ -82,15 +82,11 @@ namespace lift_005EE590 {
 // @field NMData::MagnetJointData +0x180 void* field_0x180
 // @field NMData::MagnetJointData +0x184 void* field_0x184
 // @field NMData::MagnetJointData +0x2FC uint32_t field_0x2FC
-namespace lift_005EE2F0 {
 // Known callee 0x005EDFD0: NMData::FixedPathJointData::vfunc_33 (thiscall, no stack args)
 extern void __thiscall ext_005EDFD0(void* self);
 // Known callee 0x00587920: sub_00587920 (thiscall, two stack args: (value, 0))
 extern void __thiscall ext_00587920(void* self, void* value, uint32_t flag);
 
-// @name NMData::SkeletalJointData::vfunc_33
-// @class NMData::SkeletalJointData
-// @summary Runs the FixedPathJointData base step, invokes vtable slot 33 on the three owned sub-objects at +0x17C/+0x180/+0x184, sets +0x308 to 0x700, then calls sub_00587920 on the sub-objects.
 // @field NMData::SkeletalJointData +0x17C void* field_0x17c
 // @field NMData::SkeletalJointData +0x180 void* field_0x180
 // @field NMData::SkeletalJointData +0x184 void* field_0x184
@@ -114,7 +110,6 @@ void fn_005EE590(void* self) {
     ext_00587920(self, lift_field<void*>(self, 0x180), 0);
     ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), 0);
 }
-} // namespace lift_005EE2F0
 } // namespace lift_005EE590
 
 // [0x005E2AB0] NMData::MagnetJointData::vfunc_54 (128 bytes)

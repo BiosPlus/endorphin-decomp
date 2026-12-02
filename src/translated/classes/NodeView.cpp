@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/NodeView.cpp
+// Translated C++20 unit: src/translated/classes/NodeView.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>
 
-#include <string>
 namespace lift_00444520 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference);
@@ -242,7 +241,7 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
 
     alignas(16) uint8_t name_buf[32]{};
     str_copy_ctor(name_buf, ext_00584A10(node));
-    if (str_eq(name_buf, reinterpret_cast<const char*>(0x00928B5D))) {
+    if (str_eq(name_buf, "")) {
         auto vtbl = *reinterpret_cast<void***>(node);
         auto get_alt_name = reinterpret_cast<void*(__thiscall*)(void*)>(vtbl[0x24 / 4]);
         str_assign(name_buf, get_alt_name(node));
@@ -257,33 +256,33 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
     append_menu_a(menu.hMenu, 0x800, 0, nullptr);
 
     if (ext_00584C00(node)) {
-        append_menu_a(menu.hMenu, 0, 3, reinterpret_cast<const char*>(0x00932B48));
+        append_menu_a(menu.hMenu, 0, 3, "Hide");
     } else {
-        append_menu_a(menu.hMenu, 0, 2, reinterpret_cast<const char*>(0x00932B40));
+        append_menu_a(menu.hMenu, 0, 2, "Show");
     }
-    append_menu_a(menu.hMenu, 0, 4, reinterpret_cast<const char*>(0x00932B34));
-    append_menu_a(menu.hMenu, 0, 5, reinterpret_cast<const char*>(0x00932B28));
+    append_menu_a(menu.hMenu, 0, 4, "Show All");
+    append_menu_a(menu.hMenu, 0, 5, "Hide All");
     append_menu_a(menu.hMenu, 0x800, 0, nullptr);
 
     CMenu_LIFT sub1{reinterpret_cast<void*>(0x0092BD7C), nullptr};
     ext_006A616C(&sub1, create_menu());
-    append_menu_a(sub1.hMenu, 0, 6, reinterpret_cast<const char*>(0x0092FF18));
-    append_menu_a(sub1.hMenu, 0, 9, reinterpret_cast<const char*>(0x0092FF04));
-    append_menu_a(sub1.hMenu, 0, 10, reinterpret_cast<const char*>(0x0092FEF4));
-    append_menu_a(sub1.hMenu, 0, 11, reinterpret_cast<const char*>(0x0092F96C));
-    append_menu_a(sub1.hMenu, 0, 7, reinterpret_cast<const char*>(0x0092F95C));
-    append_menu_a(sub1.hMenu, 0, 8, reinterpret_cast<const char*>(0x0092F94C));
-    append_menu_a(menu.hMenu, 0x10, reinterpret_cast<uintptr_t>(sub1.hMenu), reinterpret_cast<const char*>(0x00932B1C));
+    append_menu_a(sub1.hMenu, 0, 6, "Mass Objects");
+    append_menu_a(sub1.hMenu, 0, 9, "Collision Objects");
+    append_menu_a(sub1.hMenu, 0, 10, "Fluid Objects");
+    append_menu_a(sub1.hMenu, 0, 11, "Graphical Objects");
+    append_menu_a(sub1.hMenu, 0, 7, "Joints");
+    append_menu_a(sub1.hMenu, 0, 8, "Joint Limits");
+    append_menu_a(menu.hMenu, 0x10, reinterpret_cast<uintptr_t>(sub1.hMenu), "Show Type");
 
     CMenu_LIFT sub2{reinterpret_cast<void*>(0x0092BD7C), nullptr};
     ext_006A616C(&sub2, create_menu());
-    append_menu_a(sub2.hMenu, 0, 0x11, reinterpret_cast<const char*>(0x0092FF18));
-    append_menu_a(sub2.hMenu, 0, 0x14, reinterpret_cast<const char*>(0x0092FF04));
-    append_menu_a(sub2.hMenu, 0, 0x15, reinterpret_cast<const char*>(0x0092FEF4));
-    append_menu_a(sub2.hMenu, 0, 0x16, reinterpret_cast<const char*>(0x0092F96C));
-    append_menu_a(sub2.hMenu, 0, 0x12, reinterpret_cast<const char*>(0x0092F95C));
-    append_menu_a(sub2.hMenu, 0, 0x13, reinterpret_cast<const char*>(0x0092F94C));
-    append_menu_a(menu.hMenu, 0x10, reinterpret_cast<uintptr_t>(sub2.hMenu), reinterpret_cast<const char*>(0x00932B10));
+    append_menu_a(sub2.hMenu, 0, 0x11, "Mass Objects");
+    append_menu_a(sub2.hMenu, 0, 0x14, "Collision Objects");
+    append_menu_a(sub2.hMenu, 0, 0x15, "Fluid Objects");
+    append_menu_a(sub2.hMenu, 0, 0x16, "Graphical Objects");
+    append_menu_a(sub2.hMenu, 0, 0x12, "Joints");
+    append_menu_a(sub2.hMenu, 0, 0x13, "Joint Limits");
+    append_menu_a(menu.hMenu, 0x10, reinterpret_cast<uintptr_t>(sub2.hMenu), "Hide Type");
 
     set_menu_default_item(menu.hMenu, 0, 1);
 
@@ -292,9 +291,9 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
     if (has_extra(node)) {
         append_menu_a(menu.hMenu, 0x800, 0, nullptr);
         if (ext_00584C20(node)) {
-            append_menu_a(menu.hMenu, 0, 0x1B, reinterpret_cast<const char*>(0x00932AFC));
+            append_menu_a(menu.hMenu, 0, 0x1B, "Freeze Selection");
         } else {
-            append_menu_a(menu.hMenu, 0, 0x1B, reinterpret_cast<const char*>(0x00932AE8));
+            append_menu_a(menu.hMenu, 0, 0x1B, "Unfreeze Selection");
         }
     }
 

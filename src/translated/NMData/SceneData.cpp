@@ -1,13 +1,13 @@
-// Lifted C++ translation unit: lifted/NMData/SceneData.cpp
+// Translated C++20 unit: src/translated/NMData/SceneData.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
-// Global string-literal pointer (value 0x00986584 in .data).
-extern "C" const char* mem_00A9F23C;
 #include <cstdint>
 #include <cstdlib>
+#include <new>
+#include <string>
 
-#include <cstdlib>
+// Global string-literal pointer (value 0x00986584 in .data).
+extern "C" const char* mem_00A9F23C;
+
 namespace lift_0047DB90 {
 // Pointer-sized global holding the address of the C-string literal used below.
 extern const char* const mem_00A9F23C;
@@ -163,7 +163,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         uint32_t total = vec_count + lift_field<uint32_t>(base, 0x520) + sum3 + val_10 + sum2 + sum1;
         void** vtable = *reinterpret_cast<void***>(progress);
         reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[2])(progress, 0, total);
-        report_progress_str(progress, reinterpret_cast<const char*>(0x0093C160));
+        report_progress_str(progress, "Saving world...");
     }
 
     ext_00640A80(ext_00640110(xml_node, mem_00A9FAB0), lift_field<uint8_t>(base, 0x531));
@@ -180,14 +180,14 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_str(progress, reinterpret_cast<const char*>(0x0093C144));
+        report_progress_str(progress, "Saving timeline events...");
     }
 
     ext_00477EC0(base, ext_00640390(xml_node, mem_00A9EE9C, 0));
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_step(progress, 0, reinterpret_cast<const char*>(0x0093C12C));
+        report_progress_step(progress, 0, "Saving environment...");
     }
 
     void* node_ee90 = ext_00640390(xml_node, mem_00A9EE90, 0);
@@ -197,7 +197,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_step(progress, sum1, reinterpret_cast<const char*>(0x0093C114));
+        report_progress_step(progress, sum1, "Saving characters...");
     }
 
     if (lift_field<uint32_t>(base, 0x20) != 0) {
@@ -215,7 +215,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
                 uint32_t step = (lift_field<uint8_t>(item_bytes, 0x4E2) != 0)
                                     ? ext_005861D0(item_bytes + 4)
                                     : 3;
-                report_progress_step(progress, step, reinterpret_cast<const char*>(0x0093C114));
+                report_progress_step(progress, step, "Saving characters...");
             }
             ext_00673C20(&iter1);
         }
@@ -224,7 +224,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     void* mgr = ext_00594000();
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_step(progress, 0, reinterpret_cast<const char*>(0x0093C160));
+        report_progress_step(progress, 0, "Saving world...");
     }
 
     if (mgr != nullptr) {
@@ -233,7 +233,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_step(progress, 0, reinterpret_cast<const char*>(0x0093C104));
+        report_progress_step(progress, 0, "Saving poses...");
     }
 
     if (mgr != nullptr) {
@@ -252,14 +252,14 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         if (progress != nullptr) {
             uint8_t* item_bytes = lift_field<uint8_t*>(iter2.node, 0x28);
             report_progress_step(progress, lift_field<uint32_t>(item_bytes, 0x20),
-                                 reinterpret_cast<const char*>(0x0093C104));
+                                 "Saving poses...");
         }
         ext_00673C20(&iter2);
     }
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_step(progress, 0, reinterpret_cast<const char*>(0x0093C0E4));
+        report_progress_step(progress, 0, "Saving import-export options...");
     }
 
     ext_00478A10(base + 0x518, xml_node, mem_00A9EFB0, 0, lift_field<void*>(base, 0x558));
@@ -267,14 +267,14 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
         report_progress_step(progress, lift_field<uint32_t>(base, 0x520),
-                             reinterpret_cast<const char*>(0x0093C0C4));
+                             "Saving animation channels...");
     }
 
     ext_004C45F0(base + 0x8, xml_node, lift_field<void*>(base, 0x558));
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
-        report_progress_str(progress, reinterpret_cast<const char*>(0x0093C0B8));
+        report_progress_str(progress, "Saving...");
     }
 
     if (lift_field<void*>(base, 0x514) != nullptr) {

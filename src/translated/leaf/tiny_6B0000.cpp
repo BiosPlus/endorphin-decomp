@@ -1,11 +1,13 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_6B0000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_6B0000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+
 extern "C" int mem_00991168;
 extern "C" int mem_009911A4;
 extern "C" void __fastcall ext_006B06A0(void* self);
 
 extern "C" void __fastcall ext_006B06A0(void* self);
-// @name sub_006B0050
+// @name GWCPropertyLook::initVtable
 // @summary Stores address of mem_00991168 into field at offset +0x0.
 extern "C" void __fastcall fn_006B0050(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991168;
@@ -15,7 +17,7 @@ extern "C" int mem_00991564;
 extern "C" void __fastcall ext_006A601C(void* self);
 
 extern "C" void __fastcall ext_006A601C(void* self);
-// @name sub_006B02C0
+// @name GWCDynCategoryItem::~GWCDynCategoryItem
 // @summary Destructor tail-call: restores vtable mem_009911A4 and tail-calls base destructor sub_006B06A0.
 extern "C" void __fastcall fn_006B02C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009911A4;
@@ -27,7 +29,7 @@ extern "C" int mem_00991768;
 extern "C" void __fastcall ext_006B0C60(void* self);
 
 extern "C" void __fastcall ext_006B0C60(void* self);
-// @name sub_006B1190
+// @name getGlobalPtr_009914A0
 // @summary Returns address of global mem_009914A0.
 extern "C" void* __cdecl fn_006B1190(void) {
     return &mem_009914A0;
@@ -43,7 +45,7 @@ extern "C" int mem_00991974;
 extern "C" void __fastcall ext_006AF490(void* self);
 
 extern "C" void __fastcall ext_006AF490(void* self);
-// @name sub_006B16C0
+// @name GWCToolTipCtrl::~GWCToolTipCtrl
 // @summary Destructor tail-call: restores vtable mem_00991564 and tail-calls base destructor thunk_MFC80_ord_753.
 extern "C" void __fastcall fn_006B16C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991564;
@@ -53,7 +55,7 @@ extern "C" int mem_009919BC;
 extern "C" void __fastcall ext_006AEB40(void* self);
 
 extern "C" void __fastcall ext_006AEB40(void* self);
-// @name sub_006B1810
+// @name getGlobalPtr_009916A8
 // @summary Returns address of global mem_009916A8.
 extern "C" void* __cdecl fn_006B1810(void) {
     return &mem_009916A8;
@@ -65,7 +67,7 @@ extern "C" int mem_00991A6C;
 extern "C" void __fastcall ext_006A6310(void* self);
 
 extern "C" void __fastcall ext_006A6310(void* self);
-// @name sub_006B19C0
+// @name GWCPropertiesFactory::initVtable
 // @summary Stores address of mem_0099090C into field at offset +0x0.
 extern "C" void __fastcall fn_006B19C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_0099090C;
@@ -76,7 +78,7 @@ extern "C" int mem_00991E54;
 extern "C" void __fastcall ext_008727C0(void* self);
 
 extern "C" void __fastcall ext_008727C0(void* self);
-// @name sub_006B1AC0
+// @name GWCPropertyCheckboxFeel::~GWCPropertyCheckboxFeel
 // @summary Destructor tail-call: restores vtable mem_00991768 and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B1AC0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991768;
@@ -94,7 +96,7 @@ extern "C" int mem_00992CBC;
 extern "C" void __fastcall ext_006B95D0(void* self);
 
 extern "C" void __fastcall ext_006B95D0(void* self);
-// @name sub_006B1C20
+// @name GWCPropertyHotKeyFeel::~GWCPropertyHotKeyFeel
 // @summary Destructor tail-call: restores vtable mem_00991784 and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B1C20(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00991784;
@@ -106,7 +108,7 @@ extern "C" int mem_0099304C;
 extern "C" void __fastcall ext_006A64A2(void* self);
 
 extern "C" void __fastcall ext_006A64A2(void* self);
-// @name sub_006B1E80
+// @name GWCPropertyDateTimeFeel::~GWCPropertyDateTimeFeel
 // @summary Destructor tail-call: restores vtable mem_009917A0 and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B1E80(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009917A0;
@@ -117,7 +119,7 @@ extern "C" void __fastcall ext_006BAC20(void* self);
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
 
 extern "C" void __cdecl ext_006A5C5C(void* ptr);
-// @name sub_006B20C0
+// @name GWCPropertyFontFeel::~GWCPropertyFontFeel
 // @summary Destructor tail-call: restores vtable mem_009917BC and tail-calls base destructor sub_006B0C60.
 extern "C" void __fastcall fn_006B20C0(void* self) {
     lift_field<void*>(self, 0x0) = &mem_009917BC;
@@ -128,7 +130,6 @@ extern "C" void __fastcall ext_006C9330(void* self);
 extern "C" void __fastcall ext_006BB540(void* self);
 extern "C" void __fastcall ext_006E7460(void* self);
 extern "C" void __fastcall ext_006E9420(void* self);
-#include <cstdint>
 
 // [0x006B2270] sub_006B2270 (11 bytes)
 // @name GWCPropertyButtonFeel::~GWCPropertyButtonFeel
@@ -536,9 +537,6 @@ void* __thiscall sub_006B19B0(void* self) {
 namespace lift_006B98E0 {
 // @name call_InitAndReturnSelf
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_InitAndReturnSelf
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_006B9D10(void);
@@ -549,16 +547,12 @@ extern void fn_006B98E0(void) {
     (void)mem_00B5D268;
     ext_006B9D10();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_006B98E0
 
 // [0x006B9900] sub_006B9900 (10 bytes)
 namespace lift_006B9900 {
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
-namespace lift_007AE0A0 {
-// @name call_thunk_detachAndRelease
-// @summary Sets ECX to global mem_00B616B8 and tail-calls ext_006B9D70.
 
 
 void ext_006B9D70(void);
@@ -569,22 +563,17 @@ extern void fn_006B9900(void) {
     (void)mem_00B5D268;
     ext_006B9D70();
 }
-} // namespace lift_007AE0A0
 } // namespace lift_006B9900
 
 // [0x006B4090] sub_006B4090 (13 bytes)
 namespace lift_006B4090 {
 // @name RotateTool::vfunc_7
 // @summary Auto-lifted identical-shape clone of 0x00546860 (RotateTool::vfunc_7).
-namespace lift_00546860 {
-// @name RotateTool::vfunc_7
 // @class RotateTool
-// @summary Returns 1 if the int at RotateTool+0xA8 equals 4, otherwise 0.
 // @field RotateTool +0xA8 int32_t field_0xA8
 int32_t fn_006B4090(void* self) {
     return lift_field<int32_t>(self, 0x4) == 210 ? 1 : 0;
 }
-} // namespace lift_00546860
 } // namespace lift_006B4090
 
 // [0x006B9910]

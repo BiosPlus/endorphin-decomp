@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/AdvXMLParser/Pi.cpp
+// Translated C++20 unit: src/translated/AdvXMLParser/Pi.cpp
 #include "lift_compat.h"
 
 // [0x0063E6A0] AdvXMLParser::Pi::vfunc_3 (23 bytes)
@@ -6,12 +6,8 @@ namespace lift_0063E6A0 {
 // @name AdvXMLParser::Pi::vfunc_3
 // @class AdvXMLParser::Pi
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-namespace lift_0063E180 {
 extern uint32_t ext_004701E0(void* self, uint32_t arg);
 
-// @name AdvXMLParser::Text::vfunc_3
-// @class AdvXMLParser::Text
-// @summary Returns true when the argument equals 3; otherwise forwards the call (same args) to AnimatableTransform::vfunc_13_off_C.
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E6A0(void* self, uint32_t arg) {
     if (arg == 7) {
@@ -21,7 +17,6 @@ uint32_t fn_0063E6A0(void* self, uint32_t arg) {
     // which is a no-op, so the forwarded arguments are unchanged.
     return ext_004701E0(self, arg);
 }
-} // namespace lift_0063E180
 } // namespace lift_0063E6A0
 
 // [0x00640D60] sub_00640D60 (123 bytes)

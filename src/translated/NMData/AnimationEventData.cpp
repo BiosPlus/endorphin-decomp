@@ -1,5 +1,9 @@
-// Lifted C++ translation unit: lifted/NMData/AnimationEventData.cpp
+// Translated C++20 unit: src/translated/NMData/AnimationEventData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <new>
+#include <string>
+
 extern "C" int32_t ext_00594000();
 extern "C" void __thiscall ext_00599F10(int32_t self);
 extern "C" void __thiscall ext_0047D7C0(void* self, void* arg);
@@ -19,7 +23,6 @@ extern "C" void __thiscall fn_004BFBE0(void* self) {
         ext_00599F10(r);
     }
 }
-#include <string>
 extern "C" void __thiscall ext_004C0340(void* self);
 
 extern "C" void __thiscall ext_004C0340(void* self);
@@ -64,8 +67,6 @@ extern "C" bool __thiscall fn_004BFC20(void* self, const void* unused) {
     ext_0047D7C0(mem_00AE29D0, adjusted);
     return true;
 }
-#include <new>
-#include <cstdint>
 
 // [0x004DDED0] NMData::AnimationEventData::vfunc_59 (34 bytes)
 // @name NMData::AnimationEventData::vfunc_59
@@ -157,13 +158,9 @@ namespace lift_0048AF30 {
 // @name NMData::AnimationEventData::vfunc_1_off_154
 // @class NMData::AnimationEventData
 // @summary Auto-lifted identical-shape clone of 0x004C8440 (NMData::BehaviourData::vfunc_1_off_154).
-namespace lift_004C8440 {
 extern void __thiscall ext_004026E0(void* self);
 extern void __thiscall ext_004C28C0(void* self, void* arg);
 
-// @name NMData::BehaviourData::vfunc_1_off_154
-// @class NMData::BehaviourData
-// @summary Thunk at +0x154 (HasDependentSelection) that queries arg0->vfunc_0x34 into a local buffer, passes it to ext_004C28C0 on BehaviourData, and destroys the buffer
 void __thiscall fn_0048AF30(void* self, void* arg0) {
     struct LocalBuf {
         uint32_t f0;
@@ -184,7 +181,6 @@ void __thiscall fn_0048AF30(void* self, void* arg0) {
 
     ext_004026E0(&local_buf);
 }
-} // namespace lift_004C8440
 } // namespace lift_0048AF30
 
 // [0x004DE1B0] NMData::AnimationEventData::vfunc_60 (34 bytes)
@@ -765,22 +761,22 @@ extern void __thiscall fn_004C1F90(void* self, void* arg1, uint32_t arg2, uint32
     const void* name_ptr = reinterpret_cast<VFunc9>(vtable[9])(arg1);
 
     uint32_t dummy_ctx = arg2;
-    ext_00486CB0(&dummy_ctx, reinterpret_cast<const char*>(self) + 0x14, name_ptr, reinterpret_cast<const char*>(0x0093F7BC));
+    ext_00486CB0(&dummy_ctx, reinterpret_cast<const char*>(self) + 0x14, name_ptr, "m_name");
     ext_0058D800(self, arg1, arg2, arg3);
 
     int32_t lhs_15c = lift_field<int32_t>(self, 0x15C);
     int32_t rhs_15c = lift_field<int32_t>(arg1, 0x15C);
-    ext_004769F0(&lhs_15c, &lhs_15c, &rhs_15c, reinterpret_cast<const char*>(0x00944E30));
+    ext_004769F0(&lhs_15c, &lhs_15c, &rhs_15c, "m_startFrame");
 
     int32_t lhs_160 = lift_field<int32_t>(self, 0x160);
     int32_t rhs_160 = lift_field<int32_t>(arg1, 0x160);
-    ext_004769F0(&lhs_160, &lhs_160, &rhs_160, reinterpret_cast<const char*>(0x00944E24));
+    ext_004769F0(&lhs_160, &lhs_160, &rhs_160, "m_endFrame");
 
     uint8_t lhs_17c = lift_field<uint8_t>(self, 0x17C);
     uint8_t rhs_17c = lift_field<uint8_t>(arg1, 0x17C);
-    ext_0049AD90(&lhs_17c, &lhs_17c, &rhs_17c, reinterpret_cast<const char*>(0x00944E18));
+    ext_0049AD90(&lhs_17c, &lhs_17c, &rhs_17c, "m_isEnabled");
 
-    ext_004C1B50(&dummy_ctx, reinterpret_cast<const char*>(self) + 0x16C, reinterpret_cast<const char*>(arg1) + 0x16C, reinterpret_cast<const char*>(0x00944E08));
+    ext_004C1B50(&dummy_ctx, reinterpret_cast<const char*>(self) + 0x16C, reinterpret_cast<const char*>(arg1) + 0x16C, "m_objectNames");
 }
 } // namespace lift_004C1F90
 

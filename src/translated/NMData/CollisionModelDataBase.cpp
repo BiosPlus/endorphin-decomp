@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/CollisionModelDataBase.cpp
+// Translated C++20 unit: src/translated/NMData/CollisionModelDataBase.cpp
 #include "lift_compat.h"
 #include <new>
 #include <string>
+
 extern "C" void __thiscall ext_005DF1F0(void* self, void* a, void* b);
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_005CCA70(void* self, void* owner);

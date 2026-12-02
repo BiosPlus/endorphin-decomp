@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/ExprParser/Operators/Comma.cpp
+// Translated C++20 unit: src/translated/ExprParser/Operators/Comma.cpp
 #include "lift_compat.h"
 
 // [0x006A1DF0] ExprParser::Operators::Comma::vfunc_2 (34 bytes)

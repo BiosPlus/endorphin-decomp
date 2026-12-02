@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_410000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_410000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" int mem_0092BD10;
 extern "C" int mem_0092C6E8;
 extern "C" DWORD mem_0092D020;
@@ -20,26 +23,22 @@ extern "C" int mem_0092C5AC;
 extern "C" void __fastcall ext_006A5F38(void* self);
 
 extern "C" void __fastcall ext_006A5F38(void* self);
-// @name sub_00414240
+// @name getStringConstantKe
 // @summary Returns the address of the constant string "`KE" stored in .rdata (mem_0092C418).
 extern "C" const char* __cdecl fn_00414240() {
-    return reinterpret_cast<const char*>(0x0092C418);
+    return "`KE";
 }
 extern "C" int mem_0092C764;
 extern "C" void __fastcall ext_00404650(void* self);
 
 extern "C" void __fastcall ext_00404650(void* self);
-// @name sub_00415580
+// @name getStringConstantAj
 // @summary Returns the address of the read-only string constant "$aj" stored in .rdata (mem_0092C6E8).
 extern "C" const char* __cdecl fn_00415580() {
     return reinterpret_cast<const char*>(&mem_0092C6E8);
 }
 extern "C" int mem_0092DB1C;
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-#include "lift_compat.h"
 
 // @name GetStringConstant_00416B60
 // @summary Returns the address of the static string constant ",bj" (mem_0092CAEC).
@@ -48,12 +47,11 @@ extern "C" const char* __cdecl fn_00416B60() {
 }
 
 // [0x00417300] Returns a pointer to the constant string ",bj" in .rdata.
-#include "lift_compat.h"
 
 // @name GetStringConstant_00417300
 // @summary Returns the address of the constant string ",bj" (mem_0092CD54).
 extern "C" const char* fn_00417300() {
-    return reinterpret_cast<const char*>(0x0092CD54);
+    return ",bj";
 }
 
 // [0x00419700] sub_00419700 (6 bytes)
@@ -187,16 +185,12 @@ extern void fn_0041B3B0(void) {
 namespace lift_00417630 {
 // @name getGlobalConstPtr
 // @summary Auto-lifted identical-shape clone of 0x00422CE0 (sub_00421AB0).
-namespace lift_00422CE0 {
-// @name getGlobalConstPtr
-// @summary Stores the argument at this+0x74 and stores argument + 0x5C at this+0x78 (__thiscall, ret 4).
 // @field Unknown +0x74 DWORD field_0x74
 // @field Unknown +0x78 DWORD field_0x78
 void fn_00417630(void* self, DWORD value) {
     lift_field<DWORD>(self, 0x74) = value;
     lift_field<DWORD>(self, 0x78) = value + 0x16C;
 }
-} // namespace lift_00422CE0
 } // namespace lift_00417630
 
 // [0x0041CEE0] sub_0041CEE0 (18 bytes)
@@ -305,9 +299,6 @@ uint32_t fn_0041C6D0(void* self) {
 namespace lift_0041C6F0 {
 // @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Auto-lifted identical-shape clone of 0x0041C6D0 (Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)).
-namespace lift_0041C6D0 {
-// @name ForwardVirtual44 (descriptive; owner class not yet identified)
-// @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_0041C6F0(void* self) {
     // Original is a tail jump (jmp eax) that reuses the caller's stack args,
@@ -322,16 +313,12 @@ uint32_t fn_0041C6F0(void* self) {
     auto target = reinterpret_cast<uint32_t (*)(void*)>(lift_field<void*>(vtable, 0x48));
     return target(child);
 }
-} // namespace lift_0041C6D0
 } // namespace lift_0041C6F0
 
 // [0x0041C730] sub_0041C730 (21 bytes)
 namespace lift_0041C730 {
 // @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Auto-lifted identical-shape clone of 0x0041C6D0 (Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)).
-namespace lift_0041C6D0 {
-// @name ForwardVirtual44 (descriptive; owner class not yet identified)
-// @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_0041C730(void* self) {
     // Original is a tail jump (jmp eax) that reuses the caller's stack args,
@@ -346,7 +333,6 @@ uint32_t fn_0041C730(void* self) {
     auto target = reinterpret_cast<uint32_t (*)(void*)>(lift_field<void*>(vtable, 0x50));
     return target(child);
 }
-} // namespace lift_0041C6D0
 } // namespace lift_0041C730
 
 // [0x00414510] std::string operator+ forwarder (22 bytes)

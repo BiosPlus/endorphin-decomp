@@ -1,5 +1,10 @@
-// Lifted C++ translation unit: lifted/templates/Method0Type.cpp
+// Translated C++20 unit: src/translated/templates/Method0Type.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <stdexcept>
+
 extern "C" void ext_00493D90();
 void ext_00493D90(void* self);
 extern "C" void __fastcall ext_0067B860(void* self);
@@ -149,13 +154,7 @@ extern "C" void ext_004CCAF0(void* target);
 // Callee takes its single argument in ECX (thiscall-style), so it is declared __fastcall.
 // Callee takes its single argument in ECX (thiscall-style), so it is declared __fastcall.
 extern "C" void __thiscall ext_0068BC50(void* self);
-#include <cstdint>
-#include <stdexcept>
-#include <cstring>
-#include <cstddef>
 
-#include <cstring>
-#include <cstddef>
 
 // Known callee 0x004CA560: sub_004CA560 (Virtual dispatch thunk: forwards to vtable slot at +0x160.)
 extern "C" void ext_004CA560(void* self);
@@ -170,7 +169,6 @@ void fn_004CB470(void* self) {
 }
 
 // [0x00487EB0] ExprParser::Method0Type<NMData::DesiredPoseEventData, {[thunk]: __thiscall NMData::DesiredPoseEventData::`vcall'{352, {flat}}, 0}>::vfunc_16 (30 bytes)
-#include "lift_compat.h"
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
@@ -187,7 +185,6 @@ void* fn_00487EB0(void* self) {
 }
 
 // [0x004CA420] ExprParser::Method0Type<NMData::MetaBodyConstraintData, {[thunk]: __thiscall NMData::MetaBodyConstraintData::`vcall'{352, {flat}}, 0}>::vfunc_16 (30 bytes)
-#include "lift_compat.h"
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
@@ -204,7 +201,6 @@ void* fn_004CA420(void* self) {
 }
 
 // [0x0066CBA0] ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_16 (30 bytes)
-#include "lift_compat.h"
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
@@ -864,15 +860,11 @@ extern void __fastcall ext_0048ABB0(void* self);
 // @name ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::fire(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::fire(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_0048ABB0(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_0048B120(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -880,7 +872,6 @@ void* fn_0048B120(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_0048B120
 
 // [0x004CB440] ExprParser::Method0Type<NMData::DesiredPoseEventData, {[thunk]: __thiscall NMData::DesiredPoseEventData::`vcall'{352, {flat}}, 0}>::vfunc_4 (40 bytes)
@@ -891,15 +882,11 @@ extern void __fastcall ext_004CA560(void* self);
 // @name ExprParser::Method0Type<NMData::DesiredPoseEventData, {[thunk]: __thiscall NMData::DesiredPoseEventData::`vcall'{352, {flat}}, 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {[thunk]: __thiscall NMData::DesiredPoseEventData::`vcall'{352, {flat}}, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_004CA560(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_004CB440(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -907,7 +894,6 @@ void* fn_004CB440(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_004CB440
 
 // [0x004CCCE0] ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::fireEnable(void), 0}>::vfunc_4 (40 bytes)
@@ -919,15 +905,11 @@ extern void ext_004CCAF0(void* target);
 // @name ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::fireEnable(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::fireEnable(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_004CCAF0(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_004CCCE0(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -935,7 +917,6 @@ void* fn_004CCCE0(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_004CCCE0
 
 // [0x004CCD80] ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::fireDisable(void), 0}>::vfunc_4 (40 bytes)
@@ -946,15 +927,11 @@ extern void __fastcall ext_004CCB00(void* self);
 // @name ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::fireDisable(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::fireDisable(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_004CCB00(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_004CCD80(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -962,7 +939,6 @@ void* fn_004CCD80(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_004CCD80
 
 // [0x004CD790] ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::clearMetaBodiesFromFSM(void), 0}>::vfunc_4 (40 bytes)
@@ -973,15 +949,11 @@ extern void __fastcall ext_004CCDE0(void* self);
 // @name ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::clearMetaBodiesFromFSM(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::MetaBodyConstraintData, {public: void __thiscall NMData::MetaBodyConstraintData::clearMetaBodiesFromFSM(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_004CCDE0(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_004CD790(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -989,7 +961,6 @@ void* fn_004CD790(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_004CD790
 
 // [0x005BB330] ExprParser::Method0Type<NMData::MetaBodyData, {public: void __thiscall NMData::MetaBodyData::resetForcesAndImpulses(void), 0}>::vfunc_4 (40 bytes)
@@ -1000,15 +971,11 @@ extern void __fastcall ext_005B72E0(void* self);
 // @name ExprParser::Method0Type<NMData::MetaBodyData, {public: void __thiscall NMData::MetaBodyData::resetForcesAndImpulses(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::MetaBodyData, {public: void __thiscall NMData::MetaBodyData::resetForcesAndImpulses(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_005B72E0(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_005BB330(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -1016,7 +983,6 @@ void* fn_005BB330(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_005BB330
 
 // [0x005C6210] ExprParser::Method0Type<NMData::CollisionModelDataBase, {protected: void __thiscall NMData::CollisionModelDataBase::resetForcesAndImpulses(void), 0}>::vfunc_4 (40 bytes)
@@ -1027,15 +993,11 @@ extern void ext_005C3170(void* self);
 // @name ExprParser::Method0Type<NMData::CollisionModelDataBase, {protected: void __thiscall NMData::CollisionModelDataBase::resetForcesAndImpulses(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<NMData::CollisionModelDataBase, {protected: void __thiscall NMData::CollisionModelDataBase::resetForcesAndImpulses(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_005C3170(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_005C6210(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -1043,7 +1005,6 @@ void* fn_005C6210(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_005C6210
 
 // [0x0066DD10] ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_4 (40 bytes)
@@ -1054,15 +1015,11 @@ extern void ext_0067B860(void* self);
 // @name ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_4
 // @class ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_0067B860(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_0066DD10(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -1070,7 +1027,6 @@ void* fn_0066DD10(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_0066DD10
 
 // [0x0068BFE0] ExprParser::Method0Type<Randomizer, {public: void __thiscall Randomizer::applySeed(void), 0}>::vfunc_4 (40 bytes)
@@ -1082,15 +1038,11 @@ extern void __thiscall ext_0068BC50(void* self);
 // @name ExprParser::Method0Type<Randomizer, {public: void __thiscall Randomizer::applySeed(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<Randomizer, {public: void __thiscall Randomizer::applySeed(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_0068BC50(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_0068BFE0(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -1098,7 +1050,6 @@ void* fn_0068BFE0(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_0068BFE0
 
 // [0x006930A0] ExprParser::Method0Type<ValuePtrArrayObject, {public: void __thiscall ValuePtrArrayObject::clear(void), 0}>::vfunc_4 (40 bytes)
@@ -1109,15 +1060,11 @@ extern void __fastcall ext_00692D90(void* self);
 // @name ExprParser::Method0Type<ValuePtrArrayObject, {public: void __thiscall ValuePtrArrayObject::clear(void), 0}>::vfunc_4
 // @class ExprParser::Method0Type<ValuePtrArrayObject, {public: void __thiscall ValuePtrArrayObject::clear(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0048B1C0 (ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4).
-namespace lift_0048B1C0 {
 // Known callee 0x0048ABF0: sub_0048ABF0 (Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).)
 extern void ext_00692D90(void* self);
 // Import slot 0x00924FE8 (MSVCP80 std::basic_string<char> default constructor), called indirectly.
 extern void(__thiscall* mem_00924FE8)(void* self);
 
-// @name ExprParser::Method0Type<NMData::DesiredPoseEventData, endEvent>::vfunc_4
-// @class ExprParser::Method0Type<NMData::DesiredPoseEventData, {public: void __thiscall NMData::DesiredPoseEventData::endEvent(void), 0}>
-// @summary Passes the first pointer stored in the out-string object to ext_0048ABF0, default-constructs that std::string in place, and returns it; ignores this.
 // @field std::string +0x00 void* field_0x00
 void* fn_006930A0(void* /*this_unused*/, void* out) {
     void* self = *reinterpret_cast<void**>(out);
@@ -1125,7 +1072,6 @@ void* fn_006930A0(void* /*this_unused*/, void* out) {
     mem_00924FE8(out);
     return out;
 }
-} // namespace lift_0048B1C0
 } // namespace lift_006930A0
 
 // [0x0060A090] ExprParser::Method0Type<NMData::DisabledCollisionPairList, {public: void __thiscall NMData::DisabledCollisionPairList::addSelectedCollisionModels(void), 0}>::vfunc_4 (40 bytes)
@@ -1153,7 +1099,6 @@ namespace lift_0066DD50 {
 // @name ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_40
 // @class ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
-namespace lift_005D2970 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1164,9 +1109,6 @@ extern DWORD mem_00B59734;
 // Static accessor object (global) whose address is stored into holder+0x04.
 extern DWORD mem_00B59730;
 
-// @name ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40
-// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXScale(float)>
-// @summary Binds holder+0x04 to the static accessor object at mem_00B459E8, running its one-time initializer on first use under a local SEH frame.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 void fn_0066DD50(void* holder) {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1190,7 +1132,6 @@ void fn_0066DD50(void* holder) {
 
     mem_fs_0 = frame[0];
 }
-} // namespace lift_005D2970
 } // namespace lift_0066DD50
 
 // [0x0068C020] ExprParser::Method0Type<Randomizer, {public: void __thiscall Randomizer::applySeed(void), 0}>::vfunc_40 (122 bytes)
@@ -1198,7 +1139,6 @@ namespace lift_0068C020 {
 // @name ExprParser::Method0Type<Randomizer, {public: void __thiscall Randomizer::applySeed(void), 0}>::vfunc_40
 // @class ExprParser::Method0Type<Randomizer, {public: void __thiscall Randomizer::applySeed(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
-namespace lift_005D2970 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1209,9 +1149,6 @@ extern DWORD mem_00B5ADB8;
 // Static accessor object (global) whose address is stored into holder+0x04.
 extern DWORD mem_00B5ADB4;
 
-// @name ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40
-// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXScale(float)>
-// @summary Binds holder+0x04 to the static accessor object at mem_00B459E8, running its one-time initializer on first use under a local SEH frame.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 void fn_0068C020(void* holder) {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1235,7 +1172,6 @@ void fn_0068C020(void* holder) {
 
     mem_fs_0 = frame[0];
 }
-} // namespace lift_005D2970
 } // namespace lift_0068C020
 
 // [0x00692440] ExprParser::Method0Type<ValuePtrArrayObject, {public: void __thiscall ValuePtrArrayObject::clear(void), 0}>::vfunc_40 (122 bytes)
@@ -1243,7 +1179,6 @@ namespace lift_00692440 {
 // @name ExprParser::Method0Type<ValuePtrArrayObject, {public: void __thiscall ValuePtrArrayObject::clear(void), 0}>::vfunc_40
 // @class ExprParser::Method0Type<ValuePtrArrayObject, {public: void __thiscall ValuePtrArrayObject::clear(void), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005D2970 (ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40).
-namespace lift_005D2970 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall: ECX = self, one stack arg; calls ext_00672000 on self, then stores the arg into self[0]; returns it.)
 extern DWORD __thiscall ext_0067A670(void* self, DWORD value);
 
@@ -1254,9 +1189,6 @@ extern DWORD mem_00B5BCCC;
 // Static accessor object (global) whose address is stored into holder+0x04.
 extern DWORD mem_00B5BCC8;
 
-// @name ReadWriteMethodType_VideoPlaneData_XScale_vfunc_40
-// @class ExprParser::ReadWriteMethodType<NMData::VideoPlaneData, float, &public: float __thiscall NMData::VideoPlaneData::getXScale(void) const, float, &public: void __thiscall NMData::VideoPlaneData::setXScale(float)>
-// @summary Binds holder+0x04 to the static accessor object at mem_00B459E8, running its one-time initializer on first use under a local SEH frame.
 // @field ExprParser::ValuePtrType +0x04 void* field_0x04
 void fn_00692440(void* holder) {
     // Local SEH registration record: [0] = previous frame, [1] = handler, [2] = trylevel.
@@ -1280,5 +1212,4 @@ void fn_00692440(void* holder) {
 
     mem_fs_0 = frame[0];
 }
-} // namespace lift_005D2970
 } // namespace lift_00692440

@@ -1,8 +1,9 @@
-// Lifted C++ translation unit: lifted/NMData/NetworkConnectorData.cpp
+// Translated C++20 unit: src/translated/NMData/NetworkConnectorData.cpp
 #include "lift_compat.h"
+#include <string>
+
 extern "C" void __thiscall ext_00525E80(void* self, void* pushedSelf);
 extern "C" void __thiscall ext_00526E40(void* self, void* pushedSelf);
-#include <string>
 
 // [0x005261E0] NMData::NetworkConnectorData::vfunc_27 (10 bytes)
 // @name NMData::NetworkConnectorData::vfunc_27
@@ -84,14 +85,12 @@ extern int mem_00A9EDB4;
 extern int mem_00924FC0;
 extern int mem_00B599BC;
 
-namespace lift_00524CE0 {
 
 // Reinterprets the raw 32-bit global value as a C string pointer.
 inline const char* cstrFromGlobal(int raw) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
 }
 
-} // namespace lift_00524CE0
 
 // @name NMData::NetworkConnectorData::vfunc_13
 // @class NMData::NetworkConnectorData

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Primitives/File.cpp
+// Translated C++20 unit: src/translated/Primitives/File.cpp
 #include "lift_compat.h"
 
 // [0x0053BD10]

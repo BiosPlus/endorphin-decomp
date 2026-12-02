@@ -1,11 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_440000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_440000.cpp
 #include "lift_compat.h"
-#include <new>
-#include <string>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <cstddef>
 #include <memory>
+#include <new>
+#include <string>
 
 // [0x004409D0] sub_004409D0 (10 bytes)
 namespace lift_004409D0 {
@@ -37,160 +37,120 @@ uint32_t fn_004409E0(void* self) {
 namespace lift_0044C910 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C910() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C910
 
 // [0x0044C920] sub_0044C920 (8 bytes)
 namespace lift_0044C920 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C920() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(1)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C920
 
 // [0x0044C930] sub_0044C930 (8 bytes)
 namespace lift_0044C930 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C930() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(2)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C930
 
 // [0x0044C940] sub_0044C940 (8 bytes)
 namespace lift_0044C940 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C940() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(3)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C940
 
 // [0x0044C950] sub_0044C950 (8 bytes)
 namespace lift_0044C950 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C950() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(4)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C950
 
 // [0x0044C960] sub_0044C960 (8 bytes)
 namespace lift_0044C960 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C960() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(5)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C960
 
 // [0x0044C970] sub_0044C970 (8 bytes)
 namespace lift_0044C970 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C970() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(6)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C970
 
 // [0x0044C980] sub_0044C980 (8 bytes)
 namespace lift_0044C980 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C980() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(7)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C980
 
 // [0x0044C990] sub_0044C990 (8 bytes)
 namespace lift_0044C990 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C990() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(8)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C990
 
 // [0x0044C9A0] sub_0044C9A0 (8 bytes)
 namespace lift_0044C9A0 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
-namespace lift_00437DE0 {
-// @name callSub00437DC0WithOne
-// @summary Calls ext_00437DC0 with argument 1.
 
 extern void ext_0044C790(void* arg);
 
 void fn_0044C9A0() {
     ext_0044C790(reinterpret_cast<void*>(static_cast<uintptr_t>(9)));
 }
-} // namespace lift_00437DE0
 } // namespace lift_0044C9A0
 
 // [0x0044CF30] sub_0044CF30 (13 bytes)
@@ -212,266 +172,210 @@ void fn_0044CF30(void* self) {
 namespace lift_0044B100 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B100(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 3);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B100
 
 // [0x0044B110] sub_0044B110 (11 bytes)
 namespace lift_0044B110 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B110(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 4);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B110
 
 // [0x0044B120] sub_0044B120 (11 bytes)
 namespace lift_0044B120 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B120(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 2);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B120
 
 // [0x0044B130] sub_0044B130 (11 bytes)
 namespace lift_0044B130 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B130(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 5);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B130
 
 // [0x0044B140] sub_0044B140 (11 bytes)
 namespace lift_0044B140 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B140(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 7);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B140
 
 // [0x0044B150] sub_0044B150 (11 bytes)
 namespace lift_0044B150 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B150(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 6);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B150
 
 // [0x0044B160] sub_0044B160 (11 bytes)
 namespace lift_0044B160 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B160(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 9);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B160
 
 // [0x0044B170] sub_0044B170 (11 bytes)
 namespace lift_0044B170 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B170(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 10);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B170
 
 // [0x0044B180] sub_0044B180 (11 bytes)
 namespace lift_0044B180 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B180(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 11);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B180
 
 // [0x0044B190] sub_0044B190 (11 bytes)
 namespace lift_0044B190 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B190(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 12);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B190
 
 // [0x0044B1A0] sub_0044B1A0 (11 bytes)
 namespace lift_0044B1A0 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B1A0(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 13);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B1A0
 
 // [0x0044B1B0] sub_0044B1B0 (11 bytes)
 namespace lift_0044B1B0 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B1B0(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 14);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B1B0
 
 // [0x0044B1C0] sub_0044B1C0 (11 bytes)
 namespace lift_0044B1C0 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B1C0(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 15);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B1C0
 
 // [0x0044B1D0] sub_0044B1D0 (11 bytes)
 namespace lift_0044B1D0 {
 // @name CBase::forwardToMfcOrd6090
 // @summary Auto-lifted identical-shape clone of 0x0045E4A0 (CBase::forwardToMfcOrd6090).
-namespace lift_0045E4A0 {
 // Thunk to MFC80!ord_6090 (IAT jump). Original call passes ecx and pushes 0.
 extern void ext_00530D80(void* self, int arg);
 
-// @name CBase::forwardToMfcOrd6090
 // @class CBase
-// @summary Loads the pointer stored at +0x2D0 and forwards it, with a zero argument, to the MFC80 ord_6090 thunk.
 // @field CBase +0x2D0 void* field_0x2D0
 void fn_0044B1D0(void* self) {
     void* inner = lift_field<void*>(self, 0x68);
     ext_00530D80(inner, 16);
 }
-} // namespace lift_0045E4A0
 } // namespace lift_0044B1D0
 
 // [0x004410C0] sub_004410C0 (17 bytes)
@@ -483,7 +387,7 @@ extern int32_t ext_00441040(void* self);
 // with the lifted body in lifted/leaf/tiny_440000.cpp. The result is used as an integer here.
 extern int ext_00441020(void* self);
 
-// @name descriptiveName: fn_004410C0 (difference of two rounded fields)
+// @name GetStringLiteral_00440680
 // @summary Returns ext_00441040(self) - ext_00441020(self), computed with wrapping 32-bit arithmetic.
 int32_t fn_004410C0(void* self) {
     const uint32_t a = static_cast<uint32_t>(ext_00441040(self));
@@ -689,19 +593,15 @@ int fn_00441090(void* self) {
 namespace lift_0044CFE0 {
 // @name getDeviceContext
 // @summary Auto-lifted identical-shape clone of 0x0040A910 (sub_00407830).
-namespace lift_0040A910 {
 // Imported MFC80 ordinal 297 (thiscall: self = first arg, then 2 stack args), via indirect slot.
 extern void (*mem_00924FE0)(void* self, void* subobject, int flags);
 
-// @name getDeviceContext
-// @summary Calls MFC80 ordinal 297 on the argument with (this+0x68, 0) and returns the argument.
 // @field Unknown +0x68 void* subobject
 void* fn_0044CFE0(void* self, void* arg1) {
     void* subobject = reinterpret_cast<uint8_t*>(self) + 0xB0;
     mem_00924FE0(arg1, subobject, 0);
     return arg1;
 }
-} // namespace lift_0040A910
 } // namespace lift_0044CFE0
 
 // [0x00440770]
@@ -847,7 +747,7 @@ void fn_0044B700(void* self) {
 
 // [0x0044C2A0] sub_0044C2A0 (37 bytes)
 namespace lift_0044C2A0 {
-// @name DWORD_RangeCopy (descriptive; sub_0044C2A0)
+// @name callSubobjectVtable
 // @summary Copies DWORDs from [first, last) to out (skipping stores when out is null); returns out + count.
 // @field none (no struct field offsets accessed; operates only on raw pointer arguments)
 DWORD* fn_0044C2A0(const DWORD* first, const DWORD* last, DWORD* out) {
@@ -1112,9 +1012,6 @@ int __thiscall fn_0044BA00(void* self, void* arg1) {
 namespace lift_0044BA30 {
 // @name checkFieldAndNotify
 // @summary Auto-lifted identical-shape clone of 0x0044B9D0 (checkFieldAndNotify).
-namespace lift_0044B9D0 {
-// @name checkFieldAndNotify
-// @summary Checks if a string property on field_0x68 equals a global string and passes the boolean result to arg1's vtable+4 method.
 // @field Unknown +0x68 void* field_0x68
 
 
@@ -1134,16 +1031,12 @@ int __thiscall fn_0044BA30(void* self, void* arg1) {
     VtableNotifyFn notify = reinterpret_cast<VtableNotifyFn>(vtable[1]);
     return notify(arg1, static_cast<uint32_t>(eq));
 }
-} // namespace lift_0044B9D0
 } // namespace lift_0044BA30
 
 // [0x0044BBB0] sub_0044BBB0 (48 bytes)
 namespace lift_0044BBB0 {
 // @name checkFieldAndNotify
 // @summary Auto-lifted identical-shape clone of 0x0044B9D0 (checkFieldAndNotify).
-namespace lift_0044B9D0 {
-// @name checkFieldAndNotify
-// @summary Checks if a string property on field_0x68 equals a global string and passes the boolean result to arg1's vtable+4 method.
 // @field Unknown +0x68 void* field_0x68
 
 
@@ -1163,16 +1056,12 @@ int __thiscall fn_0044BBB0(void* self, void* arg1) {
     VtableNotifyFn notify = reinterpret_cast<VtableNotifyFn>(vtable[1]);
     return notify(arg1, static_cast<uint32_t>(eq));
 }
-} // namespace lift_0044B9D0
 } // namespace lift_0044BBB0
 
 // [0x0044BBE0] sub_0044BBE0 (48 bytes)
 namespace lift_0044BBE0 {
 // @name checkFieldAndNotify
 // @summary Auto-lifted identical-shape clone of 0x0044B9D0 (checkFieldAndNotify).
-namespace lift_0044B9D0 {
-// @name checkFieldAndNotify
-// @summary Checks if a string property on field_0x68 equals a global string and passes the boolean result to arg1's vtable+4 method.
 // @field Unknown +0x68 void* field_0x68
 
 
@@ -1192,16 +1081,12 @@ int __thiscall fn_0044BBE0(void* self, void* arg1) {
     VtableNotifyFn notify = reinterpret_cast<VtableNotifyFn>(vtable[1]);
     return notify(arg1, static_cast<uint32_t>(eq));
 }
-} // namespace lift_0044B9D0
 } // namespace lift_0044BBE0
 
 // [0x0044BC10] sub_0044BC10 (48 bytes)
 namespace lift_0044BC10 {
 // @name checkFieldAndNotify
 // @summary Auto-lifted identical-shape clone of 0x0044B9D0 (checkFieldAndNotify).
-namespace lift_0044B9D0 {
-// @name checkFieldAndNotify
-// @summary Checks if a string property on field_0x68 equals a global string and passes the boolean result to arg1's vtable+4 method.
 // @field Unknown +0x68 void* field_0x68
 
 
@@ -1221,7 +1106,6 @@ int __thiscall fn_0044BC10(void* self, void* arg1) {
     VtableNotifyFn notify = reinterpret_cast<VtableNotifyFn>(vtable[1]);
     return notify(arg1, static_cast<uint32_t>(eq));
 }
-} // namespace lift_0044B9D0
 } // namespace lift_0044BC10
 
 // [0x0044B220] sub_0044B220 (50 bytes)
@@ -1674,15 +1558,12 @@ void fn_00447DD0(void* self) {
 namespace lift_0044C2D0 {
 // @name GWCPropertyEditFeel::vfunc_6
 // @summary Auto-lifted identical-shape clone of 0x006B28A0 (GWCPropertyEditFeel::vfunc_6).
-namespace lift_006B28A0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; takes byte size, returns block or null).
 extern void* ext_006A5C62(size_t size);
 // Known callee 0x006B0CA0: sub_006B0CA0 (thiscall initializer for the new object; its eax result is returned).
 extern void* ext_0044BD70(void* self);
 
-// @name GWCPropertyEditFeel::vfunc_6
 // @class GWCPropertyEditFeel
-// @summary Allocates a 0x6C-byte object and initializes it; returns the result, or null if allocation fails.
 void* fn_0044C2D0(void* self) {
     (void)self;
     void* obj = ext_006A5C62(0x7C);
@@ -1691,7 +1572,6 @@ void* fn_0044C2D0(void* self) {
     }
     return ext_0044BD70(obj);
 }
-} // namespace lift_006B28A0
 } // namespace lift_0044C2D0
 
 // [0x0044CEC0]
@@ -1901,7 +1781,6 @@ extern void __thiscall fn_0044B4E0(uint8_t* self) {
 namespace lift_00444360 {
 // @name CSceneTreeBar::GetOrResolveProcAddress
 // @summary Auto-lifted identical-shape clone of 0x006A7FF0 (Unknown::GetOrResolveProcAddress).
-namespace lift_006A7FF0 {
 // Known callee 0x0041FD20: Unknown::GetOrLoadModule (Returns cached module handle at +0x4; otherwise resolves it by name via GetModuleHandleA, falling back to LoadLibraryA (sets +0x8 flag on load path).)
 extern HMODULE ext_0041FD20(void* self);
 
@@ -1909,9 +1788,7 @@ extern HMODULE ext_0041FD20(void* self);
 typedef void* (__stdcall *GetProcAddressFn)(HMODULE, LPCSTR);
 extern GetProcAddressFn mem_009241D8;
 
-// @name CSceneTreeBar::GetOrResolveProcAddress
 // @class CSceneTreeBar
-// @summary Returns the cached GetProcAddress result at +0x3C, resolving it from the loaded module (name at 0x00990980) on first use; result is written through out.
 // @field Unknown +0x3C void* cachedProc
 void fn_00444360(void* self, void** out) {
     if (lift_field<void*>(self, 0x44) == nullptr) {
@@ -1921,7 +1798,6 @@ void fn_00444360(void* self, void** out) {
     }
     *out = lift_field<void*>(self, 0x44);
 }
-} // namespace lift_006A7FF0
 } // namespace lift_00444360
 
 // [0x00448280]
@@ -2026,14 +1902,11 @@ void fn_0044BFB0(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
 namespace lift_0044C070 {
 // @name releaseCaptureAfterForward
 // @summary Auto-lifted identical-shape clone of 0x0044BFB0 (Unknown::releaseCaptureAfterForward_0044BFB0).
-namespace lift_0044BFB0 {
 // Known callee 0x00530C00: Unknown::forwardFlagsAndDispatch_00530C00 (Forwards a flags argument to a child object and to updateFlags_00530740, then invokes virtual slot 0x158 on the object at +0x10 with a zero argument.)
 extern void ext_00531400(void* self, DWORD flags, DWORD arg2, DWORD arg3);
 // Import slot for USER32!ReleaseCapture (value stored in .rdata at 0x009256E0).
 extern uint32_t mem_009256E0;
 
-// @name releaseCaptureAfterForward
-// @summary Clears the flag at +0x78, forwards three arguments to the child object at +0x68 when +0x64 is nonzero, then calls ReleaseCapture.
 // @field Unknown +0x64 DWORD field_0x64
 // @field Unknown +0x68 void* childObject
 // @field Unknown +0x78 BYTE field_0x78
@@ -2047,21 +1920,17 @@ void fn_0044C070(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
     using ReleaseCaptureFn = void(*)();
     reinterpret_cast<ReleaseCaptureFn>(static_cast<uintptr_t>(mem_009256E0))();
 }
-} // namespace lift_0044BFB0
 } // namespace lift_0044C070
 
 // [0x0044C130] sub_0044C130 (42 bytes)
 namespace lift_0044C130 {
 // @name releaseCaptureAfterForward
 // @summary Auto-lifted identical-shape clone of 0x0044BFB0 (Unknown::releaseCaptureAfterForward_0044BFB0).
-namespace lift_0044BFB0 {
 // Known callee 0x00530C00: Unknown::forwardFlagsAndDispatch_00530C00 (Forwards a flags argument to a child object and to updateFlags_00530740, then invokes virtual slot 0x158 on the object at +0x10 with a zero argument.)
 extern void ext_00530C40(void* self, DWORD flags, DWORD arg2, DWORD arg3);
 // Import slot for USER32!ReleaseCapture (value stored in .rdata at 0x009256E0).
 extern uint32_t mem_009256E0;
 
-// @name releaseCaptureAfterForward
-// @summary Clears the flag at +0x78, forwards three arguments to the child object at +0x68 when +0x64 is nonzero, then calls ReleaseCapture.
 // @field Unknown +0x64 DWORD field_0x64
 // @field Unknown +0x68 void* childObject
 // @field Unknown +0x78 BYTE field_0x78
@@ -2075,7 +1944,6 @@ void fn_0044C130(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
     using ReleaseCaptureFn = void(*)();
     reinterpret_cast<ReleaseCaptureFn>(static_cast<uintptr_t>(mem_009256E0))();
 }
-} // namespace lift_0044BFB0
 } // namespace lift_0044C130
 
 // [0x0044B390]
@@ -2365,7 +2233,6 @@ int fn_004490F0(void* self) {
 namespace lift_00449160 {
 // @name RangeDialog::readIntFromSubobject
 // @summary Auto-lifted identical-shape clone of 0x004490F0 (readIntFromSubobject).
-namespace lift_004490F0 {
 // Known callee 0x006A5F4A: thunk_MFC80_ord_3761 (IAT jump thunk forwarding to MFC80!ord_3761.)
 extern void ext_006A5F4A();
 // IAT slots (hold import addresses at runtime; not data constants).
@@ -2374,9 +2241,7 @@ extern void* mem_00924300;  // MFC80!ord_876  (string -> const char*)
 extern void* mem_009251E4;  // MSVCR80!atoi
 extern void* mem_009242F4;  // MFC80!ord_578  (string destruct)
 
-// @name RangeDialog::readIntFromSubobject
 // @class RangeDialog
-// @summary Fetches a string through thunk_MFC80_ord_3761 from the subobject at self+0x78 into a temporary string and returns atoi() of it.
 // @field Unknown +0x78 void* field_0x78
 int fn_00449160(void* self) {
     // Opaque storage for the temporary MFC string; real layout/size not recovered.
@@ -2396,7 +2261,6 @@ int fn_00449160(void* self) {
     reinterpret_cast<Fn0>(mem_009242F4)(tmp);
     return value;
 }
-} // namespace lift_004490F0
 } // namespace lift_00449160
 
 // [0x004406C0]
@@ -2726,7 +2590,6 @@ extern const char mem_00AD210C[];  // literal chosen when self+0x75 is set
 // @field self +0x74 uint8_t field_0x74
 // @field self +0x75 uint8_t field_0x75
 
-namespace lift_0044BC60 {
 
 using StringCtorFn = void (*)(void* str, const char* s);
 using StringAssignFn = void (*)(void* str, const char* s);
@@ -2768,7 +2631,6 @@ void fn_0044BC60(void* self) {
     dtor(tmp);
 }
 
-} // namespace lift_0044BC60
 } // namespace lift_0044BC60
 
 // [0x004461B0]
@@ -3535,14 +3397,11 @@ extern void __thiscall fn_0044CB90(void* self, uint32_t value) {
 namespace lift_0044B850 {
 // @name ConstructTempStringAndCallSub005306A0
 // @summary Auto-lifted identical-shape clone of 0x0044B7E0 (ConstructTempStringAndCallSub005306A0).
-namespace lift_0044B7E0 {
 extern void ext_005306A0(void* self, void* arg);
 extern uint32_t mem_00A2FFD8;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name ConstructTempStringAndCallSub005306A0
-// @summary Builds a local std::string from the C-string at mem_00A2FFD4, passes it with this+0x68 to ext_005306A0, then destroys the string.
 // @field Unknown +0x68 void* field_0x68
 void fn_0044B850(void* self) {
     // MSVC 2005 std::basic_string<char> is 0x1C bytes; the object lives in the frame.
@@ -3561,21 +3420,17 @@ void fn_0044B850(void* self) {
 
     dtor(tmp);
 }
-} // namespace lift_0044B7E0
 } // namespace lift_0044B850
 
 // [0x0044B8C0] sub_0044B8C0 (98 bytes)
 namespace lift_0044B8C0 {
 // @name ConstructTempStringAndCallSub005306A0
 // @summary Auto-lifted identical-shape clone of 0x0044B7E0 (ConstructTempStringAndCallSub005306A0).
-namespace lift_0044B7E0 {
 extern void ext_005306A0(void* self, void* arg);
 extern uint32_t mem_00A2FFDC;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name ConstructTempStringAndCallSub005306A0
-// @summary Builds a local std::string from the C-string at mem_00A2FFD4, passes it with this+0x68 to ext_005306A0, then destroys the string.
 // @field Unknown +0x68 void* field_0x68
 void fn_0044B8C0(void* self) {
     // MSVC 2005 std::basic_string<char> is 0x1C bytes; the object lives in the frame.
@@ -3594,21 +3449,17 @@ void fn_0044B8C0(void* self) {
 
     dtor(tmp);
 }
-} // namespace lift_0044B7E0
 } // namespace lift_0044B8C0
 
 // [0x0044B930] sub_0044B930 (98 bytes)
 namespace lift_0044B930 {
 // @name ConstructTempStringAndCallSub005306A0
 // @summary Auto-lifted identical-shape clone of 0x0044B7E0 (ConstructTempStringAndCallSub005306A0).
-namespace lift_0044B7E0 {
 extern void ext_005306A0(void* self, void* arg);
 extern uint32_t mem_00A2FFE0;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name ConstructTempStringAndCallSub005306A0
-// @summary Builds a local std::string from the C-string at mem_00A2FFD4, passes it with this+0x68 to ext_005306A0, then destroys the string.
 // @field Unknown +0x68 void* field_0x68
 void fn_0044B930(void* self) {
     // MSVC 2005 std::basic_string<char> is 0x1C bytes; the object lives in the frame.
@@ -3627,21 +3478,17 @@ void fn_0044B930(void* self) {
 
     dtor(tmp);
 }
-} // namespace lift_0044B7E0
 } // namespace lift_0044B930
 
 // [0x0044BA60] sub_0044BA60 (98 bytes)
 namespace lift_0044BA60 {
 // @name ConstructTempStringAndCallSub005306A0
 // @summary Auto-lifted identical-shape clone of 0x0044B7E0 (ConstructTempStringAndCallSub005306A0).
-namespace lift_0044B7E0 {
 extern void ext_005306A0(void* self, void* arg);
 extern uint32_t mem_00A2FFE4;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name ConstructTempStringAndCallSub005306A0
-// @summary Builds a local std::string from the C-string at mem_00A2FFD4, passes it with this+0x68 to ext_005306A0, then destroys the string.
 // @field Unknown +0x68 void* field_0x68
 void fn_0044BA60(void* self) {
     // MSVC 2005 std::basic_string<char> is 0x1C bytes; the object lives in the frame.
@@ -3660,21 +3507,17 @@ void fn_0044BA60(void* self) {
 
     dtor(tmp);
 }
-} // namespace lift_0044B7E0
 } // namespace lift_0044BA60
 
 // [0x0044BAD0] sub_0044BAD0 (98 bytes)
 namespace lift_0044BAD0 {
 // @name ConstructTempStringAndCallSub005306A0
 // @summary Auto-lifted identical-shape clone of 0x0044B7E0 (ConstructTempStringAndCallSub005306A0).
-namespace lift_0044B7E0 {
 extern void ext_005306A0(void* self, void* arg);
 extern uint32_t mem_00A2FFE8;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name ConstructTempStringAndCallSub005306A0
-// @summary Builds a local std::string from the C-string at mem_00A2FFD4, passes it with this+0x68 to ext_005306A0, then destroys the string.
 // @field Unknown +0x68 void* field_0x68
 void fn_0044BAD0(void* self) {
     // MSVC 2005 std::basic_string<char> is 0x1C bytes; the object lives in the frame.
@@ -3693,21 +3536,17 @@ void fn_0044BAD0(void* self) {
 
     dtor(tmp);
 }
-} // namespace lift_0044B7E0
 } // namespace lift_0044BAD0
 
 // [0x0044BB40] sub_0044BB40 (98 bytes)
 namespace lift_0044BB40 {
 // @name ConstructTempStringAndCallSub005306A0
 // @summary Auto-lifted identical-shape clone of 0x0044B7E0 (ConstructTempStringAndCallSub005306A0).
-namespace lift_0044B7E0 {
 extern void ext_005306A0(void* self, void* arg);
 extern uint32_t mem_00A2FFEC;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-// @name ConstructTempStringAndCallSub005306A0
-// @summary Builds a local std::string from the C-string at mem_00A2FFD4, passes it with this+0x68 to ext_005306A0, then destroys the string.
 // @field Unknown +0x68 void* field_0x68
 void fn_0044BB40(void* self) {
     // MSVC 2005 std::basic_string<char> is 0x1C bytes; the object lives in the frame.
@@ -3726,7 +3565,6 @@ void fn_0044BB40(void* self) {
 
     dtor(tmp);
 }
-} // namespace lift_0044B7E0
 } // namespace lift_0044BB40
 
 // [0x0044CAF0] sub_0044CAF0 (141 bytes)
@@ -3797,13 +3635,10 @@ void* __thiscall fn_00441330(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
 namespace lift_00441630 {
 // @name MultiTrackView::TriggeredEventView::initWithFloatRectAndDispatch
 // @summary Auto-lifted identical-shape clone of 0x00441330 (Unknown::initWithFloatRectAndDispatch_00441330).
-namespace lift_00441330 {
 extern void __thiscall ext_00440EE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 extern void __thiscall ext_00493D90(void* self);
 
-// @name MultiTrackView::TriggeredEventView::initWithFloatRectAndDispatch
 // @class MultiTrackView::TriggeredEventView
-// @summary Packs four floats into a local temp, forwards five dwords to sub_00440EE0, installs vtable 0x932424 on self, then calls ext_00493D90 on the temp and returns self.
 // @field Unknown +0x00 void* vptr
 void* __thiscall fn_00441630(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
                              float f0, float f1, float f2, float f3) {
@@ -3813,7 +3648,6 @@ void* __thiscall fn_00441630(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
     ext_00493D90(tmp);
     return self;
 }
-} // namespace lift_00441330
 } // namespace lift_00441630
 
 // [0x00448810] sub_00448810 (271 bytes)
@@ -3916,15 +3750,12 @@ extern void __stdcall fn_0044BF70(void* self, uint32_t a1, uint32_t a2, uint32_t
 namespace lift_0044C0F0 {
 // @name CaptureWnd::BeginCapture
 // @summary Auto-lifted identical-shape clone of 0x0044BF70 (CaptureWnd::BeginCapture).
-namespace lift_0044BF70 {
 extern void ext_006A5E00(void);
 extern void ext_006A60D0(void);
 extern void ext_005309F0(void);
 extern const uint32_t mem_009256D8;
 
-// @name CaptureWnd::BeginCapture
 // @class CaptureWnd
-// @summary Sets capturing flag, calls SetCapture on the window, and forwards the 3 args to the sub-object at +0x68 if +0x64 is set.
 // @field CaptureWnd +0x20 uint32_t hwnd
 // @field CaptureWnd +0x64 uint32_t has_target
 // @field CaptureWnd +0x68 void* target
@@ -3943,7 +3774,6 @@ extern void __stdcall fn_0044C0F0(void* self, uint32_t a1, uint32_t a2, uint32_t
         ext_005309F0();
     }
 }
-} // namespace lift_0044BF70
 } // namespace lift_0044C0F0
 
 // [0x004419A0] sub_004419A0 (158 bytes)
@@ -3975,14 +3805,11 @@ void* __thiscall fn_004419A0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
 namespace lift_00441C80 {
 // @name MultiTrackView::RangeMarker::initWithFloatRectAndDispatch
 // @summary Auto-lifted identical-shape clone of 0x004419A0 (Unknown::initWithFloatRectAndDispatch_004419A0).
-namespace lift_004419A0 {
 extern void __thiscall ext_00440EE0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 extern void __thiscall ext_00493D90(void* self);
 extern int mem_00932484;
 
-// @name MultiTrackView::RangeMarker::initWithFloatRectAndDispatch
 // @class MultiTrackView::RangeMarker
-// @summary Packs four floats into a local temp, forwards five dwords to sub_00440EE0, installs vtable 0x932454 on self, sets two flag bytes at +0x8c/+0x8d to 1, calls ext_00493D90 on the temp and returns self.
 // @field Unknown +0x00 void* vptr
 // @field Unknown +0x8c uint8_t field_0x8c
 // @field Unknown +0x8d uint8_t field_0x8d
@@ -3997,7 +3824,6 @@ void* __thiscall fn_00441C80(void* self, uint32_t a0, uint32_t a1, uint32_t a2, 
     ext_00493D90(tmp);
     return self;
 }
-} // namespace lift_004419A0
 } // namespace lift_00441C80
 
 // [0x004470D0]
@@ -4925,23 +4751,23 @@ void* fn_004473F0(void* self) {
     auto getProcAddress = *reinterpret_cast<GetProcAddressFn*>(&mem_009241D8);
     auto freeLibrary = *reinterpret_cast<FreeLibraryFn*>(&mem_009241DC);
 
-    void* module = loadLibraryA(reinterpret_cast<const char*>(0x00932C14));
+    void* module = loadLibraryA("PerforceConnector.dll");
     lift_field<void*>(self, 0x20) = module;
 
     if (module != nullptr) {
-        void* p0 = getProcAddress(module, reinterpret_cast<const char*>(0x00932C0C));
+        void* p0 = getProcAddress(module, "runAdd");
         lift_field<void*>(self, 0x00) = p0;
-        void* p1 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932C04));
+        void* p1 = getProcAddress(lift_field<void*>(self, 0x20), "runEdit");
         lift_field<void*>(self, 0x04) = p1;
-        void* p2 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BF8));
+        void* p2 = getProcAddress(lift_field<void*>(self, 0x20), "runSubmit");
         lift_field<void*>(self, 0x08) = p2;
-        void* p3 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BF0));
+        void* p3 = getProcAddress(lift_field<void*>(self, 0x20), "runSync");
         lift_field<void*>(self, 0x0C) = p3;
-        void* p4 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BE4));
+        void* p4 = getProcAddress(lift_field<void*>(self, 0x20), "getRootPath");
         lift_field<void*>(self, 0x10) = p4;
-        void* p5 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BD4));
+        void* p5 = getProcAddress(lift_field<void*>(self, 0x20), "isFileManaged");
         lift_field<void*>(self, 0x14) = p5;
-        void* p6 = getProcAddress(lift_field<void*>(self, 0x20), reinterpret_cast<const char*>(0x00932BC0));
+        void* p6 = getProcAddress(lift_field<void*>(self, 0x20), "isFileCheckedOut");
         lift_field<void*>(self, 0x18) = p6;
 
         bool complete = lift_field<void*>(self, 0x00) != nullptr
@@ -5296,7 +5122,7 @@ void __thiscall sub_00444660(void* self) {
     uintptr_t hwnd = lift_field<uintptr_t>(self, 0x17c);
 
     uint8_t str1[0x1c];
-    str_ctor(str1, reinterpret_cast<const char*>(0x009328F8));
+    str_ctor(str1, "NV: Text");
     void* color_obj1 = ext_0052ADA0(theme_mgr, str1);
     str_dtor(str1);
     uintptr_t fg_color = ext_0066A180(color_obj1);
@@ -5305,7 +5131,7 @@ void __thiscall sub_00444660(void* self) {
     send_msg(hwnd, 0x1128, 0, fg_color);
 
     uint8_t str2[0x1c];
-    str_ctor(str2, reinterpret_cast<const char*>(0x009328E8));
+    str_ctor(str2, "NV: Background");
     void* color_obj2 = ext_0052ADA0(theme_mgr, str2);
     str_dtor(str2);
     uintptr_t bg_color = ext_0066A180(color_obj2);
@@ -8616,7 +8442,6 @@ extern void __thiscall ext_0044A900(void* self);
 extern void* mem_00925688; // USER32!InvalidateRect
 extern void* mem_0092568C; // USER32!UpdateWindow
 
-namespace lift_0044AE80 {
 
 using VSlot0Void = void(__thiscall*)(void* self);
 using InvalidateRectFn = int32_t(__stdcall*)(void* hwnd, const void* rect, int32_t erase);
@@ -8660,7 +8485,6 @@ void __thiscall fn_0044AE80(void* self) {
     ext_0044A900(self);
 }
 
-} // namespace lift_0044AE80
 } // namespace lift_0044AE80
 
 // [0x00440620] sub_00440620 (90 bytes)

@@ -1,33 +1,19 @@
-// Lifted C++ translation unit: lifted/NMData/CollisionModelData.cpp
+// Translated C++20 unit: src/translated/NMData/CollisionModelData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
 #include <new>
 #include <string>
-// Global std::string object at 0x00B447F4 (copy source). Its contents are set at runtime.
-extern std::string mem_00B447F4;
+
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_005CC390(void* self, void* owner);
-
-extern "C" void* ext_005CC390(void* self, void* owner);
-// @name NMData::CollisionModelData::GetSharedName
-// @class NMData::CollisionModelData
-// @summary Copy-constructs std::string from the global at 0x00B447F4 into the caller's return slot and returns that slot (self is unused).
-// @field NMData::CollisionModelData +0x00 (unused) self is not dereferenced
-void* fn_005C3180(void* self, void* ret_slot) {
-    (void)self;
-    std::string* out = static_cast<std::string*>(ret_slot);
-    new (out) std::string(mem_00B447F4);
-    return out;
-}
 extern "C" const float* __thiscall ext_005B11F0(void* self);
 extern "C" void ext_005C3660(void* self);
-#include <cstring>
-#include <cstdint>
 
 // [0x005C2FB0]
 // @name NMData::CollisionModelData::vfunc_1_off_158
 // @class NMData::CollisionModelData
 // @summary Forwards a 3D point (with w=1.0f) to RenderObjectOwner::vfunc_5 after adjusting this pointer
-#include "lift_compat.h"
 
 void __thiscall fn_005C2FB0(void* self, const float* vec3) {
     uint8_t* adj_this = reinterpret_cast<uint8_t*>(self) - 0x14C;
@@ -42,7 +28,6 @@ void __thiscall fn_005C2FB0(void* self, const float* vec3) {
 // @class NMData::CollisionModelData
 // @summary Queries OglRenderer::vfunc_118 on field_0x150 and writes vec3 with w=0.0f to output
 // @field NMData::CollisionModelData +0x150 void* field_0x150
-#include "lift_compat.h"
 
 extern "C" const float* __thiscall ext_005B11F0(void* self);
 
@@ -139,7 +124,6 @@ extern "C" void __thiscall fn_005C3AB0(void* self, const float* scale) {
 // @field NMData::CollisionModelData +0x10 void* field_0x10
 // @field NMData::CollisionModelData +0x15C void* field_0x15c
 
-#include "lift_compat.h"
 
 extern "C" {
 const float* __thiscall ext_005B11F0(void* self);
@@ -543,7 +527,6 @@ extern void* ext_005CC390(void* self, void* owner);
 // @class NMData::CollisionModelData
 // @summary Auto-lifted identical-shape clone of 0x005CC6C0 (NMData::FluidObjectData::vfunc_16_off_C).
 // @field NMData::CollisionModelData +0x158 void* field_0x158
-namespace lift_005CC6C0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new(size)).
 extern void* __cdecl ext_006A5C62(size_t size);
 // Callee 0x005CC5C0 (sub_005CC5C0, 131B): thiscall on the freshly allocated object, one stack arg (base-adjusted this).
@@ -553,9 +536,6 @@ extern void __thiscall ext_005BF400(void* self, void* obj);
 // Callee 0x005BF570 (sub_005BF570, 59B): thiscall on this->field_0x158, one stack arg (base-adjusted this).
 extern void __thiscall ext_005BF460(void* self, void* base);
 
-// @name NMData::FluidObjectData::vfunc_16_off_C
-// @class NMData::FluidObjectData
-// @summary Allocates a 0x19c-byte object, constructs it against the base-adjusted this, hands it to arg1 and re-registers this->field_0x158; returns the constructed object (or null if allocation failed).
 // @field NMData::FluidObjectData +0x158 void* field_0x158
 void* __thiscall fn_005CC490(void* self, void* arg1) {
     void* base = reinterpret_cast<uint8_t*>(self) - 0xc;
@@ -568,7 +548,6 @@ void* __thiscall fn_005CC490(void* self, void* arg1) {
     ext_005BF460(lift_field<void*>(self, 0x158), base);
     return result;
 }
-} // namespace lift_005CC6C0
 } // namespace lift_005CC490
 
 // [0x005C87C0] NMData::CollisionModelData::vfunc_63 (160 bytes)

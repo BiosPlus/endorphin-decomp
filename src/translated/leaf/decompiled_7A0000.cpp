@@ -1,16 +1,18 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_7A0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_7A0000.cpp
 #include "lift_compat.h"
-extern "C" void __fastcall ext_007AD590(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
+#include <bit>
+#include <cmath>
+#include <cstdarg>
 #include <cstdint>
-#include <cstring>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <new>
 #include <string>
-#include <cstdlib>
 
-#include <string>
-#include <cstdlib>
+extern "C" void __fastcall ext_007AD590(void* self);
+extern "C" void __cdecl ext_006A5C5C(void* ptr);
+
 // @summary MSVC scalar deleting destructor: calls sub_007AD590 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007AD5C0(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -20,11 +22,7 @@ extern "C" void* __fastcall fn_007AD5C0(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-#include <cstdarg>
-#include <bit>
-#include <cmath>
 
-#include <cmath>
 namespace lift_007AA8F0 {
 // @name Unknown::SetIndexedDwordIfInRange
 // @class Unknown
@@ -196,7 +194,6 @@ bool __thiscall sub_007AEC30(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x007A5EF0]
 namespace lift_007A5EF0 {
-namespace lift_007A5EF0 {
 extern uint32_t mem_009251D8;
 
 // @name safeFreeAndNull
@@ -214,7 +211,6 @@ void __cdecl fn_007A5EF0(void** p) {
     }
     *p = nullptr;
 }
-} // namespace lift_007A5EF0
 } // namespace lift_007A5EF0
 
 // [0x007AF010] sub_007AF010 (48 bytes)
@@ -467,15 +463,12 @@ void __cdecl sub_007AF310(uint32_t /*unused*/, int32_t* a2, int32_t* a3) {
 namespace lift_007ABF90 {
 // @name isSentinelValue
 // @summary Auto-lifted identical-shape clone of 0x0079F2E0 (sub_0079F2E0 (descriptiveName: IsAnyKnownValue)).
-namespace lift_0079F2E0 {
 extern DWORD mem_00B61248;
 extern DWORD mem_00B61230;
 extern DWORD mem_00B60F58;
 extern DWORD mem_00B5EB78;
 extern DWORD mem_00B5E400;
 
-// @name isSentinelValue
-// @summary Returns TRUE if the argument equals any of five global sentinel values (mem_00B61168, mem_00B61230, mem_00B60F58, mem_00B5EB78, mem_00B5E400).
 // (no class; no struct field offsets accessed)
 BOOLEAN __stdcall fn_007ABF90(DWORD value) {
     return static_cast<BOOLEAN>(
@@ -485,22 +478,18 @@ BOOLEAN __stdcall fn_007ABF90(DWORD value) {
         value == mem_00B5EB78 ||
         value == mem_00B5E400);
 }
-} // namespace lift_0079F2E0
 } // namespace lift_007ABF90
 
 // [0x007AC210] sub_007AC210 (70 bytes)
 namespace lift_007AC210 {
 // @name isSentinelValue
 // @summary Auto-lifted identical-shape clone of 0x0079F2E0 (sub_0079F2E0 (descriptiveName: IsAnyKnownValue)).
-namespace lift_0079F2E0 {
 extern DWORD mem_00B61260;
 extern DWORD mem_00B61230;
 extern DWORD mem_00B60F58;
 extern DWORD mem_00B5EB78;
 extern DWORD mem_00B5E400;
 
-// @name isSentinelValue
-// @summary Returns TRUE if the argument equals any of five global sentinel values (mem_00B61168, mem_00B61230, mem_00B60F58, mem_00B5EB78, mem_00B5E400).
 // (no class; no struct field offsets accessed)
 BOOLEAN __stdcall fn_007AC210(DWORD value) {
     return static_cast<BOOLEAN>(
@@ -510,7 +499,6 @@ BOOLEAN __stdcall fn_007AC210(DWORD value) {
         value == mem_00B5EB78 ||
         value == mem_00B5E400);
 }
-} // namespace lift_0079F2E0
 } // namespace lift_007AC210
 
 // [0x007AEF80] sub_007AEF80 (74 bytes)
@@ -700,34 +688,26 @@ int32_t fn_007AF7A0(void* self) {
 namespace lift_007AF640 {
 // @name ForwardDispatchRecordByKey16Const
 // @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
-namespace lift_007AF730 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
 extern int32_t ext_007AF660(void* self, uint32_t key);
 
-// @name ForwardDispatchRecordByKey16Const
-// @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
 int32_t fn_007AF640(void* self) {
     return ext_007AF660(self, 0x00AB10C4u);
 }
-} // namespace lift_007AF730
 } // namespace lift_007AF640
 
 // [0x007AF6F0] sub_007AF6F0 (19 bytes)
 namespace lift_007AF6F0 {
 // @name ForwardDispatchRecordByKey16Const
 // @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
-namespace lift_007AF730 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
 extern int32_t ext_007AF660(void* self, uint32_t key);
 
-// @name ForwardDispatchRecordByKey16Const
-// @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
 int32_t fn_007AF6F0(void* self) {
     return ext_007AF660(self, 0xAAFCCCu);
 }
-} // namespace lift_007AF730
 } // namespace lift_007AF6F0
 
 // [0x007AEE50] sub_007AEE50 (83 bytes)
@@ -778,12 +758,9 @@ void fn_007AEE50(void* self, int32_t mode, int32_t value) {
 namespace lift_007ABE70 {
 // @name AllocAndInitUnknown
 // @summary Auto-lifted identical-shape clone of 0x00706DD0 (AllocAndInitUnknown_00706DD0).
-namespace lift_00706DD0 {
 extern void* ext_006A5C62(size_t size);
 extern void* ext_007ABC20(void* self);
 
-// @name AllocAndInitUnknown
-// @summary Allocates 0x4C bytes via MFC operator new and initializes the Unknown object if allocation succeeds.
 extern void* fn_007ABE70(void) {
     void* obj = ext_006A5C62(0x1C);
     if (obj != nullptr) {
@@ -791,7 +768,6 @@ extern void* fn_007ABE70(void) {
     }
     return nullptr;
 }
-} // namespace lift_00706DD0
 } // namespace lift_007ABE70
 
 // [0x007ABC20]
@@ -1910,42 +1886,26 @@ uint32_t sub_007A5F20(uint32_t self)
 namespace lift_007A19A0 {
 // @name call_Count3dsNodesByType
 // @summary Auto-lifted identical-shape clone of 0x007AF640 (sub_007AF640).
-namespace lift_007AF640 {
-// @name call_Count3dsNodesByType
-// @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
-namespace lift_007AF730 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
 extern int32_t ext_007B2A10(void* self, uint32_t key);
 
-// @name call_Count3dsNodesByType
-// @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
 int32_t fn_007A19A0(void* self) {
     return ext_007B2A10(self, 0xB005u);
 }
-} // namespace lift_007AF730
-} // namespace lift_007AF640
 } // namespace lift_007A19A0
 
 // [0x007A2560] sub_007A2560 (32 bytes)
 namespace lift_007A2560 {
 // @name call_Count3dsNodesByType
 // @summary Auto-lifted identical-shape clone of 0x007AF640 (sub_007AF640).
-namespace lift_007AF640 {
-// @name call_Count3dsNodesByType
-// @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
-namespace lift_007AF730 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
 extern int32_t ext_007B2A10(void* self, uint32_t key);
 
-// @name call_Count3dsNodesByType
-// @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
 int32_t fn_007A2560(void* self) {
     return ext_007B2A10(self, 0xB002u);
 }
-} // namespace lift_007AF730
-} // namespace lift_007AF640
 } // namespace lift_007A2560
 
 // [0x007A8B20]

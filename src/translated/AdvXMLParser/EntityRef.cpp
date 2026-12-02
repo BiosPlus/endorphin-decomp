@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/AdvXMLParser/EntityRef.cpp
+// Translated C++20 unit: src/translated/AdvXMLParser/EntityRef.cpp
 #include "lift_compat.h"
 
 // [0x00640A10] AdvXMLParser::EntityRef::vfunc_5 (60 bytes)

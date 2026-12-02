@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MainFrame.cpp
+// Translated C++20 unit: src/translated/classes/MainFrame.cpp
 #include "lift_compat.h"
 #include <cstdint>
 
@@ -48,7 +48,6 @@ extern uint32_t ext_006A6520(void* self, void* msg);
 extern uint32_t mem_00925654;
 extern uint32_t mem_009255F4;
 
-namespace lift_004330B0 {
 // @name MainFrame::vfunc_66
 // @class MainFrame
 // @summary Pre-filter for message IDs 0x100..0x109: lets ext_00433080 consume Escape first, then if the focused window is not a dynamic match or focus differs from field_0xfc it forwards to ord_5205; otherwise, unless Ctrl is held with a non-shortcut key, it dispatches to ord_5214 and returns its success as the handled flag.
@@ -102,7 +101,6 @@ uint32_t fn_004330B0(void* self, void* msg) {
     }
     return 0;
 }
-} // namespace lift_004330B0
 } // namespace lift_004330B0
 
 // [0x004337A0]

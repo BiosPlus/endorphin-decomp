@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMCAutoCompleteEdit.cpp
+// Translated C++20 unit: src/translated/classes/NMCAutoCompleteEdit.cpp
 #include "lift_compat.h"
 
 // [0x006B8470] NMCAutoCompleteEdit::vfunc_79 (42 bytes)

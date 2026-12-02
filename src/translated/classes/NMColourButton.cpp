@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NMColourButton.cpp
+// Translated C++20 unit: src/translated/classes/NMColourButton.cpp
 #include "lift_compat.h"
 
 // [0x0044A470]

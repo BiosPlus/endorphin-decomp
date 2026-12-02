@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/ValidatingValue.cpp
+// Translated C++20 unit: src/translated/Properties/ValidatingValue.cpp
 #include "lift_compat.h"
 
 // [0x004623B0]

@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/RootRelationshipData.cpp
+// Translated C++20 unit: src/translated/NMData/RootRelationshipData.cpp
 #include "lift_compat.h"
+#include <sstream>
+#include <string>
+
 extern "C" void ext_005EB5A0(void* self);
 extern "C" void __thiscall ext_005F2970(void* self, uint32_t arg);
 extern "C" bool __thiscall ext_0062908A(void* self);
@@ -15,10 +18,7 @@ void* fn_005EBEA0(void* self) {
     ext_005EB5A0(self);
     return self;
 }
-#include <sstream>
-#include <string>
 
-#include <string>
 namespace lift_005EEBC0 {
 // Known callee 0x00412690: Container_EmplaceOrGrow_00412690 (Appends an 8-byte element when capacity allows; otherwise grows.)
 extern void __thiscall ext_00412690(void* self, const void* elem);

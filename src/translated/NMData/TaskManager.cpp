@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/TaskManager.cpp
+// Translated C++20 unit: src/translated/NMData/TaskManager.cpp
 #include "lift_compat.h"
-extern "C" void ext_0050D7C0(void* self);
 #include <string>
+
+extern "C" void ext_0050D7C0(void* self);
 
 // [0x0050D8B0] NMData::TaskManager::vfunc_1_off_8 (11 bytes)
 // @name NMData::TaskManager::vfunc_1_off_8

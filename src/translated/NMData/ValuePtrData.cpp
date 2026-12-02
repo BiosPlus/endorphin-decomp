@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/ValuePtrData.cpp
+// Translated C++20 unit: src/translated/NMData/ValuePtrData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <string>
+
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
 extern "C" void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference);
@@ -34,10 +37,7 @@ uint32_t fn_00682C20(void* self, uint32_t arg) {
     }
     return (arg == 0x67u) ? 0x67u : 0x66u;
 }
-#include <cstdint>
-#include <string>
 
-#include <string>
 // @name NMData::ValuePtrData::vfunc_17
 // @class NMData::ValuePtrData
 // @summary If a1 == 0x280: returns 0x46 when the object at +0x28 reports vfunc slot 12 == 5; otherwise, when +0x64 is set and a3 is non-null, stores ext_0067A050(a2, self+0x50) into *a3. Returns a1 in all non-0x46 paths.

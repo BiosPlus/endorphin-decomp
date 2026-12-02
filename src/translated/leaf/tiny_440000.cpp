@@ -1,5 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_440000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_440000.cpp
 #include "lift_compat.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <ctime>
+
 extern "C" int mem_0093226C;
 extern "C" int mem_00932B50;
 extern "C" int mem_00932E14;
@@ -53,13 +59,7 @@ extern "C" void __fastcall ext_006A5FFE(void* self);
 extern "C" void __fastcall ext_00530720(void* self);
 extern "C" void __fastcall ext_00530690(void* self);
 extern "C" uintptr_t mem_00924FDC;
-#include <cstdint>
-#include <cstddef>
-#include <cstring>
-#include <ctime>
-#include <cstdio>
 
-#include <cstdio>
 // @name GetStringLiteral_00448F20
 // @summary Returns the address of the read-only string "$aj" in .rdata.
 extern "C" const char* __cdecl fn_00448F20() {
@@ -295,9 +295,6 @@ void* fn_0044CCC0(void* self) {
 namespace lift_00447530 {
 // @name ForwardToCallbackOrZero
 // @summary Auto-lifted identical-shape clone of 0x00401950 (ForwardToCallbackOrZero).
-namespace lift_00401950 {
-// @name ForwardToCallbackOrZero
-// @summary Tail-forwards the single stack argument to the function pointer at this+0x08; returns 0 if that pointer is null.
 // @field Unknown +0x08 void* field_0x08
 
 // Original: mov eax,[ecx+8]; test eax,eax; je +2; jmp eax; xor al,al; ret 4
@@ -314,16 +311,12 @@ extern DWORD __thiscall fn_00447530(void* self, DWORD arg) {
     }
     return target(self, arg);
 }
-} // namespace lift_00401950
 } // namespace lift_00447530
 
 // [0x00447540] sub_00447540 (14 bytes)
 namespace lift_00447540 {
 // @name ForwardToCallbackOrZero
 // @summary Auto-lifted identical-shape clone of 0x00401950 (ForwardToCallbackOrZero).
-namespace lift_00401950 {
-// @name ForwardToCallbackOrZero
-// @summary Tail-forwards the single stack argument to the function pointer at this+0x08; returns 0 if that pointer is null.
 // @field Unknown +0x08 void* field_0x08
 
 // Original: mov eax,[ecx+8]; test eax,eax; je +2; jmp eax; xor al,al; ret 4
@@ -340,7 +333,6 @@ extern DWORD __thiscall fn_00447540(void* self, DWORD arg) {
     }
     return target(self, arg);
 }
-} // namespace lift_00401950
 } // namespace lift_00447540
 
 // [0x004407B0] sub_004407B0 (14 bytes)
@@ -377,7 +369,7 @@ void fn_0044B6A0(void* self) {
 
 // [0x0044B5B0]
 namespace lift_0044B5B0 {
-// @name GetNestedFieldOrZero (sub_0044B5B0)
+// @name GetStringLiteral_00440680
 // @summary If this+0x64 is nonzero, returns dword at (this+0x68)->+0x38; otherwise returns 0.
 // @field Unknown +0x64 int field_0x64
 // @field Unknown +0x68 void* field_0x68
@@ -408,25 +400,18 @@ void __thiscall fn_004408E0(void* self, double a0, double a1) {
 namespace lift_00440900 {
 // @name setDoublePairAt50_58
 // @summary Auto-lifted identical-shape clone of 0x004408E0 (setDoublePairAt50_58).
-namespace lift_004408E0 {
-// @name setDoublePairAt50_58
-// @summary Stores two double arguments into the object at offsets +0x50 and +0x58 (thiscall, callee pops 16 bytes).
 // @field self +0x50 double field_0x50
 // @field self +0x58 double field_0x58
 void __thiscall fn_00440900(void* self, double a0, double a1) {
     lift_field<double>(self, 0x90) = a0;
     lift_field<double>(self, 0x98) = a1;
 }
-} // namespace lift_004408E0
 } // namespace lift_00440900
 
 // [0x0044B780] sub_0044B780 (20 bytes)
 namespace lift_0044B780 {
 // @name forwardToChildVfunc14
 // @summary Auto-lifted identical-shape clone of 0x00675D60 (Unknown::forwardToChildVfunc14).
-namespace lift_00675D60 {
-// @name forwardToChildVfunc14
-// @summary If the child pointer at +0x10 is non-null, invoke the child's vtable slot at +0x14 with the child as this.
 // @field Unknown +0x10 void* child
 void fn_0044B780(void* self) {
     void* child = lift_field<void*>(self, 0x64);
@@ -438,16 +423,12 @@ void fn_0044B780(void* self) {
     using Fn = void (*)(void*);
     reinterpret_cast<Fn>(slot)(child);
 }
-} // namespace lift_00675D60
 } // namespace lift_0044B780
 
 // [0x0044B7A0] sub_0044B7A0 (20 bytes)
 namespace lift_0044B7A0 {
 // @name forwardToChildVfunc14
 // @summary Auto-lifted identical-shape clone of 0x00675D60 (Unknown::forwardToChildVfunc14).
-namespace lift_00675D60 {
-// @name forwardToChildVfunc14
-// @summary If the child pointer at +0x10 is non-null, invoke the child's vtable slot at +0x14 with the child as this.
 // @field Unknown +0x10 void* child
 void fn_0044B7A0(void* self) {
     void* child = lift_field<void*>(self, 0x64);
@@ -459,16 +440,12 @@ void fn_0044B7A0(void* self) {
     using Fn = void (*)(void*);
     reinterpret_cast<Fn>(slot)(child);
 }
-} // namespace lift_00675D60
 } // namespace lift_0044B7A0
 
 // [0x0044B7C0] sub_0044B7C0 (20 bytes)
 namespace lift_0044B7C0 {
 // @name forwardToChildVfunc14
 // @summary Auto-lifted identical-shape clone of 0x00675D60 (Unknown::forwardToChildVfunc14).
-namespace lift_00675D60 {
-// @name forwardToChildVfunc14
-// @summary If the child pointer at +0x10 is non-null, invoke the child's vtable slot at +0x14 with the child as this.
 // @field Unknown +0x10 void* child
 void fn_0044B7C0(void* self) {
     void* child = lift_field<void*>(self, 0x64);
@@ -480,16 +457,12 @@ void fn_0044B7C0(void* self) {
     using Fn = void (*)(void*);
     reinterpret_cast<Fn>(slot)(child);
 }
-} // namespace lift_00675D60
 } // namespace lift_0044B7C0
 
 // [0x0044B660] sub_0044B660 (22 bytes)
 namespace lift_0044B660 {
 // @name descriptiveName_0041C710 (delegateToChildVirtual19)
 // @summary Auto-lifted identical-shape clone of 0x0041C710 (descriptiveName_0041C710 (delegateToChildVirtual19)).
-namespace lift_0041C710 {
-// @name descriptiveName_0041C710 (delegateToChildVirtual19)
-// @summary If the pointer at +0x08 is null return 0; otherwise tail-call virtual slot 19 (vtable +0x4C) of that child object and return its result.
 // @field Unknown +0x08 void* child
 
 namespace {
@@ -511,16 +484,12 @@ uint8_t fn_0044B660(void* self) {
     auto fn = reinterpret_cast<ChildVirtual19>(target);
     return fn(child);
 }
-} // namespace lift_0041C710
 } // namespace lift_0044B660
 
 // [0x0044B680] sub_0044B680 (22 bytes)
 namespace lift_0044B680 {
 // @name descriptiveName_0041C710 (delegateToChildVirtual19)
 // @summary Auto-lifted identical-shape clone of 0x0041C710 (descriptiveName_0041C710 (delegateToChildVirtual19)).
-namespace lift_0041C710 {
-// @name descriptiveName_0041C710 (delegateToChildVirtual19)
-// @summary If the pointer at +0x08 is null return 0; otherwise tail-call virtual slot 19 (vtable +0x4C) of that child object and return its result.
 // @field Unknown +0x08 void* child
 
 namespace {
@@ -542,16 +511,12 @@ uint8_t fn_0044B680(void* self) {
     auto fn = reinterpret_cast<ChildVirtual19>(target);
     return fn(child);
 }
-} // namespace lift_0041C710
 } // namespace lift_0044B680
 
 // [0x0044B760] sub_0044B760 (22 bytes)
 namespace lift_0044B760 {
 // @name descriptiveName_0041C710 (delegateToChildVirtual19)
 // @summary Auto-lifted identical-shape clone of 0x0041C710 (descriptiveName_0041C710 (delegateToChildVirtual19)).
-namespace lift_0041C710 {
-// @name descriptiveName_0041C710 (delegateToChildVirtual19)
-// @summary If the pointer at +0x08 is null return 0; otherwise tail-call virtual slot 19 (vtable +0x4C) of that child object and return its result.
 // @field Unknown +0x08 void* child
 
 namespace {
@@ -573,7 +538,6 @@ uint8_t fn_0044B760(void* self) {
     auto fn = reinterpret_cast<ChildVirtual19>(target);
     return fn(child);
 }
-} // namespace lift_0041C710
 } // namespace lift_0044B760
 
 // [0x004407C0] sub_004407C0 (21 bytes)
@@ -717,7 +681,7 @@ int32_t fn_00441040(void* self) {
 
 // [0x004442C0] sub_004442C0 (30 bytes)
 namespace lift_004442C0 {
-// @name descriptiveName: fn_004442C0 (walk first-link chain until flag at +0xC1 is set)
+// @name addConstantAndTruncateToInt
 // @summary Starting from the object at arg, follows the dword at offset 0 of each node (linked chain) until it reaches a node whose byte at +0xC1 is nonzero; returns the node preceding that node (or arg itself if the first node already matches).
 // @field field_0xC1 +0xC1 uint8_t flag
 void fn_004442C0(void* self) {
@@ -835,9 +799,6 @@ void fn_004474D0(void* self) {
 namespace lift_004407A0 {
 // @name ForwardSubObject0x250Value
 // @summary Auto-lifted identical-shape clone of 0x007266A0 (Unknown::ForwardSubObject0x250Value).
-namespace lift_007266A0 {
-// @name ForwardSubObject0x250Value
-// @summary Reads the pointer-sized value at this+0x250; if non-zero, tail-forwards to fn_006BC380 with that value as self, otherwise returns 0.
 // @field Unknown +0x250 int32_t field_0x250
 
 extern int32_t __fastcall ext_0043B400(void* self);
@@ -849,5 +810,4 @@ extern int32_t __fastcall fn_004407A0(void* self) {
     }
     return 0;
 }
-} // namespace lift_007266A0
 } // namespace lift_004407A0

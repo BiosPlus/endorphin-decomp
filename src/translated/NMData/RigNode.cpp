@@ -1,7 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/RigNode.cpp
+// Translated C++20 unit: src/translated/NMData/RigNode.cpp
 #include "lift_compat.h"
-#include <string>
 #include <new>
+#include <string>
+
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_005ABA70(void* self, void* owner);
 

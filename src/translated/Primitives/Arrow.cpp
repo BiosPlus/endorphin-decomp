@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Primitives/Arrow.cpp
+// Translated C++20 unit: src/translated/Primitives/Arrow.cpp
 #include "lift_compat.h"
+
 // GL_RESCALE_NORMAL (0x803A) passed to glEnable / glDisable.
 // glEnable (OPENGL32, cdecl; enables a GL capability).
 extern "C" void (*mem_00925418)(unsigned int cap);

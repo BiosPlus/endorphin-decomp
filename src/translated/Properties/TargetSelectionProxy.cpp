@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/TargetSelectionProxy.cpp
+// Translated C++20 unit: src/translated/Properties/TargetSelectionProxy.cpp
 #include "lift_compat.h"
 
 // [0x004EF4A0]

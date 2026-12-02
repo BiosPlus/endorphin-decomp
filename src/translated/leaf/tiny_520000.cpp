@@ -1,12 +1,12 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_520000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_520000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" uintptr_t mem_00924FDC;
 extern "C" int mem_00953454;
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_00521350
+// @name thisAdjustor_0x8_mem_00924FDC
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and forwards through mem_00924FDC.
 extern "C" void __fastcall fn_00521350(void* self) {
     typedef void (__fastcall* ForwardFn)(void*);
@@ -129,9 +129,6 @@ uint32_t fn_00528C10(void* self, uint32_t a0, uint32_t a1) {
 namespace lift_00528BD0 {
 // @name ForwardVirtual44 (descriptive; owner class not yet identified)
 // @summary Auto-lifted identical-shape clone of 0x0041C6D0 (Unknown::ForwardVirtual44 (descriptive; owner class not yet identified)).
-namespace lift_0041C6D0 {
-// @name ForwardVirtual44 (descriptive; owner class not yet identified)
-// @summary Forwards the call to the object at self+0x08 via its vtable slot at +0x44; returns 0 if that object is null.
 // @field Unknown +0x08 void* field_0x08
 uint32_t fn_00528BD0(void* self) {
     // Original is a tail jump (jmp eax) that reuses the caller's stack args,
@@ -146,16 +143,12 @@ uint32_t fn_00528BD0(void* self) {
     auto target = reinterpret_cast<uint32_t (*)(void*)>(lift_field<void*>(vtable, 0x54));
     return target(child);
 }
-} // namespace lift_0041C6D0
 } // namespace lift_00528BD0
 
 // [0x0052A070] sub_0052A070 (27 bytes)
 namespace lift_0052A070 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_0052A070(void* arg) {
@@ -167,16 +160,12 @@ void* fn_0052A070(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_0052A070
 
 // [0x0052A1A0] sub_0052A1A0 (28 bytes)
 namespace lift_0052A1A0 {
 // @name walkLinkUntilFlagSet
 // @summary Auto-lifted identical-shape clone of 0x005AC820 (Unknown::walkLinkUntilFlagSet_005AC820).
-namespace lift_005AC820 {
-// @name walkLinkUntilFlagSet
-// @summary Follow the +0x08 link chain from arg until a node with byte +0x29 set is reached; returns the node whose +0x08 link leads to it (or arg itself if the first link already matches).
 // @field Unknown +0x08 void* field_0x08 (next link pointer)
 // @field Unknown +0x29 uint8_t field_0x29 (flag byte)
 
@@ -192,7 +181,6 @@ void* fn_0052A1A0(void* a) {
     } while (lift_field<uint8_t>(ecx, 0x61) == 0);
     return eax;
 }
-} // namespace lift_005AC820
 } // namespace lift_0052A1A0
 
 // [0x00528CA0]

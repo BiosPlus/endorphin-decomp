@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/PoseLoader.cpp
+// Translated C++20 unit: src/translated/classes/PoseLoader.cpp
 #include "lift_compat.h"
 
 // [0x00521C00] PoseLoader::vfunc_10 (67 bytes)

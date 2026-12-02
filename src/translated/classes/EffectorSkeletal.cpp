@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/classes/EffectorSkeletal.cpp
+// Translated C++20 unit: src/translated/classes/EffectorSkeletal.cpp
 #include "lift_compat.h"
+
 extern "C" uint32_t __thiscall ext_006944D0(uint32_t self, uint32_t arg);
 
 // [0x00630C90] EffectorSkeletal::vfunc_31 (17 bytes)

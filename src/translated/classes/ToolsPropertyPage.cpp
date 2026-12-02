@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ToolsPropertyPage.cpp
+// Translated C++20 unit: src/translated/classes/ToolsPropertyPage.cpp
 #include "lift_compat.h"
 #include <cstdint>
 

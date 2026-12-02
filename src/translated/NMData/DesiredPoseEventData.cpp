@@ -1,6 +1,9 @@
-// Lifted C++ translation unit: lifted/NMData/DesiredPoseEventData.cpp
+// Translated C++20 unit: src/translated/NMData/DesiredPoseEventData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <new>
 #include <string>
+
 extern "C" void* __thiscall ext_006404E0(void* self, void* arg);
 extern "C" void* mem_00A9EE2C;
 extern "C" void ext_004C2070(void* self, void* arg1, uint32_t arg2);
@@ -18,7 +21,6 @@ extern "C" void __thiscall fn_004869A0(void* self, void* a) {
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
-#include <new>
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_0048DB80(void* self, void* owner);
 
@@ -36,7 +38,6 @@ void* fn_00486C40(void* self, void* arg1, uint32_t arg2) {
     }
     return arg1;
 }
-#include <cstdint>
 
 // [0x0048DE30] NMData::DesiredPoseEventData::vfunc_87 (58 bytes)
 namespace lift_0048DE30 {
@@ -44,10 +45,6 @@ namespace lift_0048DE30 {
 // @class NMData::DesiredPoseEventData
 // @summary Auto-lifted identical-shape clone of 0x004CD090 (NMData::MetaBodyConstraintData::vfunc_87).
 // @field NMData::DesiredPoseEventData +0x234 void* field_0x234
-namespace lift_004CD090 {
-// @name NMData::MetaBodyConstraintData::vfunc_87
-// @class NMData::MetaBodyConstraintData
-// @summary Cleans up, destroys, and clears the subobject at +0x180 if non-null.
 // @field NMData::MetaBodyConstraintData +0x180 void* field_0x180
 
 
@@ -67,7 +64,6 @@ extern void __thiscall fn_0048DE30(void* self) {
         lift_field<void*>(self, 0x234) = nullptr;
     }
 }
-} // namespace lift_004CD090
 } // namespace lift_0048DE30
 
 // [0x00486A70] NMData::DesiredPoseEventData::vfunc_74 (35 bytes)

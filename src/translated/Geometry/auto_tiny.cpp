@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Geometry/auto_tiny.cpp
+// Translated C++20 unit: src/translated/Geometry/auto_tiny.cpp
 #include "lift_compat.h"
+
 extern "C" int mem_00B59400;
 extern "C" int mem_0095F7D8;
 extern "C" int mem_00924FDC;

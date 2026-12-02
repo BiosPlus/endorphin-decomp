@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/NMData/LookAtNode.cpp
+// Translated C++20 unit: src/translated/NMData/LookAtNode.cpp
 #include "lift_compat.h"
+
 extern "C" uint32_t __thiscall ext_00640390(void* arg, uint32_t value, uint32_t zero);
 extern "C" uint32_t __thiscall ext_0058F650(void* self, uint32_t value);
 extern "C" uint32_t mem_00A9F054;

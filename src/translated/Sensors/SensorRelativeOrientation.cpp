@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Sensors/SensorRelativeOrientation.cpp
+// Translated C++20 unit: src/translated/Sensors/SensorRelativeOrientation.cpp
 #include "lift_compat.h"
 #include <cstring>
 

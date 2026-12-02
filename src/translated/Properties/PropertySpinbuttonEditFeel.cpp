@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/PropertySpinbuttonEditFeel.cpp
+// Translated C++20 unit: src/translated/Properties/PropertySpinbuttonEditFeel.cpp
 #include "lift_compat.h"
 
 // [0x004482D0] Properties::PropertySpinbuttonEditFeel::vfunc_5 (314 bytes)
@@ -9,7 +9,6 @@ namespace lift_004482D0 {
 // @field Properties::PropertySpinbuttonEditFeel +0x4 void* field_0x04
 // @field Properties::PropertySpinbuttonEditFeel +0x8 DWORD field_0x08
 // @field Properties::PropertySpinbuttonEditFeel +0xC void* field_0x0C
-namespace lift_006B2450 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; cdecl, takes byte size, returns block or null).
 extern void* ext_006A5C62(size_t size);
 // Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (MFC80 forwarder; 5 stack args, callee-cleaned).
@@ -30,22 +29,16 @@ extern void* mem_00925694;
 // Global message id passed to SendMessageA.
 extern DWORD mem_00B5D20C;
 
-namespace lift_006B2450 {
 using SendMessageAFn = LRESULT(*)(HWND, UINT, WPARAM, LPARAM);
 // 7-stack-arg virtual method invoked through vtable slot 0x5C (index 23).
 using VirtualMethod7 = void(*)(void*, DWORD, DWORD, DWORD, DWORD*, DWORD, DWORD, DWORD);
-} // namespace lift_006B2450
 
-// @name GWCPropertySpinEditFeel::vfunc_5
-// @class GWCPropertySpinEditFeel
-// @summary If the cached child at +0x04 is null, allocates and constructs a 0x128-byte child object and invokes its
 //          vtable slot 0x5C; then posts a message via SendMessageA and calls the base-class vfunc_5 with adjusted args.
 // @field GWCPropertySpinEditFeel +0x04 void* field_0x04
 // @field GWCPropertySpinEditFeel +0x08 DWORD field_0x08
 // @field GWCPropertySpinEditFeel +0x0C void* field_0x0C
 void fn_004482D0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     // The MSVC SEH frame (fs:[0] prologue/epilogue) is dropped; it has no portable equivalent.
-    using namespace lift_006B2450;
 
     void* cur = lift_field<void*>(self, 0x04);
     if (cur == nullptr) {
@@ -79,5 +72,4 @@ void fn_004482D0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
 
     ext_006B0C10(self, a1 + 1, a2, a3, a4 - 1, a5);
 }
-} // namespace lift_006B2450
 } // namespace lift_004482D0

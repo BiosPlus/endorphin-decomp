@@ -1,14 +1,16 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_790000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_790000.cpp
 #include "lift_compat.h"
-#include <cstdio>
-#include <cstdint>
-#include <cstdarg>
-#include <cstring>
-#include <cstdlib>
 #include <bit>
 #include <cmath>
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include <string>
 
-#include <cmath>
 namespace lift_0079DD30 {
 // @name InitValueWithUnitDouble
 // @summary thiscall: stores one DWORD argument at +0x00, writes 0 to +0x08 and 0x3FF00000 to +0x0C (double 1.0 at +0x08), returns this.
@@ -22,10 +24,7 @@ void* fn_0079DD30(void* self, uint32_t value) {
     return self;
 }
 } // namespace lift_0079DD30
-#include <new>
-#include <string>
 
-#include <string>
 namespace lift_0079B140 {
 extern int mem_00AAFC2C;
 
@@ -44,7 +43,6 @@ void fn_0079B140(uint32_t a1, uint32_t a2, uint32_t a3) {
     fn(a1, a2, &a3);
 }
 } // namespace lift_0079B140
-#include <cstddef>
 
 // [0x0079E5E0]
 namespace lift_0079E5E0 {
@@ -173,16 +171,12 @@ void fn_0079EA60(void* self) {
 namespace lift_00798F90 {
 // @name copyMemoryDwordThenBytesForward
 // @summary Auto-lifted identical-shape clone of 0x0080B590 (Thunk::copyMemoryDwordThenBytesForward).
-namespace lift_0080B590 {
-// @name copyMemoryDwordThenBytesForward
-// @summary Forwards (dst, src, n) unchanged to copyMemoryDwordThenBytes (ext_00859780) and returns its result.
 
 void* ext_00798F10(void* dst, const void* src, size_t n);
 
 void* fn_00798F90(void* dst, const void* src, size_t n) {
     return ext_00798F10(dst, src, n);
 }
-} // namespace lift_0080B590
 } // namespace lift_00798F90
 
 // [0x0079C1B0] sub_0079C1B0 (49 bytes)
@@ -467,17 +461,13 @@ uint8_t __stdcall fn_0079DB50(void* self, const uint32_t* values) {
 namespace lift_0079DB30 {
 // @name (none; free function)::ThunkCallVirtualSlot4OverArray
 // @summary Auto-lifted identical-shape clone of 0x0079DB50 (ThunkCallVirtualSlot4OverArray).
-namespace lift_0079DB50 {
 // Known callee 0x007857A0: callVirtualSlot4OverArray (Walks a uint32 array and calls virtual slot 4 on this for each element, alternating which return values are kept; returns the final flag (initially true).)
 extern uint8_t ext_007856F0(void* self, const uint32_t* values);
 
-// @name (none; free function)::ThunkCallVirtualSlot4OverArray
 // @class (none; free function)
-// @summary Forwards its two stack arguments to callVirtualSlot4OverArray (ext_007857A0) and returns that flag unchanged.
 uint8_t __stdcall fn_0079DB30(void* self, const uint32_t* values) {
     return ext_007856F0(self, values);
 }
-} // namespace lift_0079DB50
 } // namespace lift_0079DB30
 
 // [0x007985F0] sub_007985F0 (81 bytes)
@@ -1389,7 +1379,6 @@ extern void* mem_009241E8;
 
 // @name ResizeGlobalCopy
 // @summary Allocates a new GlobalAlloc block of the requested size, copies min(GlobalSize(src), requested) bytes into it, frees src, and returns the new handle (0 on allocation failure, in which case src is left untouched).
-namespace lift_0079AF60 {
 
 void* __cdecl fn_0079AF60(void* src) {
     using GlobalSizeFn = uint32_t(__stdcall*)(void*);
@@ -1411,7 +1400,6 @@ void* __cdecl fn_0079AF60(void* src) {
     return dst;
 }
 
-} // namespace lift_0079AF60
 } // namespace lift_0079AF60
 
 // [0x0079E0B0] sub_0079E0B0 (128 bytes)
@@ -1934,7 +1922,6 @@ void fn_0079E950() {
 namespace lift_0079BE90 {
 // @name allocAndConstructObject0x250
 // @summary Auto-lifted identical-shape clone of 0x0078D740 (allocAndConstructObject0x250).
-namespace lift_0078D740 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with one size argument (0x250); returns the allocated block or NULL.
 extern void* ext_006A5C62(uint32_t size);
@@ -1942,8 +1929,6 @@ extern void* ext_006A5C62(uint32_t size);
 // __thiscall: `self` is passed in ECX; returns self.
 extern void* ext_0079BEF0(void* self);
 
-// @name allocAndConstructObject0x250
-// @summary Allocates a 0x250-byte object via ext_006A5C62 and runs ext_0078D7A0 on it; returns the object, or NULL if allocation failed.
 // The original SEH frame (fs:[0] push/restore, try-level slot) is omitted: it is exception bookkeeping only and not portable.
 void* fn_0079BE90(void) {
     void* obj = ext_006A5C62(0xF8C);
@@ -1952,14 +1937,12 @@ void* fn_0079BE90(void) {
     }
     return ext_0079BEF0(obj);
 }
-} // namespace lift_0078D740
 } // namespace lift_0079BE90
 
 // [0x0079F230] sub_0079F230 (96 bytes)
 namespace lift_0079F230 {
 // @name Scene3dsImporter::allocAndConstructObject0x250
 // @summary Auto-lifted identical-shape clone of 0x0078D740 (allocAndConstructObject0x250).
-namespace lift_0078D740 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with one size argument (0x250); returns the allocated block or NULL.
 extern void* ext_006A5C62(uint32_t size);
@@ -1967,9 +1950,7 @@ extern void* ext_006A5C62(uint32_t size);
 // __thiscall: `self` is passed in ECX; returns self.
 extern void* ext_0079F290(void* self);
 
-// @name Scene3dsImporter::allocAndConstructObject0x250
 // @class Scene3dsImporter
-// @summary Allocates a 0x250-byte object via ext_006A5C62 and runs ext_0078D7A0 on it; returns the object, or NULL if allocation failed.
 // The original SEH frame (fs:[0] push/restore, try-level slot) is omitted: it is exception bookkeeping only and not portable.
 void* fn_0079F230(void) {
     void* obj = ext_006A5C62(0x7E0);
@@ -1978,7 +1959,6 @@ void* fn_0079F230(void) {
     }
     return ext_0079F290(obj);
 }
-} // namespace lift_0078D740
 } // namespace lift_0079F230
 
 // [0x0079E9D0] sub_0079E9D0 (144 bytes)
@@ -2453,9 +2433,6 @@ void fn_00790FA0(void* self, double x) {
 namespace lift_00790EA0 {
 // @name checkOrInitField64
 // @summary Auto-lifted identical-shape clone of 0x00790E40 (checkOrInitField64).
-namespace lift_00790E40 {
-// @name checkOrInitField64
-// @summary Checks field_0x60, calls ext_00791FF0 if non-zero, and returns byte field_0x64.
 // @field Unknown +0x60 uint32_t field_0x60
 // @field Unknown +0x64 uint8_t field_0x64
 
@@ -2469,23 +2446,19 @@ uint8_t __thiscall fn_00790EA0(void* self) {
     }
     return lift_field<uint8_t>(self, 0x67);
 }
-} // namespace lift_00790E40
 } // namespace lift_00790EA0
 
 // [0x0079E2E0] sub_0079E2E0 (304 bytes)
 namespace lift_0079E2E0 {
 // @name FbxExporter::ForwardLocalByMode
 // @summary Auto-lifted identical-shape clone of 0x0079E130 (Unknown::ForwardLocalByMode).
-namespace lift_0079E130 {
 void __thiscall ext_006D2370(void* self);
 void* __thiscall ext_006D2390(void* self, void* arg);
 void __thiscall ext_006D80A0(void* self);
 void* __thiscall ext_00714950(void* self, void* arg);
 void __thiscall ext_007873F0(void* self, void* value);
 
-// @name FbxExporter::ForwardLocalByMode
 // @class FbxExporter
-// @summary Builds a temp from one of three sub-objects of *this (selected by mode 0/1/2), passes it to 0x007873F0 on a local, then forwards arg1 via 0x006D2390 with that local and returns arg1.
 // @field Unknown +0x00 void* subobj
 void* __thiscall fn_0079E2E0(void* self, void* arg1, uint32_t mode) {
     // Local object (frame offset +0x0c in the original), constructed by ext_006D2370
@@ -2527,52 +2500,35 @@ void* __thiscall fn_0079E2E0(void* self, void* arg1, uint32_t mode) {
     ext_006D80A0(local);
     return arg1;
 }
-} // namespace lift_0079E130
 } // namespace lift_0079E2E0
 
 // [0x0079FD60] sub_0079FD60 (32 bytes)
 namespace lift_0079FD60 {
 // @name call_Count3dsNodesByType
 // @summary Auto-lifted identical-shape clone of 0x007AF640 (sub_007AF640).
-namespace lift_007AF640 {
-// @name call_Count3dsNodesByType
-// @summary Auto-lifted identical-shape clone of 0x007AF730 (ForwardDispatchRecordByKey16Const).
-namespace lift_007AF730 {
 // Known callee 0x007AF750: Unknown::DispatchRecordByKey16 (Looks up the record keyed by this+0x44; forwards this+0x00 and either the record's first dword or the key, plus arg3, to the optional hook. Always returns -1.)
 // The call site pushes only two arguments (self, key constant); the third is not set here.
 extern int32_t ext_007B2A10(void* self, uint32_t key);
 
-// @name call_Count3dsNodesByType
-// @summary Forwards its first argument and the constant key 0x00AB10C4 to DispatchRecordByKey16 and returns that result.
 int32_t fn_0079FD60(void* self) {
     return ext_007B2A10(self, 0xB003u);
 }
-} // namespace lift_007AF730
-} // namespace lift_007AF640
 } // namespace lift_0079FD60
 
 // [0x0079C3F0] sub_0079C3F0 (32 bytes)
 namespace lift_0079C3F0 {
 // @name FbxImporter::forwardArgToMember
 // @summary Auto-lifted identical-shape clone of 0x00704B00 (sub_00704B00).
-namespace lift_00704B00 {
-// @name FbxImporter::forwardArgToMember
-// @summary Auto-lifted identical-shape clone of 0x00704D60 (Unknown::forwardArgToMember_00704D60).
-namespace lift_00704D60 {
 // Known callee 0x006D3B50: Unknown::insertVirtualResultIntoArray_006D3B50 (Calls virtual slot 0x48 on self with arg1; if it returns non-zero, appends that result to the DynamicArray at +0xdc. Returns the virtual call's result.)
 extern int32_t ext_00782E30(void* self, int32_t arg1);
 
-// @name FbxImporter::forwardArgToMember
 // @class FbxImporter
-// @summary Forwards arg1 to fn_006D3B50 using the object pointer stored at this+0xb4 as its receiver; returns that call's result.
 // @field Unknown +0xb4 void* member
 int32_t fn_0079C3F0(void* self, int32_t arg1) {
     // mov ecx, [ecx+0xb4]; push arg1; call fn_006D3B50; ret 4 (callee result left in eax)
     void* inner = lift_field<void*>(self, 0xF64);
     return ext_00782E30(inner, arg1);
 }
-} // namespace lift_00704D60
-} // namespace lift_00704B00
 } // namespace lift_0079C3F0
 
 // [0x0079DD50] sub_0079DD50 (112 bytes)

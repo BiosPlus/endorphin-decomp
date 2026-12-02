@@ -1,15 +1,21 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_6D0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_6D0000.cpp
 #include "lift_compat.h"
-extern "C" void __fastcall ext_006D7B50(void* self);
-extern "C" void __cdecl ext_006A5C5C(void* ptr);
-extern "C" void __fastcall ext_006D7DB0(void* self);
-#include <cstring>
+#include <bit>
+#include <cmath>
+#include <cstdarg>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <new>
 #include <string>
 
-#include <string>
-// @name sub_006D7B30
+extern "C" void __fastcall ext_006D7B50(void* self);
+extern "C" void __cdecl ext_006A5C5C(void* ptr);
+extern "C" void __fastcall ext_006D7DB0(void* self);
+
+// @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_006D7B50 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006D7B30(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -19,14 +25,7 @@ extern "C" void* __fastcall fn_006D7B30(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-#include <cstdint>
-#include <cmath>
-#include <cstdio>
-#include <cstdarg>
-#include <bit>
 
-#include <cstdarg>
-#include <bit>
 // @summary MSVC scalar deleting destructor: calls sub_006D7DB0 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006D7D90(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
@@ -36,7 +35,6 @@ extern "C" void* __fastcall fn_006D7D90(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-#include <cstddef>
 
 // [0x006D2CA0] sub_006D2CA0 (12 bytes)
 namespace lift_006D2CA0 {
@@ -215,57 +213,45 @@ int32_t Unknown_GetValueIfCountPositive(void* self) {
 namespace lift_006D6AD0 {
 // @name FBXIO::ForwardSubObjectAt0x168
 // @summary Auto-lifted identical-shape clone of 0x0070EC30 (Unknown::ForwardSubObjectAt0x168).
-namespace lift_0070EC30 {
 extern DWORD __fastcall ext_006B9EC0(void* self, int edx_unused, DWORD arg);
 
-// @name FBXIO::ForwardSubObjectAt0x168
 // @class FBXIO
-// @summary Forwards its stack argument to sub_007873F0 using the sub-object at this+0x168 as the receiver; returns the callee's result.
 extern DWORD __fastcall fn_006D6AD0(void* self, int edx_unused, DWORD arg) {
     (void)edx_unused;
     uint8_t* sub = static_cast<uint8_t*>(self) + 0x104;
     return ext_006B9EC0(sub, 0, arg);
 }
-} // namespace lift_0070EC30
 } // namespace lift_006D6AD0
 
 // [0x006D7490] sub_006D7490 (32 bytes)
 namespace lift_006D7490 {
 // @name FBXIO::ForwardSubObjectAt0x168
 // @summary Auto-lifted identical-shape clone of 0x0070EC30 (Unknown::ForwardSubObjectAt0x168).
-namespace lift_0070EC30 {
 extern DWORD __fastcall ext_006B9EC0(void* self, int edx_unused, DWORD arg);
 
-// @name FBXIO::ForwardSubObjectAt0x168
 // @class FBXIO
-// @summary Forwards its stack argument to sub_007873F0 using the sub-object at this+0x168 as the receiver; returns the callee's result.
 extern DWORD __fastcall fn_006D7490(void* self, int edx_unused, DWORD arg) {
     (void)edx_unused;
     uint8_t* sub = static_cast<uint8_t*>(self) + 0x100;
     return ext_006B9EC0(sub, 0, arg);
 }
-} // namespace lift_0070EC30
 } // namespace lift_006D7490
 
 // [0x006D75C0] sub_006D75C0 (36 bytes)
 namespace lift_006D75C0 {
 // @name initNegatedHugeGlobals
 // @summary Auto-lifted identical-shape clone of 0x007747B0 (initNegatedHugeGlobals).
-namespace lift_007747B0 {
 extern uint32_t mem_00925284;  // holds address of MSVCR80 _HUGE (double)
 extern double mem_00B5D7A0;
 extern double mem_00B5D7A8;
 extern double mem_00B5D7B0;
 
-// @name initNegatedHugeGlobals
-// @summary Stores -_HUGE into three global doubles.
 void fn_006D75C0(void) {
     const double huge = *reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
     mem_00B5D7A0 = -huge;
     mem_00B5D7A8 = -huge;
     mem_00B5D7B0 = -huge;
 }
-} // namespace lift_007747B0
 } // namespace lift_006D75C0
 
 // [0x006D1FDC] sub_006D1FDC (36 bytes)
@@ -826,8 +812,7 @@ extern void* __fastcall fn_006DE720(void* self, uint32_t /*edx*/, uint32_t targe
 // [0x006D7600] sub_006D7600 (74 bytes)
 namespace lift_006D7600 {
 // @name initHugeDoubleGlobals
-// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
-namespace lift_006BBA40 {
+// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006D7600 (copyHugeDoubleToGlobals)).
 extern uint32_t mem_00B5D7B8;
 extern uint32_t mem_00B5D7BC;
 extern uint32_t mem_00B5D7C0;
@@ -838,9 +823,7 @@ extern uint32_t mem_00B5D7D0;
 extern uint32_t mem_00B5D7D4;
 extern uint32_t mem_00925284;
 
-// @name initHugeDoubleGlobals
-// @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
-void fn_006BBA40(void) {
+void fn_006D7600(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
     const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
     const uint32_t lo = src[0];
@@ -855,14 +838,12 @@ void fn_006BBA40(void) {
     mem_00B5D7D0 = lo;
     mem_00B5D7D4 = hi;
 }
-} // namespace lift_006BBA40
 } // namespace lift_006D7600
 
 // [0x006DBF80] sub_006DBF80 (74 bytes)
 namespace lift_006DBF80 {
 // @name initHugeDoubleGlobals
-// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
-namespace lift_006BBA40 {
+// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006DBF80 (copyHugeDoubleToGlobals)).
 extern uint32_t mem_00B5DAD0;
 extern uint32_t mem_00B5DAD4;
 extern uint32_t mem_00B5DAD8;
@@ -873,9 +854,7 @@ extern uint32_t mem_00B5DAE8;
 extern uint32_t mem_00B5DAEC;
 extern uint32_t mem_00925284;
 
-// @name initHugeDoubleGlobals
-// @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
-void fn_006BBA40(void) {
+void fn_006DBF80(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
     const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
     const uint32_t lo = src[0];
@@ -890,14 +869,12 @@ void fn_006BBA40(void) {
     mem_00B5DAE8 = lo;
     mem_00B5DAEC = hi;
 }
-} // namespace lift_006BBA40
 } // namespace lift_006DBF80
 
 // [0x006DDA10] sub_006DDA10 (74 bytes)
 namespace lift_006DDA10 {
 // @name initHugeDoubleGlobals
-// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
-namespace lift_006BBA40 {
+// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006DDA10 (copyHugeDoubleToGlobals)).
 extern uint32_t mem_00B5DC50;
 extern uint32_t mem_00B5DC54;
 extern uint32_t mem_00B5DC58;
@@ -908,9 +885,7 @@ extern uint32_t mem_00B5DC68;
 extern uint32_t mem_00B5DC6C;
 extern uint32_t mem_00925284;
 
-// @name initHugeDoubleGlobals
-// @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
-void fn_006BBA40(void) {
+void fn_006DDA10(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
     const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
     const uint32_t lo = src[0];
@@ -925,7 +900,6 @@ void fn_006BBA40(void) {
     mem_00B5DC68 = lo;
     mem_00B5DC6C = hi;
 }
-} // namespace lift_006BBA40
 } // namespace lift_006DDA10
 
 // [0x006DE770] sub_006DE770 (74 bytes)
@@ -1264,12 +1238,9 @@ double __cdecl sub_006DFFF0(uint32_t arg0) {
 namespace lift_006D41A0 {
 // @name call_thunk_MFC80_ord_762
 // @summary Auto-lifted identical-shape clone of 0x006D4140 (allocateAndConstruct_006D7AE0).
-namespace lift_006D4140 {
 extern void* ext_006A5C62(uint32_t size);
 extern void* __thiscall ext_00717CD0(void* self, void* arg);
 
-// @name call_thunk_MFC80_ord_762
-// @summary Allocates 0x1d0 bytes and constructs an object via sub_006D7AE0, returning nullptr on allocation failure.
 
 void* __thiscall fn_006D41A0(void* self) {
     void* obj = ext_006A5C62(0x1E0);
@@ -1278,19 +1249,15 @@ void* __thiscall fn_006D41A0(void* self) {
     }
     return ext_00717CD0(obj, self);
 }
-} // namespace lift_006D4140
 } // namespace lift_006D41A0
 
 // [0x006D48D0] sub_006D48D0 (96 bytes)
 namespace lift_006D48D0 {
 // @name call_thunk_MFC80_ord_762
 // @summary Auto-lifted identical-shape clone of 0x006D4140 (allocateAndConstruct_006D7AE0).
-namespace lift_006D4140 {
 extern void* ext_006A5C62(uint32_t size);
 extern void* __thiscall ext_006D5C50(void* self, void* arg);
 
-// @name call_thunk_MFC80_ord_762
-// @summary Allocates 0x1d0 bytes and constructs an object via sub_006D7AE0, returning nullptr on allocation failure.
 
 void* __thiscall fn_006D48D0(void* self) {
     void* obj = ext_006A5C62(0x280);
@@ -1299,7 +1266,6 @@ void* __thiscall fn_006D48D0(void* self) {
     }
     return ext_006D5C50(obj, self);
 }
-} // namespace lift_006D4140
 } // namespace lift_006D48D0
 
 // [0x006D7880] sub_006D7880 (98 bytes)
@@ -1463,12 +1429,9 @@ void __thiscall fn_006DD2B0(void* self) {
 namespace lift_006D8520 {
 // @name queryIntAt08ViaSubobject
 // @summary Auto-lifted identical-shape clone of 0x006D8550 (queryIntAt08ViaSubobject).
-namespace lift_006D8550 {
 extern void* __thiscall ext_006FDF70(void* self, int32_t arg);
 extern int32_t __fastcall ext_006FC930(void* self);
 
-// @name queryIntAt08ViaSubobject
-// @summary Resolves a sub-object via two ext_006FDF70 calls and ext_006FC930; returns the int32 at +0x08 of the result, or 0 if any step is null.
 // @field Unknown +0x08 int32_t field_0x08
 extern int32_t __fastcall fn_006D8520(void* self) {
     if (ext_006FDF70(self, 0) == nullptr) {
@@ -1483,7 +1446,6 @@ extern int32_t __fastcall fn_006D8520(void* self) {
     std::memcpy(&value, reinterpret_cast<const void*>(static_cast<uintptr_t>(obj) + 0x18), sizeof value);
     return value;
 }
-} // namespace lift_006D8550
 } // namespace lift_006D8520
 
 // [0x006D2064] sub_006D2064 (20 bytes)
@@ -2250,7 +2212,6 @@ extern void fn_006DBDF0(void* self, uint32_t /*unused*/, void* dst) {
 namespace lift_006D2CC0 {
 // @name Resolver::allocAndConstructObject0x250
 // @summary Auto-lifted identical-shape clone of 0x0078D740 (allocAndConstructObject0x250).
-namespace lift_0078D740 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with one size argument (0x250); returns the allocated block or NULL.
 extern void* ext_006A5C62(uint32_t size);
@@ -2258,9 +2219,7 @@ extern void* ext_006A5C62(uint32_t size);
 // __thiscall: `self` is passed in ECX; returns self.
 extern void* ext_006D2D20(void* self);
 
-// @name Resolver::allocAndConstructObject0x250
 // @class Resolver
-// @summary Allocates a 0x250-byte object via ext_006A5C62 and runs ext_0078D7A0 on it; returns the object, or NULL if allocation failed.
 // The original SEH frame (fs:[0] push/restore, try-level slot) is omitted: it is exception bookkeeping only and not portable.
 void* fn_006D2CC0(void) {
     void* obj = ext_006A5C62(0x21C);
@@ -2269,7 +2228,6 @@ void* fn_006D2CC0(void) {
     }
     return ext_006D2D20(obj);
 }
-} // namespace lift_0078D740
 } // namespace lift_006D2CC0
 
 // [0x006D2170]
@@ -2640,7 +2598,6 @@ extern void ext_006D2170();
 // @summary Calls vtable slot 1 of this (no args); if the result is non-zero, appends it to the DynamicArray at this+0x04 via InsertAt(count, &result). Returns the result.
 // @field Unknown +0x00 void* field_0x00
 // @field Unknown +0x04 DynamicArray array
-namespace lift_006D3530 {
 
 typedef int32_t (__thiscall *VSlot1Fn)(void* self);
 typedef int32_t (__thiscall *InsertAtFn)(void* self, int32_t index, const void* elem);
@@ -2658,7 +2615,6 @@ int32_t fn_006D3530(void* self) {
     return value;
 }
 
-} // namespace lift_006D3530
 } // namespace lift_006D3530
 
 // [0x006D36F0] sub_006D36F0 (48 bytes)
@@ -3863,14 +3819,11 @@ bool fn_006D4C90(void* self, void* obj) {
 namespace lift_006D4D10 {
 // @name removeEntryAndReleaseAlt
 // @summary Auto-lifted identical-shape clone of 0x006D4C90 (Unknown::removeEntryAndReleaseAlt_006D4C90).
-namespace lift_006D4C90 {
 // Known callee 0x006D2200: DynArray::removeAt (ecx = array self, one stack arg = index)
 extern void ext_006D2200(void* self, void* edx, int32_t index);
 // Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (thiscall-style; ecx = self, one stack arg)
 extern void* ext_006E7440(void* self, DWORD index);
 
-// @name removeEntryAndReleaseAlt
-// @summary Searches the DWORD DynArray at +0x94 for obj; if found, removes it, calls obj's vtable slot 1, then calls its vtable slot 5 with flag 1, returning true. If not found, calls ext_006E7440 on this+0x1C4 with index 0 and returns false.
 // @field Unknown +0x94 int32_t field_0x94
 // @field Unknown +0xA4 DWORD* field_0xA4
 // @field Unknown +0x1C4 void* field_0x1C4
@@ -3906,7 +3859,6 @@ bool fn_006D4D10(void* self, void* obj) {
     }
     return true;
 }
-} // namespace lift_006D4C90
 } // namespace lift_006D4D10
 
 // [0x006D5010] sub_006D5010 (123 bytes)
@@ -4632,7 +4584,6 @@ void fn_006D76A0(void* self) {
 namespace lift_006D5300 {
 // @name findNthItemByFormattedName
 // @summary Auto-lifted identical-shape clone of 0x006D5210 (findNthItemByFormattedName).
-namespace lift_006D5210 {
 extern void __fastcall ext_006B9D70(void* self);
 extern void* __fastcall ext_006BADB0(void* self);
 extern void __cdecl ext_006D57D0(void* out, const char* fmt, int32_t arg);
@@ -4640,8 +4591,6 @@ extern void* ext_006E7440(void* self, DWORD index);
 extern int32_t __fastcall ext_006E7460(void* self);
 extern char mem_00AA86EC[];
 
-// @name findNthItemByFormattedName
-// @summary Formats a name from arg via sub_006D57D0, then returns the Nth entry in the item array whose name matches; on miss resets the field at +0x1C4 and returns null.
 // @field Unknown +0x1C int32_t itemCount
 // @field Unknown +0x2C void** items
 // @field Unknown +0x1C4 uint8_t field_0x1C4
@@ -4667,14 +4616,12 @@ extern void* __fastcall fn_006D5300(void* self, void* /*edx*/, int32_t nameArg, 
     ext_006B9D70(local);
     return nullptr;
 }
-} // namespace lift_006D5210
 } // namespace lift_006D5300
 
 // [0x006D53F0] sub_006D53F0 (247 bytes)
 namespace lift_006D53F0 {
 // @name findNthItemByFormattedName
 // @summary Auto-lifted identical-shape clone of 0x006D5210 (findNthItemByFormattedName).
-namespace lift_006D5210 {
 extern void __fastcall ext_006B9D70(void* self);
 extern void* __fastcall ext_006BADB0(void* self);
 extern void __cdecl ext_006D57D0(void* out, const char* fmt, int32_t arg);
@@ -4682,8 +4629,6 @@ extern void* ext_006E7440(void* self, DWORD index);
 extern int32_t __fastcall ext_006E7460(void* self);
 extern char mem_00AA86F8[];
 
-// @name findNthItemByFormattedName
-// @summary Formats a name from arg via sub_006D57D0, then returns the Nth entry in the item array whose name matches; on miss resets the field at +0x1C4 and returns null.
 // @field Unknown +0x1C int32_t itemCount
 // @field Unknown +0x2C void** items
 // @field Unknown +0x1C4 uint8_t field_0x1C4
@@ -4709,14 +4654,12 @@ extern void* __fastcall fn_006D53F0(void* self, void* /*edx*/, int32_t nameArg, 
     ext_006B9D70(local);
     return nullptr;
 }
-} // namespace lift_006D5210
 } // namespace lift_006D53F0
 
 // [0x006D54F0] sub_006D54F0 (247 bytes)
 namespace lift_006D54F0 {
 // @name findNthItemByFormattedName
 // @summary Auto-lifted identical-shape clone of 0x006D5210 (findNthItemByFormattedName).
-namespace lift_006D5210 {
 extern void __fastcall ext_006B9D70(void* self);
 extern void* __fastcall ext_006BADB0(void* self);
 extern void __cdecl ext_006D57D0(void* out, const char* fmt, int32_t arg);
@@ -4724,8 +4667,6 @@ extern void* ext_006E7440(void* self, DWORD index);
 extern int32_t __fastcall ext_006E7460(void* self);
 extern char mem_00AA86E4[];
 
-// @name findNthItemByFormattedName
-// @summary Formats a name from arg via sub_006D57D0, then returns the Nth entry in the item array whose name matches; on miss resets the field at +0x1C4 and returns null.
 // @field Unknown +0x1C int32_t itemCount
 // @field Unknown +0x2C void** items
 // @field Unknown +0x1C4 uint8_t field_0x1C4
@@ -4751,14 +4692,12 @@ extern void* __fastcall fn_006D54F0(void* self, void* /*edx*/, int32_t nameArg, 
     ext_006B9D70(local);
     return nullptr;
 }
-} // namespace lift_006D5210
 } // namespace lift_006D54F0
 
 // [0x006DC020] sub_006DC020 (278 bytes)
 namespace lift_006DC020 {
 // @name CopyHugeToRdataSlots
 // @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
-namespace lift_006D76A0 {
 extern int mem_00B5DB10;
 extern int mem_00B5DB14;
 extern int mem_00B5DB18;
@@ -4793,8 +4732,6 @@ extern int mem_00B5DB88;
 extern int mem_00B5DB8C;
 extern int mem_00925284;
 
-// @name CopyHugeToRdataSlots
-// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
 
 static inline void store_dword(int& dst, uint32_t value) {
     std::memcpy(&dst, &value, sizeof value);
@@ -4826,14 +4763,12 @@ void fn_006DC020(void* self) {
     store_dword(mem_00B5DB80, lo); store_dword(mem_00B5DB84, hi);
     store_dword(mem_00B5DB88, lo); store_dword(mem_00B5DB8C, hi);
 }
-} // namespace lift_006D76A0
 } // namespace lift_006DC020
 
 // [0x006DDAB0] sub_006DDAB0 (278 bytes)
 namespace lift_006DDAB0 {
 // @name CopyHugeToRdataSlots
 // @summary Auto-lifted identical-shape clone of 0x006D76A0 (CopyHugeToRdataSlots_006D76A0).
-namespace lift_006D76A0 {
 extern int mem_00B5DC90;
 extern int mem_00B5DC94;
 extern int mem_00B5DC98;
@@ -4868,8 +4803,6 @@ extern int mem_00B5DD08;
 extern int mem_00B5DD0C;
 extern int mem_00925284;
 
-// @name CopyHugeToRdataSlots
-// @summary Loads the 8-byte value pointed to by the global pointer at 0x925284 (_HUGE) and stores it into 16 consecutive 8-byte slots starting at 0xB5D7F8.
 
 static inline void store_dword(int& dst, uint32_t value) {
     std::memcpy(&dst, &value, sizeof value);
@@ -4901,7 +4834,6 @@ void fn_006DDAB0(void* self) {
     store_dword(mem_00B5DD00, lo); store_dword(mem_00B5DD04, hi);
     store_dword(mem_00B5DD08, lo); store_dword(mem_00B5DD0C, hi);
 }
-} // namespace lift_006D76A0
 } // namespace lift_006DDAB0
 
 // [0x006D7B50] sub_006D7B50 (79 bytes)

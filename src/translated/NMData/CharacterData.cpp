@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/NMData/CharacterData.cpp
+// Translated C++20 unit: src/translated/NMData/CharacterData.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>
 
-#include <string>
 namespace lift_005A98B0 {
 // @name NMData::CharacterData::vfunc_11
 // @class NMData::CharacterData

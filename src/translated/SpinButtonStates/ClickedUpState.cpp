@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/SpinButtonStates/ClickedUpState.cpp
+// Translated C++20 unit: src/translated/SpinButtonStates/ClickedUpState.cpp
 #include "lift_compat.h"
 
 // [0x00458940] SpinButtonStates::ClickedUpState::vfunc_5 (62 bytes)
@@ -44,7 +44,6 @@ void fn_00458940(void* self) {
 
 // [0x004587C0] SpinButtonStates::ClickedUpState::vfunc_3 (69 bytes)
 namespace lift_004587C0 {
-namespace lift_004587C0 {
 // Known callee 0x006A5EC0: thunk_MFC80_ord_2654 (IAT jump thunk forwarding to MFC80!ord_2654.)
 extern void* ext_006A5EC0(void* self);
 // Known callee 0x004586C0: KillOwnerTimerWithId (Kills the timer identified by the argument, owned by the window handle at self+0x20.)
@@ -81,5 +80,4 @@ void fn_004587C0(void* self, UINT which) {
         ext_004586A0(lift_field<void*>(self, 0x08), 3, 50);
     }
 }
-} // namespace lift_004587C0
 } // namespace lift_004587C0

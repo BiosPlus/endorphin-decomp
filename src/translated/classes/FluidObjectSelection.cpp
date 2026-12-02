@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/FluidObjectSelection.cpp
+// Translated C++20 unit: src/translated/classes/FluidObjectSelection.cpp
 #include "lift_compat.h"
 
 // [0x004EC900] FluidObjectSelection::vfunc_0_off_18 (165 bytes)

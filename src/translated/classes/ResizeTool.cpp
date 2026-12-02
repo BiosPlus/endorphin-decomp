@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ResizeTool.cpp
+// Translated C++20 unit: src/translated/classes/ResizeTool.cpp
 #include "lift_compat.h"
 #include <cmath>
 #include <cstdint>
@@ -41,7 +41,6 @@ namespace lift_00545AC0 {
 // @field ResizeTool +0x84 void* field_0x84
 // @field ResizeTool +0x9C void* field_0x9C
 // @field ResizeTool +0xA4 float field_0xA4
-namespace lift_00547110 {
 // Early-out predicate (returns nonzero to skip the body).
 extern uint8_t ext_005434C0(void* self);
 
@@ -63,9 +62,6 @@ inline Fn vslot(void* obj, std::size_t index) {
     return reinterpret_cast<Fn>(vtbl[index]);
 }
 
-// @name TranslateTool::vfunc_31
-// @class TranslateTool
-// @summary If ext_005434C0 returns 0, pushes GL matrix, multiplies it by this+0x04, stores a float from vslot 6 of the element at container(+0x84)[n] into +0xA0, forwards (arg1, arg2) to the function at obj(+0x98)+0x10 with this=&this+0x98, then pops the matrix.
 // @field TranslateTool +0x04 float[16] field_0x04
 // @field TranslateTool +0x34 float field_0x34
 // @field TranslateTool +0x38 float field_0x38
@@ -103,7 +99,6 @@ void __thiscall fn_00545AC0(void* self, uint32_t arg1, uint32_t arg2) {
 
     mem_00925404();
 }
-} // namespace lift_00547110
 } // namespace lift_00545AC0
 
 // [0x00545CC0]

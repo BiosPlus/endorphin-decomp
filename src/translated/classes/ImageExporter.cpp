@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/ImageExporter.cpp
+// Translated C++20 unit: src/translated/classes/ImageExporter.cpp
 #include "lift_compat.h"
 
 // [0x0046F6C0] ImageExporter::vfunc_15_off_4 (247 bytes)

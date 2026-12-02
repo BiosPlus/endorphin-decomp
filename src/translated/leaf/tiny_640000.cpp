@@ -1,5 +1,8 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_640000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_640000.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
+
 extern "C" void __fastcall ext_00648910(void* self);
 extern "C" void __fastcall ext_00648920(void* self);
 extern "C" void __fastcall ext_00648940(void* self);
@@ -47,8 +50,6 @@ extern "C" void __fastcall ext_0065AF30(void* self);
 extern "C" void __fastcall ext_0065AEC0(void* self);
 extern "C" void __fastcall ext_0065B140(void* self);
 extern "C" void __fastcall ext_0065B250(void* self);
-#include <cstdint>
-#include <cstring>
 
 // [0x0064F900] sub_0064F900 (5 bytes)
 // @name VirtualSlot21Thunk
@@ -523,10 +524,7 @@ void __fastcall sub_00644F20(uint32_t ecx)
 namespace lift_00648EC0 {
 // @name CompoundSensor::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
-namespace lift_00629B00 {
-// @name CompoundSensor::vfunc_19
 // @class CompoundSensor
-// @summary Calls vtable slot 16 (offset 0x40) on this with argument 1
 // @field CompoundSensor +0x0 void** vtable
 
 
@@ -536,17 +534,13 @@ uint32_t __thiscall fn_00648EC0(void* self) {
     using vfunc_t = uint32_t(__thiscall*)(void*, uint32_t);
     return reinterpret_cast<vfunc_t>(static_cast<uintptr_t>(fn_addr))(self, 0);
 }
-} // namespace lift_00629B00
 } // namespace lift_00648EC0
 
 // [0x00648ED0] sub_00648ED0 (10 bytes)
 namespace lift_00648ED0 {
 // @name CompoundSensor::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
-namespace lift_00629B00 {
-// @name CompoundSensor::vfunc_19
 // @class CompoundSensor
-// @summary Calls vtable slot 16 (offset 0x40) on this with argument 1
 // @field CompoundSensor +0x0 void** vtable
 
 
@@ -556,17 +550,13 @@ uint32_t __thiscall fn_00648ED0(void* self) {
     using vfunc_t = uint32_t(__thiscall*)(void*, uint32_t);
     return reinterpret_cast<vfunc_t>(static_cast<uintptr_t>(fn_addr))(self, 1);
 }
-} // namespace lift_00629B00
 } // namespace lift_00648ED0
 
 // [0x00648EE0] sub_00648EE0 (10 bytes)
 namespace lift_00648EE0 {
 // @name CompoundSensor::vfunc_19
 // @summary Auto-lifted identical-shape clone of 0x00629B00 (CompoundSensor::vfunc_19).
-namespace lift_00629B00 {
-// @name CompoundSensor::vfunc_19
 // @class CompoundSensor
-// @summary Calls vtable slot 16 (offset 0x40) on this with argument 1
 // @field CompoundSensor +0x0 void** vtable
 
 
@@ -576,16 +566,12 @@ uint32_t __thiscall fn_00648EE0(void* self) {
     using vfunc_t = uint32_t(__thiscall*)(void*, uint32_t);
     return reinterpret_cast<vfunc_t>(static_cast<uintptr_t>(fn_addr))(self, 2);
 }
-} // namespace lift_00629B00
 } // namespace lift_00648EE0
 
 // [0x00642650] sub_00642650 (11 bytes)
 namespace lift_00642650 {
 // @name callGlobalThunk00430D40
 // @summary Auto-lifted identical-shape clone of 0x0041B3B0 (callGlobalThunk00430D40).
-namespace lift_0041B3B0 {
-// @name callGlobalThunk00430D40
-// @summary Loads global pointer at 0x00ACDB40 into ECX and tail-calls 0x00430D40.
 
 
 extern uint32_t mem_00B55748;
@@ -595,27 +581,20 @@ extern void fn_00642650(void) {
     (void)mem_00B55748;
     ext_00648930();
 }
-} // namespace lift_0041B3B0
 } // namespace lift_00642650
 
 // [0x00648850] sub_00648850 (12 bytes)
 namespace lift_00648850 {
-extern int32_t mem_00B5574C;
-
 // @name setGlobalU32FromArg
 // @summary Auto-lifted identical-shape clone of 0x004A24A0 (setGlobalU32FromArg).
-namespace lift_004A24A0 {
 extern uint32_t mem_00B5574C;
 
-// @name setGlobalU32FromArg
-// @summary Stores its single stack argument (stdcall, callee pops 4 bytes) into the global mem_00A35B7C.
 void fn_00648850(uint32_t value) {
     // mov eax, [esp+4]     -> eax = first argument
     // mov [0xa35b7c], eax  -> mem_00A35B7C = eax
     mem_00B5574C = value;
     // ret 4                -> stdcall epilogue; handled by the calling convention
 }
-} // namespace lift_004A24A0
 } // namespace lift_00648850
 
 // [0x00648900] sub_00648900 (13 bytes)
@@ -775,9 +754,6 @@ void __thiscall fn_006423D0(void* self, uint8_t want) {
 namespace lift_006423F0 {
 // @name ToggleFlagBit0IfMismatch
 // @summary Auto-lifted identical-shape clone of 0x00642390 (ToggleFlagBit0IfMismatch).
-namespace lift_00642390 {
-// @name ToggleFlagBit0IfMismatch
-// @summary If bit 0 of the dword at self+0x20 differs from the byte argument, flip bit 0 and store back.
 // @field Unknown +0x20 uint32_t field_0x20
 void fn_006423F0(void* self, uint8_t want) {
     auto* flags = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x20);
@@ -788,16 +764,12 @@ void fn_006423F0(void* self, uint8_t want) {
         *flags = v;
     }
 }
-} // namespace lift_00642390
 } // namespace lift_006423F0
 
 // [0x00642410] sub_00642410 (29 bytes)
 namespace lift_00642410 {
 // @name ToggleFlagBit0IfMismatch
 // @summary Auto-lifted identical-shape clone of 0x00642390 (ToggleFlagBit0IfMismatch).
-namespace lift_00642390 {
-// @name ToggleFlagBit0IfMismatch
-// @summary If bit 0 of the dword at self+0x20 differs from the byte argument, flip bit 0 and store back.
 // @field Unknown +0x20 uint32_t field_0x20
 void fn_00642410(void* self, uint8_t want) {
     auto* flags = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x20);
@@ -808,7 +780,6 @@ void fn_00642410(void* self, uint8_t want) {
         *flags = v;
     }
 }
-} // namespace lift_00642390
 } // namespace lift_00642410
 
 // [0x00648400] sub_00648400 (29 bytes)
@@ -884,13 +855,7 @@ extern void __thiscall fn_00640940(void* self) {
 namespace lift_006452C0 {
 // @name PoseTool::vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x00401730 (sub_00401730).
-namespace lift_00401730 {
-// @name PoseTool::vfunc_14
-// @summary Auto-lifted identical-shape clone of 0x00545610 (PoseTool::vfunc_14).
-namespace lift_00545610 {
-// @name PoseTool::vfunc_14
 // @class PoseTool
-// @summary Forwards the call to the virtual method at vtable slot 14 (offset 0x38) of the object stored at this+0xA0, passing that object as `this`, and returns its result.
 // @field PoseTool +0xA0 void* field_0xa0
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
@@ -901,21 +866,13 @@ uintptr_t fn_006452C0(void* self) {
     lift_vfn_t fn = reinterpret_cast<lift_vfn_t>(lift_field<void*>(vtable, 0x18));
     return fn(target);
 }
-} // namespace lift_00545610
-} // namespace lift_00401730
 } // namespace lift_006452C0
 
 // [0x006452D0] sub_006452D0 (10 bytes)
 namespace lift_006452D0 {
 // @name PoseTool::vfunc_14
 // @summary Auto-lifted identical-shape clone of 0x00401730 (sub_00401730).
-namespace lift_00401730 {
-// @name PoseTool::vfunc_14
-// @summary Auto-lifted identical-shape clone of 0x00545610 (PoseTool::vfunc_14).
-namespace lift_00545610 {
-// @name PoseTool::vfunc_14
 // @class PoseTool
-// @summary Forwards the call to the virtual method at vtable slot 14 (offset 0x38) of the object stored at this+0xA0, passing that object as `this`, and returns its result.
 // @field PoseTool +0xA0 void* field_0xa0
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
@@ -926,18 +883,13 @@ uintptr_t fn_006452D0(void* self) {
     lift_vfn_t fn = reinterpret_cast<lift_vfn_t>(lift_field<void*>(vtable, 0x1C));
     return fn(target);
 }
-} // namespace lift_00545610
-} // namespace lift_00401730
 } // namespace lift_006452D0
 
 // [0x00648910] sub_00648910 (7 bytes)
 namespace lift_00648910 {
 // @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
-namespace lift_004023C0 {
-// @name AVIIO::vfunc_23
 // @class AVIIO
-// @summary Returns the dword at offset 0xD8 of the object referenced by this->+0x470.
 // @field AVIIO +0x470 uint32_t field_0x470
 // @field Unknown +0xD8 uint32_t field_0xD8
 uint32_t fn_00648910(void* self) {
@@ -946,17 +898,13 @@ uint32_t fn_00648910(void* self) {
     const void* inner_ptr = reinterpret_cast<const void*>(static_cast<uintptr_t>(inner));
     return lift_field<uint32_t>(inner_ptr, 0xC);
 }
-} // namespace lift_004023C0
 } // namespace lift_00648910
 
 // [0x00648920] sub_00648920 (7 bytes)
 namespace lift_00648920 {
 // @name AVIIO::vfunc_23
 // @summary Auto-lifted identical-shape clone of 0x004023C0 (AVIIO::vfunc_23).
-namespace lift_004023C0 {
-// @name AVIIO::vfunc_23
 // @class AVIIO
-// @summary Returns the dword at offset 0xD8 of the object referenced by this->+0x470.
 // @field AVIIO +0x470 uint32_t field_0x470
 // @field Unknown +0xD8 uint32_t field_0xD8
 uint32_t fn_00648920(void* self) {
@@ -965,16 +913,12 @@ uint32_t fn_00648920(void* self) {
     const void* inner_ptr = reinterpret_cast<const void*>(static_cast<uintptr_t>(inner));
     return lift_field<uint32_t>(inner_ptr, 0x4);
 }
-} // namespace lift_004023C0
 } // namespace lift_00648920
 
 // [0x00648930] sub_00648930 (7 bytes)
 namespace lift_00648930 {
 // @name GetFieldF138ViaF8
 // @summary Auto-lifted identical-shape clone of 0x0046C110 (Unknown::GetFieldF138ViaF8).
-namespace lift_0046C110 {
-// @name GetFieldF138ViaF8
-// @summary Returns the float at +0x138 of the sub-object pointed to by self+0xF8.
 // @field Unknown +0xF8 void* field_0xF8
 // @field Unknown +0x138 float field_0x138
 float fn_00648930(void* self) {
@@ -982,7 +926,6 @@ float fn_00648930(void* self) {
     auto* sub = *reinterpret_cast<unsigned char**>(base + 0x28);
     return *reinterpret_cast<float*>(sub + 0x4);
 }
-} // namespace lift_0046C110
 } // namespace lift_00648930
 
 // [0x00640930] sub_00640930 (9 bytes)

@@ -1,18 +1,14 @@
-// Lifted C++ translation unit: lifted/clones/auto_clones_6C0000.cpp
+// Translated C++20 unit: src/translated/clones/auto_clones_6C0000.cpp
 #include "lift_compat.h"
 #include <cstdint>
-#include <cstring>
 #include <cstdlib>
+#include <cstring>
 #include <new>
 #include <string>
 
-#include <string>
 namespace lift_006C1240 {
-// @name sub_006C1240
+// @name CopyStateAndWriteUnitDouble
 // @summary Auto-lifted identical-shape clone of 0x006C06A0 (CopyStateAndWriteUnitDouble_006C06A0).
-namespace lift_006C06A0 {
-// @name CopyStateAndWriteUnitDouble_006C06A0
-// @summary Copies six dwords from self+0x328..0x33C into a 0x20-byte caller-provided result buffer (hidden sret pointer), then writes the double 1.0 at result+0x18.
 // @field self +0x328 uint32_t field_0x328
 // @field self +0x32C uint32_t field_0x32C
 // @field self +0x330 uint32_t field_0x330
@@ -42,14 +38,12 @@ void fn_006C1240(void* self, void* result) {
     out[6] = 0x00000000u;    // result+0x18 (low dword of 1.0)
     out[7] = 0x3FF00000u;    // result+0x1C (high dword of 1.0)
 }
-} // namespace lift_006C06A0
 } // namespace lift_006C1240
 
 // [0x006C8EF0] sub_006C8EF0 (74 bytes)
 namespace lift_006C8EF0 {
 // @name initHugeDoubleGlobals
-// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006BBA40 (copyHugeDoubleToGlobals)).
-namespace lift_006BBA40 {
+// @summary Auto-lifted identical-shape clone of 0x006BBA40 (fn_006C8EF0 (copyHugeDoubleToGlobals)).
 extern uint32_t mem_00B5D620;
 extern uint32_t mem_00B5D624;
 extern uint32_t mem_00B5D628;
@@ -60,9 +54,7 @@ extern uint32_t mem_00B5D638;
 extern uint32_t mem_00B5D63C;
 extern uint32_t mem_00925284;
 
-// @name initHugeDoubleGlobals
-// @summary Copies the 8-byte double pointed to by the _HUGE pointer into four consecutive 8-byte globals.
-void fn_006BBA40(void) {
+void fn_006C8EF0(void) {
     // mem_00925284 holds the address of _HUGE (a double); read its two 32-bit halves.
     const auto* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
     const uint32_t lo = src[0];
@@ -77,7 +69,6 @@ void fn_006BBA40(void) {
     mem_00B5D638 = lo;
     mem_00B5D63C = hi;
 }
-} // namespace lift_006BBA40
 } // namespace lift_006C8EF0
 
 // [0x006C2020]

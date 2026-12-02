@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/classes/OBJIO.cpp
+// Translated C++20 unit: src/translated/classes/OBJIO.cpp
 #include "lift_compat.h"
+
 // sub_00640390: thiscall(ecx=object, key, flags) -> resolved pointer (eax)
 extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags);
 // NMFileIO::vfunc_3: thiscall(ecx=this, arg) (stdcall-style, callee cleans stack)

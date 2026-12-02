@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/NMData/SensorData.cpp
+// Translated C++20 unit: src/translated/NMData/SensorData.cpp
 #include "lift_compat.h"
 
 // [0x0060E540]

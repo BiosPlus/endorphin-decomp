@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Properties/MultiSelectProxy.cpp
+// Translated C++20 unit: src/translated/Properties/MultiSelectProxy.cpp
 #include "lift_compat.h"
 
 // [0x004EFC40] Properties::MultiSelectProxy::vfunc_1 (356 bytes)
@@ -60,7 +60,7 @@ void __thiscall fn_004EFC40(void* self, void* arg0, void* arg1) {
 
     uint8_t msg_buf[28]{};
     reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(
-        msg_buf, reinterpret_cast<const char*>(0x0094C0A8));
+        msg_buf, "Set Multi-Select Properties");
     ext_00666320(&arg0, lift_field<void*>(self, 0x0C), msg_buf);
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(msg_buf);
 

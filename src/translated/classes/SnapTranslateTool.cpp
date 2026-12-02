@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SnapTranslateTool.cpp
+// Translated C++20 unit: src/translated/classes/SnapTranslateTool.cpp
 #include "lift_compat.h"
 
 // [0x00544CE0]
@@ -60,7 +60,6 @@ namespace lift_00544C70 {
 // @field SnapTranslateTool +0x1c9 uint8_t field_0x1c9
 // Note: the function reads the object pointer at this-0x10 (not a declared field) and dispatches through its vtable.
 
-namespace lift_00544C70 {
 
 using VSlotVoidAB = void (*)(void* self, uint32_t a, uint32_t b);
 using VSlotBoolAOut = bool (*)(void* self, uint32_t a, float* out);
@@ -89,7 +88,6 @@ void __thiscall fn_00544C70(void* self, uint32_t a, uint32_t b) {
     }
 }
 
-} // namespace lift_00544C70
 } // namespace lift_00544C70
 
 // [0x00544D80] SnapTranslateTool::vfunc_26 (31 bytes)

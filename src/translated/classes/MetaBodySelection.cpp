@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/MetaBodySelection.cpp
+// Translated C++20 unit: src/translated/classes/MetaBodySelection.cpp
 #include "lift_compat.h"
 
 // [0x004EE010] MetaBodySelection::vfunc_1_off_18 (30 bytes)

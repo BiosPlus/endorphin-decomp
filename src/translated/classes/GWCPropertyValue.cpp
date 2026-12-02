@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/GWCPropertyValue.cpp
+// Translated C++20 unit: src/translated/classes/GWCPropertyValue.cpp
 #include "lift_compat.h"
 
 // [0x006AD980]
@@ -170,7 +170,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         void** vtbl = *reinterpret_cast<void***>(entry);
         auto to_str = reinterpret_cast<EntryToStringFn>(vtbl[2]);
         void* ret = to_str(entry, &tmp_entry_cstr);
-        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(ret));
+        format_fn(&tmp_cstr, "%s", *reinterpret_cast<const char**>(ret));
         dtor(&tmp_entry_cstr);
         ctor_copy(out_cstr, &tmp_cstr);
         dtor(&tmp_cstr);
@@ -181,14 +181,14 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         ctor_default(&tmp_cstr);
         uint32_t val = *reinterpret_cast<uint32_t*>(val_ptr);
         if (ext_0049AA40(self) == 0) {
-            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x00929F48), val);
+            format_fn(&tmp_cstr, "%d", val);
         } else {
             uint32_t tmp_entry_cstr = 0;
             void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, static_cast<int32_t>(val))));
             void** vtbl = *reinterpret_cast<void***>(entry);
             auto to_str = reinterpret_cast<EntryToStringFn>(vtbl[2]);
             void* ret = to_str(entry, &tmp_entry_cstr);
-            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(ret));
+            format_fn(&tmp_cstr, "%s", *reinterpret_cast<const char**>(ret));
             dtor(&tmp_entry_cstr);
         }
         ctor_copy(out_cstr, &tmp_cstr);
@@ -200,14 +200,14 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         ctor_default(&tmp_cstr);
         uint32_t val = *reinterpret_cast<uint32_t*>(val_ptr);
         if (ext_0049AA40(self) == 0) {
-            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009720E8), val);
+            format_fn(&tmp_cstr, "%u", val);
         } else {
             uint32_t tmp_entry_cstr = 0;
             void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, static_cast<int32_t>(val))));
             void** vtbl = *reinterpret_cast<void***>(entry);
             auto to_str = reinterpret_cast<EntryToStringFn>(vtbl[2]);
             void* ret = to_str(entry, &tmp_entry_cstr);
-            format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(ret));
+            format_fn(&tmp_cstr, "%s", *reinterpret_cast<const char**>(ret));
             dtor(&tmp_entry_cstr);
         }
         ctor_copy(out_cstr, &tmp_cstr);
@@ -218,7 +218,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         uint32_t tmp_cstr = 0;
         ctor_default(&tmp_cstr);
         double val = *reinterpret_cast<double*>(val_ptr);
-        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x0093C670), val);
+        format_fn(&tmp_cstr, "%lf", val);
         ctor_copy(out_cstr, &tmp_cstr);
         dtor(&tmp_cstr);
         return out_cstr;
@@ -227,7 +227,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         uint32_t tmp_cstr = 0;
         ctor_default(&tmp_cstr);
         double val = static_cast<double>(*reinterpret_cast<float*>(val_ptr));
-        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910E0), val);
+        format_fn(&tmp_cstr, "%f", val);
         ctor_copy(out_cstr, &tmp_cstr);
         dtor(&tmp_cstr);
         return out_cstr;
@@ -236,7 +236,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         uint32_t tmp_cstr = 0;
         ctor_default(&tmp_cstr);
         int32_t val = static_cast<int32_t>(*reinterpret_cast<int16_t*>(val_ptr));
-        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910DC), val);
+        format_fn(&tmp_cstr, "%hd", val);
         ctor_copy(out_cstr, &tmp_cstr);
         dtor(&tmp_cstr);
         return out_cstr;
@@ -245,7 +245,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         uint32_t tmp_cstr = 0;
         ctor_default(&tmp_cstr);
         uint32_t val = static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(val_ptr));
-        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910D8), val);
+        format_fn(&tmp_cstr, "%hu", val);
         ctor_copy(out_cstr, &tmp_cstr);
         dtor(&tmp_cstr);
         return out_cstr;
@@ -254,7 +254,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         uint32_t tmp_cstr = 0;
         ctor_default(&tmp_cstr);
         uint32_t val = static_cast<uint32_t>(*reinterpret_cast<uint8_t*>(val_ptr));
-        format_fn(&tmp_cstr, reinterpret_cast<const char*>(0x009910D4), val);
+        format_fn(&tmp_cstr, "%c", val);
         ctor_copy(out_cstr, &tmp_cstr);
         dtor(&tmp_cstr);
         return out_cstr;
@@ -287,7 +287,7 @@ void* __thiscall fn_006AE360(void* self, void* out_cstr) {
         break;
     }
 
-    ctor_cstr(out_cstr, reinterpret_cast<const char*>(0x00928B5D));
+    ctor_cstr(out_cstr, "");
     return out_cstr;
 }
 } // namespace lift_006AE360
@@ -374,7 +374,7 @@ void __thiscall fn_006ADE80(
         uint32_t tmp_str[4] = {};
         typedef void* (__thiscall *get_str_t)(void*, uint32_t*);
         void* s_holder = reinterpret_cast<get_str_t>(entry_vt[2])(entry, tmp_str);
-        cstr_format(&arg1, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(s_holder));
+        cstr_format(&arg1, "%s", *reinterpret_cast<const char**>(s_holder));
         cstr_dtor(tmp_str);
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
         cstr_dtor(&arg1);
@@ -383,14 +383,14 @@ void __thiscall fn_006ADE80(
     case 4: {
         cstr_ctor_def(&arg1);
         if (ext_0049AA40(self) == 0) {
-            cstr_format(&arg1, reinterpret_cast<const char*>(0x00929F48), *static_cast<int32_t*>(val_ptr));
+            cstr_format(&arg1, "%d", *static_cast<int32_t*>(val_ptr));
         } else {
             void* entry = reinterpret_cast<void*>(ext_006ADE30(self, *static_cast<int32_t*>(val_ptr)));
             void** entry_vt = *reinterpret_cast<void***>(entry);
             uint32_t tmp_str[4] = {};
             typedef void* (__thiscall *get_str_t)(void*, uint32_t*);
             void* s_holder = reinterpret_cast<get_str_t>(entry_vt[2])(entry, tmp_str);
-            cstr_format(&arg1, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(s_holder));
+            cstr_format(&arg1, "%s", *reinterpret_cast<const char**>(s_holder));
             cstr_dtor(tmp_str);
         }
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
@@ -400,14 +400,14 @@ void __thiscall fn_006ADE80(
     case 5: {
         cstr_ctor_def(&arg1);
         if (ext_0049AA40(self) == 0) {
-            cstr_format(&arg1, reinterpret_cast<const char*>(0x009720E8), *static_cast<uint32_t*>(val_ptr));
+            cstr_format(&arg1, "%u", *static_cast<uint32_t*>(val_ptr));
         } else {
             void* entry = reinterpret_cast<void*>(ext_006ADE30(self, *static_cast<int32_t*>(val_ptr)));
             void** entry_vt = *reinterpret_cast<void***>(entry);
             uint32_t tmp_str[4] = {};
             typedef void* (__thiscall *get_str_t)(void*, uint32_t*);
             void* s_holder = reinterpret_cast<get_str_t>(entry_vt[2])(entry, tmp_str);
-            cstr_format(&arg1, reinterpret_cast<const char*>(0x009548E8), *reinterpret_cast<const char**>(s_holder));
+            cstr_format(&arg1, "%s", *reinterpret_cast<const char**>(s_holder));
             cstr_dtor(tmp_str);
         }
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
@@ -416,35 +416,35 @@ void __thiscall fn_006ADE80(
     }
     case 6: {
         cstr_ctor_def(&arg1);
-        cstr_format(&arg1, reinterpret_cast<const char*>(0x0093C670), *static_cast<double*>(val_ptr));
+        cstr_format(&arg1, "%lf", *static_cast<double*>(val_ptr));
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
         cstr_dtor(&arg1);
         break;
     }
     case 7: {
         cstr_ctor_def(&arg1);
-        cstr_format(&arg1, reinterpret_cast<const char*>(0x009910E0), static_cast<double>(*static_cast<float*>(val_ptr)));
+        cstr_format(&arg1, "%f", static_cast<double>(*static_cast<float*>(val_ptr)));
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
         cstr_dtor(&arg1);
         break;
     }
     case 8: {
         cstr_ctor_def(&arg1);
-        cstr_format(&arg1, reinterpret_cast<const char*>(0x009910DC), static_cast<int32_t>(*static_cast<int16_t*>(val_ptr)));
+        cstr_format(&arg1, "%hd", static_cast<int32_t>(*static_cast<int16_t*>(val_ptr)));
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
         cstr_dtor(&arg1);
         break;
     }
     case 9: {
         cstr_ctor_def(&arg1);
-        cstr_format(&arg1, reinterpret_cast<const char*>(0x009910D8), static_cast<uint32_t>(*static_cast<uint16_t*>(val_ptr)));
+        cstr_format(&arg1, "%hu", static_cast<uint32_t>(*static_cast<uint16_t*>(val_ptr)));
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
         cstr_dtor(&arg1);
         break;
     }
     case 10: {
         cstr_ctor_def(&arg1);
-        cstr_format(&arg1, reinterpret_cast<const char*>(0x009910D4), static_cast<uint32_t>(*static_cast<uint8_t*>(val_ptr)));
+        cstr_format(&arg1, "%c", static_cast<uint32_t>(*static_cast<uint8_t*>(val_ptr)));
         ext_004142A0(target, &arg1, arg3_ptr, 0x8024);
         cstr_dtor(&arg1);
         break;

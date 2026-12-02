@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/CColorCheck.cpp
+// Translated C++20 unit: src/translated/classes/CColorCheck.cpp
 #include "lift_compat.h"
 
 // [0x0040FDA0] CColorCheck::vfunc_22 (22 bytes)

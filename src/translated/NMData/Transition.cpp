@@ -1,15 +1,12 @@
-// Lifted C++ translation unit: lifted/NMData/Transition.cpp
+// Translated C++20 unit: src/translated/NMData/Transition.cpp
 #include "lift_compat.h"
-// Tail-call target (original: jmp 0x4871D0 with ecx = this).
-extern "C" uint32_t ext_004871D0(void* ecx);
+#include <cstdlib>
 #include <new>
 #include <string>
-// Global holding a const char* (original: mov eax, [0xA9F354]).
-extern "C" int mem_00A9F354;
 
-#include <string>
-// Global holding a const char* (original: mov eax, [0xA9F354]).
-extern "C" int mem_00A9F354;
+// Tail-call target (original: jmp 0x4871D0 with ecx = this).
+extern "C" uint32_t ext_004871D0(void* ecx);
+
 // @summary Forwards to ext_004871D0 when +0xB0 is null; otherwise calls vtable slot 1 of the object at +0xB0+0x10 and returns its result.
 // @field NMData::Transition +0xB0 void* field_0xB0
 uint32_t fn_00496FE0(void* self) {
@@ -32,11 +29,6 @@ extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType,
 // Type descriptors referenced by address (original: push 0xA303F4 / push 0xA30418).
 extern "C" int mem_00A303F4;
 extern "C" int mem_00A30418;
-void* fn_00499AF0(void* out) {
-    const char* text = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F354)));
-    new (out) std::string(text);
-    return out;
-}
 // Callee sub_0049ED40: thiscall (ecx = object), one stack argument, callee-cleans (ret 4).
 extern "C" uint32_t ext_0049ED40(void* ecx, void* arg);
 
@@ -72,7 +64,6 @@ uint32_t fn_004972E0(void* self, void* arg1, void* arg2) {
     using VFn = uint32_t (*)(void* obj, void* a, void* b);
     return reinterpret_cast<VFn>(vtbl[11])(target, arg1, self);
 }
-#include <cstdlib>
 
 // [0x00497090] NMData::Transition::vfunc_37 (13 bytes)
 // @name NMData::Transition::vfunc_37

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/UtilityGraphics/StippledLine.cpp
+// Translated C++20 unit: src/translated/UtilityGraphics/StippledLine.cpp
 #include "lift_compat.h"
 
 // [0x00538E90]

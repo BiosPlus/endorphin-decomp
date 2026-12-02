@@ -1,25 +1,15 @@
-// Lifted C++ translation unit: lifted/NMData/FluidObjectData.cpp
+// Translated C++20 unit: src/translated/NMData/FluidObjectData.cpp
 #include "lift_compat.h"
+#include <cstdint>
+#include <cstring>
 #include <new>
 #include <string>
-// Static std::string object at VA 0x00B44944 (copied into the sret buffer).
-extern "C" const std::string mem_00B44944;
+
 // Base-class implementation NMData::CollisionModelDataBase::vfunc_15 at 0x005C3010.
 extern "C" void __thiscall ext_005C3010(void* self, void* a, void* b);
-
-extern "C" void __thiscall ext_005C3010(void* self, void* a, void* b);
-// @name NMData::FluidObjectData::vfunc_62
-// @class NMData::FluidObjectData
-// @summary Copy-constructs a std::string from the static string at 0x00B44944 into the caller's sret buffer and returns that buffer.
-void* __thiscall fn_005C3270(void* self, void* out) {
-    (void)self;
-    new (out) std::string(mem_00B44944);
-    return out;
-}
 extern "C" void* ext_006A5C62(size_t size);
 extern "C" void* ext_005CC5C0(void* self, void* owner);
 
-extern "C" void* ext_005CC5C0(void* self, void* owner);
 // @name NMData::FluidObjectData::vfunc_15
 // @class NMData::FluidObjectData
 // @summary Forwards (a, b) to the CollisionModelDataBase::vfunc_15 implementation on this object and returns a.
@@ -27,10 +17,7 @@ void* __thiscall fn_005C32B0(void* self, void* a, void* b) {
     ext_005C3010(self, a, b);
     return a;
 }
-#include <cstring>
-#include <cstdint>
 
-#include <cstdint>
 // @name NMData::FluidObjectData::vfunc_17_off_C
 // @class NMData::FluidObjectData
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
@@ -50,7 +37,6 @@ void* fn_005CC650(void* self) {
 // @field NMData::FluidObjectData +0x17c std::string field_0x17c
 // @field NMData::FluidObjectData +0x198 u32 field_0x198
 
-#include "lift_compat.h"
 
 extern "C" void __thiscall ext_005C3660(void* self);
 
@@ -100,14 +86,10 @@ namespace lift_005C32E0 {
 // @class NMData::FluidObjectData
 // @summary Auto-lifted identical-shape clone of 0x005C31D0 (NMData::CollisionModelData::vfunc_13_off_C).
 // @field NMData::FluidObjectData +0x14 std::string field_0x14
-namespace lift_005C31D0 {
 extern void ext_005BF510();
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
-// @name NMData::CollisionModelData::vfunc_13_off_C
-// @class NMData::CollisionModelData
-// @summary Fetches a string from the primary object's virtual slot 0xF8, copies it into this+8, then forwards the primary object to ext_005BF400 on the non-null argument.
 // @field NMData::CollisionModelData +0x14 std::string field_0x14
 
 namespace {
@@ -153,7 +135,6 @@ bool __thiscall fn_005C32E0(void* self, void* arg) {
 
     return true;
 }
-} // namespace lift_005C31D0
 } // namespace lift_005C32E0
 
 // [0x005CCF60] NMData::FluidObjectData::vfunc_12_off_C (306 bytes)
@@ -164,7 +145,6 @@ namespace lift_005CCF60 {
 // @field NMData::FluidObjectData +0x74 uint32_t field_0x74
 // @field NMData::FluidObjectData +0x78 uint32_t field_0x78
 // @field NMData::FluidObjectData +0x158 void* field_0x158
-namespace lift_005CCE20 {
 // Callees (declared with prototypes so they can be called from C++).
 extern void ext_0041A920(void* vec, const void* elem);       // container push helper (sub_0041A920)
 extern void ext_00481BD0(void* self, uint32_t value);        // ZeroMatchingDwordRange (fn_00481BD0 in leaf)
@@ -173,9 +153,6 @@ extern void ext_006A5C5C(uint32_t code);                     // thunk_MFC80_ord_
 // Import slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called on failed range checks).
 extern void (*mem_00925134)(void);
 
-// @name NMData::CollisionModelData::vfunc_12_off_C
-// @class NMData::CollisionModelData
-// @summary Queries an optional sub-object for a flag, zeroes matching dwords in a local-relative range, rebuilds a temp vector from this+0x74..0x78, notifies an interface, and forwards a non-null error code to thunk_MFC80_ord_764. Returns true on success.
 // @field NMData::CollisionModelData +0x74 uint32_t field_0x74
 // @field NMData::CollisionModelData +0x78 uint32_t field_0x78
 // @field NMData::CollisionModelData +0x158 void* field_0x158
@@ -245,7 +222,6 @@ bool fn_005CCF60(void* self, void* arg1, uint32_t value) {
     }
     return true;
 }
-} // namespace lift_005CCE20
 } // namespace lift_005CCF60
 
 // [0x005CC6C0] NMData::FluidObjectData::vfunc_16_off_C (134 bytes)

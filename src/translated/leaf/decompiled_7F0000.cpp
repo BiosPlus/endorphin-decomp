@@ -1,14 +1,16 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_7F0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_7F0000.cpp
 #include "lift_compat.h"
-#include <cstdint>
-#include <cstring>
+#include <bit>
+#include <cmath>
 #include <cpuid.h>
 #include <cstddef>
-#include <cmath>
+#include <cstdint>
 #include <cstdlib>
+#include <cstring>
+#include <utility>
 #include <vector>
+#include <xmmintrin.h>
 
-#include <vector>
 namespace lift_007F0B60 {
 // @name Unknown::appendZeroedEntry
 // @class Unknown
@@ -34,9 +36,6 @@ void fn_007F0B60(void* self) {
     hdr[1] = count + 1u;
 }
 } // namespace lift_007F0B60
-#include <xmmintrin.h>
-#include <bit>
-#include <utility>
 
 // [0x007F1480] sub_007F1480 (36 bytes)
 namespace lift_007F1480 {

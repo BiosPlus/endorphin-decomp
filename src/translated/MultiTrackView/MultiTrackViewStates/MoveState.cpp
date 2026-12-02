@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/MultiTrackView/MultiTrackViewStates/MoveState.cpp
+// Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/MoveState.cpp
 #include "lift_compat.h"
+
 // Win32 imports (USER32). Declared with the original stdcall ABI.
 extern "C" int __stdcall GetCursorPos(void* lpPoint);
 extern "C" int __stdcall SetCursorPos(int32_t x, int32_t y);

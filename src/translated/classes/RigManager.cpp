@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/RigManager.cpp
+// Translated C++20 unit: src/translated/classes/RigManager.cpp
 #include "lift_compat.h"
 
 // [0x004966A0]

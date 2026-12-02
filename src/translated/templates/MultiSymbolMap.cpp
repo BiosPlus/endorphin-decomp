@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/templates/MultiSymbolMap.cpp
+// Translated C++20 unit: src/translated/templates/MultiSymbolMap.cpp
 #include "lift_compat.h"
 
 // [0x005A55B0] MultiSymbolMap<PointainerMap<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, NMData::RelationshipData>>::vfunc_6 (216 bytes)

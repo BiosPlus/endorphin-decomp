@@ -1,11 +1,11 @@
-// Lifted C++ translation unit: lifted/leaf/tiny_500000.cpp
+// Translated C++20 unit: src/translated/leaf/tiny_500000.cpp
 #include "lift_compat.h"
-extern "C" int mem_00950A74;
+#include <cstdint>
 #include <cstring>
-#include <cstdint>
 
-#include <cstdint>
-// @name sub_0050F990
+extern "C" int mem_00950A74;
+
+// @name SelectionMethod::initVtable
 // @summary Stores address of mem_00950A74 into field at offset +0x0.
 extern "C" void __fastcall fn_0050F990(void* self) {
     lift_field<void*>(self, 0x0) = &mem_00950A74;
@@ -100,11 +100,8 @@ extern void __thiscall fn_0050E350(void* self, uint32_t value) {
 namespace lift_0050AD20 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_0050AB00(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050AD20(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x34);
@@ -112,18 +109,14 @@ void fn_0050AD20(void* self) {
         ext_0050AB00(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_0050AD20
 
 // [0x0050F180] sub_0050F180 (13 bytes)
 namespace lift_0050F180 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-namespace lift_005B72E0 {
 extern void ext_0050F100(void* self);
 
-// @name ForwardToSubobject158
-// @summary Loads the DWORD at +0x158; if non-zero, tail-forwards to ext_005CE9B0 with it as self.
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050F180(void* self) {
     DWORD sub = *reinterpret_cast<DWORD*>(static_cast<unsigned char*>(self) + 0x74);
@@ -131,7 +124,6 @@ void fn_0050F180(void* self) {
         ext_0050F100(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
     }
 }
-} // namespace lift_005B72E0
 } // namespace lift_0050F180
 
 // [0x0050FA00] sub_0050FA00 (20 bytes)
@@ -189,9 +181,6 @@ void __stdcall fn_00508C10(DWORD arg) {
 namespace lift_005014B0 {
 // @name FindPredecessorOfFlagged
 // @summary Auto-lifted identical-shape clone of 0x00401AF0 (FindPredecessorOfFlagged).
-namespace lift_00401AF0 {
-// @name FindPredecessorOfFlagged
-// @summary Walks the first-word link chain from arg and returns the node just before the first node whose byte at +0x15 is nonzero (returns arg if arg->next is already flagged).
 // @field Node +0x00 void* field_0x00
 // @field Node +0x15 uint8_t field_0x15
 void* fn_005014B0(void* arg) {
@@ -203,7 +192,6 @@ void* fn_005014B0(void* arg) {
     }
     return prev;
 }
-} // namespace lift_00401AF0
 } // namespace lift_005014B0
 
 // [0x00503AD0] sub_00503AD0 (29 bytes)
@@ -226,9 +214,6 @@ void fn_00503AD0(double* first, double* last, const double* value) {
 namespace lift_00504A80 {
 // @name ElementCountFromRange
 // @summary Auto-lifted identical-shape clone of 0x00404D50 (ElementCountFromRange).
-namespace lift_00404D50 {
-// @name ElementCountFromRange
-// @summary Returns 0 if field +0x04 is null; otherwise (field +0x08 - field +0x04) / 88 (signed, truncating).
 // @field Unknown +0x04 int32_t field_0x04
 // @field Unknown +0x08 int32_t field_0x08
 int32_t fn_00504A80(void* self) {
@@ -248,7 +233,6 @@ int32_t fn_00504A80(void* self) {
     const int32_t sign = static_cast<int32_t>(static_cast<uint32_t>(shifted) >> 31);
     return shifted + sign;
 }
-} // namespace lift_00404D50
 } // namespace lift_00504A80
 
 // [0x00504990] sub_00504990 (31 bytes)

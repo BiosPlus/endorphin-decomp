@@ -1,10 +1,14 @@
-// Lifted C++ translation unit: lifted/leaf/decompiled_7B0000.cpp
+// Translated C++20 unit: src/translated/leaf/decompiled_7B0000.cpp
 #include "lift_compat.h"
-#include <cstdint>
+#include <algorithm>
+#include <bit>
+#include <cmath>
 #include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 
-#include <cstring>
 namespace lift_007B7084 {
 // @name SwitchCaseIndexTable_007B7084
 // @summary 12-byte byte-index table indexed by (eax) and used by a jump table dispatch at 0x007B6xxx (mov cl, [eax+0x7B7084]; jmp [ecx*4+0x7B7074]); this is data, not code.
@@ -13,11 +17,6 @@ extern const uint8_t mem_007B7084[12] = {
     0x01, 0x03, 0x02, 0x03, 0x01, 0x03,
 };
 } // namespace lift_007B7084
-#include <cstdlib>
-#include <bit>
-#include <cstdio>
-#include <cmath>
-#include <algorithm>
 
 // [0x007B5224] sub_007B5224 (16 bytes)
 namespace lift_007B5224 {
@@ -1264,12 +1263,9 @@ void __cdecl sub_007BF930(void* a1, int16_t* buf, int32_t byteCount) {
 namespace lift_007BBB40 {
 // @name ForEachRow
 // @summary Auto-lifted identical-shape clone of 0x007BBB90 (Unknown::ForEachRow).
-namespace lift_007BBB90 {
 // Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
 extern uint32_t ext_00798840(const void* self);
 
-// @name ForEachRow
-// @summary Walks a byte span in row-sized steps, invoking the callback at +0x1a0 per row; returns 1 if the span was fully consumed.
 // @field Unknown +0x1a0 RowFn callback
 uint32_t fn_007BBB40(void* self, uint32_t cursor, uint32_t remaining, uint32_t arg4) {
     using RowFn = uint32_t (*)(void* self, uint32_t cursor, uint32_t rowBytes, uint32_t arg4);
@@ -1290,7 +1286,6 @@ uint32_t fn_007BBB40(void* self, uint32_t cursor, uint32_t remaining, uint32_t a
     }
     return remaining == 0 ? 1u : 0u;
 }
-} // namespace lift_007BBB90
 } // namespace lift_007BBB40
 
 // [0x007B6094] sub_007B6094 (19 bytes)
@@ -2540,7 +2535,6 @@ void fn_007B7AF0(char** out, uint32_t n) {
 namespace lift_007B7BA0 {
 // @name fillAndDupString
 // @summary Auto-lifted identical-shape clone of 0x007B7AF0 (fillAndDupString).
-namespace lift_007B7AF0 {
 // Known callee 0x007B7A90: FillFlagBytesUntilZero (Fills buf[0..n] with ext_007B7750() results until a zero byte is produced (or n bytes are written); buf[0] is cleared first. If all n bytes are nonzero and mem_00B61218/mem_00B61219 gating allows, calls fn_007AA510(13).)
 extern void ext_007B7C50(uint8_t* buf, uint32_t n);
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
@@ -2551,8 +2545,6 @@ extern uint32_t mem_00925208;
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
-// @name fillAndDupString
-// @summary Allocates n+1 bytes, fills them via ext_007B7A90, then copies the NUL-terminated result into a fresh allocation stored at *out and frees the temporary buffer.
 void fn_007B7BA0(char** out, uint32_t n) {
     using MallocFn = void* (*)(size_t);
     using FreeFn = void (*)(void*);
@@ -2585,7 +2577,6 @@ void fn_007B7BA0(char** out, uint32_t n) {
     std::memcpy(dst, buf, size);
     free_fn(buf);
 }
-} // namespace lift_007B7AF0
 } // namespace lift_007B7BA0
 
 // [0x007BCFF0] sub_007BCFF0 (58 bytes)
@@ -2615,12 +2606,9 @@ void fn_007BCFF0(void* self, void* src, int32_t count) {
 namespace lift_007BD160 {
 // @name fillCallResults
 // @summary Auto-lifted identical-shape clone of 0x007BCFF0 (fillCallResults_007BCFF0).
-namespace lift_007BCFF0 {
 // Known callee 0x007BB700: sub_007BB700 (240B, cdecl, two stack arguments; returns a dword; semantics not yet identified).
 extern int32_t ext_007BB8E0(void* elem, int32_t value);
 
-// @name fillCallResults
-// @summary Cdecl loop: for i in [0,count), stores ext_007BB700(src + i*12, self->+0x04) into the dword array at self->+0x0C.
 // @field self +0x04 int32_t field_0x04
 // @field self +0x0C uint32_t field_0x0C
 void fn_007BD160(void* self, void* src, int32_t count) {
@@ -2635,7 +2623,6 @@ void fn_007BD160(void* self, void* src, int32_t count) {
         out[i] = ext_007BB8E0(in + static_cast<size_t>(i) * 12, value);
     }
 }
-} // namespace lift_007BCFF0
 } // namespace lift_007BD160
 
 // [0x007BC2D0]
@@ -2720,7 +2707,6 @@ void fn_007B25C0(uint32_t count, void** out, const void* recordsA, uint32_t flag
 namespace lift_007B2690 {
 // @name AllocRecordTable
 // @summary Auto-lifted identical-shape clone of 0x007B25C0 (AllocRecordTable_007B25C0).
-namespace lift_007B25C0 {
 // Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
 extern void ext_007B2C20(void** slot);
 // Known callee 0x007B2E50: sub_007B2E50 (159B), two stack args (a7, recsA).
@@ -2731,8 +2717,6 @@ extern void* ext_007B3380(void** out);
 // Portable port calls std::malloc; the slot is only referenced for traceability.
 extern int mem_00925208;
 
-// @name AllocRecordTable
-// @summary Validates args, allocates an object via 0x007B3380, and clones two source arrays into fresh heap buffers (28*count and 12*count bytes), then runs 0x007B2E50 on the second source.
 // @field Object +0x00 uint16_t flag16
 // @field Object +0x04 uint32_t field_0x04
 // @field Object +0x08 uint32_t field_0x08
@@ -2775,7 +2759,6 @@ void fn_007B2690(uint32_t count, void** out, const void* recordsA, uint32_t flag
 
     ext_007B2E50(a7, recordsA);
 }
-} // namespace lift_007B25C0
 } // namespace lift_007B2690
 
 // [0x007B2E50] sub_007B2E50 (159 bytes)
@@ -7978,7 +7961,6 @@ namespace lift_007BEA30 {
 // @field LzwEntry +0x06 BYTE suffix
 // @field LzwEntry +0x07 BYTE first
 
-namespace lift_007BEA30 {
 
 // Known callee 0x007AF620: ForwardToCallbackWithArgPtr (If the global callback pointer is set, call it cdecl with (a1, a2, &a3) and return.)
 extern void ext_007AF620();
@@ -8228,7 +8210,6 @@ L_end:
 }
 
 } // namespace lift_007BEA30
-} // namespace lift_007BEA30
 
 // [0x007BEE40] sub_007BEE40 (902 bytes)
 namespace lift_007BEE40 {
@@ -8464,7 +8445,6 @@ namespace lift_007BE660 {
 // @field LzwEntry +0x06 BYTE suffix
 // @field LzwEntry +0x07 BYTE first
 
-namespace lift_007BE660 {
 
 extern void ext_007AF620(uint32_t a1, void* a2, uint32_t a3);
 extern void ext_007BEA10(void* self);
@@ -8664,7 +8644,6 @@ int fn_007BE660(void* self, uint8_t* dst, int32_t count) {
     return 0;
 }
 
-} // namespace lift_007BE660
 } // namespace lift_007BE660
 
 // [0x007B0A40]
@@ -10712,7 +10691,6 @@ void __cdecl fn_007B70E8(void* chunk) {
 
 // [0x007B2CD0]
 namespace lift_007B2CD0 {
-namespace lift_007B2CD0 {
 extern uint32_t mem_009251D8;
 extern void __cdecl ext_007B7130(void* chunk);
 
@@ -10741,7 +10719,6 @@ void __cdecl fn_007B2CD0(void** chunkPtr) {
     crt_free(*chunkPtr);
     *chunkPtr = nullptr;
 }
-} // namespace lift_007B2CD0
 } // namespace lift_007B2CD0
 
 // [0x007B24C0]

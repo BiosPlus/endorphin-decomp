@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/ExprParser/ExpressionContainerType.cpp
+// Translated C++20 unit: src/translated/ExprParser/ExpressionContainerType.cpp
 #include "lift_compat.h"
+
 extern "C" void* ext_006999B0(void* arg);
 // Helper sub_006999B0 (60 bytes): takes one stack argument, returns an object pointer in eax.
 // Callee-cleans its single argument (stdcall-style), inferred from the caller not adjusting esp.
@@ -9,7 +10,6 @@ extern "C" void* __stdcall ext_006999B0(void* arg);
 extern "C" void* __stdcall ext_006999B0(void* arg);
 // @class ExprParser::ExpressionContainerType
 // @summary Gets object via vfunc_24, dynamic_casts it, and invokes vfunc_1 if non-null
-#include "lift_compat.h"
 
 extern "C" void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
 
@@ -37,7 +37,6 @@ extern "C" void* ext_006999B0(void* self);
 // @name ExprParser::ExpressionContainerType::vfunc_32
 // @class ExprParser::ExpressionContainerType
 // @summary Gets object via vfunc_24, dynamic_casts it, and invokes vfunc_3 if non-null
-#include "lift_compat.h"
 
 extern "C" void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference);
 

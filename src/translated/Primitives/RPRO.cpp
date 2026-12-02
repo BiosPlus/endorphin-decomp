@@ -1,5 +1,6 @@
-// Lifted C++ translation unit: lifted/Primitives/RPRO.cpp
+// Translated C++20 unit: src/translated/Primitives/RPRO.cpp
 #include "lift_compat.h"
+
 extern "C" void ext_glPushAttrib(GLbitfield mask);
 extern "C" void ext_glLineWidth(GLfloat width);
 extern "C" void ext_glPushMatrix(void);

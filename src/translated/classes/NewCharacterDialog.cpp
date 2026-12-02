@@ -1,9 +1,8 @@
-// Lifted C++ translation unit: lifted/classes/NewCharacterDialog.cpp
+// Translated C++20 unit: src/translated/classes/NewCharacterDialog.cpp
 #include "lift_compat.h"
 #include <cstdint>
 #include <string>
 
-#include <string>
 namespace lift_0040B780 {
 extern void ext_0040A940(void* self);
 extern void ext_0040F230(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);

@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/NullRenderer.cpp
+// Translated C++20 unit: src/translated/classes/NullRenderer.cpp
 #include "lift_compat.h"
 
 // [0x0053F570] NullRenderer::vfunc_118 (90 bytes)

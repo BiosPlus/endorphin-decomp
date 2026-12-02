@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/SelectionMethodSteadyStateGrid.cpp
+// Translated C++20 unit: src/translated/classes/SelectionMethodSteadyStateGrid.cpp
 #include "lift_compat.h"
 #include <cmath>
 #include <cstdint>
@@ -82,15 +82,15 @@ void __thiscall fn_005196C0(void* self) {
     ostream_int_fn op_int = reinterpret_cast<ostream_int_fn>(mem_00924E5C);
     ostream_endl_fn op_endl = reinterpret_cast<ostream_endl_fn>(mem_00924E98);
 
-    void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x009520F0));
+    void* os = ext_00435D00(mem_00924FA0, "Initialized GA to have ");
     os = op_int(os, *reinterpret_cast<int32_t*>(obj + 0x40));
-    os = ext_00435D00(os, reinterpret_cast<const char*>(0x00952108));
+    os = ext_00435D00(os, " Islands with ");
     os = op_int(os, *reinterpret_cast<int32_t*>(obj + 0x48));
-    os = ext_00435D00(os, reinterpret_cast<const char*>(0x00952118));
+    os = ext_00435D00(os, " individuals each (");
     os = op_int(os, *reinterpret_cast<int32_t*>(obj + 0x44));
-    os = ext_00435D00(os, reinterpret_cast<const char*>(0x0092AB74));
+    os = ext_00435D00(os, "*");
     os = op_int(os, *reinterpret_cast<int32_t*>(obj + 0x44));
-    os = ext_00435D00(os, reinterpret_cast<const char*>(0x0093BF0C));
+    os = ext_00435D00(os, ")");
     op_endl(os, mem_00924E90);
 }
 } // namespace lift_005196C0
@@ -133,7 +133,7 @@ void __thiscall fn_00519AE0(void* self, uint32_t arg0, uint32_t arg1) {
     void* rng = ext_006955D0(self);
 
     for (int32_t i = 0; i < lift_field<int32_t>(self, 0x40); ++i) {
-        void* os = ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x00952140));
+        void* os = ext_00435D00(cout_ptr, "Starting island ");
         os = op_int(os, 0);
         op_manip(os, endl_ptr);
 
@@ -172,7 +172,7 @@ void __thiscall fn_00519AE0(void* self, uint32_t arg0, uint32_t arg1) {
         return;
     }
 
-    void* os = ext_00435D00(cout_ptr, reinterpret_cast<const char*>(0x0095212C));
+    void* os = ext_00435D00(cout_ptr, "Migrating islands");
     op_manip(os, endl_ptr);
     ext_00519820(self);
 }

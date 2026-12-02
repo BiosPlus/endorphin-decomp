@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/classes/EffectorGroup.cpp
+// Translated C++20 unit: src/translated/classes/EffectorGroup.cpp
 #include "lift_compat.h"
 
 // [0x005F40C0]
@@ -47,10 +47,6 @@ namespace lift_005F41B0 {
 // @class EffectorGroup
 // @summary Auto-lifted identical-shape clone of 0x005F40C0 (EffectorGroup::vfunc_22).
 // @field EffectorGroup +0x2C std::vector<void*> field_0x2c
-namespace lift_005F40C0 {
-// @name EffectorGroup::vfunc_22
-// @class EffectorGroup
-// @summary Forwards vfunc_22(float) to each child effector in the group, optionally filtered by global set mem_00B46790
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
@@ -84,7 +80,6 @@ void __thiscall fn_005F41B0(void* self, float arg) {
         }
     }
 }
-} // namespace lift_005F40C0
 } // namespace lift_005F41B0
 
 // [0x005F42A0] EffectorGroup::vfunc_24 (236 bytes)
@@ -93,10 +88,6 @@ namespace lift_005F42A0 {
 // @class EffectorGroup
 // @summary Auto-lifted identical-shape clone of 0x005F40C0 (EffectorGroup::vfunc_22).
 // @field EffectorGroup +0x2C std::vector<void*> field_0x2c
-namespace lift_005F40C0 {
-// @name EffectorGroup::vfunc_22
-// @class EffectorGroup
-// @summary Forwards vfunc_22(float) to each child effector in the group, optionally filtered by global set mem_00B46790
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
@@ -130,7 +121,6 @@ void __thiscall fn_005F42A0(void* self, float arg) {
         }
     }
 }
-} // namespace lift_005F40C0
 } // namespace lift_005F42A0
 
 // [0x005F4390] EffectorGroup::vfunc_21 (236 bytes)
@@ -139,10 +129,6 @@ namespace lift_005F4390 {
 // @class EffectorGroup
 // @summary Auto-lifted identical-shape clone of 0x005F40C0 (EffectorGroup::vfunc_22).
 // @field EffectorGroup +0x2C std::vector<void*> field_0x2c
-namespace lift_005F40C0 {
-// @name EffectorGroup::vfunc_22
-// @class EffectorGroup
-// @summary Forwards vfunc_22(float) to each child effector in the group, optionally filtered by global set mem_00B46790
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
@@ -176,7 +162,6 @@ void __thiscall fn_005F4390(void* self, float arg) {
         }
     }
 }
-} // namespace lift_005F40C0
 } // namespace lift_005F4390
 
 // [0x005F3FD0] EffectorGroup::vfunc_15 (233 bytes)

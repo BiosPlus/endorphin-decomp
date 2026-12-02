@@ -1,4 +1,4 @@
-// Lifted C++ translation unit: lifted/Commands/SetTriggeredEventEnabledCommand.cpp
+// Translated C++20 unit: src/translated/Commands/SetTriggeredEventEnabledCommand.cpp
 #include "lift_compat.h"
 #include <sstream>
 
