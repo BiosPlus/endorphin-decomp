@@ -11943,3 +11943,66 @@ void __thiscall fn_0057C040(void* self, void* os) {
     }
 }
 } // namespace lift_0057C040
+
+// [0x0057D840]
+namespace lift_0057D840 {
+// @name Unknown::saveToFileChecked_0057D840
+// @class Unknown
+// @summary Validate the inner stream state, create parent directories, write header and records to the file, or throw on invalid state or open failure.
+// @field Unknown +0x00 void* inner
+
+void ext_00663DB0(const char* path);
+void ext_0057C040(void* self, void* os);
+void ext_0057CFC0(void* self, void* os);
+void* ext_00403560(void* self, const void* src);
+void ext_006A6DD2(void);
+
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00925008;
+extern uint32_t mem_009250DC;
+extern uint32_t mem_009250E0;
+extern uint32_t mem_00925004;
+extern uint32_t mem_00924FCC;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+void fn_0057D840(void* self, const std::string* filename) {
+    (void)mem_00924FF0;
+    (void)mem_00925008;
+    (void)mem_009250DC;
+    (void)mem_009250E0;
+    (void)mem_00925004;
+    (void)mem_00924FCC;
+    (void)mem_00924ECC;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+
+    void* inner = lift_field<void*>(self, 0x0);
+    if (lift_field<uint8_t>(inner, 0xF4) == 0) {
+        std::string msg(reinterpret_cast<const char*>(0x959C28));
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, &msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
+        ext_006A6DD2();
+        return;
+    }
+
+    ext_00663DB0(filename->c_str());
+
+    std::ofstream ofs(filename->c_str(), std::ios::out | std::ios::trunc);
+    if (!ofs) {
+        std::string msg = std::string(reinterpret_cast<const char*>(0x959C88)) + *filename +
+                          reinterpret_cast<const char*>(0x958ECC);
+        uint8_t exc[0x28]{};
+        ext_00403560(exc, &msg);
+        *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
+        ext_006A6DD2();
+        return;
+    }
+
+    ext_0057C040(self, &ofs);
+    ext_0057CFC0(self, &ofs);
+    ofs.close();
+}
+} // namespace lift_0057D840
