@@ -1199,9 +1199,7 @@ void __thiscall fn_004A1A40(void* self, void* node) {
 
     uint8_t err_str[32];
     mem_00924FE4(err_str, reinterpret_cast<const char*>(0x00940648u));
-    uint8_t exc[64];
-    ext_00403560(exc, err_str);
-    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D47A4u));
+    lift_exc::throw_cxx_exception(err_str, 0x009D47A4u, "NMData::State exception");
 }
 } // namespace lift_004A1A40
 

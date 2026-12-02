@@ -725,7 +725,7 @@ void* __stdcall fn_004D5560(void* arg1, void* arg2) {
         // Exception storage size is not recovered; 0x20 bytes is a placeholder for the stack slot at [esp+0x20].
         alignas(16) unsigned char exc[0x20] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return nullptr; // not reached: _CxxThrowException does not return
     }
 

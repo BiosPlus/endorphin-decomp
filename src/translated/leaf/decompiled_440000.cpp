@@ -7094,7 +7094,7 @@ void __thiscall fn_0044C540(void* self, void* /*iter_cont*/, uint32_t* where_ptr
             ext_0044C2A0(reinterpret_cast<const DWORD*>(where_ptr), reinterpret_cast<const DWORD*>(lift_field<uint32_t*>(self, 0x08)), reinterpret_cast<DWORD*>(ptr));
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+            lift_exc::throw_cxx_exception();
         }
 
         uint32_t* old_first = lift_field<uint32_t*>(self, 0x04);

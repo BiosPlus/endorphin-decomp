@@ -1312,7 +1312,7 @@ void __thiscall fn_005CFE10(void* self, uint32_t arg1) {
 // [0x005C35E0] sub_005C35E0 (87 bytes)
 namespace lift_005C35E0 {
 // Known callee 0x006A5C62: ext_006A5C62 (IAT thunk to MFC80!ord_762, allocator; cdecl, returns void* in eax)
-// Known callee 0x006A6DD2: ext_006A6DD2 (IAT thunk to MSVCR80!_CxxThrowException(void* obj, ThrowInfo* info))
+// Known callee 0x006A6DD2: lift_exc::throw_cxx_exception(IAT thunk to MSVCR80!_CxxThrowException(void* obj, ThrowInfo* info))
 
 // IAT slot 0x00925130 holds MSVCR80!std::exception::exception(const char* const&) (thiscall).
 // vtable 0x00928EC0 and ThrowInfo 0x009CDF94 are the MSVC exception type descriptors used by the throw.
@@ -1342,7 +1342,7 @@ void* fn_005C35E0(uint32_t count) {
         exc.doFree = 0;
         reinterpret_cast<lift_exc_ctor_t>(mem_00925130)(&exc, &count);
         exc.vptr = &mem_00928EC0;
-        ext_006A6DD2(&exc, &mem_009CDF94);
+        lift_exc::throw_cxx_exception(&exc, &mem_009CDF94);
         return nullptr; // not reached: _CxxThrowException does not return
     }
     return ext_006A5C62(count << 5);
@@ -2030,7 +2030,7 @@ bool fn_005CDE20(void* self, const std::string* value, const void* codeArg, unsi
     alignas(8) unsigned char exc[0x20] = {};
     lift_field<DWORD>(exc, 0) = code;
     ext_004142E0(exc + 4, ext_005C7D20());
-    ext_006A6DD2(exc, &mem_009D1278);
+    lift_exc::throw_cxx_exception(exc, &mem_009D1278);
     return false; // unreachable: _CxxThrowException does not return
 }
 } // namespace lift_005CDE20
@@ -3231,7 +3231,7 @@ void* fn_005CC7D0(void* arg) {
     mem_00924FE4(literal, "Incorrect source type for cloning ");
     mem_00924FD0(concat, literal, typeNameStr);
     ext_00403560(excObj, concat);
-    ext_006A6DD2(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
+    lift_exc::throw_cxx_exception(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
     return nullptr;
 }
 } // namespace lift_005CC7D0
@@ -3342,7 +3342,7 @@ void* fn_005CC920(void* arg) {
         // Exception object (asm frame slot at esp+0x60). Size not recovered; >= 0x28 covers the +0x0C string.
         alignas(8) unsigned char exc[0x28];
         ext_00403560(exc, message_ptr);
-        ext_006A6DD2(exc, &mem_009D47A4);
+        lift_exc::throw_cxx_exception(exc, &mem_009D47A4);
     }
 
     // Success path (asm 005CC965..005CC9A2): allocate and init from casted.
@@ -4691,7 +4691,7 @@ void fn_005CCBD0(void* self, const void* arg) {
     strCtor(msg, reinterpret_cast<const char*>(uintptr_t{0x00965A08}));
     alignas(8) uint8_t exc[0x30];
     ext_0041FF30(exc, msg, arg);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(uintptr_t{0x009D3748}));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(uintptr_t{0x009D3748}));
 }
 } // namespace lift_005CCBD0
 

@@ -1634,7 +1634,7 @@ void* fn_0056EE50(void* self, void* out, uint32_t left_flag, void* node, void* v
         (void)&mem_00928ECC;
         (void)&mem_00924FE0;
         (void)&mem_00928ED8;
-        ext_006A6DD2(nullptr, &mem_009CDF20);
+        lift_exc::throw_cxx_exception(nullptr, &mem_009CDF20);
     }
 
     void* head = getPtr(self, 0x04);
@@ -1977,7 +1977,7 @@ void* fn_0056F150(void* self, const std::string& key, const void* range) {
         int* init = (static_cast<void>(&key), ext_0056DBE0());
         uint8_t exc[0x10] = {};
         ext_004142E0(exc, static_cast<const void*>(init));
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     if (r.head == 0) {
@@ -3864,7 +3864,7 @@ bool __stdcall fn_00561290(const float* a, const float* b, uint8_t flag) {
     void* formatted = ext_00664840(reinterpret_cast<std::string*>(str_buf), *a);
     void* static_str = ext_0055E8E0();
     (static_cast<void>(formatted), ext_004142E0(exc_obj, static_str));
-    ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+    lift_exc::throw_cxx_exception(exc_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     return false;
 }
 } // namespace lift_00561290
@@ -6323,7 +6323,7 @@ void fn_00568460(void* self, const std::string* filename) {
         uint8_t exc[0x28]{};
         ext_00403560(exc, &msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -6334,7 +6334,7 @@ void fn_00568460(void* self, const std::string* filename) {
         uint8_t exc[0x28]{};
         ext_00403560(exc, &msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -6584,7 +6584,7 @@ void __thiscall fn_0056E1C0(void* self, void* obj, void* stream, uint32_t param)
         int* lit = ext_0056DBE0();
         uint8_t exc[0x40];
         ext_0041FF30(exc, lit, name);
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009D3748));
         return;
     }
 
@@ -8088,7 +8088,7 @@ bool fn_0056B3F0(void* self, const std::string* filename) {
         uint8_t exc[0x28]{};
         ext_00403560(exc, &msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x9570DCu;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return false;
     }
 

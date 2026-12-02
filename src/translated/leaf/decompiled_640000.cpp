@@ -1964,7 +1964,7 @@ extern void* fn_006455D0(uint32_t count) {
         using ExcCtor = void(__thiscall*)(void*, const char* const*);
         reinterpret_cast<ExcCtor>(mem_00925130)(exc, &msg);
         exc[0] = 0x00928EC0u;
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(0x009CDF94u));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(0x009CDF94u));
         return nullptr;
     }
     return ext_006A5C62(count * 0x18u);
@@ -2517,7 +2517,7 @@ void* fn_00640E40(uint32_t a0, uint32_t a1, uint32_t a2, const uint8_t* a3, uint
         lift_field<uint8_t>(rec, 0x2d) = 0;
     } catch (...) {
         ext_006A5C5C(rec);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
     return rec;
 }
@@ -2789,7 +2789,7 @@ bool fn_00647040(void* self, const void* name, const uint32_t* pval, bool flag) 
     ext_004276B0(frame + 0x0C, name);
     const void* msg = ext_00645B50();
     (static_cast<void>(frame + 0x0C), ext_004142E0(frame + 0x50, msg));
-    ext_006A6DD2(frame + 0x4C, &mem_009D1278);
+    lift_exc::throw_cxx_exception(frame + 0x4C, &mem_009D1278);
     return false;
 }
 } // namespace lift_00647040
@@ -2842,7 +2842,7 @@ void* fn_00646670(void* src) {
     StrConcatFn concat = reinterpret_cast<StrConcatFn>(*reinterpret_cast<void**>(&mem_00924FD0));
     void* joined = concat(joinedBuf, lhs, rhs);
     ext_00403560(excBuf, joined);
-    ext_006A6DD2(excBuf, reinterpret_cast<const void*>(&mem_009D47A4));
+    lift_exc::throw_cxx_exception(excBuf, reinterpret_cast<const void*>(&mem_009D47A4));
     return nullptr;   // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00646670
@@ -2900,7 +2900,7 @@ void* fn_00646A60(void* arg) {
 
     alignas(8) unsigned char exc[0x28];
     ext_00403560(exc, messageStr);
-    ext_006A6DD2(exc, &mem_009D47A4);
+    lift_exc::throw_cxx_exception(exc, &mem_009D47A4);
     return nullptr;  // _CxxThrowException does not return
 }
 } // namespace lift_00646A60
@@ -2943,7 +2943,7 @@ void* fn_00646E50(void* arg) {
         mem_00924FE4(lit, "Incorrect source type for cloning ");
         void* msgRef = mem_00924FD0(msg, lit, lhs);
         ext_00403560(exc, msgRef);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* obj = ext_006A5C62(static_cast<uint32_t>(0x7C));
@@ -3057,7 +3057,7 @@ void* fn_00646BB0(void* src) {
         void* lhs = str_ctor(lit, static_cast<const char*>(lift_addr(0x0092F9D4)));
         void* joined_ptr = str_plus(joined, lhs, rhs);
         ext_00403560(exc, joined_ptr);
-        ext_006A6DD2(exc, lift_addr(0x009D47A4));
+        lift_exc::throw_cxx_exception(exc, lift_addr(0x009D47A4));
     }
 
     void* obj = ext_006A5C62(static_cast<uint32_t>(kObjSize));
@@ -3304,7 +3304,7 @@ void* fn_00647180(void* key, void* arg2, uint8_t flag) {
 
     void* src = ext_004C6F60(scratch, static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     ext_004C7200(exc, src);
-    ext_006A6DD2(exc, &mem_009E9404);
+    lift_exc::throw_cxx_exception(exc, &mem_009E9404);
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00647180
@@ -4354,7 +4354,7 @@ void* fn_006467C0(void* arg) {
         // Exception object: vtable at +0, std::string member at +0x0C (0x1C bytes) -> 0x28 bytes.
         alignas(8) unsigned char exc[0x28];
         ext_00403560(exc, &message);
-        ext_006A6DD2(exc, &mem_009D47A4);
+        lift_exc::throw_cxx_exception(exc, &mem_009D47A4);
         // Not reached: _CxxThrowException does not return.
         return nullptr;
     }
@@ -4459,7 +4459,6 @@ namespace lift_00646910 {
 // Known callee 0x005851E0: sub_005851E0_ctor (Constructor that calls base sub_00584F80 and initializes vtable pointers.)
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throwInfo) [[noreturn]];
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 
 // IAT slots (indirect calls through these).
@@ -4505,7 +4504,7 @@ void* fn_00646910(void* arg) {
 
     alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
     ext_00403560(excObj, msg);
-    ext_006A6DD2(excObj, &mem_009D47A4);
+    lift_exc::throw_cxx_exception(excObj, &mem_009D47A4);
     return nullptr;
 }
 } // namespace lift_00646910
@@ -4521,7 +4520,6 @@ namespace lift_00646D00 {
 // Known callee 0x005851E0: sub_005851E0_ctor (Constructor that calls base sub_00584F80 and initializes vtable pointers.)
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throwInfo) [[noreturn]];
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 
 // IAT slots (indirect calls through these).
@@ -4567,7 +4565,7 @@ void* fn_00646D00(void* arg) {
 
     alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
     ext_00403560(excObj, msg);
-    ext_006A6DD2(excObj, &mem_009D47A4);
+    lift_exc::throw_cxx_exception(excObj, &mem_009D47A4);
     return nullptr;
 }
 } // namespace lift_00646D00
@@ -5441,7 +5439,7 @@ void __thiscall fn_00648530(void* self, uint8_t* arg0, uint8_t* arg1, uint32_t a
         uint8_t exc_buf[64];
         ext_00403560(exc_buf, str_buf);
         *reinterpret_cast<void**>(exc_buf) = &mem_0097E32C;
-        ext_006A6DD2(exc_buf, &mem_00A11FF4);
+        lift_exc::throw_cxx_exception(exc_buf, &mem_00A11FF4);
     }
 
     void* target = lift_field<void*>(geom, 0x0C);
@@ -5518,7 +5516,7 @@ void* fn_00645BB0(void* self, const void* other) {
         lift_field<void*>(dst, 0x08) = new_last;
     } catch (...) {
         ext_00436F30(self);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
 
     return self;
@@ -7205,7 +7203,7 @@ void __thiscall fn_0064CC90(void* self, void* /*iter_cont*/, uint32_t* where_ptr
         (static_cast<void>(self), static_cast<void>(new_buf), static_cast<void>(0u), ext_0064B840(where_ptr, last, p2));
     } catch (...) {
         ext_006A5C5C(new_buf);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
 
     uint32_t* old_first = first;
@@ -7382,7 +7380,7 @@ void* fn_00641490(void* self, void* out_iter, void* it_proxy, void* it_node) {
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
         reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928EE4u;
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009CE164));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009CE164));
     }
 
     RBNode* erased = node;

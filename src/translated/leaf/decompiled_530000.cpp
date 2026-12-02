@@ -1599,7 +1599,7 @@ extern void* fn_00539490(uint32_t count) {
         using ExcCtor = void (__thiscall*)(void*, const char* const*);
         reinterpret_cast<ExcCtor>(mem_00925130)(exc, &msg);
         exc[0] = reinterpret_cast<void*>(0x00928EC0u);
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009CDF94u));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009CDF94u));
         return nullptr;
     }
     return ext_006A5C62(count * 12u);
@@ -2003,7 +2003,7 @@ extern void* fn_005319E0(void* self, void* out, MsvcString arg_str) {
         cstr_ctor(&tmp_str, mem_00AF166C);
         uint8_t exc_buf[0x34]{};
         (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
-        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -4748,7 +4748,7 @@ void __thiscall fn_00539B50(void* self, void* /*iter_cont*/, Vec3* where_ptr, ui
             ext_00539800(static_cast<const void*>(where_ptr), static_cast<const void*>(lift_field<Vec3*>(self, 0x08)), ptr);
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+            lift_exc::throw_cxx_exception();
         }
 
         Vec3* old_first = lift_field<Vec3*>(self, 0x04);

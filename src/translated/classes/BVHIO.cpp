@@ -174,11 +174,7 @@ void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
     if (!ofs) {
         std::string msg = std::string("Error in \"void BVHIO::saveToFile(const String outputFileName) const\": Cannot open file ") + *filename +
                           "for saving.\n";
-        uint8_t ex[36]{};
-        ext_00403560(ex, &msg);
-        *reinterpret_cast<uint32_t*>(ex) = 0x009570DC;
-        ext_006A6DD2(ex, reinterpret_cast<void*>(0x009F8908));
-        return;
+        throw lift_exc::LiftedException(msg, 0x009F8908);
     }
 
     void* timeline = lift_field<void*>(self, lifted_layout::BVHIO_Fields::kOffset_timeline);
@@ -445,22 +441,14 @@ void __thiscall fn_0056FD30(void* self, const std::string* filename) {
     if (!file) {
         std::string err_msg = std::string("void BVHIO::loadCharacterFromFile(const String& file) \": Cannot open file ") + *filename +
                               "\n";
-        uint8_t exc_buf[64];
-        ext_00403560(exc_buf, &err_msg);
-        *reinterpret_cast<uint32_t*>(exc_buf) = 0x009570DC;
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009F8908));
-        return;
+        throw lift_exc::LiftedException(err_msg, 0x009F8908);
     }
 
     if (!ext_0056FAA0(self, &file)) {
         file.close();
         std::string err_msg = std::string("void BVHIO::loadCharacterFromFile(const String& file) \": Cannot parse file ") + *filename +
                               "\n";
-        uint8_t exc_buf[64];
-        ext_00403560(exc_buf, &err_msg);
-        *reinterpret_cast<uint32_t*>(exc_buf) = 0x009570DC;
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009F8908));
-        return;
+        throw lift_exc::LiftedException(err_msg, 0x009F8908);
     }
 
     struct RawVec {

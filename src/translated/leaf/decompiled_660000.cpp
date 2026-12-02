@@ -3875,7 +3875,7 @@ extern void __thiscall fn_006658F0(void* self, uint32_t n) {
         (void)&mem_00924FE0;
         (void)&mem_00924FE4;
         (void)&mem_009251C4;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
     lift_field<uint32_t>(self, 0x08) = current + n;
@@ -4183,7 +4183,7 @@ void* __stdcall fn_006670A0(uint32_t a0, uint32_t a1, uint32_t a2, const void* s
     } catch (...) {
         // Unwind landing pad: free the object, then rethrow the active exception.
         ext_006A5C5C(obj);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
 
     return obj;
@@ -4515,7 +4515,7 @@ void fn_00667490(void* self, void** ret, void* it, void* where) {
         (void)&mem_00929218;
         (void)&mem_00928ECC;
         (void)&mem_00928EE4;
-        ext_006A6DD2(nullptr, &mem_009CE164);
+        lift_exc::throw_cxx_exception(nullptr, &mem_009CE164);
         return;
     }
 
@@ -5961,7 +5961,7 @@ void* fn_00667AB0(void* self, const void* arg1, const void* arg2) {
         alignas(8) uint8_t exc[8];
         void* msgSource = (static_cast<void>(arg1), ext_00666D80());
         ext_004142E0(exc + 4, msgSource);
-        ext_006A6DD2(exc, &mem_009D1278);
+        lift_exc::throw_cxx_exception(exc, &mem_009D1278);
     }
 
     const uint32_t nodeAddr = lift_field<uint32_t>(out, 0);
@@ -6396,7 +6396,7 @@ void* fn_006681D0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a
         lift_field<uint8_t>(obj, 0x39) = 0;
     } catch (...) {
         ext_006A5C5C(obj);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
 
     return obj;
@@ -7190,7 +7190,7 @@ void __stdcall sub_00663910(void *self, unsigned char *cont1, unsigned char *fir
     }
     } catch (...) {
         (*(TidyFn *)&mem_0092504C)(self, 1, 0);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
 }
 } // namespace lift_00663910
@@ -7570,7 +7570,7 @@ void fn_006632B0(const char* path, void* out_str) {
         uint8_t exc[0x28];
         ext_00403560(exc, msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x009570DCu;
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F8908));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009F8908));
         return;
     }
 
@@ -8673,7 +8673,7 @@ void* __thiscall fn_00669140(void* self, uint32_t index, const void* key, void* 
 
     uint8_t exc[0x44];
     ext_0041FF30(exc, key, owner);
-    ext_006A6DD2(exc, mem_009D3748);
+    lift_exc::throw_cxx_exception(exc, mem_009D3748);
     return nullptr;
 }
 } // namespace lift_00669140
@@ -9986,7 +9986,7 @@ void fn_00663110(const char* filename, const std::string* data) {
     uint8_t exc[0x28]{};
     ext_00403560(exc, &msg);
     *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_00663110
 
@@ -10592,7 +10592,7 @@ void* fn_00668470(void* self, void* out_iter, void* it_proxy, void* it_node) {
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
         reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928EE4u;
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009CE164));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009CE164));
     }
 
     RBNode* erased = node;
@@ -10815,7 +10815,7 @@ bool fn_00664200(const char* filename, void* dst_str, int32_t max_bytes) {
         uint8_t exc[0x28]{};
         ext_00403560(exc, s_msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x009570DC;
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F8908));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009F8908));
         return false;
     }
 

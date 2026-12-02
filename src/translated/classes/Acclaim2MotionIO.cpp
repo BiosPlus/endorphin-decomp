@@ -503,7 +503,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
                         exc.vftable = reinterpret_cast<void*>(0x00928EF0);
                         mem_00924FE0(&exc.msg, &errStr);
                         exc.std_exc_data[0] = reinterpret_cast<void*>(0x009570DC);
-                        ext_006A6DD2(&exc, reinterpret_cast<void*>(0x009F8908));
+                        lift_exc::throw_cxx_exception(&exc, reinterpret_cast<void*>(0x009F8908));
                     }
 
                     uint8_t* v_it = valVec->first;

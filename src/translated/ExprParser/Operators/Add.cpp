@@ -20,7 +20,7 @@ void fn_006A2250(void* self, void* arg1, void* arg2) {
     // arg2 must be non-null and hold at least two 8-byte entries; otherwise throw.
     ptrdiff_t n = (a2_end - a2_begin) >> 3;
     if (a2_begin == nullptr || n < 2) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 

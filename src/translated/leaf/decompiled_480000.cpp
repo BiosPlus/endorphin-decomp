@@ -2061,7 +2061,7 @@ extern void* fn_004802B0(uint32_t count) {
             alignas(8) uint8_t exc[0x10] = {};
             auto ctor = reinterpret_cast<void (__thiscall*)(void*, const char* const*)>(mem_00925130);
             ctor(exc, &msg);
-            ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00928EC0)));
+            lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00928EC0)));
             return nullptr;
         }
     }
@@ -2186,7 +2186,7 @@ void* fn_0048FB80(uint32_t count) {
             (*mem_00925130)(exception, &msg);
             const uint32_t vtable = 0x00928EC0u;
             std::memcpy(exception, &vtable, sizeof(vtable));
-            ext_006A6DD2(exception, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009CDF94u)));
+            lift_exc::throw_cxx_exception(exception, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009CDF94u)));
         }
         size = count * 0x7Cu;
     }
@@ -2566,7 +2566,7 @@ void fn_00486CB0(const void* arg1, const void* arg2, const char* arg3) {
     ext_004765B0(exc, arg1, arg2, tmp);
 
     // Throw exc. Never returns.
-    ext_006A6DD2(exc, mem_009DFD38);
+    lift_exc::throw_cxx_exception(exc, mem_009DFD38);
 }
 } // namespace lift_00486CB0
 
@@ -3269,7 +3269,7 @@ void* fn_00481FD0(void* self, const void* arg0) {
     lift_field<uint8_t>(frame, 0x70) = 1;
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
-    ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    lift_exc::throw_cxx_exception(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
 } // namespace lift_00481FD0
@@ -3879,7 +3879,7 @@ void* fn_00489E10(void* self, void* out_iter, void* it_proxy, void* it_node) {
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928ECCu;
         reinterpret_cast<StrCtorCopy>(mem_00924FE0)(exc_buf + 0x0C, str_buf);
         lift_field<uint32_t>(exc_buf, 0x00) = 0x00928EE4u;
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009CE164));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009CE164));
     }
 
     RBNode* erased = node;
@@ -4097,7 +4097,7 @@ extern void* fn_0048EE20(void* self, void* out, MsvcString arg_str) {
         cstr_ctor(&tmp_str, mem_00A3A0E8);
         uint8_t exc_buf[0x34]{};
         (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
-        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -4772,7 +4772,7 @@ extern uint32_t __stdcall fn_00489390(uint32_t arg0, uint32_t arg1, uint32_t arg
         lift_field<uint8_t>(ptr, 0x69) = 0;
     } catch (...) {
         ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(node)));
-        ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(0)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
+        lift_exc::throw_cxx_exception(reinterpret_cast<const void*>(static_cast<uintptr_t>(0)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
     }
 
     return node;
@@ -5297,7 +5297,7 @@ void fn_00487A30(void* self, float a, float b, const char* msg) {
     void* const strCPtr = ext_00486880(strC, static_cast<double>(a));
 
     ext_004765B0(exception, strCPtr, strBPtr, strA);
-    ext_006A6DD2(exception, reinterpret_cast<const void*>(kThrowInfoVA));
+    lift_exc::throw_cxx_exception(exception, reinterpret_cast<const void*>(kThrowInfoVA));
 }
 } // namespace lift_00487A30
 
@@ -6418,7 +6418,7 @@ bool __thiscall fn_0048D510(void* this_ptr, int32_t* key_ptr, const void* src, u
         void* key_str = ext_00664C30(tmp_str, static_cast<uint8_t>(*key_ptr));
         void* prefix = ext_00487C50();
         (static_cast<void>(key_str), ext_004142E0(exc_obj, prefix));
-        ext_006A6DD2(exc_obj, &mem_009D1278);
+        lift_exc::throw_cxx_exception(exc_obj, &mem_009D1278);
     }
 
     return false;
@@ -7907,7 +7907,7 @@ void __thiscall fn_00482A00(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
             ext_00480DD0(where_ptr, lift_field<uint8_t*>(self, 0x08), ptr, self, new_buf, 0u);
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
 
         uint8_t* old_first = lift_field<uint8_t*>(self, 0x04);
@@ -7990,7 +7990,7 @@ void __thiscall fn_00482C50(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
             (static_cast<void>(self), static_cast<void>(new_buf), static_cast<void>(0u), ext_00480E00(reinterpret_cast<const DWORD*>(where_ptr), reinterpret_cast<const DWORD*>(lift_field<uint8_t*>(self, 0x08)), reinterpret_cast<DWORD*>(ptr)));
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
 
         uint8_t* old_first = lift_field<uint8_t*>(self, 0x04);
@@ -8411,7 +8411,7 @@ static void raise_string_exception(const char* msg, uint8_t code) {
     void* str = ctor(strObj, msg);
     excObj[0x30] = code;
     ext_00403560(excObj, str);
-    ext_006A6DD2(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
+    lift_exc::throw_cxx_exception(excObj, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D47A4u)));
 }
 
 // @name VMCSModes::EditMode::buildDwordSetsAndValidateCounts_00483B10
@@ -9442,14 +9442,14 @@ void __thiscall fn_00483D20(void* self, void* arg0, uint8_t arg1) {
         using VFuncF8 = void(__thiscall*)(void*);
         (*reinterpret_cast<VFuncF8**>(self_bytes))[0xf8 / 4](self_bytes);
         std::string msg("Exceeded maximum mumber of allowed mass objects.");
-        ext_006A6DD2(&msg, reinterpret_cast<void*>(0x009d47a4));
+        lift_exc::throw_cxx_exception(&msg, reinterpret_cast<void*>(0x009d47a4));
     }
 
     if (static_cast<int32_t>(ext_00598D10(global_1)) > ext_005940D0(global_1)) {
         using VFuncF8 = void(__thiscall*)(void*);
         (*reinterpret_cast<VFuncF8**>(self_bytes))[0xf8 / 4](self_bytes);
         std::string msg("Exceeded maximum number of allowed collision objects.");
-        ext_006A6DD2(&msg, reinterpret_cast<void*>(0x009d47a4));
+        lift_exc::throw_cxx_exception(&msg, reinterpret_cast<void*>(0x009d47a4));
     }
 
     if (vec40.begin != nullptr) {

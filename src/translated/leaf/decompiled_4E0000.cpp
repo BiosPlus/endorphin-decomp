@@ -1167,7 +1167,7 @@ void fn_004EF8D0(void* self, uint32_t n) {
     (void)&mem_00924FE4;
     (void)&mem_009251C4;
     (void)&mem_00924FE0;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004EF8D0
 
@@ -1649,7 +1649,7 @@ extern void* __stdcall fn_004EF9B0(uint32_t arg1, uint32_t arg2, uint32_t arg3) 
         }
     } catch (...) {
         ext_006A5C5C(node);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
 
     return node;
@@ -3199,7 +3199,7 @@ void* fn_004ECA90(void* self, int32_t index, void* value) {
         (*reinterpret_cast<StringCtorFn*>(&mem_00924FE4))(message, mem_0094BB04);
 
         ext_00403560(exception, message);
-        ext_006A6DD2(exception, mem_009D47A4);
+        lift_exc::throw_cxx_exception(exception, mem_009D47A4);
         return nullptr;
     }
 
@@ -3568,7 +3568,7 @@ void fn_004E1BA0(void* dst, uint32_t count, void* src, void* ctx) {
         for (uint8_t* p = base; p != cur; p += 8) {
             ext_00489880(p);
         }
-        ext_006A6DD2(nullptr, nullptr); // rethrow
+        lift_exc::throw_cxx_exception(nullptr, nullptr); // rethrow
     }
 }
 } // namespace lift_004E1BA0
@@ -6318,7 +6318,7 @@ void __thiscall fn_004E31D0(void* self, void* /*unused*/, uint32_t where, uint32
         } catch (...) {
             ext_0048A9A0(new_buf, p, static_cast<void*>(nullptr));
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
 
         uint32_t old_size = (first != 0) ? ((last - first) >> 3) : 0u;
@@ -6349,7 +6349,7 @@ void __thiscall fn_004E31D0(void* self, void* /*unused*/, uint32_t where, uint32
             }
         } catch (...) {
             ext_0048A9A0(reinterpret_cast<void*>(where + bytes), reinterpret_cast<void*>(last + bytes), static_cast<void*>(nullptr));
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
         lift_field<uint32_t>(self, 0x08) = last + bytes;
         ext_004DE370(reinterpret_cast<void*>(where), reinterpret_cast<void*>(last), &tmp);
@@ -6882,7 +6882,7 @@ void fn_004EBE70(void* self, void** ret, void* it, void* where) {
         (void)&mem_00929218;
         (void)&mem_00928ECC;
         (void)&mem_00928EE4;
-        ext_006A6DD2(nullptr, &mem_009CE164);
+        lift_exc::throw_cxx_exception(nullptr, &mem_009CE164);
         return;
     }
 

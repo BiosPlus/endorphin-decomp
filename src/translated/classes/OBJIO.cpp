@@ -74,7 +74,7 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
         reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_ptr);
         ext_00403560(reinterpret_cast<void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(msg_ptr)));
         *reinterpret_cast<uint32_t*>(exc_buf) = 0x009570DC;
-        ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009F8908)));
+        lift_exc::throw_cxx_exception(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009F8908)));
         return;
     }
 
@@ -126,7 +126,7 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
         reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_ptr);
         ext_00403560(reinterpret_cast<void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(msg_ptr)));
         *reinterpret_cast<uint32_t*>(exc_buf) = 0x009570DC;
-        ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009F8908)));
+        lift_exc::throw_cxx_exception(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009F8908)));
         return;
     }
 

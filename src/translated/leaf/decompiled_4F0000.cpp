@@ -2102,7 +2102,7 @@ void* sub_004FB660(void* self, std::string name)
     std::string msg(mem_00A32778);
     char exc[0x40];
     ext_0041FF30(exc, static_cast<const void*>(&msg), nullptr);
-    ext_006A6DD2(exc, mem_009D3748);
+    lift_exc::throw_cxx_exception(exc, mem_009D3748);
     return nullptr;
 }
 } // namespace lift_004FB660
@@ -2936,8 +2936,8 @@ uint32_t fn_004FA2F0(void* self, void* arg) {
     uint8_t exc[0x44];
     ext_0041FF30(exc, init_obj, arg);
 
-    // push 0x9d3748; lea eax, [esp+8]; push eax; call ext_006A6DD2 (throws; does not return)
-    ext_006A6DD2(exc, mem_009D3748);
+    // push 0x9d3748; lea eax, [esp+8]; push eax; call lift_exc::throw_cxx_exception(throws; does not return)
+    lift_exc::throw_cxx_exception(exc, mem_009D3748);
     return 0;
 }
 } // namespace lift_004FA2F0
@@ -4112,7 +4112,7 @@ void** fn_004F0700(void* self, void** out, void* iterContainer, void* z) {
     (void)&mem_009251C4;
 
     if (rbIsNil(z) != 0) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
 
     struct Iterator {

@@ -4493,7 +4493,7 @@ extern void* fn_0065D9F0(void* src_arg, void* self) {
         lift_field<std::uint8_t*>(dst, 0x8) = copy_end;
     } catch (...) {
         ext_004E3110(self);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         throw;
     }
 
@@ -5121,7 +5121,7 @@ void fn_0051A2D0(void* self, float a, float b, const char* msg, int32_t index) {
     void* const strAPtr = ext_00486880(strA, static_cast<double>(a));
 
     ext_004765B0(exception, strAPtr, strBPtr, combinedPtr);
-    ext_006A6DD2(exception, reinterpret_cast<const void*>(kThrowInfoVA));
+    lift_exc::throw_cxx_exception(exception, reinterpret_cast<const void*>(kThrowInfoVA));
 }
 } // namespace lift_0051A2D0
 
@@ -6674,7 +6674,7 @@ void __thiscall fn_0065D790(void* self, void* /*iter_cont*/, uint8_t* where_ptr,
             if (new_buf != nullptr) {
                 mem_0092524C(new_buf);
             }
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
 
         uint8_t* old_first = lift_field<uint8_t*>(self, 0x04);
@@ -7853,7 +7853,7 @@ static void raise_missing_key(const void* key) {
     }
     alignas(8) uint8_t exc_obj[0x44] = {};
     ext_0041FF30(exc_obj, mem_00ACDAE8, msg);
-    ext_006A6DD2(exc_obj, mem_009D3748);
+    lift_exc::throw_cxx_exception(exc_obj, mem_009D3748);
 }
 
 static void raise_key(uint32_t key) {

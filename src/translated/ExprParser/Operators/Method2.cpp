@@ -22,7 +22,7 @@ void __thiscall fn_006A2100(void* self, uint8_t* arg1, uint8_t* arg2) {
         count = static_cast<int32_t>(end - begin) >> 3;
     }
     if (begin == nullptr || count < 3) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
 
     uint32_t idx0 = static_cast<uint32_t>(count - 3);

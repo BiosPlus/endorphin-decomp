@@ -126,7 +126,7 @@ void fn_00870E40(void* self, uint32_t arg1) {
     lift_field<uint32_t>(exc, 0x0C) = field_0x14;
     lift_field<uint32_t>(exc, 0x10) = size_delta;
 
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2572C)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2572C)));
 }
 } // namespace lift_00870E40
 

@@ -1314,7 +1314,7 @@ TreeIter* __fastcall fn_005DF300(Tree* self, void* /*edx*/, TreeIter* ret, void*
         (void)&mem_00924FE4;
         (void)&mem_009251C4;
         (void)&mem_00924FE0;
-        ext_006A6DD2(nullptr, nullptr);  // throw out_of_range("invalid map/set<T> iterator")
+        lift_exc::throw_cxx_exception(nullptr, nullptr);  // throw out_of_range("invalid map/set<T> iterator")
     }
     TreeIter it{cont, where};
     TreeNode* erased = where;
@@ -1731,7 +1731,7 @@ extern uint32_t __thiscall fn_005DFD20(void* self, KeyArg arg) {
         str_from_cstr(&message, mem_00B45B80);
         uint8_t exc[0x30] = {};
         (static_cast<void>(&key_copy), ext_004142E0(exc, &message));
-        ext_006A6DD2(exc, static_cast<const void*>(mem_009D1278));
+        lift_exc::throw_cxx_exception(exc, static_cast<const void*>(mem_009D1278));
         str_dtor(&message);
         str_dtor(&key_copy);
         ext_005DFC70(reinterpret_cast<void**>(&arg.key));
@@ -3281,7 +3281,7 @@ DWORD __stdcall fn_005DFB10(void* arg) {
     void* s1 = ext_00404F00(out_str, static_cast<int32_t>(static_cast<uint8_t>(flag)));
     void* s2 = ext_005DF210();
     ext_0041FF30(exc, s2, s1);
-    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D3748));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009D3748));
     return 0;
 }
 } // namespace lift_005DFB10
@@ -3407,7 +3407,7 @@ extern void* fn_005DFF60(void* self, void* out, MsvcString arg_str) {
         cstr_ctor(&tmp_str, mem_00B45B78);
         uint8_t exc_buf[0x34]{};
         (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
-        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -3465,7 +3465,7 @@ void* fn_005DF9B0(void* self, const void* arg0) {
     lift_field<uint8_t>(frame, 0x70) = 1;
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
-    ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    lift_exc::throw_cxx_exception(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
 } // namespace lift_005DF9B0

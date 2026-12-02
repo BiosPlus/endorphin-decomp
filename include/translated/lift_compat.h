@@ -175,3 +175,5 @@ template <typename T>
 inline const T& lift_field(const void* base, ptrdiff_t offset) {
     return *reinterpret_cast<const T*>(reinterpret_cast<const uint8_t*>(base) + offset);
 }
+
+#include "lift_exceptions.h"

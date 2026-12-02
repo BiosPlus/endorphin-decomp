@@ -365,7 +365,7 @@ extern bool __fastcall fn_0065CCE0(void* self, uint32_t edx, const char* arg1, c
             const char* msg_c = slot<cstr_fn>(mem_00924FF0)(fs, 0);
             slot<ctor_fn>(mem_00924FE4)(s1, 0, msg_c);
             ext_0065C770(exc, 0, as_ptr(root), 10, s1);
-            ext_006A6DD2(exc, as_ptr(0x00A14D3Cu));
+            lift_exc::throw_cxx_exception(exc, as_ptr(0x00A14D3Cu));
             return true;
         }
 
@@ -495,7 +495,7 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
             ext_basic_string_ctor_cstr(msg, mem_00984A9C);
             ext_00403560(exc, msg);
             ext_basic_string_dtor(msg);
-            ext_006A6DD2(exc, mem_009D47A4);
+            lift_exc::throw_cxx_exception(exc, mem_009D47A4);
         }
         bool ok = true;
         for (uint32_t i = 0; i < 0x10; i++) {
@@ -532,7 +532,7 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
             ext_basic_string_ctor_cstr(msg, mem_00984A30);
             ext_00403560(exc, msg);
             ext_basic_string_dtor(msg);
-            ext_006A6DD2(exc, mem_009D47A4);
+            lift_exc::throw_cxx_exception(exc, mem_009D47A4);
         }
         ext_006633B0(path, text);
         const char* cs = ext_basic_string_c_str(text);
@@ -548,7 +548,7 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
         ext_basic_string_dtor(msg);
         ext_006978C0(self, reinterpret_cast<const std::string*>(text), reinterpret_cast<const std::string*>(tmp));
         ext_00697A90(exc, arg2, reinterpret_cast<const std::string*>(tmp), reinterpret_cast<const std::string*>(text));
-        ext_006A6DD2(exc, mem_00A14D3C);
+        lift_exc::throw_cxx_exception(exc, mem_00A14D3C);
         ext_basic_string_dtor(tmp);
         ext_basic_string_dtor(text);
         return 0;

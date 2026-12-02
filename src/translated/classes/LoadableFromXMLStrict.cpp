@@ -75,7 +75,7 @@ uint8_t __thiscall fn_0067CFF0(void* self, const char* path, const void* parse_e
             ext_basic_string_ctor_cstr(msg, mem_00984A9C);
             ext_00403560(exc, msg);
             ext_basic_string_dtor(msg);
-            ext_006A6DD2(exc, mem_009D47A4);
+            lift_exc::throw_cxx_exception(exc, mem_009D47A4);
         }
 
         uint32_t i = 0;
@@ -85,7 +85,7 @@ uint8_t __thiscall fn_0067CFF0(void* self, const char* path, const void* parse_e
                 ext_basic_string_ctor_cstr(msg, mem_0098C734);
                 ext_00403560(exc, msg);
                 ext_basic_string_dtor(msg);
-                ext_006A6DD2(exc, mem_009D47A4);
+                lift_exc::throw_cxx_exception(exc, mem_009D47A4);
             }
             i++;
         }
@@ -110,7 +110,7 @@ uint8_t __thiscall fn_0067CFF0(void* self, const char* path, const void* parse_e
         ext_basic_string_dtor(msg);
         ext_006978C0(self, reinterpret_cast<const std::string*>(text), reinterpret_cast<const std::string*>(tmp));
         ext_00697A90(exc, parse_error, reinterpret_cast<const std::string*>(tmp), reinterpret_cast<const std::string*>(text));
-        ext_006A6DD2(exc, mem_0098C668);
+        lift_exc::throw_cxx_exception(exc, mem_0098C668);
         ext_basic_string_dtor(tmp);
         ext_basic_string_dtor(text);
         return 0;

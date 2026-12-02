@@ -6920,7 +6920,7 @@ void fn_006A3A30(const MsvcString* in_str, MsvcString* out_str, void* key_src, i
         mem_00924FCC(&err_msg, "File save failed due to error :", &err_num);
         ext_00403560(exc, &err_msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x009904B4;
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x00A1B424));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x00A1B424));
     }
 
     mem_00925058(out_str, static_cast<uint32_t>(enc_len));
@@ -6995,7 +6995,7 @@ void fn_006A3BB0(const void* in_str, void* out_str, void* license_ctx) {
         uint8_t exc_str[0x20]{};
         uint8_t exc_obj[0x30]{};
         ext_00403560(exc_obj, exc_str);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     } else {
         (void)mem_00925058;
         uint8_t* dst_ptr = msvc8_str_ptr_mut(out_str);
@@ -7277,7 +7277,7 @@ void fn_006A3E10(const char* filename, std::string* out, const std::string* pref
                           reinterpret_cast<const char*>(0x990540);
         uint8_t exc[0x28]{};
         ext_006A34B0(exc, &msg);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0xA1B424)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0xA1B424)));
     }
 }
 } // namespace lift_006A3E10

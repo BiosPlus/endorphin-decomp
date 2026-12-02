@@ -251,7 +251,7 @@ void __thiscall fn_00562F80(void* self, const void* filename_str) {
         LocalException exc{};
         ext_00403560(&exc, &err_msg);
         exc.vtable = reinterpret_cast<void*>(static_cast<uintptr_t>(0x0095879Cu));
-        ext_006A6DD2(&exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009FA84Cu)));
+        lift_exc::throw_cxx_exception(&exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009FA84Cu)));
         return;
     }
 

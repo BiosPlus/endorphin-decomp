@@ -2311,7 +2311,7 @@ void* fn_00610630(void* key, void* arg2, uint8_t throwIfNotFound) {
 
     uint8_t excCopy[0x60]{};
     ext_004C7200(excCopy, excObj);
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 
     return nullptr;
 }
@@ -2793,7 +2793,7 @@ void* fn_006104E0(void* key, FactoryArg16 arg1) {
 
     uint8_t excCopy[0x60]{};
     ext_004C7200(excCopy, excObj);
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 
     return nullptr;
 }

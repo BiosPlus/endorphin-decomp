@@ -53,7 +53,7 @@ void fn_006A2670(void* self, void* arg1, void* arg2) {
     // Need at least two entries.
     ptrdiff_t n = a2_begin ? ((a2_end - a2_begin) >> 3) : 0;
     if (a2_begin == nullptr || n < 2) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -65,12 +65,12 @@ void fn_006A2670(void* self, void* arg1, void* arg2) {
         }
     }
     if (k < 1) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
     // Entry k must still report 0x17.
     if (vcall<int>(entry_obj(k), 0x30) != 0x17) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -96,7 +96,7 @@ void fn_006A2670(void* self, void* arg1, void* arg2) {
     int32_t r = vcall<int32_t>(ref_obj, 0x54, static_cast<void*>(ref));
     int32_t rem = static_cast<int32_t>(n - k - 1);
     if (r != rem) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -119,7 +119,7 @@ void fn_006A2670(void* self, void* arg1, void* arg2) {
         ext_0041CF50(target, res);
         ext_00401CC0(retbuf);
     } else if (r != 0) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 

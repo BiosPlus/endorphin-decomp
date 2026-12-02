@@ -1616,7 +1616,7 @@ void* __cdecl fn_00672430(uint32_t count) {
             using ExcCtor = void(__thiscall*)(void*, const char* const*);
             reinterpret_cast<ExcCtor>(mem_00925130)(exc, &msg);
             exc[0] = 0x00928EC0u;
-            ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009CDF94u)));
+            lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009CDF94u)));
         }
     } else {
         count = 0;
@@ -1757,7 +1757,7 @@ void fn_0067F5B0(void) {
     lift_field<const void*>(frame, 0x1c) = &mem_00928EE4;
 
     // _CxxThrowException(obj, &_ThrowInfo) -- does not return.
-    ext_006A6DD2(obj, &mem_009CE164);
+    lift_exc::throw_cxx_exception(obj, &mem_009CE164);
 }
 } // namespace lift_0067F5B0
 
@@ -2594,7 +2594,7 @@ extern void* __stdcall fn_00673EA0(uint32_t nextPtr, uint32_t prevPtr, const voi
         }
     } catch (...) {
         ext_006A5C5C(node);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
     return node;
 }
@@ -2710,7 +2710,7 @@ extern void __thiscall fn_00673E00(void* self, uint32_t n) {
         (void)&mem_00924FE0;
         (void)&mem_00924FE4;
         (void)&mem_009251C4;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
     lift_field<uint32_t>(self, 0x08) = current + n;
@@ -3353,7 +3353,7 @@ bool fn_00673050(void* self, const void* name, const uint32_t* key, bool throwOn
 
     alignas(8) unsigned char exc[0x18]; // exception object; size not recovered
     (static_cast<void>(tmp), ext_004142E0(exc, prefix));
-    ext_006A6DD2(exc, &mem_009D1278);
+    lift_exc::throw_cxx_exception(exc, &mem_009D1278);
 
     // Unreachable: _CxxThrowException does not return.
     return false;
@@ -4105,7 +4105,7 @@ DWORD fn_006752D0(void* self, DWORD value) {
             void* global = (static_cast<void>(value), ext_00674770());
             alignas(8) unsigned char exc[16] = {};
             ext_004142E0(exc, global);
-            ext_006A6DD2(exc, &mem_009D1278);
+            lift_exc::throw_cxx_exception(exc, &mem_009D1278);
             std::abort(); // not reached: exception thrown above
         }
     }
@@ -6242,7 +6242,7 @@ void fn_0067FAB0(void* self, uint32_t newCap) {
         ext_00490760(addrToMutPtr(curBegin), addrToMutPtr(end), newBuf, self);
     } catch (...) {
         ext_006A5C5C(newBuf);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
 
     uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
@@ -6672,7 +6672,7 @@ DWORD fn_0067A110(void* self, DWORD value) {
         void* name = ext_00679DB0();
         alignas(8) unsigned char exc[16] = {};
         ext_004142E0(exc, name);
-        ext_006A6DD2(exc, &mem_009D1278);
+        lift_exc::throw_cxx_exception(exc, &mem_009D1278);
     }
 
     // Insert path (original falls through here when no duplicate was found).
@@ -7492,11 +7492,11 @@ void __thiscall fn_0067FBC0(void* self) {
                          reinterpret_cast<void*>(static_cast<uintptr_t>(rhs)));
             ext_0067F9D0(*reinterpret_cast<void**>(self_bytes + 0x08));
         } else {
-            ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+            lift_exc::throw_cxx_exception();
             return;
         }
     } else {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -9937,7 +9937,7 @@ void __thiscall fn_0067FD90(void* self) {
                 return;
             }
             case 4: {
-                ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+                lift_exc::throw_cxx_exception();
                 return;
             }
             case 5: {
@@ -9973,16 +9973,16 @@ void __thiscall fn_0067FD90(void* self) {
                 return;
             }
             case 6: {
-                ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+                lift_exc::throw_cxx_exception();
                 return;
             }
             case 7: {
-                ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+                lift_exc::throw_cxx_exception();
                 return;
             }
             case 8:
             default: {
-                ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+                lift_exc::throw_cxx_exception();
                 return;
             }
         }
@@ -11155,7 +11155,7 @@ void* __thiscall fn_0067A080(void* self, const void* key) {
     void* copied_str = ext_004276B0(str_buf, key);
     void* global_str = ext_00679DB0();
     ext_0041FF30(exc_buf, global_str, copied_str);
-    ext_006A6DD2(exc_buf, mem_009D3748);
+    lift_exc::throw_cxx_exception(exc_buf, mem_009D3748);
     return nullptr;
 }
 } // namespace lift_0067A080

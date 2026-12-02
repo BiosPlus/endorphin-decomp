@@ -2182,7 +2182,7 @@ extern void* fn_0041A100(uint32_t count) {
     using CtorFn = void(__thiscall*)(void*, const char* const*);
     reinterpret_cast<CtorFn>(mem_00925130)(exc, &msg);
     exc[0] = 0x00928EC0u;
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(0x009CDF94u));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(0x009CDF94u));
     return nullptr;
 }
 } // namespace lift_0041A100
@@ -2399,7 +2399,7 @@ extern void* fn_0041D9E0(uint32_t count) {
         using ctor_t = void(__thiscall*)(void*, const char**);
         reinterpret_cast<ctor_t>(mem_00925130)(exc, &msg);
         exc[0] = reinterpret_cast<uintptr_t>(&mem_00928EC0);
-        ext_006A6DD2(exc, &mem_009CDF94);
+        lift_exc::throw_cxx_exception(exc, &mem_009CDF94);
         return nullptr;
     }
     return ext_006A5C62(count * 0x38u);
@@ -4335,7 +4335,7 @@ bool __thiscall fn_0041E160(void* self, const uint32_t* a, const uint32_t* b, ui
     void* formatted = ext_00664C30(str_buf, static_cast<uint8_t>(*a));
     void* singleton = ext_0041D980();
     (static_cast<void>(formatted), ext_004142E0(exc_obj + 4, singleton));
-    ext_006A6DD2(exc_obj, LIFT_EXC_THROW_INFO_0041E160);
+    lift_exc::throw_cxx_exception(exc_obj, LIFT_EXC_THROW_INFO_0041E160);
     return false;
 }
 } // namespace lift_0041E160
@@ -4366,7 +4366,7 @@ uint32_t __thiscall fn_0041A5A0(void* self, uint32_t key, uint32_t value) {
         StringCtorFn str_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
         str_ctor(msg, text);
         ext_00414410(exc, msg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&key)));
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     // Insert path: out slot (written by callee) and the {key,value} pair on the stack.
@@ -4405,7 +4405,7 @@ uint32_t __thiscall fn_0041A650(void* self, uint32_t key, uint32_t value) {
         StringCtorFn str_ctor = *reinterpret_cast<StringCtorFn*>(&mem_00924FE4);
         str_ctor(msg, text);
         ext_00414410(exc, msg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&key)));
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     // Insert path: out slot (written by callee) and the {key,value} pair on the stack.
@@ -7730,7 +7730,7 @@ void __thiscall fn_00411280(void* self, void* /*iter_cont*/, uint64_t* where_ptr
             ext_004148F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(where_ptr)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<uint64_t*>(self, 0x08))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), count, 0u);
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+            lift_exc::throw_cxx_exception();
         }
 
         uint64_t* old_first = lift_field<uint64_t*>(self, 0x04);
@@ -8136,7 +8136,7 @@ void __thiscall fn_00414EF0(void* self, void* where_cont, uint64_t* where_ptr, v
             ext_004148F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(where_ptr)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<uint64_t*>(self, 0x08))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0, 0u);
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+            lift_exc::throw_cxx_exception();
         }
 
         uint64_t* old_first = lift_field<uint64_t*>(self, 0x04);

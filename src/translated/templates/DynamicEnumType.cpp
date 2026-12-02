@@ -162,7 +162,7 @@ std::uint32_t fn_00516170(void* self) {
         // Original: builds an exception object via sub_0046C3C0 and throws
         // through _CxxThrowException (type 0x009DEC1C).
         ext_0046C3C0(static_cast<void*>(nullptr));
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return 0;
     }
     return *reinterpret_cast<std::uint32_t*>(static_cast<std::uint8_t*>(target) + 0x0C);
@@ -186,7 +186,7 @@ void fn_004AB340(void* arg) {
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004AB340
 
@@ -207,7 +207,7 @@ void fn_004D4D90(void* arg) {
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004D4D90
 
@@ -228,7 +228,7 @@ void fn_004D50F0(void* arg) {
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004D50F0
 
@@ -249,7 +249,7 @@ void fn_005C8A10(void* arg) {
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_005C8A10
 
@@ -266,7 +266,7 @@ bool fn_00516580(void* arg) {
     void* p = *reinterpret_cast<void**>(arg);
     if (p == nullptr) {
         ext_0046C3C0(static_cast<void*>(nullptr));   // constructs local exception object (sub_0046C3C0)
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
+        lift_exc::throw_cxx_exception();   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
         return false;     // unreachable
     }
     uint32_t v = lift_field<uint32_t>(p, 0x08);
@@ -292,7 +292,7 @@ double __thiscall fn_00494A20(uint32_t self, uint32_t ptrAddr) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_00494A20
@@ -313,7 +313,7 @@ double __stdcall fn_004D50B0(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004D50B0
@@ -335,7 +335,7 @@ double __stdcall fn_004AB610(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004AB610
@@ -357,7 +357,7 @@ double __stdcall fn_004B9B10(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004B9B10
@@ -379,7 +379,7 @@ double __stdcall fn_005C89D0(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_005C89D0
@@ -404,7 +404,7 @@ void fn_00515C50(void* holder, void* source) {
     if (target == nullptr) {
         // lea ecx,[holder]; call sub_0046C3C0; throw(holder, 0x009DEC1C)
         ext_0046C3C0(holder);
-        ext_006A6DD2(holder, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(holder, mem_009DEC1C);
         return;
     }
 
@@ -453,7 +453,7 @@ void fn_00496DA0(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_00496DA0
 
@@ -490,7 +490,7 @@ void fn_004ACC80(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004ACC80
 
@@ -527,7 +527,7 @@ void fn_004B7410(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004B7410
 
@@ -564,7 +564,7 @@ void fn_004DC660(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004DC660
 
@@ -601,7 +601,7 @@ void fn_004DC6B0(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004DC6B0
 
@@ -638,7 +638,7 @@ void fn_005C47A0(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_005C47A0
 
@@ -660,7 +660,7 @@ extern void* __thiscall fn_00494D00(void* self, void* out_str, uint32_t* ptr) {
     }
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, &mem_009DEC1C);
+    lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
     return out_str;
 }
 } // namespace lift_00494D00
@@ -686,7 +686,7 @@ uint32_t __fastcall fn_004D4820(uint32_t self, uint32_t edx_unused, uint32_t out
     uint8_t exc_buf[40];
     uint32_t exc_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(exc_buf));
     (static_cast<void>(0), ext_0046C3C0(reinterpret_cast<void*>(static_cast<uintptr_t>(exc_ptr))));
-    ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0;
 }
 } // namespace lift_004D4820
@@ -710,7 +710,7 @@ extern void* __thiscall fn_004AB5C0(void* self, void* out_val, void** obj_ptr) {
 
     uint8_t exc_buf[40];
     ext_0046C3C0(exc_buf);
-    ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
+    lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
     return nullptr;
 }
 } // namespace lift_004AB5C0
@@ -734,7 +734,7 @@ extern void* __thiscall fn_004B9AC0(void* self, void* out_val, void** obj_ptr) {
 
     uint8_t exc_buf[40];
     ext_0046C3C0(exc_buf);
-    ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
+    lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
     return nullptr;
 }
 } // namespace lift_004B9AC0
@@ -758,7 +758,7 @@ extern void* __thiscall fn_005C8C10(void* self, void* out_val, void** obj_ptr) {
 
     uint8_t exc_buf[40];
     ext_0046C3C0(exc_buf);
-    ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
+    lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
     return nullptr;
 }
 } // namespace lift_005C8C10
@@ -808,7 +808,7 @@ extern void* fn_005165C0(void* out_str, void** ptr_ref) {
 
     alignas(8) uint8_t local_str[0x18];
     ext_0046C3C0(local_str);
-    ext_006A6DD2(reinterpret_cast<void*>(0x009DEC1Cu), local_str);
+    lift_exc::throw_cxx_exception(reinterpret_cast<void*>(0x009DEC1Cu), local_str);
     return out_str;
 }
 } // namespace lift_005165C0
@@ -834,7 +834,7 @@ void* fn_005161E0(void* out_str, void** value_ref) {
     // Null path: build a local string object and throw.
     alignas(8) uint8_t local[0x28] = {};
     ext_0046C3C0(local);
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
     std::abort();
 }
 } // namespace lift_005161E0
@@ -862,7 +862,7 @@ void* fn_00494D90(void* arg1, void* arg2) {
     // Error path: build a local object, then throw it with the type info at 0x009DEC1C.
     alignas(8) uint8_t local[0x28] = {};
     ext_0046C3C0(local);
-    ext_006A6DD2(local, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(local, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return nullptr; // not reached: the throw does not return
 }
 } // namespace lift_00494D90
@@ -1278,7 +1278,7 @@ extern void fn_004D51B0(int* arg) {
     }
     alignas(16) unsigned char exc[16] = {};
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, mem_009DEC1C);
+    lift_exc::throw_cxx_exception(exc, mem_009DEC1C);
 }
 } // namespace lift_004D51B0
 
@@ -1301,7 +1301,7 @@ void fn_00494DE0(void* self) {
     }
     alignas(8) unsigned char exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, nullptr);
+    lift_exc::throw_cxx_exception(exc, nullptr);
 }
 } // namespace lift_00494DE0
 
@@ -1322,7 +1322,7 @@ void fn_005C8C60(void** arg) {
     }
     unsigned char exceptionObject[0x28];
     ext_0046C3C0(exceptionObject);
-    ext_006A6DD2(exceptionObject, mem_009DEC1C);
+    lift_exc::throw_cxx_exception(exceptionObject, mem_009DEC1C);
 }
 } // namespace lift_005C8C60
 
@@ -1348,7 +1348,7 @@ void fn_004B9BC0(void* self) {
     }
     // Original: construct DerivedException in place, then _CxxThrowException.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004B9BC0
 
@@ -1369,7 +1369,7 @@ void fn_004D4E50(void* arg) {
         ext_0046C4E0();
     }
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004D4E50
 
@@ -1397,7 +1397,7 @@ void fn_00515EB0(void* self) {
     // Stack-allocated exception object (frame reserves 0x28 bytes).
     alignas(8) unsigned char exc[0x28] = {};
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
 }
 } // namespace lift_00515EB0
 
@@ -1423,7 +1423,7 @@ void fn_00516000(void* const* holder) {
 
     alignas(8) uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, &mem_009DEC1C);
+    lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
 }
 } // namespace lift_00516000
 
@@ -1446,7 +1446,7 @@ extern void fn_004AB3B0(int* arg) {
     }
     alignas(16) unsigned char exc[16] = {};
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, mem_009DEC1C);
+    lift_exc::throw_cxx_exception(exc, mem_009DEC1C);
 }
 } // namespace lift_004AB3B0
 
@@ -1467,7 +1467,7 @@ void fn_00494A60(void* arg) {
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_00494A60
 
@@ -1540,7 +1540,7 @@ void* __stdcall fn_004AB650(void* dst, void* const* holder) {
         // Throw path: build a local exception object and throw it.
         alignas(8) unsigned char exc[0x28] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
     const void* name = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_004A9CE0(obj)));
@@ -1566,7 +1566,7 @@ void fn_004B9B50(void* arg) {
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_004B9B50
 
@@ -1613,7 +1613,7 @@ void* __stdcall fn_004B9D70(void* dst, void* const* holder) {
         // Throw path: build a local exception object and throw it.
         alignas(8) unsigned char exc[0x28] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
     const void* name = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_004B72D0(obj)));
@@ -1639,7 +1639,7 @@ double __stdcall fn_004D4D50(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004D4D50
@@ -1687,7 +1687,7 @@ void* __stdcall fn_004D4E00(void* dst, void* const* holder) {
         // Throw path: build a local exception object and throw it.
         alignas(8) unsigned char exc[0x28] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
     const void* name = ext_004D3CE0(obj);
@@ -1715,7 +1715,7 @@ extern void* __thiscall fn_004D5060(void* self, void* out_val, void** obj_ptr) {
 
     uint8_t exc_buf[40];
     ext_0046C3C0(exc_buf);
-    ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
+    lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009DEC1C));
     return nullptr;
 }
 } // namespace lift_004D5060
@@ -1763,7 +1763,7 @@ void* __stdcall fn_004D5160(void* dst, void* const* holder) {
         // Throw path: build a local exception object and throw it.
         alignas(8) unsigned char exc[0x28] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
     const void* name = ext_004D3CF0(obj);
@@ -1794,7 +1794,7 @@ extern void __stdcall fn_00515B90(void* const* self, void* arg) {
     }
     alignas(16) uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return;
 }
 } // namespace lift_00515B90
@@ -1820,7 +1820,7 @@ void* fn_00515E30(void* self, void* out, void* const* in) {
         // Storage size is not recovered; 64 bytes is a conservative placeholder.
         alignas(16) unsigned char exception[64] = {};
         ext_0046C3C0(exception);
-        ext_006A6DD2(exception, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exception, mem_009DEC1C);
         return out;  // not reached: the throw above does not return
     }
 
@@ -1850,7 +1850,7 @@ void* fn_00515F80(void* self, void* out, void* const* in) {
         // Storage size is not recovered; 64 bytes is a conservative placeholder.
         alignas(16) unsigned char exception[64] = {};
         ext_0046C3C0(exception);
-        ext_006A6DD2(exception, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exception, mem_009DEC1C);
         return out;  // not reached: the throw above does not return
     }
 
@@ -1873,7 +1873,7 @@ bool fn_005161A0(void* arg) {
     void* p = *reinterpret_cast<void**>(arg);
     if (p == nullptr) {
         ext_0046C3C0(static_cast<void*>(nullptr));   // constructs local exception object (sub_0046C3C0)
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
+        lift_exc::throw_cxx_exception();   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
         return false;     // unreachable
     }
     uint32_t v = lift_field<uint32_t>(p, 0xC);
@@ -1898,7 +1898,7 @@ int fn_00516550(void* self) {
     }
     // Null task: build the exception object and throw it.
     ext_0046C3C0(static_cast<void*>(nullptr));
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
     return 0; // not reached; the throw above does not return
 }
 } // namespace lift_00516550
@@ -1946,7 +1946,7 @@ void* __stdcall fn_005C8A80(void* dst, void* const* holder) {
         // Throw path: build a local exception object and throw it.
         alignas(8) unsigned char exc[0x28] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
     const void* name = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_005C3FB0(obj)));
@@ -1974,7 +1974,7 @@ __stdcall double fn_00515E80(void* self) {
     // Null pointer path: build a DerivedException in a local 0x28-byte buffer and throw it.
     alignas(8) uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1CU)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1CU)));
     return 0.0; // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00515E80
@@ -2001,7 +2001,7 @@ double fn_00515FD0(void* self) {
         // Build the exception object in the 0x28-byte frame slot (as the original does) and throw.
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, mem_009DEC1C);
     }
     return static_cast<double>(lift_field<int32_t>(target, 0x08));
 }
@@ -2023,7 +2023,7 @@ int __stdcall fn_005164B0(void* arg0) {
     if (obj == 0) {
         uint8_t exc[48];
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009DEC1C));
         return 0;
     }
 
@@ -2062,7 +2062,7 @@ int __stdcall fn_005167F0(void* arg0) {
     if (obj == 0) {
         uint8_t exc[48];
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009DEC1C));
         return 0;
     }
 
@@ -2197,7 +2197,7 @@ int fn_00494BD0(void* self) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
         return 0; // not reached
     }
 
@@ -2335,7 +2335,7 @@ int fn_004AB520(void* self) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
         return 0; // not reached
     }
 
@@ -2381,7 +2381,7 @@ int fn_004B9C90(void* self) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
         return 0; // not reached
     }
 
@@ -2473,7 +2473,7 @@ int fn_004D4FC0(void* self) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
         return 0; // not reached
     }
 
@@ -2519,7 +2519,7 @@ int fn_004D5280(void* self) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
         return 0; // not reached
     }
 
@@ -2611,7 +2611,7 @@ int fn_005C8E70(void* self) {
         // Throw path: construct the exception object on the stack and raise it.
         alignas(8) uint8_t exc[32] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
         return 0; // not reached
     }
 
@@ -2661,7 +2661,7 @@ BOOLEAN fn_00516230(void* self, void** arg1, void* arg2) {
     if (obj == nullptr) {
         void* exception_object = nullptr;
         ext_0046C3C0(&exception_object);
-        ext_006A6DD2(&exception_object, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(&exception_object, mem_009DEC1C);
         return 0;
     }
 
@@ -2712,7 +2712,7 @@ bool __stdcall fn_00516610(void* arg1, int arg2) {
         // Construct DerivedException in a stack buffer and throw it.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, mem_009DEC1C);
         return false;  // not reached: CxxThrowException does not return
     }
 
@@ -2757,7 +2757,7 @@ void fn_00515EE0(void* self, int value) {
         // Build a DerivedException in local storage and throw it.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, mem_009DEC1C);
         return;
     }
 
@@ -2815,7 +2815,7 @@ uint32_t fn_00516030(void* holder, void* arg2) {
         // Exception object size is not recoverable from the listing, so a conservative buffer is used.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return 0; // not reached: the CRT throw does not return
     }
 
@@ -2862,7 +2862,7 @@ uint32_t fn_005160D0(void* self, uint32_t index) {
         // Throw path: construct exception object and throw it.
         alignas(16) unsigned char exc[0x10] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, mem_009DEC1C);
         return 0; // not reached
     }
 
@@ -2912,7 +2912,7 @@ int fn_005162D0(void* self, void* out) {
     if (src == nullptr) {
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return 0; // not reached: _CxxThrowException does not return
     }
 
@@ -2963,7 +2963,7 @@ int fn_00516370(void* self, void* out) {
     if (src == nullptr) {
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return 0; // not reached: _CxxThrowException does not return
     }
 
@@ -3014,7 +3014,7 @@ int fn_00516410(void* self, void* out) {
     if (src == nullptr) {
         alignas(8) uint8_t exc[0x28];
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return 0; // not reached: _CxxThrowException does not return
     }
 
@@ -3073,7 +3073,7 @@ uint32_t fn_005166B0(void* holder, void* arg2) {
         // Exception object size is not recoverable from the listing, so a conservative buffer is used.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return 0; // not reached: the CRT throw does not return
     }
 
@@ -3130,7 +3130,7 @@ uint32_t fn_00516750(void* holder, void* arg2) {
         // Exception object size is not recoverable from the listing, so a conservative buffer is used.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return 0; // not reached: the CRT throw does not return
     }
 
@@ -3190,7 +3190,7 @@ void* fn_00494A90(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3248,7 +3248,7 @@ void* fn_00494B30(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3306,7 +3306,7 @@ void* fn_00494EB0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3364,7 +3364,7 @@ void* fn_00494F50(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3422,7 +3422,7 @@ void* fn_004AB480(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3480,7 +3480,7 @@ void* fn_004AB6A0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3538,7 +3538,7 @@ void* fn_004AB740(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3596,7 +3596,7 @@ void* fn_004AB7E0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3654,7 +3654,7 @@ void* fn_004B9BF0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3712,7 +3712,7 @@ void* fn_004B9E60(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3770,7 +3770,7 @@ void* fn_004B9F00(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3828,7 +3828,7 @@ void* fn_004B9FA0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3886,7 +3886,7 @@ void* fn_004D4910(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -3944,7 +3944,7 @@ void* fn_004D49B0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4002,7 +4002,7 @@ void* fn_004D4B70(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4060,7 +4060,7 @@ void* fn_004D4C10(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4118,7 +4118,7 @@ void* fn_004D4CB0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4176,7 +4176,7 @@ void* fn_004D4E80(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4234,7 +4234,7 @@ void* fn_004D4F20(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4292,7 +4292,7 @@ void* fn_004D51E0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4350,7 +4350,7 @@ void* fn_005C8AD0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4408,7 +4408,7 @@ void* fn_005C8B70(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4466,7 +4466,7 @@ void* fn_005C8D30(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 
@@ -4524,7 +4524,7 @@ void* fn_005C8DD0(void* self, void* arg2) {
         // Null source: throw DerivedException.
         alignas(8) unsigned char exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
+        lift_exc::throw_cxx_exception(exc, &mem_009DEC1C);
         std::abort();
     }
 

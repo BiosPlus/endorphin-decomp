@@ -958,7 +958,7 @@ extern uint32_t mem_009DEBA4;
 void fn_0046C4E0(void) {
     alignas(8) uint8_t exception[0x28] = {};
     ext_0046C320(exception);
-    ext_006A6DD2(exception, reinterpret_cast<const void*>(&mem_009DEBA4));
+    lift_exc::throw_cxx_exception(exception, reinterpret_cast<const void*>(&mem_009DEBA4));
 }
 } // namespace lift_0046C4E0
 
@@ -2468,7 +2468,7 @@ extern void** __thiscall fn_0046A970(void* this_, void** ret, bool addLeft, void
         (void)&mem_0088F4C2; (void)&mem_0092C530; (void)&mem_00924FE4;
         (void)&mem_009251C4; (void)&mem_00928ECC; (void)&mem_00924FE0;
         (void)&mem_009CDF20; (void)&mem_00928ED8;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
     Node* where = (Node*)whereP;
     Node*& head = *(Node**)(self + 0x4);
@@ -7068,7 +7068,7 @@ void fn_004695B0(void* self, const char* path) {
         mem_00924FE4(b + 0x28, mem_0093A4CC);
         ext_00403560(b + 0x9c, b + 0x28);
         mem_00924FF4(b + 0x28);
-        ext_006A6DD2(b + 0x9c, mem_009D47A4);
+        lift_exc::throw_cxx_exception(b + 0x9c, mem_009D47A4);
     }
 }
 } // namespace lift_004695B0
@@ -7266,7 +7266,7 @@ void fn_00469800(void* self, const char* path) {
         // No match: build a StringExceptionWithMember and throw it
         mem_00924FE4(b + 0x28, mem_0093A4CC);
         ext_00403560(b + 0x44, b + 0x28);
-        ext_006A6DD2(b + 0x44, mem_009D47A4);
+        lift_exc::throw_cxx_exception(b + 0x44, mem_009D47A4);
         return;  // not reached: thunk throws
     }
 

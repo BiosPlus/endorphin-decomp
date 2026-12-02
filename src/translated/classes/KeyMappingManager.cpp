@@ -227,7 +227,7 @@ void fn_0042E4B0(void* self, void* arg1) {
             uint32_t guard = (static_cast<void>(0x00ACDAB0u), ext_00420600());
             alignas(8) uint8_t exc[0x40] = {};
             ext_0041FF30(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(guard)), static_cast<const void*>(nullptr));
-            ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+            lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
             std::abort(); // ext_006A6DD2 never returns
         }
 

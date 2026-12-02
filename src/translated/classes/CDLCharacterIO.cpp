@@ -62,7 +62,7 @@ void fn_00571B90(void* self, const std::string* filename) {
         uint8_t exc[0x28]{};
         ext_00403560(exc, &msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 
@@ -92,7 +92,7 @@ void fn_00571B90(void* self, const std::string* filename) {
     uint8_t exc[0x28]{};
     ext_00403560(exc, &msg);
     *reinterpret_cast<uint32_t*>(exc) = 0x9570DC;
-    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+    lift_exc::throw_cxx_exception();
 }
 } // namespace lift_00571B90
 

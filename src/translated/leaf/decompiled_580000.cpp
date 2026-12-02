@@ -1618,7 +1618,7 @@ void lift_string_dtor(void* self) {
     ext_0046C3C0(exc);
 #ifdef _MSC_VER
     // Throw info constant pushed as the second argument of the asm call.
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
 #endif
     std::abort();  // _CxxThrowException does not return; unreachable on MSVC.
 }
@@ -2166,7 +2166,7 @@ void* fn_00589190(void* key, void* arg2, uint8_t flag) {
 
     void* src = ext_004C6F60(scratch, static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     ext_004C7200(exc, src);
-    ext_006A6DD2(exc, &mem_009E9404);
+    lift_exc::throw_cxx_exception(exc, &mem_009E9404);
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00589190
@@ -2218,7 +2218,7 @@ bool fn_005886F0(void* self, const void* name, bool throwOnDup) {
 
     alignas(8) unsigned char exc[0x18];
     (static_cast<void>(msg), ext_004142E0(exc, staticStr));
-    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278)));
     // Unreachable: _CxxThrowException never returns.
     std::abort();
 }
@@ -2235,7 +2235,6 @@ namespace lift_00585CF0 {
 // Known callee 0x005851E0: sub_005851E0_ctor (Constructor that calls base sub_00584F80 and initializes vtable pointers.)
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throwInfo) [[noreturn]];
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 
 // IAT slots (indirect calls through these).
@@ -2281,7 +2280,7 @@ void* fn_00585CF0(void* arg) {
 
     alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
     ext_00403560(excObj, msg);
-    ext_006A6DD2(excObj, &mem_009D47A4);
+    lift_exc::throw_cxx_exception(excObj, &mem_009D47A4);
     return nullptr;
 }
 } // namespace lift_00585CF0
@@ -2623,7 +2622,7 @@ void* fn_005887D0(void* arg) {
     void* litStr = ctor(tempStr, reinterpret_cast<const char*>(&mem_0092F9D4));
     void* joined = concat(concatStr, litStr, nameStr);
     ext_00403560(exc, joined);
-    ext_006A6DD2(exc, &mem_009D47A4);  // _CxxThrowException does not return
+    lift_exc::throw_cxx_exception(exc, &mem_009D47A4);  // _CxxThrowException does not return
     return nullptr;
 }
 } // namespace lift_005887D0
@@ -2743,7 +2742,7 @@ void* fn_00588BC0(void* a1) {
     void* msg = strAdd(message.bytes, prefix.bytes, nameStr);
 
     ext_00403560(exc.bytes, msg);
-    ext_006A6DD2(exc.bytes, &mem_009D47A4);
+    lift_exc::throw_cxx_exception(exc.bytes, &mem_009D47A4);
 
     // _CxxThrowException does not return.
     return nullptr;
@@ -2946,7 +2945,7 @@ void* fn_00588D10(void* a1) {
 
     alignas(8) unsigned char exc[0x28];
     ext_00403560(exc, concat);
-    ext_006A6DD2(exc, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     return nullptr;  // not reached: _CxxThrowException does not return
 }
 } // namespace lift_00588D10
@@ -3297,7 +3296,7 @@ void* fn_00584C70(void* a1) {
             litBuf, reinterpret_cast<const char*>(&mem_0092F9D4));
         void* sum = (*reinterpret_cast<OpPlus*>(&mem_00924FD0))(sumBuf, lit, name);
         ext_00403560(excBuf, sum);
-        ext_006A6DD2(excBuf, reinterpret_cast<const void*>(&mem_009D47A4));
+        lift_exc::throw_cxx_exception(excBuf, reinterpret_cast<const void*>(&mem_009D47A4));
         return nullptr;  // not reached: _CxxThrowException does not return
     }
 
@@ -3350,7 +3349,7 @@ void* fn_00584DC0(void* a1) {
         std::string msg = std::string(mem_0092F9D4) + *static_cast<std::string*>(nameRef);
         alignas(8) unsigned char exc[0x30];
         ext_00403560(exc, &msg);
-        ext_006A6DD2(exc, &mem_009D47A4);
+        lift_exc::throw_cxx_exception(exc, &mem_009D47A4);
         return nullptr;  // not reached: _CxxThrowException does not return
     }
 
@@ -3425,7 +3424,7 @@ void* fn_00588920(void* a1) {
 
     alignas(8) unsigned char exc[0x28];
     ext_00403560(exc, msgResult);
-    ext_006A6DD2(exc, &mem_009D47A4);
+    lift_exc::throw_cxx_exception(exc, &mem_009D47A4);
 
     // Unreachable: _CxxThrowException does not return.
     return nullptr;
@@ -3485,7 +3484,7 @@ extern void* fn_00588A70(void* a1) {
 
         alignas(4) unsigned char exc[0x1c];
         ext_00403560(exc, joined);
-        ext_006A6DD2(exc, mem_009D47A4);
+        lift_exc::throw_cxx_exception(exc, mem_009D47A4);
         return nullptr;  // not reached: _CxxThrowException does not return
     }
 
@@ -3868,7 +3867,7 @@ bool __thiscall fn_00582100(void* this_ptr, int32_t* key_ptr, void* val, uint8_t
         void* key_str = ext_00404F00(tmp_str, *key_ptr);
         void* prefix = ext_0057BCD0();
         (static_cast<void>(key_str), ext_004142E0(exc_obj, prefix));
-        ext_006A6DD2(exc_obj, &mem_009D1278);
+        lift_exc::throw_cxx_exception(exc_obj, &mem_009D1278);
     }
 
     return false;
@@ -4609,7 +4608,7 @@ void* __stdcall fn_0058AFF0(void* self, void* arg1, void* arg2, [[maybe_unused]]
         std::string num_str;
         ext_00476660(&num_str, arg4);
         msg += num_str;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return nullptr;
     }
 }
@@ -5095,7 +5094,7 @@ void fn_0058BF00(void* self, uint8_t* begin1, uint8_t* end1, uint8_t* begin2, ui
 
         alignas(8) unsigned char exc_obj[64] = {};
         ext_00476530(exc_obj, prefix_str, concat_str);
-        ext_006A6DD2(exc_obj, reinterpret_cast<const void*>(0x009DFD38));
+        lift_exc::throw_cxx_exception(exc_obj, reinterpret_cast<const void*>(0x009DFD38));
     }
 }
 } // namespace lift_0058BF00
@@ -6204,7 +6203,7 @@ void* fn_00588E60(void* src) {
     void* prefixPtr = stringCtor(prefixStr, mem_0092F9D4);
     void* fullMsgPtr = stringConcat(fullMsgStr, prefixPtr, typeName);
     ext_00403560(exceptionObj, fullMsgPtr);
-    ext_006A6DD2(exceptionObj, mem_009D47A4);
+    lift_exc::throw_cxx_exception(exceptionObj, mem_009D47A4);
 }
 } // namespace lift_00588E60
 
@@ -7473,7 +7472,7 @@ struct StringVec {
 [[noreturn]] void throw_string_exc(const std::string& msg) {
     uint8_t exc[44]{};
     ext_00403560(exc, &msg);
-    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F8908));
+    lift_exc::throw_cxx_exception(exc, reinterpret_cast<void*>(0x009F8908));
     std::abort();
 }
 
@@ -7769,7 +7768,7 @@ bool fn_005828C0(void* self, const std::string* filename) {
         uint8_t exc[0x28]{};
         ext_00403560(exc, &msg);
         *reinterpret_cast<uint32_t*>(exc) = 0x9570DCu;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return false;
     }
 

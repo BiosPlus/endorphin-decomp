@@ -359,7 +359,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
         ext_basic_string_dtor(s2);
         ext_basic_string_dtor(s1);
         ext_basic_string_dtor(s0);
-        ext_006A6DD2(exc, mem_009D47A4);
+        lift_exc::throw_cxx_exception(exc, mem_009D47A4);
         return 0;
     }
 
@@ -399,7 +399,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
             ext_basic_string_ctor_cstr(s0, path);
             ext_006978C0(self, reinterpret_cast<const std::string*>(s0), reinterpret_cast<const std::string*>(s1));
             ext_basic_string_dtor(s0);
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
             return 0;
         }
     }
@@ -411,7 +411,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
         ext_basic_string_dtor(s3);
         ext_basic_string_dtor(s1);
         ext_basic_string_dtor(s0);
-        ext_006A6DD2(exc, mem_009D47A4);
+        lift_exc::throw_cxx_exception(exc, mem_009D47A4);
         return 0;
     }
 
@@ -430,7 +430,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
         ext_basic_string_dtor(s3);
         ext_basic_string_dtor(s1);
         ext_basic_string_dtor(s0);
-        ext_006A6DD2(xml_exc, mem_00A14D3C);
+        lift_exc::throw_cxx_exception(xml_exc, mem_00A14D3C);
         return 0;
     }
 

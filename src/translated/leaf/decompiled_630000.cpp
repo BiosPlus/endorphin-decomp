@@ -4247,7 +4247,7 @@ void* fn_0063FF60(void* self, uint32_t arg) {
         // then thrown with the RTTI ThrowInfo at 0x00A11020.
         alignas(8) unsigned char tmp[0x28];
         ext_0063E980(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)));
-        ext_006A6DD2(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A11020u)));
+        lift_exc::throw_cxx_exception(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A11020u)));
     }
 
     return self;

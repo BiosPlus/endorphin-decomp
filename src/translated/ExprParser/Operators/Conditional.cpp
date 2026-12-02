@@ -58,7 +58,7 @@ void fn_006A2310(void* self, uint32_t /*stack arg1: never read by the original*/
         // Original: throws int 2. The bounds checks that follow in the original are
         // unreachable once count >= 3, so they are not reproduced.
         int code = 2;
-        ext_006A6DD2(&code, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A183E8u)));
+        lift_exc::throw_cxx_exception(&code, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A183E8u)));
         return;
     }
 

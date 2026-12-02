@@ -2283,7 +2283,7 @@ uint32_t fn_0049D0F0(void* self, uint32_t n) {
         (void)&mem_00924FE0;
         (void)&mem_00924FE4;
         (void)&mem_009251C4;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return value;
     }
 
@@ -2312,7 +2312,7 @@ extern void __thiscall fn_0049D050(void* self, uint32_t n) {
         (void)&mem_00924FE0;
         (void)&mem_00924FE4;
         (void)&mem_009251C4;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
     lift_field<uint32_t>(self, 0x08) = current + n;
@@ -2664,7 +2664,7 @@ void* __thiscall sub_00492F00(void* self, void* out_iter, void* iter_container, 
         (void)mem_00924FE4;
         (void)mem_009251C4;
         (void)mem_00924FE0;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
 
     uint8_t* erased_node = node;
@@ -3703,7 +3703,7 @@ extern char* fn_00491620(char* first, char* last, char* dest) {
         for (char* p = dest; p != cur; p += 0x7c) {
             (static_cast<void>(nullptr), ext_00490FD0(p));
         }
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         throw;
     }
     return cur;
@@ -4035,7 +4035,7 @@ void* fn_00490760(void* begin, void* end, void* dst, void* extra) {
     constexpr bool kUnreachable = false;
     if (kUnreachable) {
         ext_00489880(static_cast<void*>(nullptr));
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
     }
     return out;
 }
@@ -7775,7 +7775,7 @@ void* __thiscall fn_0049AA80(void* self, void* outPath) {
         // Not found: build the error message and throw (noreturn in the original).
         str_cstr_ctor(err_msg, "BehaviourImport");
         ext_0041FF30(exc, err_msg, static_cast<uint8_t*>(self) + 0x1C);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     }
 
     return outPath;
@@ -8587,7 +8587,7 @@ void fn_00491CA0(void* self, void* sret_unused, void* pos, uint32_t count, const
         // Unwind: destroy what was built in the new buffer, free it, rethrow.
         ext_00491870(self, 0, static_cast<int>(reinterpret_cast<uintptr_t>(newBuf)), static_cast<int>(reinterpret_cast<uintptr_t>(constructedEnd)));
         ext_006A5C5C(newBuf);
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         throw;
     }
 

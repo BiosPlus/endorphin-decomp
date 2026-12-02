@@ -32,7 +32,7 @@ void fn_00651930(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -79,7 +79,7 @@ void fn_00651D30(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -126,7 +126,7 @@ void fn_00651DE0(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -173,7 +173,7 @@ void fn_00651E90(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -220,7 +220,7 @@ void fn_00651F40(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -267,7 +267,7 @@ void fn_00652340(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -314,7 +314,7 @@ void fn_006523F0(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -361,7 +361,7 @@ void fn_006524A0(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -408,7 +408,7 @@ void fn_00652550(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -455,7 +455,7 @@ void fn_00652950(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -502,7 +502,7 @@ void fn_00652A00(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -549,7 +549,7 @@ void fn_00652AB0(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -596,7 +596,7 @@ void fn_00652B60(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -643,7 +643,7 @@ void fn_00652F60(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -690,7 +690,7 @@ void fn_00653010(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -737,7 +737,7 @@ void fn_006530C0(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -784,7 +784,7 @@ void fn_00653170(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -831,7 +831,7 @@ void fn_00653570(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -878,7 +878,7 @@ void fn_00653620(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -925,7 +925,7 @@ void fn_006536D0(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 
@@ -972,7 +972,7 @@ void fn_00653780(void* self, void* out) {
         // Original: construct DerivedException in a local and raise it via CxxThrowException.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
+        lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
         return;
     }
 

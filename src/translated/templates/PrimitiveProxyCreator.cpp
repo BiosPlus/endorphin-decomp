@@ -28,7 +28,7 @@ void* __thiscall fn_004B4C30(void* /*self*/, ValuePtrResult* out, void* obj) {
         std::string msg("Could not bind ValuePtr to this object");
         uint8_t ex[32]{};
         ext_00403560(ex, &msg);
-        ext_006A6DD2(ex, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(ex, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
     void* typeObj = ext_0049CFF0();
     out->type = typeObj;
@@ -60,7 +60,7 @@ void* fn_00500150(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049CFF0();
@@ -95,7 +95,7 @@ void* fn_005001F0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049CFF0();
@@ -130,7 +130,7 @@ void* fn_00500850(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -165,7 +165,7 @@ void* fn_005008F0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049DA40();
@@ -200,7 +200,7 @@ void* fn_00500990(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049DA40();
@@ -235,7 +235,7 @@ void* fn_00500A30(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049DA40();
@@ -270,7 +270,7 @@ void* fn_00500AD0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049DA40();
@@ -305,7 +305,7 @@ void* fn_0050B0C0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_00498F90();
@@ -340,7 +340,7 @@ void* fn_0050B160(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -375,7 +375,7 @@ void* fn_0050B200(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -410,7 +410,7 @@ void* fn_0050B2A0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_00498F90();
@@ -445,7 +445,7 @@ void* fn_0050B340(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -480,7 +480,7 @@ void* fn_0050EA20(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049DA40();
@@ -515,7 +515,7 @@ void* fn_0050EAC0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -550,7 +550,7 @@ void* fn_0050EB60(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_00498F90();
@@ -585,7 +585,7 @@ void* fn_0050EC00(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -620,7 +620,7 @@ void* fn_0050ECA0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_0049DA40();
@@ -655,7 +655,7 @@ void* fn_00514320(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -690,7 +690,7 @@ void* fn_005143C0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -725,7 +725,7 @@ void* fn_00514460(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -760,7 +760,7 @@ void* fn_00514500(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -795,7 +795,7 @@ void* fn_005145A0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -830,7 +830,7 @@ void* fn_00514640(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -865,7 +865,7 @@ void* fn_005146E0(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -900,7 +900,7 @@ void* fn_00514780(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_004BA270();
@@ -935,7 +935,7 @@ void* fn_00524F80(void* self, void* out_pair, void* src_obj) {
         auto str_ctor = reinterpret_cast<StringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
         str_ctor(str_buf, "Could not bind ValuePtr to this object");
         ext_00403560(exc_buf, str_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(0x009D47A4u)));
     }
 
     void* type_ptr = ext_00498F90();

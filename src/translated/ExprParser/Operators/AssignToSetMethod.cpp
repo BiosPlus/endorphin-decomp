@@ -14,13 +14,13 @@ void __thiscall fn_006A1FB0(void* self, uint8_t* arg0, uint8_t* arg1) {
     uint8_t* begin = lift_field<uint8_t*>(arg1, 0x04);
     int32_t count = 0;
     if (begin == nullptr) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
     uint8_t* end = lift_field<uint8_t*>(arg1, 0x08);
     count = static_cast<int32_t>(end - begin) >> 3;
     if (count < 1) {
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 

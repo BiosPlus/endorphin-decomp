@@ -316,9 +316,8 @@ namespace lift_005B65E0 {
 extern uint32_t mem_009DEC1C;
 
 void fn_005B65E0(void) {
-    alignas(8) uint8_t exception[0x28] = {};
-    ext_0046C3C0(exception);
-    ext_006A6DD2(exception, reinterpret_cast<const void*>(&mem_009DEC1C));
+    (void)&mem_009DEC1C;
+    lift_exc::throw_null_target(0x009DEC1Cu);
 }
 } // namespace lift_005B65E0
 

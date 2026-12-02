@@ -41,7 +41,7 @@ void fn_006A1E20(void* self, void* out, void* in) {
     int32_t in_count = static_cast<int32_t>(in_end - in_begin) >> 3;
     if (in_begin == 0 || in_count < 1) {
         (void)&mem_00A183E8;
-        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
+        lift_exc::throw_cxx_exception();
         return;
     }
 

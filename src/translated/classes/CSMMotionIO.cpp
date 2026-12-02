@@ -84,7 +84,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         uint8_t exc_buf[64]{};
         ext_00403560(exc_buf, &msg);
         lift_field<uint32_t>(exc_buf, 0x0) = 0x009570DC;
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009F8908));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009F8908));
     }
 
     (static_cast<void>(0), ext_00571E80(self, &ofs));
@@ -257,7 +257,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
                 void* msg = ext_00571E20();
                 uint8_t exc[64] = {};
                 ext_0041FF30(exc, msg, reinterpret_cast<const void*>(static_cast<uintptr_t>((int32_t)(uintptr_t)cur)));
-                ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
+                lift_exc::throw_cxx_exception(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
             }
             ext_00539FB0(node, vec3);
             if (cur >= *(uint8_t**)(vec_obj + 8)) {

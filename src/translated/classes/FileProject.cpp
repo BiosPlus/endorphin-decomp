@@ -90,7 +90,7 @@ extern bool __fastcall fn_00666DE0(void* self, uint32_t edx, const char* arg1, c
             const char* cstr = reinterpret_cast<cstr_fn>(static_cast<uintptr_t>(mem_00924FF0))(s);
             reinterpret_cast<ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_copy, 0, cstr);
             ext_0065C770(exc_buf, 0, root_node, 10, str_copy);
-            ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x00A14D3Cu));
+            lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x00A14D3Cu));
         }
     }
 

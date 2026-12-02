@@ -2456,7 +2456,7 @@ void* fn_00541580(void* self, const void* arg0) {
     lift_field<uint8_t>(frame, 0x70) = 1;
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
-    ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    lift_exc::throw_cxx_exception(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
     return nullptr;
 }
 } // namespace lift_00541580
@@ -2552,7 +2552,7 @@ void __thiscall fn_00541630(void* self, uint8_t key_buf[28]) {
 
         uint8_t exc_buf[64]{};
         ext_0041FF30(exc_buf, msg_buf, key_buf);
-        ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009D3748));
+        lift_exc::throw_cxx_exception(exc_buf, reinterpret_cast<void*>(0x009D3748));
         return;
     }
 
@@ -3660,7 +3660,7 @@ void fn_0054ED50(void* self, uint32_t newCap) {
         ext_00480DD0(reinterpret_cast<const uint8_t*>(addrToPtr(curBegin)), reinterpret_cast<const uint8_t*>(addrToPtr(end)), reinterpret_cast<uint8_t*>(newBuf), self, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(newCap)), 0);
     } catch (...) {
         ext_006A5C5C(newBuf);
-        ext_006A6DD2(nullptr, nullptr);
+        lift_exc::throw_cxx_exception(nullptr, nullptr);
     }
 
     uint32_t oldBegin = lift_field<uint32_t>(self, 0x04);
@@ -5489,7 +5489,7 @@ void __thiscall fn_0054F420(void* self, [[maybe_unused]] std::uint32_t hiddenArg
         } catch (...) {
             ext_00536290(self, newBuf, midEnd);
             ext_006A5C5C(newBuf);
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
 
         if (oldBegin != nullptr) {
@@ -5511,7 +5511,7 @@ void __thiscall fn_0054F420(void* self, [[maybe_unused]] std::uint32_t hiddenArg
             ext_0054F2C0(self, oldEnd, count - tailCount, tmp);
         } catch (...) {
             ext_00536290(self, pos + shiftBytes, oldEnd + shiftBytes);
-            ext_006A6DD2(nullptr, nullptr);
+            lift_exc::throw_cxx_exception(nullptr, nullptr);
         }
         lift_field<std::uint8_t*>(self, 0x08) = oldEnd + shiftBytes;
         ext_0054F1B0(pos, lift_field<std::uint8_t*>(self, 0x08) - shiftBytes, tmp);
