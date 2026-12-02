@@ -7941,3 +7941,59 @@ extern uint32_t sub_007F88F0(
     return 1;
 }
 } // namespace lift_007F88F0
+
+// [0x007FB560]
+namespace lift_007FB560 {
+// @name testSweptBoxSpherePair
+// @summary Swept OBB-vs-sphere-as-OBB intersection test storing contact time in output struct
+// @field Pair +0x00 uint32_t objA
+// @field Pair +0x04 uint32_t objB
+// @field ContactResult +0x00 const void* pair
+// @field ContactResult +0x04 float timeOfImpact
+
+
+uint32_t ext_007C6FA0(uint32_t obj);
+uint32_t ext_007C6F70(uint32_t obj);
+uint32_t ext_007C7000(uint32_t obj);
+float ext_007CB970(uint32_t obj);
+uint32_t ext_007CA8D0(uint32_t ptr);
+int ext_007F88F0(uint32_t boxAExtents, uint32_t boxATransform, uint32_t boxAVelocity,
+                 const float* boxBExtents, uint32_t boxBTransform, uint32_t boxBVelocity,
+                 float dt, float* outT, float* outNormal);
+
+extern double mem_0092C510;
+extern double mem_0092A270;
+
+void sub_007FB560(const void* pair, float dt, void* outResult) {
+    lift_field<float>(outResult, 0x04) = dt;
+    lift_field<const void*>(outResult, 0x00) = pair;
+
+    uint32_t objA = lift_field<uint32_t>(pair, 0x00);
+    uint32_t velA = ext_007C6FA0(objA);
+
+    uint32_t objB = lift_field<uint32_t>(pair, 0x04);
+    uint32_t velB = ext_007C6FA0(objB);
+
+    uint32_t xformA = ext_007C6F70(lift_field<uint32_t>(pair, 0x00));
+    uint32_t xformB = ext_007C6F70(lift_field<uint32_t>(pair, 0x04));
+
+    uint32_t shapeA = ext_007C7000(lift_field<uint32_t>(pair, 0x00));
+    uint32_t shapeB = ext_007C7000(lift_field<uint32_t>(pair, 0x04));
+
+    float radius = ext_007CB970(shapeB);
+    float sqrt2 = static_cast<float>(std::sqrt(mem_0092C510));
+    float halfExtent = static_cast<float>((mem_0092C510 / (static_cast<double>(sqrt2) + mem_0092A270)) * radius);
+
+    uint32_t boxAExtents = ext_007CA8D0(shapeA);
+
+    float boxBExtents[3] = { halfExtent, halfExtent, halfExtent };
+    float outT = 0.0f;
+    float outNormal[3] = { 0.0f, 0.0f, 0.0f };
+
+    if (ext_007F88F0(boxAExtents, xformA, velA, boxBExtents, xformB, velB, dt, &outT, outNormal) != 0) {
+        lift_field<float>(outResult, 0x04) = outT;
+    } else {
+        lift_field<float>(outResult, 0x04) = dt;
+    }
+}
+} // namespace lift_007FB560
