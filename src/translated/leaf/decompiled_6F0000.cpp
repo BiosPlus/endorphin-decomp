@@ -8617,3 +8617,42 @@ extern void* __thiscall fn_006F70F0(void* self, const char* arg0, int32_t arg1) 
     return esi;
 }
 } // namespace lift_006F70F0
+
+// [0x006F6950]
+namespace lift_006F6950 {
+// @name Unknown::setBoolFlagAndParam
+// @class Unknown
+// @summary Stores the byte flag at self+0x3160 and updates parameter 0xA7 to 0 or 1 via the inner object at self+0x6958 (also includes adjacent 0x006F6980).
+// @field Unknown +0x29F0 int32_t field_0x29F0
+// @field Unknown +0x3160 uint8_t field_0x3160
+// @field Unknown +0x6958 void* field_0x6958
+
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern void __fastcall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern void __fastcall ext_0077FF90(void* self, int32_t index, double value);
+
+extern void __fastcall fn_006F6950(void* self, uint8_t value) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    uint32_t flag = (value != 0) ? 1u : 0u;
+    *reinterpret_cast<uint8_t*>(base + 0x3160) = value;
+
+    void* inner = *reinterpret_cast<void**>(base + 0x6958);
+    int32_t target = ext_006F76F0(inner);
+
+    ext_0077FEF0(reinterpret_cast<void*>(static_cast<intptr_t>(target)), 0xA7u, flag);
+}
+
+// Adjacent function at 0x006F6980 included in the 0x006F6950 disassembly span.
+extern void __fastcall fn_006F6980(void* self, int32_t value) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<int32_t*>(base + 0x29F0) = value;
+
+    void* inner = *reinterpret_cast<void**>(base + 0x6958);
+    double d = static_cast<double>(value);
+    int32_t target = ext_006F76F0(inner);
+
+    ext_0077FF90(reinterpret_cast<void*>(static_cast<intptr_t>(target)), 0, d);
+}
+} // namespace lift_006F6950
