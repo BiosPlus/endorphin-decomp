@@ -6677,3 +6677,61 @@ void fn_00742DD0(void* self, void* arg) {
     ext_00726840(subobject_plus4(self));
 }
 } // namespace lift_00742DD0
+
+// [0x007425F0]
+namespace lift_007425F0 {
+extern int32_t ext_006CD320(void* self);
+extern int32_t ext_006BC600(void* self);
+extern void ext_00742710(void* self, void* node, int32_t flag);
+extern void ext_007427A0(void* self, void* node, int32_t flag);
+extern void ext_00722040(void* node, int32_t a, uint32_t b, int32_t c, int32_t d);
+extern uint8_t ext_00722190();
+extern void* ext_00785810(void* self);
+extern const char* ext_007858A0(void* self, void* node, int32_t flag);
+extern void ext_00785890(void* self);
+
+// @name Unknown::processNodeAndChildren_007425F0
+// @class Unknown
+// @summary Recursively processes a node and its children, initializing or resampling curves based on node flags, then updates range and optionally runs a visitor.
+void fn_007425F0(void* self, void* node, int32_t flag) {
+    bool modified = false;
+    const int32_t hasInitFlag = ext_006CD320(node);
+    int32_t effectiveFlag = ext_006BC600(node);
+    if (effectiveFlag == 0) {
+        effectiveFlag = flag;
+    }
+
+    if (hasInitFlag != 0) {
+        ext_00742710(self, node, effectiveFlag);
+        modified = true;
+    } else {
+        if (flag != 0) {
+            ext_007427A0(self, node, effectiveFlag);
+            modified = true;
+        }
+
+        void** vtbl = *reinterpret_cast<void***>(node);
+        using GetCountFn = int32_t (*)(void* self);
+        const int32_t count = reinterpret_cast<GetCountFn>(vtbl[0x14 / sizeof(void*)])(node);
+
+        for (int32_t i = 0; i < count; ++i) {
+            void** childVtbl = *reinterpret_cast<void***>(node);
+            using GetChildFn = void* (*)(void* self, int32_t index);
+            void* child = reinterpret_cast<GetChildFn>(childVtbl[0x18 / sizeof(void*)])(node, i);
+            fn_007425F0(self, child, effectiveFlag);
+        }
+    }
+
+    if (!modified) {
+        return;
+    }
+
+    ext_00722040(node, 1, 0x80000000u, -1, 0x7fffffff);
+    if (ext_00722190() != 0) {
+        uint8_t visitor[0xB0] = {};
+        ext_00785810(visitor);
+        ext_007858A0(visitor, node, 1);
+        ext_00785890(visitor);
+    }
+}
+} // namespace lift_007425F0
