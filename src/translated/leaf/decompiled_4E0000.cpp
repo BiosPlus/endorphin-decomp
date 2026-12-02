@@ -8960,3 +8960,209 @@ void* __thiscall fn_004E6630(void* self, const void* p1, uint32_t p2, uint32_t p
     return self;
 }
 } // namespace lift_004E6630
+
+// [0x004E27A0]
+namespace lift_004E27A0 {
+// @name sub_004E27A0
+// @summary Updates pose rotation, calibration, and root transform for tracked targets over time.
+// @field Target +0x04 void* field_0x04
+// @field Target +0x08 void* field_0x08
+// @field Target +0x14 void* field_0x14
+// @field Target +0x20 void* field_0x20
+// @field Target +0x24 float field_0x24
+// @field Target +0x28 float field_0x28
+// @field Target +0x2c float field_0x2c
+// @field Target +0x30 uint8_t field_0x30
+// @field Target +0x74 uint8_t field_0x74
+// @field Target +0xb8 uint8_t field_0xb8
+// @field Target +0xfc uint8_t field_0xfc
+// @field Target +0x160 uint8_t field_0x160
+// @field Target +0x164 uint8_t field_0x164
+// @field Target +0x194 float field_0x194
+// @field Target +0x198 float field_0x198
+// @field Target +0x19c float field_0x19c
+// @field Target +0x1a4 void* field_0x1a4
+// @field Target +0x1a8 void* field_0x1a8
+
+
+    extern const double mem_00996B98;
+    extern const double mem_00A3D6C8;
+    extern const double mem_0092C180;
+    extern const float mem_00949D34;
+    extern const char* mem_00A8F2B4;
+    extern const char* mem_00A8F2B8;
+    extern const uint32_t mem_00924FE4;
+    extern const uint32_t mem_00924FF4;
+    extern const uint32_t mem_00925134;
+
+    void ext_0088DCBF();
+    bool __thiscall ext_005DF910(void* self, const void* key);
+    void* ext_00660A50();
+    float* __thiscall ext_0051AD40(void* self, float t);
+    void ext_00693DB0(float* q1, const float* q2, float t);
+    void __thiscall ext_00672150(void* self, const float* q);
+    void* __thiscall ext_0041CE40(void* self, const char* str);
+    void __thiscall ext_00672080(void* self, float val);
+    void __thiscall ext_006720C0(void* self, int val);
+    void __thiscall ext_006720E0(void* self, const void* str);
+    float __thiscall ext_0051AC30(void* self, float x);
+    void __thiscall ext_006944D0(void* self, void* src);
+    void __thiscall ext_0067E510(void* self, const void* p);
+
+namespace {
+struct DispatchHandle {
+    void* vtable;
+    void* target;
+};
+
+inline void dispatch_symbol(void* resolver, uint32_t id, const char* name, void* val_obj) {
+    std::string key(name);
+    DispatchHandle out_handle{nullptr, nullptr};
+    using ResolveFn = DispatchHandle* (__thiscall*)(void*, DispatchHandle*, const std::string*, uint32_t, uint32_t);
+    auto resolve_fn = reinterpret_cast<ResolveFn>((*reinterpret_cast<uintptr_t**>(resolver))[0x14 / 4]);
+    DispatchHandle* h = resolve_fn(resolver, &out_handle, &key, id, 0);
+
+    using ApplyFn = void (__stdcall*)(DispatchHandle*, void*);
+    auto apply_fn = reinterpret_cast<ApplyFn>((*reinterpret_cast<uintptr_t**>(h->target))[0xa4 / 4]);
+    apply_fn(h, val_obj);
+
+    if (out_handle.target) {
+        using ReleaseFn = void (__thiscall*)(void*, DispatchHandle*);
+        auto rel_fn = reinterpret_cast<ReleaseFn>((*reinterpret_cast<uintptr_t**>(out_handle.target))[0x78 / 4]);
+        rel_fn(out_handle.target, &out_handle);
+    }
+}
+
+inline void release_val_obj(void* val_obj) {
+    void* target = *reinterpret_cast<void**>(reinterpret_cast<char*>(val_obj) + 4);
+    if (target) {
+        using ReleaseFn = void (__thiscall*)(void*, void*);
+        auto rel_fn = reinterpret_cast<ReleaseFn>((*reinterpret_cast<uintptr_t**>(target))[0x78 / 4]);
+        rel_fn(target, val_obj);
+    }
+}
+} // namespace
+
+void __thiscall fn_004E27A0(void* self, float arg0, float arg1) {
+    (void)ext_0088DCBF;
+    (void)mem_00924FE4;
+    (void)mem_00924FF4;
+    (void)mem_00925134;
+    float val = arg0 * static_cast<float>(mem_00996B98);
+    bool flag_f = true;
+    double eps = mem_00A3D6C8;
+    if (eps >= static_cast<double>(val)) {
+        flag_f = false;
+    }
+    float eps_f = static_cast<float>(eps);
+    if (eps_f > val) {
+        val = eps_f;
+    } else if (static_cast<double>(val) > mem_0092C180) {
+        val = mem_00949D34;
+    }
+
+    bool flag_e = false;
+    {
+        std::string key(mem_00A8F2B4);
+        void* map_holder = reinterpret_cast<char*>(*reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x20)) + 0x28;
+        if (ext_005DF910(map_holder, &key)) {
+            flag_e = true;
+        }
+    }
+
+    char* it_vec2 = *reinterpret_cast<char**>(reinterpret_cast<char*>(self) + 0x14);
+    char* it_vec1 = *reinterpret_cast<char**>(reinterpret_cast<char*>(self) + 0x04);
+    char* end_vec1 = *reinterpret_cast<char**>(reinterpret_cast<char*>(self) + 0x08);
+
+    while (it_vec1 != end_vec1) {
+        uint32_t id = *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>(it_vec1) + 0x40);
+        void* resolver = ext_00660A50();
+        float* q_ptr = ext_0051AD40(it_vec1 + 0x4, arg1);
+        float q[4] = { q_ptr[0], q_ptr[1], q_ptr[2], q_ptr[3] };
+
+        float f28 = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x28);
+        float f2c = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x2c);
+        if (f28 > f2c) {
+            ext_00693DB0(reinterpret_cast<float*>(it_vec2), q, f2c / f28);
+        }
+
+        if (flag_f) {
+            uint64_t val_obj[2] = {0, 0};
+            ext_00672150(val_obj, q);
+            dispatch_symbol(resolver, id, "setRawDesiredPoseRotation", val_obj);
+            release_val_obj(val_obj);
+
+            if (flag_e) {
+                uint64_t val_obj2[2] = {0, 0};
+                ext_0041CE40(val_obj2, mem_00A8F2B4);
+                dispatch_symbol(resolver, id, "setCalibration", val_obj2);
+                release_val_obj(val_obj2);
+
+                uint64_t val_obj3[2] = {0, 0};
+                ext_00672080(val_obj3, val);
+                dispatch_symbol(resolver, id, "scaleCalibration", val_obj3);
+                release_val_obj(val_obj3);
+
+                uint64_t val_obj4[2] = {0, 0};
+                ext_006720C0(val_obj4, 100);
+                dispatch_symbol(resolver, id, "clampCalibration", val_obj4);
+                release_val_obj(val_obj4);
+            }
+        } else {
+            uint64_t val_obj5[2] = {0, 0};
+            std::string cal_str(mem_00A8F2B8);
+            ext_006720E0(val_obj5, &cal_str);
+            dispatch_symbol(resolver, id, "setCalibration", val_obj5);
+            release_val_obj(val_obj5);
+        }
+
+        it_vec1 += 0x68;
+        it_vec2 += 0x10;
+    }
+
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(self) + 0x160) != 0) {
+        float* q2_ptr = ext_0051AD40(reinterpret_cast<char*>(self) + 0xfc, arg1);
+        float q2[4] = { q2_ptr[0], q2_ptr[1], q2_ptr[2], q2_ptr[3] };
+        float x = ext_0051AC30(reinterpret_cast<char*>(self) + 0x30, arg1);
+        float y = ext_0051AC30(reinterpret_cast<char*>(self) + 0x74, arg1);
+        float z = ext_0051AC30(reinterpret_cast<char*>(self) + 0xb8, arg1);
+
+        float f28 = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x28);
+        float f2c = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x2c);
+        if (f28 > f2c) {
+            float t = f2c / f28;
+            float q_tmp[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+            ext_006944D0(q_tmp, reinterpret_cast<char*>(self) + 0x164);
+            ext_00693DB0(q_tmp, q2, t);
+            float inv_t = 1.0f - t;
+            x = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x194) * inv_t + x * t;
+            y = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x198) * inv_t + y * t;
+            z = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x19c) * inv_t + z * t;
+        }
+
+        float mat[16] = {
+            1.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 1.0f, 0.0f,
+            x,    y,    z,    1.0f
+        };
+        ext_0067E510(&mat[1], q2);
+
+        auto apply_mat = [&mat](void* obj) {
+            if (obj) {
+                void* sub = *reinterpret_cast<void**>(reinterpret_cast<char*>(obj) + 0x234);
+                if (sub) {
+                    using MatFn = void (__thiscall*)(void*, float*);
+                    auto fn = reinterpret_cast<MatFn>((*reinterpret_cast<uintptr_t**>(sub))[0xac / 4]);
+                    fn(sub, mat);
+                }
+            }
+        };
+        apply_mat(*reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1a8));
+        apply_mat(*reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1a4));
+    }
+
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x2c) +=
+        *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x24);
+}
+} // namespace lift_004E27A0
