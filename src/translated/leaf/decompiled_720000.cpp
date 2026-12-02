@@ -9700,3 +9700,97 @@ void __thiscall fn_0072E570(void* self) {
     ext_00726690(lift_field<uint8_t*>(self, 0xAC) + 4);
 }
 } // namespace lift_0072E570
+
+// [0x0072DDD0] sub_0072DDD0 (288 bytes)
+namespace lift_0072DDD0 {
+// Known callee 0x0072CB90: sub_0072CB90 (Auto-lifted identical-shape clone of 0x007721F0 (sub_007721F0).)
+extern void* __cdecl ext_0072CB90();
+// Known callee 0x0072EFC0: FbxReader::readSummary (Searches FBX frames backwards for "Summary", reads version/flags/content counts/scene info/config entries, and closes the frame.)
+extern bool __thiscall ext_0072EFC0(void* self, int32_t* outIndex);
+// Known callee 0x00724FA0: sub_00724FA0 (Auto-lifted identical-shape clone of 0x00711A90 (Unknown::TestFlag0x08At0x78).)
+extern uint8_t __thiscall ext_00724FA0(void* self);
+// Known callee 0x0072FDD0: Unknown::dispatchSplitTimeValue_0072FDD0 (Splits a time value via subobject; if it yields (5, 8, 0) runs the keyed lookup/finalize path, otherwise sets the flag at +0xAC to 0 or 1.)
+extern void __thiscall ext_0072FDD0(void* self, uint8_t flag);
+// Known callee 0x0072E570: FbxImporter::retrieveContentInfo (Retrieves FBX content counts and metadata from the reader subobject, loads config entries and scene info.)
+extern void __thiscall ext_0072E570(void* self);
+// Known callee 0x00725940: FbxWriter::finalizeHeaderAndClose (Finalizes FBX header/key block writing if in a valid active state, then resets writer state.)
+extern uint8_t __thiscall ext_00725940(void* self);
+// Known callee 0x0072F230: SceneWriter::writeHeaderAndTakes (Writes the FBX Summary (version, template, password protection, content counts), SceneInfo, and Takes sections, then finalizes the writer.)
+extern void* __thiscall ext_0072F230(void* self, DWORD flag);
+// Known callee 0x006E7440: Unknown::assignStringByIndex_006E7440 (Stores the index in this, looks up the C string at that index in the table at +0x54, and assigns it via ext_006B9EC0 on (this + 8); returns that call's result.)
+extern void* __thiscall ext_006E7440(void* self, DWORD index);
+
+// @name FbxReader::selectSubobjectAndLoadSummary_0072DDD0
+// @class FbxReader
+// @summary Optionally swaps the active subobject at +0xAC, reads the FBX Summary and dispatches content loading/writing; returns the pending handle when successful, else 0.
+// @field FbxReader +0xAC void* activeSubobject
+// @field FbxReader +0xB4 void* pendingHandle
+extern void* __thiscall fn_0072DDD0(void* self, void* sub, uint8_t flag) {
+    bool bl = true;
+    void* edi = nullptr;
+
+    auto active = [&]() -> void* { return lift_field<void*>(self, 0xAC); };
+
+    // Processes the active subobject; returns the value of bl.
+    auto process = [&]() -> bool {
+        void* cur = active();
+        if (lift_field<int32_t>(cur, 0x1C8) != -1) {
+            if (flag != 0) {
+                ext_0072E570(self);
+                return true;
+            }
+            return false;
+        }
+        int32_t localIndex = 0;
+        if (ext_0072EFC0(self, &localIndex)) {
+            ext_0072FDD0(self, 1);
+            return true;
+        }
+        if (flag == 0) {
+            return false;
+        }
+        if (ext_00724FA0(static_cast<uint8_t*>(active()) + 4) == 0) {
+            return false;
+        }
+        ext_0072FDD0(self, 0);
+        ext_0072E570(self);
+        ext_00725940(static_cast<uint8_t*>(active()) + 4);
+        ext_0072F230(self, 0);
+        return true;
+    };
+
+    lift_field<void*>(self, 0xB4) = nullptr;
+    edi = ext_0072CB90();
+    if (edi == nullptr) {
+        bl = false;
+    } else {
+        lift_field<void*>(self, 0xB4) = edi;
+        if (sub == nullptr && active() == nullptr) {
+            ext_006E7440(static_cast<uint8_t*>(self) + 8, 3);
+            bl = false;
+        } else {
+            void* saved = nullptr;
+            if (sub != nullptr) {
+                saved = active();
+                lift_field<void*>(self, 0xAC) = sub;
+            }
+            bl = process();
+            if (sub != nullptr) {
+                lift_field<void*>(self, 0xAC) = saved;
+            }
+        }
+    }
+
+    lift_field<void*>(self, 0xB4) = nullptr;
+    if (bl) {
+        return edi;
+    }
+    if (edi != nullptr) {
+        void* vtbl = lift_field<void*>(edi, 0);
+        using Slot1 = void(__thiscall*)(void*, DWORD);
+        Slot1 slot = reinterpret_cast<Slot1>(lift_field<void*>(vtbl, 4));
+        slot(edi, 0);
+    }
+    return nullptr;
+}
+} // namespace lift_0072DDD0

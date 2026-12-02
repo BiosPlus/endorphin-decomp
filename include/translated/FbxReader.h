@@ -9,7 +9,9 @@
 namespace lifted_layout {
 struct FbxReader_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x0072EFC0)
-    // +0xAC  uint8_t*                 field_0xAC  (evidence: 0x0072EFC0)
-    // +0xB4  uint8_t*                 field_0xB4  (evidence: 0x0072EFC0)
+    // +0xAC  void*                    activeSubobject  (evidence: 0x0072DDD0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  uint8_t*                 field_0xAC  (evidence: 0x0072EFC0) // CONFLICT: multiple definitions at +0xAC
+    // +0xB4  uint8_t*                 field_0xB4  (evidence: 0x0072EFC0) // CONFLICT: multiple definitions at +0xB4
+    // +0xB4  void*                    pendingHandle  (evidence: 0x0072DDD0) // CONFLICT: multiple definitions at +0xB4
 };
 } // namespace lifted_layout
