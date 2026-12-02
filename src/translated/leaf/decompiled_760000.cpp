@@ -6056,3 +6056,559 @@ extern void* __thiscall fn_0076B1E0(void* self, void* source) {
     return result;
 }
 } // namespace lift_0076B1E0
+
+// [0x0076EBB0]
+namespace lift_0076EBB0 {
+// @name CameraExporter::exportCamera
+// @class CameraExporter
+// @summary Exports camera position, rotation, focal length/FOV, and interest target animation tracks into a newly allocated extended mesh/camera buffer.
+// @field CameraExporter +0x300 uint8_t m_bExportAnimation
+
+
+    void __thiscall ext_006D2370(void* self);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void __thiscall ext_006D2160(void* self);
+    void __thiscall ext_006D80A0(void* self);
+    void __thiscall ext_006D2300(void* self, uint32_t n);
+    void* __thiscall ext_006DC480(void* self);
+    void __thiscall ext_006C9340(void* self, int64_t* p, int64_t* q);
+    int64_t __thiscall ext_006DABA0(void* self, uint8_t flag, int32_t mode);
+    void* __thiscall ext_006C9370(void* self);
+    void* __thiscall ext_006C9390(void* self);
+    void* __thiscall ext_006C93B0(void* self);
+    void* __thiscall ext_006C93D0(void* self);
+    void* __thiscall ext_006C93F0(void* self);
+    void* __thiscall ext_006C9410(void* self);
+    void* __thiscall ext_006C9520(void* self);
+    void* __thiscall ext_006C9570(void* self);
+    int32_t __thiscall ext_006CA6A0(void* self);
+    void __thiscall ext_006DA370(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6);
+    void* __thiscall ext_006C3250(void* self, void* out);
+    void* __thiscall ext_006C32C0(void* self, void* out);
+    void* __cdecl ext_006A5C62(uint32_t size);
+    void* __thiscall ext_006CA140(void* self);
+    void __thiscall ext_006CA500(void* self, int32_t n);
+    void* __thiscall ext_006CA020(void* self, int n);
+    void* __thiscall ext_006D23F0(void* self, uint32_t index);
+    void __thiscall ext_006C9B70(void* self, uint32_t a1, uint32_t a2, float a3, uint32_t a4, uint32_t a5, uint32_t a6);
+    uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+    void* __thiscall ext_006C3030(void* self);
+    uint32_t __thiscall ext_0071BFA0(void* self);
+    double __thiscall ext_0071C1B0(void* self);
+    double __thiscall ext_0071CA40(void* self);
+    double __thiscall ext_0071CA10(void* self);
+    double __thiscall ext_0071C080(void* self);
+    double __thiscall ext_0071BFC0(void* self);
+    double __thiscall ext_0071C020(void* self);
+    float __thiscall ext_006C9E80(void* self);
+    void __thiscall ext_00789BA0(void* self, float value);
+    double __thiscall ext_0071B090(void* self);
+    void* __thiscall ext_006C2BB0(void* self);
+    void* __thiscall ext_00714570(void* self);
+    void __thiscall ext_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+    void __thiscall ext_00787430(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+    double __thiscall ext_006CD350(void* self, int32_t lo, int32_t hi, int32_t flag);
+    void __thiscall ext_006D26D0(void* self, const void* src);
+    void __thiscall ext_007873F0(void* self, const void* src);
+    double __thiscall ext_006D2700(const void* self, const void* other);
+    double __cdecl ext_006A7256(double x);
+    void* __thiscall ext_006D2720(const void* self, void* out, const void* rhs);
+    void* __thiscall ext_006D2630(void* self, void* out, const void* other);
+    void* __thiscall ext_006D2500(const void* self, void* out);
+    void __cdecl ext_0079F790(void* out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+    const char* __thiscall ext_006BADB0(void* self);
+    void* __thiscall ext_006C2720(void* self);
+    void* __thiscall ext_006B9D10(void* self);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    void* __thiscall ext_006BA220(void* self, const char* s);
+    const char* __thiscall ext_006E7460(void* self);
+    void __thiscall ext_006B9D70(void* self);
+    uint8_t __thiscall ext_007709E0(void* self, void* a0, void* a1, void* a2, void* a3, void* a4, uint32_t count);
+    uint8_t __thiscall ext_007714C0(void* self, void* items, float* out_floats, void* ctx, uint32_t count);
+
+    extern double mem_00993C98;
+    extern double mem_00993C80;
+    extern double mem_00993808;
+    extern double mem_00996C80;
+    extern double mem_00993C68;
+    extern char* (__cdecl *mem_009252D0)(char*, const char*, size_t);
+    extern char mem_00AAED44;
+
+namespace {
+
+struct SmallArray {
+    uint8_t data[0x18];
+};
+
+static void* allocChannelObj() {
+    void* mem = ext_006A5C62(0x98);
+    return mem ? ext_006CA140(mem) : nullptr;
+}
+
+static void initSingleKeyChannel(void* ch, double val, uint32_t tLo, uint32_t tHi) {
+    ext_006CA500(ch, 1);
+    void* entry = ext_006CA020(ch, 0);
+    ext_006C9B70(entry, tLo, tHi, static_cast<float>(val), 0, 0, 0);
+    ext_006CA540(ch, 1);
+}
+
+static void initChannelFromVec3(void* ch, void* vec3Buf, uint32_t idx, uint32_t tLo, uint32_t tHi) {
+    ext_006CA500(ch, 1);
+    void* entry = ext_006CA020(ch, 0);
+    double val = *reinterpret_cast<double*>(ext_006D23F0(vec3Buf, idx));
+    ext_006C9B70(entry, tLo, tHi, static_cast<float>(val), 0, 0, 0);
+    ext_006CA540(ch, 1);
+}
+
+static void deleteIfFlag(uint8_t flag, void* obj) {
+    if (flag && obj) {
+        using DtorFn = void(__thiscall*)(void*, int);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<DtorFn>(vtbl[0])(obj, 1);
+    }
+}
+
+static void copyTruncatedName(char* dst, const char* src, size_t maxLen, char* nullTermByte) {
+    size_t len = std::strlen(src);
+    if (len < maxLen) {
+        std::memcpy(dst, src, len + 1);
+    } else {
+        mem_009252D0(dst, src, maxLen);
+        *nullTermByte = '\0';
+    }
+}
+
+static int32_t getVtableType(void* obj) {
+    using GetTypeFn = int32_t(__thiscall*)(void*);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    return reinterpret_cast<GetTypeFn>(vtbl[0])(obj);
+}
+
+static bool isCameraType(int32_t t) {
+    return t == 4 || t == 5 || t == 6 || t == 9 || t == 7;
+}
+
+static double computeFovDegrees(void* camObj, bool useAngleMethod) {
+    double fov = useAngleMethod ? ext_0071C1B0(camObj) : ext_0071CA10(camObj);
+    double aspect = ext_0071C080(camObj);
+    double w = ext_0071BFC0(camObj);
+    double h = ext_0071C020(camObj);
+    double ratio = w / h;
+    double halfTan = std::tan(fov * mem_00993C98) * ratio * aspect;
+    return std::atan2(halfTan, 1.0) * mem_00993C80;
+}
+
+} // namespace
+
+void* __thiscall fn_0076EBB0(void* self, void* arg) {
+    uint8_t camPosBuf[0x38];
+    uint8_t camRotBuf[0x38];
+    uint8_t targetPosBuf[0x40];
+    ext_006D2370(camPosBuf);
+    ext_006D2370(camRotBuf);
+    ext_006D2370(targetPosBuf);
+
+    SmallArray posChArr, rotChArr, targetChArr;
+    SmallArray posOwnedArr, rotOwnedArr, targetOwnedArr;
+    ext_006D2130(&posChArr, 0x10, 4);
+    ext_006D2130(&rotChArr, 0x10, 4);
+    ext_006D2130(&targetChArr, 0x10, 4);
+    ext_006D2130(&posOwnedArr, 0x10, 1);
+    ext_006D2130(&rotOwnedArr, 0x10, 1);
+    ext_006D2130(&targetOwnedArr, 0x10, 1);
+
+    void** posCh = reinterpret_cast<void**>(posChArr.data + 0x10);
+    void** rotCh = reinterpret_cast<void**>(rotChArr.data + 0x10);
+    void** targetCh = reinterpret_cast<void**>(targetChArr.data + 0x10);
+    uint8_t* posOwned = posOwnedArr.data + 0x10;
+    uint8_t* rotOwned = rotOwnedArr.data + 0x10;
+    uint8_t* targetOwned = targetOwnedArr.data + 0x10;
+
+    void* result = nullptr;
+    void* extraRollCh = nullptr;
+    int64_t timeStart = 0;
+    int64_t timeEnd = 0;
+    int64_t timeDiff = 0;
+
+    if (!arg) {
+        ext_006D2160(&targetOwnedArr);
+        ext_006D2160(&rotOwnedArr);
+        ext_006D2160(&posOwnedArr);
+        ext_006D2160(&targetChArr);
+        ext_006D2160(&rotChArr);
+        ext_006D2160(&posChArr);
+        ext_006D80A0(targetPosBuf);
+        ext_006D80A0(camRotBuf);
+        ext_006D80A0(camPosBuf);
+        return nullptr;
+    }
+
+    ext_006D2300(&posChArr, 3);
+    ext_006D2300(&rotChArr, 3);
+    ext_006D2300(&targetChArr, 3);
+    ext_006D2300(&posOwnedArr, 3);
+    ext_006D2300(&rotOwnedArr, 3);
+    ext_006D2300(&targetOwnedArr, 3);
+
+    for (int i = 0; i < 3; ++i) {
+        posOwned[i] = 0;
+        rotOwned[i] = 0;
+        targetOwned[i] = 0;
+    }
+
+    uint8_t exportAnim = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x300);
+    uint8_t fovOwned = 0;
+    uint8_t extraRollOwned = 0;
+    uint8_t rollOwned = 0;
+
+    int32_t frameCount = 1;
+    int32_t targetFrameCount = 0;
+    void* fovCh = nullptr;
+    void* rollCh = nullptr;
+    double fovVal = 0.0;
+    double rollVal = 0.0;
+
+    if (exportAnim) {
+        void* entry = ext_006DC480(arg);
+        ext_006C9340(entry, &timeStart, &timeEnd);
+        frameCount = static_cast<int32_t>(ext_006DABA0(&timeEnd, 1, 6)) + 1;
+
+        posCh[0] = ext_006C9370(ext_006DC480(arg));
+        posCh[1] = ext_006C9390(ext_006DC480(arg));
+        posCh[2] = ext_006C93B0(ext_006DC480(arg));
+        rotCh[0] = ext_006C93D0(ext_006DC480(arg));
+        rotCh[1] = ext_006C93F0(ext_006DC480(arg));
+        rotCh[2] = ext_006C9410(ext_006DC480(arg));
+        fovCh = ext_006C9520(ext_006DC480(arg));
+        rollCh = ext_006C9570(ext_006DC480(arg));
+
+        int64_t zeroTime = 0;
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(posCh[i]) == 0) {
+                ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+                ext_006C3250(arg, camPosBuf);
+                posCh[i] = allocChannelObj();
+                posOwned[i] = 1;
+                initChannelFromVec3(posCh[i], camPosBuf, i, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+            }
+        }
+
+        for (int i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(rotCh[i]) == 0) {
+                ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+                ext_006C32C0(arg, camRotBuf);
+                rotCh[i] = allocChannelObj();
+                rotOwned[i] = 1;
+                initChannelFromVec3(rotCh[i], camRotBuf, i, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+            }
+        }
+
+        int32_t fovKeys = ext_006CA6A0(fovCh);
+        if (fovKeys == 0) {
+            ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+            void* camObj = ext_006C3030(arg);
+            uint32_t camMode = ext_0071BFA0(camObj);
+            if (camMode == 1) {
+                fovVal = ext_0071C1B0(ext_006C3030(arg));
+            } else if (camMode == 0) {
+                fovVal = ext_0071CA40(ext_006C3030(arg));
+            } else {
+                fovVal = computeFovDegrees(ext_006C3030(arg), false);
+            }
+            fovCh = allocChannelObj();
+            fovOwned = 1;
+            initSingleKeyChannel(fovCh, fovVal, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+        } else {
+            void* camObj = ext_006C3030(arg);
+            double aspect = ext_0071C080(camObj);
+            double ratio = ext_0071BFC0(camObj) / ext_0071C020(camObj);
+            ext_006CA500(fovCh, fovKeys);
+            for (int i = 0; i < fovKeys; ++i) {
+                void* item = ext_006CA020(fovCh, i);
+                float v = ext_006C9E80(item);
+                double halfTan = std::tan(static_cast<double>(v) * mem_00993C98) * ratio * aspect;
+                double deg = std::atan2(halfTan, 1.0) * mem_00993C80;
+                ext_00789BA0(item, static_cast<float>(deg));
+            }
+            ext_006CA540(fovCh, fovKeys);
+        }
+
+        if (ext_006CA6A0(rollCh) == 0) {
+            ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+            rollVal = ext_0071B090(ext_006C3030(arg));
+            rollCh = allocChannelObj();
+            rollOwned = 1;
+            initSingleKeyChannel(rollCh, rollVal, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+        }
+    } else {
+        int64_t zeroTime = 0;
+        frameCount = 1;
+        ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+        ext_006C3250(arg, camPosBuf);
+        ext_006C32C0(arg, camRotBuf);
+
+        void* camObj = ext_006C3030(arg);
+        uint32_t camMode = ext_0071BFA0(camObj);
+        if (camMode == 1) {
+            fovVal = ext_0071C1B0(ext_006C3030(arg));
+        } else if (camMode == 0) {
+            fovVal = ext_0071CA40(ext_006C3030(arg));
+        } else {
+            fovVal = computeFovDegrees(ext_006C3030(arg), true);
+        }
+        rollVal = ext_0071B090(ext_006C3030(arg));
+
+        for (int i = 0; i < 3; ++i) {
+            posCh[i] = allocChannelObj();
+            rotCh[i] = allocChannelObj();
+            posOwned[i] = 1;
+            rotOwned[i] = 1;
+            initChannelFromVec3(posCh[i], camPosBuf, i, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+            initChannelFromVec3(rotCh[i], camRotBuf, i, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+        }
+
+        fovCh = allocChannelObj();
+        fovOwned = 1;
+        initSingleKeyChannel(fovCh, fovVal, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+
+        rollCh = allocChannelObj();
+        rollOwned = 1;
+        initSingleKeyChannel(rollCh, rollVal, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+    }
+
+    void* targetObj = ext_006C2BB0(arg);
+    if (targetObj) {
+        void* entry = ext_006DC480(targetObj);
+        ext_006C9340(entry, &timeStart, &timeEnd);
+        targetFrameCount = static_cast<int32_t>(ext_006DABA0(&timeEnd, 1, 6)) + 1;
+
+        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x300)) {
+            targetCh[0] = ext_006C9370(ext_006DC480(targetObj));
+            targetCh[1] = ext_006C9390(ext_006DC480(targetObj));
+            targetCh[2] = ext_006C93B0(ext_006DC480(targetObj));
+
+            int64_t zeroTime = 0;
+            for (int i = 0; i < 3; ++i) {
+                if (ext_006CA6A0(targetCh[i]) == 0) {
+                    ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+                    ext_006C3250(targetObj, camPosBuf);
+                    targetCh[i] = allocChannelObj();
+                    targetOwned[i] = 1;
+                    initChannelFromVec3(targetCh[i], camPosBuf, i, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+                }
+            }
+        } else {
+            int64_t zeroTime = 0;
+            ext_006DA370(&zeroTime, 0, 0, 0, 0, 0, 6);
+            ext_006C3250(targetObj, camPosBuf);
+            for (int i = 0; i < 3; ++i) {
+                targetCh[i] = allocChannelObj();
+                targetOwned[i] = 1;
+                initChannelFromVec3(targetCh[i], camPosBuf, i, static_cast<uint32_t>(zeroTime), static_cast<uint32_t>(zeroTime >> 32));
+            }
+        }
+    } else {
+        uint8_t vecA[0x28], vecB[0x28], vecC[0x28], vecD[0x28], vecE[0x28], vecF[0x20];
+        uint8_t localCtx[0x60];
+        ext_006D2370(vecA);
+        ext_006D2370(vecB);
+        ext_006D2370(vecC);
+        ext_006D2370(vecD);
+        ext_006D2370(vecE);
+        ext_006D2370(vecF);
+        ext_00714570(localCtx);
+
+        targetFrameCount = frameCount;
+        for (int i = 0; i < 3; ++i) {
+            targetCh[i] = allocChannelObj();
+            targetOwned[i] = 1;
+            ext_006CA500(targetCh[i], frameCount);
+        }
+        extraRollCh = allocChannelObj();
+        extraRollOwned = 1;
+        ext_006CA500(extraRollCh, frameCount);
+
+        int64_t sampleTime = 0;
+        for (int f = 0; f < frameCount; ++f) {
+            ext_006DAB00(&sampleTime, 0, 0, 0, f, 0, 0, 6);
+            ext_00787430(targetPosBuf, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
+
+            double pos[3], rot[3];
+            for (int i = 0; i < 3; ++i) {
+                pos[i] = ext_006CD350(posCh[i], static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), 0);
+                *reinterpret_cast<double*>(ext_006D23F0(vecC, i)) = pos[i];
+                rot[i] = ext_006CD350(rotCh[i], static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), 0);
+                *reinterpret_cast<double*>(ext_006D23F0(vecD, i)) = rot[i];
+            }
+
+            double rx = rot[0] * mem_00993808;
+            double ry = rot[1] * mem_00993808;
+            double rz = rot[2] * mem_00993808;
+            double sx = std::sin(rx), cx = std::cos(rx);
+            double sy = std::sin(ry), cy = std::cos(ry);
+            double sz = std::sin(rz), cz = std::cos(rz);
+
+            double m00 = cz * cy;
+            double m01 = cz * sy * sx - sz * cx;
+            double m02 = cz * sy * cx + sz * sx;
+            double m10 = sz * cy;
+            double m11 = sz * sy * sx + cz * cx;
+            double m12 = sz * sy * cx - cz * sx;
+            double m20 = -sy;
+            double m21 = cy * sx;
+            double m22 = cy * cx;
+
+            ext_00787430(vecA, 0, 0x40240000, 0, 0, 0, 0, 0, 0x3FF00000);
+            double* vA = reinterpret_cast<double*>(vecA);
+            double ax = vA[0], ay = vA[1], az = vA[2];
+            vA[0] = ax * m00 + ay * m01 + az * m02;
+            vA[1] = ax * m10 + ay * m11 + az * m12;
+            vA[2] = ax * m20 + ay * m21 + az * m22;
+            ext_006D26D0(vecA, vecC);
+            ext_007873F0(targetPosBuf, vecA);
+
+            ext_00787430(vecB, 0, 0, 0, 0, 0x3FF00000, 0, 0, 0x3FF00000);
+            ext_00787430(vecE, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
+            double* vB = reinterpret_cast<double*>(vecB);
+            double bx = vB[0], by = vB[1], bz = vB[2];
+            vB[0] = bx * m00 + by * m01 + bz * m02;
+            vB[1] = bx * m10 + by * m11 + bz * m12;
+            vB[2] = bx * m20 + by * m21 + bz * m22;
+
+            double dotVal = ext_006D2700(vecB, vecE);
+            double angle = mem_00993C68 - ext_006A7256(dotVal) * mem_00996C80;
+
+            ext_006D26D0(vecB, vecC);
+
+            uint8_t crossTmp[0x20];
+            void* crossRes = ext_006D2720(vecA, crossTmp, vecE);
+            ext_007873F0(vecF, crossRes);
+            ext_006D80A0(crossTmp);
+
+            uint8_t diff1Tmp[0x20], negTmp[0x20], diff2Tmp[0x20];
+            double* d1 = reinterpret_cast<double*>(ext_006D2630(vecF, diff1Tmp, vecB));
+            double len1 = std::sqrt(d1[0] * d1[0] + d1[1] * d1[1] + d1[2] * d1[2]);
+            void* negVec = ext_006D2500(vecF, negTmp);
+            double* d2 = reinterpret_cast<double*>(ext_006D2630(negVec, diff2Tmp, vecB));
+            double len2 = std::sqrt(d2[0] * d2[0] + d2[1] * d2[1] + d2[2] * d2[2]);
+            bool flip = (len2 <= len1);
+            ext_006D80A0(diff2Tmp);
+            ext_006D80A0(negTmp);
+            ext_006D80A0(diff1Tmp);
+
+            if (flip) {
+                angle = -angle;
+            }
+            double rVal = ext_006CD350(rollCh, static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), 0);
+            angle += rVal;
+            void* rEntry = ext_006CA020(extraRollCh, f);
+            ext_006C9B70(rEntry, static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), static_cast<float>(angle), 0, 0, 0);
+
+            for (int i = 0; i < 3; ++i) {
+                void* tEntry = ext_006CA020(targetCh[i], f);
+                double tVal = *reinterpret_cast<double*>(ext_006D23F0(targetPosBuf, i));
+                ext_006C9B70(tEntry, static_cast<uint32_t>(sampleTime), static_cast<uint32_t>(sampleTime >> 32), static_cast<float>(tVal), 0, 0, 0);
+            }
+        }
+
+        for (int i = 0; i < 3; ++i) {
+            ext_006CA540(targetCh[i], frameCount);
+        }
+        ext_006CA540(extraRollCh, frameCount);
+
+        ext_006D80A0(localCtx);
+        ext_006D80A0(vecF);
+        ext_006D80A0(vecE);
+        ext_006D80A0(vecD);
+        ext_006D80A0(vecC);
+        ext_006D80A0(vecB);
+        ext_006D80A0(vecA);
+    }
+
+    ext_0079F790(&result, frameCount, frameCount, frameCount, targetFrameCount);
+    uint8_t* resBytes = reinterpret_cast<uint8_t*>(result);
+    resBytes[0x0A] = 0;
+
+    const char* camName = ext_006BADB0(arg);
+    copyTruncatedName(reinterpret_cast<char*>(resBytes), camName, 0x0A, reinterpret_cast<char*>(resBytes + 0x0A));
+    resBytes[0x1F] = 0;
+
+    void* activeCam = ext_006C2720(arg);
+    void* activeCamInner = ext_006C3030(activeCam);
+    if (activeCamInner && isCameraType(getVtableType(activeCamInner))) {
+        const char* activeName = ext_006BADB0(ext_006C2720(arg));
+        copyTruncatedName(reinterpret_cast<char*>(resBytes + 0x0B), activeName, 0x14, reinterpret_cast<char*>(resBytes + 0x1F));
+    } else {
+        uint8_t strBuf[0x20];
+        ext_006B9D10(strBuf);
+        ext_006B9EC0(strBuf, &mem_00AAED44);
+        ext_006BA220(strBuf, ext_006BADB0(ext_006C2720(arg)));
+        const char* fullStr = ext_006E7460(strBuf);
+        std::memcpy(resBytes + 0x0B, fullStr, std::strlen(fullStr) + 1);
+        ext_006B9D70(strBuf);
+    }
+
+    if (targetObj) {
+        void* targetInner = ext_006C3030(targetObj);
+        if (targetInner && isCameraType(getVtableType(targetInner))) {
+            const char* targetName = ext_006BADB0(targetObj);
+            copyTruncatedName(reinterpret_cast<char*>(resBytes + 0x58), targetName, 0x14, reinterpret_cast<char*>(resBytes + 0x1F));
+        } else {
+            uint8_t strBuf[0x20];
+            ext_006B9D10(strBuf);
+            ext_006B9EC0(strBuf, &mem_00AAED44);
+            ext_006BA220(strBuf, ext_006BADB0(targetObj));
+            const char* fullStr = ext_006E7460(strBuf);
+            std::memcpy(resBytes + 0x58, fullStr, std::strlen(fullStr) + 1);
+            ext_006B9D70(strBuf);
+        }
+    } else {
+        const char* fallbackName = reinterpret_cast<const char*>(resBytes + 0x0B);
+        std::memcpy(resBytes + 0x58, fallbackName, std::strlen(fallbackName) + 1);
+    }
+
+    ext_007709E0(self,
+                 *reinterpret_cast<void**>(resBytes + 0x30),
+                 *reinterpret_cast<void**>(resBytes + 0x34),
+                 posCh[0], posCh[1], posCh[2], frameCount);
+
+    ext_007714C0(self,
+                 *reinterpret_cast<void**>(resBytes + 0x40),
+                 *reinterpret_cast<float**>(resBytes + 0x44),
+                 fovCh, frameCount);
+
+    ext_007714C0(self,
+                 *reinterpret_cast<void**>(resBytes + 0x50),
+                 *reinterpret_cast<float**>(resBytes + 0x54),
+                 extraRollCh ? extraRollCh : rollCh, frameCount);
+
+    ext_007709E0(self,
+                 *reinterpret_cast<void**>(resBytes + 0x78),
+                 *reinterpret_cast<void**>(resBytes + 0x7C),
+                 targetCh[0], targetCh[1], targetCh[2], targetFrameCount);
+
+    if (!*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x300)) {
+        for (int i = 0; i < 3; ++i) {
+            deleteIfFlag(posOwned[i], posCh[i]);
+            deleteIfFlag(rotOwned[i], rotCh[i]);
+            deleteIfFlag(targetOwned[i], targetCh[i]);
+        }
+    }
+
+    deleteIfFlag(fovOwned, fovCh);
+    deleteIfFlag(extraRollOwned, extraRollCh);
+    deleteIfFlag(rollOwned, rollCh);
+
+    ext_006D2160(&targetOwnedArr);
+    ext_006D2160(&rotOwnedArr);
+    ext_006D2160(&posOwnedArr);
+    ext_006D2160(&targetChArr);
+    ext_006D2160(&rotChArr);
+    ext_006D2160(&posChArr);
+    ext_006D80A0(targetPosBuf);
+    ext_006D80A0(camRotBuf);
+    ext_006D80A0(camPosBuf);
+
+    return result;
+}
+} // namespace lift_0076EBB0
