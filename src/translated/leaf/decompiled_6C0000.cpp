@@ -6992,3 +6992,23 @@ extern void* __thiscall fn_006C1BE0(void* self, void* arg0, uint32_t arg1) {
     return esi;
 }
 } // namespace lift_006C1BE0
+
+// [0x006CE020]
+namespace lift_006CE020 {
+extern float __thiscall ext_006CD350(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
+
+// @name getCachedFloatValue
+// @class Unknown
+// @summary Returns a cached float at +0x50 if (arg0, arg1) match (+0x48, +0x4C), otherwise recomputes via ext_006CD350 and caches it.
+// @field Unknown +0x48 uint32_t field_0x48
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 float field_0x50
+float __thiscall sub_006CE020(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
+    if (arg0 != lift_field<uint32_t>(self, 0x48) || arg1 != lift_field<uint32_t>(self, 0x4C)) {
+        lift_field<float>(self, 0x50) = ext_006CD350(self, arg0, arg1, arg2);
+        lift_field<uint32_t>(self, 0x48) = arg0;
+        lift_field<uint32_t>(self, 0x4C) = arg1;
+    }
+    return lift_field<float>(self, 0x50);
+}
+} // namespace lift_006CE020
