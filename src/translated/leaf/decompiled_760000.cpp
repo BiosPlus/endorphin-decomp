@@ -3013,3 +3013,91 @@ extern uint8_t __thiscall fn_00762570(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_00762570
+
+// [0x00760490]
+namespace lift_00760490 {
+// @name Unknown::serializeGeometryAndProperties_00760490
+// @class Unknown
+// @summary Serializes geometry channels, material/selection tables, and optional U/V grid properties for an object.
+// @field Unknown +0xAC void* field_0xAC
+// @field Target +0x1A8 int32_t field_0x1A8
+// @field Target +0x1AC int32_t field_0x1AC
+// @field Target +0x1B0 int32_t field_0x1B0
+// @field Target +0x1B4 int32_t field_0x1B4
+// @field Target +0x1B8 int32_t field_0x1B8
+// @field Target +0x1BC int32_t field_0x1BC
+// @field Target +0x1C0 uint8_t field_0x1C0
+// @field Target +0x1C1 uint8_t field_0x1C1
+// @field Target +0x1C2 uint8_t field_0x1C2
+// @field Target +0x1C3 uint8_t field_0x1C3
+
+int32_t __fastcall ext_006D7A90(void* self);
+uint8_t __thiscall ext_0075D520(void* self, void* arg0);
+void __thiscall ext_007275F0(void* self, const void* str);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void __thiscall ext_007283B0(void* self);
+bool __thiscall ext_0075F810(void* self, void* other);
+bool __thiscall ext_0075F9A0(void* self, void* other);
+bool __thiscall ext_0075FBC0(void* self, void* arg);
+bool __thiscall ext_0075FD20(void* self, void* arg);
+bool __thiscall ext_00760070(void* self, void* obj);
+uint8_t __thiscall ext_00760140(void* self, void* src);
+bool __thiscall ext_0075FE30(void* self, void* arg);
+uint8_t __thiscall ext_007601E0(void* self, void* arg0);
+
+extern const uint8_t mem_00AAE104[];
+extern const uint8_t mem_00AAE0C4[];
+extern const uint8_t mem_00AAE0BC[];
+extern const uint8_t mem_00AAE0B4[];
+extern const uint8_t mem_00AAE0AC[];
+extern const uint8_t mem_00AAE0A4[];
+extern const uint8_t mem_00AAE094[];
+extern const uint8_t mem_00AAE08C[];
+extern const uint8_t mem_00AAE084[];
+extern const uint8_t mem_00AAE07C[];
+extern const uint8_t mem_00AAE074[];
+
+static void emitIntProp(void* self, const void* label, int32_t value) {
+    void* writer = lift_field<uint8_t*>(self, 0xAC) + 4;
+    ext_007275F0(writer, label);
+    ext_00727C80(writer, value);
+    ext_007283B0(writer);
+}
+
+extern uint8_t __thiscall fn_00760490(void* self, void* obj) {
+    if (ext_006D7A90(obj) != 0) {
+        ext_0075D520(self, obj);
+        emitIntProp(self, mem_00AAE104, 0x7B);
+        ext_0075F810(self, obj);
+        ext_0075F9A0(self, obj);
+        ext_0075FBC0(self, obj);
+        ext_0075FD20(self, obj);
+        ext_00760070(self, obj);
+        ext_00760140(self, obj);
+        ext_0075FE30(self, obj);
+        ext_007601E0(self, obj);
+    }
+
+    int32_t countU = lift_field<int32_t>(obj, 0x1A8);
+    int32_t countV = lift_field<int32_t>(obj, 0x1AC);
+    if (countU * countV != 0) {
+        if (countU != 0) {
+            emitIntProp(self, mem_00AAE0C4, lift_field<int32_t>(obj, 0x1B0));
+            emitIntProp(self, mem_00AAE0BC, static_cast<int32_t>(lift_field<uint8_t>(obj, 0x1C0)));
+            emitIntProp(self, mem_00AAE0B4, static_cast<int32_t>(lift_field<uint8_t>(obj, 0x1C2)));
+            emitIntProp(self, mem_00AAE0AC, lift_field<int32_t>(obj, 0x1B8));
+            emitIntProp(self, mem_00AAE0A4, lift_field<int32_t>(obj, 0x1A8));
+        }
+
+        if (lift_field<int32_t>(obj, 0x1AC) != 0) {
+            emitIntProp(self, mem_00AAE094, lift_field<int32_t>(obj, 0x1B4));
+            emitIntProp(self, mem_00AAE08C, static_cast<int32_t>(lift_field<uint8_t>(obj, 0x1C1)));
+            emitIntProp(self, mem_00AAE084, static_cast<int32_t>(lift_field<uint8_t>(obj, 0x1C3)));
+            emitIntProp(self, mem_00AAE07C, lift_field<int32_t>(obj, 0x1BC));
+            emitIntProp(self, mem_00AAE074, lift_field<int32_t>(obj, 0x1AC));
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_00760490
