@@ -9577,3 +9577,75 @@ void* fn_0047C380(void* self, uint32_t kind, uint32_t arg1, uint32_t arg2, uint3
     return obj;
 }
 } // namespace lift_0047C380
+
+// [0x0047C9A0] sub_0047C9A0 (297 bytes)
+namespace lift_0047C9A0 {
+// Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
+extern void* ext_006A6E9E(void* obj, ptrdiff_t vfDelta, const void* srcType, const void* dstType, int isReference);
+// Known callee 0x0047C380: Unknown::createNamedAnimationEvent_0047C380 (Copies table[kind] into a unique name, creates an AnimationEventData via the factory, registers it under that name in the tree at this+0x40, runs its hooks, and returns the new event.)
+extern void* ext_0047C380(void* self, uint32_t kind, uint32_t arg1, uint32_t arg2, uint32_t arg3, void* arg4);
+// Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
+extern void ext_0041A920(void* self, uint32_t valuePtr);
+// IAT slot holding MSVCR80!_invalid_parameter_noinfo (debug-iterator checks in the original asm).
+extern int mem_00925134;
+
+// @name Unknown::addEventIfEligible_0047C9A0
+// @class Unknown
+// @summary Scans the vector at this+0x30 for objects whose +0x168 key matches; if a match has kind 2/6 and no match has a zero +0x15c count, creates an animation event for key and appends it to the vector.
+// @field Unknown +0x34 uint32_t vecBegin
+// @field Unknown +0x38 uint32_t vecEnd
+// Element object fields accessed through the vector (type not recovered, so not annotated as Unknown):
+//   +0x15c uint32_t (count, compared to zero), +0x168 uint32_t (key), +0x180 uint32_t (kind), +0x138 vtable slot (virtual call, 4-byte pointer slot index 0x4E)
+void fn_0047C9A0(void* self, uint32_t key) {
+    // Type-info addresses passed to RTDynamicCast (rdata TypeDescriptors).
+    const void* const kTypeSrc = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A2E914u));
+    const void* const kTypeDst = reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A32928u));
+
+    // Original loads the invalid-parameter slot up front and calls it only on failed debug
+    // iterator checks (begin/end ordering, null container). Those checks never fire on valid
+    // vectors, so the call paths are omitted; the slot read is kept as a real access.
+    [[maybe_unused]] void* const invalidParamHandler = *reinterpret_cast<void**>(&mem_00925134);
+
+    bool anyKindMatch = false;   // local at [esp+0x12]
+    bool anyZeroCount = false;   // local at [esp+0x13]
+
+    // Vector iteration over this+0x34 .. this+0x38 (4-byte element pointers).
+    uintptr_t cur = lift_field<uint32_t>(self, 0x34);
+    const uintptr_t end = lift_field<uint32_t>(self, 0x38);
+    while (cur != end) {
+        void* elem = *reinterpret_cast<void**>(cur);
+        void* obj = ext_006A6E9E(elem, 0, kTypeSrc, kTypeDst, 0);
+        if (obj != nullptr && lift_field<uint32_t>(obj, 0x168) == key) {
+            uint32_t kind = lift_field<uint32_t>(obj, 0x180);
+            anyKindMatch = anyKindMatch || (kind == 6 || kind == 2);
+            anyZeroCount = anyZeroCount || (lift_field<uint32_t>(obj, 0x15c) == 0);
+        }
+        cur += 4;
+    }
+
+    if (!anyKindMatch || anyZeroCount) {
+        return;
+    }
+
+    void* created = ext_0047C380(self, 0, 0, 1, 0, reinterpret_cast<void*>(static_cast<uintptr_t>(key)));
+    if (created == nullptr) {
+        return;
+    }
+
+    void* evt = ext_006A6E9E(created, 0, kTypeSrc, kTypeDst, 0);
+    if (evt == nullptr) {
+        return;
+    }
+
+    // Virtual call at vtable+0x138 on evt, with one stack argument 0 (thiscall, return ignored).
+    using VFn = void (*)(void* self, uint32_t arg);
+    void** vtbl = *reinterpret_cast<void***>(evt);
+    VFn vfn = reinterpret_cast<VFn>(lift_field<void*>(vtbl, 0x138));
+    vfn(evt, 0);
+
+    // Append evt to the vector at this+0x30. The callee receives a pointer to the 4-byte value.
+    uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(evt));
+    ext_0041A920(static_cast<char*>(self) + 0x30,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
+}
+} // namespace lift_0047C9A0
