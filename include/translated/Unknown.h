@@ -2438,7 +2438,7 @@ struct Unknown_Fields {
     // +0x40  uint8_t[0x10]            field_0x40  (evidence: 0x0046A020, 0x00485C90) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint8_t[16]              field_0x40  (evidence: 0x0065ECB0, 0x0069CBD0) // CONFLICT: multiple definitions at +0x40
     // +0x40  void                     field_0x40  (evidence: 0x0071E510) // CONFLICT: multiple definitions at +0x40
-    // +0x40  void*                    field_0x40  (evidence: 0x00486520, 0x0065E350, 0x0065F610, 0x00660C10, 0x00677E40, 0x006DEAB0, 0x007057B0, 0x007111D0, 0x007C8F80, 0x007C97F0, 0x007C9860, 0x007D8890) // CONFLICT: multiple definitions at +0x40
+    // +0x40  void*                    field_0x40  (evidence: 0x00486520, 0x0065E350, 0x0065F610, 0x00660C10, 0x00677E40, 0x006DEAB0, 0x006DED80, 0x007057B0, 0x007111D0, 0x007C8F80, 0x007C97F0, 0x007C9860, 0x007D8890) // CONFLICT: multiple definitions at +0x40
     // +0x40  void**                   field_0x40  (evidence: 0x004650B0) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint8_t                  field_0x40[0x18]  (evidence: 0x0071E380) // CONFLICT: multiple definitions at +0x40
     // +0x40  uint8_t                  flag  (evidence: 0x00526960, 0x0052F7D0) // CONFLICT: multiple definitions at +0x40

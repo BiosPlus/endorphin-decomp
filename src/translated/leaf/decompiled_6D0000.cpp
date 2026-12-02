@@ -11388,3 +11388,77 @@ void* __thiscall fn_006DDF00(void* self, const char* arg1, const char* arg2, uin
     return self;
 }
 } // namespace lift_006DDF00
+
+// [0x006DED80]
+namespace lift_006DED80 {
+// @name sub_006DED80
+// @summary Clones or creates a child object at +0x40 if flag 0x40 is set, and copies field +0x38 data (scalar float and triplet) from this and its sub-items into +0x40.
+// @field Unknown +0x40 void* field_0x40
+
+
+extern uint32_t __thiscall ext_006DEEB0(void* self);
+extern void* __thiscall ext_006DE1C0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_006DEC60(void* self, void* value);
+extern void __thiscall ext_006E3EA0(void* self, double* out);
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern uint32_t __thiscall ext_006CD330(void* self, float value);
+extern void* __thiscall ext_006D89C0(void* self);
+extern void __thiscall ext_006CA2D0(void* self, const uint32_t* src);
+
+extern void* __thiscall fn_006DED80(void* self, uint32_t a0, uint32_t a1) {
+    if (ext_006DEEB0(self) == 0) {
+        return nullptr;
+    }
+
+    void* created = ext_006DE1C0(self, 0, 0, 1, a0, a1);
+    ext_006DEC60(self, created);
+
+    double buf[4];
+    ext_006E3EA0(self, buf);
+
+    if (ext_006DEEC0(self) != 0) {
+        void* obj40 = lift_field<void*>(self, 0x40);
+        int32_t dst = ext_006DEEC0(obj40);
+        ext_006CD330(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(dst))), static_cast<float>(buf[0]));
+
+        int32_t src = ext_006DEEC0(self);
+        void* triplet = ext_006D89C0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(src))));
+
+        obj40 = lift_field<void*>(self, 0x40);
+        dst = ext_006DEEC0(obj40);
+        ext_006CA2D0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(dst))), static_cast<const uint32_t*>(triplet));
+    }
+
+    void* obj40 = lift_field<void*>(self, 0x40);
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using GetItemFn = void*(__thiscall*)(void*, int32_t);
+
+    auto vtable40 = *reinterpret_cast<void***>(obj40);
+    int32_t count = reinterpret_cast<GetCountFn>(vtable40[0x14 / 4])(obj40);
+
+    for (int32_t i = 0; i < count; ++i) {
+        auto vtable_self = *reinterpret_cast<void***>(self);
+        void* item_self = reinterpret_cast<GetItemFn>(vtable_self[0x18 / 4])(self, i);
+        if (ext_006DEEC0(item_self) != 0) {
+            obj40 = lift_field<void*>(self, 0x40);
+            vtable40 = *reinterpret_cast<void***>(obj40);
+            void* item40 = reinterpret_cast<GetItemFn>(vtable40[0x18 / 4])(obj40, i);
+            int32_t dst = ext_006DEEC0(item40);
+            ext_006CD330(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(dst))), static_cast<float>(buf[i]));
+
+            vtable_self = *reinterpret_cast<void***>(self);
+            item_self = reinterpret_cast<GetItemFn>(vtable_self[0x18 / 4])(self, i);
+            int32_t src = ext_006DEEC0(item_self);
+            void* triplet = ext_006D89C0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(src))));
+
+            obj40 = lift_field<void*>(self, 0x40);
+            vtable40 = *reinterpret_cast<void***>(obj40);
+            item40 = reinterpret_cast<GetItemFn>(vtable40[0x18 / 4])(obj40, i);
+            dst = ext_006DEEC0(item40);
+            ext_006CA2D0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(dst))), static_cast<const uint32_t*>(triplet));
+        }
+    }
+
+    return lift_field<void*>(self, 0x40);
+}
+} // namespace lift_006DED80
