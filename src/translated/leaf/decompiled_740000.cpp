@@ -5164,3 +5164,492 @@ extern uint8_t __thiscall fn_00744F40(void* self) {
     return 1;
 }
 } // namespace lift_00744F40
+
+// [0x00746180]
+namespace lift_00746180 {
+// @name MeshImporter::buildMeshFromSource
+// @class MeshImporter
+// @summary Converts a source mesh record (vertices, UVs, faces, smoothing masks, material groups, 4x3 transform) into the output mesh context, splitting vertices by smoothing group and computing per-vertex normals.
+// @field MeshImporter +0x04 void* materialResolver
+// @field MeshImporter +0xAC uint8_t field_0xAC
+// @field MeshImporter +0xAD uint8_t field_0xAD
+// @field MeshImporter +0xB4 uint8_t useSmoothingGroups
+// @field MeshImporter +0xB5 uint8_t skipScale
+// @field MeshImporter +0xC8 double scale
+// @field MeshImporter +0x14C int32_t nameCount
+// @field MeshImporter +0x160 void** nameEntries
+// @field MeshImporter +0x168 void* materialMap
+
+extern void* __thiscall ext_00714570(void* self);
+extern void __thiscall ext_006D2370(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_006D7970(void* self, uint32_t n);
+extern uint32_t __thiscall ext_006DEEC0(void* self);
+extern void __thiscall ext_006D7990(void* self, int32_t arg1);
+extern uint32_t __thiscall ext_006D7AA0(void* self);
+extern void __thiscall ext_006D8580(void* self, int32_t mode);
+extern void __thiscall ext_006D8730(void* self, int32_t mode);
+extern void __thiscall ext_006D8830(void* self, int32_t mode);
+extern uint32_t __thiscall ext_006FDF70(void* self, uint32_t index);
+extern uint32_t __thiscall ext_006FC930(void* self);
+extern void __thiscall ext_00714580(void* self);
+extern void* __thiscall ext_00717920(void* self, void* out);
+extern void __thiscall ext_00717720(void* self, const void* src);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern int32_t __thiscall ext_006FDB00(void* self, int32_t key, int32_t n);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+extern int32_t __thiscall ext_006FD740(void* self, uint32_t key, int32_t limit);
+extern void __thiscall ext_006B9D70(void* self);
+extern void ext_006A6C99(void* ptr, uint32_t size, int count, uint32_t ctor, uint32_t dtor);
+extern uint32_t __thiscall ext_006FDE80(void* self);
+extern uint32_t __thiscall ext_006BC380(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006FC9B0(void* self, uint32_t value);
+extern void __thiscall ext_006FC9D0(void* self, uint32_t value);
+extern uint32_t __thiscall ext_00715550(void* self);
+extern void __thiscall ext_0078D720(void* self, int32_t arg1);
+extern void __thiscall ext_006EF800(void* self, uint32_t value);
+extern void __thiscall ext_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3);
+extern uint32_t __thiscall ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern int32_t __thiscall ext_006D81F0(void* self);
+extern uint32_t __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void* __thiscall ext_0074AE20(void* self, const void* src);
+extern void __thiscall ext_007873F0(void* self, const void* src);
+extern void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D2250(void* self);
+extern uint32_t __thiscall ext_006FCFA0(void* self, uint32_t index);
+extern void* __thiscall ext_0077FAC0(void* self, uint32_t arg1);
+extern int32_t __thiscall ext_006D89D0(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4);
+extern int32_t __thiscall ext_006D8210(void* self, int32_t index);
+extern int32_t __thiscall ext_006D8240(void* self, int32_t index, int32_t sub);
+extern void* __thiscall ext_006D2630(void* self, void* out, const void* other);
+extern void* __thiscall ext_006D2720(const void* self, void* out, const void* rhs);
+extern void __thiscall ext_006D26D0(void* self, const void* src);
+extern void __thiscall ext_006D29A0(void* self);
+extern void ext_006A6D5C(void* ptr, uint32_t size, int count, uint32_t dtor);
+extern void __thiscall ext_006D2160(void* self);
+
+// .rdata 0x00958CC8: double epsilon for determinant test
+extern const double mem_00958CC8;
+
+namespace {
+inline uint8_t* P(uint32_t v) { return reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(v)); }
+inline uint32_t U(const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); }
+inline int32_t& I32(uint32_t base, uint32_t off) { return *reinterpret_cast<int32_t*>(P(base + off)); }
+inline uint32_t& U32(uint32_t base, uint32_t off) { return *reinterpret_cast<uint32_t*>(P(base + off)); }
+inline double& D(uint32_t addr) { return *reinterpret_cast<double*>(P(addr)); }
+
+// Dynamic array: +0 count, +8 grow, +0xC elemSize, +0x10 data, +0x14 &data
+struct DynArr {
+    alignas(8) uint8_t b[0x18];
+    int32_t& count() { return lift_field<int32_t>(b, 0); }
+    uint32_t& data() { return lift_field<uint32_t>(b, 0x10); }
+    void init(int32_t grow, int32_t esz) {
+        ext_006D2130(b, grow, esz);
+        lift_field<uint32_t>(b, 0x14) = U(b + 0x10);
+    }
+};
+
+void initChild38(uint32_t p, int32_t firstElemSize) {
+    U32(p, 0) = 0;
+    U32(p, 4) = 0;
+    ext_006D2130(P(p + 8), 0x10, firstElemSize);
+    U32(p, 0x1C) = p + 0x18;
+    ext_006D2130(P(p + 0x20), 0x10, 4);
+    U32(p, 0x34) = p + 0x30;
+}
+} // namespace
+
+bool __thiscall fn_00746180(void* selfp, void* srcp, void* ctxp) {
+    const uint32_t self = U(selfp);
+    const uint32_t src = U(srcp);
+    if (src == 0) return true;
+
+    alignas(8) uint8_t mat[0x80];
+    alignas(8) uint8_t vP[0x20];      // 0x78
+    alignas(8) uint8_t vN[0x20];      // 0x1e8
+    alignas(8) uint8_t vE1[0x20];     // 0x1a8
+    alignas(8) uint8_t vE2[0x20];     // 0x1c8
+    alignas(8) uint8_t tmpMat[0x80];  // 0x298
+    alignas(8) uint8_t strObj[0x80];  // 0x298 (reused)
+    alignas(8) uint8_t tmp278[0x20];
+    alignas(8) uint8_t tmp258[0x20];
+    alignas(8) uint8_t tmp208[0x20];
+    alignas(8) uint8_t arrA[0x60];    // 0x318: 3 x 0x20
+    alignas(8) uint8_t arrB[0x30];    // 0x228: 3 x 0x10
+
+    ext_00714570(mat);
+    ext_006D2370(vP);
+    ext_006D2370(vN);
+    ext_006D2370(vE1);
+    ext_006D2370(vE2);
+
+    DynArr idxList;   // 0xb0
+    idxList.init(0x10, 4);
+    const bool hasMask = U32(src, 0xBC) != 0;
+    bool haveMat = false;
+    DynArr groups;    // 0x4c (12-byte records)
+    groups.init(0x10, 0xC);
+    DynArr groups2;   // 0x190
+    groups2.init(0x10, 0xC);
+
+    {
+        int32_t elem[3];
+        for (int32_t i = 0; i < (int32_t)lift_field<uint16_t>(srcp, 0x12); ++i) {
+            elem[0] = i;
+            elem[1] = -1;
+            elem[2] = -1;
+            ext_006D2170(groups.b, groups.count(), elem);
+        }
+    }
+
+    if (hasMask && lift_field<uint8_t>(selfp, 0xB4) != 0) {
+        for (int32_t j = 0; j < (int32_t)lift_field<uint16_t>(srcp, 0xB4); ++j) {
+            const uint32_t face = U32(src, 0xB8) + 8u * j;
+            int32_t tri[3];
+            tri[0] = *reinterpret_cast<uint16_t*>(P(face));
+            tri[1] = *reinterpret_cast<uint16_t*>(P(face + 2));
+            tri[2] = *reinterpret_cast<uint16_t*>(P(face + 4));
+            const int32_t mask = I32(U32(src, 0xBC), 4u * j);
+            for (int k = 0; k < 3; ++k) {
+                const int32_t v = tri[k];
+                const uint32_t data = groups.data();
+                const int32_t cnt = groups.count();
+                const uint32_t rec = data + 12u * v;
+                if (I32(rec, 4) == -1) {
+                    I32(rec, 4) = v;
+                    I32(rec, 8) = mask;
+                    continue;
+                }
+                int32_t a = 0;
+                for (; a < cnt; ++a) {
+                    const uint32_t r = data + 12u * a;
+                    if (I32(r, 4) == v && (I32(r, 8) & mask) != 0) {
+                        I32(r, 8) |= mask;
+                        break;
+                    }
+                }
+                if (a == cnt) {
+                    int32_t ne[3] = {cnt, v, mask};
+                    ext_006D2170(groups.b, cnt, ne);
+                }
+            }
+        }
+    }
+
+    const int32_t vcount = groups.count();
+    ext_006D7970(ctxp, (uint32_t)vcount);
+    const uint32_t posArr = ext_006DEEC0(ctxp);   // 0x9c
+    ext_006D7990(ctxp, 0);
+    const uint32_t nrmArr = ext_006D7AA0(ctxp);   // 0x98
+    ext_006D8580(ctxp, 3);
+    ext_006D8730(ctxp, 3);
+    ext_006D8830(ctxp, 2);
+    const uint32_t uvObj = ext_006FC930(P(ext_006FDF70(ctxp, 0)));  // 0xac
+
+    const uint32_t m = U(mat);
+    for (int32_t i = 0; i < 12; ++i) {
+        const float f = *reinterpret_cast<float*>(P(src + 0x84 + 4u * i));
+        D(m + 8u * (4 * (i / 3) + i % 3)) = (double)f;
+    }
+    {
+        const double m00 = D(m + 0x00), m01 = D(m + 0x08), m02 = D(m + 0x10);
+        const double m10 = D(m + 0x20), m11 = D(m + 0x28), m12 = D(m + 0x30);
+        const double m20 = D(m + 0x40), m21 = D(m + 0x48), m22 = D(m + 0x50);
+        double det = (m22 * m11 - m21 * m12) * m00 - (m01 * m22 - m02 * m21) * m10;
+        det = det + (m01 * m12 - m02 * m11) * m20;
+        if (std::fabs(det) < mem_00958CC8) ext_00714580(mat);
+    }
+    ext_00717720(mat, ext_00717920(mat, tmpMat));
+    ext_006D80A0(tmpMat);
+
+    DynArr matIdx;   // 0xc8
+    matIdx.init(0x10, 4);
+    DynArr idxB;     // 0xf8
+    idxB.init(0x10, 4);
+    DynArr idxC;     // 0xe0
+    idxC.init(0x10, 4);
+    ext_006D2300(matIdx.b, lift_field<uint16_t>(srcp, 0xB4));
+    ext_006D2300(idxB.b, lift_field<uint16_t>(srcp, 0xB4));
+    ext_006D2300(idxC.b, lift_field<uint16_t>(srcp, 0xB4));
+
+    for (int32_t g = 0; g < (int32_t)lift_field<uint16_t>(srcp, 0x128); ++g) {
+        const uint32_t off = 0x18u * g;
+        const uint32_t rec = U32(src, 0x12C) + off;
+        const uint32_t faceIdx = U32(rec, 0x14);
+        int32_t v28 = 0, v24 = 0, v10 = 0;
+
+        void* resolver = lift_field<void*>(selfp, 4);
+        using VFn = uint32_t(__thiscall*)(void*, void*, int32_t);
+        VFn fn = *reinterpret_cast<VFn*>(*reinterpret_cast<uint8_t**>(resolver) + 0xAC);
+        const uint32_t r = fn(resolver, P(rec), 0);
+
+        if (r != 0 && lift_field<uint8_t>(selfp, 0xAD) != 0) {
+            v28 = ext_006FDB00(ctxp, (int32_t)r, 0);
+            int32_t found = 0;
+            const int32_t n = I32(self, 0x14C);
+            if (n > 0) {
+                const uint32_t names = U32(self, 0x160);
+                for (int32_t a = 0; a < n; ++a) {
+                    if (std::strcmp(reinterpret_cast<const char*>(P(U32(names, 4u * a))),
+                                    reinterpret_cast<const char*>(P(U32(src, 0x12C) + off))) == 0) {
+                        found = a;
+                        break;
+                    }
+                }
+            }
+            if (lift_field<uint16_t>(srcp, 0x20) != 0) {
+                const uint32_t ent = U32(U32(self, 0x160), 4u * found);
+                if (std::strlen(reinterpret_cast<const char*>(P(ent + 0x64))) != 0 &&
+                    lift_field<uint8_t>(selfp, 0xAC) != 0) {
+                    ext_006B9D80(strObj, reinterpret_cast<const char*>(P(ent)));
+                    ext_006B9EC0(strObj, reinterpret_cast<const char*>(
+                                             P(U32(U32(self, 0x160), 4u * found) + 0x64)));
+                    void* mmap = P(U32(self, 0x168));
+                    uint32_t e = U32(ext_00782E70(mmap, U32(src, 0x12C) + off, nullptr), 0);
+                    v24 = e ? ext_006FD740(ctxp, e, 0) : 0;
+                    e = U32(ext_00782E70(mmap, U32(src, 0x12C) + off, nullptr), 4);
+                    if (e) {
+                        v10 = ext_006FD740(ctxp, e, 0);
+                        haveMat = true;
+                    } else {
+                        v10 = 0;
+                    }
+                    ext_006B9D70(strObj);
+                }
+            }
+        }
+
+        const uint32_t rec2 = U32(src, 0x12C) + off;
+        for (int32_t k = 0; k < (int32_t)*reinterpret_cast<uint16_t*>(P(rec2 + 0x12)); ++k) {
+            const uint32_t idx = *reinterpret_cast<uint16_t*>(P(faceIdx + 2u * k));
+            I32(matIdx.data(), 4u * idx) = v28;
+            I32(idxB.data(), 4u * idx) = v24;
+            I32(idxC.data(), 4u * idx) = v10;
+        }
+    }
+
+    ext_006A6C99(arrA, 0x20, 3, 0x006D2370u, 0x006D80A0u);
+    ext_006A6C99(arrB, 0x10, 3, 0x0077FAB0u, 0x006D80A0u);
+
+    if (haveMat) {
+        uint32_t obj = ext_006FDF70(ctxp, 1);
+        if (obj == 0) obj = ext_006FDF70(ctxp, ext_006FDE80(ctxp));
+        if (ext_006BC380(P(obj)) == 0) {
+            uint32_t p = U(ext_006A5C62(0x38));
+            if (p) initChild38(p, 4); else p = 0;
+            ext_006FC9B0(P(obj), p);
+            U32(p, 0) = 3;
+            U32(p, 4) = 2;
+        }
+        if (ext_006FC930(P(obj)) == 0) {
+            uint32_t p = U(ext_006A5C62(0x38));
+            if (p) initChild38(p, 0x10); else p = 0;
+            ext_006FC9D0(P(obj), p);
+            U32(p, 0) = 2;
+            U32(p, 4) = 2;
+        }
+        if (ext_00715550(P(obj)) == 0) {
+            uint32_t p = U(ext_006A5C62(0x48));
+            if (p) {
+                U32(p, 0) = 0;
+                U32(p, 4) = 0;
+                ext_0078D720(P(p + 8), 0x10);
+                ext_0078D720(P(p + 0x20), 0x10);
+                U32(p, 4) = 2;
+                U32(p, 0x40) = 0;
+                U32(p, 0x38) = 0;
+                U32(p, 0x44) = 0x3FF00000u;
+            } else {
+                p = 0;
+            }
+            ext_006EF800(P(obj), p);
+            U32(p, 0) = 3;
+            U32(p, 4) = 2;
+            U32(p, 0x38) = 1;
+        }
+    }
+
+    uint32_t cornerOff = 0;   // 0x18
+    int32_t counter = 1;      // 0x44
+    for (int32_t j = 0; j < (int32_t)lift_field<uint16_t>(srcp, 0xB4); ++j) {
+        int32_t b = 0;
+        if (lift_field<uint8_t>(selfp, 0xAD) != 0 && I32(matIdx.data(), 4u * j) >= 0)
+            b = I32(matIdx.data(), 4u * j);
+        const uint8_t fAC = lift_field<uint8_t>(selfp, 0xAC);
+        int32_t a = 0;
+        if (fAC != 0) {
+            a = I32(idxB.data(), 4u * j);
+            if (a < 0) a = 0;
+        }
+        int32_t s28 = 0;
+        if (fAC != 0 && I32(idxC.data(), 4u * j) > 0) {
+            s28 = a;
+            a = I32(idxC.data(), 4u * j);
+        }
+        ext_006D7ED0(ctxp, b, a, -1);
+
+        if (haveMat) {
+            uint32_t e = ext_006BC380(P(ext_006FDF90(ctxp, 1, 2)));
+            if (I32(e, 0) == 3 || I32(ext_006BC380(P(ext_006FDF90(ctxp, 1, 2))), 4) == 2) {
+                uint32_t c = ext_006BC380(P(ext_006FDF90(ctxp, 1, 2)));
+                ext_006D2300(P(c + 0x20), (uint32_t)ext_006D81F0(ctxp));
+                c = ext_006BC380(P(ext_006FDF90(ctxp, 1, 2)));
+                const int32_t n = ext_006D81F0(ctxp);
+                I32(U32(c, 0x30), 4u * n - 4) = b;
+            }
+            e = ext_00715550(P(ext_006FDF90(ctxp, 1, 3)));
+            if (I32(e, 0) == 3 || I32(ext_00715550(P(ext_006FDF90(ctxp, 1, 3))), 4) == 2) {
+                uint32_t c = ext_00715550(P(ext_006FDF90(ctxp, 1, 3)));
+                ext_006D2300(P(c + 0x20), (uint32_t)ext_006D81F0(ctxp));
+                c = ext_00715550(P(ext_006FDF90(ctxp, 1, 3)));
+                const int32_t n = ext_006D81F0(ctxp);
+                I32(U32(c, 0x30), 4u * n - 4) = s28;
+            }
+        }
+
+        const uint32_t face = U32(src, 0xB8) + 8u * j;
+        int32_t tri[3];
+        tri[0] = *reinterpret_cast<uint16_t*>(P(face));
+        tri[1] = *reinterpret_cast<uint16_t*>(P(face + 2));
+        tri[2] = *reinterpret_cast<uint16_t*>(P(face + 4));
+
+        for (int k = 0; k < 3; ++k) {
+            const int32_t c10 = counter + k;
+            const uint32_t c24 = cornerOff + 4u * k;
+            void* A = arrA + 0x20 * k;
+            void* B = arrB + 0x10 * k;
+            const int32_t v = tri[k];
+            const uint32_t vofs = 12u * (uint32_t)v;
+
+            D(ext_006D23F0(A, 0)) = (double)*reinterpret_cast<float*>(P(U32(src, 0x14) + vofs));
+            D(ext_006D23F0(A, 1)) = (double)*reinterpret_cast<float*>(P(U32(src, 0x14) + vofs + 4));
+            D(ext_006D23F0(A, 2)) = (double)*reinterpret_cast<float*>(P(U32(src, 0x14) + vofs + 8));
+            if (U32(src, 0x24) != 0) {
+                D(ext_006D23F0(B, 0)) = (double)*reinterpret_cast<float*>(P(U32(src, 0x24) + 8u * v));
+                D(ext_006D23F0(B, 1)) = (double)*reinterpret_cast<float*>(P(U32(src, 0x24) + 8u * v + 4));
+            } else {
+                D(ext_006D23F0(B, 0)) = 0.0;
+                D(ext_006D23F0(B, 1)) = 0.0;
+            }
+
+            const uint32_t pv = U(vP);
+            D(pv) = D(ext_006D23F0(A, 0));
+            D(pv + 8) = D(ext_006D23F0(A, 1));
+            const double z = D(ext_006D23F0(A, 2));
+            const double x = D(pv), y = D(pv + 8);
+            D(pv + 0x18) = 1.0;
+            D(pv) = D(m + 0x00) * x + D(m + 0x40) * z + D(m + 0x20) * y + D(m + 0x60);
+            D(pv + 8) = D(m + 0x08) * x + D(m + 0x48) * z + D(m + 0x28) * y + D(m + 0x68);
+            D(pv + 0x10) = D(m + 0x10) * x + D(m + 0x30) * y + D(m + 0x50) * z + D(m + 0x70);
+
+            if (lift_field<uint8_t>(selfp, 0xB5) != 0) {
+                D(ext_006D23F0(A, 0)) = D(pv);
+                D(ext_006D23F0(A, 1)) = D(pv + 8);
+                D(ext_006D23F0(A, 2)) = D(pv + 0x10);
+            } else {
+                const double sc = lift_field<double>(selfp, 0xC8);
+                D(ext_006D23F0(A, 0)) = D(pv) * sc;
+                D(ext_006D23F0(A, 1)) = D(pv + 8) * sc;
+                D(ext_006D23F0(A, 2)) = D(pv + 0x10) * sc;
+            }
+            const double t1 = D(ext_006D23F0(A, 1));
+            const uint32_t p2 = ext_006D23F0(A, 2);
+            D(ext_006D23F0(A, 1)) = D(p2);
+            D(ext_006D23F0(A, 2)) = -t1;
+
+            if (I32(uvObj, 8) < v + 1) ext_006D2300(P(uvObj + 8), (uint32_t)(v + 1));
+            ext_0074AE20(P(U32(uvObj, 0x18) + 16u * (uint32_t)v), B);
+            if (I32(uvObj, 0x20) < c10) ext_006D2300(P(uvObj + 0x20), (uint32_t)c10);
+            I32(U32(uvObj, 0x30), c24) = v;
+
+            int32_t outIdx = v;
+            if (hasMask && lift_field<uint8_t>(selfp, 0xB4) != 0) {
+                const int32_t mask = I32(U32(src, 0xBC), 4u * j);
+                const int32_t cnt = groups.count();
+                int32_t q = 0;
+                outIdx = -1;
+                for (; q < cnt; ++q) {
+                    const uint32_t r = groups.data() + 12u * q;
+                    if (I32(r, 4) != v) continue;
+                    const int32_t f8 = I32(r, 8);
+                    if ((mask & f8) != 0 || (f8 == 0 && mask == 0)) {
+                        outIdx = I32(r, 0);
+                        break;
+                    }
+                }
+                if (q == cnt) outIdx = v;
+            }
+
+            ext_007873F0(P(posArr + 32u * (uint32_t)outIdx), A);
+            ext_006D80B0(ctxp, outIdx, v);
+
+            if (haveMat && v != -1 &&
+                I32(ext_006FC930(P(ext_006FDF90(ctxp, 1, 5))), 0) == 2 &&
+                I32(ext_006FC930(P(ext_006FDF90(ctxp, 1, 5))), 4) == 2) {
+                const uint32_t s = ext_006FC930(P(ext_006FDF90(ctxp, 0, 5)));
+                const uint32_t d = ext_006FC930(P(ext_006FDF90(ctxp, 1, 5)));
+                U32(d, 0) = U32(s, 0);
+                U32(d, 4) = U32(s, 4);
+                ext_006D2250(P(d + 8));
+                U32(d, 0x10) = U32(s, 0x10);
+                const int32_t n = I32(s, 8);
+                for (int32_t i = 0; i < n; ++i) {
+                    const uint32_t el = ext_006FCFA0(P(s + 8), (uint32_t)i);
+                    int32_t tmp[4];
+                    ext_0077FAC0(tmp, el);
+                    ext_006D89D0(P(d + 8), tmp[0], tmp[1], tmp[2], tmp[3]);
+                }
+                const uint32_t d2 = d + 0x20;
+                ext_006D2250(P(d2));
+                U32(d2, 8) = U32(s, 0x28);
+                const int32_t n2 = I32(s, 0x20);
+                for (int32_t i = 0; i < n2; ++i) {
+                    int32_t val = I32(U32(s, 0x30), 4u * i);
+                    ext_006D2170(P(d2), I32(d2, 0), &val);
+                }
+            }
+        }
+        ext_006D80A0(ctxp);
+        cornerOff += 12;
+        counter += 3;
+    }
+
+    for (int32_t p = 0; p < ext_006D81F0(ctxp); ++p) {
+        ext_006D2300(idxList.b, (uint32_t)ext_006D8210(ctxp, p));
+        for (int32_t q = 0; q < ext_006D8210(ctxp, p); ++q)
+            I32(idxList.data(), 4u * q) = ext_006D8240(ctxp, p, q);
+        const uint32_t d = idxList.data();
+        ext_007873F0(vE1, ext_006D2630(P(posArr + 32u * U32(d, 8)), tmp278, P(posArr + 32u * U32(d, 4))));
+        ext_006D80A0(tmp278);
+        ext_007873F0(vE2, ext_006D2630(P(posArr + 32u * U32(d, 0)), tmp258, P(posArr + 32u * U32(d, 4))));
+        ext_006D80A0(tmp258);
+        ext_007873F0(vN, ext_006D2720(vE1, tmp208, vE2));
+        ext_006D80A0(tmp208);
+        for (int32_t q = 0; q < ext_006D8210(ctxp, p); ++q)
+            ext_006D26D0(P(nrmArr + 32u * U32(idxList.data(), 4u * q)), vN);
+        ext_006D2250(idxList.b);
+    }
+
+    for (int32_t i = 0; i < groups.count(); ++i) ext_006D29A0(P(nrmArr + 32u * (uint32_t)i));
+
+    ext_006A6D5C(arrB, 0x10, 3, 0x006D80A0u);
+    ext_006A6D5C(arrA, 0x20, 3, 0x006D80A0u);
+    ext_006D2160(idxC.b);
+    ext_006D2160(idxB.b);
+    ext_006D2160(matIdx.b);
+    ext_006D2160(groups2.b);
+    ext_006D2160(groups.b);
+    ext_006D2160(idxList.b);
+    ext_006D80A0(vE2);
+    ext_006D80A0(vE1);
+    ext_006D80A0(vN);
+    ext_006D80A0(vP);
+    ext_006D80A0(mat);
+    return true;
+}
+} // namespace lift_00746180
