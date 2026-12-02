@@ -6141,3 +6141,50 @@ void __stdcall fn_007427A0(void* a1, void* a2) {
     ext_006DEB50(a1, nullptr);
 }
 } // namespace lift_007427A0
+
+// [0x007475B0]
+namespace lift_007475B0 {
+void __thiscall ext_0071B7E0(void* self, double x);
+void __thiscall ext_0071B870(void* self, double x);
+void __thiscall ext_0071C0E0(void* self, double val);
+void __thiscall ext_0071BFB0(void* self, uint32_t value);
+void* __thiscall ext_0077FB40(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __cdecl ext_007AAB70(uint32_t* root_ptr, void** out_ptr);
+void __thiscall ext_0071CE40(void* self, const double* vec3);
+void __cdecl ext_006A5C5C(void* ptr);
+void __cdecl ext_006D80A0(void);
+
+extern double mem_00996B98;
+extern double mem_00996B90;
+
+// @name Import3dsSceneSettings
+// @class Unknown
+// @summary Imports 3DS scene timing, frame rate, and background color settings into a target object.
+// @field Unknown +0xbc uint32_t* field_0xbc
+// @field Unknown +0xc8 double field_0xc8
+uint8_t __thiscall fn_007475B0(void* self, uint8_t* src, void* target) {
+    double scale = lift_field<double>(self, 0xc8);
+
+    ext_0071B7E0(target, static_cast<double>(lift_field<float>(src, 0x30)) * scale);
+    ext_0071B870(target, static_cast<double>(lift_field<float>(src, 0x34)) * scale * mem_00996B98);
+    ext_0071C0E0(target, mem_00996B90 / static_cast<double>(lift_field<float>(src, 0x28)));
+    ext_0071BFB0(target, 1);
+
+    double vec[4];
+    ext_0077FB40(vec);
+
+    void* bg = ext_006A5C62(0x3c);
+    ext_007AAB70(lift_field<uint32_t*>(self, 0xbc), &bg);
+
+    vec[0] = static_cast<double>(lift_field<float>(bg, 0x04));
+    vec[1] = static_cast<double>(lift_field<float>(bg, 0x08));
+    vec[2] = static_cast<double>(lift_field<float>(bg, 0x0c));
+    ext_0071CE40(target, vec);
+
+    ext_006A5C5C(bg);
+    ext_006D80A0();
+
+    return 1;
+}
+} // namespace lift_007475B0
