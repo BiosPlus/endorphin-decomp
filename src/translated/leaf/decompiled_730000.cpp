@@ -6656,3 +6656,72 @@ bool __thiscall fn_00734C90(void* self, void* dst) {
     return result;
 }
 } // namespace lift_00734C90
+
+// [0x0073A260] sub_0073A260 (288 bytes)
+namespace lift_0073A260 {
+struct Unknown;
+
+extern uint8_t __thiscall ext_0072CF10(void* self, int index);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern void* __thiscall ext_006D3880(void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern bool __thiscall ext_007415F0(void* self, void* obj, void* arg1);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern int32_t __thiscall ext_0070D0B0(void* self, void* obj, int32_t name);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern int mem_00AABEBC;
+
+// @name Unknown::processIndexedVec3Entries_0073A260
+// @class Unknown
+// @summary Checks byte flag 5 on field_0xB4 and processes entries for key 0x00AABEBC from the subobject at field_0xAC+4, accumulating vec3 samples and registering or removing each allocated item.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+bool __thiscall fn_0073A260(void* self, void* arg1) {
+    void* fieldB4 = lift_field<void*>(self, 0xB4);
+    if (ext_0072CF10(fieldB4, 5) == 0) {
+        return true;
+    }
+
+    const uint32_t kKey = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AABEBC));
+    auto subobj = [self]() -> void* {
+        return static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    if (!ext_00726770(subobj(), kKey)) {
+        return true;
+    }
+
+    auto removeEntry = [self](void* entry) {
+        void* owner = lift_field<void*>(self, 0x4);
+        void** vtable = *reinterpret_cast<void***>(owner);
+        using RemoveFn = void(__thiscall*)(void*, void*);
+        auto fn = reinterpret_cast<RemoveFn>(vtable[0x84 / sizeof(void*)]);
+        fn(owner, entry);
+    };
+
+    do {
+        void* entry = ext_006D3880(lift_field<void*>(self, 0x4));
+        const char* str = ext_00726A40(subobj());
+        uint8_t localStr[0x40]{};
+        ext_006B9D80(localStr, str);
+
+        if (ext_007415F0(self, entry, arg1)) {
+            int32_t strVal = ext_006E7460(localStr);
+            if (ext_0070D0B0(arg1, entry, strVal) == -1) {
+                removeEntry(entry);
+            }
+        } else {
+            removeEntry(entry);
+        }
+
+        ext_00726840(subobj());
+        ext_006B9D70(localStr);
+    } while (ext_00726770(subobj(), kKey));
+
+    return true;
+}
+} // namespace lift_0073A260
