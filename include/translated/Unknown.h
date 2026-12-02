@@ -4123,7 +4123,7 @@ struct Unknown_Fields {
     // +0xF0  int32_t                  field_0xf0  (evidence: 0x00409120) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  uint32_t                 field_0xf0  (evidence: 0x004E5AE0, 0x00597250, 0x006C3360, 0x006C33C0, 0x006F9B30, 0x006F9BE0, 0x006F9CD0, 0x00705160, 0x0070FEC0, 0x0079D9B0) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  uint32_t[9]              field_0xf0  (evidence: 0x00703300) // CONFLICT: multiple definitions at +0xF0
-    // +0xF0  uint8_t*                 field_0xf0  (evidence: 0x006C2080) // CONFLICT: multiple definitions at +0xF0
+    // +0xF0  uint8_t*                 field_0xf0  (evidence: 0x006C2080, 0x006C35D0) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  void*                    field_0xf0  (evidence: 0x006C1BE0, 0x006C2070, 0x006F70F0, 0x007050F0, 0x007051B0) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  uint32_t                 hMemF0  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  int32_t                  itemCount  (evidence: 0x0072DC80) // CONFLICT: multiple definitions at +0xF0

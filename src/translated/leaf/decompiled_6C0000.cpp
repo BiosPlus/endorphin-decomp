@@ -7031,3 +7031,28 @@ void* __thiscall fn_006C9170(void* self, const char* s) {
     return self;
 }
 } // namespace lift_006C9170
+
+// [0x006C35D0]
+namespace lift_006C35D0 {
+uint32_t __thiscall ext_006C2720(void* self);
+void __thiscall ext_006C4550(void* self, uint32_t index);
+
+// @name Unknown::getEntryPtr_006C35D0
+// @class Unknown
+// @summary Returns a pointer to an entry in the 0x1f0-byte stride table at +0xf0, walking the parent chain and calling ext_006C4550 if forced or uninitialized.
+// @field Unknown +0xf0 uint8_t* field_0xf0
+void* __thiscall sub_006C35D0(void* self, uint32_t index, uint8_t force) {
+    uint8_t* base = lift_field<uint8_t*>(self, 0xf0);
+    if (force != 0 || base[(index + 0x10) * 0x1f0] == 0) {
+        void* target = self;
+        if (ext_006C2720(target) != 0) {
+            do {
+                target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C2720(target)));
+            } while (ext_006C2720(target) != 0);
+        }
+        ext_006C4550(target, index);
+        base = lift_field<uint8_t*>(self, 0xf0);
+    }
+    return base + index * 0x1f0 + 0x1e80;
+}
+} // namespace lift_006C35D0
