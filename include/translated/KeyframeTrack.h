@@ -15,10 +15,10 @@ struct KeyframeTrack_Fields {
     // +0x34  int32_t                  preExtrapolationLimit  (evidence: 0x006CD350)
     // +0x3C  int32_t                  postExtrapolationLimit  (evidence: 0x006CD350)
     // +0x48  int32_t                  dirtyMinIndex  (evidence: 0x006CA3A0) // CONFLICT: multiple definitions at +0x48
-    // +0x48  int32_t                  field_0x48  (evidence: 0x006CFD30) // CONFLICT: multiple definitions at +0x48
+    // +0x48  int32_t                  field_0x48  (evidence: 0x006CECF0, 0x006CFD30) // CONFLICT: multiple definitions at +0x48
     // +0x48  uint32_t                 timestampLo  (evidence: 0x006CE0C0) // CONFLICT: multiple definitions at +0x48
     // +0x4C  int32_t                  dirtyMaxIndex  (evidence: 0x006CA3A0) // CONFLICT: multiple definitions at +0x4C
-    // +0x4C  int32_t                  field_0x4C  (evidence: 0x006CFD30) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  int32_t                  field_0x4C  (evidence: 0x006CECF0, 0x006CFD30) // CONFLICT: multiple definitions at +0x4C
     // +0x4C  uint32_t                 timestampHi  (evidence: 0x006CE0C0) // CONFLICT: multiple definitions at +0x4C
     // +0x50  uint32_t                 defaultValue  (evidence: 0x006CE0C0)
 };

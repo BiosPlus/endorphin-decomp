@@ -9399,3 +9399,188 @@ extern void __thiscall fn_006CFD30(
     ext_006CA520(self);
 }
 } // namespace lift_006CFD30
+
+// [0x006CECF0]
+namespace lift_006CECF0 {
+// @name KeyframeTrack::CopyRange
+// @class KeyframeTrack
+// @summary Copies a time range of keyframes from a source track into this track, updating boundary tangents and notifying listeners.
+// @field KeyframeTrack +0x48 int32_t field_0x48
+// @field KeyframeTrack +0x4C int32_t field_0x4C
+
+extern bool __thiscall ext_006CA4F0(void* self);
+extern int32_t __thiscall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern DWORD* __thiscall ext_006C9F00(void* self, void* out);
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
+extern double __thiscall ext_006CDB40(void* self, int64_t target, int32_t* outIndex);
+extern double __thiscall ext_006CDDB0(void* self, int64_t target, int32_t* outIndex);
+extern uint8_t __thiscall ext_006CEBB0(void* self, int64_t t1, int64_t t2);
+extern void __thiscall ext_006CABD0(void* self, int64_t ts, void* entry, int32_t* outIdx);
+extern uint32_t __thiscall ext_006C9CD0(void* self);
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
+extern float __thiscall ext_006CE020(void* self, uint32_t arg0, uint32_t arg1);
+extern void __thiscall ext_006CE0C0(void* self, int32_t* outIdx, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, int64_t a6, uint32_t a7, uint32_t a8);
+extern float __thiscall ext_006C9F70(void* self);
+extern uint32_t __thiscall ext_006CE080(void* self, uint32_t arg1, uint32_t arg2, double arg3);
+extern double __thiscall ext_006CB190(void* self, int32_t idx);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx);
+extern void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+extern uint32_t __thiscall ext_006CA520(void* self);
+extern int64_t* __thiscall ext_006DBDF0(void* self, int64_t* out, int64_t* addend);
+extern int64_t* __thiscall ext_006DBE10(void* self, int64_t* out, int64_t* subtrahend);
+
+extern double (*mem_009251DC)(double); // MSVCR80!floor
+extern double (*mem_0092520C)(double); // MSVCR80!ceil
+
+static constexpr int64_t kTimeMinSentinel = static_cast<int64_t>(0x8000000000000001ULL);
+static constexpr int64_t kTimeMaxSentinel = 0x7FFFFFFFFFFFFFFFLL;
+
+extern void __thiscall fn_006CECF0(
+    void* self,
+    void* src,
+    int64_t tStart,
+    int64_t tEnd,
+    uint8_t flagA,
+    uint8_t flagB)
+{
+    ext_006CA4F0(self);
+
+    int64_t tStartCopy = tStart;
+    int64_t tEndCopy = tEnd;
+
+    if (tStart == kTimeMinSentinel && ext_006CA6A0(src) != 0) {
+        int64_t tmp = 0;
+        DWORD* p = ext_006C9F00(ext_006CA020(src, 0), &tmp);
+        tStartCopy = *reinterpret_cast<int64_t*>(p);
+    }
+
+    if (tEnd == kTimeMaxSentinel && ext_006CA6A0(src) != 0) {
+        int64_t tmp = 0;
+        int32_t count = ext_006CA6A0(src);
+        DWORD* p = ext_006C9F00(ext_006CA020(src, count - 1), &tmp);
+        tEndCopy = *reinterpret_cast<int64_t*>(p);
+    }
+
+    int32_t startIdx = static_cast<int32_t>(mem_0092520C(ext_006CAEF0(src, tStartCopy, nullptr)));
+    int32_t endIdx = static_cast<int32_t>(mem_009251DC(ext_006CAEF0(src, tEndCopy, nullptr)));
+    int32_t srcCount = ext_006CA6A0(src);
+    if (endIdx >= srcCount) {
+        endIdx = srcCount - 1;
+    }
+
+    if (flagA == 0) {
+        int64_t tmp = 0;
+        tStart = *reinterpret_cast<int64_t*>(ext_006C9F00(ext_006CA020(src, startIdx), &tmp));
+        tEnd = *reinterpret_cast<int64_t*>(ext_006C9F00(ext_006CA020(src, endIdx), &tmp));
+    }
+
+    int32_t dstStartIdx = static_cast<int32_t>(mem_0092520C(ext_006CAEF0(self, tStart, nullptr)));
+    if (dstStartIdx == -1) {
+        dstStartIdx = 0;
+    }
+
+    float slopeStart = static_cast<float>(ext_006CDB40(self, tStart, nullptr));
+    float slopeEnd = static_cast<float>(ext_006CDDB0(self, tEnd, nullptr));
+
+    int64_t one = 1;
+    int64_t tEndPlus1 = 0;
+    int64_t tStartMinus1 = 0;
+    ext_006DBDF0(&tEnd, &tEndPlus1, &one);
+    ext_006DBE10(&tStart, &tStartMinus1, &one);
+    ext_006CEBB0(self, tStartMinus1, tEndPlus1);
+
+    if (startIdx != -1) {
+        lift_field<int32_t>(self, 0x48) = -1;
+        lift_field<int32_t>(self, 0x4C) = 0x7FFFFFFF;
+        int32_t insertIdx = 0;
+        ext_006CA020(src, 0);
+
+        int32_t k = static_cast<int32_t>(std::ceil(ext_006CAEF0(src, tStart, nullptr)));
+        while (true) {
+            void* entry = ext_006CA020(src, k);
+            int64_t tmp = 0;
+            int64_t ts = *reinterpret_cast<int64_t*>(ext_006C9F00(entry, &tmp));
+            if (ts > tEnd) {
+                break;
+            }
+            if (k >= ext_006CA6A0(src)) {
+                break;
+            }
+            void* entryK = ext_006CA020(src, k);
+            int64_t tmp2 = 0;
+            int64_t ts2 = *reinterpret_cast<int64_t*>(ext_006C9F00(entryK, &tmp2));
+            ext_006CABD0(self, ts2, entryK, &insertIdx);
+            ++k;
+        }
+
+        if (tStart != kTimeMinSentinel && ext_006CA6A0(self) != 0) {
+            int64_t tmp = 0;
+            int64_t tsAtDst = *reinterpret_cast<int64_t*>(ext_006C9F00(ext_006CA020(self, dstStartIdx), &tmp));
+            if (tsAtDst <= tEnd) {
+                int64_t tsAtDst2 = *reinterpret_cast<int64_t*>(ext_006C9F00(ext_006CA020(self, dstStartIdx), &tmp));
+                if (tsAtDst2 < tStart) {
+                    uint32_t f = ext_006C9CD0(ext_006CA020(self, dstStartIdx + 1));
+                    if (f & 0x0500u) {
+                        ext_006CB8E0(self, dstStartIdx + 1, slopeStart);
+                    }
+                } else {
+                    uint32_t f = ext_006C9CD0(ext_006CA020(self, dstStartIdx));
+                    if (f & 0x0500u) {
+                        ext_006CB8E0(self, dstStartIdx, slopeStart);
+                    }
+                }
+            }
+        }
+
+        if (tEnd != kTimeMaxSentinel && ext_006CA6A0(self) != 0) {
+            uint32_t f = ext_006C9CD0(ext_006CA020(self, insertIdx));
+            if (f & 0x0500u) {
+                ext_006CC310(self, insertIdx, slopeEnd);
+            }
+        }
+    } else if (flagB != 0) {
+        int32_t insertIdx = 0;
+        if (tStart != kTimeMinSentinel) {
+            int64_t tPrev = tStart - 1;
+            ext_006CE020(self, static_cast<uint32_t>(tPrev), static_cast<uint32_t>(tPrev >> 32));
+            ext_006CE0C0(self, &insertIdx, 8, 0x400, 0, 1, kTimeMaxSentinel, 0, 0);
+            dstStartIdx = insertIdx;
+        }
+        if (tEnd != kTimeMaxSentinel) {
+            int64_t tNext = tEnd + 1;
+            ext_006CE020(self, static_cast<uint32_t>(tNext), static_cast<uint32_t>(tNext >> 32));
+            ext_006CE0C0(self, &insertIdx, 8, 0x400, 0, 1, kTimeMaxSentinel, 0, 0);
+        }
+
+        float val = ext_006C9F70(src);
+        ext_006CE080(self, static_cast<uint32_t>(tStart), static_cast<uint32_t>(tStart >> 32), static_cast<double>(val));
+        ext_006CE0C0(self, &dstStartIdx, 8, 0x400, 0, 1, kTimeMaxSentinel, 0, 0);
+
+        insertIdx = dstStartIdx;
+        ext_006CE080(self, static_cast<uint32_t>(tEnd), static_cast<uint32_t>(tEnd >> 32), static_cast<double>(val));
+        ext_006CE0C0(self, &insertIdx, 8, 0x400, 0, 1, kTimeMaxSentinel, 0, 0);
+
+        if (tStart != kTimeMinSentinel) {
+            float tang = static_cast<float>(ext_006CB190(src, -1));
+            if (dstStartIdx - 1 >= 0) {
+                ext_006C9DF0(ext_006CA020(self, dstStartIdx - 1), 1, tang);
+            }
+            ext_006C9DF0(ext_006CA020(self, dstStartIdx), 0, tang);
+        }
+
+        if (tEnd != kTimeMaxSentinel) {
+            float tang = static_cast<float>(ext_006CBF00(src, endIdx));
+            ext_006C9DF0(ext_006CA020(self, insertIdx), 0, tang);
+            if (insertIdx - 1 >= 0) {
+                ext_006C9DF0(ext_006CA020(self, insertIdx - 1), 1, tang);
+            }
+        }
+    }
+
+    ext_006D03E0(self, 0x10, -1);
+    ext_006CA520(self);
+}
+} // namespace lift_006CECF0
