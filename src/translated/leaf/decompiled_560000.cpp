@@ -8951,3 +8951,22 @@ bool fn_0056B3F0(void* self, const std::string* filename) {
     return true;
 }
 } // namespace lift_0056B3F0
+
+// [0x00565FF0] sub_00565FF0 (42 bytes)
+namespace lift_00565FF0 {
+// Known callee 0x007C56CA: thunk_XSIFtk-3.6.2.1_?Root@CSLScene@@QAEPAVCSLModel@@XZ
+extern void* __thiscall ext_007C56CA(void* scene);
+extern void __thiscall ext_00564660(void* self);
+extern void __thiscall ext_00565B20(void* self, void* field_ptr, void* root_model);
+
+// @name sub_00565FF0
+// @summary Fetches the root CSLModel from the CSLScene at +0x494, prepares the object via ext_00564660, and passes +0x27C and the root model to ext_00565B20
+// @field Self +0x27C uint8_t field_0x27C
+// @field Self +0x494 void* scene
+void __thiscall fn_00565FF0(void* self) {
+    void* scene = lift_field<void*>(self, 0x494);
+    void* root_model = ext_007C56CA(scene);
+    ext_00564660(self);
+    ext_00565B20(self, static_cast<uint8_t*>(self) + 0x27C, root_model);
+}
+} // namespace lift_00565FF0
