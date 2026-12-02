@@ -9120,3 +9120,63 @@ void __thiscall fn_00565F00(void* self, void* model) {
     strDtor(nameStr);
 }
 } // namespace lift_00565F00
+
+// [0x005660E0]
+namespace lift_005660E0 {
+// @name traverseAndTransformHierarchy
+// @summary Recursively traverses a node hierarchy, transforming non-type-2/3 nodes and propagating results to children.
+// @field Node +0x1d4 void** children_begin
+// @field Node +0x1d8 void** children_end
+// @field Node +0x1e0 uint32_t node_type
+
+
+extern uint8_t __stdcall ext_00553960(void* obj);
+extern void* __thiscall ext_00566790(void* self, void* node, void* arg2, void* arg3);
+extern void* __thiscall ext_00565E20(void* self, void* node, void* arg2, void* arg3);
+extern void (__cdecl* mem_00925134)();
+
+void __thiscall sub_005660E0(void* self, void* node, void* arg2, void* arg3) {
+    if (!node || !arg2) {
+        return;
+    }
+    if (ext_00553960(node) != 0) {
+        return;
+    }
+
+    uint32_t node_type = lift_field<uint32_t>(node, 0x1e0);
+    void* next_arg2 = nullptr;
+    if (node_type == 1) {
+        next_arg2 = ext_00566790(self, node, arg2, arg3);
+    } else if (node_type == 2 || node_type == 3) {
+        next_arg2 = arg2;
+    } else {
+        next_arg2 = ext_00565E20(self, node, arg2, arg3);
+    }
+
+    void** it = lift_field<void**>(node, 0x1d4);
+    if (it > lift_field<void**>(node, 0x1d8)) {
+        mem_00925134();
+    }
+    for (;;) {
+        void** end = lift_field<void**>(node, 0x1d8);
+        if (lift_field<void**>(node, 0x1d4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<void**>(node, 0x1d8)) {
+            mem_00925134();
+        }
+        void* child = *it;
+        uint32_t child_type = lift_field<uint32_t>(child, 0x1e0);
+        if (child_type != 2 && child_type != 3) {
+            sub_005660E0(self, child, next_arg2, arg3);
+        }
+        if (it >= lift_field<void**>(node, 0x1d8)) {
+            mem_00925134();
+        }
+        ++it;
+    }
+}
+} // namespace lift_005660E0
