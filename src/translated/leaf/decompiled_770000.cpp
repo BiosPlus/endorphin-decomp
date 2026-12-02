@@ -5519,3 +5519,160 @@ void __thiscall fn_00773E10(void* self, void* arg0, void* arg1, void* arg2) {
     ext_006D80A0();
 }
 } // namespace lift_00773E10
+
+// [0x00773660] sub_00773660 (1968 bytes)
+namespace lift_00773660 {
+// Known callee 0x006D80A0: sub_006D80A0 (Empty function (returns immediately).)
+extern void ext_006D80A0();
+extern int mem_0092A270;
+extern int mem_0092A278;
+extern int mem_00996D18;
+extern int mem_00996D10;
+extern int mem_00996D08;
+extern int mem_00991558;
+extern int mem_00996D00;
+extern int mem_00996CF8;
+extern int mem_00996CF0;
+extern int mem_00996CE8;
+extern int mem_00996CE0;
+extern int mem_00996CD8;
+extern int mem_00996CD0;
+extern int mem_00996BE8;
+extern int mem_00996CC8;
+extern int mem_00996CC0;
+extern int mem_00996CB8;
+
+namespace {
+
+inline double rdK(const void* p) {
+    return lift_field<double>(p, 0);
+}
+
+// Picks the code for the first matching (index-pattern) case, in the same
+// order as the original compare chain; returns 0 when none matches.
+// ia/ib/ic = sorted-slot index of the three inputs A/B/C.
+inline int pickCode(int ia, int ib, int ic,
+                    int a0b1, int a0c1, int b0a1, int b0c1, int c0a1, int c0b1) {
+    if (ia == 0 && ib == 1) return a0b1;
+    if (ia == 0 && ic == 1) return a0c1;
+    if (ib == 0 && ia == 1) return b0a1;
+    if (ib == 0 && ic == 1) return b0c1;
+    if (ic == 0 && ia == 1) return c0a1;
+    if (ic == 0 && ib == 1) return c0b1;
+    return 0;
+}
+
+// Classifies the three doubles A/B/C (stack args at +0x2c/+0x34/+0x3c of the
+// original frame). Returns the result code; no side effects.
+int classifyTriple(double A, double B, double C) {
+    const double k1     = rdK(&mem_0092A270);  // 1.0
+    const double k0     = rdK(&mem_0092A278);  // 0.0
+    const double k0502  = rdK(&mem_00996D18);  // 0.502
+    const double k0753  = rdK(&mem_00996D10);  // 0.753
+    const double k08    = rdK(&mem_00996D08);  // 0.8
+    const double kThird = rdK(&mem_00991558);  // 1/3
+    const double k04    = rdK(&mem_00996D00);  // 0.4
+    const double k053   = rdK(&mem_00996CF8);  // 0.53
+    const double k066   = rdK(&mem_00996CF0);  // 0.66
+    const double k093   = rdK(&mem_00996CE8);  // 0.93
+    const double k0875  = rdK(&mem_00996CE0);  // 0.875
+    const double k0625  = rdK(&mem_00996CD8);  // 0.625
+    const double k0375  = rdK(&mem_00996CD0);  // 0.375
+    const double k0125  = rdK(&mem_00996BE8);  // 0.125
+    const double k085   = rdK(&mem_00996CC8);  // 0.85
+    const double k06    = rdK(&mem_00996CC0);  // 0.6
+    const double k02    = rdK(&mem_00996CB8);  // 0.2
+
+    // Special exact-value cases.
+    if (A == k1) {
+        if (B == k0 && C == k0) return 1;
+        if (B == k1 && C == k0) return 2;
+    }
+    if (A == k0) {
+        if (B == k1 && C == k0) return 3;
+        if (B == k1 && C == k1) return 4;
+        if (B == k0 && C == k1) return 5;
+    }
+    if (A == k1) {
+        if (B == k0 && C == k1) return 6;
+        if (B == k1 && C == k1) return 7;
+    }
+    if (A == k0502 && B == k0502 && C == k0502) return 8;
+    if (A == k0753 && B == k0753 && C == k0753) return 9;
+    if (A == k0 && B == k0 && C == k0) return 0xfa;
+
+    // Sort into L[0] >= L[1] >= L[2], remembering the slot of each input.
+    double L[3];
+    int ia, ib, ic;
+    if (!(A < B) && !(A < C)) {
+        if (B < C) { ia = 0; ib = 2; ic = 1; }
+        else       { ia = 0; ib = 1; ic = 2; }
+    } else if (!(B < A) && !(B < C)) {
+        if (!(A < C)) { ia = 1; ib = 0; ic = 2; }
+        else          { ia = 2; ib = 0; ic = 1; }
+    } else {
+        if (!(A < B)) { ia = 1; ib = 2; ic = 0; }
+        else          { ia = 2; ib = 1; ic = 0; }
+    }
+    L[ia] = A;
+    L[ib] = B;
+    L[ic] = C;
+
+    const double R = L[2] / L[0];
+
+    if (R > k08) {
+        const double avg = ((L[1] + L[0]) + L[2]) * kThird;
+        if (avg < k04)  return 0xfa;
+        if (avg < k053) return 0xfb;
+        if (avg < k066) return 0xfc;
+        if (avg < k08)  return 0xfd;
+        if (avg < k093) return 0xfe;
+        return 0xff;
+    }
+
+    const double r = L[1] / L[0];
+    const double X = k1 - R;
+    const double Y = k0875 * X + R;
+    const double Z = k0625 * X + R;
+    const double W = k0375 * X + R;
+    const double V = k0125 * X + R;
+
+    int edi = 0;
+    if (r > Y) {
+        if (ic == 2) edi = 0x32;
+        else         edi = (ia != 2) ? 0xD2 : 0x82;
+    } else if (r > Z) {
+        edi = pickCode(ia, ib, ic, 0x28, 0xDC, 0x3C, 0x78, 0xC8, 0x8C);
+    } else if (r > W) {
+        edi = pickCode(ia, ib, ic, 0x1E, 0xE6, 0x46, 0x6E, 0xBE, 0x96);
+    } else if (r > V) {
+        edi = pickCode(ia, ib, ic, 0x14, 0xF0, 0x50, 0x64, 0xB4, 0xA0);
+    } else {
+        if (ia == 0)     edi = 0x0A;
+        else if (ib != 0) edi = 0xAA;
+        else             edi = 0x5A;
+    }
+
+    // Bucket on the largest value.
+    if (!(L[0] > k085)) {
+        if (L[0] > k06)      edi += 2;
+        else if (L[0] > k04) edi += 4;
+        else if (L[0] > k02) edi += 6;
+        else                 edi += 8;
+    }
+    if (R > k02) edi += 1;
+
+    return edi;
+}
+
+} // namespace
+
+// @name classifyTripleRatio_00773660
+// @summary Classifies three doubles (A,B,C) against fixed thresholds: exact-match special codes 1-9, 0xfa-0xff for the ratio/average branch, else sorts the values and returns a bucketed code (the fourth stack double is unused). Free function, no class/field annotations.
+int fn_00773660(double A, double B, double C, double D) {
+    (void)D;
+    const int code = classifyTriple(A, B, C);
+    ext_006D80A0();
+    return code;
+}
+} // namespace lift_00773660
