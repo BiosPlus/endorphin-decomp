@@ -822,5 +822,7 @@ struct Self_Fields {
     // +0xB78 void*                    field_0xB78  (evidence: 0x004E6E90) // CONFLICT: multiple definitions at +0xB78
     // +0xB78 uint32_t                 field_0xb78  (evidence: 0x004E1980) // CONFLICT: multiple definitions at +0xB78
     // +0x3DCC uint32_t[44][14]         field_0x3DCC  (evidence: 0x006F9080)
+    // +0x5828 uint8_t                  field_0x5828  (evidence: 0x006F6B50)
+    // +0x6958 void*                    field_0x6958  (evidence: 0x006F6B50)
 };
 } // namespace lifted_layout
