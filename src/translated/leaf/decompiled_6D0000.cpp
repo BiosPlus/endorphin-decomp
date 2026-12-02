@@ -10817,3 +10817,64 @@ void* fn_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return ext_006DDF00(obj, arg0, second, arg1, arg2, arg3);
 }
 } // namespace lift_006DDC90
+
+// [0x006DEBA0]
+namespace lift_006DEBA0 {
+// @name Unknown::setMode
+// @class Unknown
+// @summary Updates mode at +0x54 and transitions internal state via vtable calls and helper objects.
+// @field Unknown +0x54 int32_t field_0x54
+// @field Unknown +0x58 uint32_t field_0x58
+
+extern uint32_t mem_00AAC084;
+void* __cdecl ext_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+void* __cdecl ext_006CA0E0();
+uint32_t __fastcall ext_006DEED0(void* self, int edx_unused, uint32_t newValue, uint8_t releaseOld);
+void __fastcall ext_006DECE0(void* self, int edx_unused, int32_t value);
+
+static inline int32_t vcall_14(void* self) {
+    auto** vt = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<int32_t(__thiscall*)(void*)>(vt[0x14 / 4])(self);
+}
+
+static inline void vcall_08(void* self, void* arg) {
+    auto** vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[0x08 / 4])(self, arg);
+}
+
+static inline void vcall_10(void* self, int32_t arg) {
+    auto** vt = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt[0x10 / 4])(self, arg);
+}
+
+extern void __fastcall fn_006DEBA0(void* self, int edx_unused, int32_t mode, int32_t value) {
+    (void)edx_unused;
+    if (lift_field<int32_t>(self, 0x54) == mode) {
+        return;
+    }
+
+    int32_t target = vcall_14(self);
+    if (mode == 2) {
+        target = 3;
+    } else if (mode == 4) {
+        target = mode;
+    }
+
+    if (target != vcall_14(self)) {
+        if (vcall_14(self) == 3 && mode == 4) {
+            uint32_t f58 = lift_field<uint32_t>(self, 0x58);
+            void* obj = ext_006DDC90(reinterpret_cast<void*>(0x00AA9448), mem_00AAC084, 0, f58);
+            vcall_08(self, obj);
+            void* val = ext_006CA0E0();
+            ext_006DEED0(obj, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val)), 0);
+            if (value != 0) {
+                ext_006DECE0(obj, 0, value);
+            }
+        } else if (vcall_14(self) == 4 && mode == 2 && lift_field<int32_t>(self, 0x54) == 4) {
+            vcall_10(self, 3);
+        }
+    }
+
+    lift_field<int32_t>(self, 0x54) = mode;
+}
+} // namespace lift_006DEBA0
