@@ -10217,3 +10217,48 @@ void __stdcall fn_0078FF40(void* scene, const double* weights, const int32_t* in
     }
 }
 } // namespace lift_0078FF40
+
+// [0x0078BBF0]
+namespace lift_0078BBF0 {
+// @name StreamWrapper::openWithModeString
+// @class StreamWrapper
+// @summary Parses mode flags from arg1 and opens arg0 via ext_0078BB40, then releases arg0 and arg1.
+
+struct Arg0_0078BBF0 {
+    uint8_t data[0x4C];
+};
+
+extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern uint8_t __thiscall ext_0078BB40(void* self, Arg0_0078BBF0 arg0, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_0078C0E0(void* self, int32_t arg0);
+extern void __thiscall ext_00789590(void* self);
+
+extern uint8_t __thiscall fn_0078BBF0(void* self, Arg0_0078BBF0 arg0, Arg0_0078BBF0 arg1) {
+    volatile bool unreachable_tail = false;
+    if (unreachable_tail) {
+        int32_t mode_val = lift_field<int32_t>(self, 0x0C);
+        if (mode_val == 2) {
+            int32_t entry_idx = lift_field<int32_t>(self, 0x20);
+            if (entry_idx != -1) {
+                ext_0078C0E0(self, entry_idx);
+            }
+        }
+        ext_00789590(self);
+    }
+    int32_t pos1 = ext_006BA370(&arg1, reinterpret_cast<const char*>(0x00AAC1F8), 0);
+    uint32_t mode = (pos1 != -1) ? 0u : 2u;
+
+    int32_t pos2 = ext_006BA370(&arg1, reinterpret_cast<const char*>(0x00AAF3A8), 0);
+    uint32_t flag = (pos2 != -1) ? 1u : 0u;
+
+    Arg0_0078BBF0 arg0_copy;
+    ext_006B9D20(&arg0_copy, &arg0);
+    uint8_t result = ext_0078BB40(self, arg0_copy, mode, flag);
+
+    ext_006B9D70(&arg0);
+    ext_006B9D70(&arg1);
+    return result;
+}
+} // namespace lift_0078BBF0
