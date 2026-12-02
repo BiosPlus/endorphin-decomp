@@ -14542,3 +14542,354 @@ void __thiscall fn_0043FA70(void* self_ptr, void* pDC) {
     reinterpret_cast<void(__thiscall*)(void*)>(ext_006A619C)(memDC);
 }
 } // namespace lift_0043FA70
+
+// [0x00439250]
+namespace lift_00439250 {
+// @name ExportSceneOrAnimation
+// @summary Exports scene or animation data by key, optionally prompting for file path and export options dialog, then running the export with a progress dialog.
+// @field Unknown +0x100 void* field_0x100
+// @field Unknown +0x108 void* field_0x108
+
+
+extern int32_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_0047A6C0(void* self, const void* key);
+extern void* __cdecl ext_00465B40(void);
+extern void* __cdecl ext_006A5EDE(void);
+extern int32_t __cdecl ext_004658C0(void);
+extern void __thiscall ext_00462E80(void* self, void* arg);
+extern void __thiscall ext_0040ECB0(void* self, const void* value);
+extern int32_t __stdcall ext_006A5E60(uintptr_t text, uint32_t type, uint32_t idHelp);
+extern void __thiscall ext_006A5F68(void* self, int32_t bOpenFileDialog, uint32_t lpszDefExt, uint32_t lpszFileName, uint32_t dwFlags, const char* lpszFilter, void* pParentWnd, uint32_t dwSize);
+extern void* __thiscall ext_00430FC0(void* self, void* out_str, void* in_cstr);
+extern int32_t __thiscall ext_006A5F62(void* self);
+extern void* __thiscall ext_006A5F5C(void* self, void* out_cstr);
+extern void __thiscall ext_00467670(void* self, void* keyCStr, const void* pathStdStr);
+extern void* __thiscall ext_00422E20(void* self, void* arg0, void* arg1, uint32_t arg2);
+extern int32_t __thiscall ext_006A5FA4(void* self);
+extern void __thiscall ext_00423260(void* self);
+extern void __thiscall ext_006A5F56(void* self);
+extern void __thiscall ext_004026E0(void* self);
+extern void __thiscall ext_0044B7C0(void* self);
+extern void* __thiscall ext_004481F0(void* self, uint32_t parent);
+extern void __thiscall ext_006A5F92(void* self, uint32_t nIDTemplate, void* pParentWnd);
+extern void __thiscall ext_006A5F50(void* self, uint32_t lpszWindowName);
+extern void __thiscall ext_006A6454(void* self, uint32_t pWndInsertAfter);
+extern void __thiscall ext_006A5E72(void* self, int32_t nCmdShow);
+extern void __thiscall ext_006A60D6(void* self);
+extern void __thiscall ext_0040BF20(void* self);
+extern uint32_t __thiscall ext_00462E50(void* self, void* str);
+extern void __thiscall ext_00447F20(void* self);
+
+extern uintptr_t mem_00924FF0; // MSVCP80!basic_string::c_str
+extern uintptr_t mem_009242F0; // MFC80!ord_304 (CString::CString(const char*))
+extern uintptr_t mem_00924FE4; // MSVCP80!basic_string::basic_string(const char*)
+extern uintptr_t mem_00924FF4; // MSVCP80!basic_string::~basic_string
+extern uintptr_t mem_00A9ECE8; // global const char*
+extern uintptr_t mem_00924E48; // MSVCP80!basic_string::compare
+extern uintptr_t mem_00924FD0; // MSVCP80!operator+(string, string)
+extern uintptr_t mem_0093A0A0; // global const char*
+extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::GetBuffer)
+extern uintptr_t mem_009244D4; // MFC80!ord_781 (CString::operator=)
+extern uintptr_t mem_00924FE0; // MSVCP80!basic_string::basic_string(const basic_string&)
+extern uintptr_t mem_00924ED0; // MSVCP80!basic_string::operator+=(const char*)
+extern uintptr_t mem_009255E4; // USER32!BringWindowToTop
+extern uintptr_t mem_0092568C; // USER32!UpdateWindow
+extern uintptr_t mem_00924E90; // MSVCP80!std::endl
+extern uintptr_t mem_00924FA0; // MSVCP80!std::cout
+extern uintptr_t mem_00924E94; // MSVCP80!operator<<(ostream&, const string&)
+extern uintptr_t mem_00924E98; // MSVCP80!ostream::operator<<(endl)
+extern uintptr_t mem_00924FCC; // MSVCP80!operator+(const char*, const string&)
+
+namespace {
+
+using CStrFn = const char* (__thiscall*)(const void*);
+using CStringCtorFn = void (__thiscall*)(void*, const char*);
+using CStringDtorFn = void (__thiscall*)(void*);
+using CStringGetBufFn = const char* (__thiscall*)(void*);
+using CStringAssignFn = void (__thiscall*)(void*, const void*);
+using StdStrCtorCStrFn = void (__thiscall*)(void*, const char*);
+using StdStrCtorCopyFn = void (__thiscall*)(void*, const void*);
+using StdStrDtorFn = void (__thiscall*)(void*);
+using StdStrCompareFn = int32_t (__thiscall*)(const void*, const char*);
+using StdStrAppendCStrFn = void* (__thiscall*)(void*, const char*);
+using StdStrAddFn = void* (__cdecl*)(void*, uint32_t, uint32_t);
+using WinHwndFn = int32_t (__stdcall*)(void*);
+
+static void populate_export_dialog(uint8_t* dlg2, uint8_t arg4) {
+    if (arg4 != 0) {
+        dlg2[0x7c] = 0;
+        dlg2[0x7d] = 0;
+        uint8_t tmp_str[16]{};
+        reinterpret_cast<CStringCtorFn>(mem_009242F0)(tmp_str, reinterpret_cast<const char*>(0x928b5d));
+        reinterpret_cast<CStringAssignFn>(mem_009244D4)(dlg2 + 0xc0, tmp_str);
+        reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmp_str);
+        return;
+    }
+
+    void* app1 = ext_00465B40();
+    uint8_t al1 = reinterpret_cast<uint8_t(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(app1))[0x11c / 4])(app1);
+    dlg2[0x7c] = (al1 == 0) ? 1 : 0;
+
+    void* app2 = ext_00465B40();
+    uint8_t al2 = reinterpret_cast<uint8_t(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(app2))[0x120 / 4])(app2);
+    dlg2[0x7d] = al2;
+
+    void* app3 = ext_00465B40();
+    uint8_t tmp_std[32]{};
+    void* s1 = reinterpret_cast<void*(__thiscall*)(void*, void*)>((*reinterpret_cast<uintptr_t**>(app3))[0x22c / 4])(app3, tmp_std);
+    const char* cs1 = reinterpret_cast<CStrFn>(mem_00924FF0)(s1);
+    uint8_t tmp_cstr1[16]{};
+    reinterpret_cast<CStringCtorFn>(mem_009242F0)(tmp_cstr1, cs1);
+    reinterpret_cast<CStringAssignFn>(mem_009244D4)(dlg2 + 0xc0, tmp_cstr1);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmp_cstr1);
+    reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_std);
+
+    void* app4 = ext_00465B40();
+    uint8_t tmp_std2[32]{};
+    void* s2 = reinterpret_cast<void*(__thiscall*)(void*, void*)>((*reinterpret_cast<uintptr_t**>(app4))[0x230 / 4])(app4, tmp_std2);
+    const char* cs2 = reinterpret_cast<CStrFn>(mem_00924FF0)(s2);
+    uint8_t tmp_cstr2[16]{};
+    reinterpret_cast<CStringCtorFn>(mem_009242F0)(tmp_cstr2, cs2);
+    reinterpret_cast<CStringAssignFn>(mem_009244D4)(dlg2 + 0xc4, tmp_cstr2);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(tmp_cstr2);
+    reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_std2);
+}
+
+} // namespace
+
+void __thiscall fn_00439250(void* self, const void* arg0, const void* arg1, uint32_t arg2, uint32_t arg3, uint8_t arg4) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t str_5c[16]{};
+    const char* arg0_cstr = reinterpret_cast<CStrFn>(mem_00924FF0)(arg0);
+    reinterpret_cast<CStringCtorFn>(mem_009242F0)(str_5c, arg0_cstr);
+
+    int32_t g1 = ext_00594000();
+    void* map_obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(g1) + 0x26c);
+    void* esi_obj = ext_0047A6C0(map_obj, arg1);
+    uint8_t* esi_bytes = reinterpret_cast<uint8_t*>(esi_obj);
+
+    int32_t g2 = ext_00594000();
+    *reinterpret_cast<float*>(esi_bytes + 0x64) = *reinterpret_cast<float*>(static_cast<uintptr_t>(g2) + 0x234);
+
+    void* app = ext_00465B40();
+    uint8_t v11c = reinterpret_cast<uint8_t(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(app))[0x11c / 4])(app);
+    esi_bytes[0xc8] = (v11c != 0) ? 1 : 0;
+    if (arg4 != 0) {
+        esi_bytes[0x428] = 0;
+        esi_bytes[0x73] = 0;
+        esi_bytes[0x74] = 0;
+    }
+
+    ext_006A5EDE();
+    uint8_t tmp_30[32]{};
+    reinterpret_cast<StdStrCtorCStrFn>(mem_00924FE4)(tmp_30, reinterpret_cast<CStrFn>(mem_00924FF0)(arg0));
+    int32_t g3 = ext_004658C0();
+    ext_00462E80(*reinterpret_cast<void**>(static_cast<uintptr_t>(g3) + 0x5c), tmp_30);
+    reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_30);
+
+    uint8_t vec_4c[16]{};
+    bool proceed_export = false;
+
+    if (reinterpret_cast<StdStrCompareFn>(mem_00924E48)(arg1, reinterpret_cast<const char*>(mem_00A9ECE8)) == 0) {
+        reinterpret_cast<void(__thiscall*)(void*, uint32_t)>((*reinterpret_cast<uintptr_t**>(esi_obj))[0x3c / 4])(esi_obj, 1);
+        ext_0040ECB0(vec_4c, arg0);
+
+        bool run_dlg2_direct = (arg4 != 0);
+        if (!run_dlg2_direct) {
+            void* app_chk = ext_00465B40();
+            uint8_t v = reinterpret_cast<uint8_t(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(app_chk))[0x11c / 4])(app_chk);
+            if (v != 0) {
+                int32_t mb_res = ext_006A5E60(0x92feb0, 0x23, 0);
+                if (mb_res == 2) {
+                    ext_004026E0(vec_4c);
+                    reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
+                    return;
+                }
+                if (mb_res != 6) {
+                    run_dlg2_direct = true;
+                }
+            }
+        }
+
+        if (run_dlg2_direct) {
+            alignas(16) uint8_t dlg2[0x1000]{};
+            ext_00422E20(dlg2, esi_obj, str_5c, 0);
+            populate_export_dialog(dlg2, arg4);
+            int32_t modal_res = ext_006A5FA4(dlg2);
+            ext_00423260(dlg2);
+            if (modal_res != 1) {
+                ext_004026E0(vec_4c);
+                reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
+                return;
+            }
+            proceed_export = true;
+        } else {
+            reinterpret_cast<StdStrAddFn>(mem_00924FD0)(tmp_30, 0xad7adc, 0xad7a88);
+            const char* filter_cstr = reinterpret_cast<CStrFn>(mem_00924FF0)(tmp_30);
+            alignas(16) uint8_t file_dlg[0x330]{};
+            ext_006A5F68(file_dlg, 1, 0x92fea4, 0, 0x1004, filter_cstr, self, 0);
+            uint8_t* m_ofn = *reinterpret_cast<uint8_t**>(file_dlg + 0x74);
+            *reinterpret_cast<uint32_t*>(m_ofn + 0x30) = 0x92fe6c;
+
+            uint8_t key_cstr[16]{};
+            reinterpret_cast<CStringCtorFn>(mem_009242F0)(key_cstr, reinterpret_cast<const char*>(mem_0093A0A0));
+            uint8_t path_b8[32]{};
+            ext_00430FC0(self, path_b8, key_cstr);
+            reinterpret_cast<CStringDtorFn>(mem_009242F4)(key_cstr);
+            *reinterpret_cast<const char**>(m_ofn + 0x2c) = reinterpret_cast<CStrFn>(mem_00924FF0)(path_b8);
+
+            if (ext_006A5F62(file_dlg) == 1) {
+                uint8_t path_c[16]{};
+                void* pc = ext_006A5F5C(file_dlg, path_c);
+                const char* pc_buf = reinterpret_cast<CStringGetBufFn>(mem_00924300)(pc);
+                uint8_t path_d4[32]{};
+                reinterpret_cast<StdStrCtorCStrFn>(mem_00924FE4)(path_d4, pc_buf);
+                reinterpret_cast<CStringDtorFn>(mem_009242F4)(path_c);
+
+                uint8_t key2_cstr[16]{};
+                reinterpret_cast<CStringCtorFn>(mem_009242F0)(key2_cstr, reinterpret_cast<const char*>(mem_0093A0A0));
+                ext_00467670(self, key2_cstr, path_d4);
+                reinterpret_cast<CStringDtorFn>(mem_009242F4)(key2_cstr);
+
+                ext_0040ECB0(vec_4c, path_d4);
+                reinterpret_cast<void(__thiscall*)(void*, uint32_t)>((*reinterpret_cast<uintptr_t**>(esi_obj))[0x3c / 4])(esi_obj, 3);
+
+                alignas(16) uint8_t dlg2[0x1000]{};
+                ext_00422E20(dlg2, esi_obj, str_5c, 0);
+                populate_export_dialog(dlg2, 0);
+                int32_t modal_res = ext_006A5FA4(dlg2);
+                ext_00423260(dlg2);
+                reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(path_d4);
+                reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(path_b8);
+                ext_006A5F56(file_dlg);
+                reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_30);
+                if (modal_res != 1) {
+                    ext_004026E0(vec_4c);
+                    reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
+                    return;
+                }
+                proceed_export = true;
+            } else {
+                void* app_chk2 = ext_00465B40();
+                uint8_t v2 = reinterpret_cast<uint8_t(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(app_chk2))[0x11c / 4])(app_chk2);
+                if (v2 != 0) {
+                    ext_006A5E60(0x92fe28, 0x24, 0);
+                }
+                alignas(16) uint8_t dlg2[0x1000]{};
+                ext_00422E20(dlg2, esi_obj, str_5c, 0);
+                populate_export_dialog(dlg2, 0);
+                int32_t modal_res = ext_006A5FA4(dlg2);
+                ext_00423260(dlg2);
+                reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(path_b8);
+                ext_006A5F56(file_dlg);
+                reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_30);
+                if (modal_res != 1) {
+                    ext_004026E0(vec_4c);
+                    reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
+                    return;
+                }
+                proceed_export = true;
+            }
+        }
+    } else {
+        static const uintptr_t kDialogKeys[] = {
+            0x92ce50, 0x92ce4c, 0x92fe24, 0x92fe1c, 0x92fe18,
+            0x92ce48, 0x92a0d4, 0x92fe14, 0x92fe10, 0x92f190
+        };
+        bool matched_dialog_key = false;
+        for (uintptr_t k : kDialogKeys) {
+            if (reinterpret_cast<StdStrCompareFn>(mem_00924E48)(arg1, reinterpret_cast<const char*>(k)) == 0) {
+                matched_dialog_key = true;
+                break;
+            }
+        }
+        if (matched_dialog_key) {
+            ext_0040ECB0(vec_4c, arg0);
+            alignas(16) uint8_t dlg2[0x1000]{};
+            ext_00422E20(dlg2, esi_obj, str_5c, 0);
+            populate_export_dialog(dlg2, arg4);
+            int32_t modal_res = ext_006A5FA4(dlg2);
+            ext_00423260(dlg2);
+            if (modal_res != 1) {
+                ext_004026E0(vec_4c);
+                reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
+                return;
+            }
+            proceed_export = true;
+        } else if (reinterpret_cast<StdStrCompareFn>(mem_00924E48)(arg1, reinterpret_cast<const char*>(0x92fe0c)) == 0) {
+            ext_0040ECB0(vec_4c, arg0);
+            proceed_export = true;
+        } else {
+            proceed_export = true;
+        }
+    }
+
+    if (proceed_export) {
+        uintptr_t vec_begin = *reinterpret_cast<uintptr_t*>(vec_4c + 4);
+        uintptr_t vec_end = *reinterpret_cast<uintptr_t*>(vec_4c + 8);
+        if (vec_begin == 0 || (vec_end - vec_begin) / 28 == 0) {
+            reinterpret_cast<StdStrCtorCopyFn>(mem_00924FE0)(tmp_30, arg0);
+            reinterpret_cast<StdStrAppendCStrFn>(mem_00924ED0)(tmp_30, reinterpret_cast<const char*>(0x92fde4));
+            reinterpret_cast<StdStrAppendCStrFn>(mem_00924ED0)(tmp_30, reinterpret_cast<const char*>(0x92fdc0));
+            ext_006A5E60(reinterpret_cast<uintptr_t>(reinterpret_cast<CStrFn>(mem_00924FF0)(tmp_30)), 0, 0);
+            reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_30);
+        } else {
+            void* child_100 = *reinterpret_cast<void**>(self_bytes + 0x100);
+            if (child_100 != nullptr) {
+                ext_0044B7C0(child_100);
+            }
+            alignas(16) uint8_t progress_dlg[0x200]{};
+            ext_004481F0(progress_dlg, 0);
+            ext_006A5F92(progress_dlg, 0x16a, self);
+            ext_006A5F50(progress_dlg, 0x92fdb0);
+            reinterpret_cast<WinHwndFn>(mem_009255E4)(*reinterpret_cast<void**>(progress_dlg + 0x20));
+            ext_006A6454(progress_dlg, 0);
+            ext_006A5E72(progress_dlg, 5);
+            reinterpret_cast<WinHwndFn>(mem_0092568C)(*reinterpret_cast<void**>(progress_dlg + 0x20));
+
+            *reinterpret_cast<void**>(esi_bytes + 0x424) = progress_dlg + 0x74;
+            void* child_100_2 = *reinterpret_cast<void**>(self_bytes + 0x100);
+            if (child_100_2 != nullptr) {
+                ext_0044B7C0(child_100_2);
+            }
+            void* app_thread = ext_006A5EDE();
+            ext_006A60D6(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(app_thread) + 4));
+
+            try {
+                void* app_exp = ext_00465B40();
+                reinterpret_cast<void(__thiscall*)(void*, void*, void*, uint32_t, uint32_t)>((*reinterpret_cast<uintptr_t**>(app_exp))[0x24 / 4])(app_exp, vec_4c, esi_obj, arg2, arg3);
+
+                uint8_t flags_e4 = reinterpret_cast<uint8_t(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(esi_obj))[0xe4 / 4])(esi_obj);
+                if ((flags_e4 & 2) != 0 && esi_bytes[0x428] != 0) {
+                    void* child_108 = *reinterpret_cast<void**>(self_bytes + 0x108);
+                    reinterpret_cast<void(__thiscall*)(void*)>((*reinterpret_cast<uintptr_t**>(child_108))[0x144 / 4])(child_108);
+                }
+            } catch (const std::exception& e) {
+                const uint8_t* msg_ptr = reinterpret_cast<const uint8_t*>(&e) + 0x0c;
+                using OstreamStrFn = void* (__cdecl*)(void*, const void*);
+                using OstreamEndlFn = void* (__thiscall*)(void*, uintptr_t);
+                void* os = reinterpret_cast<OstreamStrFn>(mem_00924E94)(reinterpret_cast<void*>(mem_00924FA0), msg_ptr);
+                reinterpret_cast<OstreamEndlFn>(mem_00924E98)(os, mem_00924E90);
+                using StrPlusCStrFn = void* (__cdecl*)(void*, const char*, const void*);
+                reinterpret_cast<StrPlusCStrFn>(mem_00924FCC)(tmp_30, reinterpret_cast<const char*>(0x92f8f4), msg_ptr);
+                ext_006A5E60(reinterpret_cast<uintptr_t>(reinterpret_cast<CStrFn>(mem_00924FF0)(tmp_30)), 0, 0);
+                reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_30);
+            }
+
+            uint8_t dummy_7b[8]{};
+            ext_0040BF20(dummy_7b);
+
+            *reinterpret_cast<uint32_t*>(esi_bytes + 0x424) = 0;
+            reinterpret_cast<StdStrCtorCStrFn>(mem_00924FE4)(tmp_30, reinterpret_cast<CStrFn>(mem_00924FF0)(arg0));
+            int32_t g4 = ext_004658C0();
+            ext_00462E50(*reinterpret_cast<void**>(static_cast<uintptr_t>(g4) + 0x5c), tmp_30);
+            reinterpret_cast<StdStrDtorFn>(mem_00924FF4)(tmp_30);
+            ext_00447F20(progress_dlg);
+        }
+    }
+
+    ext_004026E0(vec_4c);
+    reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_5c);
+}
+} // namespace lift_00439250
