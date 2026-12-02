@@ -730,7 +730,7 @@ uint32_t ext_0067A690(const uint32_t* p0, const uint32_t* p1) { return ::fn_0067
 uint32_t ext_0066BB70(void* p0) { return ::fn_0066BB70(p0); }
 void ext_0049B2F0(void* p0, void* p1) { ::fn_0049B2F0(p0, p1); }
 void ext_0049C140(void* p0, void* p1) { ::fn_0049C140(p0, p1); }
-void ext_0066BBA0(void* p0, float p1) { (void)p0; (void)p1; }
+void ext_0066BBA0(void* p0, float p1) { ::fn_0066BBA0(reinterpret_cast<VPtrProxyHolder**>(p0), p1); }
 uint32_t ext_0066BBC0(void* p0, void* p1) { return ::fn_0066BBC0(p0, p1); }
 void ext_0066B0D0(void* p0, void* p1) { ::fn_0066B0D0(p0, p1); }
 uint32_t ext_0066BBE0(void* p0, void* p1) { return ::fn_0066BBE0(p0, p1); }

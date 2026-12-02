@@ -7695,7 +7695,7 @@ void ext_00645EB0(void* p0) { lift_00645EB0::fn_00645EB0(p0); }
 void* ext_006455D0(uint32_t p0) { return lift_006455D0::fn_006455D0(p0); }
 void ext_00648300(void* p0) { lift_00648300::fn_00648300(p0); }
 void ext_006406D0(void* p0, void* p1) { lift_006406D0::fn_006406D0(p0, p1); }
-void* ext_00641350(void* p0, void* p1, const int8_t* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+void* ext_00641350(void* p0, void* p1, const int8_t* p2) { return static_cast<void*>(lift_00641350::fn_00641350(p0, reinterpret_cast<lift_00641350::PairPtr*>(p1), p2)); }
 void ext_00645A00(void* p0) { lift_00645A00::fn_00645A00(p0); }
 uint8_t ext_0064B900(void* p0, float p1) { return lift_0064B900::fn_0064B900(p0, p1); }
 void ext_0064E630(void* p0, float* p1) { lift_0064E630::fn_0064E630(p0, p1); }

@@ -335,7 +335,7 @@ void ext_00671930(void* p0, void* p1, void* p2) { lift_00671930::fn_00671930(p0,
 void ext_0066B4A0(void* p0, void* p1, void* p2, void* p3) { lift_0066B4A0::fn_0066B4A0(p0, p1, p2, p3); }
 void ext_006718A0(void* p0, const std::string* p1) { lift_006718A0::fn_006718A0(p0, p1); }
 float ext_0066B240(void* p0) { return lift_0066B240::fn_0066B240(p0); }
-void* ext_0066B2E0(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
+void* ext_0066B2E0(void* p0, void* p1) { return lift_0066B2E0::fn_0066B2E0(p0, p1); }
 bool ext_0066B290(void* p0) { return lift_0066B290::fn_0066B290(p0); }
 void* ext_0066B320(void* p0, void* p1, DWORD p2, DWORD p3, DWORD p4) { return lift_0066B320::fn_0066B320(p0, p1, p2, p3, p4); }
 bool ext_0066B410(void* p0, void* p1) { return lift_0066B410::fn_0066B410(p0, p1); }

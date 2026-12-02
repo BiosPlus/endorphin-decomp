@@ -8864,7 +8864,7 @@ uint32_t ext_00420600() { return lift_00420600::fn_00420600(); }
 DWORD ext_00420850(void* p0, DWORD p1) { return lift_00420850::fn_00420850(p0, p1); }
 DWORD ext_00427FE0(void* p0) { return lift_00427FE0::fn_00427FE0(p0); }
 bool ext_00429350(void* p0, const void* p1, const uint32_t* p2, uint8_t p3) { return lift_00429350::fn_00429350(p0, p1, p2, p3); }
-void* ext_0042C0D0(void* p0, void* p1, const void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+void* ext_0042C0D0(void* p0, void* p1, const void* p2) { return static_cast<void*>(lift_0042C0D0::fn_0042C0D0(p0, reinterpret_cast<lift_0042C0D0::InsertResult*>(p1), p2)); }
 bool ext_00429050(void* p0, void* p1) { return lift_00429050::fn_00429050(p0, p1); }
 void* ext_0042C600(void* p0, const std::string* p1, const void* p2) { return lift_0042C600::fn_0042C600(p0, p1, p2); }
 void* ext_004206F0(void* p0, void* p1, void* p2) { return lift_004206F0::fn_004206F0(p0, p1, p2); }

@@ -134,7 +134,7 @@ void __thiscall fn_004AF670(void* self, void* arg) {
         invalid_param_check(cur >= *reinterpret_cast<uint32_t*>(edi + 0x08));
 
         const uint32_t value = load_u32(cur);
-        const uint32_t conv = (ext_00661650(L + 0x1C, reinterpret_cast<const void*>(static_cast<uintptr_t>(value))), static_cast<uint32_t>(0));
+        const uint32_t conv = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00661650(L + 0x1C, reinterpret_cast<const void*>(static_cast<uintptr_t>(value)))));
         L[0x40] = 1;
         ext_004AF570(L + 0x24, static_cast<DWORD>(conv));
         L[0x3C] = 0;

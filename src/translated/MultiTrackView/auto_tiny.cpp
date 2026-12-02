@@ -368,4 +368,4 @@ void ext_0043EA80(void* p0) { ::fn_0043EA80(p0); }
 bool ext_00442CD0(void* p0) { return ::fn_00442CD0(p0); }
 void ext_004554C0(void* p0) { ::fn_004554C0(p0); }
 void* ext_00460450(void* p0, int p1, unsigned int p2) { return lift_00460450::fn_00460450(p0, p1, p2); }
-unsigned char ext_00443500(void* p0) { (void)p0; return static_cast<unsigned char>(0); }
+unsigned char ext_00443500(void* p0) { return lift_00443500::fn_00443500(reinterpret_cast<lift_00443500::DragSelectState_lift*>(p0)); }

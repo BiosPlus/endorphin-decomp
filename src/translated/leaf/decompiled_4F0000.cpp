@@ -3312,7 +3312,7 @@ void __thiscall fn_004F1340(void* self, void* arg1, void* arg2) {
 
     void* item_plus_4 = item ? (reinterpret_cast<uint8_t*>(item) + 4) : nullptr;
     uint32_t local_buf[2];
-    void* pair = (ext_00661650(local_buf, item_plus_4), static_cast<void*>(nullptr));
+    void* pair = ext_00661650(local_buf, item_plus_4);
     uint32_t* pair_words = reinterpret_cast<uint32_t*>(pair);
     uint32_t* target_words = reinterpret_cast<uint32_t*>(target);
     target_words[0] = pair_words[0];
@@ -4764,7 +4764,7 @@ void* ext_004F9EA0() { return lift_004F9EA0::fn_004F9EA0(); }
 uint32_t ext_004FDF80(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { return lift_004FDF80::fn_004FDF80(p0, p1, p2, p3); }
 void ext_004FE000(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_004FE000::fn_004FE000(p0, p1, p2, p3, p4); }
 void ext_004F14A0(void* p0, void* p1, const void* p2) { lift_004F14A0::fn_004F14A0(p0, p1, p2); }
-void ext_004F15A0(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; }
+void ext_004F15A0(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5) { lift_004F15A0::fn_004F15A0(p0, reinterpret_cast<lift_004F15A0::TreeIter_004F15A0*>(p1), p2, p3, p4, p5); }
 void ext_004F1010(void* p0, uint32_t p1, uint8_t p2, void* p3, void* p4) { lift_004F1010::fn_004F1010(p0, p1, p2, p3, p4); }
 void ext_004F5170(void* p0, float p1) { lift_004F5170::fn_004F5170(p0, p1); }
 void* ext_004F19C0(void* p0, void* p1, void* p2, void* p3, void* p4) { return lift_004F19C0::fn_004F19C0(p0, p1, p2, p3, p4); }

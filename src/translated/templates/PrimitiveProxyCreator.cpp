@@ -948,7 +948,7 @@ void* fn_00524F80(void* self, void* out_pair, void* src_obj) {
 } // namespace lift_00524F80
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-void* ext_004B4C30(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+void* ext_004B4C30(void* p0, void* p1, void* p2) { return lift_004B4C30::fn_004B4C30(p0, reinterpret_cast<lift_004B4C30::ValuePtrResult*>(p1), p2); }
 void* ext_00500150(void* p0, void* p1, void* p2) { return lift_00500150::fn_00500150(p0, p1, p2); }
 void* ext_005001F0(void* p0, void* p1, void* p2) { return lift_005001F0::fn_005001F0(p0, p1, p2); }
 void* ext_00500850(void* p0, void* p1, void* p2) { return lift_00500850::fn_00500850(p0, p1, p2); }

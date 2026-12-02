@@ -3921,18 +3921,18 @@ void fn_006C25E0(void* self) {
     ext_006D23B0(reinterpret_cast<uint32_t*>(buf2), 0, kOneHi, 0, kOneHi, 0, kOneHi, 0, kOneHi);
 
     // Sub-object chain. Each call's result feeds the next call where the asm pushed eax.
-    void* r1 = (ext_007873F0(static_cast<uint8_t*>(self) + 0x60, buf1), static_cast<void*>(nullptr));
-    void* r2 = (ext_007873F0(static_cast<uint8_t*>(self) + 0x20, r1), static_cast<void*>(nullptr));
+    void* r1 = ext_007873F0(static_cast<uint8_t*>(self) + 0x60, buf1);
+    void* r2 = ext_007873F0(static_cast<uint8_t*>(self) + 0x20, r1);
     ext_007873F0(self, r2);
 
-    void* r4 = (ext_007873F0(static_cast<uint8_t*>(self) + 0xC0, buf1), static_cast<void*>(nullptr));
-    void* r5 = (ext_007873F0(static_cast<uint8_t*>(self) + 0xA0, r4), static_cast<void*>(nullptr));
+    void* r4 = ext_007873F0(static_cast<uint8_t*>(self) + 0xC0, buf1);
+    void* r5 = ext_007873F0(static_cast<uint8_t*>(self) + 0xA0, r4);
     ext_007873F0(static_cast<uint8_t*>(self) + 0x80, r5);
 
-    void* r7 = (ext_007873F0(static_cast<uint8_t*>(self) + 0x40, buf1), static_cast<void*>(nullptr));
+    void* r7 = ext_007873F0(static_cast<uint8_t*>(self) + 0x40, buf1);
     ext_007873F0(static_cast<uint8_t*>(self) + 0xE0, r7);
 
-    void* r9 = (ext_007873F0(static_cast<uint8_t*>(self) + 0x120, buf1), static_cast<void*>(nullptr));
+    void* r9 = ext_007873F0(static_cast<uint8_t*>(self) + 0x120, buf1);
     ext_007873F0(static_cast<uint8_t*>(self) + 0x100, r9);
 
     ext_007873F0(static_cast<uint8_t*>(self) + 0x140, buf2);
@@ -4717,21 +4717,21 @@ void* __thiscall fn_006C1350(void* self) {
     ext_006D23B0(reinterpret_cast<uint32_t*>(buf1), 0, 0, 0, 0, 0, 0, 0, kOneHi);
     ext_006D23B0(reinterpret_cast<uint32_t*>(buf2), 0, kOneHi, 0, kOneHi, 0, kOneHi, 0, kOneHi);
 
-    void* r1 = (ext_007873F0(base + 0x60, buf1), static_cast<void*>(nullptr));
-    void* r2 = (ext_007873F0(base + 0x20, r1), static_cast<void*>(nullptr));
+    void* r1 = ext_007873F0(base + 0x60, buf1);
+    void* r2 = ext_007873F0(base + 0x20, r1);
     ext_007873F0(self, r2);
 
-    void* r4 = (ext_007873F0(base + 0xC0, buf1), static_cast<void*>(nullptr));
-    void* r5 = (ext_007873F0(base + 0xA0, r4), static_cast<void*>(nullptr));
+    void* r4 = ext_007873F0(base + 0xC0, buf1);
+    void* r5 = ext_007873F0(base + 0xA0, r4);
     ext_007873F0(base + 0x80, r5);
 
-    void* r7 = (ext_007873F0(base + 0x40, buf1), static_cast<void*>(nullptr));
+    void* r7 = ext_007873F0(base + 0x40, buf1);
     ext_007873F0(base + 0xE0, r7);
 
     lift_field<int32_t>(self, 0x160) = 0;
     lift_field<uint8_t>(self, 0x164) = 0;
 
-    void* r9 = (ext_007873F0(base + 0x120, buf1), static_cast<void*>(nullptr));
+    void* r9 = ext_007873F0(base + 0x120, buf1);
     ext_007873F0(base + 0x100, r9);
 
     ext_007873F0(base + 0x140, buf2);
@@ -6039,14 +6039,14 @@ extern void __fastcall fn_006C6350(void* self) {
         ext_006D23B0(tmp1, 0, 0, 0, 0, 0, 0, 0, 0x3FF00000);
         ext_006D23B0(tmp2, 0, 0x3FF00000, 0, 0x3FF00000, 0, 0x3FF00000, 0, 0x3FF00000);
 
-        ext_007873F0(edi + 0x00, (ext_007873F0(edi + 0x20, (ext_007873F0(edi + 0x60, tmp1), static_cast<void*>(nullptr))), static_cast<void*>(nullptr)));
-        ext_007873F0(edi + 0x80, (ext_007873F0(edi + 0xA0, (ext_007873F0(edi + 0xC0, tmp1), static_cast<void*>(nullptr))), static_cast<void*>(nullptr)));
-        ext_007873F0(edi + 0xE0, (ext_007873F0(edi + 0x40, tmp1), static_cast<void*>(nullptr)));
+        ext_007873F0(edi + 0x00, ext_007873F0(edi + 0x20, ext_007873F0(edi + 0x60, tmp1)));
+        ext_007873F0(edi + 0x80, ext_007873F0(edi + 0xA0, ext_007873F0(edi + 0xC0, tmp1)));
+        ext_007873F0(edi + 0xE0, ext_007873F0(edi + 0x40, tmp1));
 
         lift_field<uint32_t>(edi, 0x160) = 0;
         lift_field<uint8_t>(edi, 0x164) = 0;
 
-        ext_007873F0(edi + 0x100, (ext_007873F0(edi + 0x120, tmp1), static_cast<void*>(nullptr)));
+        ext_007873F0(edi + 0x100, ext_007873F0(edi + 0x120, tmp1));
         ext_007873F0(edi + 0x140, tmp2);
 
         lift_field<uint8_t>(edi, 0x1E8) = 0;
@@ -8983,7 +8983,7 @@ void* ext_006C3180(void* p0) { return lift_006C3180::fn_006C3180(p0); }
 uint32_t ext_006C31B0(void* p0) { return lift_006C31B0::fn_006C31B0(p0); }
 void ext_006C3390(void* p0, DWORD p1, DWORD p2) { lift_006C3390::fn_006C3390(p0, p1, p2); }
 void ext_006CA090(void* p0, uint32_t p1) { lift_006CA090::fn_006CA090(p0, p1); }
-void ext_006C9C40(void* p0, uint32_t p1) { (void)p0; (void)p1; }
+void ext_006C9C40(void* p0, uint32_t p1) { lift_006C9C40::fn_006C9C40(reinterpret_cast<lift_006C9C40::Unknown*>(p0), p1); }
 void ext_006C9250(void* p0) { lift_006C9250::fn_006C9250(p0); }
 void ext_006C9B70(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { lift_006C9B70::fn_006C9B70(p0, p1, p2, p3, p4, p5, p6); }
 uint32_t ext_006C2ED0(void* p0) { return lift_006C2ED0::fn_006C2ED0(p0); }
@@ -9096,8 +9096,8 @@ void ext_006C8E40() { lift_006C8E00::fn_006C8E40(); }
 uint8_t ext_006C8520(const void* p0, const void* p1) { return lift_006C8520::fn_006C8520(p0, p1); }
 void ext_006C8560(void* p0, uint8_t* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_006C8520::fn_006C8560(p0, p1, p2, p3, p4); }
 void ext_006C8590(void* p0, const uint8_t* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_006C8520::fn_006C8590(p0, p1, p2, p3, p4); }
-void ext_006C85F0(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; }
-void ext_006C8690(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; }
+void ext_006C85F0(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_006C8520::fn_006C85F0(p0, reinterpret_cast<lift_006C8520::PropertyValue24*>(p1), p2, p3, p4); }
+void ext_006C8690(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_006C8520::fn_006C8690(p0, reinterpret_cast<const lift_006C8520::PropertyValue24*>(p1), p2, p3, p4); }
 void ext_006C8740(void* p0, double* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_006C8520::fn_006C8740(p0, p1, p2, p3, p4); }
 void ext_006C8780(void* p0, const double* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_006C8520::fn_006C8780(p0, p1, p2, p3, p4); }
 void* ext_006C87E0(void* p0, uint32_t p1) { return lift_006C8520::fn_006C87E0(p0, p1); }

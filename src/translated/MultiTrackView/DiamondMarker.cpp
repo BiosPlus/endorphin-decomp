@@ -287,6 +287,6 @@ void* fn_00441220(void* self, RECT* rect, void* dc, void* src) {
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
 int32_t ext_00440940(void* p0, int32_t p1) { return ::fn_00440940(p0, p1); }
-int32_t ext_004410E0(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<int32_t>(0); }
-void* ext_004416E0(void* p0, void* p1, void* p2, void* p3) { (void)p0; (void)p1; (void)p2; (void)p3; return static_cast<void*>(nullptr); }
+int32_t ext_004410E0(void* p0, void* p1) { return lift_004410E0::fn_004410E0(p0, reinterpret_cast<const lift_004410E0::Point2D*>(p1)); }
+void* ext_004416E0(void* p0, void* p1, void* p2, void* p3) { return static_cast<void*>(lift_004416E0::fn_004416E0(p0, reinterpret_cast<lift_004416E0::DiamondRect*>(p1), p2, reinterpret_cast<const lift_004416E0::DiamondRect*>(p3))); }
 void* ext_00441220(void* p0, RECT* p1, void* p2, void* p3) { return lift_00441220::fn_00441220(p0, p1, p2, p3); }

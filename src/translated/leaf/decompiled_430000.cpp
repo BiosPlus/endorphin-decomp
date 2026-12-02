@@ -14120,7 +14120,7 @@ void ext_004313A0(void* p0) { lift_004313A0::fn_004313A0(p0); }
 void ext_00433260(void* p0) { lift_00433260::fn_00433260(p0); }
 void ext_004345E0(void* p0) { lift_004345E0::fn_004345E0(p0); }
 void ext_00434900(void* p0) { lift_00434900::fn_00434900(p0); }
-void* ext_0043E5D0(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; return static_cast<void*>(nullptr); }
+void* ext_0043E5D0(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5) { return static_cast<void*>(lift_0043E5D0::fn_0043E5D0(reinterpret_cast<lift_0043E5D0::StringVector*>(p0), reinterpret_cast<lift_0043E5D0::CheckedIterator*>(p1), p2, reinterpret_cast<uint8_t*>(p3), p4, reinterpret_cast<uint8_t*>(p5))); }
 void ext_00430FA0(void* p0) { lift_00430FA0::fn_00430FA0(p0); }
 void ext_0043CD60(void* p0, uint32_t p1) { lift_0043CD60::fn_0043CD60(p0, p1); }
 void ext_00430900(void* p0, void* p1) { lift_00430900::fn_00430900(p0, p1); }
@@ -14232,7 +14232,7 @@ bool ext_0043F3A0(void* p0, uint32_t p1, uint8_t p2) { return lift_0043F3A0::fn_
 void ext_0043F2E0(void* p0, int32_t p1, int32_t p2, int32_t p3, int32_t p4, void* p5) { lift_0043F2E0::fn_0043F2E0(p0, p1, p2, p3, p4, p5); }
 void ext_0043F4C0(void* p0, void* p1) { lift_0043F4C0::fn_0043F4C0(p0, p1); }
 void ext_0043BBD0(void* p0) { lift_0043BBD0::fn_0043BBD0(p0); }
-void ext_0043D3E0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, void* p5, uint32_t p6, uint32_t p7, void* p8, uint32_t p9) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; (void)p6; (void)p7; (void)p8; (void)p9; }
+void ext_0043D3E0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, void* p5, uint32_t p6, uint32_t p7, void* p8, uint32_t p9) { lift_0043D3E0::fn_0043D3E0(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9); }
 void ext_00433370(void* p0, void* p1) { lift_00433370::fn_00433370(p0, p1); }
 unsigned* ext_0043D4B0(unsigned* p0, unsigned p1, char* p2, unsigned p3, unsigned p4, unsigned p5, unsigned p6, unsigned p7, char* p8, unsigned p9) { return lift_0043D4B0::fn_0043D4B0(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9); }
 void ext_0043DEE0(void* p0) { lift_0043DEE0::fn_0043DEE0(p0); }

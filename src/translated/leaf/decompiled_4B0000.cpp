@@ -2931,7 +2931,7 @@ void* fn_004BE950(void* arg0) {
     if (arg0 == nullptr) {
         void* obj = ext_006A5C62(0x30);
         if (obj != nullptr) {
-            return (ext_00507E40(obj), static_cast<void*>(nullptr));
+            return ext_00507E40(obj);
         }
         return nullptr;
     }
@@ -7187,8 +7187,8 @@ void ext_004B4930(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_004
 void* ext_004B75A0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4) { return lift_004B75A0::fn_004B75A0(p0, p1, p2, p3, p4); }
 void ext_004B5270(void* p0) { lift_004B5270::fn_004B5270(p0); }
 void ext_004BBC90(void* p0) { lift_004BBC90::fn_004BBC90(p0); }
-void* ext_004BBB00(void* p0, void* p1, uint32_t p2, uint32_t p3) { (void)p0; (void)p1; (void)p2; (void)p3; return static_cast<void*>(nullptr); }
-void* ext_004B5180(void* p0, void* p1, void* p2, uint32_t* p3) { (void)p0; (void)p1; (void)p2; (void)p3; return static_cast<void*>(nullptr); }
+void* ext_004BBB00(void* p0, void* p1, uint32_t p2, uint32_t p3) { return lift_004BBB00::fn_004BBB00(p0, reinterpret_cast<lift_004BBB00::CheckedIter*>(p1), p2, p3); }
+void* ext_004B5180(void* p0, void* p1, void* p2, uint32_t* p3) { return static_cast<void*>(lift_004B5180::fn_004B5180(p0, reinterpret_cast<lift_004B5180::VectorIterator*>(p1), p2, p3)); }
 void ext_004B66E0(void* p0) { lift_004B66E0::fn_004B66E0(p0); }
 uint32_t ext_004B73A0(uint32_t p0, uint32_t p1) { return lift_004B73A0::fn_004B73A0(p0, p1); }
 void ext_004B5610(void* p0) { lift_004B5610::fn_004B5610(p0); }

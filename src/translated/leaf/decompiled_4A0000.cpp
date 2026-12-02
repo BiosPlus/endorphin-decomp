@@ -8468,10 +8468,10 @@ void ext_004A1390(void* p0) { lift_004A1390::fn_004A1390(p0); }
 void ext_004AEE60(void* p0) { lift_004AEE60::fn_004AEE60(p0); }
 void ext_004AC4B0(uint32_t* p0, uint32_t* p1, int32_t p2, uint32_t p3) { lift_004AC4B0::fn_004AC4B0(p0, p1, p2, p3); }
 void ext_004A6AF0(void* p0, void* p1, void* p2, uint32_t p3, void* p4, void* p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; }
-void* ext_004A8FB0(void* p0, void* p1, const void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
-void* ext_004AE110(void* p0, void* p1, const void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+void* ext_004A8FB0(void* p0, void* p1, const void* p2) { return static_cast<void*>(lift_004A8FB0::fn_004A8FB0(p0, reinterpret_cast<lift_004A8FB0::InsertResult*>(p1), p2)); }
+void* ext_004AE110(void* p0, void* p1, const void* p2) { return static_cast<void*>(lift_004AE110::fn_004AE110(p0, reinterpret_cast<lift_004AE110::InsertResult*>(p1), p2)); }
 void ext_004AE420(void* p0, void* p1, void* p2, uint32_t p3, void* p4, void* p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; }
-void* ext_004AE210(void* p0, void* p1, void* p2, void* p3, const void* p4) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; return static_cast<void*>(nullptr); }
+void* ext_004AE210(void* p0, void* p1, void* p2, void* p3, const void* p4) { return static_cast<void*>(lift_004AE210::fn_004AE210(p0, reinterpret_cast<lift_004AE210::TreeIterator*>(p1), p2, p3, p4)); }
 void* ext_004ADB20(void* p0, void* p1, uint32_t p2, void* p3, void* p4) { return lift_004ADB20::fn_004ADB20(p0, p1, p2, p3, p4); }
 void ext_004A1270(void* p0, const char* p1) { lift_004A1270::fn_004A1270(p0, p1); }
 void* ext_004AD9C0(void* p0, void* p1, void* p2) { return lift_004AD9C0::fn_004AD9C0(p0, p1, p2); }

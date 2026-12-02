@@ -17,18 +17,23 @@ All in-scope application and engine functions have been translated into readable
 ## Repository Map
 
 ```text
+CMakeLists.txt    # Modular CMake static library targets & CTest integration
+ARCHITECTURE.md   # 3-tier bottom-up porting roadmap, metadata schemas & 32/64-bit notes
 src/
 ├── translated/     # Complete portable C++20 translation units (730 files), organized by subsystem
 └── matched/        # Pure-C++03 MSVC 2005 byte-matched functions (356 files, zero __asm)
 include/
-├── translated/     # 2,432 recovered C++20 headers (class layouts, symbols_fwd.h, lift_compat.h, lift_exceptions.h)
+├── translated/     # 2,433 recovered C++20 headers (class layouts, symbols_fwd.h, globals_fwd.h, lift_compat.h, lift_exceptions.h)
 └── matched/        # 798 MSVC 2005 class headers for the byte-matched C++03 archive
 tests/
+├── static_invariants_test.py # Static ODR, portability & ratchet checks
 ├── link_smoke_test.sh  # Multi-TU native ELF link smoke test (AdvXMLParser + Geometry + BVHIO)
 └── link_smoke_stubs.cpp# External Win32/MFC/CRT/out-of-subsystem stubs for link smoke test
 metadata/
 ├── symbols.json    # Master index: VA -> name, class, signature, summary, file paths, and model attribution
 ├── classes.json    # 2,352 RTTI classes, inheritance hierarchies, and vtable layouts
+├── subsystems.json # 27-subsystem dependency graph, TU/fn counts, tiers & global refs
+├── layouts.json    # 2,429 classes -> fields (18,756 total), bases & vtables (Rust-ready)
 └── model_stats.json# Full Phase 1 & Phase 2 AI model attribution case-study dataset
 ```
 
@@ -47,14 +52,20 @@ metadata/
 ## Browsing, Porting & Making Edits
 
 ### 1. Look up any function, class, or struct layout
+- Read [`ARCHITECTURE.md`](ARCHITECTURE.md) for the 3-tier porting roadmap, [`metadata/subsystems.json`](metadata/subsystems.json) dependency graph, [`metadata/layouts.json`](metadata/layouts.json) struct schemas, and [`include/translated/globals_fwd.h`](include/translated/globals_fwd.h) PE global declarations.
 - Search [`metadata/symbols.json`](metadata/symbols.json) by function name, class name, or virtual address (`0xXXXXXXXX`) to find its `translated_path`, `matched_path`, signature, summary, and which model matched/lifted it.
 - Open `include/translated/<ClassName>.h` to inspect recovered field offsets, types, and RTTI vtable/inheritance metadata.
 - Open [`metadata/classes.json`](metadata/classes.json) for the complete RTTI class hierarchy.
 
 ### 2. Compile-check your edits locally (Linux / macOS)
-Every translation unit in `src/translated/` compiles cleanly with standard C++20 (using [`include/translated/lift_compat.h`](include/translated/lift_compat.h) for Win32/OpenGL type shims):
+Every translation unit in `src/translated/` compiles cleanly with standard C++20 (using [`include/translated/lift_compat.h`](include/translated/lift_compat.h) for Win32/OpenGL type shims) and can be built modularly via [`CMakeLists.txt`](CMakeLists.txt):
 
 ```bash
+# Build modular subsystem static libraries & run CTest checks
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+ctest --test-dir build --output-on-failure
+
 # Compile-check a single edited file
 g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-attributes \
   -Iinclude/translated -Iinclude/matched src/translated/classes/BVHIO.cpp

@@ -112,7 +112,7 @@ void fn_00650710(void* self, void* arg0) {
     t[1] = b[2] * e[0] - b[0] * e[2];
     t[2] = b[0] * e[1] - b[1] * e[0];
 
-    float* v = static_cast<float*>((ext_0067B7F0(t), static_cast<void*>(nullptr)));
+    float* v = static_cast<float*>(ext_0067B7F0(t));
     b[8]  = v[0];   // arg0 +0x20
     b[9]  = v[1];   // arg0 +0x24
     b[10] = v[2];   // arg0 +0x28

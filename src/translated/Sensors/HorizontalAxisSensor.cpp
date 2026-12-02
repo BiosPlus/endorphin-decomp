@@ -73,7 +73,7 @@ void __thiscall fn_0062BDC0(void* self) {
     float len = std::sqrt(sum.x * sum.x + sum.y * sum.y + sum.z * sum.z);
     float threshold = *reinterpret_cast<const float*>(&mem_00993838);
     if (len == threshold) {
-        Vec3* res = (ext_0067B7F0(&sum), static_cast<Vec3*>(nullptr));
+        Vec3* res = static_cast<Vec3*>(ext_0067B7F0(&sum));
         lift_field<float>(self, lifted_layout::Sensors_HorizontalAxisSensor_Fields::kOffset_output_vec) = res->x;
         lift_field<float>(self, 0x34) = res->y;
         lift_field<float>(self, 0x38) = res->z;

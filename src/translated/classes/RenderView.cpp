@@ -231,4 +231,4 @@ BOOL ext_0044BF40(void* p0, RECT* p1) { return lift_0044BF40::fn_0044BF40(p0, p1
 void ext_0044C260(void* p0, const uint8_t* p1) { lift_0044C260::fn_0044C260(p0, p1); }
 void ext_0044C3A0(void* p0, void* p1) { lift_0044C3A0::fn_0044C3A0(p0, p1); }
 int ext_0044BE60(void* p0) { return lift_0044BE60::fn_0044BE60(p0); }
-void ext_0044C1B0(void* p0, void* p1) { (void)p0; (void)p1; }
+void ext_0044C1B0(void* p0, void* p1) { lift_0044C1B0::fn_0044C1B0(p0, reinterpret_cast<const lift_0044C1B0::LiftPoint*>(p1)); }

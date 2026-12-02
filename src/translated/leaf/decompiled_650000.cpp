@@ -5366,7 +5366,7 @@ void __thiscall fn_006501E0(void* self, float* out) {
     v[0] = mat[1] * mat[5] - mat[2] * mat[4];
     v[1] = mat[2] * mat[3] - mat[5] * mat[0];
     v[2] = mat[0] * mat[4] - mat[3] * mat[1];
-    float* res1 = (ext_0067B7F0(v), static_cast<float*>(nullptr));
+    float* res1 = static_cast<float*>(ext_0067B7F0(v));
     mat[6] = res1[0];
     mat[7] = res1[1];
     mat[8] = res1[2];
@@ -5374,7 +5374,7 @@ void __thiscall fn_006501E0(void* self, float* out) {
     v[0] = out[1] * out[5] - out[2] * out[4];
     v[1] = out[2] * out[3] - out[5] * out[0];
     v[2] = out[0] * out[4] - out[3] * out[1];
-    float* res2 = (ext_0067B7F0(v), static_cast<float*>(nullptr));
+    float* res2 = static_cast<float*>(ext_0067B7F0(v));
     out[6] = res2[0];
     out[7] = res2[1];
     out[8] = res2[2];

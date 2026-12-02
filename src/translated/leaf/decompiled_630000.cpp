@@ -1479,7 +1479,7 @@ void __thiscall sub_00630390(void* self, const float* vec) {
     float scale = 0.0f;
     get_scale(obj, &scale);
 
-    float* norm = (ext_0067B7F0(local_vec), static_cast<float*>(nullptr));
+    float* norm = static_cast<float*>(ext_0067B7F0(local_vec));
 
     lift_field<float>(self, 0x9c) = norm[0] * scale;
     lift_field<float>(self, 0xa0) = norm[1] * scale;

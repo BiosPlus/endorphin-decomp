@@ -17,7 +17,7 @@ void* fn_006B28A0(void* self) {
     if (obj == nullptr) {
         return nullptr;
     }
-    return (ext_006B0CA0(obj), static_cast<void*>(nullptr));
+    return ext_006B0CA0(obj);
 }
 } // namespace lift_006B28A0
 

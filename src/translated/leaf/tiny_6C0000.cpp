@@ -1684,7 +1684,7 @@ void ext_006C0AE0(void* p0, uint32_t p1, uint32_t p2) { ::fn_006C0AE0(p0, p1, p2
 void ext_006C0D70(void* p0, uint32_t p1, uint32_t p2) { ::fn_006C0D70(p0, p1, p2); }
 void ext_006C0DA0(void* p0, uint32_t p1, uint32_t p2) { ::fn_006C0DA0(p0, p1, p2); }
 void ext_006C0DD0(void* p0, uint32_t p1, uint32_t p2) { ::fn_006C0DD0(p0, p1, p2); }
-void ext_006C78B0(void* p0, uint8_t p1) { (void)p0; (void)p1; }
+void ext_006C78B0(void* p0, uint8_t p1) { lift_006C78B0::fn_006C78B0(reinterpret_cast<lift_006C78B0::Unknown*>(p0), p1); }
 DWORD ext_006C9CC0(void* p0) { return lift_006C9CC0::fn_006C9CC0(p0); }
 uint32_t ext_006C9CD0(void* p0) { return lift_006C9CD0::fn_006C9CD0(p0); }
 uint32_t ext_006C9D20(void* p0) { return lift_006C9D20::fn_006C9D20(p0); }

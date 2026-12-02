@@ -9060,7 +9060,7 @@ void* ext_004EBE30() { return lift_004EBE30::fn_004EBE30(); }
 INT ext_004E9D70() { return lift_004E9D70::fn_004E9D70(); }
 void* ext_004EF970(DWORD p0, DWORD p1, DWORD p2, const DWORD* p3, BYTE p4) { return lift_004EF970::fn_004EF970(p0, p1, p2, p3, p4); }
 void ext_004E7E40(DWORD* p0, DWORD* p1) { lift_004E7E40::fn_004E7E40(p0, p1); }
-void* ext_004EF790(void* p0, const uint8_t* p1, const uint8_t* p2, const uint8_t* p3) { (void)p0; (void)p1; (void)p2; (void)p3; return static_cast<void*>(nullptr); }
+void* ext_004EF790(void* p0, const uint8_t* p1, const uint8_t* p2, const uint8_t* p3) { return static_cast<void*>(lift_004EF790::fn_004EF790(reinterpret_cast<lift_004EF790::MismatchResult*>(p0), p1, p2, p3)); }
 void ext_004E7DF0(uint32_t* p0, uint32_t* p1, uint32_t p2) { lift_004E7DF0::fn_004E7DF0(p0, p1, p2); }
 DWORD* ext_004E13C0(DWORD* p0, DWORD p1) { return lift_004E13C0::fn_004E13C0(p0, p1); }
 DWORD* ext_004E1B30(DWORD* p0, DWORD p1) { return lift_004E1B30::fn_004E1B30(p0, p1); }

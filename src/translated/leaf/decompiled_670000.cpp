@@ -6081,7 +6081,7 @@ void* __stdcall fn_00675C10(void* out, ObjPair_00675C10 obj, void* arg3) {
         if (sub != nullptr) {
             LocalPair local_obj{};
             void* res = ext_00675660(&local_obj, sub, static_cast<char*>(arg3) + 0x10, 0);
-            void* val = (ext_00679030(res), static_cast<void*>(nullptr));
+            void* val = ext_00679030(res);
             ext_0041CF50(out, val);
             release_local(local_obj);
         }
@@ -6459,7 +6459,7 @@ void fn_00677D40(void* self, const void* src) {
         }
         uint32_t value = *reinterpret_cast<uint32_t*>(cur);
         uint8_t tmp[16] = {};
-        uint32_t converted = (ext_00661650(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(value))), static_cast<uint32_t>(0));
+        uint32_t converted = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00661650(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(value)))));
         ext_004AF570(base + 0x20, static_cast<DWORD>(converted));
         ext_00493D90(tmp);
         cur += 4;
@@ -9454,7 +9454,7 @@ void* __thiscall fn_006768F0(void* self, void* a0, uint32_t a1, void* a2, void* 
             if (r != nullptr) {
                 (*reinterpret_cast<FnCtor*>(&mem_00924FE4))(s2c, asPtr(mem_00A9F838));
                 void* r2 = ext_00675660(&t1c, r, s2c, 0);
-                void* r3 = (ext_00679030(r2), static_cast<void*>(nullptr));
+                void* r3 = ext_00679030(r2);
                 ext_0041CF50(&o14[0], r3);
 
                 if (t20 != 0) {
@@ -10441,7 +10441,7 @@ void fn_00677E40(void* self, void* newOwner, const void* src, uint8_t registerWi
         }
         uint32_t value = *reinterpret_cast<uint32_t*>(cur);
         uint8_t tmp[16] = {};
-        uint32_t converted = (ext_00661650(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(value))), static_cast<uint32_t>(0));
+        uint32_t converted = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00661650(tmp, reinterpret_cast<const void*>(static_cast<uintptr_t>(value)))));
         ext_004AF570(vecA, static_cast<DWORD>(converted));
         ext_00493D90(tmp);
         if (!(cur < lift_field<uint8_t*>(self, 0x38))) {
@@ -11436,13 +11436,13 @@ void* ext_00674150(void* p0, const void* p1) { return lift_00674150::fn_00674150
 void ext_00679590(void* p0, void* p1) { lift_00679590::fn_00679590(p0, p1); }
 void* ext_006775F0(void* p0, uint32_t p1, uint32_t p2) { return lift_006775F0::fn_006775F0(p0, p1, p2); }
 uint32_t* ext_00679F10(void* p0, uint32_t* p1, uint32_t p2) { return lift_00679F10::fn_00679F10(p0, p1, p2); }
-bool ext_00671770(void* p0, void* p1, uint32_t** p2) { (void)p0; (void)p1; (void)p2; return false; }
+bool ext_00671770(void* p0, void* p1, uint32_t** p2) { return lift_00671770::fn_00671770(reinterpret_cast<lift_00671770::SortedPtrVector*>(p0), p1, p2); }
 void ext_00675110(uint32_t p0) { lift_00675110::fn_00675110(p0); }
 void ext_0067ED40(void* p0, void* p1) { lift_0067ED40::fn_0067ED40(p0, p1); }
 void ext_0067C640(void* p0, const float* p1, double p2) { lift_0067C640::fn_0067C640(p0, p1, p2); }
 void* ext_006715C0(void* p0, uint8_t p1, const float* p2) { return lift_006715C0::fn_006715C0(p0, p1, p2); }
 void ext_006719A0(void* p0, void** p1) { lift_006719A0::fn_006719A0(p0, p1); }
-void* ext_00670DE0(void* p0, void* p1, uint32_t** p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+void* ext_00670DE0(void* p0, void* p1, uint32_t** p2) { return static_cast<void*>(lift_00670DE0::fn_00670DE0(p0, reinterpret_cast<lift_00670DE0::PairOut*>(p1), p2)); }
 void* ext_00671690(void* p0, uint8_t p1, const float* p2) { return lift_00671690::fn_00671690(p0, p1, p2); }
 uint32_t* ext_00671AA0(DWORD p0, DWORD p1) { return lift_00671AA0::fn_00671AA0(p0, p1); }
 void* ext_006714E0(void* p0, uint8_t p1, const void* p2) { return lift_006714E0::fn_006714E0(p0, p1, p2); }

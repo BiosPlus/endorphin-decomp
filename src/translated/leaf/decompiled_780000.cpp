@@ -9813,7 +9813,7 @@ uint8_t ext_00783160(FILE** p0, const char* p1, const char* p2) { return lift_00
 void ext_0078CD00() { lift_0078CD00::fn_0078CD00(); }
 void ext_0078CEB0(void* p0) { lift_0078CEB0::fn_0078CEB0(p0); }
 void ext_0078CC90() { lift_0078CC90::fn_0078CC90(); }
-void* ext_0078BD50(void* p0, char* p1, int p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+void* ext_0078BD50(void* p0, char* p1, int p2) { return static_cast<void*>(lift_0078BD50::fn_0078BD50(p0, p1, p2)); }
 void* ext_0078D740() { return lift_0078D740::fn_0078D740(); }
 int32_t ext_00783700(void* p0) { return lift_00783700::fn_00783700(p0); }
 uint32_t ext_007839F0(void* p0, int p1, void* p2, void* p3) { return lift_007839F0::fn_007839F0(p0, p1, p2, p3); }

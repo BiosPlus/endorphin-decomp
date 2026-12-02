@@ -71,4 +71,4 @@ void fn_00456370(void* self, LiftRect* rect, uint32_t code) {
 } // namespace lift_00456370
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-void ext_00456370(void* p0, RECT* p1, uint32_t p2) { (void)p0; (void)p1; (void)p2; }
+void ext_00456370(void* p0, RECT* p1, uint32_t p2) { lift_00456370::fn_00456370(p0, reinterpret_cast<lift_00456370::LiftRect*>(p1), p2); }

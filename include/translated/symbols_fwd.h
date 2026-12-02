@@ -6708,7 +6708,7 @@ void ext_00507B50(void*, void*, const char*); // appendRecordsMatchingNameFromRa
 void ext_00507CC0(); // RegisterTypeNames_00507CC0
 void ext_00507D10(void*, uint32_t); // Interpreter::vfunc_21
 void ext_00507D70(void*); // Obj_AssignStringFromArg_00507D70
-void ext_00507E40(void*); // EvolvedIndividual::call_ctorWithSubobjectAt0C
+void* ext_00507E40(void*); // EvolvedIndividual::call_ctorWithSubobjectAt0C
 std::string ext_00507E80(const void*); // EvolvedIndividual::vfunc_6
 void ext_00507EB0(void*); // RangeOwner::stampVtables
 void ext_00507ED0(void*, void*); // EvolvedIndividual::vfunc_1
@@ -7981,7 +7981,7 @@ uint8_t ext_00537DE0(void*); // CompoundRenderable::vfunc_15
 int ext_00537E00(void*, void*); // CompoundRenderable::vfunc_6
 void* ext_00537E20(void*, int, unsigned int); // CompoundRenderable::vfunc_0
 void ext_00537E40(void*); // CompoundRenderable::vfunc_5
-void ext_00537E50(void*); // initQuadricRenderable
+void* ext_00537E50(void*); // initQuadricRenderable
 void ext_00537E70(void*); // destroyQuadricGraphic
 void ext_00537E90(void*); // initGluQuadric
 void ext_00537EC0(void*); // call_thunk_GLU32_gluDeleteQuadric
@@ -10498,7 +10498,7 @@ void* ext_005B0370(void*, void*); // NMData::PoseData::vfunc_3
 void ext_005B0780(void*); // call_DestroyNodeChain
 void* ext_005B0CA0(void*); // initNodeWithMapsAndMatrix
 void ext_005B0D90(void*); // reset_005B0D90
-void ext_005B0E60(void*, void*); // getTypeName
+void* ext_005B0E60(void*, void*); // getTypeName
 void ext_005B0E90(); // Geometry::MeshType::vfunc_6
 void ext_005B0EA0(); // Geometry::SphereType::vfunc_6
 void ext_005B0EB0(); // Geometry::CuboidType::vfunc_6
@@ -13869,7 +13869,7 @@ void* ext_0061CF90(void*, void*, uint32_t); // NMData::JointLimit::initFromSlotI
 void ext_0061D040(void*, void*); // NMData::DriveFrame::vfunc_21
 void* ext_0061D150(void*, void*); // NMData::DriveFrame::vfunc_22
 void* ext_0061D1A0(void*, uint32_t, float); // NMData::DriveFrame::vfunc_60
-void ext_0061D1E0(void*, const void*); // NMData::HingeConstraint::call_AnimatableTransform
+void* ext_0061D1E0(void*, const void*); // NMData::HingeConstraint::call_AnimatableTransform
 void ext_0061D250(float*); // NMData::Constraint::vfunc_68
 void* ext_0061D2A0(void*, void*); // NMData::HingeConstraint::copyCtor_0061D2A0
 void ext_0061D370(void*); // NMData::HingeConstraint::vfunc_1_off_C
@@ -16038,7 +16038,7 @@ uint8_t ext_00660DE0(uint8_t*, uint32_t, void*); // Node::collectMatchingMemberN
 void ext_00661330(void*, const void*, void*, uint8_t); // Node::collectCompletions
 void ext_006615A0(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); // SymbolResolver::vfunc_2
 void* ext_00661620(void*); // call_DispatchSubcallByIndex
-void ext_00661650(void*, const void*); // call_DispatchSubcallByIndex
+void* ext_00661650(void*, const void*); // call_DispatchSubcallByIndex
 void ext_00661680(void*, DWORD, DWORD); // call_DispatchSubcallByIndex
 intptr_t ext_006616B0(void*); // forwardVtable0B4_viaFirstField
 void ext_006616C0(void*); // ForwardToSubobject7
@@ -16781,7 +16781,7 @@ void ext_00678D70(void*, uint32_t); // BaseEventDispatcher::vfunc_1
 void ext_00678DE0(void*); // call_thunk_MFC80_ord_764
 DWORD ext_00678E10(void*, const void*, const void*, const void*); // LookupNestedValue_00678E10
 DWORD ext_00678E40(void*, void*, const void*); // TypeRegistry::lookupHierarchyValue
-void ext_00679030(void*); // lookupTypeHierarchyValue
+void* ext_00679030(void*); // lookupTypeHierarchyValue
 void ext_006790C0(void*, const void*, const void*); // trimSuffixAndInsertKey_006790C0
 void ext_00679140(void*, void*, void*); // collectMatchingEntries_00679140
 void ext_00679270(void*, void**, void*, void*); // RBTree::eraseNode
@@ -16874,7 +16874,7 @@ void ext_0067B530(void*); // MultimediaTimer::start
 void* ext_0067B5A0(void*, int, unsigned int); // Timer::vfunc_0
 void ext_0067B5C0(void*); // MultimediaTimer::startAndWait
 std::string* ext_0067B5F0(const void*, std::string*); // Vec3::toString
-void ext_0067B7F0(void*); // normalizeVec3ReturnSelf
+void* ext_0067B7F0(void*); // normalizeVec3ReturnSelf
 void ext_0067B860(void*); // normalizeVec3
 void* ext_0067B8D0(void*, const float*, const float*, const float*); // Mat3x3FromRows_0067B8D0
 void ext_0067B930(void*, void*); // loadThreeNamedFloats
@@ -18744,7 +18744,7 @@ void ext_006B0C30(void*, uint32_t); // setFieldAt0x8
 uint32_t ext_006B0C40(void*, uint32_t); // GWCPropertyFeel::initVtable
 void ext_006B0C60(void*); // ReleaseOwnedChildVirtual
 void* ext_006B0C80(void*, int, unsigned int); // GWCPropertyFeel::vfunc_1
-void ext_006B0CA0(void*); // call_thunk_MFC80_ord_572
+void* ext_006B0CA0(void*); // call_thunk_MFC80_ord_572
 void ext_006B0CD0(void*); // destroyMfcControl
 int ext_006B0D30(void*, void*); // GWCPropInPlaceEdit::PreTranslateMessage
 void ext_006B0DE0(void*, DWORD); // SomeClass::sub_006B0DE0
@@ -22735,7 +22735,7 @@ void ext_007865D0(void*); // FbxImporter::initAndConfigure
 uint8_t ext_007865F0(void*, void*); // EulerCurveFilter::filterClonedCurves
 void ext_00787000(void*, int, uint8_t); // setField_0x80
 double ext_00787010(const double*, const double*); // eulerRotationAngleDelta
-void ext_007873F0(void*, const void*); // copy8Ints
+void* ext_007873F0(void*, const void*); // copy8Ints
 void ext_00787430(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); // copy32Bytes
 void ext_007874D0(); // copyHugeConstantToGlobals
 void ext_00787520(); // SetNegHugeGlobals

@@ -19,8 +19,10 @@ BAD_STMT_PREFIX = {
 }
 
 # Ratchet caps (may only decrease over time, never increase)
-MAX_SYNTHESIZED_RETURNS = 364
-MAX_LOCAL_STRUCT_STUBS = 360
+# Balanced-paren scanning eliminates 49 false positives from the old [^)]* regex
+# while surfacing nested-arg comma-operator sites (645 -> 595 after Tier 1+2 fixes).
+MAX_SYNTHESIZED_RETURNS = 595
+MAX_LOCAL_STRUCT_STUBS = 183
 
 ext_decl_re = re.compile(
     r'^[ \t]*([^\s/\n;{}()=][^/\n;{}()=]*?)[ \t]+\bext_([0-9A-Fa-f]{8})\s*\(([^;{}]*?)\)\s*;',
@@ -30,9 +32,46 @@ fn_def_re = re.compile(
     r'^[ \t]*([^\n;{}]*?)\bfn_([0-9A-Fa-f]{8})\s*\(([^;{}]*?)\)\s*(?:const\s*)?(?:noexcept\s*)?\{',
     re.MULTILINE
 )
-synth_ret_re = re.compile(r'\(ext_([0-9A-Fa-f]{8})\([^)]*\)\s*,\s*static_cast<[^>]+>\((?:0|nullptr)\)\)')
+synth_call_start_re = re.compile(r'\(ext_[0-9A-Fa-f]{8}\(')
+synth_tail_re = re.compile(r'^\s*,\s*static_cast<[^>]+>\((?:0|nullptr)\)\)')
 sizeof_vp_re = re.compile(r'/\s*sizeof\s*\(\s*void\s*\*\s*\)')
 raw_throw_re = re.compile(r'\bext_006A6DD2\s*\(')
+lift_ns_re = re.compile(r'\bnamespace\s+lift_[0-9A-Fa-f]{8}\b')
+
+
+def _find_matching_paren(s: str, open_idx: int) -> int:
+    depth = 0
+    in_str = None
+    i = open_idx
+    n = len(s)
+    while i < n:
+        ch = s[i]
+        if in_str:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == in_str:
+                in_str = None
+        else:
+            if ch in ('"', "'"):
+                in_str = ch
+            elif ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    return i
+        i += 1
+    return -1
+
+
+def count_synthesized_returns(txt: str) -> int:
+    count = 0
+    for m in synth_call_start_re.finditer(txt):
+        close_idx = _find_matching_paren(txt, m.end() - 1)
+        if close_idx != -1 and synth_tail_re.match(txt[close_idx + 1:]):
+            count += 1
+    return count
 
 failures = []
 
@@ -90,7 +129,7 @@ for p in CPPS:
             break
 
     # 6. Ratchets
-    synth_returns += len(synth_ret_re.findall(txt))
+    synth_returns += count_synthesized_returns(txt)
     idx = txt.find("// === Linkable C++20 entrypoints (Milestone 2) ===")
     if idx != -1:
         for line in txt[idx:].splitlines()[1:]:
@@ -100,6 +139,11 @@ for p in CPPS:
 # 7. symbols_fwd.h hygiene (no glued pointer tokens like void*foo)
 fwd_txt = open(os.path.join(ROOT, "include/translated/symbols_fwd.h"), "r", encoding="utf-8").read()
 glued = [g for g in re.findall(r'[A-Za-z0-9_]+\*[A-Za-z_][A-Za-z0-9_]*', fwd_txt) if not g.endswith('*const')]
+
+# 8. globals_fwd.h presence & zero namespace lift_XXXXXXXX stubs in link_smoke_stubs.cpp
+globals_fwd_exists = os.path.isfile(os.path.join(ROOT, "include/translated/globals_fwd.h"))
+stubs_txt = open(os.path.join(ROOT, "tests/link_smoke_stubs.cpp"), "r", encoding="utf-8").read()
+smoke_lift_ns = len(lift_ns_re.findall(stubs_txt))
 
 dup_fns = {va: files for va, files in fn_defs.items() if len(files) > 1}
 
@@ -115,6 +159,10 @@ if missing_class_headers:
     failures.append(f"Found {len(missing_class_headers)} class .cpp files missing header include: {missing_class_headers[:5]}")
 if glued:
     failures.append(f"Found {len(glued)} glued pointer tokens in symbols_fwd.h: {glued[:5]}")
+if not globals_fwd_exists:
+    failures.append("Missing include/translated/globals_fwd.h")
+if smoke_lift_ns != 0:
+    failures.append(f"Found {smoke_lift_ns} 'namespace lift_XXXXXXXX' blocks in tests/link_smoke_stubs.cpp (expected 0)")
 if synth_returns > MAX_SYNTHESIZED_RETURNS:
     failures.append(f"Synthesized returns regressed: {synth_returns} > cap {MAX_SYNTHESIZED_RETURNS}")
 if local_struct_stubs > MAX_LOCAL_STRUCT_STUBS:
@@ -123,6 +171,7 @@ if local_struct_stubs > MAX_LOCAL_STRUCT_STUBS:
 print(f"Static invariants check ({len(CPPS)} TUs, {len(HEADERS)} headers):")
 print(f"  local_ext_decls={local_ext_decls} (0) | dup_fns={len(dup_fns)} (0) | raw_throws={raw_throws} (0)")
 print(f"  sizeof_vp_bugs={sizeof_vp_bugs} (0) | missing_class_headers={len(missing_class_headers)} (0) | glued_fwd={len(glued)} (0)")
+print(f"  globals_fwd={globals_fwd_exists} (True) | smoke_lift_ns={smoke_lift_ns} (0)")
 print(f"  synth_returns={synth_returns} (<={MAX_SYNTHESIZED_RETURNS}) | local_struct_stubs={local_struct_stubs} (<={MAX_LOCAL_STRUCT_STUBS})")
 
 if failures:

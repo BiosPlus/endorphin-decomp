@@ -142,5 +142,5 @@ void __thiscall fn_006B03D0(void* self, const Point32* pt) {
 } // namespace lift_006B03D0
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-int32_t ext_006B02F0(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<int32_t>(0); }
-void ext_006B03D0(void* p0, void* p1) { (void)p0; (void)p1; }
+int32_t ext_006B02F0(void* p0, void* p1) { return lift_006B02F0::fn_006B02F0(p0, reinterpret_cast<const lift_006B02F0::Point32*>(p1)); }
+void ext_006B03D0(void* p0, void* p1) { lift_006B03D0::fn_006B03D0(p0, reinterpret_cast<const lift_006B03D0::Point32*>(p1)); }

@@ -10141,8 +10141,8 @@ void __thiscall fn_006B76D0(void* self) {
 } // namespace lift_006B76D0
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
-void* ext_006B9D10(void* p0) { (void)p0; return static_cast<void*>(nullptr); }
-void* ext_006B9960(void* p0) { (void)p0; return static_cast<void*>(nullptr); }
+void* ext_006B9D10(void* p0) { return static_cast<void*>(lift_006B9D10::fn_006B9D10(reinterpret_cast<lift_006B9D10::Unknown*>(p0))); }
+void* ext_006B9960(void* p0) { return static_cast<void*>(lift_006B9960::fn_006B9960(reinterpret_cast<lift_006B9960::Unknown*>(p0))); }
 void ext_006B8790(void* p0, void* p1) { lift_006B8790::fn_006B8790(p0, p1); }
 void ext_006B95F0(void* p0) { lift_006B95F0::fn_006B95F0(p0); }
 int32_t ext_006BB790(void* p0) { return lift_006BB790::fn_006BB790(p0); }

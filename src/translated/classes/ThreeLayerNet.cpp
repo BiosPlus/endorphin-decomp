@@ -467,6 +467,6 @@ void* ext_00522160(void* p0, void* p1, void* p2) { return lift_00522160::fn_0052
 void* ext_005227C0(void* p0, uint32_t p1, void* p2) { return lift_005227C0::fn_005227C0(p0, p1, p2); }
 void ext_00523580(void* p0, void* p1) { lift_00523580::fn_00523580(p0, p1); }
 int32_t ext_005221D0(void* p0, void* p1) { return lift_005221D0::fn_005221D0(p0, p1); }
-void ext_005228A0(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; }
+void ext_005228A0(void* p0, void* p1, void* p2) { lift_005228A0::fn_005228A0(p0, reinterpret_cast<lift_005228A0::FloatVec*>(p1), reinterpret_cast<lift_005228A0::FloatVec*>(p2)); }
 void ext_00522AE0(void* p0, void* p1) { lift_00522AE0::fn_00522AE0(p0, p1); }
 void ext_005242F0(void* p0, uint32_t p1) { lift_005242F0::fn_005242F0(p0, p1); }

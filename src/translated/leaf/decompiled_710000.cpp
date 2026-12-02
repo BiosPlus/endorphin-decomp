@@ -1818,7 +1818,7 @@ namespace lift_0071B010 {
 // @summary Calls sub_007873F0 on the embedded subobject at this+0x10 with one argument.
 void* fn_0071B010(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    return (ext_007873F0(reinterpret_cast<char*>(self) + 0x10, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1))), static_cast<void*>(nullptr));
+    return ext_007873F0(reinterpret_cast<char*>(self) + 0x10, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1)));
 }
 } // namespace lift_0071B010
 
@@ -1830,7 +1830,7 @@ namespace lift_00714910 {
 // @class FbxImporter
 void* fn_00714910(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    return (ext_007873F0(reinterpret_cast<char*>(self) + 0x8, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1))), static_cast<void*>(nullptr));
+    return ext_007873F0(reinterpret_cast<char*>(self) + 0x8, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1)));
 }
 } // namespace lift_00714910
 
@@ -1842,7 +1842,7 @@ namespace lift_00714940 {
 // @class FbxImporter
 void* fn_00714940(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    return (ext_007873F0(reinterpret_cast<char*>(self) + 0x28, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1))), static_cast<void*>(nullptr));
+    return ext_007873F0(reinterpret_cast<char*>(self) + 0x28, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1)));
 }
 } // namespace lift_00714940
 
@@ -1854,7 +1854,7 @@ namespace lift_0071B040 {
 // @class FbxImporter
 void* fn_0071B040(void* self, uint32_t arg1) {
     // ext_006FB690 / ext_006FB6B0 are not called by this function's asm (only reached via 007873F0).
-    return (ext_007873F0(reinterpret_cast<char*>(self) + 0x30, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1))), static_cast<void*>(nullptr));
+    return ext_007873F0(reinterpret_cast<char*>(self) + 0x30, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg1)));
 }
 } // namespace lift_0071B040
 
@@ -8706,7 +8706,7 @@ void fn_00717EC0(void* self, int32_t arg1, uint32_t arg2, int32_t arg3, uint32_t
 void* ext_00712F40(void* p0, int p1, unsigned int p2) { return ::fn_00712F40(p0, p1, p2); }
 uint32_t ext_00713750() { return lift_00713750::fn_00713750(); }
 uint32_t ext_00713810() { return lift_00713810::fn_00713810(); }
-void* ext_00714570(void* p0) { (void)p0; return static_cast<void*>(nullptr); }
+void* ext_00714570(void* p0) { return static_cast<void*>(lift_00714570::fn_00714570(reinterpret_cast<lift_00714570::Unknown*>(p0))); }
 uint32_t ext_00711DB0(void* p0) { return lift_00711DB0::fn_00711DB0(p0); }
 uint32_t ext_00712240(void* p0) { return lift_00712240::fn_00712240(p0); }
 int32_t ext_0071C330(void* p0) { return lift_0071C330::fn_0071C330(p0); }
@@ -8839,12 +8839,12 @@ void ext_0071CDA0(void* p0, void* p1, double p2) { lift_0071CDA0::fn_0071CDA0(p0
 void ext_0071CDF0(void* p0, void* p1, double p2) { lift_0071CDF0::fn_0071CDF0(p0, p1, p2); }
 void* ext_0071D560(void* p0) { return lift_0071D560::fn_0071D560(p0); }
 void* ext_0071DD50(void* p0, uint32_t p1) { return lift_0071DD50::fn_0071DD50(p0, p1); }
-BOOLEAN ext_007133F0(char* p0, int p1, void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<BOOLEAN>(0); }
-BOOLEAN ext_00713620(char* p0, int p1, void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<BOOLEAN>(0); }
+BOOLEAN ext_007133F0(char* p0, int p1, void* p2) { return lift_007133F0::fn_007133F0(p0, p1, reinterpret_cast<const lift_007133F0::FormatArgs*>(p2)); }
+BOOLEAN ext_00713620(char* p0, int p1, void* p2) { return lift_00713620::fn_00713620(p0, p1, reinterpret_cast<const lift_00713620::FormatArgs*>(p2)); }
 void* ext_00713D10(void* p0, uint32_t p1) { return lift_00713D10::fn_00713D10(p0, p1); }
 void ext_00710470(void* p0, void* p1) { lift_00710470::fn_00710470(p0, p1); }
 void ext_0071AF70(void* p0, void* p1) { lift_0071AF70::fn_0071AF70(p0, p1); }
-void ext_00714990(void* p0, uint8_t p1) { (void)p0; (void)p1; }
+void ext_00714990(void* p0, uint8_t p1) { lift_00714990::fn_00714990(reinterpret_cast<lift_00714990::Unknown*>(p0), p1); }
 uint32_t ext_00712740(void* p0, uint32_t p1) { return lift_00712740::fn_00712740(p0, p1); }
 void* ext_0071AF90(void* p0, void* p1) { return lift_0071AF90::fn_0071AF90(p0, p1); }
 void* ext_00716070(void* p0, void* p1) { return lift_00716070::fn_00716070(p0, p1); }
@@ -8878,7 +8878,7 @@ void* ext_0071DBD0(void* p0) { return lift_0071DBD0::fn_0071DBD0(p0); }
 void* ext_0071E380(void* p0, int32_t p1) { return lift_0071E380::fn_0071E380(p0, p1); }
 void ext_007122B0(void* p0, void* p1) { lift_007122B0::fn_007122B0(p0, p1); }
 void ext_00711F00(void* p0, const char* p1, uint8_t p2) { lift_00711F00::fn_00711F00(p0, p1, p2); }
-int64_t* ext_0071F110(int64_t* p0, const int64_t* p1, void** p2, int32_t p3, void* p4) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; return static_cast<int64_t*>(nullptr); }
+int64_t* ext_0071F110(int64_t* p0, const int64_t* p1, void** p2, int32_t p3, void* p4) { return reinterpret_cast<int64_t*>(lift_0071F110::fn_0071F110(reinterpret_cast<lift_0071F110::Pair64*>(p0), reinterpret_cast<const lift_0071F110::Pair64*>(p1), reinterpret_cast<lift_0071F110::StreamSlot**>(p2), p3, p4)); }
 void* ext_00717920(void* p0, void* p1) { return lift_00717920::fn_00717920(p0, p1); }
 double ext_0071DEB0() { return lift_0071DEB0::fn_0071DEB0(); }
 void ext_0071DE60(void* p0) { lift_0071DE60::fn_0071DE60(p0); }

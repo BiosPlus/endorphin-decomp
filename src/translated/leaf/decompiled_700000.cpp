@@ -439,7 +439,7 @@ namespace lift_0070EC70 {
 // @field Unknown +0x188 void* field_0x188
 DWORD fn_0070EC70(void* self, DWORD arg) {
     void* sub = lift_field<void*>(self, 0x188) == nullptr ? nullptr : static_cast<uint8_t*>(self) + 0x188;
-    return (ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))), static_cast<DWORD>(0));
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)))));
 }
 } // namespace lift_0070EC70
 
@@ -452,7 +452,7 @@ namespace lift_0070EC90 {
 // @summary Forwards its single argument to ext_007873F0 on the sub-object at this+0x1C8 and returns the callee's result.
 DWORD fn_0070EC90(void* self, DWORD arg) {
     void* sub = static_cast<uint8_t*>(self) + 0x1C8;
-    return (ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))), static_cast<DWORD>(0));
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)))));
 }
 } // namespace lift_0070EC90
 
@@ -465,7 +465,8 @@ namespace lift_0070EC30 {
 extern DWORD __fastcall fn_0070EC30(void* self, int edx_unused, DWORD arg) {
     (void)edx_unused;
     uint8_t* sub = static_cast<uint8_t*>(self) + 0x168;
-    return ((static_cast<void>(arg), ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(0)))), static_cast<DWORD>(0));
+    static_cast<void>(arg);
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(0)))));
 }
 } // namespace lift_0070EC30
 
@@ -495,7 +496,7 @@ namespace lift_0070EC50 {
 // @field Unknown +0x148 void* subObject
 extern DWORD __thiscall fn_0070EC50(void* self, DWORD arg) {
     void* subObject = static_cast<unsigned char*>(self) + 0x148;
-    return (ext_007873F0(subObject, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))), static_cast<DWORD>(0));
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(subObject, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)))));
 }
 } // namespace lift_0070EC50
 
@@ -509,7 +510,7 @@ namespace lift_0070ECB0 {
 // (Only the address self+0x1A8 is taken, not dereferenced, so no @field lines.)
 DWORD fn_0070ECB0(void* self, DWORD arg) {
     void* sub = static_cast<uint8_t*>(self) + 0x1A8;
-    return (ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))), static_cast<DWORD>(0));
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)))));
 }
 } // namespace lift_0070ECB0
 
@@ -523,7 +524,7 @@ namespace lift_0070ECD0 {
 // (Only the address self+0x1E8 is taken, not dereferenced, so no @field lines.)
 DWORD fn_0070ECD0(void* self, DWORD arg) {
     void* sub = static_cast<uint8_t*>(self) + 0x1E8;
-    return (ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))), static_cast<DWORD>(0));
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)))));
 }
 } // namespace lift_0070ECD0
 
@@ -537,7 +538,7 @@ namespace lift_0070ECF0 {
 // (Only the address self+0x228 is taken, not dereferenced, so no @field lines.)
 DWORD fn_0070ECF0(void* self, DWORD arg) {
     void* sub = static_cast<uint8_t*>(self) + 0x228;
-    return (ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))), static_cast<DWORD>(0));
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(arg)))));
 }
 } // namespace lift_0070ECF0
 
@@ -615,7 +616,8 @@ namespace lift_0070ED30 {
 extern DWORD __fastcall fn_0070ED30(void* self, int edx_unused, DWORD arg) {
     (void)edx_unused;
     uint8_t* sub = static_cast<uint8_t*>(self) + 0x248;
-    return ((static_cast<void>(arg), ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(0)))), static_cast<DWORD>(0));
+    static_cast<void>(arg);
+    return static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_007873F0(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(0)))));
 }
 } // namespace lift_0070ED30
 
@@ -10720,7 +10722,7 @@ float ext_00700A20(void* p0) { return lift_00700A20::fn_00700A20(p0); }
 int ext_00702640(void* p0) { return lift_00702640::fn_00702640(p0); }
 void ext_00702620(void* p0, DWORD p1) { lift_00702620::fn_00702620(p0, p1); }
 int32_t ext_00705190(void* p0) { return lift_00705190::fn_00705190(p0); }
-void ext_00705D70(void* p0, void* p1) { (void)p0; (void)p1; }
+void ext_00705D70(void* p0, void* p1) { lift_00705D70::fn_00705D70(reinterpret_cast<lift_00705D70::Unknown*>(p0), reinterpret_cast<lift_00705D70::Unknown*>(p1)); }
 int32_t ext_00706EF0(void* p0) { return lift_00706EF0::fn_00706EF0(p0); }
 void* ext_0070E390(void* p0, void* p1) { return lift_0070E390::fn_0070E390(p0, p1); }
 float ext_0070BFD0(void* p0) { return lift_0070BFD0::fn_0070BFD0(p0); }
@@ -10871,7 +10873,7 @@ void ext_0070DD00(void* p0) { lift_0070DD00::fn_0070DD00(p0); }
 void ext_00704D00(void* p0) { lift_00704D00::fn_00704D00(p0); }
 void* ext_0070DAA0(void* p0, int32_t p1) { return lift_0070DAA0::fn_0070DAA0(p0, p1); }
 void ext_0070B040(void* p0) { lift_0070B040::fn_0070B040(p0); }
-void ext_00709D70(void* p0, void* p1, void* p2, int p3, int p4, int p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; }
+void ext_00709D70(void* p0, void* p1, void* p2, int p3, int p4, int p5) { lift_00709D70::fn_00709D70(p0, p1, reinterpret_cast<const lift_00709D70::Payload32*>(p2), p3, p4, p5); }
 void ext_00706E30(void* p0, const char* p1) { lift_00706E30::fn_00706E30(p0, p1); }
 void ext_00702130(void* p0) { lift_00702130::fn_00702130(p0); }
 bool ext_0070D7E0(void* p0, void* p1, int32_t p2) { return lift_0070D7E0::fn_0070D7E0(p0, p1, p2); }

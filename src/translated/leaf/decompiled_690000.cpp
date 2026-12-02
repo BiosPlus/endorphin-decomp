@@ -7645,7 +7645,7 @@ void fn_00693820(const float* a, float* out, void* s) {
             P[1] = static_cast<float>(static_cast<double>(t34) - lift_field<float>(s, 0x04));
             P[2] = static_cast<float>(static_cast<double>(t38) - lift_field<float>(s, 0x08));
         }
-        const float* r = (ext_0067B7F0(P), static_cast<float*>(nullptr));
+        const float* r = static_cast<float*>(ext_0067B7F0(P));
         R[0] = r[0];
         R[1] = r[1];
         R[2] = r[2];
@@ -8054,7 +8054,8 @@ void fn_00694520(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     st_f(S(0), (float)ST(0));
     fpop();
     // 69469F: call sub_0067B7F0           (self=ecx=&R, arg |R| left on stack; returns eax)
-    void* ret_eax = ((static_cast<void>(ld_f(S(0))), ext_0067B7F0(fr + ecx_i)), static_cast<void*>(nullptr));
+    static_cast<void>(ld_f(S(0)));
+    void* ret_eax = ext_0067B7F0(fr + ecx_i);
     // 6946A4: push eax                    (axis pointer)
     sp -= 4;
     // 6946A5: mov ecx,esi
@@ -9914,7 +9915,7 @@ void ext_00695F90(float p0, float p1, float p2, float p3, float* p4) { lift_0069
 void ext_00694A70(void* p0, int32_t p1, const float* p2) { lift_00694A70::fn_00694A70(p0, p1, p2); }
 void ext_00694FB0(void* p0, void* p1, const float* p2) { lift_00694FB0::fn_00694FB0(p0, p1, p2); }
 void ext_0069A2A0(void* p0, void* p1, void* p2, uint32_t p3, const void* p4) { lift_0069A2A0::fn_0069A2A0(p0, p1, p2, p3, p4); }
-void ext_0069E880(void* p0, uint32_t p1, uint8_t* p2, uint32_t p3, const void* p4) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; }
+void ext_0069E880(void* p0, uint32_t p1, uint8_t* p2, uint32_t p3, const void* p4) { lift_0069E880::fn_0069E880(p0, p1, p2, p3, p4); }
 void ext_0069EB70(void* p0, void* p1, void* p2, uint8_t* p3, const void* p4) { lift_0069EB70::fn_0069EB70(p0, p1, p2, p3, p4); }
 uint32_t ext_0069D750(void* p0, char** p1, uint32_t p2, uint32_t p3) { return lift_0069D750::fn_0069D750(p0, p1, p2, p3); }
 void ext_0069B9E0(void* p0) { lift_0069B9E0::fn_0069B9E0(p0); }

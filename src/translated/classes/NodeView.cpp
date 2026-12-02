@@ -329,4 +329,4 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
 // === Linkable C++20 entrypoints (Milestone 2) ===
 uint8_t ext_00444520(void* p0, int32_t p1) { return lift_00444520::fn_00444520(p0, p1); }
 void ext_00445F80(void* p0, void* p1) { lift_00445F80::fn_00445F80(p0, p1); }
-int32_t ext_00446990(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<int32_t>(0); }
+int32_t ext_00446990(void* p0, void* p1, void* p2) { return lift_00446990::fn_00446990(p0, p1, reinterpret_cast<lift_00446990::POINT_LIFT*>(p2)); }

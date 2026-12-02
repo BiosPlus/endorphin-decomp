@@ -507,8 +507,8 @@ void fn_006B3380(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
 void ext_006B3980(void* p0, void* p1, void* p2) { lift_006B3980::fn_006B3980(p0, p1, p2); }
-void ext_006B0B60(void* p0, void* p1) { (void)p0; (void)p1; }
-int32_t ext_006B0AB0(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<int32_t>(0); }
+void ext_006B0B60(void* p0, void* p1) { lift_006B0B60::fn_006B0B60(p0, reinterpret_cast<const lift_006B0B60::Point32*>(p1)); }
+int32_t ext_006B0AB0(void* p0, void* p1) { return lift_006B0AB0::fn_006B0AB0(p0, reinterpret_cast<const lift_006B0AB0::Point32*>(p1)); }
 void ext_006B08E0(void* p0, void* p1, uint32_t p2) { lift_006B08E0::fn_006B08E0(p0, p1, p2); }
 void ext_006B3750(void* p0, void* p1, const int32_t* p2) { lift_006B3750::fn_006B3750(p0, p1, p2); }
 void ext_006B3380(void* p0, void* p1, int32_t p2, int32_t p3, int32_t p4, int32_t p5) { lift_006B3380::fn_006B3380(p0, p1, p2, p3, p4, p5); }

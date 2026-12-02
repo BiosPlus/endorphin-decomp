@@ -6854,7 +6854,7 @@ void ext_004C4780(void* p0, uint8_t* p1) { lift_004C4780::fn_004C4780(p0, p1); }
 void ext_004CFCE0(void* p0, void* p1) { lift_004CFCE0::fn_004CFCE0(p0, p1); }
 void* ext_004C2290(void* p0, void* p1) { return lift_004C2290::fn_004C2290(p0, p1); }
 void* ext_004C2410(void* p0, void* p1) { return lift_004C2410::fn_004C2410(p0, p1); }
-void* ext_004C4880(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
+void* ext_004C4880(void* p0, void* p1) { return lift_004C4880::fn_004C4880(p0, reinterpret_cast<const lift_004C4880::MsvcStringParam*>(p1)); }
 float ext_004C49C0(void* p0, const void* p1) { return lift_004C49C0::fn_004C49C0(p0, p1); }
 void ext_004C4970(void* p0, const void* p1) { lift_004C4970::fn_004C4970(p0, p1); }
 void* ext_004C48B0(void* p0, const std::string* p1, uint32_t p2) { return lift_004C48B0::fn_004C48B0(p0, p1, p2); }

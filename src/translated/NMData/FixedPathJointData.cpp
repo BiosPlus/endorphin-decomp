@@ -1073,7 +1073,7 @@ void* __thiscall fn_005E24F0(void* self, void* arg0, void* arg1) {
         } local_obj{};
 
         void* res = (static_cast<void>(&local_obj), static_cast<void>(sub), static_cast<void>(arg1), static_cast<void>(self), ext_006798D0());
-        void* val = (ext_00679030(res), static_cast<void*>(nullptr));
+        void* val = ext_00679030(res);
         ext_0041CF50(arg0, val);
 
         if (local_obj.f4 != nullptr) {

@@ -7578,7 +7578,7 @@ uint32_t ext_006AF8E0(uint8_t* p0, int32_t p1) { return lift_006AF8E0::fn_006AF8
 void ext_006A8800(void* p0, uint32_t p1, uint32_t p2) { lift_006A8800::fn_006A8800(p0, p1, p2); }
 int ext_006A9360(void* p0, void* p1, void* p2) { return lift_006A9360::fn_006A9360(p0, p1, p2); }
 void* ext_006ACE40(void* p0, void* p1, void* p2) { return lift_006ACE40::fn_006ACE40(p0, p1, p2); }
-void* ext_006ACF10(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; return static_cast<void*>(nullptr); }
+void* ext_006ACF10(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5) { return static_cast<void*>(lift_006ACF10::fn_006ACF10(p0, reinterpret_cast<lift_006ACF10::AdjustedRecord*>(p1), p2, p3, p4, p5)); }
 void ext_006A7FF0(void* p0, void** p1) { lift_006A7FF0::fn_006A7FF0(p0, p1); }
 void ext_006AAC90(void* p0, DWORD p1) { lift_006AAC90::fn_006AAC90(p0, p1); }
 RECT* ext_006ACE90(const RECT* p0, RECT* p1) { return lift_006ACE90::fn_006ACE90(p0, p1); }
@@ -7673,7 +7673,7 @@ void ext_006AB800(void* p0, uint32_t p1, void* p2) { (void)p0; (void)p1; (void)p
 uint32_t ext_006A4380(void* p0, void* p1) { return lift_006A4380::fn_006A4380(p0, p1); }
 void ext_006A3760(void* p0, void* p1) { lift_006A3760::fn_006A3760(p0, p1); }
 std::string* ext_006A4040(void* p0, std::string* p1, int32_t p2) { return lift_006A4040::fn_006A4040(p0, p1, p2); }
-void ext_006A3A30(const void* p0, void* p1, void* p2, int32_t p3) { (void)p0; (void)p1; (void)p2; (void)p3; }
+void ext_006A3A30(const void* p0, void* p1, void* p2, int32_t p3) { lift_006A3A30::fn_006A3A30(reinterpret_cast<const lift_006A3A30::MsvcString*>(p0), reinterpret_cast<lift_006A3A30::MsvcString*>(p1), p2, p3); }
 void ext_006A3BB0(const void* p0, void* p1, void* p2) { lift_006A3BB0::fn_006A3BB0(p0, p1, p2); }
 void* ext_006A95E0(void* p0) { return lift_006A95E0::fn_006A95E0(p0); }
 void ext_006A3E10(const char* p0, std::string* p1, const std::string* p2) { lift_006A3E10::fn_006A3E10(p0, p1, p2); }

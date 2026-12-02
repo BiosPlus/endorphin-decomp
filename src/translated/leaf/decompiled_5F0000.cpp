@@ -5111,7 +5111,7 @@ void* __thiscall fn_005F0D90(void* self, const void* other) {
         void* alloc = ext_006A5C62(0x160u);
         if (alloc != nullptr) {
             void* src_obj = *reinterpret_cast<void* const*>(src + src_offset);
-            next = (ext_0061D1E0(alloc, src_obj), static_cast<void*>(nullptr));
+            next = ext_0061D1E0(alloc, src_obj);
         }
         void* old = *reinterpret_cast<void**>(base + dst_offset);
         if (next != old && old != nullptr) {

@@ -11853,7 +11853,7 @@ uint8_t* ext_00687EB0(uint8_t* p0, uint8_t* p1, uint8_t* p2) { return lift_00687
 void* ext_00687920(void* p0, void* p1, void* p2) { return lift_00687920::fn_00687920(p0, p1, p2); }
 uint32_t ext_00687E20(uint32_t p0, uint32_t p1, uint32_t p2) { return lift_00687E20::fn_00687E20(p0, p1, p2); }
 void ext_0068BB60(void* p0) { lift_0068BB60::fn_0068BB60(p0); }
-void ext_00681410(void* p0, void* p1, void* p2, uint8_t* p3, void* p4, uint8_t* p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; }
+void ext_00681410(void* p0, void* p1, void* p2, uint8_t* p3, void* p4, uint8_t* p5) { lift_00681410::fn_00681410(p0, reinterpret_cast<lift_00681410::VectorIterator*>(p1), p2, reinterpret_cast<void*>(p3), p4, reinterpret_cast<void*>(p5)); }
 DWORD* ext_006836F0(DWORD* p0, DWORD p1) { return lift_006836F0::fn_006836F0(p0, p1); }
 DWORD* ext_00685BA0(DWORD* p0, DWORD p1) { return lift_00685BA0::fn_00685BA0(p0, p1); }
 DWORD* ext_00685BC0(DWORD* p0, DWORD p1) { return lift_00685BC0::fn_00685BC0(p0, p1); }

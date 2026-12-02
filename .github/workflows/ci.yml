@@ -57,3 +57,9 @@ jobs:
 
       - name: Multi-TU link & behavioral runtime test (AdvXMLParser + Geometry + BVHIO)
         run: ./tests/link_smoke_test.sh
+
+      - name: CMake modular build & CTest verification
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)"
+          ctest --test-dir build --output-on-failure
