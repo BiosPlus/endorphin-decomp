@@ -7592,3 +7592,157 @@ extern "C++" void __thiscall fn_0077E1C0(void* self, void* arg) {
     ext_007283B0(streamTarget());
 }
 } // namespace lift_0077E1C0
+
+// [0x00771560]
+namespace lift_00771560 {
+// @name Unknown::rebuildAndCopySubobjects_00771560
+// @class Unknown
+// @summary Rebuilds and copies sub-object arrays, entries, and 32-byte/16-byte elements from src into the child object at +0x04.
+// @field Unknown +0x04 void* field_0x04
+
+
+
+    void* __thiscall ext_006D36F0(void* self);
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void* __thiscall ext_0077FAB0(void* self);
+    void* __thiscall ext_006D82F0(void* self, void* src);
+    void __thiscall ext_006D2250(void* self);
+    void __thiscall ext_006D83C0(void* self, int32_t n);
+    void __thiscall ext_006D8830(void* self, int32_t mode);
+    int32_t __thiscall ext_006D81F0(void* self);
+    int32_t __thiscall ext_006D86C0(void* self);
+    void* __thiscall ext_006D8680(void* self);
+    int32_t __thiscall ext_006D8980(void* self);
+    void* __thiscall ext_006D8940(void* self);
+    void* __thiscall ext_006FD600(void* self, int32_t key, int32_t flag);
+    uint32_t __thiscall ext_00702400(void* self);
+    void __thiscall ext_006D7ED0(void* self, int32_t arg0, int32_t arg1, int32_t arg2);
+    int32_t __thiscall ext_006D8210(void* self, int32_t index);
+    int32_t __thiscall ext_006D8240(void* self, int32_t index, int32_t sub);
+    int32_t __thiscall ext_006DEEC0(void* self);
+    void* __thiscall ext_006D2390(void* self, void* arg1);
+    int32_t __thiscall ext_006D2BD0(void* self, void* args);
+    int32_t __thiscall ext_006D7AA0(void* self);
+    void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+    int32_t __thiscall ext_006D8280(void* self, int32_t idx, int32_t sub);
+    int32_t __thiscall ext_006D8520(void* self);
+    void* __thiscall ext_0074AE20(void* self, const void* src);
+    void* __thiscall ext_006D23F0(void* self, uint32_t index);
+    void __thiscall ext_0077FAF0(void* self, int32_t a0, int32_t a1, int32_t b0, int32_t b1);
+    void* __thiscall ext_0077FAC0(void* self, void* arg1);
+    void __thiscall ext_006D8490(void* self, void* arg);
+    void __thiscall ext_006D80A0(void* self);
+    void __thiscall ext_006D7970(void* self, int32_t n);
+    void __thiscall ext_006D7990(void* self, int32_t mode);
+    void __thiscall ext_007873F0(void* self, void* src);
+    void __thiscall ext_006D2160(void* self);
+
+extern void* __thiscall fn_00771560(void* self, void* src) {
+    void* child = lift_field<void*>(self, 0x04);
+    void* dst = ext_006D36F0(child);
+
+    uint8_t buf1[0x18];
+    ext_006D2130(buf1, 0x10, 0x20);
+    lift_field<void*>(buf1, 0x14) = buf1 + 0x10;
+
+    uint8_t buf2[0x18];
+    ext_006D2130(buf2, 0x10, 0x20);
+    lift_field<void*>(buf2, 0x14) = buf2 + 0x10;
+
+    uint8_t vec4[16];
+    ext_0077FAB0(vec4);
+
+    int32_t total_sub_idx = 0;
+    ext_006D82F0(dst, src);
+    ext_006D2250(static_cast<uint8_t*>(dst) + 0x1C4);
+    ext_006D2250(static_cast<uint8_t*>(dst) + 0x1DC);
+    ext_006D83C0(dst, 0);
+    ext_006D8830(dst, 1);
+
+    int32_t outer_count = ext_006D81F0(src);
+    for (int32_t i = 0; i < outer_count; ++i) {
+        int32_t val20 = 0;
+        int32_t val14 = 0;
+        if (ext_006D86C0(src) == 3) {
+            int32_t* arr = static_cast<int32_t*>(ext_006D8680(src));
+            val20 = arr[i];
+        }
+
+        uint8_t flag = 0;
+        if (ext_006D8980(src) == 3) {
+            int32_t* arr2 = static_cast<int32_t*>(ext_006D8940(src));
+            val14 = arr2[i];
+            void* sub_obj = ext_006FD600(src, val14, 0);
+            flag = static_cast<uint8_t>(ext_00702400(sub_obj));
+        }
+
+        ext_006D7ED0(dst, val20, val14, -1);
+
+        int32_t inner_count = ext_006D8210(src, i);
+        for (int32_t j = 0; j < inner_count; ++j, ++total_sub_idx) {
+            int32_t idx = ext_006D8240(src, i, j);
+            int32_t byte_off = idx << 5;
+            uint8_t* p1 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_006DEEC0(src))) + byte_off;
+
+            uint8_t tmp_arg[0x20];
+            ext_006D2390(tmp_arg, p1);
+            ext_006D2BD0(buf1, tmp_arg);
+
+            int32_t extra_src = ext_006D7AA0(src);
+            if (extra_src != 0) {
+                uint8_t* p2 = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_006D7AA0(src))) + byte_off;
+                uint8_t tmp_arg2[0x20];
+                ext_006D2390(tmp_arg2, p2);
+                ext_006D2BD0(buf2, tmp_arg2);
+            }
+
+            ext_006D80B0(dst, total_sub_idx, -1);
+
+            int32_t v_idx = ext_006D8280(src, i, j);
+            uint8_t* v_src = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_006D8520(src))) + (v_idx << 4);
+            ext_0074AE20(vec4, v_src);
+
+            if (flag != 0) {
+                int32_t* p_a = static_cast<int32_t*>(ext_006D23F0(vec4, 0));
+                int32_t a0 = p_a[0];
+                int32_t a1 = p_a[1];
+                int32_t* p_b = static_cast<int32_t*>(ext_006D23F0(vec4, 1));
+                ext_0077FAF0(vec4, p_b[0], p_b[1], a0, a1);
+            }
+
+            uint8_t tmp_vec[16];
+            ext_0077FAC0(tmp_vec, vec4);
+            ext_006D8490(dst, tmp_vec);
+        }
+
+        ext_006D80A0(dst);
+        outer_count = ext_006D81F0(src);
+    }
+
+    int32_t count = lift_field<int32_t>(buf1, 0x00);
+    ext_006D7970(dst, count);
+
+    int32_t dst_base = ext_006DEEC0(dst);
+    int32_t dst_extra = 0;
+    if (ext_006D7AA0(src) != 0) {
+        ext_006D7990(dst, 0);
+        dst_extra = ext_006D7AA0(dst);
+    }
+
+    for (int32_t k = 0; k < count; ++k) {
+        int32_t off = k * 0x20;
+        uint8_t* buf1_data = lift_field<uint8_t*>(buf1, 0x10);
+        ext_007873F0(reinterpret_cast<void*>(static_cast<uintptr_t>(dst_base + off)), buf1_data + off);
+
+        if (ext_006D7AA0(src) != 0) {
+            uint8_t* buf2_data = lift_field<uint8_t*>(buf2, 0x10);
+            ext_007873F0(reinterpret_cast<void*>(static_cast<uintptr_t>(dst_extra + off)), buf2_data + off);
+        }
+    }
+
+    ext_006D80A0(vec4);
+    ext_006D2160(buf2);
+    ext_006D2160(buf1);
+    return dst;
+}
+} // namespace lift_00771560
