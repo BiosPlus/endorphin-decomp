@@ -5321,3 +5321,121 @@ extern void __cdecl fn_007A9E90(void* chunk) {
     }
 }
 } // namespace lift_007A9E90
+
+// [0x007A8FA0] sub_007A8FA0 (656 bytes)
+namespace lift_007A8FA0 {
+// Known callee 0x007AA510: fn_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// Known callee 0x007B2D80: search_tree (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
+extern void ext_007B2D80(void* node, uint32_t key, void** out);
+// Known callee 0x007B2CA0: StoreDwordThroughSlotGated (Ensures slot is allocated via AllocBlock1C_CacheOnNull, then writes value as a DWORD through *slot when gate bytes allow it.)
+extern void ext_007B2CA0(void** slot, uint32_t value);
+// Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
+extern void ext_007B2E50(void* list, void* node);
+// Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
+extern void ext_007B2EF0(void* list, uint32_t key, void** out);
+// Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
+extern void* ext_007B3380(uint32_t size);
+// Known callee 0x007B3CB0: alloc3dsChunkIntoSlot (Ensures a 0x1C-byte chunk slot is allocated via ext_007B2C20, stores value at its first dword, and allocates chunk data via ext_007B3380 unless gated by globals.)
+extern void* ext_007B3CB0(void** slot, uint32_t value);
+extern uint8_t mem_00B61219;
+
+// Reports a diagnostic index, then returns whether the gate byte allows the
+// rest of the routine to run.
+static bool report_and_gate(uint32_t idx) {
+    ext_007AA510(idx);
+    return mem_00B61219 != 0;
+}
+
+static inline uint32_t u32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name load3dsChunkRecord
+// @summary Validates a 3DS chunk-record cell and inserts the chunk entries built from the source record into the chunk trees (keys 0x3D3D..0x2100), then allocates and fills the 0x1C-byte chunk slots.
+// @field Chunk3dsCell +0x00 void* field_0x00
+// @field Chunk3dsRoot +0x00 uint32_t field_0x00
+// @field Chunk3dsSource +0x00 uint32_t field_0x00
+// @field Chunk3dsSource +0x08 uint32_t field_0x08
+// @field Chunk3dsSource +0x0c uint32_t field_0x0c
+// @field Chunk3dsSource +0x10 uint16_t field_0x10
+// @field Chunk3dsSource +0x14 uint32_t field_0x14
+// @field Chunk3dsSource +0x18 uint32_t field_0x18
+// @field Chunk3dsSource +0x1c uint32_t field_0x1c
+// @field Chunk3dsSource +0x20 uint32_t field_0x20
+// @field Chunk3dsSource +0x24 uint32_t field_0x24
+// @field Chunk3dsSource +0x28 uint32_t field_0x28
+// @field Chunk3dsSource +0x2c uint32_t field_0x2c
+// @field Chunk3dsNode +0x0c void* field_0x0c
+// @field Chunk3dsData +0x00 uint32_t field_0x00
+// @field Chunk3dsData +0x04 uint32_t field_0x04
+// @field Chunk3dsData +0x08 uint32_t field_0x08
+void fn_007A8FA0(void* arg1, void* arg2) {
+    void* const edi = arg1;   // root cell (original value of arg1)
+    void* const esi = arg2;   // source record (original value of arg2)
+
+    if (edi == nullptr || esi == nullptr) {
+        if (!report_and_gate(2)) return;
+    }
+    if (lift_field<void*>(edi, 0) == nullptr) {
+        if (!report_and_gate(5)) return;
+    }
+    {
+        void* const root = lift_field<void*>(edi, 0);
+        const uint32_t magic = lift_field<uint32_t>(root, 0);
+        if (magic != 0x4D4D && magic != 0xC23D) {
+            if (!report_and_gate(6)) return;
+        }
+    }
+
+    // arg2 doubles as the search output slot, as in the original stack frame.
+    ext_007B2D80(lift_field<void*>(edi, 0), 0x3D3D, &arg2);
+    if (arg2 == nullptr) {
+        ext_007B2CA0(&arg2, 0x3D3D);
+        ext_007B2E50(lift_field<void*>(edi, 0), arg2);
+    }
+
+    ext_007B2EF0(arg2, 0x3D3E, &arg1);
+    ext_007B3380(u32(arg1));
+
+    ext_007B2EF0(arg2, 0x100, &arg1);
+    ext_007B3380(u32(arg1));
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0) = lift_field<uint32_t>(esi, 0x00);
+
+    ext_007B2EF0(arg2, 0x1400, &arg1);
+    ext_007B3380(u32(arg1));
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0) = lift_field<uint32_t>(esi, 0x08);
+
+    ext_007B2EF0(arg2, 0x1420, &arg1);
+    ext_007B3380(u32(arg1));
+    lift_field<uint16_t>(lift_field<void*>(arg1, 0x0C), 0) = lift_field<uint16_t>(esi, 0x10);
+
+    ext_007B2EF0(arg2, 0x1450, &arg1);
+    ext_007B3380(u32(arg1));
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0) = lift_field<uint32_t>(esi, 0x14);
+
+    ext_007B2EF0(arg2, 0x1460, &arg1);
+    ext_007B3380(u32(arg1));
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0) = lift_field<uint32_t>(esi, 0x0C);
+
+    ext_007B2EF0(arg2, 0x2100, &arg1);
+
+    void* chunk = nullptr;   // local 3DS chunk slot (L8)
+    ext_007B3CB0(&chunk, 0x10);
+    ext_007B2E50(arg1, chunk);
+    lift_field<uint32_t>(lift_field<void*>(chunk, 0x0C), 0x00) = lift_field<uint32_t>(esi, 0x18);
+    lift_field<uint32_t>(lift_field<void*>(chunk, 0x0C), 0x04) = lift_field<uint32_t>(esi, 0x1C);
+    lift_field<uint32_t>(lift_field<void*>(chunk, 0x0C), 0x08) = lift_field<uint32_t>(esi, 0x20);
+    ext_007B3CB0(&chunk, 0x13);
+    ext_007B2E50(arg1, chunk);
+    lift_field<uint32_t>(lift_field<void*>(chunk, 0x0C), 0x00) = lift_field<uint32_t>(esi, 0x18);
+    lift_field<uint32_t>(lift_field<void*>(chunk, 0x0C), 0x04) = lift_field<uint32_t>(esi, 0x1C);
+    lift_field<uint32_t>(lift_field<void*>(chunk, 0x0C), 0x08) = lift_field<uint32_t>(esi, 0x20);
+
+    ext_007B2EF0(arg2, 0x1500, &arg1);
+    ext_007B3380(u32(arg1));
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0x00) = lift_field<uint32_t>(esi, 0x24);
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0x04) = lift_field<uint32_t>(esi, 0x28);
+    lift_field<uint32_t>(lift_field<void*>(arg1, 0x0C), 0x08) = lift_field<uint32_t>(esi, 0x2C);
+}
+} // namespace lift_007A8FA0
