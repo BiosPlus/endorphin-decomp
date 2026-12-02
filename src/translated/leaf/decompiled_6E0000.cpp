@@ -26,6 +26,7 @@ void* fn_006E7390(void* self, uint32_t arg1) {
 #include <cstddef>
 #include <cstdio>
 #include <vector>
+#include <bit>
 
 // [0x006E67C0]
 namespace lift_006E67C0 {
@@ -7418,3 +7419,49 @@ extern void __thiscall fn_006E41C0(
     }
 }
 } // namespace lift_006E41C0
+
+// [0x006E50C0]
+namespace lift_006E50C0 {
+// @name Unknown::collectValues_006E50C0
+// @class Unknown
+// @summary Recursively appends a float value to the +0x38 container if present, optionally transforms via sub_006E4D30, and traverses children.
+// @field Unknown +0x00 void** vtable
+// @field Unknown +0x38 void* field_0x38
+
+
+int32_t __thiscall ext_006CAE80(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+void __thiscall ext_006E4D30(void* self, void* out_buf, const void* in_ptr, uint32_t a1, uint32_t a2);
+
+const void* __thiscall fn_006E50C0(void* self, uint32_t a1, uint32_t a2, const void* a3, uint8_t a4) {
+    const uint8_t* ptr = static_cast<const uint8_t*>(a3);
+    void* container = lift_field<void*>(self, 0x38);
+    if (container != nullptr) {
+        double val_d = *reinterpret_cast<const double*>(ptr);
+        float val_f = static_cast<float>(val_d);
+        uint32_t val_bits = std::bit_cast<uint32_t>(val_f);
+        ext_006CAE80(container, a1, a2, val_bits);
+        ptr += 8;
+    }
+
+    alignas(8) uint8_t local_buf[0x20];
+    if (a4 != 0) {
+        ext_006E4D30(self, local_buf, ptr, a1, a2);
+        ptr = local_buf;
+    }
+
+    using GetCountFn = int32_t(__thiscall*)(void*);
+    using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+    void** vtable = lift_field<void**>(self, 0x00);
+    auto get_count = reinterpret_cast<GetCountFn>(vtable[0x14 / sizeof(void*)]);
+    int32_t count = get_count(self);
+    for (int32_t i = 0; i < count; ++i) {
+        vtable = lift_field<void**>(self, 0x00);
+        auto get_child = reinterpret_cast<GetChildFn>(vtable[0x18 / sizeof(void*)]);
+        void* child = get_child(self, i);
+        ptr = static_cast<const uint8_t*>(fn_006E50C0(child, a1, a2, ptr, 0));
+    }
+
+    return ptr;
+}
+} // namespace lift_006E50C0
