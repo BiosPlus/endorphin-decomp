@@ -9222,3 +9222,118 @@ extern uint8_t __thiscall fn_00775990(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00775990
+
+// [0x00772250]
+namespace lift_00772250 {
+// @name Unknown::exportScene_00772250
+// @class Unknown
+// @summary Exports scene nodes and geometry to an open FILE* stream in COLLADA/XML-like format.
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0xAC void* fileStream
+// @field Unknown +0xFC uint8_t field_0xFC
+// @field Unknown +0xFD uint8_t field_0xFD
+
+
+extern uint32_t __thiscall ext_007AA910(void* self, int32_t index);
+extern void* __thiscall ext_006BC370(void* self);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index, uint32_t recursive);
+extern void __thiscall ext_00772950(void* self, void* node);
+extern void __thiscall ext_00772B90(void* self, void* node);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+extern uint32_t mem_00B61260;
+extern uint32_t mem_0092525C;
+
+using fprintf_t = int(__cdecl*)(void*, const char*, ...);
+
+static inline void print_str(fprintf_t fn, void* fp, uint32_t addr) {
+    fn(fp, reinterpret_cast<const char*>(static_cast<uintptr_t>(addr)));
+}
+
+extern uint8_t __thiscall fn_00772250(void* self, void* arg1, void* arg2) {
+    if (!arg2) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 8, 4);
+        return 0;
+    }
+
+    using vfunc_14_t = uint8_t(__thiscall*)(void*, uint32_t);
+    auto vtable = *reinterpret_cast<void***>(arg2);
+    auto vfunc_14 = reinterpret_cast<vfunc_14_t>(vtable[5]);
+    if (!vfunc_14(arg2, mem_00B61260)) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 8, 4);
+        return 0;
+    }
+
+    lift_field<uint8_t>(self, 0xFC) = (ext_007AA910(arg2, 2) == 1) ? 1 : 0;
+    lift_field<uint8_t>(self, 0xFD) = (ext_007AA910(arg2, 3) == 1) ? 1 : 0;
+
+    void* subobj = ext_006BC370(arg1);
+    int32_t count0 = ext_006C2860(subobj, 0);
+    int32_t count1 = ext_006C2860(subobj, 1);
+
+    auto fprintf_fn = reinterpret_cast<fprintf_t>(static_cast<uintptr_t>(mem_0092525C));
+    void* fp = lift_field<void*>(self, 0xAC);
+
+    static constexpr uint32_t kHeaderStrings[] = {
+        0x00AAEECC, 0x00AAEEB0, 0x00AAEEA8, 0x00AAEE9C, 0x00AAEE94,
+        0x00AAEE8C, 0x00AAEE84, 0x00AAEE78, 0x00AAEE70, 0x00AAEE68,
+        0x00AAEE84, 0x00AAEE5C, 0x00AAEE54, 0x00AAEE4C, 0x00AAEE44,
+        0x00AAEE4C, 0x00AAEE3C, 0x00AAEE4C, 0x00AAEE84, 0x00AAEE30,
+        0x00AAEE54, 0x00AAEE28, 0x00AAEE44, 0x00AAEE4C, 0x00AAEE3C,
+        0x00AAEE4C, 0x00AAEE84, 0x00AAEE1C, 0x00AAEE14, 0x00AAEE0C,
+        0x00AAEE84, 0x00AAEE00, 0x00AAEE54, 0x00AAEE4C, 0x00AAEE44,
+        0x00AAEE28, 0x00AAEE3C, 0x00AAEE4C, 0x00AAEEA8, 0x00AAEDF8,
+        0x00AAEEA8, 0x00AAEE9C, 0x00AAEE94, 0x00AAEDF0,
+    };
+    for (uint32_t addr : kHeaderStrings) {
+        print_str(fprintf_fn, fp, addr);
+    }
+
+    if (count0 > 0) {
+        static constexpr uint32_t kSection1Strings[] = {
+            0x00AAEEA8, 0x00AAEDE8, 0x00AAEE94, 0x00AAEDE0, 0x00AAEE14,
+            0x00AAEE0C, 0x00AAEEA8, 0x00AAEDE0, 0x00AAEE94, 0x00AAEDD4,
+            0x00AAEE14, 0x00AAEDCC, 0x00AAEDC4, 0x00AAEDB8, 0x00AAEDB0,
+            0x00AAEDA8, 0x00AAEDA0, 0x00AAED98, 0x00AAED90, 0x00AAEE4C,
+            0x00AAEEA8, 0x00AAED88, 0x00AAEEA8, 0x00AAEDE8, 0x00AAEE94,
+            0x00AAED80, 0x00AAEE14,
+        };
+        for (uint32_t addr : kSection1Strings) {
+            print_str(fprintf_fn, fp, addr);
+        }
+        fprintf_fn(fp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00AAED78)), count1);
+
+        for (int32_t i = 0; i < count0; ++i) {
+            void* child = ext_006C28D0(subobj, i, 1);
+            ext_00772950(self, child);
+        }
+
+        print_str(fprintf_fn, fp, 0x00AAEEA8);
+        print_str(fprintf_fn, fp, 0x00AAED88);
+    }
+
+    static constexpr uint32_t kSection2Strings[] = {
+        0x00AAEEA8, 0x00AAEDF8, 0x00AAEEA8, 0x00AAEE9C, 0x00AAEE94,
+        0x00AAED70, 0x00AAEEA8, 0x00AAEDF8, 0x00AAEEA8, 0x00AAEE9C,
+        0x00AAEE94, 0x00AAED64,
+    };
+    for (uint32_t addr : kSection2Strings) {
+        print_str(fprintf_fn, fp, addr);
+    }
+
+    for (int32_t i = 0; i < count0; ++i) {
+        void* child = ext_006C28D0(subobj, i, 1);
+        ext_00772B90(self, child);
+    }
+
+    static constexpr uint32_t kFooterStrings[] = {
+        0x00AAEEA8, 0x00AAEDF8, 0x00AAEEA8, 0x00AAED5C,
+    };
+    for (uint32_t addr : kFooterStrings) {
+        print_str(fprintf_fn, fp, addr);
+    }
+
+    return 1;
+}
+} // namespace lift_00772250
