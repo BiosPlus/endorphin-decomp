@@ -9785,3 +9785,210 @@ void fn_00482660(void* self) {
     }
 }
 } // namespace lift_00482660
+
+// [0x0048A360] sub_0048A360 (1189 bytes)
+namespace lift_0048A360 {
+// Known callee 0x00680800: ExprParser::initStaticRegistries_00680800 (Validates the first element of a stride-8 element list (throwing ErrorException when the list is empty or the element tag is wrong), otherwise lazily registers static registries once per bit and evaluates them via ExprParser::execute.)
+extern void ext_00680800(void* self);
+// Known callee 0x005DF910: TreeMapHolder::containsKey (Checks whether a string key exists in the member tree map at +0x04.)
+extern uint8_t ext_005DF910(void* self, const void* key);
+// Known callee 0x00660A50: getSymbolResolver (Returns the active SymbolResolver from the global stack or initializes and returns a fallback Null SymbolResolver.)
+extern void* ext_00660A50();
+extern uint32_t ext_0051AD40(void* self, float x);
+extern void ext_00672150(void* self, uint32_t x);
+extern void ext_006720E0(void* self, const void* str);
+extern void ext_00672080(void* self, float x);
+extern void ext_006720C0(void* self, uint32_t x);
+extern double mem_00A32D20;
+extern double mem_0092C180;
+extern float mem_0093C64C;
+extern uint32_t mem_00A8F2B4;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+// Two-word out-holder returned by virtual calls; ptr lives at +4.
+struct Out2 {
+    uint32_t a;
+    uint32_t ptr;
+};
+
+// Opaque MSVC std::string temporary (value semantics handled by MSVCP80 via IAT slots).
+struct StdStr {
+    uint32_t raw[7];
+};
+
+static inline void* P(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+static inline void* F(void* base, uint32_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+static inline void invalid_param() {
+    reinterpret_cast<void (*)()>(static_cast<uintptr_t>(mem_00925134))();
+}
+
+static inline void str_ctor(void* s, uint32_t lit) {
+    reinterpret_cast<void (*)(void*, const char*)>(static_cast<uintptr_t>(mem_00924FE4))(
+        s, reinterpret_cast<const char*>(static_cast<uintptr_t>(lit)));
+}
+
+static inline void str_dtor(void* s) {
+    reinterpret_cast<void (*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(s);
+}
+
+// Thiscall-style virtual dispatch: vtable pointer at +0, method at byte offset `slot`.
+template <typename R, typename... A>
+static inline R vcall(void* obj, uint32_t slot, A... args) {
+    uint32_t vt = lift_field<uint32_t>(obj, 0);
+    uint32_t fn = lift_field<uint32_t>(P(vt), slot);
+    return reinterpret_cast<R (*)(void*, A...)>(static_cast<uintptr_t>(fn))(obj, args...);
+}
+
+// @name Unknown::clampThenAccumulateElements_0048A360
+// @class Unknown
+// @summary Clamps a float input against 1e-5 and a sentinel, runs a key-gated per-element virtual pass over a 0x68-stride range, then folds +0x74 into +0x70.
+// @field Unknown +0x04 uint32_t elemBegin
+// @field Unknown +0x08 uint32_t elemEnd
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x6c uint32_t field_0x6c
+// @field Unknown +0x70 float accum
+// @field Unknown +0x74 float addend
+
+void fn_0048A360(void* self, float arg) {
+    const float eps = static_cast<float>(mem_00A32D20);
+
+    // x87 section: t = (arg == 0) ? NaN-after-call : arg, then clamp.
+    float t;
+    if (arg == 0.0f) {
+        ext_00680800(F(self, 0x10));
+        vcall<void>(P(lift_field<uint32_t>(self, 0x68)), 4, F(self, 0x64));
+        t = std::bit_cast<float>(0xFFC00000u);
+    } else {
+        t = arg;
+    }
+    if (eps > t) {
+        t = eps;
+    } else if (static_cast<double>(t) > mem_0092C180) {
+        t = mem_0093C64C;
+    }
+
+    // Key gate: containsKey(member(+0x6c)+0x28, literal key).
+    StdStr key;
+    str_ctor(&key, mem_00A8F2B4);
+    uint8_t found = ext_005DF910(P(lift_field<uint32_t>(self, 0x6c) + 0x28), &key);
+    str_dtor(&key);
+    const bool flagF = found != 0;
+
+    if (lift_field<uint32_t>(self, 4) > lift_field<uint32_t>(self, 8)) {
+        invalid_param();
+    }
+    uint32_t it = lift_field<uint32_t>(self, 4);
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(self, 8);
+        if (lift_field<uint32_t>(self, 4) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (!(it < lift_field<uint32_t>(self, 8))) {
+            invalid_param();
+        }
+
+        const uint32_t vt = lift_field<uint32_t>(P(it), 0);
+        const uint32_t fnptr = lift_field<uint32_t>(P(vt), 0x40);
+        void* res = ext_00660A50();
+
+        if (!(it < lift_field<uint32_t>(self, 8))) {
+            invalid_param();
+        }
+        const float f70 = lift_field<float>(self, 0x70);
+        const uint32_t r1 = ext_0051AD40(P(it + 4), f70);
+
+        uint32_t h38 = 0;
+        ext_00672150(&h38, r1);
+
+        StdStr s2;
+        str_ctor(&s2, 0x0093E0FC);
+        Out2 o1{0, 0};
+        const uint32_t r = vcall<uint32_t>(res, 0x14, &o1, &s2, fnptr, 0u);
+        uint32_t h34 = 0;
+        vcall<void>(P(lift_field<uint32_t>(P(r), 4)), 0xa4, P(r), &h34);
+        if (o1.ptr != 0) {
+            vcall<void>(P(o1.ptr), 0x78, &o1);
+        }
+        str_dtor(&s2);
+        if (h38 != 0) {
+            vcall<void>(P(h38), 0x78, &h34);
+        }
+
+        if (flagF) {
+            StdStr s3;
+            str_ctor(&s3, mem_00A8F2B4);
+            uint32_t h30 = 0;
+            ext_006720E0(&h30, &s3);
+            str_dtor(&s3);
+
+            StdStr s4;
+            str_ctor(&s4, 0x0093E0EC);
+            Out2 o2{0, 0};
+            const uint32_t r2 = vcall<uint32_t>(res, 0x14, &o2, &s4, fnptr, 0u);
+            uint32_t h2c = 0;
+            vcall<void>(P(lift_field<uint32_t>(P(r2), 4)), 0xa4, P(r2), &h2c);
+            if (o2.ptr != 0) {
+                vcall<void>(P(o2.ptr), 0x78, &o2);
+            }
+            str_dtor(&s4);
+            if (h30 != 0) {
+                vcall<void>(P(h30), 0x78, &h2c);
+            }
+
+            uint32_t h28 = 0;
+            ext_00672080(&h28, t);
+
+            StdStr s5;
+            str_ctor(&s5, 0x0093E0D8);
+            Out2 o3{0, 0};
+            const uint32_t r3 = vcall<uint32_t>(res, 0x14, &o3, &s5, fnptr, 0u);
+            uint32_t h24 = 0;
+            vcall<void>(P(lift_field<uint32_t>(P(r3), 4)), 0xa4, P(r3), &h24);
+            if (o3.ptr != 0) {
+                vcall<void>(P(o3.ptr), 0x78, &o3);
+            }
+            str_dtor(&s5);
+            if (h28 != 0) {
+                vcall<void>(P(h28), 0x78, &h24);
+            }
+
+            uint32_t h20 = 0;
+            ext_006720C0(&h20, 100);
+
+            StdStr s6;
+            str_ctor(&s6, 0x0093E0C4);
+            Out2 o4{0, 0};
+            const uint32_t r4 = vcall<uint32_t>(res, 0x14, &o4, &s6, fnptr, 0u);
+            uint32_t h1c = 0;
+            vcall<void>(P(lift_field<uint32_t>(P(r4), 4)), 0xa4, P(r4), &h1c);
+            if (o4.ptr != 0) {
+                vcall<void>(P(o4.ptr), 0x78, &o4);
+            }
+            str_dtor(&s6);
+            if (h20 != 0) {
+                vcall<void>(P(h20), 0x78, &h1c);
+            }
+        }
+
+        if (!(it < lift_field<uint32_t>(self, 8))) {
+            invalid_param();
+        }
+        it += 0x68;
+    }
+
+    lift_field<float>(self, 0x70) = lift_field<float>(self, 0x74) + lift_field<float>(self, 0x70);
+}
+} // namespace lift_0048A360
