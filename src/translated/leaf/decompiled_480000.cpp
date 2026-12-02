@@ -10316,3 +10316,56 @@ void fn_004830A0(void* self) {
     }
 }
 } // namespace lift_004830A0
+
+// [0x00481A60]
+namespace lift_00481A60 {
+// @name insertionSortByField98And9C
+// @summary Insertion-sorts a range of object pointers using std::rotate by ascending field_0x98, then descending field_0x9c.
+// @field Item +0x98 int32_t field_0x98
+// @field Item +0x9C int32_t field_0x9c
+
+extern void __cdecl ext_00609850(void** first, void** middle, void** last, int32_t a4, int32_t a5);
+
+static bool compareItems(const void* a, const void* b) {
+    int32_t a98 = lift_field<int32_t>(a, 0x98);
+    int32_t b98 = lift_field<int32_t>(b, 0x98);
+    if (a98 != b98) {
+        return a98 < b98;
+    }
+    return lift_field<int32_t>(a, 0x9C) > lift_field<int32_t>(b, 0x9C);
+}
+
+void __cdecl fn_00481A60(void** begin, void** end) {
+    if (begin == end) {
+        return;
+    }
+    void** esi = begin + 1;
+    if (esi == end) {
+        return;
+    }
+    void** next = esi + 1;
+    do {
+        if (compareItems(*esi, *begin)) {
+            if (begin != esi && esi != next) {
+                ext_00609850(begin, esi, next, 0, 0);
+            }
+        } else {
+            void** pos = esi;
+            void** it = esi;
+            while (true) {
+                void* prev = *(it - 1);
+                --it;
+                if (!compareItems(*esi, prev)) {
+                    break;
+                }
+                pos = it;
+            }
+            if (pos != esi && esi != next) {
+                ext_00609850(pos, esi, next, 0, 0);
+            }
+        }
+        ++esi;
+        ++next;
+    } while (esi != end);
+}
+} // namespace lift_00481A60

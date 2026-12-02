@@ -20,5 +20,7 @@ struct Item_Fields {
     // +0x84  int32_t                  field_0x84  (evidence: 0x007F0C00)
     // +0x8C  void* field_0x8c (result of ext_005011B0)  (evidence: 0x0051E800)
     // +0x8F  uint8_t                  field_0x8f  (evidence: 0x00443AE0)
+    // +0x98  int32_t                  field_0x98  (evidence: 0x00481A60)
+    // +0x9C  int32_t                  field_0x9c  (evidence: 0x00481A60)
 };
 } // namespace lifted_layout
