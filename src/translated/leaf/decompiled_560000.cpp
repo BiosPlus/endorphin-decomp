@@ -9648,3 +9648,105 @@ void* __thiscall fn_00566790(void* self, void* node, void* parentModel, void* ar
     return result;
 }
 } // namespace lift_00566790
+
+// [0x00561350]
+namespace lift_00561350 {
+// @name Unknown::exportHierarchyKeyframes_00561350
+// @class Unknown
+// @summary Recursively exports transform keyframes for an object and its matching child hierarchy.
+// @field Unknown +0x1ba uint8_t field_0x1ba
+// @field Node +0x18c void* field_0x18c
+// @field Node +0x1d0 void* childrenVec_0x1d0
+// @field Node +0x1d4 void** childrenBegin_0x1d4
+// @field Node +0x1d8 void** childrenEnd_0x1d8
+
+
+extern uint8_t __stdcall ext_00553960(void* obj);
+extern bool __thiscall ext_00560B10(void* self, void* arg1, void* arg2);
+extern void* __thiscall ext_006C2990(void* self, const char* name, uint32_t recursive, uint32_t useAltName);
+extern void** __thiscall ext_00492A50(void* self);
+
+extern void (*mem_00925134)();
+extern void* (__thiscall *mem_00924FE0)(void* self, const void* other);
+extern void* (__thiscall *mem_00924FD8)(void* self, const void* other);
+extern const char* (__thiscall *mem_00924FF0)(const void* self);
+extern void (__thiscall *mem_00924FF4)(void* self);
+
+struct VecIter_00561350 {
+    void* vec;
+    void** ptr;
+};
+
+extern bool __thiscall fn_00561350(void* self, void* arg1, void* arg2, uint8_t arg3) {
+    if (ext_00553960(arg1) != 0) {
+        return false;
+    }
+
+    if (arg2 == nullptr || arg1 == nullptr) {
+        return true;
+    }
+
+    ext_00560B10(self, arg1, arg2);
+
+    uint8_t* vec_base = static_cast<uint8_t*>(arg1) + 0x1d0;
+    void** it = *reinterpret_cast<void***>(vec_base + 0x4);
+    void** end = *reinterpret_cast<void***>(vec_base + 0x8);
+    if (it > end) {
+        mem_00925134();
+    }
+
+    VecIter_00561350 iter;
+    iter.vec = vec_base;
+    iter.ptr = it;
+
+    while (true) {
+        end = *reinterpret_cast<void***>(vec_base + 0x8);
+        if (*reinterpret_cast<void***>(vec_base + 0x4) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<void***>(vec_base + 0x8)) {
+            mem_00925134();
+        }
+
+        void* child = *it;
+        if (child != nullptr && ext_00553960(child) == 0) {
+            if (it >= *reinterpret_cast<void***>(vec_base + 0x8)) {
+                mem_00925134();
+            }
+            void* cur_child = *it;
+            using GetNameFn = const void* (__thiscall*)(void*);
+            GetNameFn get_name = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(cur_child))[0x24 / 4]);
+
+            alignas(4) uint8_t search_name[28];
+            mem_00924FE0(search_name, get_name(cur_child));
+
+            if (lift_field<uint8_t>(self, 0x1ba) != 0 && arg3 != 0) {
+                void* obj18c = lift_field<void*>(arg1, 0x18c);
+                void* sub_obj = static_cast<uint8_t*>(obj18c) + 0x4;
+                GetNameFn get_suffix = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(sub_obj))[0x24 / 4]);
+                mem_00924FD8(search_name, get_suffix(sub_obj));
+            }
+
+            const char* name_cstr = mem_00924FF0(search_name);
+            void* found = ext_006C2990(arg2, name_cstr, 1, 0);
+            if (found != nullptr) {
+                void** elem_ptr = ext_00492A50(&iter);
+                fn_00561350(self, *elem_ptr, found, arg3);
+            }
+
+            mem_00924FF4(search_name);
+        }
+
+        if (it >= *reinterpret_cast<void***>(vec_base + 0x8)) {
+            mem_00925134();
+        }
+        ++it;
+        iter.ptr = it;
+    }
+
+    return true;
+}
+} // namespace lift_00561350
