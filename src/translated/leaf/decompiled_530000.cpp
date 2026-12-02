@@ -7250,3 +7250,24 @@ void __thiscall fn_00537ED0(void* self, float radius, float height, float startA
     }
 }
 } // namespace lift_00537ED0
+
+// [0x00534380] sub_00534380 (32 bytes)
+namespace lift_00534380 {
+// Known callee 0x0054D2A0: Unknown::initViewportOnce_0054D2A0 (One-time guarded init that builds two std::string args, calls forwardTo on the static object, fires virtual slot 8 with the result, relayouts the view at +0xd0, and optionally sets +0x3a from a display-device check; on exception shows a MessageBox and reinitializes view defaults.)
+extern void ext_0054D2A0(void* self);
+
+// @name Unknown::linkSubobjectsAndTailInit_00534380
+// @class Unknown
+// @summary Caches a self-relative pointer at +0x9c and a copy of +0x38 into +0x40c/+0x410, then tail-calls the init routine on the sub-object at +0x33c.
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0x40c uint32_t field_0x40c
+// @field Unknown +0x410 uint32_t field_0x410
+void fn_00534380(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    const uint32_t v = *reinterpret_cast<uint32_t*>(base + 0x38);
+    *reinterpret_cast<uint32_t*>(base + 0x40c) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x9c));
+    *reinterpret_cast<uint32_t*>(base + 0x410) = v;
+    ext_0054D2A0(base + 0x33c);
+}
+} // namespace lift_00534380
