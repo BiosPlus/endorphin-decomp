@@ -1,0 +1,318 @@
+{
+  "generated_from": "src/translated/ + include/translated/symbols_fwd.h",
+  "subsystems": {
+    "ASFData": {
+      "tu_count": 2,
+      "fn_count": 1,
+      "tier": "tier1_pure",
+      "depends_on": [],
+      "external_ext_calls": 0,
+      "mem_global_refs": 0
+    },
+    "AdvXMLParser": {
+      "tu_count": 12,
+      "fn_count": 34,
+      "tier": "tier1_pure",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 6,
+      "mem_global_refs": 12
+    },
+    "Chromosome": {
+      "tu_count": 2,
+      "fn_count": 3,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 0,
+      "mem_global_refs": 13
+    },
+    "Commands": {
+      "tu_count": 23,
+      "fn_count": 70,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 10,
+      "mem_global_refs": 22
+    },
+    "ExprParser": {
+      "tu_count": 66,
+      "fn_count": 215,
+      "tier": "tier1_pure",
+      "depends_on": [
+        "leaf",
+        "templates",
+        "thunks"
+      ],
+      "external_ext_calls": 39,
+      "mem_global_refs": 67
+    },
+    "Geometry": {
+      "tu_count": 10,
+      "fn_count": 45,
+      "tier": "tier1_pure",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 3,
+      "mem_global_refs": 30
+    },
+    "Interpolator": {
+      "tu_count": 2,
+      "fn_count": 5,
+      "tier": "tier1_pure",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 0,
+      "mem_global_refs": 2
+    },
+    "MdtArthur": {
+      "tu_count": 2,
+      "fn_count": 4,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "leaf"
+      ],
+      "external_ext_calls": 3,
+      "mem_global_refs": 0
+    },
+    "MultiTrackView": {
+      "tu_count": 19,
+      "fn_count": 88,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 45,
+      "mem_global_refs": 56
+    },
+    "NMCamera": {
+      "tu_count": 3,
+      "fn_count": 20,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "classes",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 11,
+      "mem_global_refs": 17
+    },
+    "NMData": {
+      "tu_count": 78,
+      "fn_count": 726,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "classes",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 171,
+      "mem_global_refs": 549
+    },
+    "Primitives": {
+      "tu_count": 24,
+      "fn_count": 81,
+      "tier": "tier1_pure",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 22,
+      "mem_global_refs": 79
+    },
+    "Properties": {
+      "tu_count": 15,
+      "fn_count": 56,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "classes",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 40,
+      "mem_global_refs": 24
+    },
+    "RuntimeEngine": {
+      "tu_count": 3,
+      "fn_count": 7,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 0,
+      "mem_global_refs": 0
+    },
+    "Sensors": {
+      "tu_count": 14,
+      "fn_count": 19,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 4,
+      "mem_global_refs": 6
+    },
+    "SeverEventTypes": {
+      "tu_count": 7,
+      "fn_count": 7,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 0,
+      "mem_global_refs": 1
+    },
+    "SpinButtonStates": {
+      "tu_count": 4,
+      "fn_count": 9,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 1,
+      "mem_global_refs": 5
+    },
+    "StateMachine": {
+      "tu_count": 2,
+      "fn_count": 5,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "classes",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 0,
+      "mem_global_refs": 0
+    },
+    "ToolGraphics": {
+      "tu_count": 5,
+      "fn_count": 8,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 3,
+      "mem_global_refs": 29
+    },
+    "TriggeredEventMarkers": {
+      "tu_count": 3,
+      "fn_count": 4,
+      "tier": "tier2_engine",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 2,
+      "mem_global_refs": 4
+    },
+    "UtilityGraphics": {
+      "tu_count": 14,
+      "fn_count": 16,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 5,
+      "mem_global_refs": 47
+    },
+    "VMCSModes": {
+      "tu_count": 4,
+      "fn_count": 130,
+      "tier": "tier3_ui_os",
+      "depends_on": [
+        "classes",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 34,
+      "mem_global_refs": 39
+    },
+    "classes": {
+      "tu_count": 218,
+      "fn_count": 1230,
+      "tier": "shared_pool",
+      "depends_on": [
+        "AdvXMLParser",
+        "NMData",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 303,
+      "mem_global_refs": 910
+    },
+    "clones": {
+      "tu_count": 25,
+      "fn_count": 396,
+      "tier": "shared_pool",
+      "depends_on": [
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 71,
+      "mem_global_refs": 1006
+    },
+    "leaf": {
+      "tu_count": 138,
+      "fn_count": 12711,
+      "tier": "shared_pool",
+      "depends_on": [
+        "AdvXMLParser",
+        "ExprParser",
+        "MultiTrackView",
+        "NMCamera",
+        "NMData",
+        "Primitives",
+        "classes",
+        "clones",
+        "templates",
+        "thunks"
+      ],
+      "external_ext_calls": 2360,
+      "mem_global_refs": 8835
+    },
+    "templates": {
+      "tu_count": 34,
+      "fn_count": 5271,
+      "tier": "shared_pool",
+      "depends_on": [
+        "NMData",
+        "classes",
+        "leaf",
+        "thunks"
+      ],
+      "external_ext_calls": 274,
+      "mem_global_refs": 979
+    },
+    "thunks": {
+      "tu_count": 1,
+      "fn_count": 1088,
+      "tier": "shared_pool",
+      "depends_on": [
+        "NMData",
+        "classes",
+        "leaf",
+        "templates"
+      ],
+      "external_ext_calls": 20,
+      "mem_global_refs": 849
+    }
+  }
+}
