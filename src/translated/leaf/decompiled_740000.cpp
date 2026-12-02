@@ -3660,3 +3660,310 @@ uint8_t fn_0074AD50(void* self) {
     return 1;
 }
 } // namespace lift_0074AD50
+
+// [0x0074E110]
+namespace lift_0074E110 {
+// Callees (signatures per the callee table; thiscall/fastcall reduced to plain C++ params).
+extern bool ext_0074EA30(void* self, void* smoothingGroups);
+extern void* ext_006D36F0(void* self);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void* ext_0074AE00(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void* ext_00784750(void* self, int32_t idx, uint32_t* outKey);
+extern void* ext_0074B010(void* self, void* out, uint32_t index);
+extern void* ext_0074AE20(void* self, const void* src);
+extern void ext_006D80A0(void* self);
+extern void* ext_0074F7F0(void* const* base_holder, const int32_t* count_ptr, const void* key);
+extern void* ext_006D2AA0(void* self, void* obj, uint32_t index);
+extern int32_t ext_006D2BD0(void* self, const void* args);
+extern int32_t ext_0074F710(void** buf, int32_t* capacity, int32_t* count, const void* rec);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* ext_0074F820(void* self, void* obj, uint32_t index);
+extern int32_t ext_006D89D0(void* self, int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4);
+extern void ext_006D7970(void* self, uint32_t n);
+extern void ext_006D7990(void* self, int32_t arg);
+extern void ext_006D8580(void* self, int32_t mode);
+extern void* ext_006FDF70(void* self, int32_t arg);
+extern void* ext_006FDE80(void* self);
+extern void ext_006D8830(void* self, int32_t mode);
+extern void* ext_006FC930(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_0078D720(void* self, int32_t arg1);
+extern void ext_006FC9D0(void* self, void* value);
+extern void ext_006D2250(void* self);
+extern void ext_006D2300(void* self, uint32_t n);
+extern void* ext_006FCFA0(void* self, uint32_t index);
+extern void* ext_0077FAC0(void* self, void* arg1);
+extern void ext_006D8730(void* self, int32_t mode);
+extern void* ext_006D3900(void* self, int32_t arg);
+extern void ext_00702AF0(void* self, double value);
+extern int32_t ext_006FD740(void* self, void* key, int32_t limit);
+extern void* ext_006DEEC0(void* self);
+extern void ext_007873F0(void* self, void* arg);
+extern void* ext_006FDF90(void* self, uint32_t ordinal, uint32_t index);
+extern void* ext_006B99C0(void* self);
+extern void* ext_006D2A90(void* self, uint32_t arg);
+extern void* ext_006D2390(void* self, void* arg1);
+extern int32_t ext_006BADB0(void* self, int32_t arg);
+extern int32_t ext_006FDC30(void* self, int32_t key);
+extern int32_t ext_006FDB00(void* self, int32_t key, int32_t n);
+extern int32_t ext_006FD870(void* self, int32_t key);
+extern void ext_006D7ED0(void* self, int32_t a1, int32_t a2, int32_t a3);
+extern void ext_006D80B0(void* self, int32_t a1, int32_t a2);
+extern void ext_006D2160(void* self);
+extern uint32_t mem_009251D8;
+
+// @name Unknown::rebuildEntryGroups_0074E110
+// @class Unknown
+// @summary Validates the EntryTable argument, then rebuilds per-entry sorted record groups, the owner's child containers, and the mode-dependent entries under the owner object, returning the owner or null.
+// @field Unknown +0x04 void* owner
+// @field Unknown +0x11d uint8_t field_0x11d
+// @field Unknown +0x174 uint8_t field_0x174
+// @field Unknown +0x18c uint8_t field_0x18c
+// @field Unknown +0x1a4 uint8_t field_0x1a4
+// @field EntryTable +0x04 int32_t count
+// @field EntryTable +0x14 uint8_t field_0x14
+// @field EntryTable +0x16 uint8_t field_0x16
+// @field EntryTable +0x17 uint8_t field_0x17
+void* fn_0074E110(void* self, void* arg) {
+    // Helpers: base + byte offset, and a 32-bit guest pointer view of a stored slot.
+    auto at = [](void* base, ptrdiff_t off) -> void* {
+        return static_cast<uint8_t*>(base) + off;
+    };
+    auto free_fn = [](void* p) {
+        using free_t = void(__cdecl*)(void*);
+        reinterpret_cast<free_t>(static_cast<uintptr_t>(mem_009251D8))(p);
+    };
+
+    void* const S = self;
+    void* const P = arg;
+
+    if (lift_field<uint8_t>(P, 0x14) == 0) {
+        if (!ext_0074EA30(S, P)) {
+            return nullptr;
+        }
+    }
+    void* obj = ext_006D36F0(lift_field<void*>(S, 0x04));
+    if (!obj) {
+        return nullptr;
+    }
+
+    // Stack-resident helper objects of the original (16/32-byte DynamicArray-style records).
+    alignas(8) uint8_t A[0x20] = {};
+    alignas(8) uint8_t B[0x20] = {};
+    alignas(8) uint8_t D[0x20] = {};
+    alignas(8) uint8_t E[0x20] = {};
+    alignas(8) uint8_t G[0x20] = {};
+    alignas(8) uint8_t H[0x20] = {};
+    alignas(8) uint8_t Irec[0x10] = {};
+
+    ext_006D2130(A, 0x10, 0x10);
+    lift_field<void*>(A, 0x14) = at(A, 0x10);
+    ext_006D2130(B, 0x10, 0x04);
+    lift_field<void*>(B, 0x14) = at(B, 0x10);
+    ext_006D2130(D, 0x10, 0x04);
+    lift_field<void*>(D, 0x14) = at(D, 0x10);
+    ext_006D2130(E, 0x10, 0x20);
+    lift_field<void*>(E, 0x14) = at(E, 0x10);
+    ext_006D2130(G, 0x10, 0x20);
+    lift_field<void*>(G, 0x14) = at(G, 0x10);
+    ext_006D2130(H, 0x10, 0x10);
+    lift_field<void*>(H, 0x14) = at(H, 0x10);
+    ext_0074AE00(Irec, 0, 0, 0);
+
+    const int32_t n = lift_field<int32_t>(P, 0x04);
+    void* base20 = nullptr;   // sorted record array base (bsearch/append)
+    int32_t cap20 = 0;        // its capacity
+    int32_t cnt20 = 0;        // its count
+
+    // Inserts into D via the forwarded 16-byte record at S+0x18c.
+    auto forwardAndInsertD = [&](int32_t idx) {
+        uint32_t X[4] = {};
+        ext_0074F820(at(S, 0x18c), X, static_cast<uint32_t>(idx));
+        const int32_t r = ext_006D89D0(H, static_cast<int32_t>(X[0]), static_cast<int32_t>(X[1]),
+                                       static_cast<int32_t>(X[2]), static_cast<int32_t>(X[3]));
+        ext_006D2170(D, lift_field<int32_t>(D, 0), &r);
+    };
+
+    // Pass 1: walk entries, then sub-entries, then records.
+    for (int32_t i = 0; i < n; ++i) {
+        void* Ent = ext_00784750(P, i, nullptr);
+        const int32_t cnt2 = lift_field<int32_t>(Ent, 0);
+        for (int32_t j = 0; j < cnt2; ++j) {
+            void* It = lift_field<void**>(Ent, 0x10)[j];
+            const int32_t cnt3 = lift_field<int32_t>(It, 0x04);
+            for (int32_t k = 0; k < cnt3; ++k) {
+                uint8_t J[0x10] = {};
+                ext_0074B010(It, J, static_cast<uint32_t>(k));
+                ext_0074AE20(Irec, J);
+                ext_006D80A0(J);
+
+                void* found = ext_0074F7F0(&base20, &cnt20, Irec);
+                if (found) {
+                    int32_t tmp = lift_field<int32_t>(found, 0x0c);
+                    ext_006D2170(B, lift_field<int32_t>(B, 0), &tmp);
+                    const int32_t idxI4 = lift_field<int32_t>(Irec, 4);
+                    if (idxI4 >= 0) {
+                        if (idxI4 == lift_field<int32_t>(found, 4)) {
+                            int32_t tmp2 = lift_field<int32_t>(found, 0x0c);
+                            ext_006D2170(D, lift_field<int32_t>(D, 0), &tmp2);
+                        } else {
+                            forwardAndInsertD(idxI4);
+                        }
+                    }
+                } else {
+                    uint32_t X1[8] = {};
+                    ext_006D2AA0(at(S, 0x174), X1, lift_field<uint32_t>(Irec, 0));
+                    ext_006D2BD0(E, X1);
+                    uint32_t X6[8] = {};
+                    ext_006D2AA0(at(S, 0x1a4), X6, lift_field<uint32_t>(Irec, 8));
+                    ext_006D2BD0(G, X6);
+
+                    int32_t idx = ext_0074F710(&base20, &cap20, &cnt20, Irec);
+                    ext_006D2170(B, lift_field<int32_t>(B, 0), &idx);
+
+                    const int32_t idxI4 = lift_field<int32_t>(Irec, 4);
+                    if (idxI4 >= 0) {
+                        forwardAndInsertD(idxI4);
+                    }
+                }
+            }
+        }
+    }
+
+    if (base20) {
+        free_fn(base20);
+    }
+    base20 = nullptr;
+
+    ext_006D7970(obj, static_cast<uint32_t>(lift_field<int32_t>(E, 0)));
+    ext_006D7990(obj, 0);
+    ext_006D8580(obj, lift_field<uint8_t>(S, 0x11d) ? 3 : 4);
+
+    void* entry = ext_006FDF70(obj, 0);
+    if (!entry) {
+        void* fresh = ext_006FDE80(obj);
+        entry = ext_006FDF70(obj, static_cast<int32_t>(reinterpret_cast<uintptr_t>(fresh)));
+    }
+
+    // H holds the per-mode values to publish into the entry's child array.
+    if (lift_field<int32_t>(H, 0) > 0) {
+        ext_006D8830(obj, 2);
+        void* child = ext_006FC930(entry);
+        if (!child) {
+            child = ext_006A5C62(0x38);
+            if (child) {
+                lift_field<int32_t>(child, 0) = 0;
+                lift_field<int32_t>(child, 4) = 0;
+                void* arrInit = at(child, 8);
+                ext_006D2130(arrInit, 0x10, 0x10);
+                lift_field<void*>(arrInit, 0x14) = at(arrInit, 0x10);
+                ext_0078D720(at(child, 0x20), 0x10);
+            }
+            ext_006FC9D0(entry, child);
+        }
+        void* arr = at(child, 8);
+        ext_006D2250(arr);
+        ext_006D2300(arr, static_cast<uint32_t>(lift_field<int32_t>(H, 0)));
+        ext_006D2250(arr);
+        lift_field<uint32_t>(arr, 8) = lift_field<uint32_t>(H, 8);
+
+        const int32_t hc = lift_field<int32_t>(H, 0);
+        for (int32_t q = 0; q < hc; ++q) {
+            void* el = ext_006FCFA0(H, static_cast<uint32_t>(q));
+            uint32_t X2[4] = {};
+            ext_0077FAC0(X2, el);
+            ext_006D89D0(arr, static_cast<int32_t>(X2[0]), static_cast<int32_t>(X2[1]),
+                         static_cast<int32_t>(X2[2]), static_cast<int32_t>(X2[3]));
+        }
+    }
+
+    if (lift_field<uint8_t>(P, 0x17)) {
+        ext_006D8730(obj, 3);
+        if (lift_field<uint8_t>(P, 0x16) == 0) {
+            void* owner = lift_field<void*>(S, 0x04);
+            void* tex = ext_006D3900(owner, static_cast<int32_t>(0x00AAE7E8));
+            ext_00702AF0(tex, 0.0);
+            ext_006FD740(obj, tex, 0);
+        }
+    }
+
+    // E: copy each 32-byte element into the owner's table.
+    {
+        int32_t ec = lift_field<int32_t>(E, 0);
+        uint32_t off = 0;
+        while (ec > 0) {
+            void* elemE = at(lift_field<void*>(E, 0x10), off);
+            void* base = ext_006DEEC0(obj);
+            ext_007873F0(at(base, off), elemE);
+            off += 0x20;
+            --ec;
+        }
+    }
+
+    {
+        void* ent2 = ext_006FDF90(obj, 0, 1);
+        void* arr2 = at(ext_006B99C0(ent2), 8);
+        ext_006D2250(arr2);
+        lift_field<uint32_t>(arr2, 8) = lift_field<uint32_t>(G, 8);
+
+        const int32_t gc = lift_field<int32_t>(G, 0);
+        for (int32_t q = 0; q < gc; ++q) {
+            void* el = ext_006D2A90(G, static_cast<uint32_t>(q));
+            uint32_t X3[8] = {};
+            ext_006D2390(X3, el);
+            ext_006D2BD0(arr2, X3);
+        }
+    }
+
+    // Pass 2: propagate records into B/D and the owner.
+    uint32_t bidx = 0;
+    for (int32_t i = 0; i < n; ++i) {
+        void* Ent = ext_00784750(P, i, nullptr);
+        const int32_t cnt2 = lift_field<int32_t>(Ent, 0);
+        for (int32_t j = 0; j < cnt2; ++j) {
+            void* It2 = lift_field<void**>(Ent, 0x10)[j];
+            const int32_t cnt3 = lift_field<int32_t>(It2, 0x04);
+
+            int32_t ebpx = 0;
+            int32_t edix = 0;
+            if (lift_field<uint8_t>(S, 0x11d) != 0) {
+                int32_t r1 = ext_006BADB0(lift_field<void*>(It2, 0x08), 0);
+                ebpx = ext_006FDC30(obj, r1);
+                if (ebpx < 0) {
+                    ebpx = ext_006FDB00(obj, lift_field<int32_t>(It2, 0x08), 0);
+                }
+                void* c = lift_field<void*>(It2, 0x0c);
+                if (c) {
+                    int32_t r2 = ext_006BADB0(c, 0);
+                    edix = ext_006FD870(obj, r2);
+                    if (edix < 0) {
+                        edix = ext_006FD740(obj, lift_field<void*>(It2, 0x0c), 0);
+                    }
+                }
+            }
+            ext_006D7ED0(obj, ebpx, edix, -1);
+
+            for (int32_t t = 0; t < cnt3; ++t) {
+                const int32_t a1 = static_cast<int32_t*>(lift_field<void*>(B, 0x10))[bidx];
+                if (lift_field<int32_t>(D, 0) > 0) {
+                    const int32_t a2 = static_cast<int32_t*>(lift_field<void*>(D, 0x10))[bidx];
+                    ext_006D80B0(obj, a1, a2);
+                } else {
+                    ext_006D80B0(obj, a1, -1);
+                }
+                ++bidx;
+            }
+            ext_006D80A0(obj);
+        }
+    }
+
+    ext_006D80A0(Irec);
+    ext_006D2160(H);
+    ext_006D2160(G);
+    ext_006D2160(E);
+    ext_006D2160(D);
+    ext_006D2160(B);
+    ext_006D2160(A);
+    return obj;
+}
+} // namespace lift_0074E110
