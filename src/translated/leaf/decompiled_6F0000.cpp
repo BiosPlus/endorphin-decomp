@@ -8656,3 +8656,37 @@ extern void __fastcall fn_006F6980(void* self, int32_t value) {
     ext_0077FF90(reinterpret_cast<void*>(static_cast<intptr_t>(target)), 0, d);
 }
 } // namespace lift_006F6950
+
+// [0x006F53E0]
+namespace lift_006F53E0 {
+// @name Unknown::setFlagAndParam2
+// @class Unknown
+// @summary Stores a boolean flag at +0x408 and updates parameter table entry 2 via +0x6958.
+// @field Unknown +0x408 uint8_t field_0x408
+// @field Unknown +0x6958 void* field_0x6958
+
+
+extern int32_t __fastcall ext_006F76F0(void* self);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern void __thiscall ext_0077FF90(void* self, int32_t index, double value);
+extern const char* __cdecl ext_00782B80(uint32_t mode);
+
+extern void __thiscall fn_006F53E0(void* self, uint8_t value) {
+    uint32_t flag = (value != 0) ? 1u : 0u;
+    lift_field<uint8_t>(self, 0x408) = value;
+    void* obj = lift_field<void*>(self, 0x6958);
+    void* table = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006F76F0(obj))));
+    ext_0077FEF0(table, 2, flag);
+}
+
+static void __thiscall fn_006F56E0(void* self, int32_t value) {
+    lift_field<int32_t>(self, 0x1A88) = value;
+    void* obj = lift_field<void*>(self, 0x6958);
+    void* table = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006F76F0(obj))));
+    ext_0077FF90(table, 0x42, static_cast<double>(value));
+}
+
+static const char* __stdcall fn_006F5710(uint32_t mode) {
+    return ext_00782B80(mode);
+}
+} // namespace lift_006F53E0
