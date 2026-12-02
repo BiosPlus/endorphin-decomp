@@ -8,152 +8,68 @@
 #include <cstdlib>
 #include <string>
 
-// --- External data globals (mem_XXXXXXXX) ---
-alignas(16) uint8_t mem_00924FDC[64] = {};
-alignas(16) uint8_t mem_00924FF4[64] = {};
-alignas(16) uint8_t mem_00925134[64] = {};
-double mem_009576E8 = 3.14159265358979323846; // pi
-alignas(16) uint8_t mem_0095F7D8[64] = {};
-extern "C" { double mem_0095FFC0 = 4.188790321; } // (4/3) * pi
-alignas(16) uint8_t mem_00993828[64] = {};
-alignas(16) uint8_t mem_00A9ED4C[64] = {};
-alignas(16) uint8_t mem_00B43574[64] = {};
-alignas(16) uint8_t mem_00B43578[64] = {};
-alignas(16) uint8_t mem_00B4357C[64] = {};
-alignas(16) uint8_t mem_00B43580[64] = {};
-alignas(16) uint8_t mem_00B43584[64] = {};
-alignas(16) uint8_t mem_00B43588[64] = {};
-alignas(16) uint8_t mem_00B4358C[64] = {};
-alignas(16) uint8_t mem_00B43590[64] = {};
-alignas(16) uint8_t mem_00B43594[64] = {};
-alignas(16) uint8_t mem_00B43598[64] = {};
-alignas(16) uint8_t mem_00B4359C[64] = {};
-alignas(16) uint8_t mem_00B435A0[64] = {};
-alignas(16) uint8_t mem_00B435A4[64] = {};
-alignas(16) uint8_t mem_00B435A8[64] = {};
-alignas(16) uint8_t mem_00B435AC[64] = {};
-alignas(16) uint8_t mem_00B435B0[64] = {};
-alignas(16) uint8_t mem_00B435B4[64] = {};
-alignas(16) uint8_t mem_00B435B8[64] = {};
-alignas(16) uint8_t mem_00B435BC[64] = {};
-alignas(16) uint8_t mem_00B435C0[64] = {};
-alignas(16) uint8_t mem_00B59400[64] = {};
-
-namespace lift_0056E310 {
-alignas(16) uint8_t mem_00924FC0[64] = {};
-alignas(16) uint8_t mem_00924FC8[64] = {};
-alignas(16) uint8_t mem_00924FE8[64] = {};
-alignas(16) uint8_t mem_00924FF0[64] = {};
-alignas(16) uint8_t mem_00924FF4[64] = {};
-alignas(16) uint8_t mem_009250C4[64] = {};
-alignas(16) uint8_t mem_009250CC[64] = {};
-alignas(16) uint8_t mem_009250DC[64] = {};
-alignas(16) uint8_t mem_009250EC[64] = {};
-alignas(16) uint8_t mem_00925134[64] = {};
-} // namespace lift_0056E310
-namespace lift_0056FD30 {
-alignas(16) uint8_t mem_00B37F40[64] = {};
-} // namespace lift_0056FD30
-namespace lift_005B12B0 {
-alignas(16) uint8_t mem_00993828[64] = {};
-} // namespace lift_005B12B0
-namespace lift_005B1540 {
-alignas(16) uint8_t mem_00993828[64] = {};
-} // namespace lift_005B1540
-namespace lift_005B1700 {
-double mem_009576E8 = 3.14159265358979323846; // pi
-} // namespace lift_005B1700
-namespace lift_005B19F0 {
-alignas(16) uint8_t mem_009576E8[64] = {};
-} // namespace lift_005B19F0
-namespace lift_005B1A30 {
-alignas(16) uint8_t mem_009576E8[64] = {};
-alignas(16) uint8_t mem_0095FFC8[64] = {};
-} // namespace lift_005B1A30
-namespace lift_005B4BA0 {
-alignas(16) uint8_t mem_00925134[64] = {};
-alignas(16) uint8_t mem_00955090[64] = {};
-} // namespace lift_005B4BA0
-namespace lift_005B4CD0 {
-alignas(16) uint8_t mem_00925134[64] = {};
-alignas(16) uint8_t mem_00955090[64] = {};
-} // namespace lift_005B4CD0
-namespace lift_005B4E40 {
-alignas(16) uint8_t mem_00925134[64] = {};
-} // namespace lift_005B4E40
-namespace lift_0063E390 {
-alignas(16) uint8_t mem_0092506C[64] = {};
-} // namespace lift_0063E390
-namespace lift_0063E670 {
-alignas(16) uint8_t mem_00924FE0[64] = {};
-} // namespace lift_0063E670
-namespace lift_0063EAD0 {
-alignas(16) uint8_t mem_00924FF4[64] = {};
-} // namespace lift_0063EAD0
-namespace lift_0063EE20 {
-alignas(16) uint8_t mem_00924FD8[64] = {};
-alignas(16) uint8_t mem_00924FE8[64] = {};
-alignas(16) uint8_t mem_00924FF4[64] = {};
-alignas(16) uint8_t mem_00925134[64] = {};
-} // namespace lift_0063EE20
-namespace lift_0063EEF0 {
-alignas(16) uint8_t mem_00924FD8[64] = {};
-alignas(16) uint8_t mem_00924FE8[64] = {};
-alignas(16) uint8_t mem_00924FF4[64] = {};
-alignas(16) uint8_t mem_00925134[64] = {};
-} // namespace lift_0063EEF0
-namespace lift_0063F070 {
-alignas(16) uint8_t mem_00924FD8[64] = {};
-alignas(16) uint8_t mem_00924FE8[64] = {};
-alignas(16) uint8_t mem_00924FF4[64] = {};
-alignas(16) uint8_t mem_00925134[64] = {};
-} // namespace lift_0063F070
-namespace lift_006409B0 {
-alignas(16) uint8_t mem_00924EC0[64] = {};
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_0097CD10[64] = {};
-} // namespace lift_006409B0
-namespace lift_00640A10 {
-alignas(16) uint8_t mem_00924EC0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-} // namespace lift_00640A10
-namespace lift_00640D00 {
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-} // namespace lift_00640D00
-namespace lift_00640D60 {
-alignas(16) uint8_t mem_00924EC0[64] = {};
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-} // namespace lift_00640D60
-namespace lift_00640DE0 {
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-} // namespace lift_00640DE0
-namespace lift_00640F50 {
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-} // namespace lift_00640F50
-namespace lift_00640FA0 {
-alignas(16) uint8_t mem_00924EC0[64] = {};
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-alignas(16) uint8_t mem_00925134[64] = {};
-} // namespace lift_00640FA0
-namespace lift_006410D0 {
-alignas(16) uint8_t mem_00924ED0[64] = {};
-alignas(16) uint8_t mem_00924FD8[64] = {};
-} // namespace lift_006410D0
-namespace lift_00641DF0 {
-alignas(16) uint8_t mem_00924FDC[64] = {};
-alignas(16) uint8_t mem_00924FE8[64] = {};
-alignas(16) uint8_t mem_00924FF4[64] = {};
-} // namespace lift_00641DF0
-
-namespace lift_0065F5E0 {
-extern const std::string mem_00928B5D = "";
-void (*mem_00924FE4)(void* self, const std::string& rhs) = nullptr;
-} // namespace lift_0065F5E0
+// --- External data globals (mem_XXXXXXXX), matching include/translated/globals_fwd.h ---
+extern "C" {
+int32_t mem_00924E5C = 0;
+uint32_t mem_00924E90 = 0;
+uint32_t mem_00924E98 = 0;
+int32_t mem_00924EC0 = 0;
+uint32_t mem_00924ECC = 0;
+uint32_t mem_00924ED0 = 0;
+bool (*mem_00924FC0)(const std::string& lhs, const char* rhs) = nullptr;
+int32_t mem_00924FC8 = 0;
+uint32_t mem_00924FCC = 0;
+void* mem_00924FD0 = nullptr;
+int32_t mem_00924FD8 = 0;
+uintptr_t mem_00924FDC = 0;
+void* mem_00924FE0 = nullptr;
+uintptr_t mem_00924FE4 = 0;
+uint32_t mem_00924FE8 = 0;
+uintptr_t mem_00924FF0 = 0;
+uintptr_t mem_00924FF4 = 0;
+uint32_t mem_00925004 = 0;
+uint32_t mem_00925008 = 0;
+uint32_t mem_00925010 = 0;
+uint32_t mem_0092506C = 0;
+uint32_t mem_009250C4 = 0;
+uint32_t mem_009250C8 = 0;
+uint32_t mem_009250CC = 0;
+uint32_t mem_009250DC = 0;
+uint32_t mem_009250E0 = 0;
+uint32_t mem_009250EC = 0;
+void (*mem_00925134)(void) = nullptr;
+extern const char mem_00928B5D[] = "";
+extern const double mem_00955090 = 6.28318530717958647692; // 2*pi
+extern const double mem_009576E8 = 3.14159265358979323846; // pi
+int32_t mem_0095F7D8 = 0x7F7FFFFF;                         // FLT_MAX
+double mem_0095FFC0 = 4.188790321;                         // (4/3)*pi
+double mem_0095FFC8 = 1.333333373;                         // 4/3
+extern const char mem_0097CD10[] = "&#x";
+extern const double mem_00993828 = 0.5;
+uint32_t mem_00A9ED4C = 0;
+uint32_t mem_00B37F40 = 0;
+uint32_t mem_00B43574 = 0;
+uint32_t mem_00B43578 = 0;
+uint32_t mem_00B4357C = 0;
+uint32_t mem_00B43580 = 0;
+uint32_t mem_00B43584 = 0;
+uint32_t mem_00B43588 = 0;
+uint32_t mem_00B4358C = 0;
+uint32_t mem_00B43590 = 0;
+uint32_t mem_00B43594 = 0;
+uint32_t mem_00B43598 = 0;
+uint32_t mem_00B4359C = 0;
+uint32_t mem_00B435A0 = 0;
+uint32_t mem_00B435A4 = 0;
+uint32_t mem_00B435A8 = 0;
+uint32_t mem_00B435AC = 0;
+uint32_t mem_00B435B0 = 0;
+uint32_t mem_00B435B4 = 0;
+uint32_t mem_00B435B8 = 0;
+uint32_t mem_00B435BC = 0;
+uint32_t mem_00B435C0 = 0;
+int32_t mem_00B59400 = 0;
+} // extern "C"
 
 // --- External / out-of-subsystem function stubs (ext_XXXXXXXX) ---
 void ext_00401D20(void* p0) { (void)p0; }

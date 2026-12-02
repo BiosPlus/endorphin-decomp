@@ -13,7 +13,7 @@ DWORD fn_0053B790(const void* self) {
     return value + 8;
 }
 extern "C" UINT __stdcall glGenLists(UINT range);
-extern "C" int mem_00AEE8A8;
+extern "C" void* mem_00AEE8A8;
 // Virtual-call target: (this, arg1, arg2, arg3), callee cleans its own stack args.
 using Animation_VirtualSlot12Fn = void (*)(void* self, uint32_t a, uint32_t b, uint32_t c);
 
@@ -264,7 +264,7 @@ void fn_0052EF80(void* self, uint32_t arg) {
     char* vtable = *reinterpret_cast<char**>(self);
     // Slot at byte offset 0x30 inside the vtable (index 12).
     auto fn = *reinterpret_cast<Animation_VirtualSlot12Fn*>(vtable + 0x30);
-    fn(self, 0x20u, arg, static_cast<uint32_t>(mem_00AEE8A8));
+    fn(self, 0x20u, arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AEE8A8)));
 }
 
 // [0x0053D260] Primitives::RadiusLimit::vfunc_0 (30 bytes)

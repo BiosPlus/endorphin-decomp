@@ -7,7 +7,7 @@
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372).
 // IAT slots: USER32!GetCursorPos, USER32!SetCapture.
 extern "C" int mem_00925718;
-extern "C" int mem_009256D8;
+extern "C" void* mem_009256D8;
 
 // [0x004436D0] MultiTrackView::MultiTrackViewStates::ResizeLeftState::vfunc_1 (44 bytes)
 // @name MultiTrackView::MultiTrackViewStates::ResizeLeftState::vfunc_1
@@ -31,8 +31,7 @@ void fn_004436D0(void* self) {
     // Owner is the window handle holder: SetCapture(owner->hwnd at +0x20).
     auto* owner_bytes = static_cast<uint8_t*>(lift_field<void*>(base, lifted_layout::MultiTrackView_MultiTrackViewStates_ResizeLeftState_Fields::kOffset_owner));
     void* hwnd = *reinterpret_cast<void**>(owner_bytes + 0x20);
-    auto set_capture = reinterpret_cast<void* (*)(void*)>(
-        static_cast<uintptr_t>(mem_009256D8));
+    auto set_capture = reinterpret_cast<void* (*)(void*)>(mem_009256D8);
     void* prev = set_capture(hwnd);
 
     ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<int>(reinterpret_cast<uintptr_t>(prev)))));

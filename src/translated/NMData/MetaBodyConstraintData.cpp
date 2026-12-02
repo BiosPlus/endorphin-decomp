@@ -25,8 +25,8 @@ extern "C" void __thiscall fn_004CA380(void* self, void* a) {
 
 
 
-extern "C" uint32_t mem_00A2E2F8;
-extern "C" uint32_t mem_00A32978;
+extern "C" int32_t mem_00A2E2F8;
+extern "C" int32_t mem_00A32978;
 
 extern "C" void __thiscall fn_004CCFB0(void* self, void* src) {
     void* casted = ext_006A6E9E(src, 0, &mem_00A2E2F8, &mem_00A32978, 0);

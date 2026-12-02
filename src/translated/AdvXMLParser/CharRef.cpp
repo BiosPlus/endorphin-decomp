@@ -23,7 +23,6 @@ uint32_t fn_0063E270(void* self, uint32_t arg) {
 // [0x0063E390] AdvXMLParser::CharRef::vfunc_1 (36 bytes)
 namespace lift_0063E390 {
 // MSVCP80 import slot [0x92506C]: std::basic_string<char>::basic_string(size_type count, char ch) (thiscall).
-extern void (__thiscall* mem_0092506C)(void* self, unsigned int count, char ch);
 
 // @name AdvXMLParser::CharRef::vfunc_1
 // @class AdvXMLParser::CharRef
@@ -31,19 +30,15 @@ extern void (__thiscall* mem_0092506C)(void* self, unsigned int count, char ch);
 // @field AdvXMLParser::CharRef +0x24 uint8_t field_0x24
 void* __thiscall fn_0063E390(void* self, void* out) {
     uint8_t ch = lift_field<uint8_t>(self, lifted_layout::AdvXMLParser_CharRef_Fields::kOffset_field_0x24);
-    mem_0092506C(out, 1u, static_cast<char>(ch));
+    reinterpret_cast<void (__thiscall*)(void* self, unsigned int count, char ch)>(static_cast<uintptr_t>(mem_0092506C))(
+        out, 1u, static_cast<char>(ch));
     return out;
 }
 } // namespace lift_0063E390
 
 // [0x006409B0] AdvXMLParser::CharRef::vfunc_5 (86 bytes)
 namespace lift_006409B0 {
-// MSVCP80 import slot [0x924ED0]: std::basic_string<char>::operator+=(const char*) (thiscall).
-extern void* (__thiscall* mem_00924ED0)(void* self, const char* s);
-// MSVCP80 import slot [0x924EC0]: std::basic_string<char>::operator+=(char) (thiscall).
-extern void* (__thiscall* mem_00924EC0)(void* self, char ch);
-// .rdata string literal at 0x97CD10 (appended first).
-extern const char mem_0097CD10[]; // "&#x"
+// MSVCP80 import slots [0x924ED0], [0x924EC0], and .rdata literal [0x97CD10] declared in globals_fwd.h.
 // Helper: converts a character code to text in buf (radix 10); returns a pointer to the result.
 
 // @name AdvXMLParser::CharRef::vfunc_5
@@ -51,19 +46,23 @@ extern const char mem_0097CD10[]; // "&#x"
 // @summary Builds a character reference string: appends a literal, the decimal form of the CharRef's stored char, then ';' into the caller's string at ctx+0x08; clears the flag at ctx+0x11.
 // @field AdvXMLParser::CharRef +0x24 uint8_t field_0x24
 void __thiscall fn_006409B0(void* self, void* ctx) {
+    using AppendCStrFn = void* (__thiscall*)(void* self, const char* s);
+    using AppendCharFn = void* (__thiscall*)(void* self, char ch);
+    auto append_cstr = reinterpret_cast<AppendCStrFn>(static_cast<uintptr_t>(mem_00924ED0));
+    auto append_char = reinterpret_cast<AppendCharFn>(static_cast<uintptr_t>(mem_00924EC0));
     char buf[12];
 
     // Target string object is pointed to by ctx+0x08.
     lift_field<uint8_t>(ctx, 0x11) = 0;
-    mem_00924ED0(lift_field<void*>(ctx, 0x08), mem_0097CD10);
+    append_cstr(lift_field<void*>(ctx, 0x08), mem_0097CD10);
 
     int ch = static_cast<int>(static_cast<int8_t>(lift_field<uint8_t>(self, lifted_layout::AdvXMLParser_CharRef_Fields::kOffset_field_0x24)));
     const char* text = ext_00640960(ch, buf, 10);
 
     lift_field<uint8_t>(ctx, 0x11) = 0;
-    mem_00924ED0(lift_field<void*>(ctx, 0x08), text);
+    append_cstr(lift_field<void*>(ctx, 0x08), text);
 
-    mem_00924EC0(lift_field<void*>(ctx, 0x08), ';');
+    append_char(lift_field<void*>(ctx, 0x08), ';');
 }
 } // namespace lift_006409B0
 

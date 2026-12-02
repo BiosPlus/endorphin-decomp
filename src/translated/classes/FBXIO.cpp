@@ -15,10 +15,10 @@ extern "C" const float mem_00993838; // 0.0f
 
 
 
-extern "C" void* mem_00924FE4;
-extern "C" void* mem_00924FF4;
+extern "C" uintptr_t mem_00924FE4;
+extern "C" uintptr_t mem_00924FF4;
 extern "C" void* mem_00924FE0;
-extern "C" void* mem_00924FF0;
+extern "C" uintptr_t mem_00924FF0;
 extern "C" void* mem_00924FD0;
 extern "C" uint32_t mem_00B37F40;
 

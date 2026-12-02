@@ -9,7 +9,7 @@
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull (If this->field_0x04 is non-null, tail-calls its vtable slot 12 (+0x30) with the same stack arguments; otherwise returns popping 0xC bytes.)
 
 // IAT slot for MSVCR80!_invalid_parameter_noinfo; only reached on failed bounds asserts, which are not modeled.
-extern int mem_00925134; // "P{b"
+extern "C" void (*mem_00925134)(void); // "P{b"
 
 // @name SeverEventTypes::Sever::vfunc_0
 // @class SeverEventTypes::Sever

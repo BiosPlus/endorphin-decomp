@@ -23,9 +23,9 @@ void* __thiscall fn_005EFF60(void* self, void* out) {
     new (out) std::string(mem_0096B92C);
     return out;
 }
-extern "C" int mem_00924FE4;
+extern "C" uintptr_t mem_00924FE4;
 
-extern "C" int mem_00924FE4;
+extern "C" uintptr_t mem_00924FE4;
 // @name NMData::FixedPathJointData::vfunc_0_off_154
 // @class NMData::FixedPathJointData
 // @summary If the flag at +0x140 is clear and the object at +0xE0 is set, query the primary base via vtable slot 5 with the stack argument, then forward that result to the object at +0xE0 via vtable slot 43 (+0xAC).

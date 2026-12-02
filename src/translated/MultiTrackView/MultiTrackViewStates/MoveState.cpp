@@ -16,14 +16,14 @@ extern "C" int __stdcall SetCursorPos(int32_t x, int32_t y);
 
 extern "C" {
     // USER32!ReleaseCapture, pointer stored at mem_009256E0.
-    extern int (*mem_009256E0)(void);
+    extern void* mem_009256E0;
 }
 
 void MultiTrackView_MoveState_vfunc_2(uint8_t* self)
 {
     void* inner = lift_field<void*>(self, lifted_layout::MultiTrackView_MultiTrackViewStates_MoveState_Fields::kOffset_view);
     ext_0043C900(inner, 0);
-    mem_009256E0();
+    reinterpret_cast<int (*)(void)>(mem_009256E0)();
     *(self + 0x30) = 0;
 }
 

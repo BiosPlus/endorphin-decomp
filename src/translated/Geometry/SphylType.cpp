@@ -40,10 +40,6 @@ namespace lift_005B1A30 {
 // @class Geometry::SphylType
 // @summary Computes the volume of a sphyl (capsule) from its radius and length.
 
-
-extern double mem_0095FFC8; // 1.333333373
-extern double mem_009576E8; // 3.141592741
-
 float __stdcall fn_005B1A30(void* arg0) {
     float r = static_cast<float>(static_cast<double>(ext_005B11E0(arg0, static_cast<int32_t>(0))));
     double h = static_cast<double>(ext_005B11E0(arg0, static_cast<int32_t>(1)));
@@ -55,9 +51,6 @@ float __stdcall fn_005B1A30(void* arg0) {
 
 // [0x005B4E40] Geometry::SphylType::vfunc_16 (806 bytes)
 namespace lift_005B4E40 {
-// MSVCR80!_invalid_parameter_noinfo (loaded through IAT slot mem_00925134)
-extern void (*mem_00925134)(void); // "P{b"
-
 // @name Geometry::SphylType::vfunc_16
 // @class Geometry::SphylType
 // @summary Emits the vertex rings of a sphere-like primitive (lower latitude rings, equator, upper latitude rings) via SphylType::emitVertex.
@@ -124,8 +117,6 @@ void fn_005B4E40(void* arg1, void* self, int32_t ringCount, int32_t segCount) {
 
 // [0x005B1540] Geometry::SphylType::vfunc_4 (305 bytes)
 namespace lift_005B1540 {
-extern const double mem_00993828; // 0.5
-
 // @name Geometry::SphylType::vfunc_4
 // @class Geometry::SphylType
 // @summary Writes a clamped Z-extent plus a derived 4-float vector into out and returns the Euclidean length of a transformed vector.

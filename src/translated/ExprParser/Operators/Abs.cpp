@@ -5,10 +5,7 @@
 #include <stdexcept>
 
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern "C" int mem_00925134; // "P{b"
-
-// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern "C" int mem_00925134; // "P{b"
+// (mem_00925134 declared in globals_fwd.h)
 // @summary Forwards to virtual slot 47 (+0xBC) of the object at self+0x04, passing self as the argument.
 // @field ExprParser::Operators::Abs +0x04 void* field_0x04   (child object; owning class in the UnaryOperator/UnaryFunction base not confirmed)
 

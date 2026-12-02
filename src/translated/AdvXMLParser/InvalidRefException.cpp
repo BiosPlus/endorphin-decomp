@@ -10,9 +10,6 @@ namespace lift_0063EAD0 {
 // @summary Scalar deleting destructor for AdvXMLParser::InvalidRefException.
 // @field AdvXMLParser::InvalidRefException +0x4 std::string member
 
-
-extern uint32_t mem_00924FF4;
-
 extern void* __thiscall fn_0063EAD0(void* self, uint32_t flags) {
     reinterpret_cast<void (__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(reinterpret_cast<char*>(self) + 4);
     ext_0063E970(self);

@@ -5,6 +5,7 @@
 // Do not hand-edit individual entries without updating the corresponding fn_XXXXXXXX definition.
 
 #include "lift_compat.h"
+#include "globals_fwd.h"
 #include <iosfwd>
 #include <string>
 #include <vector>

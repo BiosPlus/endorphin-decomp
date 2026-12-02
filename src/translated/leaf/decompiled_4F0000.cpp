@@ -4453,9 +4453,9 @@ struct MsvcString28 {
 // Known callee 0x0059B5A0: Unknown::mergeRangeEntries_0059B5A0
 // Known callee 0x004796D0: sub_004796D0
 
-extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo (IAT slot)
+extern void (*mem_00925134)(void); // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 extern void* mem_00924FEC; // MSVCP80 basic_string::empty (IAT slot)
-extern void* mem_00924FDC; // MSVCP80 basic_string::operator= (IAT slot)
+extern uintptr_t mem_00924FDC; // MSVCP80 basic_string::operator= (IAT slot)
 extern void* mem_00924FE0; // MSVCP80 basic_string copy ctor (IAT slot)
 
 namespace lift_004FB710 {

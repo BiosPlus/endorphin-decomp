@@ -67,8 +67,6 @@ float __stdcall fn_005B1370(float* out_vec, void* sphere, const float* point) {
 
 // [0x005B1700]
 namespace lift_005B1700 {
-extern double mem_009576E8; // pi (stored as double)
-
 // @name Geometry::SphereType::vfunc_5
 // @class Geometry::SphereType
 // @summary Returns |pi * r * r| where r = ext_005B11E0(self, 0); the second stack argument is unused.
@@ -87,8 +85,6 @@ namespace lift_005B4CD0 {
 // Known callee 0x00539AA0: Float3Vector::erase (Erases a range [first, last) of 12-byte float3 elements from the vector and returns the updated checked iterator.)
 // Known callee 0x00539FB0: sub_00539FB0 (159B) - Float3Vector push of one float3 (called with this=points, arg=&p[0]).
 // Known callee 0x005B11E0: ReadFloatArrayElement (Returns float element `index` from the float array at this+0x10 (thiscall, ret 4).)
-extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer
-extern double mem_00955090;  // 2*pi (double)
 
 // @name Geometry::SphereType::vfunc_16
 // @class Geometry::SphereType

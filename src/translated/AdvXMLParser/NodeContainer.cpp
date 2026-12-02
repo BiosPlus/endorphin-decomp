@@ -5,8 +5,6 @@
 
 // [0x00640EE0] AdvXMLParser::NodeContainer::vfunc_5 (104 bytes)
 namespace lift_00640EE0 {
-extern int mem_00925134; // "P{b"
-
 // @name AdvXMLParser::NodeContainer::vfunc_5
 // @class AdvXMLParser::NodeContainer
 // @summary Calls virtual slot 5 (vtable +0x14) with one argument on each object in the child-pointer range at +0x28..+0x2C.

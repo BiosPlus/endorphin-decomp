@@ -127,7 +127,7 @@ uint32_t fn_005846F0(void* self) {
 // @field AcclaimIO +0x88C uint32_t field_0x88C
 
 
-extern "C" int mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const basic_string&)
+extern "C" uintptr_t mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const basic_string&)
 
 extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
     using StringAssignFn = void* (__thiscall*)(void* dst, const void* src);

@@ -13,9 +13,6 @@ namespace lift_00640D00 {
 
 
 
-extern uint32_t mem_00924ED0;
-extern uint32_t mem_00924FD8;
-
 using StringAppendCStrFn = void* (__thiscall*)(void* self, const char* str);
 using StringAppendStrFn = void* (__thiscall*)(void* self, const void* str);
 
@@ -25,8 +22,8 @@ extern void __thiscall fn_00640D00(void* self, void* ctx) {
 
     ext_00640CB0(out);
 
-    auto append_cstr = reinterpret_cast<StringAppendCStrFn>(mem_00924ED0);
-    auto append_str = reinterpret_cast<StringAppendStrFn>(mem_00924FD8);
+    auto append_cstr = reinterpret_cast<StringAppendCStrFn>(static_cast<uintptr_t>(mem_00924ED0));
+    auto append_str = reinterpret_cast<StringAppendStrFn>(static_cast<uintptr_t>(mem_00924FD8));
 
     out[0x11] = 0;
     append_cstr(*reinterpret_cast<void**>(out + 0x08), "<!--");

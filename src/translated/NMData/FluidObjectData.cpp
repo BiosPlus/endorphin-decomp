@@ -38,10 +38,10 @@ void* fn_005CC650(void* self) {
 
 
 
-// MSVCP80 std::string helpers (thiscall, passed as plain function pointers).
-extern "C" void (*mem_00924FE4)(void* self, const char* s);            // basic_string(const char*)
-extern "C" void* (*mem_00924FDC)(void* self, const void* rhs);         // basic_string::operator=(const basic_string&)
-extern "C" void (*mem_00924FF4)(void* self);                           // ~basic_string()
+// MSVCP80 std::string helpers (IAT slots declared as uintptr_t in globals_fwd.h).
+extern "C" uintptr_t mem_00924FE4;            // basic_string(const char*)
+extern "C" uintptr_t mem_00924FDC;            // basic_string::operator=(const basic_string&)
+extern "C" uintptr_t mem_00924FF4;            // ~basic_string()
 
 // Opaque storage for a temporary std::string (MSVCP80 layout is 28 bytes on x86).
 struct alignas(8) StringStorage {
@@ -52,9 +52,10 @@ extern "C" void fn_005C44A0(void* self) {
     StringStorage tmp{};
     const char* literal = "";
 
-    mem_00924FE4(&tmp, literal);
-    mem_00924FDC(&lift_field<uint8_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x17c), &tmp);
-    mem_00924FF4(&tmp);
+    reinterpret_cast<void (*)(void* self, const char* s)>(mem_00924FE4)(&tmp, literal);
+    reinterpret_cast<void* (*)(void* self, const void* rhs)>(mem_00924FDC)(
+        &lift_field<uint8_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x17c), &tmp);
+    reinterpret_cast<void (*)(void* self)>(mem_00924FF4)(&tmp);
 
     lift_field<uint32_t>(self, lifted_layout::NMData_FluidObjectData_Fields::kOffset_field_0x198) = 0;
     ext_005C3660(self);

@@ -180,9 +180,9 @@ void fn_00499190(void* self) {
     uint32_t result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00498F90()));
     lift_field<uint32_t>(self, 0x04) = result;
 }
-extern "C" int mem_00924FE0;
+extern "C" void* mem_00924FE0;
 
-extern "C" int mem_00924FE0;
+extern "C" void* mem_00924FE0;
 // @name ExprParser::PrimitiveProxyType<int>::vfunc_38
 // @class ExprParser::PrimitiveProxyType<int>
 // @summary Calls helper sub_0049DA40 and stores its result at object offset +0x04.

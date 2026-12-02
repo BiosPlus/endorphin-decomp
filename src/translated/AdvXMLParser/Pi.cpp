@@ -25,12 +25,6 @@ namespace lift_00640D60 {
 // Known callee 0x00640CB0: Unknown::IncrementAndFlushOnce (__thiscall, ecx = node).
 // Known callee 0x00640940: Unknown::AppendNewlineOnce (__thiscall, ecx = node).
 // Known callee 0x00640930: decrements counter at +0x0C, sets flag at +0x10 (__thiscall, ecx = node).
-// IAT slot for MSVCP80 basic_string<char>::operator+=(const char*); holds the runtime address.
-extern uint32_t mem_00924ED0;
-// IAT slot for MSVCP80 basic_string<char>::operator+=(const std::string&); holds the runtime address.
-extern uint32_t mem_00924FD8;
-// IAT slot for MSVCP80 basic_string<char>::operator+=(char); holds the runtime address.
-extern uint32_t mem_00924EC0;
 // Rdata string literals pushed by the original code (0x97CD38 and 0x97CD34).
 // Their contents are not recovered here; they are referenced by address only.
 

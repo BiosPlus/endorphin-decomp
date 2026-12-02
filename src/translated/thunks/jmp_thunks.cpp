@@ -3,13 +3,13 @@
 #include "symbols_fwd.h"
 
 extern "C" uintptr_t mem_009242F4;
-extern "C" uintptr_t mem_009256E0;
+extern "C" void* mem_009256E0;
 extern "C" uintptr_t mem_00924FF4;
-extern "C" uintptr_t mem_00925414; // ":tb"
+extern "C" void (*mem_00925414)(void); // ":tb"
 extern "C" uintptr_t mem_009253C8; // ".sb"
 extern "C" uintptr_t mem_009254B4; // "|vb"
 extern "C" uintptr_t mem_009253D4; // "Nsb"
-extern "C" uintptr_t mem_00925404;
+extern "C" void (*mem_00925404)(void);
 extern "C" uintptr_t mem_00924120; // "$xb"
 extern "C" uintptr_t mem_00924124; // "6xb"
 extern "C" uintptr_t mem_00924128; // "Fxb"

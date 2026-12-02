@@ -27,12 +27,11 @@ namespace lift_0063E670 {
 // @summary Auto-lifted identical-shape clone of 0x0040A910 (sub_00407830).
 // @field AdvXMLParser::CData +0x20 DWORD field_0x20
 // Imported MFC80 ordinal 297 (thiscall: self = first arg, then 2 stack args), via indirect slot.
-extern void (*mem_00924FE0)(void* self, void* subobject, int flags);
 
 // @field Unknown +0x68 void* subobject
 void* fn_0063E670(void* self, void* arg1) {
     void* subobject = reinterpret_cast<uint8_t*>(self) + 0x24;
-    mem_00924FE0(arg1, subobject, 0);
+    reinterpret_cast<void (*)(void* self, void* subobject, int flags)>(mem_00924FE0)(arg1, subobject, 0);
     return arg1;
 }
 } // namespace lift_0063E670
@@ -47,9 +46,6 @@ namespace lift_00640DE0 {
 
 
 
-extern uint32_t mem_00924ED0;
-extern uint32_t mem_00924FD8;
-
 using StringAppendCStrFn = void* (__thiscall*)(void* self, const char* str);
 using StringAppendStrFn = void* (__thiscall*)(void* self, const void* str);
 
@@ -59,8 +55,8 @@ extern void __thiscall fn_00640DE0(void* self, void* ctx) {
 
     ext_00640CB0(out);
 
-    auto append_cstr = reinterpret_cast<StringAppendCStrFn>(mem_00924ED0);
-    auto append_str = reinterpret_cast<StringAppendStrFn>(mem_00924FD8);
+    auto append_cstr = reinterpret_cast<StringAppendCStrFn>(static_cast<uintptr_t>(mem_00924ED0));
+    auto append_str = reinterpret_cast<StringAppendStrFn>(static_cast<uintptr_t>(mem_00924FD8));
 
     out[0x11] = 0;
     append_cstr(*reinterpret_cast<void**>(out + 0x08), reinterpret_cast<const char*>(0x97CD40));

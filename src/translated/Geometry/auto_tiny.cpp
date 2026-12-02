@@ -4,7 +4,7 @@
 
 extern "C" int mem_00B59400;
 extern "C" int mem_0095F7D8;
-extern "C" int mem_00924FDC;
+extern "C" uintptr_t mem_00924FDC;
 
 // @name Geometry::AnimationType::vfunc_8
 // @class Geometry::AnimationType

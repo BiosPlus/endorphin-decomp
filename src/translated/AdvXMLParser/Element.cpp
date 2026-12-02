@@ -5,11 +5,6 @@
 
 // [0x0063E3C0] AdvXMLParser::Element::vfunc_3 (23 bytes)
 namespace lift_0063E3C0 {
-extern int mem_00924FE8;
-extern int mem_00925134; // "P{b"
-extern int mem_00924FD8;
-extern int mem_00924FF4;
-
 // @name AdvXMLParser::Element::vfunc_3
 // @class AdvXMLParser::Element
 // @summary Returns 1 when arg == 1; otherwise tail-forwards arg to ext_004701E0 (AnimatableTransform::vfunc_13_off_C) and returns its result.
@@ -35,16 +30,6 @@ int fn_0063E3C0(void* self, int arg) {
 // [0x0063EEF0] AdvXMLParser::Element::vfunc_2 (228 bytes)
 namespace lift_0063EEF0 {
 // Known callee 0x00641F80: sub_00641F80 (22B; cdecl, takes the std::string* out pointer).
-
-// IAT slots the original asm used for MSVCP80 std::string ctor/operator+=/dtor and
-// MSVCR80 _invalid_parameter_noinfo. Replaced by typed calls through these slots.
-extern int mem_00924FE8;
-extern int mem_00925134; // "P{b"
-extern int mem_00924FD8;
-extern int mem_00924FF4;
-extern int mem_00924EC0;
-extern int mem_00924ED0;
-
 // Callees named in the metadata but never called by this function's bytes; kept as
 // address-only references (no runtime effect), matching the sibling lifts.
 
@@ -102,13 +87,7 @@ void* fn_0063EEF0(void* self, void* ret) {
 // [0x00640FA0] AdvXMLParser::Element::vfunc_5 (304 bytes)
 namespace lift_00640FA0 {
 // Known callees from the original asm (direct calls, __thiscall lowered to plain C).
-
-// IAT slots used by the original asm. Only the string-builder append operators and the
-// MSVCR80 invalid-parameter handler are referenced; they are reached through typed casts below.
-extern int mem_00924EC0;  // std::string::operator+=(char)
-extern int mem_00924ED0;  // std::string::operator+=(const char*)
-extern int mem_00924FD8;  // std::string::operator+=(const std::string&)
-extern int mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
+// (IAT slots mem_00924EC0, mem_00924ED0, mem_00924FD8, mem_00925134 declared in globals_fwd.h)
 
 namespace {
 

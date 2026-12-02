@@ -3,7 +3,7 @@
 #include "symbols_fwd.h"
 #include "Sensors_CompoundSensorFrontalPlane.h"
 
-extern "C" int mem_00925134;                                  // MSVCR80!_invalid_parameter_noinfo IAT slot
+extern "C" void (*mem_00925134)(void);                          // MSVCR80!_invalid_parameter_noinfo IAT slot
 
 // [0x0062EEC0] Sensors::CompoundSensorFrontalPlane::vfunc_27 (561 bytes)
 // @name Sensors::CompoundSensorFrontalPlane::vfunc_27

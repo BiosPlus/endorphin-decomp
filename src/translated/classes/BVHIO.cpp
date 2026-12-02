@@ -129,24 +129,6 @@ namespace lift_0056EAC0 {
 // @field BVHIO +0x420 uint32_t timeline
 // @field BVHIO +0x424 uint32_t progressCallback
 
-
-
-extern uint32_t mem_00924E5C;
-extern uint32_t mem_00924E90;
-extern uint32_t mem_00924E98;
-extern uint32_t mem_00924ECC;
-extern uint32_t mem_00924FCC;
-extern uint32_t mem_00924FE4;
-extern uint32_t mem_00924FE8;
-extern uint32_t mem_00924FF0;
-extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925004;
-extern uint32_t mem_00925008;
-extern uint32_t mem_00925010;
-extern uint32_t mem_009250DC;
-extern uint32_t mem_009250E0;
-extern uint32_t mem_00925134; // "P{b"
-
 void __thiscall fn_0056EAC0(void* self, const std::string* filename) {
     (void)mem_00924E5C;
     (void)mem_00924E90;
@@ -249,19 +231,6 @@ namespace lift_0056E310 {
 // @summary Parses a BVH file hierarchy (ROOT/JOINT nodes) from a file stream and initializes the skeleton/timeline.
 // @field BVHIO +0x27C uint32_t field_0x27C
 
-
-
-extern uint32_t mem_00924FF0;
-extern uint32_t mem_009250C4;
-extern uint32_t mem_00924FE8;
-extern uint32_t mem_009250EC;
-extern uint32_t mem_009250DC;
-extern uint32_t mem_00924FC8;
-extern uint32_t mem_00924FC0;
-extern uint32_t mem_00925134; // "P{b"
-extern uint32_t mem_00924FF4;
-extern uint32_t mem_009250CC;
-
 static void init_bvh_node_vtables(uint8_t* node) {
     lift_field<uint32_t>(node, 0x00) = 0x0092912Cu;
     lift_field<uint32_t>(node, 0x04) = 0x009290E4u;
@@ -278,7 +247,7 @@ extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
     const char* pathCStr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(filePathStr);
 
     uint8_t ifs[0x8C]{};
-    reinterpret_cast<void(__thiscall*)(void*, const char*, int32_t, int32_t, int32_t)>(mem_009250C4)(
+    reinterpret_cast<void(__thiscall*)(void*, const char*, int32_t, int32_t, int32_t)>(static_cast<uintptr_t>(mem_009250C4))(
         ifs, pathCStr, 1, 0x40, 1
     );
 
@@ -287,15 +256,15 @@ extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
     init_bvh_node_vtables(rootNode);
 
     uint8_t token[0x1C]{};
-    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(token);
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FE8))(token);
 
     int32_t rootCount = 0;
     void* curNode = nullptr;
 
-    void* strm = reinterpret_cast<void*(__cdecl*)(void*, void*)>(mem_009250EC)(ifs, token);
+    void* strm = reinterpret_cast<void*(__cdecl*)(void*, void*)>(static_cast<uintptr_t>(mem_009250EC))(ifs, token);
     void* iosPtr = static_cast<uint8_t*>(strm) + *reinterpret_cast<int32_t*>(*reinterpret_cast<uint32_t*>(strm) + 4);
-    while (reinterpret_cast<void*(__thiscall*)(void*)>(mem_009250DC)(iosPtr) != nullptr) {
-        if (!reinterpret_cast<bool(__cdecl*)(void*, uint32_t)>(mem_00924FC8)(token, 0x009592ACu)) {
+    while (reinterpret_cast<void*(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_009250DC))(iosPtr) != nullptr) {
+        if (!reinterpret_cast<bool(__cdecl*)(void*, uint32_t)>(static_cast<uintptr_t>(mem_00924FC8))(token, 0x009592ACu)) {
             break;
         }
 
@@ -321,7 +290,7 @@ extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
             ext_0056DCA0(self, node, ifs);
         }
 
-        strm = reinterpret_cast<void*(__cdecl*)(void*, void*)>(mem_009250EC)(ifs, token);
+        strm = reinterpret_cast<void*(__cdecl*)(void*, void*)>(static_cast<uintptr_t>(mem_009250EC))(ifs, token);
         iosPtr = static_cast<uint8_t*>(strm) + *reinterpret_cast<int32_t*>(*reinterpret_cast<uint32_t*>(strm) + 4);
     }
 
@@ -329,10 +298,10 @@ extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
         uint32_t beginPtr = lift_field<uint32_t>(rootNode, 0x80);
         uint32_t endPtr = lift_field<uint32_t>(rootNode, 0x84);
         if (beginPtr > endPtr) {
-            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            mem_00925134();
         }
         if (beginPtr >= endPtr) {
-            reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+            mem_00925134();
         }
         curNode = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(beginPtr))));
     } else {
@@ -350,7 +319,7 @@ extern uint32_t __thiscall fn_0056E310(void* self, void* filePathStr) {
 
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(token);
     ext_00401D20(rootNode);
-    reinterpret_cast<void(__thiscall*)(void*)>(mem_009250CC)(ifs);
+    reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_009250CC))(ifs);
 
     return 0;
 }
@@ -364,21 +333,6 @@ namespace lift_0056FD30 {
 // @field BVHIO +0x414 uint32_t skeletonData
 // @field BVHIO +0x42C uint8_t field_0x42C
 // @field BVHIO +0x480 uint8_t field_0x480
-
-extern uint32_t mem_00B37F40;
-extern uint32_t mem_00924ECC;
-extern uint32_t mem_00924FCC;
-extern uint32_t mem_00924FD0;
-extern uint32_t mem_00924FDC;
-extern uint32_t mem_00924FE0;
-extern uint32_t mem_00924FF0;
-extern uint32_t mem_00924FF4;
-extern uint32_t mem_009250C4;
-extern uint32_t mem_009250C8;
-extern uint32_t mem_009250CC;
-extern uint32_t mem_009250DC;
-extern uint32_t mem_00925134; // "P{b"
-
 
 void __thiscall fn_0056FD30(void* self, const std::string* filename) {
     (void)mem_00924ECC; (void)mem_00924FCC; (void)mem_00924FD0; (void)mem_00924FDC;

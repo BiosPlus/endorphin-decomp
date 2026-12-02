@@ -23,10 +23,6 @@ uint32_t fn_0063E180(void* self, uint32_t arg) {
 // [0x00641DF0] AdvXMLParser::Text::vfunc_5 (147 bytes)
 namespace lift_00641DF0 {
 // Known callee 0x00641F10: collapseWhitespace (Collapses contiguous runs of delimiter characters in a string into a single space.)
-// MSVCP80 std::string imports (IAT slots): ctor, operator=, dtor
-extern void* mem_00924FE8;
-extern void* mem_00924FDC;
-extern void* mem_00924FF4;
 
 // @name AdvXMLParser::Text::vfunc_5
 // @class AdvXMLParser::Text

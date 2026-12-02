@@ -16,7 +16,7 @@
 // @field Vec3 +0x08 float z
 
 
-extern double mem_009576E8; // 3.141592741
+extern const double mem_009576E8; // 3.141592741
 
 float __thiscall fn_005B1740(void* self, void* geom, const float* dir) {
     (void)self;
@@ -74,8 +74,6 @@ extern "C" float __stdcall fn_005B1420(float* out_pt, void* cyl, const float* in
 
 // [0x005B19F0] Geometry::CylinderType::vfunc_3 (49 bytes)
 namespace lift_005B19F0 {
-extern const double mem_009576E8; // 3.141592741
-
 // @name Geometry::CylinderType::getVolume
 // @class Geometry::CylinderType
 // @summary Returns pi * r^2 * h, with r = ext_005B11E0(0) and h = ext_005B11E0(1); the stack argument is overwritten and unused.
@@ -133,9 +131,6 @@ struct CheckedFloat3Iter {
     void* container;
     float* ptr;
 };
-
-extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer
-extern double mem_00955090;  // 2*pi (double)
 
 void __stdcall fn_005B4BA0(void* params, void* points, int32_t stacks, int32_t slices) {
     const float radius = ext_005B11E0(params, static_cast<int32_t>(0));

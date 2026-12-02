@@ -9,13 +9,13 @@
 // @summary Generates the 8 scaled cuboid corner vertices and appends them to a vector.
 // @field std::vector<Vec3> +0x04 void* begin
 // @field std::vector<Vec3> +0x08 void* end
-extern "C" uint32_t mem_00925134; // "P{b"
+extern "C" void (*mem_00925134)(void); // "P{b"
 
 // @class Geometry::CuboidType
 // @summary Generates the 8 scaled cuboid corner vertices and appends them to a vector.
 // @field std::vector<Vec3> +0x04 void* begin
 // @field std::vector<Vec3> +0x08 void* end
-extern "C" uint32_t mem_00925134; // "P{b"
+extern "C" void (*mem_00925134)(void); // "P{b"
 
 // @name Geometry::CuboidType::vfunc_2
 // @class Geometry::CuboidType
@@ -56,7 +56,7 @@ void __thiscall fn_005B4B10(void* self, uint32_t arg1, void* arg2, uint32_t arg3
     (void)arg3;
     (void)arg4;
 
-    auto invalid_param = reinterpret_cast<void(__cdecl*)()>(static_cast<uintptr_t>(mem_00925134));
+    auto invalid_param = mem_00925134;
     void* vec_begin = *reinterpret_cast<void**>(static_cast<uint8_t*>(arg2) + 0x4);
     void* vec_end = *reinterpret_cast<void**>(static_cast<uint8_t*>(arg2) + 0x8);
 
@@ -144,10 +144,6 @@ void fn_005B1160(void* self) {
 namespace lift_005B12B0 {
 // Known callee 0x0047FFA0: Vector4Subtract_0047FFA0 (out[i] = a[i] - b[i], i in 0..3; a is passed in ecx).
 // Known callee 0x005B11E0: ReadFloatArrayElement (float element `index` from the float array at self+0x10; thiscall, ret 4).
-// rdata constant 0x00993828: double 0.5
-extern const double mem_00993828; // 0.5
-// Listed in metadata but not referenced by the disassembly (see (void)& below).
-extern const char mem_00925134[]; // "P{b"
 
 // @name Geometry::CuboidType::vfunc_4
 // @class Geometry::CuboidType

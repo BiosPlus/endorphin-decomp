@@ -6,7 +6,7 @@
 // Known callee 0x005B1140: sub_005B1140 (Stores address of mem_0095F7EC into field at offset +0x0.)
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // IAT slot holding the MSVCP80 std::basic_string<char> destructor.
-extern "C" int mem_00924FF4;
+extern "C" uintptr_t mem_00924FF4;
 
 // [0x005B35D0] Geometry::FileType::vfunc_0 (89 bytes)
 // @name Geometry::FileType::vfunc_0

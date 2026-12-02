@@ -15,7 +15,7 @@
 // Helper callees
 
 // RTTI type descriptors
-extern "C" const char mem_00A2E2F8[];
+extern "C" int32_t mem_00A2E2F8;
 extern "C" const char mem_00A328D4[];
 extern "C" const char mem_00A32954[];
 extern "C" const char mem_00A346B0[];
@@ -79,14 +79,14 @@ void fn_005C85C0(void* self) {
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Dynamic-cast self (RTTI src 0xA2E2F8 -> dst 0xA346B0, no vfptr offset) and return the resulting pointer.
 void* fn_00494810(void* self) {
-    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A346B0, static_cast<int32_t>(0));
+    return ext_006A6E9E(self, static_cast<int32_t>(0), &mem_00A2E2F8, mem_00A346B0, static_cast<int32_t>(0));
 }
 
 // @name ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_16
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Dynamic-casts self to the EvolverRuntimeOptions enum type via __RTDynamicCast (pointer cast; returns null on failure).
 void* fn_00515850(void* self) {
-    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A4279C, static_cast<int32_t>(0));
+    return ext_006A6E9E(self, static_cast<int32_t>(0), &mem_00A2E2F8, mem_00A4279C, static_cast<int32_t>(0));
 }
 
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
@@ -101,13 +101,13 @@ void fn_0067A770(void* self, void* arg) {
 }
 
 void* fn_004A9CC0(void* self) {
-    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A32954, static_cast<int32_t>(0));
+    return ext_006A6E9E(self, static_cast<int32_t>(0), &mem_00A2E2F8, mem_00A32954, static_cast<int32_t>(0));
 }
 
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Dynamic-casts self to the MaterialPair enum type via __RTDynamicCast (pointer cast; returns null on failure).
 void* fn_004B7160(void* self) {
-    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A328D4, static_cast<int32_t>(0));
+    return ext_006A6E9E(self, static_cast<int32_t>(0), &mem_00A2E2F8, mem_00A328D4, static_cast<int32_t>(0));
 }
 
 // @class ExprParser::DynamicEnumType
@@ -129,16 +129,16 @@ void DynamicEnumType_vfunc_9(void* thisptr, DynEnumVfunc9Arg* arg1, void* arg2) 
 // @summary Dynamically casts the input object pointer to NMData::RigEventData using __RTDynamicCast.
 
 
-extern "C" const char mem_00A2E2F8[];
+extern "C" int32_t mem_00A2E2F8;
 extern "C" const char mem_00A3C268[];
 
 void* __thiscall fn_004D3E20(void* /*self*/, void* obj) {
-    return ext_006A6E9E(obj, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A3C268, static_cast<int32_t>(0));
+    return ext_006A6E9E(obj, static_cast<int32_t>(0), &mem_00A2E2F8, mem_00A3C268, static_cast<int32_t>(0));
 }
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 
 void* __thiscall fn_005C4870(void* /*self*/, void* obj) {
-    return ext_006A6E9E(obj, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A8AFF4, static_cast<int32_t>(0));
+    return ext_006A6E9E(obj, static_cast<int32_t>(0), &mem_00A2E2F8, mem_00A8AFF4, static_cast<int32_t>(0));
 }
 
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_13

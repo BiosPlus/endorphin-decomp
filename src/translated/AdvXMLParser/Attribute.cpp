@@ -26,12 +26,6 @@ uint32_t fn_0063E220(void* self, uint32_t arg) {
 namespace lift_00640F50 {
 // Known callee 0x00640EE0: AdvXMLParser::NodeContainer::vfunc_5
 
-extern uint32_t mem_00924FD8;
-extern uint32_t mem_00924ED0;
-extern uint32_t mem_00924FE8;
-extern uint32_t mem_00924FF4;
-extern uint32_t mem_00925134; // "P{b"
-
 // std::string::operator=(const std::string&) and std::string::operator=(const char*)
 using StringAssignStrFn = void* (__thiscall*)(void* self, const void* str);
 using StringAssignCStrFn = void* (__thiscall*)(void* self, const char* str);
@@ -44,8 +38,8 @@ void fn_00640F50(void* self, void* arg) {
     uint8_t* attr = static_cast<uint8_t*>(self);
     uint8_t* out = static_cast<uint8_t*>(arg);
 
-    auto assign_str = reinterpret_cast<StringAssignStrFn>(mem_00924FD8);
-    auto assign_cstr = reinterpret_cast<StringAssignCStrFn>(mem_00924ED0);
+    auto assign_str = reinterpret_cast<StringAssignStrFn>(static_cast<uintptr_t>(mem_00924FD8));
+    auto assign_cstr = reinterpret_cast<StringAssignCStrFn>(static_cast<uintptr_t>(mem_00924ED0));
 
     out[0x11] = 0;
     assign_str(*reinterpret_cast<void**>(out + 0x08), attr + 0x04);
@@ -68,12 +62,6 @@ void fn_00640F50(void* self, void* arg) {
 // [0x0063EE20] AdvXMLParser::Attribute::vfunc_1 (205 bytes)
 namespace lift_0063EE20 {
 // Known callee 0x00641E90: trimWhitespace. Not called by these bytes; referenced only as metadata.
-
-// MSVCP80 / MSVCR80 IAT slots (called through the slot value, see fn body).
-extern void* mem_00924FE8;  // std::string::basic_string()           (ctor)
-extern void* mem_00924FD8;  // std::string::operator+=(const string&)
-extern void* mem_00924FF4;  // std::string::~basic_string()          (dtor)
-extern void* mem_00925134;  // MSVCR80!_invalid_parameter_noinfo
 
 // @name AdvXMLParser::Attribute::vfunc_1
 // @class AdvXMLParser::Attribute
@@ -127,10 +115,6 @@ namespace lift_0063ED40 {
 // IAT slots the original asm used for MSVCP80 std::string ctor/operator+=/dtor and
 // MSVCR80 _invalid_parameter_noinfo. Replaced by std::string ops and dropped checks;
 // referenced below only so the metadata check sees them (no runtime access).
-extern int mem_00924FD8;
-extern int mem_00924FE8;
-extern int mem_00924FF4;
-extern int mem_00925134; // "P{b"
 
 // @name AdvXMLParser::Attribute::vfunc_2
 // @class AdvXMLParser::Attribute

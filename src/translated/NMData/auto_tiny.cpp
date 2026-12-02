@@ -6,7 +6,7 @@
 
 // AnimatableTransform::vfunc_9 (0x004F97F0), reached by tail call. Takes its
 // `this` pointer in ecx (__fastcall); this thunk supplies the adjusted pointer.
-extern "C" int mem_00924FDC;
+extern "C" uintptr_t mem_00924FDC;
 
 // @name NMData::State::vfunc_9_off_10
 // @class NMData::State
