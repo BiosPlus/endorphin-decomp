@@ -6200,3 +6200,339 @@ extern bool __thiscall fn_00776680(void* self, void* arg) {
     return true;
 }
 } // namespace lift_00776680
+
+// [0x00776CE0]
+namespace lift_00776CE0 {
+extern void ext_00715550();
+int32_t __thiscall fn_00715550(void* self);
+
+extern void ext_006BC440();
+void* __thiscall fn_006BC440(void* self, int32_t index);
+
+extern void ext_007275F0();
+void __thiscall fn_007275F0(void* self, const void* str);
+
+extern void ext_006BADB0();
+int32_t __thiscall fn_006BADB0(void* self);
+
+extern void ext_007279A0();
+void __thiscall fn_007279A0(void* self, int32_t str);
+
+extern void ext_006E7460();
+int32_t __thiscall fn_006E7460(void* self);
+
+extern void ext_006B9D70();
+void __thiscall fn_006B9D70(void* self);
+
+extern void ext_00728410();
+void __thiscall fn_00728410(void* self);
+
+extern void ext_007283B0();
+void __thiscall fn_007283B0(void* self);
+
+extern void ext_00727C80();
+void __thiscall fn_00727C80(void* self, int32_t val);
+
+extern void ext_006D2130();
+void __thiscall fn_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+extern void ext_0079C4F0();
+void __thiscall fn_0079C4F0(void* self, void* list);
+
+extern void ext_00776ED0();
+void __thiscall fn_00776ED0(void* self, void* arg1, int32_t index);
+
+extern void ext_006D2160();
+void __thiscall fn_006D2160(void* self);
+
+extern void ext_007284D0();
+void __thiscall fn_007284D0(void* self);
+
+// @name Unknown::serializeItems_00776CE0
+// @class Unknown
+// @summary Iterates over items in arg1, serializing each item's header, strings, property list, and body-part transforms to the writer at +0xAC.
+// @field Unknown +0xAC void* writer
+void __thiscall fn_00776CE0(void* self, void* arg1) {
+    (void)&ext_00715550;
+    (void)&ext_006BC440;
+    (void)&ext_007275F0;
+    (void)&ext_006BADB0;
+    (void)&ext_007279A0;
+    (void)&ext_006E7460;
+    (void)&ext_006B9D70;
+    (void)&ext_00728410;
+    (void)&ext_007283B0;
+    (void)&ext_00727C80;
+    (void)&ext_006D2130;
+    (void)&ext_0079C4F0;
+    (void)&ext_00776ED0;
+    (void)&ext_006D2160;
+    (void)&ext_007284D0;
+
+    int32_t count = fn_00715550(arg1);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = fn_006BC440(arg1, i);
+        void* writer = lift_field<void*>(self, 0xAC);
+        void* stream = static_cast<char*>(writer) + 4;
+
+        fn_007275F0(stream, reinterpret_cast<const void*>(0x00AAD21C));
+        int32_t item_str = fn_006BADB0(item);
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_007279A0(stream, item_str);
+
+        uint8_t buf1[0x4C];
+        void** vtbl = *reinterpret_cast<void***>(item);
+        using vslot6_t = void* (__thiscall*)(void*, void*);
+        void* ret1 = reinterpret_cast<vslot6_t>(vtbl[6])(item, buf1);
+        int32_t s1 = fn_006E7460(ret1);
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_007279A0(stream, s1);
+        fn_006B9D70(buf1);
+
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_00728410(stream);
+
+        uint8_t buf2[0x4C];
+        vtbl = *reinterpret_cast<void***>(item);
+        void* ret2 = reinterpret_cast<vslot6_t>(vtbl[6])(item, buf2);
+        int32_t s2 = fn_006E7460(ret2);
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_007275F0(stream, reinterpret_cast<const void*>(0x00AA8E24));
+        fn_007279A0(stream, s2);
+        fn_007283B0(stream);
+        fn_006B9D70(buf2);
+
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_007275F0(stream, reinterpret_cast<const void*>(0x00AAD91C));
+        fn_00727C80(stream, 0);
+        fn_007283B0(stream);
+
+        uint8_t list_buf[0x18];
+        fn_006D2130(list_buf, 0x10, 4);
+        *reinterpret_cast<void**>(list_buf + 0x14) = list_buf + 0x10;
+        vtbl = *reinterpret_cast<void***>(item);
+        using vslot4_t = void (__thiscall*)(void*, void*);
+        reinterpret_cast<vslot4_t>(vtbl[4])(item, list_buf);
+
+        fn_0079C4F0(lift_field<void*>(self, 0xAC), list_buf);
+        fn_00776ED0(self, arg1, i);
+        fn_006D2160(list_buf);
+
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_007284D0(stream);
+        stream = static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+        fn_007283B0(stream);
+    }
+}
+} // namespace lift_00776CE0
+
+// [0x007779C0]
+namespace lift_007779C0 {
+extern int32_t __fastcall ext_006BC730(void* self);
+extern void* __thiscall ext_006BC740(void* self, int32_t index);
+extern void __thiscall ext_007275F0(void* self, const char* str);
+extern void* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const void* s);
+extern void __fastcall ext_0072FD70(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __fastcall ext_006B9D70(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg, void* temp);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __fastcall ext_007283B0(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_0079C4F0(void* self, void* arg);
+extern void __thiscall ext_00777B90(void* self, void* arg);
+extern void __fastcall ext_006D2160(void* self);
+extern void __fastcall ext_007284D0(void* self);
+
+// @name serializeItems_007779C0
+// @summary Iterates over items in arg, serializing each item's metadata, type tag, and properties to the writer at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+extern uint8_t __thiscall fn_007779C0(void* self, void* arg) {
+    int32_t count = ext_006BC730(arg);
+    if (count <= 0) {
+        return 1;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006BC740(arg, i);
+        const void* tag = (lift_field<uint8_t>(item, 0x14C) == 0x62)
+                              ? reinterpret_cast<const void*>(0x00AAD100)
+                              : reinterpret_cast<const void*>(0x00AAD0F4);
+
+        void* writer_base = lift_field<void*>(self, 0xAC);
+        void* writer = static_cast<char*>(writer_base) + 4;
+
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAD3FC));
+
+        alignas(4) uint8_t tmp1[0x4C];
+        ext_006B9D80(tmp1, ext_006BADB0(item));
+        ext_0072FD70(writer);
+
+        alignas(4) uint8_t local_obj[0x4C];
+        void** item_vtbl = *reinterpret_cast<void***>(item);
+        using vslot6_t = void*(__thiscall*)(void*, void*);
+        void* obj_ret = reinterpret_cast<vslot6_t>(item_vtbl[6])(item, local_obj);
+        int32_t val = ext_006E7460(obj_ret);
+
+        alignas(4) uint8_t tmp2[0x4C];
+        ext_006B9D80(tmp2, reinterpret_cast<const void*>(static_cast<uintptr_t>(val)));
+        ext_0072FD70(writer);
+        ext_006B9D70(local_obj);
+
+        ext_00728410(writer);
+
+        alignas(4) uint8_t tmp3[0x4C];
+        ext_006B9D80(tmp3, tag);
+        ext_00724BF0(writer, 0x00AA8E24, tmp3);
+
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AACD0C));
+        ext_00727C80(writer, 0x64);
+        ext_007283B0(writer);
+
+        alignas(4) uint8_t prop_list[0x18];
+        ext_006D2130(prop_list, 0x10, 4);
+        *reinterpret_cast<void**>(prop_list + 0x14) = prop_list + 0x10;
+
+        item_vtbl = *reinterpret_cast<void***>(item);
+        using vslot4_t = void(__thiscall*)(void*, void*);
+        reinterpret_cast<vslot4_t>(item_vtbl[4])(item, prop_list);
+
+        ext_0079C4F0(writer_base, prop_list);
+        ext_00777B90(self, item);
+        ext_006D2160(prop_list);
+
+        ext_007284D0(writer);
+        ext_007283B0(writer);
+    }
+
+    return 1;
+}
+} // namespace lift_007779C0
+
+// [0x00776810]
+namespace lift_00776810 {
+extern void ext_006CA6A0();
+int32_t __fastcall fn_006CA6A0(void* self);
+
+extern void ext_006BC520();
+void* __thiscall fn_006BC520(void* self, int32_t index);
+
+extern void ext_007275F0();
+void __thiscall fn_007275F0(void* self, const void* str);
+
+extern void ext_006BADB0();
+int32_t __thiscall fn_006BADB0(void* self);
+
+extern void ext_007279A0();
+void __thiscall fn_007279A0(void* self, int32_t str);
+
+extern void ext_006E7460();
+int32_t __fastcall fn_006E7460(void* self);
+
+extern void ext_006B9D70();
+void __thiscall fn_006B9D70(void* self);
+
+extern void ext_00728410();
+void __thiscall fn_00728410(void* self);
+
+extern void ext_007283B0();
+void __thiscall fn_007283B0(void* self);
+
+extern void ext_00727C80();
+void __thiscall fn_00727C80(void* self, int32_t val);
+
+extern void ext_006D2130();
+void __thiscall fn_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+extern void ext_0079C4F0();
+void __thiscall fn_0079C4F0(void* self, void* list);
+
+extern void ext_006D2160();
+void __thiscall fn_006D2160(void* self);
+
+extern void ext_007284D0();
+void __thiscall fn_007284D0(void* self);
+
+static inline void** vtblOf(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+
+// @name Unknown::serializeItemList_00776810
+// @class Unknown
+// @summary Iterates over items in arg1 and serializes each item's header, strings, and property list to the writer at +0xAC.
+// @field Unknown +0xAC void* writer
+void __thiscall fn_00776810(void* self, void* arg1) {
+    (void)&ext_006CA6A0;
+    (void)&ext_006BC520;
+    (void)&ext_007275F0;
+    (void)&ext_006BADB0;
+    (void)&ext_007279A0;
+    (void)&ext_006E7460;
+    (void)&ext_006B9D70;
+    (void)&ext_00728410;
+    (void)&ext_007283B0;
+    (void)&ext_00727C80;
+    (void)&ext_006D2130;
+    (void)&ext_0079C4F0;
+    (void)&ext_006D2160;
+    (void)&ext_007284D0;
+
+    int32_t count = fn_006CA6A0(arg1);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = fn_006BC520(arg1, i);
+        void* writer = lift_field<void*>(self, 0xAC);
+        void* writerSub = static_cast<uint8_t*>(writer) + 4;
+
+        fn_007275F0(writerSub, reinterpret_cast<const void*>(0x00AAB8C0));
+        int32_t v0 = fn_006BADB0(item);
+        fn_007279A0(writerSub, v0);
+
+        uint8_t buf1[0x4C];
+        using VSlot6Fn = void* (__thiscall *)(void*, void*);
+        void* res1 = reinterpret_cast<VSlot6Fn>(vtblOf(item)[6])(item, buf1);
+        int32_t s1 = fn_006E7460(res1);
+        fn_007279A0(writerSub, s1);
+        fn_006B9D70(buf1);
+        fn_00728410(writerSub);
+
+        uint8_t buf2[0x4C];
+        void* res2 = reinterpret_cast<VSlot6Fn>(vtblOf(item)[6])(item, buf2);
+        int32_t s2 = fn_006E7460(res2);
+        writer = lift_field<void*>(self, 0xAC);
+        writerSub = static_cast<uint8_t*>(writer) + 4;
+        fn_007275F0(writerSub, reinterpret_cast<const void*>(0x00AA8E24));
+        fn_007279A0(writerSub, s2);
+        fn_007283B0(writerSub);
+        fn_006B9D70(buf2);
+
+        writer = lift_field<void*>(self, 0xAC);
+        writerSub = static_cast<uint8_t*>(writer) + 4;
+        fn_007275F0(writerSub, reinterpret_cast<const void*>(0x00AAD91C));
+        fn_00727C80(writerSub, 0);
+        fn_007283B0(writerSub);
+
+        uint8_t propList[0x18];
+        fn_006D2130(propList, 0x10, 4);
+        lift_field<void*>(propList, 0x14) = propList + 0x10;
+        using VSlot4Fn = void (__thiscall *)(void*, void*);
+        reinterpret_cast<VSlot4Fn>(vtblOf(item)[4])(item, propList);
+        fn_0079C4F0(lift_field<void*>(self, 0xAC), propList);
+        fn_006D2160(propList);
+
+        writer = lift_field<void*>(self, 0xAC);
+        writerSub = static_cast<uint8_t*>(writer) + 4;
+        fn_007284D0(writerSub);
+        fn_007283B0(writerSub);
+    }
+}
+} // namespace lift_00776810
