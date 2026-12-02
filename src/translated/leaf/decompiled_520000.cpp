@@ -6500,3 +6500,202 @@ void __stdcall fn_00529190(const char* filename, const void* dib, uint8_t keep_r
     std::fclose(fp);
 }
 } // namespace lift_00529190
+
+// [0x00523760]
+namespace lift_00523760 {
+// @name Unknown::initElementGrid
+// @class Unknown
+// @summary Resizes the 0x28-byte element vector at +0xDC and populates it with formatted entries over (+0xC4, +0xC0) and (+0xC8, +0xC4) grids.
+// @field Unknown +0x20 uint32_t field_0x20
+// @field Unknown +0x24 uint32_t field_0x24
+// @field Unknown +0x28 uint32_t field_0x28
+// @field Unknown +0xC0 int32_t field_0xC0
+// @field Unknown +0xC4 int32_t field_0xC4
+// @field Unknown +0xC8 int32_t field_0xC8
+// @field Unknown +0xDC uint8_t field_0xDC
+
+struct Elem40 {
+    uint32_t vtable;
+    uint32_t field_0x04;
+    uint32_t field_0x08;
+    uint8_t str_0x0C[0x1C];
+};
+
+extern void* __thiscall ext_00524610(void* self, uint32_t arg1, uint32_t arg2);
+extern void __thiscall ext_00523630(void* self, uint32_t n, Elem40 val);
+extern int32_t __cdecl ext_00665870(void);
+extern void __thiscall ext_00666120(void* self);
+extern void* __thiscall ext_005049B0(void* self, uint32_t idx);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern void* __thiscall ext_00524540(void* self, void* arg0, uint32_t arg1, const void* arg2);
+extern void __thiscall ext_005052F0(void* self);
+extern void __thiscall ext_0065F440(void* self);
+
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924ECC;
+
+extern const char mem_00952C0C[];
+extern const char mem_00952C04[];
+extern const char mem_00952C00[];
+extern const char mem_00952BFC[];
+extern const char mem_00952BF4[];
+extern const char mem_00952BEC[];
+extern const char mem_00952BE8[];
+extern const char mem_00952BE4[];
+
+static void assign_elem40(void* vec_ptr, uint32_t idx, void* src_elem) {
+    uint8_t* vec = static_cast<uint8_t*>(vec_ptr);
+    uint8_t* begin = *reinterpret_cast<uint8_t**>(vec + 0x04);
+    uint8_t* end = *reinterpret_cast<uint8_t**>(vec + 0x08);
+    if (!begin || idx >= static_cast<uint32_t>((end - begin) / 40)) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+        begin = *reinterpret_cast<uint8_t**>(vec + 0x04);
+    }
+    uint8_t* dst = begin + idx * 40;
+    uint8_t* src = static_cast<uint8_t*>(src_elem);
+    *reinterpret_cast<uint32_t*>(dst + 0x04) = *reinterpret_cast<uint32_t*>(src + 0x04);
+    *reinterpret_cast<uint32_t*>(dst + 0x08) = *reinterpret_cast<uint32_t*>(src + 0x08);
+    auto str_assign = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FDC);
+    str_assign(dst + 0x0C, src + 0x0C);
+}
+
+void __thiscall fn_00523760(void* self, uint32_t count) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    Elem40 temp_val;
+    ext_00524610(&temp_val, 0, 0);
+
+    uint8_t* vec_dc = base + 0xDC;
+    ext_00523630(vec_dc, count, temp_val);
+
+    int32_t g = ext_00665870();
+    ext_00666120(reinterpret_cast<void*>(static_cast<uintptr_t>(g)));
+
+    uint8_t* vec_20 = base + 0x20;
+    uint8_t* begin_20 = *reinterpret_cast<uint8_t**>(vec_20 + 0x04);
+    if (!begin_20) return;
+    uint8_t* end_20 = *reinterpret_cast<uint8_t**>(vec_20 + 0x08);
+    if ((end_20 - begin_20) / 104 == 0) return;
+
+    uint8_t* first_elem = *reinterpret_cast<uint8_t**>(vec_20 + 0x04);
+    uint8_t* sub_begin = *reinterpret_cast<uint8_t**>(first_elem + 0x08);
+    if (!sub_begin) return;
+    uint8_t* sub_end = *reinterpret_cast<uint8_t**>(first_elem + 0x0C);
+    if (((sub_end - sub_begin) >> 3) == 0) return;
+    if (count == 0) return;
+
+    void* elem0 = ext_005049B0(vec_20, 0);
+    uint32_t p0 = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(elem0) + 0x08);
+    uint32_t p1 = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(elem0) + 0x0C);
+    if (p0 > p1) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+    if (p0 >= p1) {
+        reinterpret_cast<void(__cdecl*)()>(mem_00925134)();
+    }
+
+    auto str_ctor_cstr = reinterpret_cast<void*(__thiscall*)(void*, const char*)>(mem_00924FE4);
+    auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+    auto str_add_str = reinterpret_cast<void*(__cdecl*)(void*, const void*, const void*)>(mem_00924FD0);
+    auto str_add_cstr = reinterpret_cast<void*(__cdecl*)(void*, const void*, const char*)>(mem_00924ECC);
+
+    uint32_t idx = 0;
+    int32_t n_c4 = *reinterpret_cast<int32_t*>(base + 0xC4);
+    int32_t n_c0 = *reinterpret_cast<int32_t*>(base + 0xC0);
+    int32_t n_c8 = *reinterpret_cast<int32_t*>(base + 0xC8);
+
+    uint8_t s1[0x1C], s2[0x1C], s3[0x1C], s4[0x1C], s5[0x1C], s6[0x1C];
+    Elem40 elem;
+
+    for (int32_t i = 0; i < n_c4; ++i) {
+        void* si = ext_00404F00(s1, i);
+        void* pfx = str_ctor_cstr(s2, mem_00952C0C);
+        void* joined = str_add_str(s3, pfx, si);
+        void* built = ext_00524540(&elem, self, idx, joined);
+        assign_elem40(vec_dc, idx, built);
+        ext_005052F0(&elem);
+        str_dtor(s3);
+        str_dtor(s2);
+        str_dtor(s1);
+        ++idx;
+
+        si = ext_00404F00(s1, i);
+        pfx = str_ctor_cstr(s2, mem_00952C04);
+        joined = str_add_str(s3, pfx, si);
+        built = ext_00524540(&elem, self, idx, joined);
+        assign_elem40(vec_dc, idx, built);
+        ext_005052F0(&elem);
+        str_dtor(s3);
+        str_dtor(s2);
+        str_dtor(s1);
+        ++idx;
+
+        for (int32_t j = 0; j < n_c0; ++j) {
+            void* si2 = ext_00404F00(s1, i);
+            void* sj = ext_00404F00(s2, j);
+            void* pfx2 = str_ctor_cstr(s3, mem_00952C00);
+            void* j1 = str_add_str(s4, pfx2, si2);
+            void* j2 = str_add_cstr(s5, j1, mem_00952BFC);
+            void* j3 = str_add_str(s6, j2, sj);
+            void* built2 = ext_00524540(&elem, self, idx, j3);
+            assign_elem40(vec_dc, idx, built2);
+            str_dtor(elem.str_0x0C);
+            ext_0065F440(&elem);
+            str_dtor(s6);
+            str_dtor(s5);
+            str_dtor(s4);
+            str_dtor(s3);
+            str_dtor(s2);
+            str_dtor(s1);
+            ++idx;
+        }
+    }
+
+    for (int32_t k = 0; k < n_c8; ++k) {
+        void* sk = ext_00404F00(s1, k);
+        void* pfx = str_ctor_cstr(s2, mem_00952BF4);
+        void* joined = str_add_str(s3, pfx, sk);
+        void* built = ext_00524540(&elem, self, idx, joined);
+        assign_elem40(vec_dc, idx, built);
+        ext_005052F0(&elem);
+        str_dtor(s3);
+        str_dtor(s2);
+        str_dtor(s1);
+        ++idx;
+
+        sk = ext_00404F00(s1, k);
+        pfx = str_ctor_cstr(s2, mem_00952BEC);
+        joined = str_add_str(s3, pfx, sk);
+        built = ext_00524540(&elem, self, idx, joined);
+        assign_elem40(vec_dc, idx, built);
+        ext_005052F0(&elem);
+        str_dtor(s3);
+        str_dtor(s2);
+        str_dtor(s1);
+        ++idx;
+
+        for (int32_t m = 0; m < n_c4; ++m) {
+            void* sk2 = ext_00404F00(s1, k);
+            void* sm = ext_00404F00(s2, m);
+            void* pfx2 = str_ctor_cstr(s3, mem_00952BE8);
+            void* j1 = str_add_str(s4, pfx2, sk2);
+            void* j2 = str_add_cstr(s5, j1, mem_00952BE4);
+            void* j3 = str_add_str(s6, j2, sm);
+            void* built2 = ext_00524540(&elem, self, idx, j3);
+            assign_elem40(vec_dc, idx, built2);
+            str_dtor(elem.str_0x0C);
+            ext_0065F440(&elem);
+            str_dtor(s6);
+            str_dtor(s5);
+            str_dtor(s4);
+            str_dtor(s3);
+            str_dtor(s2);
+            str_dtor(s1);
+            ++idx;
+        }
+    }
+}
+} // namespace lift_00523760
