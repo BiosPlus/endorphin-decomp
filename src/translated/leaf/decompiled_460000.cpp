@@ -10179,3 +10179,33 @@ void __thiscall sub_0046BEC0(void* self, void* arg0)
     ext_0046B010(self, 0, (uint32_t)(uintptr_t)arg0);
 }
 } // namespace lift_0046BEC0
+
+// [0x00463F00] sub_00463F00 (133 bytes)
+namespace lift_00463F00 {
+// @name Unknown::sendCStringOrReport_00463F00
+// @class Unknown
+// @summary Builds a CString from the control at +0xCC; if it succeeds, forwards its text to exportBmpSequence, otherwise reports via MFC message box.
+// @field Unknown +0xCC uint8_t[0x04] field_0xCC
+
+extern void ext_006A5F4A(void* self, void* outStr);
+extern void ext_006A5E60(void* a, uint32_t b, uint32_t c);
+extern void ext_00463D70(void* self, void* arg1);
+extern void (__thiscall *mem_009242FC)(void* self);
+extern int (__thiscall *mem_00924858)(void* self);
+extern const char* (__thiscall *mem_00924300)(void* self);
+extern void (__thiscall *mem_009242F4)(void* self);
+
+extern void __thiscall fn_00463F00(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t cstring_buf[16] = {};
+    mem_009242FC(cstring_buf);
+    ext_006A5F4A(base + 0xCC, cstring_buf);
+    if (mem_00924858(cstring_buf) == 0) {
+        const char* text = mem_00924300(cstring_buf);
+        ext_00463D70(self, const_cast<char*>(text));
+    } else {
+        ext_006A5E60(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00939310u)), 0u, 0u);
+    }
+    mem_009242F4(cstring_buf);
+}
+} // namespace lift_00463F00
