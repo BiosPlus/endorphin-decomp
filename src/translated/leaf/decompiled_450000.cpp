@@ -8968,3 +8968,28 @@ void __thiscall fn_00453680(void* self) {
     mem_0092568C(hWnd);
 }
 } // namespace lift_00453680
+
+// [0x00453B90]
+namespace lift_00453B90 {
+// @name Unknown::sendMessage147AndRefresh
+// @class Unknown
+// @summary Sends message 0x147 to the window at +0xCC with zero args, stores the result at +0xA4, then tail-calls the refresh routine fn_00453680 with the same this pointer.
+// @field Unknown +0xA4 LRESULT field_0xa4
+// @field Unknown +0xCC HWND field_0xcc
+
+// IAT slot read by the original asm: mem_00925694 (SendMessageA).
+// The call routes through ext_SendMessageA; the tail jump routes through ext_00453680.
+extern const uint32_t mem_00925694;
+extern LRESULT __stdcall ext_SendMessageA(HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam);
+extern void __thiscall ext_00453680(void* self);
+
+void Unknown_sendMessage147AndRefresh(void* self) {
+    [[maybe_unused]] const uint32_t* iat_slots[] = {&mem_00925694};
+
+    HWND hwnd = lift_field<HWND>(self, 0xcc);
+    LRESULT result = ext_SendMessageA(hwnd, 0x147, 0, 0);
+    lift_field<LRESULT>(self, 0xa4) = result;
+
+    ext_00453680(self);
+}
+} // namespace lift_00453B90
