@@ -10728,3 +10728,16 @@ extern void __stdcall fn_006B8B10(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     ext_006A5EA8();
 }
 } // namespace lift_006B8B10
+
+// [0x006B6270]
+namespace lift_006B6270 {
+extern void ext_006B0DE0(void* self, void* arg0);
+
+// @name sub_006B6270
+// @summary Stores arg0 at offset 0x114 and tail-calls ext_006B0DE0 on subobject at offset 0xa8.
+// @field unknown +0x114 void* field_0x114
+extern void __thiscall sub_006B6270(void* self, void* arg0) {
+    lift_field<void*>(self, 0x114) = arg0;
+    ext_006B0DE0(static_cast<uint8_t*>(self) + 0xa8, arg0);
+}
+} // namespace lift_006B6270
