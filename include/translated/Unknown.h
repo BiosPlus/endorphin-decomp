@@ -685,6 +685,7 @@ struct Unknown_Fields {
     // +0x4   void*                    vtable_secondary  (evidence: 0x004C2410) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 vtbl_04  (evidence: 0x004D26B0, 0x0061EB20, 0x00620EB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 wrapper  (evidence: 0x00783410, 0x007835B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    writerSubobject  (evidence: 0x0079C4F0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t field_0x04 (arg1 pair y; also arg2 table word, final subtract source for x)  (evidence: 0x00865C00) // CONFLICT: multiple definitions at +0x4
     // +0x4   float                    y  (evidence: 0x0057E690) // CONFLICT: multiple definitions at +0x4
     // +0x5   uint8_t                  axis_mask  (evidence: 0x007DE040) // CONFLICT: multiple definitions at +0x5

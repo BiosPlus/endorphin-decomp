@@ -8149,3 +8149,261 @@ void fn_0079FE40(void* root, void* root2, void** outMeshPtr) {
     }
 }
 } // namespace lift_0079FE40
+
+// [0x0079C4F0]
+namespace lift_0079C4F0 {
+// @name Unknown::serializePropertyList_0079C4F0
+// @class Unknown
+// @summary Serializes a list of properties to the writer subobject at +0x04, using either fieldWriteProperty_0079C9C0 when flag 0xF88 is set or a compact type-switched format otherwise.
+// @field Unknown +0x04 void* writerSubobject
+
+
+extern uint8_t __thiscall ext_0079D6D0(const void* ecx);
+extern void __thiscall ext_007275F0(void* ecx, const void* str);
+extern void __thiscall ext_00728410(void* ecx);
+extern void __thiscall ext_00727C80(void* ecx, int32_t val);
+extern void __thiscall ext_007283B0(void* ecx);
+extern bool __thiscall ext_00711D20(void* ecx, uint32_t mask);
+extern void __thiscall ext_0079C9C0(void* ecx, void* prop);
+extern void __thiscall ext_007284D0(void* ecx);
+extern uint32_t __thiscall ext_00712000(void* ecx);
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern void __thiscall ext_0072FD70(void* ecx, ...);
+extern uint8_t __thiscall ext_00711A50(void* ecx);
+extern void* __thiscall ext_00712010(void* ecx);
+extern const char* __thiscall ext_00715550(void* ecx);
+extern bool __thiscall ext_00711A90(void* ecx);
+extern const char* __thiscall ext_00712240(void* ecx);
+extern uint8_t __thiscall ext_00711A80(void* ecx);
+extern uint32_t __cdecl ext_00712A80(void* ptr);
+extern uint32_t __thiscall ext_00711DB0(void* ecx);
+extern void* __thiscall ext_00711500(void* ecx, void* out);
+extern void __thiscall ext_00727FE0(void* ecx, double val);
+extern void __thiscall ext_007281B0(void* ecx, int64_t val);
+extern void* __thiscall ext_00711C60(void* ecx, uint8_t create_if_null);
+extern void* __thiscall ext_006B9D10(void* ecx);
+extern const char* __thiscall ext_006E7460(void* ecx);
+extern void __thiscall ext_006B9D70(void* ecx);
+extern double __thiscall ext_00711BA0(void* ecx);
+extern double __thiscall ext_00711BB0(void* ecx);
+
+extern uint32_t mem_00AAC0DC;
+extern const char mem_00AADB18[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAFE68[];
+extern const char mem_00AAFE5C[];
+extern double mem_0092A278;
+
+namespace {
+struct TempString {
+    uint8_t data[0x4C];
+};
+
+inline void** vtblOf(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+} // namespace
+
+extern uint8_t __thiscall fn_0079C4F0(void* self, void* propList) {
+    void* writer = reinterpret_cast<uint8_t*>(self) + 4;
+
+    if (ext_0079D6D0(self) != 0) {
+        ext_007275F0(writer, mem_00AADB18);
+        ext_00728410(writer);
+        ext_007275F0(writer, mem_00AACD0C);
+        ext_00727C80(writer, 0x64);
+        ext_007283B0(writer);
+
+        int32_t count = *reinterpret_cast<int32_t*>(propList);
+        void** items = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(propList) + 0x10);
+        for (int32_t i = 0; i < count; ++i) {
+            if (!ext_00711D20(items[i], 0x10)) {
+                ext_0079C9C0(self, items[i]);
+            }
+        }
+
+        ext_007284D0(writer);
+        ext_007283B0(writer);
+        return 1;
+    }
+
+    ext_007275F0(writer, mem_00AAFE68);
+    ext_00728410(writer);
+
+    int32_t count = *reinterpret_cast<int32_t*>(propList);
+    for (int32_t i = 0; i < count; ++i) {
+        char flagsBuf[5] = {0, 0, 0, 0, 0};
+        char* flagsPtr = flagsBuf;
+
+        void** items = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(propList) + 0x10);
+        void* prop = items[i];
+        if (ext_00711D20(prop, 0x10)) {
+            continue;
+        }
+
+        ext_007275F0(writer, mem_00AAFE5C);
+
+        uint32_t nameId = ext_00712000(prop);
+        {
+            TempString tmp;
+            ext_006B9D80(&tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(nameId)));
+            ext_0072FD70(writer, tmp);
+        }
+
+        if (ext_00711A50(prop) != 0) {
+            *flagsPtr++ = 'A';
+            void* sub = ext_00712010(prop);
+            const char* subName = ext_00715550(sub);
+            TempString tmp;
+            ext_006B9D80(&tmp, subName);
+            ext_0072FD70(writer, tmp);
+
+            if (ext_00711A90(prop)) {
+                *flagsPtr++ = '+';
+            }
+        } else {
+            const char* typeName = ext_00712240(prop);
+            TempString tmp;
+            ext_006B9D80(&tmp, typeName);
+            ext_0072FD70(writer, tmp);
+        }
+
+        if (ext_00711A80(prop) != 0) {
+            *flagsPtr = 'U';
+        }
+
+        {
+            TempString tmp;
+            ext_006B9D80(&tmp, flagsBuf);
+            ext_0072FD70(writer, tmp);
+        }
+
+        uint8_t valBuf[32];
+        std::memset(valBuf, 0, sizeof(valBuf));
+        uint32_t propType = 0;
+
+        if (ext_00711A50(prop) != 0) {
+            void* sub = ext_00712010(prop);
+            propType = ext_00712A80(sub);
+            using VFn88 = void(__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+            reinterpret_cast<VFn88>(vtblOf(prop)[0x88 / 4])(prop, valBuf, 0, 0, 0);
+        } else {
+            propType = ext_00711DB0(prop);
+            switch (propType) {
+                case 2:
+                case 3:
+                case 4:
+                case 5: {
+                    using VFn7C = double(__thiscall*)(void*);
+                    double d = reinterpret_cast<VFn7C>(vtblOf(prop)[0x7C / 4])(prop);
+                    std::memcpy(valBuf, &d, sizeof(double));
+                    break;
+                }
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 10:
+                case 11:
+                case 12:
+                case 13:
+                case 14:
+                case 15:
+                case 16: {
+                    using VFn88 = void(__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+                    reinterpret_cast<VFn88>(vtblOf(prop)[0x88 / 4])(prop, valBuf, 0, 0, 0);
+                    break;
+                }
+                default:
+                    break;
+            }
+        }
+
+        switch (propType) {
+            case 1: {
+                TempString tmp;
+                ext_00711500(prop, &tmp);
+                ext_0072FD70(writer, tmp);
+                break;
+            }
+            case 2:
+            case 3: {
+                double d = 0.0;
+                std::memcpy(&d, valBuf, sizeof(double));
+                ext_00727FE0(writer, d);
+                break;
+            }
+            case 4: {
+                double d = 0.0;
+                std::memcpy(&d, valBuf, sizeof(double));
+                ext_00727C80(writer, static_cast<int32_t>(d));
+                break;
+            }
+            case 5: {
+                double d = 0.0;
+                std::memcpy(&d, valBuf, sizeof(double));
+                ext_00727C80(writer, (d != mem_0092A278) ? 1 : 0);
+                break;
+            }
+            case 6: {
+                int64_t v = 0;
+                std::memcpy(&v, valBuf, sizeof(int64_t));
+                ext_007281B0(writer, v);
+                break;
+            }
+            case 7:
+            case 8:
+            case 9: {
+                double vec[3];
+                std::memcpy(vec, valBuf, sizeof(vec));
+                for (int k = 0; k < 3; ++k) {
+                    ext_00727FE0(writer, vec[k]);
+                }
+                break;
+            }
+            case 10:
+            case 11:
+            case 12:
+            case 13: {
+                double vec[4];
+                std::memcpy(vec, valBuf, sizeof(vec));
+                for (int k = 0; k < 4; ++k) {
+                    ext_00727FE0(writer, vec[k]);
+                }
+                break;
+            }
+            default:
+                break;
+        }
+
+        if (ext_00711A80(prop) != 0) {
+            void* sub = ext_00712010(prop);
+            if (reinterpret_cast<uintptr_t>(sub) == mem_00AAC0DC) {
+                void* obj = ext_00711C60(prop, 0);
+                if (obj != nullptr) {
+                    TempString s;
+                    ext_006B9D10(&s);
+                    using VFn14 = void(__thiscall*)(void*, void*);
+                    reinterpret_cast<VFn14>(vtblOf(obj)[0x14 / 4])(obj, &s);
+                    const char* cstr = ext_006E7460(&s);
+                    {
+                        TempString tmp;
+                        ext_006B9D80(&tmp, cstr);
+                        ext_0072FD70(writer, tmp);
+                    }
+                    ext_006B9D70(&s);
+                }
+            } else {
+                ext_00727FE0(writer, ext_00711BA0(prop));
+                ext_00727FE0(writer, ext_00711BB0(prop));
+            }
+        }
+
+        ext_007283B0(writer);
+    }
+
+    ext_007284D0(writer);
+    ext_007283B0(writer);
+    return 1;
+}
+} // namespace lift_0079C4F0
