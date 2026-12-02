@@ -10936,3 +10936,47 @@ extern void* __thiscall fn_006DC6A0(void* self, const char* name) {
     return new_obj;
 }
 } // namespace lift_006DC6A0
+
+// [0x006DE9D0]
+namespace lift_006DE9D0 {
+// @name getOrCreateEntryWithOptionalValue
+// @summary Looks up an entry by key via vtable+0x28, creates and inserts a 0xA0-byte entry if missing, and optionally initializes its +0x38 field with a 0x98-byte object.
+// @field Unknown +0x00 void** vtable
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006DDF00(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern void* __thiscall ext_006CA140(void* self);
+extern uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+
+void* __thiscall fn_006DE9D0(void* self, uint32_t key, uint8_t createValue) {
+    using FindFn = int32_t (__thiscall*)(void*, uint32_t);
+    using AddFn = void (__thiscall*)(void*, void*);
+    using GetFn = void* (__thiscall*)(void*, int32_t);
+
+    void** vtable = *reinterpret_cast<void***>(self);
+    int32_t idx = reinterpret_cast<FindFn>(vtable[0x28 / sizeof(void*)])(self, key);
+
+    void* entry = nullptr;
+    if (idx == -1) {
+        void* mem = ext_006A5C62(0xA0);
+        entry = mem ? ext_006DDF00(mem, key, key, 0, 0, 0) : nullptr;
+        vtable = *reinterpret_cast<void***>(self);
+        reinterpret_cast<AddFn>(vtable[0x08 / sizeof(void*)])(self, entry);
+    } else {
+        vtable = *reinterpret_cast<void***>(self);
+        entry = reinterpret_cast<GetFn>(vtable[0x18 / sizeof(void*)])(self, idx);
+    }
+
+    if (createValue != 0) {
+        if (ext_006DEEC0(entry) == 0) {
+            void* mem = ext_006A5C62(0x98);
+            void* val = mem ? ext_006CA140(mem) : nullptr;
+            ext_006DEED0(entry, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val)), 0);
+        }
+    }
+
+    return entry;
+}
+} // namespace lift_006DE9D0
