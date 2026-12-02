@@ -313,18 +313,21 @@ void* fn_0066B000(void* self, void* /*arg2*/) {
 }
 } // namespace lift_0066B000
 
-// [0x0066BB20]
+// [0x0066BB20] ExprParser::ExtROType::vfunc_46 (34 bytes)
 namespace lift_0066BB20 {
-extern void __stdcall ext_0066BA00(uint32_t* self);
-extern uint32_t __stdcall ext_0041CEB0(void* self, uint32_t arg1);
+extern void ext_0066BA00(void* self);
 
 // @name ExprParser::ExtROType::vfunc_46
 // @class ExprParser::ExtROType
-// @summary Resolves the value held in arg1, then forwards (arg1, arg2) through the subobject at +0x04 vtable slot 0xB8.
-// @field ExprParser::ExtROType +0x0 void* inner
-// @field ExprParser::ExtROType +0x4 void* field_0x04
-uint32_t __stdcall fn_0066BB20(uint32_t* arg1, uint32_t arg2) {
-    ext_0066BA00(arg1);
-    return ext_0041CEB0(arg1, arg2);
+// @summary Calls the base-class helper on self, then forwards (self, arg) to vtable slot 46 of the object at self+0x04.
+// @field ExprParser::ExtROType +0x04 void* field_0x04 // object pointer; its vtable slot 46 (+0xB8) is dispatched
+void fn_0066BB20(void* self, void* arg) {
+    ext_0066BA00(self);
+
+    auto* obj = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x04);
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using VFunc = void (*)(void* thisObj, void* a, void* b);
+    auto fn = reinterpret_cast<VFunc>(vtbl[46]);
+    fn(obj, self, arg);
 }
 } // namespace lift_0066BB20
