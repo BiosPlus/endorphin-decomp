@@ -8,38 +8,63 @@
 // Recovered field layout for TIFF:
 namespace lifted_layout {
 struct TIFF_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150, 0x007BAB60)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00798150, 0x007BAB60) // CONFLICT: multiple definitions at +0x0
+    // +0x0   char*                    tif_name  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x0
     // +0x8   uint32_t                 field_0x08  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0x8
-    // +0x8   uint32_t                 tif_mode  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 tif_mode  (evidence: 0x00798870, 0x007B1980) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint8_t                  field_0x0C  (evidence: 0x007AF360) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0xC
-    // +0xC   uint32_t                 tif_flags  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0xC
-    // +0x10  uint32_t                 field_0x10  (evidence: 0x007BAB60)
+    // +0xC   uint32_t                 tif_flags  (evidence: 0x00798870, 0x007B1980) // CONFLICT: multiple definitions at +0xC
+    // +0x10  uint32_t                 field_0x10  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 tif_curdir  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x10
+    // +0x14  uint32_t                 tif_diroff  (evidence: 0x007B1980)
     // +0x28  uint32_t                 image_length  (evidence: 0x00798150)
     // +0x40  uint8_t                  tif_samplesperpixel_shift  (evidence: 0x007BA3E0)
+    // +0x44  uint16_t                 tif_numberofstrips  (evidence: 0x007B1980)
     // +0x4E  uint16_t                 td_samplesperpixel  (evidence: 0x007BA270, 0x007BA300)
     // +0x50  uint32_t                 rows_per_strip  (evidence: 0x00798150)
     // +0xC8  uint32_t                 strips_per_image  (evidence: 0x00798150)
     // +0xCC  uint32_t                 num_strips  (evidence: 0x00798150)
-    // +0x150 uint16_t                 tif_header_magic  (evidence: 0x007B9D00, 0x007BA4B0)
-    // +0x154 uint32_t                 field_0x154  (evidence: 0x007BAB60)
+    // +0x150 uint8_t[8]               tif_header  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x150
+    // +0x150 uint16_t                 tif_header_magic  (evidence: 0x007B9D00, 0x007BA4B0) // CONFLICT: multiple definitions at +0x150
+    // +0x152 uint16_t                 tif_header_version  (evidence: 0x007B1980)
+    // +0x154 uint32_t                 field_0x154  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x154
+    // +0x154 uint32_t                 tif_header_diroff  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x154
     // +0x15C uint32_t*                tif_typeshift  (evidence: 0x007B9D00)
     // +0x160 uint32_t*                tif_typemask  (evidence: 0x007B9D00)
+    // +0x164 uint32_t                 tif_currow  (evidence: 0x007B1980)
+    // +0x168 uint16_t                 tif_curstrip  (evidence: 0x007B1980)
+    // +0x16C uint32_t                 tif_curtile  (evidence: 0x007B1980)
+    // +0x170 uint32_t                 tif_row  (evidence: 0x007B1980)
     // +0x174 uint32_t                 tif_dataoff  (evidence: 0x007BA3E0)
     // +0x178 uint16_t                 field_0x178  (evidence: 0x007BAB60)
     // +0x17C uint32_t                 field_0x17c  (evidence: 0x007BAB60)
     // +0x1A8 void*                    decode_strip_fn  (evidence: 0x00798150)
     // +0x1C0 void(*)(void*)           tif_cleanup  (evidence: 0x00798870)
-    // +0x1D8 uint32_t                 tif_rawdata  (evidence: 0x00798870)
-    // +0x1E8 uint32_t                 tif_rawdatasize  (evidence: 0x00798870)
-    // +0x1EC uint32_t                 tif_rawcc  (evidence: 0x00798870)
-    // +0x1F4 void(*)(uint32_t, uint32_t, uint32_t) tif_unmapproc  (evidence: 0x00798870)
+    // +0x1D8 uint32_t                 tif_rawcp  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1D8 uint32_t                 tif_rawdata  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x1D8
+    // +0x1DC uint32_t                 tif_rawcc  (evidence: 0x007B1980)
+    // +0x1E0 uint32_t                 tif_rawdata  (evidence: 0x007B1980)
+    // +0x1E4 uint32_t                 tif_rawdatasize  (evidence: 0x007B1980)
+    // +0x1E8 uint32_t                 tif_mapbase  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x1E8
+    // +0x1E8 uint32_t                 tif_rawdatasize  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x1E8
+    // +0x1EC uint32_t                 tif_mapsize  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x1EC
+    // +0x1EC uint32_t                 tif_rawcc  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x1EC
+    // +0x1F0 void*                    tif_mapproc  (evidence: 0x007B1980)
+    // +0x1F4 void(*)(uint32_t, uint32_t, uint32_t) tif_unmapproc  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x1F4
+    // +0x1F4 void*                    tif_unmapproc  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x1F4
     // +0x1F8 void*                    field_0x1f8  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x1F8
     // +0x1F8 uint32_t                 tif_clientdata  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x1F8
-    // +0x1FC void*                    field_0x1fc  (evidence: 0x007BAB60)
-    // +0x200 void*                    field_0x200  (evidence: 0x007BAB60)
-    // +0x204 void*                    field_0x204  (evidence: 0x007BAB60)
-    // +0x208 void(*)(uint32_t)        tif_closeproc  (evidence: 0x00798870)
+    // +0x1F8 void*                    tif_clientdata  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x1F8
+    // +0x1FC void*                    field_0x1fc  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x1FC
+    // +0x1FC void*                    tif_readproc  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x1FC
+    // +0x200 void*                    field_0x200  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x200
+    // +0x200 void*                    tif_writeproc  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x200
+    // +0x204 void*                    field_0x204  (evidence: 0x007BAB60) // CONFLICT: multiple definitions at +0x204
+    // +0x204 void*                    tif_seekproc  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x204
+    // +0x208 void(*)(uint32_t)        tif_closeproc  (evidence: 0x00798870) // CONFLICT: multiple definitions at +0x208
+    // +0x208 void*                    tif_closeproc  (evidence: 0x007B1980) // CONFLICT: multiple definitions at +0x208
+    // +0x20C void*                    tif_sizeproc  (evidence: 0x007B1980)
     // +0x210 void*                    post_decode_fn  (evidence: 0x00798150)
     // +0x214 uint32_t                 tif_base  (evidence: 0x00798870)
 };

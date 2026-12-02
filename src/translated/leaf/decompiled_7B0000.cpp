@@ -11835,3 +11835,236 @@ void fn_007B2F70(void* src, void** dst_slot) {
     }
 }
 } // namespace lift_007B2F70
+
+// [0x007B1980]
+namespace lift_007B1980 {
+// @name TIFFClientOpen
+// @summary Opens or creates a TIFF stream using client-supplied I/O callbacks and initializes a TIFF handle.
+// @field TIFF +0x00 char* tif_name
+// @field TIFF +0x08 uint32_t tif_mode
+// @field TIFF +0x0C uint32_t tif_flags
+// @field TIFF +0x10 uint32_t tif_curdir
+// @field TIFF +0x14 uint32_t tif_diroff
+// @field TIFF +0x44 uint16_t tif_numberofstrips
+// @field TIFF +0x150 uint8_t[8] tif_header
+// @field TIFF +0x152 uint16_t tif_header_version
+// @field TIFF +0x154 uint32_t tif_header_diroff
+// @field TIFF +0x164 uint32_t tif_currow
+// @field TIFF +0x168 uint16_t tif_curstrip
+// @field TIFF +0x16C uint32_t tif_curtile
+// @field TIFF +0x170 uint32_t tif_row
+// @field TIFF +0x1D8 uint32_t tif_rawcp
+// @field TIFF +0x1DC uint32_t tif_rawcc
+// @field TIFF +0x1E0 uint32_t tif_rawdata
+// @field TIFF +0x1E4 uint32_t tif_rawdatasize
+// @field TIFF +0x1E8 uint32_t tif_mapbase
+// @field TIFF +0x1EC uint32_t tif_mapsize
+// @field TIFF +0x1F0 void* tif_mapproc
+// @field TIFF +0x1F4 void* tif_unmapproc
+// @field TIFF +0x1F8 void* tif_clientdata
+// @field TIFF +0x1FC void* tif_readproc
+// @field TIFF +0x200 void* tif_writeproc
+// @field TIFF +0x204 void* tif_seekproc
+// @field TIFF +0x208 void* tif_closeproc
+// @field TIFF +0x20C void* tif_sizeproc
+
+extern int32_t ext_007B1920(const char* mode, uint32_t a2);
+extern uint32_t ext_0079AF40(uint32_t size);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
+extern void ext_007AF800(void* self);
+extern void ext_00798870(void* tif);
+extern void ext_007AEFD0(uint8_t* p);
+extern void ext_007B1E20(void* self, uint32_t mode, uint32_t flag);
+extern uint32_t ext_007994D0(void* self);
+extern void ext_007AEFF0(void* ptr);
+extern uint32_t ext_007AF940(void* self);
+
+void* fn_007B1980(
+    const char* name,
+    const char* mode,
+    void* clientdata,
+    uint32_t (*readproc)(void*, void*, uint32_t),
+    uint32_t (*writeproc)(void*, void*, uint32_t),
+    uint32_t (*seekproc)(void*, uint32_t, uint32_t),
+    void (*closeproc)(void*),
+    uint32_t (*sizeproc)(void*),
+    uint32_t (*mapproc)(void*, void*, void*),
+    void (*unmapproc)(void*, void*, uint32_t))
+{
+    int32_t m = ext_007B1920(mode, 0x009994CCu);
+    if (m == -1) {
+        closeproc(clientdata);
+        return nullptr;
+    }
+
+    size_t name_len = std::strlen(name) + 1;
+    uint32_t tif_addr = ext_0079AF40(static_cast<uint32_t>(name_len + 0x228u));
+    if (tif_addr == 0) {
+        ext_0079B140(0x009994CCu, 0x00AB1698u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)));
+        closeproc(clientdata);
+        return nullptr;
+    }
+
+    uint8_t* tif = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(tif_addr));
+    ext_0079AFE0(tif, 0, 0x228u);
+
+    char* tif_name = reinterpret_cast<char*>(tif + 0x228);
+    lift_field<char*>(tif, 0x00) = tif_name;
+    std::memcpy(tif_name, name, name_len);
+
+    lift_field<uint32_t>(tif, 0x16C) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(tif, 0x164) = 0xFFFFFFFFu;
+    lift_field<uint32_t>(tif, 0x1F8) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(clientdata));
+    lift_field<uint32_t>(tif, 0x08) = static_cast<uint32_t>(m) & ~0x300u;
+    lift_field<uint32_t>(tif, 0x1FC) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(readproc));
+    lift_field<uint32_t>(tif, 0x200) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(writeproc));
+    lift_field<uint32_t>(tif, 0x204) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(seekproc));
+    lift_field<uint32_t>(tif, 0x208) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(closeproc));
+    lift_field<uint32_t>(tif, 0x20C) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sizeproc));
+    lift_field<uint32_t>(tif, 0x1F0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mapproc));
+    lift_field<uint32_t>(tif, 0x1F4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(unmapproc));
+    lift_field<uint16_t>(tif, 0x168) = 0xFFFFu;
+    lift_field<uint32_t>(tif, 0x170) = 0;
+
+    ext_007AF800(tif);
+
+    uint32_t flags = 1u;
+    if (m == 0) {
+        flags = 0x801u;
+        flags |= 0x8000u;
+    } else if (m == 2) {
+        flags |= 0x8000u;
+    }
+    lift_field<uint32_t>(tif, 0x0C) = flags;
+
+    for (const char* p = mode; *p != '\0'; ++p) {
+        switch (*p) {
+            case 'b':
+                if ((static_cast<uint32_t>(m) & 0x100u) != 0) {
+                    lift_field<uint32_t>(tif, 0x0C) |= 0x80u;
+                }
+                break;
+            case 'l':
+                lift_field<uint32_t>(tif, 0x0C) = (lift_field<uint32_t>(tif, 0x0C) & ~1u) | 2u;
+                break;
+            case 'B':
+                lift_field<uint32_t>(tif, 0x0C) = (lift_field<uint32_t>(tif, 0x0C) & ~2u) | 1u;
+                break;
+            case 'c':
+                if (m == 0) {
+                    lift_field<uint32_t>(tif, 0x0C) |= 0x800u;
+                }
+                break;
+            case 'C':
+                if (m == 0) {
+                    lift_field<uint32_t>(tif, 0x0C) &= ~0x800u;
+                }
+                break;
+            case 'm':
+                if (m == 0) {
+                    lift_field<uint32_t>(tif, 0x0C) |= 0x8000u;
+                }
+                break;
+            case 'M':
+                if (m == 0) {
+                    lift_field<uint32_t>(tif, 0x0C) &= ~0x8000u;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    uint8_t* hdr = tif + 0x150;
+    if (readproc(clientdata, hdr, 8u) != 8u) {
+        if (lift_field<uint32_t>(tif, 0x08) == 0) {
+            ext_0079B140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)), 0x00AB1680u, 0);
+            lift_field<uint32_t>(tif, 0x08) = 0;
+            ext_00798870(tif);
+            return nullptr;
+        }
+
+        uint32_t swab_flag = lift_field<uint32_t>(tif, 0x0C) & 0x80u;
+        lift_field<uint16_t>(tif, 0x152) = 0x002Au;
+        uint16_t magic = (swab_flag != 0) ? 0x4D4Du : 0x4949u;
+        lift_field<uint16_t>(hdr, 0) = magic;
+        if (swab_flag != 0) {
+            ext_007AEFD0(tif + 0x152);
+        }
+
+        lift_field<uint32_t>(tif, 0x154) = 0;
+        seekproc(clientdata, 0, 0);
+        if (writeproc(clientdata, hdr, 8u) != 8u) {
+            ext_0079B140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)), 0x00AB1664u, 0);
+            lift_field<uint32_t>(tif, 0x08) = 0;
+            ext_00798870(tif);
+            return nullptr;
+        }
+
+        ext_007B1E20(tif, static_cast<uint32_t>(lift_field<uint16_t>(hdr, 0)), 0);
+        if (ext_007994D0(tif) == 0) {
+            lift_field<uint32_t>(tif, 0x08) = 0;
+            ext_00798870(tif);
+            return nullptr;
+        }
+        lift_field<uint32_t>(tif, 0x10) = 0;
+        return tif;
+    }
+
+    uint16_t magic = lift_field<uint16_t>(hdr, 0);
+    if (magic != 0x4D4Du && magic != 0x4949u) {
+        ext_0079B140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)), 0x00AB1638u, magic);
+        lift_field<uint32_t>(tif, 0x08) = 0;
+        ext_00798870(tif);
+        return nullptr;
+    }
+
+    ext_007B1E20(tif, magic, 0);
+    if ((lift_field<uint8_t>(tif, 0x0C) & 0x80u) != 0) {
+        ext_007AEFD0(tif + 0x152);
+        ext_007AEFF0(tif + 0x154);
+    }
+
+    uint16_t version = lift_field<uint16_t>(tif, 0x152);
+    if (version != 0x002Au) {
+        ext_0079B140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)), 0x00AB1608u, version);
+        lift_field<uint32_t>(tif, 0x08) = 0;
+        ext_00798870(tif);
+        return nullptr;
+    }
+
+    lift_field<uint32_t>(tif, 0x0C) |= 0x200u;
+    lift_field<uint32_t>(tif, 0x1D8) = 0;
+    lift_field<uint32_t>(tif, 0x1E0) = 0;
+    lift_field<uint32_t>(tif, 0x1DC) = 0;
+
+    if (mode[0] == 'a') {
+        if (ext_007994D0(tif) != 0) {
+            return tif;
+        }
+    } else if (mode[0] == 'r') {
+        lift_field<uint32_t>(tif, 0x14) = lift_field<uint32_t>(tif, 0x154);
+        if ((lift_field<uint32_t>(tif, 0x0C) & 0x800u) != 0) {
+            if (mapproc(clientdata, tif + 0x1E8, tif + 0x1EC) == 0) {
+                lift_field<uint32_t>(tif, 0x0C) &= ~0x800u;
+            }
+        }
+        if (ext_007AF940(tif) != 0) {
+            if (m != 0 && lift_field<uint16_t>(tif, 0x44) != 1) {
+                ext_0079B140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)), 0x00AB15C8u, 0);
+                lift_field<uint32_t>(tif, 0x08) = 0;
+                ext_00798870(tif);
+                return nullptr;
+            }
+            lift_field<uint32_t>(tif, 0x0C) |= 0x10u;
+            lift_field<uint32_t>(tif, 0x1E4) = 0xFFFFFFFFu;
+            return tif;
+        }
+    }
+
+    lift_field<uint32_t>(tif, 0x08) = 0;
+    ext_00798870(tif);
+    return nullptr;
+}
+} // namespace lift_007B1980
