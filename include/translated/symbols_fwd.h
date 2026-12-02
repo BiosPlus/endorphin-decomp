@@ -9090,7 +9090,7 @@ void* ext_00570350(void*, void*); // CDLCharacterIO::vfunc_3
 bool ext_00570380(void*); // readUntilNewline
 bool ext_005703C0(void*, void*); // readTokenFromLine
 void ext_00570410(void*, void*, void*); // ReadScaledAnglePair
-void ext_00570460(void*, float*, void*istream); // readTransformMatrix3x4
+void ext_00570460(void*, float*, void*); // readTransformMatrix3x4
 void ext_00570570(void*, void*, float, float, float); // addScaledVec3ToTarget_00570570
 uint32_t ext_005705E0(const std::string&); // ReadSegmentCount
 bool ext_00570700(void*, void*, void*); // readSectionUntilMarker
@@ -9243,7 +9243,7 @@ uint32_t ext_00579B10(void*, void*, uint32_t); // VIO::buildPacketBuffer
 void* ext_00579F40(const void*, const void*, void*); // CopyFloat5RangeAndAdvance
 uint8_t* ext_00579FA0(uint8_t*, uint8_t*, uint8_t*, void*); // copyConstructRecordVectorRange
 void ext_0057A040(void*, const std::string&); // VIO::vfunc_13
-bool ext_0057A1D0(void*, void*istream); // VIO::SkipSections_0057A1D0
+bool ext_0057A1D0(void*, void*); // VIO::SkipSections_0057A1D0
 uint32_t ext_0057A250(uint32_t, uint32_t, uint32_t); // std_vector_0x14::RelocateRangeBackwardWrapper
 void ext_0057A280(void*, uint32_t, const void*, void*); // constructRecordVectorArray
 bool ext_0057A320(void*, void*); // VIO::readHeaderAndSkipSections_0057A320

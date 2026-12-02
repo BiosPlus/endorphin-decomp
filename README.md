@@ -6,7 +6,7 @@ All in-scope application and engine functions have been translated into readable
 
 ## Status
 
-- **Translated C++20 Coverage (`src/translated/`):** **100.00% Complete** — all `22,835 / 22,835` assembly-backed functions lifted to portable C++20 (`4,065,036` bytes), passing `g++ -std=c++20 -Wall -Werror` compile-checks in CI.
+- **Translated C++20 Coverage (`src/translated/`):** **100.00% Complete** — all `22,835 / 22,835` assembly-backed functions lifted to portable C++20 (`4,065,036` bytes), with `25,169` canonical cross-TU forward declarations (`include/translated/symbols_fwd.h`), `22,246` unique linkable `::ext_XXXXXXXX` entrypoints, zero raw `_CxxThrowException` calls, passing `g++ -std=c++20 -Wall -Werror`, whole-repo 730-TU `ld -r` ODR checks, and a 23-TU native link smoke test in CI.
 - **Pure-C++ Byte-Matched Archive (`src/matched/`):** `2,830` pure-C++03 functions that byte-matched MSVC 2005 directly without any inline assembly.
 - **Symbols & Struct Recovery (`include/translated/`, `metadata/`):** `25,788 / 25,788` in-scope functions named (**100.00%**), `31,430` unique struct fields (`54,021` annotations across `2,519` classes), `26,873` indexed entries in [`metadata/symbols.json`](metadata/symbols.json), and `2,352` RTTI classes in [`metadata/classes.json`](metadata/classes.json).
 
@@ -21,8 +21,11 @@ src/
 ├── translated/     # Complete portable C++20 translation units (730 files), organized by subsystem
 └── matched/        # Pure-C++03 MSVC 2005 byte-matched functions (356 files, zero __asm)
 include/
-├── translated/     # 2,430 recovered C++20 class/struct headers with byte offsets + lift_compat.h
+├── translated/     # 2,432 recovered C++20 headers (class layouts, symbols_fwd.h, lift_compat.h, lift_exceptions.h)
 └── matched/        # 798 MSVC 2005 class headers for the byte-matched C++03 archive
+tests/
+├── link_smoke_test.sh  # Multi-TU native ELF link smoke test (AdvXMLParser + Geometry + BVHIO)
+└── link_smoke_stubs.cpp# External Win32/MFC/CRT/out-of-subsystem stubs for link smoke test
 metadata/
 ├── symbols.json    # Master index: VA -> name, class, signature, summary, file paths, and model attribution
 ├── classes.json    # 2,352 RTTI classes, inheritance hierarchies, and vtable layouts
@@ -60,6 +63,9 @@ g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-attributes \
 find src/translated -name '*.cpp' -print0 | \
   xargs -0 -P "$(nproc)" -I {} sh -c \
   'g++ -std=c++20 -c -o /dev/null -Wall -Werror -Wno-unused -Wno-attributes -Iinclude/translated -Iinclude/matched "$1" || exit 1' _ {}
+
+# Run the 23-TU multi-TU native link smoke test (AdvXMLParser + Geometry + BVHIO)
+./tests/link_smoke_test.sh
 ```
 
 ### 3. Contributing
