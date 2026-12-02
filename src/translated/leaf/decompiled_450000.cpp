@@ -9025,3 +9025,20 @@ void __thiscall sub_00454BE0(void* self, uint32_t val) {
     ext_00454BB0(reinterpret_cast<uint8_t*>(self) + 0x10C, val);
 }
 } // namespace lift_00454BE0
+
+// [0x00455CD0]
+namespace lift_00455CD0 {
+extern int __fastcall ext_004090C0(void* self);
+extern int __fastcall ext_00455CB0(void* self);
+
+// @name checkModeE81COrE81DByState
+// @summary Dispatches to isModeE81COrE81D (0x00455CB0 or 0x004090C0) based on whether field_0x98 is 0xA or 0xB.
+// @field Self +0x98 int32_t field_0x98
+extern int __fastcall fn_00455CD0(void* self) {
+    int32_t state = lift_field<int32_t>(self, 0x98);
+    if (state == 0xA || state == 0xB) {
+        return ext_00455CB0(self);
+    }
+    return ext_004090C0(self);
+}
+} // namespace lift_00455CD0

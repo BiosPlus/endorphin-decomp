@@ -422,6 +422,7 @@ struct Self_Fields {
     // +0x94  void*                    field_0x94  (evidence: 0x00581D90, 0x007F0990) // CONFLICT: multiple definitions at +0x94
     // +0x94  float                    inertiaY  (evidence: 0x007C5D30) // CONFLICT: multiple definitions at +0x94
     // +0x98  const char*              field_0x98  (evidence: 0x006B0520) // CONFLICT: multiple definitions at +0x98
+    // +0x98  int32_t                  field_0x98  (evidence: 0x00455CD0) // CONFLICT: multiple definitions at +0x98
     // +0x98  uint32_t                 field_0x98  (evidence: 0x00544B30, 0x00544FD0, 0x00581C00, 0x0069BE90, 0x0069C4A0, 0x007C9550) // CONFLICT: multiple definitions at +0x98
     // +0x98  void*                    field_0x98  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x98
     // +0x98  uint32_t                 subobj_98_vtable  (evidence: 0x00545680) // CONFLICT: multiple definitions at +0x98
