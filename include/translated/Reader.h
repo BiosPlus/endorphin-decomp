@@ -9,6 +9,7 @@
 namespace lifted_layout {
 struct Reader_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x007BBF10)
+    // +0x1C  uint32_t                 next_id  (evidence: 0x00872650)
     // +0x164 uint32_t                 field_0x164  (evidence: 0x007BBF10)
     // +0x1CC void*                    ctx  (evidence: 0x007BBF10)
     // +0x1E0 uint8_t*                 src  (evidence: 0x007BBF10)

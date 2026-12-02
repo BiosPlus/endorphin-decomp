@@ -1888,3 +1888,43 @@ void* __cdecl fn_00872490(void* cursor, uint32_t parent) {
     return elem;
 }
 } // namespace lift_00872490
+
+// [0x00872650]
+namespace lift_00872650 {
+// @name parseXmlDocument_00872650
+// @summary Allocates and constructs a 0x7C-byte XML node/document object, assigns a sequence ID from the reader, parses declaration, body, and trailing nodes, and throws on trailing data.
+// @field Reader +0x1C uint32_t next_id
+// @field XmlNode +0x38 uint32_t node_id
+
+
+extern void* ext_006A5C62(size_t size);
+extern uintptr_t ext_0063F6B0(void* self);
+extern void ext_00871E00(void* self, void* reader);
+extern void ext_008725F0(void* self, void* reader);
+extern void ext_00871D00(void* self, void* reader);
+extern bool ext_00870E90(void* reader);
+extern void ext_00870E40(void* reader, uint32_t err_code);
+
+uintptr_t fn_00872650(void* reader) {
+    void* raw = ext_006A5C62(0x7c);
+    uintptr_t node = 0;
+    if (raw != nullptr) {
+        node = ext_0063F6B0(raw);
+    }
+
+    uint32_t id = lift_field<uint32_t>(reader, 0x1c);
+    lift_field<uint32_t>(reader, 0x1c) = id + 1;
+    lift_field<uint32_t>(reinterpret_cast<void*>(node), 0x38) = id;
+
+    void* node_ptr = reinterpret_cast<void*>(node);
+    ext_00871E00(node_ptr, reader);
+    ext_008725F0(node_ptr, reader);
+    ext_00871D00(node_ptr, reader);
+
+    if (ext_00870E90(reader)) {
+        ext_00870E40(reader, 0x2b);
+    }
+
+    return node;
+}
+} // namespace lift_00872650
