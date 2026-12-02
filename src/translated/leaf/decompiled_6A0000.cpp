@@ -2409,85 +2409,6 @@ uint32_t fn_006A7944(void) {
 }
 } // namespace lift_006A7944
 
-// [0x006AD2E0] sub_006AD2E0 (215 bytes)
-namespace lift_006AD2E0 {
-// Known callee 0x006AD950: fn_006AD950 (Increments the 32-bit counter at offset +0x38 of the object passed in ecx.)
-void fn_006AD950(void* self);
-extern void ext_006AD950();
-extern int mem_009244D4;
-extern int mem_009242FC;
-
-// @name GWCPropertiesCtrl::initFromSource
-// @class GWCPropertiesCtrl
-// @summary Initializes this object from a source object: copies fields, bumps the refcount on the source's +0x04 object, calls two MFC assign/ctor slots, and invokes fn_006AD950 on the source's +0x44 pointer when non-null.
-// @field Unknown +0x00 uint32_t vtable
-// @field Unknown +0x04 void* field_0x04
-// @field Unknown +0x10 int32_t field_0x10
-// @field Unknown +0x14 int32_t field_0x14
-// @field Unknown +0x18 int32_t field_0x18
-// @field Unknown +0x1C int32_t field_0x1C
-// @field Unknown +0x20 int32_t field_0x20
-// @field Unknown +0x24 int32_t field_0x24
-// @field Unknown +0x28 int32_t field_0x28
-// @field Unknown +0x2C int32_t field_0x2C
-// @field Unknown +0x30 int32_t field_0x30
-// @field Unknown +0x34 int32_t field_0x34
-// @field Unknown +0x38 uint8_t field_0x38
-// @field Unknown +0x3C uint32_t field_0x3C
-// @field Unknown +0x40 uint8_t field_0x40
-// @field Unknown +0x41 uint8_t field_0x41
-// @field Unknown +0x44 void* field_0x44
-// @field Unknown +0x48 uint32_t field_0x48
-void fn_006AD2E0(void* self, void* src) {
-    using ThisCall0 = void (*)(void*);
-    using ThisCall1 = void (*)(void*, void*);
-
-    // Vtable pointer for this object.
-    lift_field<uint32_t>(self, 0x00) = 0x0099103C;
-
-    // Sub-objects at self+0x08 and self+0x0C are default-initialized through IAT slots.
-    uint8_t* sub08 = static_cast<uint8_t*>(self) + 0x08;
-    uint8_t* sub0C = static_cast<uint8_t*>(self) + 0x0C;
-    (*reinterpret_cast<ThisCall0*>(&mem_009242FC))(sub08);
-    (*reinterpret_cast<ThisCall0*>(&mem_009242FC))(sub0C);
-
-    lift_field<uint32_t>(self, 0x48) = lift_field<uint32_t>(src, 0x48);
-
-    // Share the object at src+0x04 and bump its refcount at +0x08.
-    void* shared = lift_field<void*>(src, 0x04);
-    lift_field<void*>(self, 0x04) = shared;
-    lift_field<int32_t>(shared, 0x08) += 1;
-
-    // Assign sub-objects from the source's sub-objects at src+0x08 and src+0x0C.
-    (*reinterpret_cast<ThisCall1*>(&mem_009244D4))(sub08, static_cast<uint8_t*>(src) + 0x08);
-    (*reinterpret_cast<ThisCall1*>(&mem_009244D4))(sub0C, static_cast<uint8_t*>(src) + 0x0C);
-
-    lift_field<int32_t>(self, 0x10) = lift_field<int32_t>(src, 0x10);
-    lift_field<int32_t>(self, 0x14) = lift_field<int32_t>(src, 0x14);
-    lift_field<int32_t>(self, 0x18) = lift_field<int32_t>(src, 0x18);
-    lift_field<int32_t>(self, 0x1C) = lift_field<int32_t>(src, 0x1C);
-
-    lift_field<int32_t>(self, 0x20) = 0;
-    lift_field<int32_t>(self, 0x24) = 0;
-    lift_field<int32_t>(self, 0x28) = 0;
-    lift_field<int32_t>(self, 0x2C) = 0;
-    lift_field<int32_t>(self, 0x34) = 0;
-    lift_field<int32_t>(self, 0x30) = 0;
-
-    lift_field<uint8_t>(self, 0x38) = lift_field<uint8_t>(src, 0x38);
-    lift_field<uint32_t>(self, 0x3C) = lift_field<uint32_t>(src, 0x3C);
-    lift_field<uint8_t>(self, 0x40) = 0;
-    lift_field<uint8_t>(self, 0x41) = 0;
-
-    // Source pointer at +0x44 is copied, then passed (as the callee's self) to fn_006AD950 when non-null.
-    void* ptr44 = lift_field<void*>(src, 0x44);
-    lift_field<void*>(self, 0x44) = ptr44;
-    if (ptr44 != nullptr) {
-        fn_006AD950(ptr44);
-    }
-}
-} // namespace lift_006AD2E0
-
 // [0x006A3340]
 namespace lift_006A3340 {
 extern const uint8_t mem_00990400[];
@@ -8077,3 +7998,80 @@ void fn_006A4C20(void* self, uint8_t* digest) {
     }
 }
 } // namespace lift_006A4C20
+
+// [0x006AD2E0]
+namespace lift_006AD2E0 {
+// @name copyConstructWithRefs
+// @summary Copy-constructs object: sets vtable, initializes/copies CStrings at +0x8 and +0xC, copies fields, zeroes +0x20..+0x34 and +0x40..+0x41, and increments refcounts on +0x4 and +0x44.
+// @field Self +0x00 uint32_t vtable
+// @field Self +0x04 void* refObj_0x04
+// @field Self +0x08 uint32_t cstr_0x08
+// @field Self +0x0C uint32_t cstr_0x0C
+// @field Self +0x10 uint32_t field_0x10
+// @field Self +0x14 uint32_t field_0x14
+// @field Self +0x18 uint32_t field_0x18
+// @field Self +0x1C uint32_t field_0x1C
+// @field Self +0x20 uint32_t field_0x20
+// @field Self +0x24 uint32_t field_0x24
+// @field Self +0x28 uint32_t field_0x28
+// @field Self +0x2C uint32_t field_0x2C
+// @field Self +0x30 uint32_t field_0x30
+// @field Self +0x34 uint32_t field_0x34
+// @field Self +0x38 uint8_t field_0x38
+// @field Self +0x3C uint32_t field_0x3C
+// @field Self +0x40 uint8_t field_0x40
+// @field Self +0x41 uint8_t field_0x41
+// @field Self +0x44 void* refObj_0x44
+// @field Self +0x48 uint32_t field_0x48
+
+extern void* mem_009242FC;
+extern void* mem_009244D4;
+extern void ext_006AD950(void* self);
+
+void* fn_006AD2E0(void* self, void* other) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    const uint8_t* src = static_cast<const uint8_t*>(other);
+
+    lift_field<uint32_t>(self, 0x00) = 0x0099103C;
+
+    auto ctor_cstr = reinterpret_cast<void(*)(void*)>(mem_009242FC);
+    ctor_cstr(base + 0x08);
+    ctor_cstr(base + 0x0C);
+
+    lift_field<uint32_t>(self, 0x48) = lift_field<uint32_t>(src, 0x48);
+
+    void* ref04 = lift_field<void*>(src, 0x04);
+    lift_field<void*>(self, 0x04) = ref04;
+    lift_field<uint32_t>(ref04, 0x08) += 1;
+
+    auto assign_cstr = reinterpret_cast<void(*)(void*, const void*)>(mem_009244D4);
+    assign_cstr(base + 0x08, src + 0x08);
+    assign_cstr(base + 0x0C, src + 0x0C);
+
+    lift_field<uint32_t>(self, 0x10) = lift_field<uint32_t>(src, 0x10);
+    lift_field<uint32_t>(self, 0x14) = lift_field<uint32_t>(src, 0x14);
+    lift_field<uint32_t>(self, 0x18) = lift_field<uint32_t>(src, 0x18);
+    lift_field<uint32_t>(self, 0x1C) = lift_field<uint32_t>(src, 0x1C);
+
+    lift_field<uint32_t>(self, 0x20) = 0;
+    lift_field<uint32_t>(self, 0x24) = 0;
+    lift_field<uint32_t>(self, 0x28) = 0;
+    lift_field<uint32_t>(self, 0x2C) = 0;
+    lift_field<uint32_t>(self, 0x34) = 0;
+    lift_field<uint32_t>(self, 0x30) = 0;
+
+    lift_field<uint8_t>(self, 0x38) = lift_field<uint8_t>(src, 0x38);
+    lift_field<uint32_t>(self, 0x3C) = lift_field<uint32_t>(src, 0x3C);
+
+    lift_field<uint8_t>(self, 0x40) = 0;
+    lift_field<uint8_t>(self, 0x41) = 0;
+
+    void* ref44 = lift_field<void*>(src, 0x44);
+    lift_field<void*>(self, 0x44) = ref44;
+    if (ref44 != nullptr) {
+        ext_006AD950(ref44);
+    }
+
+    return self;
+}
+} // namespace lift_006AD2E0
