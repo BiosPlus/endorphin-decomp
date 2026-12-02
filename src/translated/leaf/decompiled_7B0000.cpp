@@ -14093,3 +14093,30 @@ void fn_007B2A60(void* self, uint32_t nodeType, void* outArray) {
     }
 }
 } // namespace lift_007B2A60
+
+// [0x007B29C0]
+namespace lift_007B29C0 {
+// @name Scene3ds::FindOrCreateNode
+// @class Scene3ds
+// @summary Looks up a 3DS node by name and type, or searches for a 0x8000 chunk, clones it into dst_slot, and clears temporary chunk data.
+
+extern uint32_t ext_007A9BE0(uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern void ext_007B2F70(uint32_t src, uint32_t dst_slot);
+extern void ext_007B2D20(uint32_t chunk);
+
+uint32_t __cdecl fn_007B29C0(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
+    uint32_t res = ext_007A9BE0(arg1, arg2, arg3);
+    if (res != 0) {
+        return res;
+    }
+
+    uint32_t node = arg3;
+    ext_007B2D80(0, 0x8000, &node);
+    if (node != 0) {
+        ext_007B2F70(node, arg4);
+    }
+    ext_007B2D20(0);
+    return 0;
+}
+} // namespace lift_007B29C0
