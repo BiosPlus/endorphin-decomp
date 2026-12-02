@@ -5144,100 +5144,6 @@ uint8_t fn_00711DE0(void* self, void* other) {
 }
 } // namespace lift_00711DE0
 
-// [0x00717EC0]
-// @name Object::resetBuffersAndFillFlags_00717EC0
-// @class Object
-namespace lift_00717EC0 {
-// Known callee 0x006D7970: Unknown::ResetSubobjectAndSetCount (thiscall: this in ecx, one stack arg).
-extern void ext_006D7970(void* self, uint32_t n);
-// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, cdecl free-like, one stack arg).
-extern void ext_006A5C5C(void* block);
-// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk, cdecl alloc-like, returns eax).
-extern void* ext_006A5C62(uint32_t size);
-// Known callee 0x00718030: sub_00718030 (thiscall: this in ecx, returns count in eax).
-extern uint32_t ext_00718030(void* self);
-// Known callee 0x00718060: sub_00718060 (thiscall: this in ecx, returns count in eax).
-extern uint32_t ext_00718060(void* self);
-
-// Reads/writes a 32-bit pointer or dword slot at this+off.
-static inline uint32_t& slot(void* self, ptrdiff_t off) {
-    return lift_field<uint32_t>(self, off);
-}
-
-// If the slot holds a buffer, release it and clear the slot.
-static void releaseSlot(void* self, ptrdiff_t off) {
-    uint32_t& p = slot(self, off);
-    if (p != 0) {
-        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(p)));
-        p = 0;
-    }
-}
-
-// [0x00717EC0] sub_00717EC0 (336 bytes)
-// @name Unknown::resetBuffersAndFillFlags_00717EC0
-// @class Unknown
-// @summary Stores two count/size pairs, re-allocates four buffers (two sized by the sub-object counts, two sized by the stored counts), and sets every element of the two flag arrays to 1.
-// @field Unknown +0x1B0 int32_t field_0x1b0
-// @field Unknown +0x1B4 int32_t field_0x1b4
-// @field Unknown +0x1C0 uint32_t field_0x1c0
-// @field Unknown +0x1C4 uint32_t field_0x1c4
-// @field Unknown +0x1C8 uint32_t field_0x1c8
-// @field Unknown +0x1CC uint32_t field_0x1cc
-// @field Unknown +0x1D0 uint32_t field_0x1d0
-// @field Unknown +0x1D4 uint32_t field_0x1d4
-void fn_00717EC0(void* self, int32_t a1, uint32_t a2, int32_t a3, uint32_t a4) {
-    // Reset sub-object at +0x28 with a1*a3 elements.
-    ext_006D7970(self, static_cast<uint32_t>(a1 * a3));
-
-    lift_field<int32_t>(self, 0x1B0) = a1;
-    lift_field<uint32_t>(self, 0x1C0) = a2;
-    lift_field<int32_t>(self, 0x1B4) = a3;
-    lift_field<uint32_t>(self, 0x1C4) = a4;
-
-    releaseSlot(self, 0x1C8);
-    releaseSlot(self, 0x1CC);
-
-    // Buffer 0x1C8: sized by sub-object count * 8.
-    uint32_t n0 = ext_00718030(self);
-    slot(self, 0x1C8) = static_cast<uint32_t>(
-        reinterpret_cast<uintptr_t>(ext_006A5C62(n0 << 3)));
-
-    // Buffer 0x1CC: sized by second sub-object count * 8.
-    uint32_t n1 = ext_00718060(self);
-    slot(self, 0x1CC) = static_cast<uint32_t>(
-        reinterpret_cast<uintptr_t>(ext_006A5C62(n1 << 3)));
-
-    releaseSlot(self, 0x1D0);
-    releaseSlot(self, 0x1D4);
-
-    // Flag arrays: element count is the stored count, 4 bytes per element.
-    int32_t count0 = lift_field<int32_t>(self, 0x1B0);
-    slot(self, 0x1D0) = static_cast<uint32_t>(
-        reinterpret_cast<uintptr_t>(ext_006A5C62(static_cast<uint32_t>(count0) << 2)));
-
-    int32_t count1 = lift_field<int32_t>(self, 0x1B4);
-    slot(self, 0x1D4) = static_cast<uint32_t>(
-        reinterpret_cast<uintptr_t>(ext_006A5C62(static_cast<uint32_t>(count1) << 2)));
-
-    // Fill flag array 0x1D0 with 1s.
-    count0 = lift_field<int32_t>(self, 0x1B0);
-    uint32_t* flags0 = reinterpret_cast<uint32_t*>(
-        static_cast<uintptr_t>(slot(self, 0x1D0)));
-    for (int32_t i = 0; i < count0; ++i) {
-        flags0[i] = 1;
-    }
-
-    // Fill flag array 0x1D4 with 1s.
-    count1 = lift_field<int32_t>(self, 0x1B4);
-    uint32_t* flags1 = reinterpret_cast<uint32_t*>(
-        static_cast<uintptr_t>(slot(self, 0x1D4)));
-    for (int32_t i = 0; i < count1; ++i) {
-        flags1[i] = 1;
-    }
-}
-
-} // namespace lift_00717EC0
-
 // [0x00710310]
 namespace lift_00710310 {
 // @name FbxExporter::rebuildFromSource_00710310
@@ -9527,3 +9433,77 @@ extern void __cdecl fn_0071F2A0(int32_t idx, void* track, void* obj, int64_t del
     }
 }
 } // namespace lift_0071F2A0
+
+// [0x00717EC0]
+namespace lift_00717EC0 {
+// @name initGridBuffers
+// @summary Initializes grid dimensions, modes, and allocates/resets associated buffers.
+// @field Unknown +0x1b0 int32_t field_0x1b0
+// @field Unknown +0x1b4 int32_t field_0x1b4
+// @field Unknown +0x1c0 uint32_t field_0x1c0
+// @field Unknown +0x1c4 uint32_t field_0x1c4
+// @field Unknown +0x1c8 void* field_0x1c8
+// @field Unknown +0x1cc void* field_0x1cc
+// @field Unknown +0x1d0 uint32_t* field_0x1d0
+// @field Unknown +0x1d4 uint32_t* field_0x1d4
+
+
+extern void ext_006D7970(void* self, uint32_t n);
+extern void ext_006A5C5C(void* ptr);
+extern void* ext_006A5C62(uint32_t size);
+extern uint32_t ext_00718030(void* self);
+extern uint32_t ext_00718060(void* self);
+
+void fn_00717EC0(void* self, int32_t arg1, uint32_t arg2, int32_t arg3, uint32_t arg4) {
+    ext_006D7970(self, static_cast<uint32_t>(arg1 * arg3));
+
+    lift_field<int32_t>(self, 0x1b0) = arg1;
+    lift_field<uint32_t>(self, 0x1c0) = arg2;
+    lift_field<int32_t>(self, 0x1b4) = arg3;
+    lift_field<uint32_t>(self, 0x1c4) = arg4;
+
+    void*& bufA = lift_field<void*>(self, 0x1c8);
+    if (bufA != nullptr) {
+        ext_006A5C5C(bufA);
+        bufA = nullptr;
+    }
+
+    void*& bufB = lift_field<void*>(self, 0x1cc);
+    if (bufB != nullptr) {
+        ext_006A5C5C(bufB);
+        bufB = nullptr;
+    }
+
+    uint32_t spanA = ext_00718030(self);
+    bufA = ext_006A5C62(spanA << 3);
+
+    uint32_t spanB = ext_00718060(self);
+    bufB = ext_006A5C62(spanB << 3);
+
+    uint32_t*& arrA = lift_field<uint32_t*>(self, 0x1d0);
+    if (arrA != nullptr) {
+        ext_006A5C5C(arrA);
+        arrA = nullptr;
+    }
+
+    uint32_t*& arrB = lift_field<uint32_t*>(self, 0x1d4);
+    if (arrB != nullptr) {
+        ext_006A5C5C(arrB);
+        arrB = nullptr;
+    }
+
+    int32_t countA = lift_field<int32_t>(self, 0x1b0);
+    arrA = static_cast<uint32_t*>(ext_006A5C62(static_cast<uint32_t>(countA) << 2));
+
+    int32_t countB = lift_field<int32_t>(self, 0x1b4);
+    arrB = static_cast<uint32_t*>(ext_006A5C62(static_cast<uint32_t>(countB) << 2));
+
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x1b0); ++i) {
+        lift_field<uint32_t*>(self, 0x1d0)[i] = 1;
+    }
+
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x1b4); ++i) {
+        lift_field<uint32_t*>(self, 0x1d4)[i] = 1;
+    }
+}
+} // namespace lift_00717EC0
