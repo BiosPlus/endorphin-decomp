@@ -9503,3 +9503,77 @@ void* __thiscall fn_0047FC70(void* self) {
     return self;
 }
 } // namespace lift_0047FC70
+
+// [0x0047C380]
+namespace lift_0047C380 {
+extern void ext_0047C190();
+void fn_0047C190(void* self, void* nameOut);
+
+extern void ext_004BF830();
+void* fn_004BF830(const void* a0, uint32_t kind, uint32_t a2, uint32_t a3, uint32_t a4);
+
+extern void ext_004797D0();
+void* fn_004797D0(void* self, const void* key, const void* second);
+
+extern void* ext_00587450(void* self, void* arg); // sub_00587450, __thiscall
+
+// Imported MSVCP80 entry points (original asm called through IAT slots).
+extern void* ext_basic_string_copy_ctor(void* self, const void* src); // mem_00924FE0
+extern void ext_basic_string_dtor(void* self);                        // mem_00924FF4
+
+extern int mem_00924FE0;
+extern int mem_00924FF4;
+extern int mem_00AD9358; // std::string table, 28-byte entries
+
+// @name Unknown::createNamedAnimationEvent_0047C380
+// @class Unknown
+// @summary Copies table[kind] into a unique name, creates an AnimationEventData via the factory, registers it under that name in the tree at this+0x40, runs its hooks, and returns the new event.
+// @field Unknown +0x40 uint8_t field_0x40
+// @field Unknown +0x5c uint8_t field_0x5c
+void* fn_0047C380(void* self, uint32_t kind, uint32_t arg1, uint32_t arg2, uint32_t arg3, void* arg4) {
+    using VFnArg = void (*)(void* self, void* arg);
+    using VFnRetArg = void* (*)(void* self);
+    using VFnNoArg = void (*)(void* self);
+
+    (void)&ext_0047C190;
+    (void)&ext_004BF830;
+    (void)&ext_004797D0;
+    (void)&ext_00587450;
+    (void)&mem_00924FE0;
+    (void)&mem_00924FF4;
+
+    alignas(8) uint8_t name_buf[0x1C];
+    alignas(8) uint8_t pair_buf[0x10];
+
+    // name = table[kind]; then make it unique in place.
+    ext_basic_string_copy_ctor(name_buf, reinterpret_cast<uint8_t*>(&mem_00AD9358) + 28u * kind);
+    fn_0047C190(self, name_buf);
+
+    void* obj = fn_004BF830(name_buf, kind, arg1, arg2, arg3);
+
+    // {flag, obj} pair passed by address as the 'second' argument.
+    lift_field<uint8_t>(pair_buf, 0x00) = 1;
+    lift_field<void*>(pair_buf, 0x08) = obj;
+    fn_004797D0(static_cast<uint8_t*>(self) + 0x40, name_buf, pair_buf + 8);
+
+    ext_00587450(obj, static_cast<uint8_t*>(self) + 0x5c);
+
+    // obj->vfn[0x148](arg4)
+    void* vt = lift_field<void*>(obj, 0x00);
+    reinterpret_cast<VFnArg>(lift_field<void*>(vt, 0x148))(obj, arg4);
+
+    if (arg4 != nullptr) {
+        // token = arg4->sub->vfn[0x24](); obj->vfn[0x144](token)
+        void* sub = static_cast<uint8_t*>(arg4) + 0x04;
+        void* sub_vt = lift_field<void*>(sub, 0x00);
+        void* token = reinterpret_cast<VFnRetArg>(lift_field<void*>(sub_vt, 0x24))(sub);
+        reinterpret_cast<VFnArg>(lift_field<void*>(vt, 0x144))(obj, token);
+    }
+
+    // obj->vfn[0x168]()
+    reinterpret_cast<VFnNoArg>(lift_field<void*>(vt, 0x168))(obj);
+
+    ext_basic_string_dtor(name_buf);
+    return obj;
+}
+} // namespace lift_0047C380
