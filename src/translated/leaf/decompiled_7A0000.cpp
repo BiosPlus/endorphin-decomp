@@ -7308,3 +7308,42 @@ uint32_t fn_007A9880(uint32_t* p, uint32_t index) {
     return *reinterpret_cast<uint32_t*>(data + 8 * index + 4);
 }
 } // namespace lift_007A9880
+
+// [0x007A9C80]
+namespace lift_007A9C80 {
+void ext_007A9950(void* self);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name Unknown::Find3dsObjectByType
+// @class Unknown
+// @summary Builds the 3DS object table and returns the N-th object entry matching a given type/tag.
+// @field Unknown +0x10 void* objectTable
+void* fn_007A9C80(void* self, uint32_t index, uint32_t type) {
+    uint32_t matchCount = 0;
+    ext_007A9950(self);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return nullptr;
+    }
+
+    void* table = lift_field<void*>(self, 0x10);
+    uint32_t count = lift_field<uint32_t>(table, 0x0);
+    if (count == 0) {
+        return nullptr;
+    }
+
+    uint8_t* entries = lift_field<uint8_t*>(table, 0x4);
+    for (uint32_t i = 0; i < count; ++i) {
+        void* entryPtr = *reinterpret_cast<void**>(entries + i * 8 + 4);
+        if (*reinterpret_cast<uint32_t*>(entryPtr) == type) {
+            if (matchCount == index) {
+                return entryPtr;
+            }
+            ++matchCount;
+        }
+    }
+
+    return nullptr;
+}
+} // namespace lift_007A9C80

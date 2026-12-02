@@ -1250,7 +1250,7 @@ struct Unknown_Fields {
     // +0x10  uint32_t                 nodePtr  (evidence: 0x006AEB40) // CONFLICT: multiple definitions at +0x10
     // +0x10  void**                   nodesEnd  (evidence: 0x00674320) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    objectArrayHeader  (evidence: 0x007A9950) // CONFLICT: multiple definitions at +0x10
-    // +0x10  void*                    objectTable  (evidence: 0x007B2A10) // CONFLICT: multiple definitions at +0x10
+    // +0x10  void*                    objectTable  (evidence: 0x007A9C80, 0x007B2A10) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint8_t                  oneShot  (evidence: 0x00640CB0, 0x00648A20) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 owner  (evidence: 0x00530940, 0x00530B00) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    owner  (evidence: 0x00480B00, 0x00530370) // CONFLICT: multiple definitions at +0x10
