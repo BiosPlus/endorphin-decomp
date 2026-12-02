@@ -9180,3 +9180,227 @@ void __thiscall sub_005660E0(void* self, void* node, void* arg2, void* arg3) {
     }
 }
 } // namespace lift_005660E0
+
+// [0x00560B10]
+namespace lift_00560B10 {
+// @name Unknown::exportTransformKeyframes_00560B10
+// @class Unknown
+// @summary Exports position and Euler rotation keyframes from a node transform into two 3-channel animation curve vectors.
+// @field Unknown +0x16C uint8_t[16] field_0x16C
+// @field Unknown +0x180 uint8_t field_0x180
+// @field Unknown +0x1DC uint32_t field_0x1DC
+// @field Unknown +0x1E0 uint8_t field_0x1E0
+// @field Unknown +0x1F8 uint8_t[28] field_0x1F8
+// @field Unknown +0x214 uint8_t field_0x214
+// @field Unknown +0x420 uint32_t field_0x420
+// @field Unknown +0x478 int32_t field_0x478
+// @field Unknown +0x498 std::string field_0x498
+// @field Unknown +0x4B4 int32_t field_0x4B4
+
+
+extern int __cdecl ext_006629B0(void* self);
+extern bool __thiscall ext_006DC5F0(void* self, const char* name);
+extern void* __thiscall ext_006DC6A0(void* self, const char* name);
+extern int32_t __thiscall ext_006DC480(void* self);
+extern void __thiscall ext_0069B790(void* self, uint32_t n, const uint32_t* val);
+extern void __stdcall ext_0055E1A0(void* obj, int val1, int val2);
+extern uint32_t __thiscall ext_006C93D0(void* self);
+extern uint32_t __thiscall ext_006C93F0(void* self);
+extern uint32_t __thiscall ext_006C9410(void* self);
+extern uint32_t __thiscall ext_006C9370(void* self);
+extern uint32_t __thiscall ext_006C9390(void* self);
+extern uint32_t __thiscall ext_006C93B0(void* self);
+extern int32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_00586D00(void* self);
+extern void __thiscall ext_004803F0(void* self);
+extern void __thiscall ext_0067E650(void* self, float a);
+extern void __thiscall ext_0067E820(float* self, const float* rhs);
+extern void __thiscall ext_006944D0(void* self, void* src);
+extern void __thiscall ext_0067E510(void* self, const void* p);
+extern void __thiscall ext_0067DAD0(void* self, void* out);
+extern void __thiscall ext_00694B60(const float* mat, int order, float* out);
+extern float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+extern void __thiscall ext_00694A70(void* self, int32_t order_bits, const float* angles);
+extern void* __fastcall ext_00554260(void* self, int edx_unused);
+extern float* __thiscall ext_005542B0(void* self, float* out, const float* m);
+extern float* __thiscall ext_00556EB0(void* self, float* out, void* arg, float x, float y, float z);
+extern float* __thiscall ext_00553230(void* self, float* out, float x, float y, float z);
+extern float __thiscall ext_00661A30(void* self);
+extern void __fastcall ext_006DAE00(void* self, void* edx_unused, double scale);
+extern uint32_t __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern bool __thiscall ext_006CA4F0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int n);
+extern void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, float a11, float a12);
+extern uint32_t __thiscall ext_006CA520(void* self);
+extern void __cdecl ext_006A5C5C(void);
+extern const uint32_t mem_00924FF0;
+extern const uint32_t mem_00925134;
+
+extern bool __thiscall fn_00560B10(void* self, void* arg1, void* arg2) {
+    (void)arg2;
+    (void)mem_00924FF0;
+    (void)mem_00925134;
+    if (arg1 == nullptr) {
+        return true;
+    }
+
+    const std::string* nameStr = reinterpret_cast<const std::string*>(static_cast<const uint8_t*>(self) + 0x498);
+    if (lift_field<uint8_t>(self, 0x214) != 0) {
+        if ((ext_006629B0(static_cast<uint8_t*>(self) + 0x1F8) & 0xFF) != 0) {
+            if (lift_field<int32_t>(self, 0x4B4) == 0) {
+                ext_006DC5F0(arg1, nameStr->c_str());
+            }
+        }
+    }
+
+    const char* name = nameStr->c_str();
+    ext_006DC6A0(arg1, name);
+
+    using VFn10 = void(__thiscall*)(void*, const char*);
+    (*reinterpret_cast<VFn10**>(arg1))[10](arg1, nameStr->c_str());
+
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006DC480(arg1)));
+
+    uint32_t zero = 0;
+    uint32_t vec1[4] = {};
+    uint32_t vec2[4] = {};
+    ext_0069B790(vec1, 3, &zero);
+    ext_0069B790(vec2, 3, &zero);
+
+    ext_0055E1A0(entry, 8, 8);
+
+    uint32_t* v2 = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vec2[1]));
+    v2[0] = ext_006C93D0(entry);
+    v2[1] = ext_006C93F0(entry);
+    v2[2] = ext_006C9410(entry);
+
+    uint32_t* v1 = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(vec1[1]));
+    v1[0] = ext_006C9370(entry);
+    v1[1] = ext_006C9390(entry);
+    v1[2] = ext_006C93B0(entry);
+
+    float euler[3] = {0.0f, 0.0f, 0.0f};
+    float mat4[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    using VFn28 = uint8_t(__thiscall*)(void*);
+    if ((*reinterpret_cast<VFn28**>(arg1))[28](arg1) != 0) {
+        void* root = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00586D00(root);
+
+        float scratchMat4[16];
+        void* subArg = static_cast<uint8_t*>(arg1) + 4;
+        using SubVFn4 = float*(__thiscall*)(void*, float*, uint32_t, uint32_t);
+        float* srcMat = (*reinterpret_cast<SubVFn4**>(subArg))[4](
+            subArg,
+            scratchMat4,
+            lift_field<uint32_t>(self, 0x1DC),
+            lift_field<uint32_t>(self, 0x420));
+        std::memcpy(mat4, srcMat, sizeof(mat4));
+
+        if (lift_field<uint8_t>(self, 0x180) == 0) {
+            float rotMat[16];
+            ext_004803F0(rotMat);
+            ext_0067E650(rotMat, 1.5707964f);
+            ext_0067E820(mat4, rotMat);
+        }
+    } else {
+        void* subArg = static_cast<uint8_t*>(arg1) + 4;
+        using SubVFn3 = float*(__thiscall*)(void*, uint32_t);
+        float* srcMat = (*reinterpret_cast<SubVFn3**>(subArg))[3](
+            subArg,
+            lift_field<uint32_t>(self, 0x420));
+        std::memcpy(mat4, srcMat, sizeof(mat4));
+    }
+
+    float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    ext_006944D0(quat, mat4);
+    ext_0067E510(mat4, quat);
+
+    float hmat[16] = {};
+    hmat[1] = 1.0f;
+    hmat[5] = 1.0f;
+    hmat[9] = 1.0f;
+    ext_0067DAD0(mat4, hmat);
+    ext_00694B60(hmat, 0, euler);
+
+    float scaledPosOut[3];
+    float* scaledPos = ext_00554DC0(
+        static_cast<uint8_t*>(self) + 0x16C,
+        scaledPosOut,
+        mat4[12],
+        mat4[13],
+        mat4[14]);
+    float pos[3] = {scaledPos[0], scaledPos[1], scaledPos[2]};
+
+    if (lift_field<int32_t>(self, 0x478) == 1) {
+        float matA[10] = {};
+        float matB[10] = {};
+        float matC[10] = {};
+        float tmp1[9];
+        float tmp2[9];
+        ext_00694A70(matA, 0, reinterpret_cast<const float*>(static_cast<const uint8_t*>(arg1) + 0x210));
+        ext_00554260(matA, 0);
+        ext_00694A70(matB, 0, reinterpret_cast<const float*>(static_cast<const uint8_t*>(arg1) + 0x21C));
+        ext_00554260(matB, 0);
+        ext_00694A70(matC, 0, euler);
+        ext_005542B0(matB, tmp1, matC);
+        ext_005542B0(tmp1, tmp2, matA);
+        ext_00694B60(tmp2, 0, euler);
+    }
+
+    if (lift_field<uint8_t>(self, 0x1E0) != 0) {
+        float tmpVec[3];
+        float* res = ext_00556EB0(self, tmpVec, arg1, euler[0], euler[1], euler[2]);
+        euler[0] = res[0];
+        euler[1] = res[1];
+        euler[2] = res[2];
+    }
+
+    {
+        float tmpVec[3];
+        float* res = ext_00553230(static_cast<uint8_t*>(self) + 0x16C, tmpVec, euler[0], euler[1], euler[2]);
+        euler[0] = res[0];
+        euler[1] = res[1];
+        euler[2] = res[2];
+    }
+
+    float f = ext_00661A30(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x420))));
+    double d = static_cast<double>(lift_field<int32_t>(self, 0x4B4)) / static_cast<double>(f);
+    int64_t timeVal = 0;
+    ext_006DAE00(&timeVal, nullptr, d);
+
+    uint32_t timeLo = static_cast<uint32_t>(static_cast<uint64_t>(timeVal) & 0xFFFFFFFFu);
+    uint32_t timeHi = static_cast<uint32_t>(static_cast<uint64_t>(timeVal) >> 32);
+
+    for (int i = 0; i < 3; ++i) {
+        void* obj1 = reinterpret_cast<void*>(static_cast<uintptr_t>(v2[i]));
+        uint32_t idx1 = ext_006CADF0(obj1, timeLo, timeHi, 0);
+        ext_006CA4F0(obj1);
+        void* e1 = ext_006CA020(obj1, static_cast<int>(idx1));
+        int32_t eulerBits;
+        std::memcpy(&eulerBits, &euler[i], sizeof(eulerBits));
+        ext_006C9AB0(e1, timeLo, timeHi, eulerBits, 4, 0x100, 0.0f, 0.0f, 0, 0.33333334f, 0.33333334f, 0.0f, 0.0f);
+        ext_006CA520(obj1);
+
+        void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(v1[i]));
+        uint32_t idx2 = ext_006CADF0(obj2, timeLo, timeHi, 0);
+        ext_006CA4F0(obj2);
+        void* e2 = ext_006CA020(obj2, static_cast<int>(idx2));
+        int32_t posBits;
+        std::memcpy(&posBits, &pos[i], sizeof(posBits));
+        ext_006C9AB0(e2, timeLo, timeHi, posBits, 4, 0x100, 0.0f, 0.0f, 0, 0.33333334f, 0.33333334f, 0.0f, 0.0f);
+        ext_006CA520(obj2);
+    }
+
+    using FreeFn = void(__cdecl*)(void*);
+    reinterpret_cast<FreeFn>(ext_006A5C5C)(v2);
+    reinterpret_cast<FreeFn>(ext_006A5C5C)(v1);
+
+    return true;
+}
+} // namespace lift_00560B10
