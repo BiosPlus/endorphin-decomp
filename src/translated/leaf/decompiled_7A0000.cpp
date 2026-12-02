@@ -8372,3 +8372,135 @@ extern void fn_007A6A50(void* srcChunk, void** pOutLight) {
     ext_007B2CD0(&clonedChunk);
 }
 } // namespace lift_007A6A50
+
+// [0x007A6010]
+namespace lift_007A6010 {
+// @name Scene3ds::AddCamera
+// @class Scene3ds
+// @summary Adds or replaces a 3DS camera chunk (0x4700) and its subchunks in the 3DS scene.
+// @field Camera3ds +0x00 char[12] name
+// @field Camera3ds +0x0C float[3] pos
+// @field Camera3ds +0x18 float[3] target
+// @field Camera3ds +0x24 float bank
+// @field Camera3ds +0x28 float focalLength
+// @field Camera3ds +0x2C uint8_t hasSeeCone
+// @field Camera3ds +0x30 float nearRange
+// @field Camera3ds +0x34 float farRange
+
+    void ext_007AA510(uint32_t idx);
+    void ext_007B2D80(void* node, uint32_t key, void** out);
+    void ext_007B2C20(void** slot);
+    void ext_007B2E50(void* list, void* node);
+    void ext_007A94F0(void* self, const char* name, void** out);
+    void ext_007B2D20(void* chunk);
+    void* ext_007B3CB0(void** slot, uint32_t value);
+    void ext_007A95C0(void* p);
+    void ext_007B2E20(void* self, void* value);
+
+    extern uint8_t mem_00B61219;
+    extern uint8_t mem_00B61218;
+    extern uint32_t mem_00925208;
+    extern uint32_t mem_00997D90;
+    extern uint32_t mem_00997D88;
+    extern uint32_t mem_00997D9C;
+    extern float mem_00997DA8;
+
+void fn_007A6010(void** self, const uint8_t* cam) {
+    void* obj_chunk = nullptr;
+    void* key_chunk = nullptr;
+    void* mdata_chunk = nullptr;
+
+    if (self == nullptr || cam == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) return;
+    }
+
+    if (*self == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) return;
+    }
+
+    if (*reinterpret_cast<uint32_t*>(*self) != 0x4D4D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) return;
+    }
+
+    ext_007B2D80(*self, 0x3D3D, &mdata_chunk);
+    if (mdata_chunk == nullptr) {
+        ext_007B2C20(&mdata_chunk);
+        ext_007B2E50(*self, mdata_chunk);
+    }
+
+    const char* cam_name = reinterpret_cast<const char*>(cam);
+    ext_007A94F0(self, cam_name, &obj_chunk);
+    if (obj_chunk != nullptr) {
+        ext_007B2D80(obj_chunk, 0x8000, &key_chunk);
+        ext_007B2D20(obj_chunk);
+        obj_chunk = nullptr;
+    }
+
+    void* payload = ext_007B3CB0(&obj_chunk, 0x4000);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    using MallocFn = void* (__cdecl*)(uint32_t);
+    MallocFn p_malloc = reinterpret_cast<MallocFn>(mem_00925208);
+
+    uint32_t name_len = static_cast<uint32_t>(std::strlen(cam_name)) + 1;
+    char* name_copy = static_cast<char*>(p_malloc(name_len));
+    *reinterpret_cast<char**>(payload) = name_copy;
+    std::memcpy(name_copy, cam_name, name_len);
+
+    ext_007B2E50(mdata_chunk, obj_chunk);
+    ext_007A95C0(mdata_chunk);
+
+    void* cam_chunk = nullptr;
+    ext_007B2C20(&cam_chunk);
+    *reinterpret_cast<uint32_t*>(cam_chunk) = 0x4700;
+    ext_007B2E20(obj_chunk, cam_chunk);
+
+    uint32_t cam_size = mem_00997D9C + 2 * (mem_00997D88 + mem_00997D90);
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(cam_chunk) + 4) = cam_size;
+
+    uint32_t* cam_data = static_cast<uint32_t*>(p_malloc(0x20));
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(cam_chunk) + 0x0C) = cam_data;
+
+    const uint32_t* src_dwords = reinterpret_cast<const uint32_t*>(cam + 0x0C);
+    for (int i = 0; i < 7; ++i) {
+        cam_data[i] = src_dwords[i];
+    }
+    float focal = *reinterpret_cast<const float*>(cam + 0x28);
+    *reinterpret_cast<float*>(&cam_data[7]) = mem_00997DA8 / focal;
+
+    if (cam[0x2C] != 0) {
+        void* see_cone = nullptr;
+        ext_007B2C20(&see_cone);
+        *reinterpret_cast<uint32_t*>(see_cone) = 0x4710;
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(see_cone) + 4) = 6;
+        ext_007B2E20(cam_chunk, see_cone);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(cam_chunk) + 4) +=
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(see_cone) + 4);
+    }
+
+    void* range_chunk = nullptr;
+    ext_007B2C20(&range_chunk);
+    *reinterpret_cast<uint32_t*>(range_chunk) = 0x4720;
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(range_chunk) + 4) = mem_00997D88 + mem_00997D88;
+
+    uint32_t* range_data = static_cast<uint32_t*>(p_malloc(8));
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(range_chunk) + 0x0C) = range_data;
+    range_data[0] = *reinterpret_cast<const uint32_t*>(cam + 0x30);
+    range_data[1] = *reinterpret_cast<const uint32_t*>(cam + 0x34);
+
+    ext_007B2E20(cam_chunk, range_chunk);
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(cam_chunk) + 4) +=
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(range_chunk) + 4);
+
+    if (key_chunk != nullptr) {
+        ext_007B2E20(obj_chunk, key_chunk);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(obj_chunk) + 4) +=
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(key_chunk) + 4);
+    }
+}
+} // namespace lift_007A6010
