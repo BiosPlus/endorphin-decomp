@@ -8270,3 +8270,196 @@ double __thiscall fn_006CBF00(void* self, int32_t idx) {
     return (s2 + static_cast<double>(s1)) * (mem_0092A270 - static_cast<double>(f0)) * mem_00993828;
 }
 } // namespace lift_006CBF00
+
+// [0x006CB190]
+namespace lift_006CB190 {
+// @name KeyframeTrack::ComputeIncomingTangent
+// @class KeyframeTrack
+// @summary Computes the incoming/interpolated tangent slope at keyframe index idx based on interpolation mode and flags.
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern double __fastcall ext_006CBF00(void* self, void* edx_unused, int32_t idx);
+extern void* __fastcall ext_006CA060(void* self, void* edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006C9C30(void* self);
+extern uint32_t __fastcall ext_006C9CD0(void* self);
+extern float __fastcall ext_006C9E60(void* self, void* edx_unused, uint32_t idx);
+extern float __fastcall ext_006C9E80(void* self);
+extern DWORD* __fastcall ext_006C9F00(void* self, void* edx_unused, DWORD* out);
+extern void* __fastcall ext_006DBE10(void* self, DWORD edx_unused, void* arg);
+extern double __fastcall ext_006DADE0(void* self);
+extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
+extern void* __cdecl ext_00722CA0(void* out, void* arg1, void* src, int32_t arg3);
+
+extern uint8_t mem_00B5FFC7;
+extern const double mem_0092A270;
+extern const double mem_00993828;
+extern const uint32_t mem_00993838;
+
+static double compute_tcb_tangent(void* self, void* k_prev, void* k_curr, int32_t idx, float p0, float p1, float p2) {
+    int32_t count = ext_006CA6A0(self);
+    if (idx < count - 1) {
+        void* k_next = ext_006CA060(self, nullptr, idx + 1);
+        float v_next = ext_006C9E80(k_next);
+        float v_curr = ext_006C9E80(k_curr);
+        double dv1 = (static_cast<double>(v_next) - static_cast<double>(v_curr)) *
+                     (mem_0092A270 - static_cast<double>(p2)) *
+                     (static_cast<double>(p1) + mem_0092A270);
+        DWORD pair_curr[2];
+        DWORD pair_next[2];
+        DWORD* pc = ext_006C9F00(k_curr, nullptr, pair_curr);
+        DWORD* pn = ext_006C9F00(k_next, nullptr, pair_next);
+        void* diff1 = ext_006DBE10(pn, 0, pc);
+        double dt1 = ext_006DADE0(diff1);
+        float s1 = static_cast<float>(dv1 / dt1);
+        if (k_curr == k_next) {
+            return (mem_0092A270 - static_cast<double>(p0)) * static_cast<double>(s1);
+        }
+        float v_curr2 = ext_006C9E80(k_curr);
+        float v_prev = ext_006C9E80(k_prev);
+        double dv2 = (static_cast<double>(v_curr2) - static_cast<double>(v_prev)) *
+                     (mem_0092A270 - static_cast<double>(p1)) *
+                     (static_cast<double>(p2) + mem_0092A270);
+        DWORD pair_prev[2];
+        DWORD pair_curr2[2];
+        DWORD* pp = ext_006C9F00(k_prev, nullptr, pair_prev);
+        DWORD* pc2 = ext_006C9F00(k_curr, nullptr, pair_curr2);
+        void* diff2 = ext_006DBE10(pc2, 0, pp);
+        double dt2 = ext_006DADE0(diff2);
+        return ((dv2 / dt2) + static_cast<double>(s1)) *
+               (mem_0092A270 - static_cast<double>(p0)) *
+               mem_00993828;
+    }
+
+    float v_curr = ext_006C9E80(k_curr);
+    float v_prev = ext_006C9E80(k_prev);
+    double dv2 = (static_cast<double>(v_curr) - static_cast<double>(v_prev)) *
+                 (mem_0092A270 - static_cast<double>(p1)) *
+                 (static_cast<double>(p2) + mem_0092A270);
+    DWORD pair_prev[2];
+    DWORD pair_curr[2];
+    DWORD* pp = ext_006C9F00(k_prev, nullptr, pair_prev);
+    DWORD* pc = ext_006C9F00(k_curr, nullptr, pair_curr);
+    void* diff2 = ext_006DBE10(pc, 0, pp);
+    double dt2 = ext_006DADE0(diff2);
+    return (dv2 / dt2) * (mem_0092A270 - static_cast<double>(p0));
+}
+
+static double eval_prev_mode(void* self, void* k_prev, int32_t idx) {
+    uint32_t mode_prev = ext_006C9CD0(k_prev);
+    if (mode_prev == 0x400 || mode_prev == 0xC00) {
+        return static_cast<double>(ext_006C9DC0(k_prev, 0, 1));
+    }
+    if (mode_prev == 0x100 || mode_prev == 0x900) {
+        double v = static_cast<double>(ext_006C9DC0(k_prev, 0, 1));
+        double result = 0.0;
+        ext_00722CA0(&result, &v, self, idx);
+        return result;
+    }
+    return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+}
+
+double __thiscall fn_006CB190(void* self, int32_t idx) {
+    if (idx <= 0) {
+        if (ext_006CA6A0(self) <= 1) {
+            return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+        }
+        return ext_006CBF00(self, nullptr, idx);
+    }
+
+    void* k_prev = ext_006CA060(self, nullptr, idx - 1);
+    uint32_t flags_prev = ext_006C9C30(k_prev);
+
+    if (flags_prev == 2) {
+        return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+    }
+
+    if (flags_prev == 4) {
+        void* k_curr = ext_006CA060(self, nullptr, idx);
+        float v_prev = ext_006C9E80(k_prev);
+        float v_curr = ext_006C9E80(k_curr);
+        double dv = static_cast<double>(v_prev) - static_cast<double>(v_curr);
+        DWORD pair_curr[2];
+        DWORD pair_prev[2];
+        DWORD* pc = ext_006C9F00(k_curr, nullptr, pair_curr);
+        DWORD* pp = ext_006C9F00(k_prev, nullptr, pair_prev);
+        void* diff = ext_006DBE10(pp, 0, pc);
+        double dt = ext_006DADE0(diff);
+        return dv / dt;
+    }
+
+    if (flags_prev != 8) {
+        return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+    }
+
+    void* k_curr = ext_006CA060(self, nullptr, idx);
+    uint32_t flags_curr = ext_006C9C30(k_curr);
+
+    if (flags_curr != 8) {
+        if (flags_curr == 4) {
+            uint32_t mode_prev = ext_006C9CD0(k_prev);
+            if (mode_prev == 0x200) {
+                int32_t count = ext_006CA6A0(self);
+                if (idx >= count - 1) {
+                    return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+                }
+                return ext_006CBF00(self, nullptr, idx);
+            }
+            if (mode_prev == 0x400 || mode_prev == 0xC00 || mode_prev == 0x100 || mode_prev == 0x900) {
+                return eval_prev_mode(self, k_prev, idx);
+            }
+            return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+        }
+        if (ext_006C9C30(k_curr) != 2) {
+            return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+        }
+        return eval_prev_mode(self, k_prev, idx);
+    }
+
+    uint32_t mode_curr = ext_006C9CD0(k_curr);
+    if (mode_curr == 0x100 || mode_curr == 0x900) {
+        if (ext_006CA6A0(self) <= 1) {
+            return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+        }
+        double v = static_cast<double>(ext_006C9DC0(k_prev, 0, 1));
+        double result = 0.0;
+        ext_00722CA0(&result, &v, self, idx);
+        return result;
+    }
+
+    if (mode_curr == 0x400) {
+        uint32_t mode_prev = ext_006C9CD0(k_prev);
+        if (mode_prev == 0x200) {
+            int32_t count = ext_006CA6A0(self);
+            if (idx >= count - 1) {
+                return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+            }
+            return static_cast<double>(ext_006C9DC0(k_curr, 0, 0));
+        }
+        return static_cast<double>(ext_006C9DC0(k_prev, 0, 1));
+    }
+
+    if (mode_curr == 0x200) {
+        if (mem_00B5FFC7 != 0) {
+            return ext_006CBF00(self, nullptr, idx);
+        }
+        float p0 = ext_006C9E60(k_curr, nullptr, 0);
+        float p1 = ext_006C9E60(k_curr, nullptr, 1);
+        float p2 = ext_006C9E60(k_curr, nullptr, 2);
+        void* k_prev2 = ext_006CA060(self, nullptr, idx - 1);
+        return compute_tcb_tangent(self, k_prev2, k_curr, idx, p0, p1, p2);
+    }
+
+    if (mode_curr == 0xC00) {
+        uint32_t mode_prev = ext_006C9CD0(k_prev);
+        if (mode_prev != 0x200) {
+            return static_cast<double>(ext_006C9DC0(k_prev, 0, 1));
+        }
+        float p0 = ext_006C9E60(k_prev, nullptr, 0);
+        float p1 = ext_006C9E60(k_prev, nullptr, 1);
+        float p2 = ext_006C9E60(k_prev, nullptr, 2);
+        return compute_tcb_tangent(self, k_prev, k_curr, idx, p0, p1, p2);
+    }
+
+    return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+}
+} // namespace lift_006CB190
