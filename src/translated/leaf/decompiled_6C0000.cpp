@@ -8990,3 +8990,224 @@ extern float __fastcall fn_006CD350(void* self, uint32_t /*edx*/, int64_t time, 
     return ext_006CD7C0(self, 0, t);
 }
 } // namespace lift_006CD350
+
+// [0x006CE0C0]
+namespace lift_006CE0C0 {
+// @name KeyframeTrack::InsertOrUpdateKeyframe
+// @class KeyframeTrack
+// @summary Inserts or updates a keyframe at the current/given timestamp and updates neighboring tangent/state blocks.
+// @field KeyframeTrack +0x24 int32_t keyframeCount
+// @field KeyframeTrack +0x48 uint32_t timestampLo
+// @field KeyframeTrack +0x4C uint32_t timestampHi
+// @field KeyframeTrack +0x50 uint32_t defaultValue
+
+    int __thiscall ext_006CE0A0(void* self);
+    void __thiscall ext_006C9F60(void* self);
+    void __thiscall ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, float a5, uint32_t a6);
+    void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, int32_t a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, float a11, float a12);
+    int32_t __thiscall ext_006CABD0(void* self, uint32_t lo, uint32_t hi, void* entry, uint32_t a4);
+    double __thiscall ext_006CAEF0(void* self, uint32_t lo, uint32_t hi, int32_t* outIndex);
+    int32_t ext_00872828(double val);
+    uint8_t* __thiscall ext_006C9A90(void* self);
+    int32_t __thiscall ext_006CA6A0(void* self);
+    void* __thiscall ext_006CC290(void* self, void* out, int32_t index);
+    void* __thiscall ext_006CB860(void* self, void* out, int32_t index);
+    double __thiscall ext_006CDB40(void* self, uint32_t lo, uint32_t hi, int32_t* outIndex);
+    double __thiscall ext_006CDDB0(void* self, uint32_t lo, uint32_t hi, int32_t* outIndex);
+    void* __thiscall ext_006CA060(void* self, int32_t index);
+    void __thiscall ext_00789BA0(void* self, int32_t value);
+    void __thiscall ext_0079E5B0(void* self, uint32_t lo, uint32_t hi);
+    void __thiscall ext_006D03E0(void* self, uint32_t mask, int32_t value);
+    void __thiscall ext_006C9D00(void* self, uint32_t arg);
+    void __thiscall ext_006C9E70(void* self, int32_t idx, float value);
+    void __thiscall ext_006CBAC0(void* self, int32_t index, uint8_t state[24]);
+    void __thiscall ext_006CC3E0(void* self, int32_t index, uint8_t state[24]);
+
+    extern double mem_00993830;
+    extern double mem_0092A278;
+    extern double mem_009334D8;
+    extern double (*mem_009251DC)(double);
+    extern double (*mem_0092520C)(double);
+
+static void initEntry40(
+    uint8_t* entry,
+    void* self,
+    uint32_t type,
+    uint32_t flags,
+    uint8_t flagA,
+    void* stateA,
+    void* stateB
+) {
+    uint32_t tsLo = lift_field<uint32_t>(self, 0x48);
+    uint32_t tsHi = lift_field<uint32_t>(self, 0x4C);
+    uint32_t defVal = lift_field<uint32_t>(self, 0x50);
+    const float oneThird = 0.33333334f; // 0x3EAAAAAB
+
+    if (type == 8) {
+        if (flags == 0x200) {
+            float f = flagA ? static_cast<float>(mem_00993830) : static_cast<float>(mem_0092A278);
+            ext_006C9B70(stateA, tsLo, tsHi, defVal, 0, f, 0);
+            return;
+        }
+        if (flags == 0x100) {
+            float f = flagA ? static_cast<float>(mem_009334D8) : static_cast<float>(mem_0092A278);
+            uint32_t mode = flagA ? 0x900u : 0x100u;
+            ext_006C9AB0(stateB, tsLo, tsHi, defVal, 8, mode, f, 0.0f, 0, oneThird, oneThird, 0.0f, 0.0f);
+            return;
+        }
+        ext_006C9AB0(stateB, tsLo, tsHi, defVal, 8, flags, 0.0f, 0.0f, 0, oneThird, oneThird, 0.0f, 0.0f);
+        return;
+    }
+
+    ext_006C9AB0(stateB, tsLo, tsHi, defVal, type, flags, 0.0f, 0.0f, 0, oneThird, oneThird, 0.0f, 0.0f);
+}
+
+extern int __thiscall fn_006CE0C0(
+    void* self,
+    uint32_t a1,
+    uint32_t type,
+    uint32_t flags,
+    uint8_t flagA,
+    uint8_t flagB,
+    uint32_t tsArgLo,
+    uint32_t tsArgHi,
+    double tolerance
+) {
+    (void)tsArgHi;
+    uint32_t eax = tsArgLo;
+    uint32_t ecx = tsArgLo;
+    if (eax != 0xFFFFFFFFu || ecx != 0x7FFFFFFFu) {
+        lift_field<uint32_t>(self, 0x48) = eax;
+        lift_field<uint32_t>(self, 0x4C) = ecx;
+    }
+
+    if (static_cast<uint8_t>(ext_006CE0A0(self)) == 0) {
+        return 1;
+    }
+
+    uint32_t count = lift_field<uint32_t>(self, 0x24);
+    if (count == 0) {
+        uint8_t entry[40];
+        std::memset(entry, 0, sizeof(entry));
+        ext_006C9F60(entry);
+        ext_006C9F60(entry);
+        initEntry40(entry, self, type, flags, flagA, entry + 0x0C, entry + 0x18);
+        ext_006CABD0(self, lift_field<uint32_t>(self, 0x48), lift_field<uint32_t>(self, 0x4C), entry, a1);
+        return 0;
+    }
+
+    double fracIdx = ext_006CAEF0(self, lift_field<uint32_t>(self, 0x48), lift_field<uint32_t>(self, 0x4C), nullptr);
+    int32_t leftIdx = ext_00872828(mem_009251DC(fracIdx + tolerance));
+    int32_t rightIdx = ext_00872828(mem_0092520C(fracIdx - tolerance));
+
+    int32_t exactIdx = -1;
+    if (leftIdx == rightIdx) {
+        exactIdx = leftIdx;
+        leftIdx--;
+        rightIdx++;
+    }
+
+    uint8_t stateLeft[24];
+    uint8_t stateCurA[24];
+    uint8_t stateCurB[24];
+    uint8_t stateRight[24];
+    ext_006C9A90(stateLeft);
+    ext_006C9A90(stateCurA);
+    ext_006C9A90(stateCurB);
+    ext_006C9A90(stateRight);
+
+    int32_t total = ext_006CA6A0(self);
+    bool hasRight = (rightIdx < total);
+    bool hasLeft = (leftIdx >= 0);
+
+    uint8_t tmpState[24];
+    if (hasLeft) {
+        std::memcpy(stateLeft, ext_006CC290(self, tmpState, leftIdx), 24);
+        if (!hasRight) {
+            std::memcpy(stateRight, ext_006CC290(self, tmpState, leftIdx), 24);
+        }
+    }
+    if (hasRight) {
+        std::memcpy(stateRight, ext_006CB860(self, tmpState, rightIdx), 24);
+        if (!hasLeft) {
+            std::memcpy(stateLeft, ext_006CB860(self, tmpState, rightIdx), 24);
+        }
+    }
+
+    if (exactIdx == -1) {
+        uint32_t tsLo = lift_field<uint32_t>(self, 0x48);
+        uint32_t tsHi = lift_field<uint32_t>(self, 0x4C);
+        float d1 = static_cast<float>(ext_006CDB40(self, tsLo, tsHi, nullptr));
+        std::memcpy(stateCurA, &d1, sizeof(float));
+        float d2 = static_cast<float>(ext_006CDDB0(self, tsLo, tsHi, nullptr));
+        std::memcpy(stateCurB, &d2, sizeof(float));
+
+        uint8_t entry[40];
+        std::memset(entry, 0, sizeof(entry));
+        ext_006C9F60(entry);
+        ext_006C9F60(entry);
+        initEntry40(entry, self, type, flags, flagA, entry + 0x0C, entry + 0x18);
+        exactIdx = ext_006CABD0(self, lift_field<uint32_t>(self, 0x48), lift_field<uint32_t>(self, 0x4C), entry, a1);
+        rightIdx = exactIdx + 1;
+    } else {
+        void* slot = ext_006CA060(self, exactIdx);
+        std::memcpy(stateCurA, ext_006CB860(self, tmpState, exactIdx), 24);
+        std::memcpy(stateCurB, ext_006CC290(self, tmpState, exactIdx), 24);
+
+        if (flagB != 0) {
+            uint32_t tsLo = lift_field<uint32_t>(self, 0x48);
+            uint32_t tsHi = lift_field<uint32_t>(self, 0x4C);
+            uint32_t defVal = lift_field<uint32_t>(self, 0x50);
+            if (type == 8 && flags == 0x200) {
+                float f = flagA ? static_cast<float>(mem_00993830) : static_cast<float>(mem_0092A278);
+                ext_006C9B70(slot, tsLo, tsHi, defVal, 0, f, 0);
+            } else {
+                const float oneThird = 0.33333334f;
+                ext_006C9AB0(slot, tsLo, tsHi, defVal, type, flags, 0.0f, 0.0f, 0, oneThird, oneThird, 0.0f, 0.0f);
+            }
+        } else {
+            void* targetObj = reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(&fracIdx)));
+            ext_00789BA0(targetObj, static_cast<int32_t>(lift_field<uint32_t>(self, 0x50)));
+            ext_0079E5B0(targetObj, lift_field<uint32_t>(self, 0x48), lift_field<uint32_t>(self, 0x4C));
+        }
+        ext_006D03E0(self, 0x10, exactIdx);
+    }
+
+    if (flagA != 0) {
+        const float zeroF = 0.0f;
+        const float hundredF = 100.0f;
+        std::memcpy(stateCurA + 0x00, &zeroF, sizeof(float));
+        std::memcpy(stateCurB + 0x00, &zeroF, sizeof(float));
+        std::memcpy(stateCurA + 0x14, &hundredF, sizeof(float));
+        std::memcpy(stateCurB + 0x14, &hundredF, sizeof(float));
+
+        if (type == 8) {
+            if (flags == 0x100) {
+                void* slot = ext_006CA060(self, exactIdx);
+                ext_006C9D00(slot, 0x900);
+            } else if (flags == 0x400) {
+                void* slot = ext_006CA060(self, exactIdx);
+                ext_006C9D00(slot, 0x400);
+            } else if (flags == 0x200) {
+                void* slot = ext_006CA060(self, exactIdx);
+                ext_006C9D00(slot, 0x200);
+                ext_006C9E70(slot, 0, 0.0f);
+                ext_006C9E70(slot, 1, -1.0f);
+                ext_006C9E70(slot, 2, 0.0f);
+            }
+        }
+    }
+
+    ext_006CBAC0(self, exactIdx, stateCurB);
+    ext_006CC3E0(self, exactIdx, stateCurA);
+
+    if (leftIdx >= 0) {
+        ext_006CC3E0(self, leftIdx, stateLeft);
+    }
+    if (rightIdx < static_cast<int32_t>(lift_field<uint32_t>(self, 0x24))) {
+        ext_006CBAC0(self, rightIdx, stateRight);
+    }
+
+    return 0;
+}
+} // namespace lift_006CE0C0
