@@ -7896,3 +7896,85 @@ uint8_t __thiscall fn_0074FA50(void* self, void* arg0, void* arg1) {
     return res;
 }
 } // namespace lift_0074FA50
+
+// [0x00748440]
+namespace lift_00748440 {
+// @name Unknown::SyncItemsAndChannels_00748440
+// @class Unknown
+// @summary Initializes a local string, iterates over items to find/create and configure them, and processes vec3, quat, and scale records.
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x124 uint8_t** field_0x124
+// @field Unknown +0x13C void** field_0x13c
+
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006DC6A0(void* self, const char* name);
+extern uint8_t __thiscall ext_00748A00(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern uint8_t __thiscall ext_00749050(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern uint8_t __thiscall ext_00749950(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern uint8_t __thiscall fn_00748440(void* self) {
+    uint8_t local_str[64];
+    ext_006B9D10(local_str);
+    ext_006B9EC0(local_str, (const char*)0x00AAE5DC);
+
+    uint32_t count = lift_field<uint32_t>(self, 0x110);
+    for (uint32_t i = 0; i < count; ++i) {
+        void** arr_13c = lift_field<void**>(self, 0x13C);
+        uint8_t** arr_124 = lift_field<uint8_t**>(self, 0x124);
+
+        void* item = arr_13c[i];
+        uint8_t* entry = arr_124[i];
+
+        int32_t name_ptr = ext_006E7460(local_str);
+        ext_006DC6A0(item, (const char*)(uintptr_t)name_ptr);
+
+        arr_13c = lift_field<void**>(self, 0x13C);
+        item = arr_13c[i];
+        int32_t name_ptr2 = ext_006E7460(local_str);
+        void** vtable = *(void***)item;
+        ((void(__thiscall*)(void*, int32_t))vtable[0x28 / 4])(item, name_ptr2);
+
+        arr_13c = lift_field<void**>(self, 0x13C);
+        if (!ext_00748A00(
+                self,
+                arr_13c[i],
+                *(uint32_t*)(entry + 0x58),
+                *(uint32_t*)(entry + 0x60),
+                *(uint32_t*)(entry + 0x64))) {
+            ext_006B9D70(local_str);
+            return 0;
+        }
+
+        arr_13c = lift_field<void**>(self, 0x13C);
+        if (!ext_00749050(
+                self,
+                arr_13c[i],
+                *(uint32_t*)(entry + 0x68),
+                *(uint32_t*)(entry + 0x70),
+                *(uint32_t*)(entry + 0x74))) {
+            ext_006B9D70(local_str);
+            return 0;
+        }
+
+        arr_13c = lift_field<void**>(self, 0x13C);
+        if (!ext_00749950(
+                self,
+                arr_13c[i],
+                *(uint32_t*)(entry + 0x78),
+                *(uint32_t*)(entry + 0x80),
+                *(uint32_t*)(entry + 0x84))) {
+            ext_006B9D70(local_str);
+            return 0;
+        }
+
+        count = lift_field<uint32_t>(self, 0x110);
+    }
+
+    ext_006B9D70(local_str);
+    return 1;
+}
+} // namespace lift_00748440
