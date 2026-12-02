@@ -84,55 +84,48 @@ void* fn_0061D150(void* self, void* arg) {
 }
 } // namespace lift_0061D150
 
-// [0x0061D040]
+// [0x0061D040] NMData::DriveFrame::vfunc_21 (265 bytes)
 namespace lift_0061D040 {
-// @name NMData::DriveFrame::vfunc_21
-// @class NMData::DriveFrame
-// @summary Initializes DriveFrame from a serialized node by calling Constraint::vfunc_21, scaling its vector slot from a child node, and forwarding to Transform::vfunc_21.
+extern void ext_00612650(void* self, void* arg);
+extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
+extern void* ext_0067EFD0(void* out, uint32_t key);
+extern void* ext_00611200(void* self, const void* p);
+extern void ext_00593910(void* self, void* arg);
 
 extern uint32_t mem_00A9EE5C;
 extern uint32_t mem_00A9F34C;
 
-extern void __thiscall ext_00612650(void* self, void* arg);
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b);
-extern void* __cdecl ext_0067EFD0(void* out_vec, void* node);
-extern void* __thiscall ext_00611200(void* self, const void* vec);
-extern void __thiscall ext_00593910(void* self, void* node);
-extern void __thiscall ext_00593AE0(void* self, void* node);
-extern void* __thiscall ext_00611270(void* self, void* other);
-extern void __thiscall ext_00640390(void* self);
-extern void __cdecl ext_0067F040(void* arg);
+namespace {
 
-static bool is_sentinel(uint32_t v) {
+inline bool is_sentinel_key(uint32_t v) {
     return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
            v == 0x00B53A70u || v == 0x00B53AF0u;
 }
 
-void __thiscall fn_0061D040(void* self, void* arg) {
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+} // namespace
+
+// @name NMData::DriveFrame::vfunc_21
+// @class NMData::DriveFrame
+// @summary Calls Constraint::vfunc_21, looks up a key on the argument, scales and dispatches its vec3 if non-sentinel, and forwards to Transform::vfunc_21 when a second key lookup is non-sentinel.
+void fn_0061D040(void* self, void* arg) {
     ext_00612650(self, arg);
 
-    uint32_t node = ext_0063F530(arg, mem_00A9EE5C, 0, 1);
-    if (is_sentinel(node)) {
+    uint32_t key = ext_0063F530(arg, mem_00A9EE5C, 0u, 1u);
+    if (is_sentinel_key(key)) {
         return;
     }
 
-    uint32_t vec_buf[3];
-    void* vec_ptr = ext_0067EFD0(vec_buf, reinterpret_cast<void*>(node));
-    ext_00611200(self, vec_ptr);
+    uint32_t local[3] = {0u, 0u, 0u};
+    const void* vec = ext_0067EFD0(local, key);
+    ext_00611200(self, vec);
 
-    uint32_t next_node = ext_0063F530(reinterpret_cast<void*>(node), mem_00A9F34C, 0, 1);
-    if (is_sentinel(next_node)) {
-        return;
-    }
-
-    ext_00593910(self, reinterpret_cast<void*>(node));
-
-    volatile bool never = false;
-    if (never) {
-        ext_00593AE0(self, nullptr);
-        ext_00611270(self, nullptr);
-        ext_00640390(self);
-        ext_0067F040(nullptr);
+    uint32_t t = ext_0063F530(as_ptr(key), mem_00A9F34C, 0u, 1u);
+    if (!is_sentinel_key(t)) {
+        ext_00593910(self, as_ptr(key));
     }
 }
 } // namespace lift_0061D040
