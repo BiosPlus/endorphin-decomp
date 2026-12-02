@@ -8407,3 +8407,45 @@ extern uint8_t __thiscall fn_0079C4F0(void* self, void* propList) {
     return 1;
 }
 } // namespace lift_0079C4F0
+
+// [0x0079FDA0]
+namespace lift_0079FDA0 {
+// @name load3dsExtendedMeshByIndex
+// @summary Looks up the 3DS object name at index, finds its 0xB003 and 0xB004 keyframer nodes, builds the extended mesh into outMeshPtr, and frees the temporary name list.
+// @field NameList +0x00 uint32_t count
+// @field NameList +0x08 const char** names
+
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_0079FD80(void* db, void* outNameList);
+extern void ext_007B27D0(void* db, const char* name, uint32_t tag, void** outNode);
+extern void ext_0079FE40(void* nodeB003, void* nodeB004, void** outMeshPtr);
+extern void ext_007B3250(void* self);
+
+void fn_0079FDA0(void* db, uint32_t index, void** outMeshPtr) {
+    void* nameList = nullptr;
+    if (db == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_0079FD80(db, &nameList);
+    uint32_t count = lift_field<uint32_t>(nameList, 0x00);
+    if (index < count) {
+        const char** names = lift_field<const char**>(nameList, 0x08);
+        const char* name = names[index];
+        void* nodeB003 = nullptr;
+        ext_007B27D0(db, name, 0xB003, &nodeB003);
+        if (nodeB003 != nullptr) {
+            void* nodeB004 = nullptr;
+            ext_007B27D0(db, name, 0xB004, &nodeB004);
+            ext_0079FE40(nodeB003, nodeB004, outMeshPtr);
+        }
+    }
+
+    ext_007B3250(&nameList);
+}
+} // namespace lift_0079FDA0

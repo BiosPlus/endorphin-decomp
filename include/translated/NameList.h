@@ -8,7 +8,7 @@
 // Recovered field layout for NameList:
 namespace lifted_layout {
 struct NameList_Fields {
-    // +0x0   uint32_t                 count  (evidence: 0x007A19E0)
-    // +0x8   const char**             names  (evidence: 0x007A19E0)
+    // +0x0   uint32_t                 count  (evidence: 0x0079FDA0, 0x007A19E0)
+    // +0x8   const char**             names  (evidence: 0x0079FDA0, 0x007A19E0)
 };
 } // namespace lifted_layout
