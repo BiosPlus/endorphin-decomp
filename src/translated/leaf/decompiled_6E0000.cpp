@@ -8434,3 +8434,608 @@ extern void __thiscall fn_006E4240(
     }
 }
 } // namespace lift_006E4240
+
+// [0x006E0990]
+namespace lift_006E0990 {
+// @name Unknown::evaluateRotationTrack
+// @class Unknown
+// @summary Evaluates and interpolates 3-channel rotation keyframes into Euler angles using cubic Bezier or linear quaternion blending.
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x68 uint32_t field_0x68
+// @field Unknown +0x70 uint64_t field_0x70
+// @field Unknown +0x90 uint64_t field_0x90
+
+int32_t __fastcall ext_006CA6A0(void* self);
+double __fastcall ext_006CCE40(void* self, uint32_t unused, int64_t target, int32_t* outIndex);
+int32_t __thiscall ext_006E3F40(void* self, int32_t arg);
+void __thiscall ext_006DF190(void* self, double* out, uint32_t time_lo, uint32_t time_hi, int32_t* outIndex, uint8_t arg4);
+uint32_t __fastcall ext_006CA060(void* self, uint32_t unused, int32_t index);
+uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+void* __thiscall ext_006DBE10(void* self, void* dst, const void* arg);
+void __thiscall ext_006DBDF0(void* self, void* dst, const void* arg);
+void __cdecl ext_006C4A90(double* mat);
+double* __thiscall ext_006DF100(void* self, double* out, uint32_t a2, uint32_t a3, int32_t* a4);
+void __cdecl ext_006C4440(void* out, const void* angles);
+void* __cdecl ext_006E0050(void* out, double value, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+void __cdecl ext_006D2810(void* out_ptr, const void* quat_ptr);
+void __thiscall ext_006E0920(void* self);
+void __cdecl ext_006E05C0(double* out, const double* angles, uint32_t flags);
+void __cdecl ext_006E3690(void* dst, const void* src);
+void __cdecl ext_006C7BC0(double* out, const double* a, const double* b);
+void __cdecl ext_006C4B00(double* out, const double* in);
+void __cdecl ext_006C8200(double* out, const double* a, const double* b);
+void* __cdecl ext_006E00F0(void* out_quat, const void* in_mat);
+void __cdecl ext_006E00C0(void* out, const void* src, double scale);
+uint32_t __fastcall ext_006C9C30(void* self);
+void __cdecl ext_006E3660(double* out, const double* a, const double* b);
+double __fastcall ext_006DADE0(void* self);
+uint32_t __fastcall ext_006C9CD0(void* self);
+float __thiscall ext_006C9E60(void* self, uint32_t idx);
+float __thiscall ext_006CC600(void* self, int32_t index);
+void __cdecl ext_00722A50(double* out, const double* a, const double* b, const double* c);
+float __thiscall ext_006CCBF0(void* self, int32_t arg0);
+void __fastcall ext_006DAE00(void* self, void* edx, double scale);
+double __thiscall ext_006CD350(void* self, uint32_t lo, uint32_t hi, uint32_t flag);
+void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+float __thiscall ext_006CBDB0(void* self, int32_t index);
+void __cdecl ext_00722570(double* out, const double* a_ptr, const double* b_ptr, const double* c_ptr);
+float __thiscall ext_006CCD20(void* self, int32_t arg0);
+void __cdecl ext_006E3790(double* dst, const double* src, double scale, uint32_t count);
+void __cdecl ext_006E3760(double* dst, const double* a, const double* b, uint32_t count);
+void __cdecl ext_006E37C0(double* out, const double* a, const double* b, double t, int32_t n);
+double* __cdecl ext_006C4220(double* out, const double* m);
+double __cdecl ext_006DFFF0(const double* v);
+void __cdecl ext_006E0090(void* dst, const void* src);
+double* __cdecl ext_006E0810(double* out, const double* q1, const double* q2);
+void __cdecl ext_006E0940(double* dst, const double* q);
+double* __cdecl ext_006E01F0(double* out, const double* mat, uint32_t flags);
+void __fastcall ext_006CE060(void* self);
+
+extern double (__cdecl *mem_009251DC)(double);
+extern double (__cdecl *mem_0092520C)(double);
+extern double mem_0092A278;
+extern double mem_0092A270;
+extern double mem_00993C98;
+extern uint32_t mem_00996D70[];
+extern double mem_00993830;
+extern double mem_00993828;
+extern double mem_00991558;
+extern double mem_00993CB0;
+extern double mem_00993C90;
+extern double mem_00993C88;
+extern double mem_0093F7B0;
+extern double mem_00993C80;
+extern double mem_009937F8;
+
+namespace {
+
+using GetCountFn = int32_t(__thiscall*)(void*);
+using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+inline int32_t vtable_get_count(void* self) {
+    void** vt = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<GetCountFn>(vt[5])(self);
+}
+
+inline void* vtable_get_child(void* self, int32_t idx) {
+    void** vt = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<GetChildFn>(vt[6])(self, idx);
+}
+
+inline void fallback_eval_all(void* self, int32_t count, double* out, uint32_t time_lo, uint32_t time_hi, int32_t* outIndex, uint8_t arg4) {
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = vtable_get_child(self, i);
+        ext_006DF190(child, out, time_lo, time_hi, outIndex, arg4);
+    }
+}
+
+inline void eval_euler_to_mat(double* mat, const double* angles, uint32_t rotOrder) {
+    if (rotOrder == 0) {
+        ext_006C4440(mat, angles);
+    } else if (rotOrder == 0xc) {
+        double half_rad0 = angles[0] * mem_00993C98;
+        double c0 = std::cos(half_rad0), s0 = std::sin(half_rad0);
+        double half_rad1 = angles[1] * mem_00993C98;
+        double c1 = std::cos(half_rad1), s1 = std::sin(half_rad1);
+        double half_rad2 = angles[2] * mem_00993C98;
+        double c2 = std::cos(half_rad2), s2 = std::sin(half_rad2);
+
+        double q[4] = {0.0, 0.0, 0.0, 0.0};
+        double a = s0 * c1 * c2 + c0 * s1 * s2;
+        double b = c0 * s1 * c2 - s0 * c1 * s2;
+        double c = c0 * c1 * s2 + s0 * s1 * c2;
+        double d = c0 * c1 * c2 - s0 * s1 * s2;
+        uint32_t a_lo, a_hi, b_lo, b_hi, c_lo, c_hi;
+        std::memcpy(&a_lo, &a, 4);
+        std::memcpy(&a_hi, reinterpret_cast<const char*>(&a) + 4, 4);
+        std::memcpy(&b_lo, &b, 4);
+        std::memcpy(&b_hi, reinterpret_cast<const char*>(&b) + 4, 4);
+        std::memcpy(&c_lo, &c, 4);
+        std::memcpy(&c_hi, reinterpret_cast<const char*>(&c) + 4, 4);
+        ext_006E0050(q, d, a_lo, a_hi, b_lo, b_hi, c_lo, c_hi);
+        ext_006D2810(mat, q);
+    } else {
+        double perm[3];
+        ext_006E0920(perm);
+        uint32_t i0 = mem_00996D70[rotOrder * 3 + 0];
+        uint32_t i1 = mem_00996D70[rotOrder * 3 + 1];
+        uint32_t i2 = mem_00996D70[rotOrder * 3 + 2];
+        perm[0] = angles[i0];
+        perm[1] = angles[i1];
+        perm[2] = angles[i2];
+        ext_006E05C0(mat, perm, rotOrder);
+    }
+}
+
+inline double quat_dot(const double* a, const double* b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+}
+
+inline void quat_identity(double* q) {
+    q[0] = 0.0;
+    q[1] = 0.0;
+    q[2] = 0.0;
+    q[3] = 1.0;
+}
+
+} // namespace
+
+void __thiscall fn_006E0990(void* self, double* out, uint32_t time_lo, uint32_t time_hi, int32_t* outIndex, uint8_t arg4) {
+    int32_t count = vtable_get_count(self);
+    void* child0 = vtable_get_child(self, 0);
+    void* child1 = vtable_get_child(self, 1);
+    void* child2 = vtable_get_child(self, 2);
+
+    if (!child0 || !child1 || !child2) {
+        fallback_eval_all(self, count, out, time_lo, time_hi, outIndex, arg4);
+        return;
+    }
+
+    void* track0 = lift_field<void*>(child0, 0x38);
+    if (!track0 || ext_006CA6A0(track0) == 0 || ext_006CA6A0(track0) == 1) {
+        fallback_eval_all(self, count, out, time_lo, time_hi, outIndex, arg4);
+        return;
+    }
+
+    int64_t target = (static_cast<int64_t>(time_hi) << 32) | time_lo;
+    double d0 = ext_006CCE40(track0, 0, target, outIndex);
+    double floor0 = mem_009251DC(d0);
+    double ceil0 = mem_0092520C(d0);
+
+    void* track1 = lift_field<void*>(child1, 0x38);
+    double d1 = ext_006CCE40(track1, 0, target, outIndex);
+    double floor1 = mem_009251DC(d1);
+    double ceil1 = mem_0092520C(d1);
+
+    void* track2 = lift_field<void*>(child2, 0x38);
+    double d2 = ext_006CCE40(track2, 0, target, outIndex);
+    double floor2 = mem_009251DC(d2);
+    double ceil2 = mem_0092520C(d2);
+
+    int32_t nKeys = ext_006E3F40(child0, 0);
+    if (floor0 == ceil0) {
+        fallback_eval_all(self, count, out, time_lo, time_hi, outIndex, arg4);
+        return;
+    }
+
+    void* k_floor = nullptr;
+    void* k_ceil = nullptr;
+    if (floor0 >= mem_0092A278 && floor0 < static_cast<double>(nKeys)) {
+        k_floor = reinterpret_cast<void*>(ext_006CA060(track0, 0, static_cast<int32_t>(floor0)));
+    }
+    if (ceil0 >= mem_0092A278 && ceil0 < static_cast<double>(nKeys)) {
+        k_ceil = reinterpret_cast<void*>(ext_006CA060(track0, 0, static_cast<int32_t>(ceil0)));
+    }
+
+    if (!k_floor || !k_ceil || lift_field<uint8_t>(self, 0x10) == 0) {
+        fallback_eval_all(self, count, out, time_lo, time_hi, outIndex, arg4);
+        return;
+    }
+
+    void* k_next = nullptr;
+    double ceil0_p1 = ceil0 + mem_0092A270;
+    if (ceil0_p1 >= mem_0092A278 && ceil0_p1 < static_cast<double>(nKeys)) {
+        k_next = reinterpret_cast<void*>(ext_006CA060(track0, 0, static_cast<int32_t>(ceil0_p1)));
+    }
+
+    void* k_prev = nullptr;
+    double floor0_m1 = floor0 - mem_0092A270;
+    if (floor0_m1 >= mem_0092A278 && floor0_m1 < static_cast<double>(nKeys)) {
+        k_prev = reinterpret_cast<void*>(ext_006CA060(track0, 0, static_cast<int32_t>(floor0_m1)));
+    }
+
+    uint32_t t_floor[2], t_ceil[2], t_prev[2], t_next[2];
+    ext_006C9F00(k_floor, t_floor);
+    ext_006C9F00(k_ceil, t_ceil);
+
+    uint32_t tmp_pair[2], tmp_pair2[2];
+    if (k_prev) {
+        ext_006C9F00(k_prev, tmp_pair);
+        t_prev[0] = tmp_pair[0];
+        t_prev[1] = tmp_pair[1];
+    } else {
+        ext_006DBE10(t_ceil, tmp_pair2, t_floor);
+        void* res = ext_006DBE10(t_floor, tmp_pair, tmp_pair2);
+        std::memcpy(t_prev, res, 8);
+    }
+
+    if (k_next) {
+        ext_006C9F00(k_next, tmp_pair);
+        t_next[0] = tmp_pair[0];
+        t_next[1] = tmp_pair[1];
+    } else {
+        void* diff = ext_006DBE10(t_ceil, tmp_pair2, t_floor);
+        ext_006DBDF0(t_ceil, tmp_pair, diff);
+        std::memcpy(t_next, tmp_pair, 8);
+    }
+
+    int64_t dt_prev = 0, dt_curr = 0, dt_next = 0;
+    ext_006DBE10(t_floor, &dt_prev, t_prev);
+    ext_006DBE10(t_ceil, &dt_curr, t_floor);
+    ext_006DBE10(t_next, &dt_next, t_ceil);
+
+    double mat_floor[16], mat_ceil[16], mat_prev[16], mat_next[16];
+    ext_006C4A90(mat_floor);
+    ext_006C4A90(mat_ceil);
+    ext_006C4A90(mat_prev);
+    ext_006C4A90(mat_next);
+
+    uint32_t rotOrder = lift_field<uint32_t>(self, 0x60);
+    double angles[3] = {0.0, 0.0, 0.0};
+    int32_t eval_idx = 0;
+
+    eval_idx = static_cast<int32_t>(floor0);
+    ext_006DF100(self, angles, t_floor[0], t_floor[1], &eval_idx);
+    eval_euler_to_mat(mat_floor, angles, rotOrder);
+
+    eval_idx = static_cast<int32_t>(floor0);
+    ext_006DF100(self, angles, t_floor[0], t_floor[1], &eval_idx);
+    eval_euler_to_mat(mat_ceil, angles, rotOrder);
+
+    eval_idx = static_cast<int32_t>(floor0);
+    ext_006DF100(self, angles, t_prev[0], t_prev[1], &eval_idx);
+    eval_euler_to_mat(mat_prev, angles, rotOrder);
+
+    eval_idx = static_cast<int32_t>(floor0);
+    ext_006DF100(self, angles, t_next[0], t_next[1], &eval_idx);
+    eval_euler_to_mat(mat_next, angles, rotOrder);
+
+    double mat_ceil_copy[16];
+    ext_006E3690(mat_ceil_copy, mat_ceil);
+    ext_006C7BC0(mat_floor, mat_floor, mat_ceil_copy);
+    ext_006C7BC0(mat_ceil, mat_ceil, mat_ceil_copy);
+    ext_006C7BC0(mat_prev, mat_prev, mat_ceil_copy);
+    ext_006C7BC0(mat_next, mat_next, mat_ceil_copy);
+
+    if (!k_prev) {
+        ext_006C4B00(mat_floor, mat_prev);
+    }
+    if (!k_next) {
+        ext_006C8200(mat_next, mat_prev, mat_prev);
+    }
+
+    double q_floor[4], q_ceil[4], q_prev[4], q_next[4];
+    quat_identity(q_floor);
+    quat_identity(q_ceil);
+    quat_identity(q_prev);
+    quat_identity(q_next);
+    ext_006E00F0(q_floor, mat_floor);
+    ext_006E00F0(q_ceil, mat_ceil);
+    ext_006E00F0(q_prev, mat_prev);
+    ext_006E00F0(q_next, mat_next);
+
+    if (quat_dot(q_ceil, q_floor) < mem_0092A278) {
+        ext_006E00C0(q_ceil, q_ceil, -1.0);
+    }
+    if (quat_dot(q_prev, q_ceil) < mem_0092A278) {
+        ext_006E00C0(q_prev, q_prev, -1.0);
+    }
+    if (quat_dot(q_next, q_prev) < mem_0092A278) {
+        ext_006E00C0(q_next, q_next, -1.0);
+    }
+
+    double mat_out[16];
+    ext_006C4A90(mat_out);
+
+    if (ext_006C9C30(k_floor) == 8) {
+        double q_ctrl1[4], q_ctrl2[4], q_ctrl3[4];
+        quat_identity(q_ctrl1);
+        quat_identity(q_ctrl2);
+        quat_identity(q_ctrl3);
+
+        ext_006E00C0(q_ctrl1, q_floor, -1.0);
+        ext_006E3660(q_ctrl1, q_ctrl1, q_ceil);
+        if (dt_prev > 0) {
+            double s = mem_0092A270 / ext_006DADE0(&dt_prev);
+            ext_006E00C0(q_ctrl1, q_ctrl1, s);
+        }
+
+        ext_006E00C0(q_ctrl2, q_ceil, -1.0);
+        ext_006E3660(q_ctrl2, q_ctrl2, q_prev);
+        if (dt_curr > 0) {
+            double s = mem_0092A270 / ext_006DADE0(&dt_curr);
+            ext_006E00C0(q_ctrl2, q_ctrl2, s);
+        }
+
+        for (int i = 0; i < 4; ++i) {
+            q_ctrl3[i] = q_prev[i] * mem_00993830 + q_next[i];
+        }
+        if (dt_next > 0) {
+            double s = mem_0092A270 / ext_006DADE0(&dt_next);
+            for (int i = 0; i < 4; ++i) {
+                q_ctrl3[i] *= s;
+            }
+        }
+
+        double q_tan_in[4], q_tan_out[4], q_tan_mid1[4], q_tan_mid2[4];
+        quat_identity(q_tan_in);
+        quat_identity(q_tan_out);
+        quat_identity(q_tan_mid1);
+        quat_identity(q_tan_mid2);
+
+        uint8_t has_tan_in = 0;
+        uint8_t has_tan_out = 0;
+
+        if (ext_006C9CD0(k_floor) == 0x200) {
+            float t_val = ext_006C9E60(k_floor, 0);
+            float c_val = ext_006C9E60(k_floor, 1);
+            float b_val = ext_006C9E60(k_floor, 2);
+            double w1 = (mem_0092A270 - b_val) * (mem_0092A270 - c_val);
+            for (int i = 0; i < 4; ++i) q_tan_mid2[i] = q_ctrl2[i] * w1;
+            if (dt_prev > 0) {
+                double w2 = (mem_0092A270 + b_val) * (mem_0092A270 + c_val);
+                for (int i = 0; i < 4; ++i) q_tan_mid1[i] = q_ctrl1[i] * w2;
+            } else {
+                std::memcpy(q_tan_mid1, q_tan_mid2, sizeof(q_tan_mid1));
+            }
+            ext_006E3660(q_tan_in, q_tan_mid1, q_tan_mid2);
+            double scale = (mem_0092A270 - t_val) * mem_00993828;
+            for (int i = 0; i < 4; ++i) q_tan_in[i] *= scale;
+        } else if (ext_006C9CD0(k_floor) & 0x100) {
+            double v0 = ext_006CC600(track0, static_cast<int32_t>(floor0));
+            double v1 = 0.0, v2 = 0.0;
+            if (floor1 > mem_0092A278) {
+                int32_t idx1 = static_cast<int32_t>(floor1);
+                void* k1 = reinterpret_cast<void*>(ext_006CA060(track1, 0, idx1));
+                uint32_t p1[2];
+                ext_006C9F00(k1, p1);
+                if (p1[0] == t_floor[0] && p1[1] == t_floor[1]) {
+                    v1 = ext_006CC600(track1, idx1);
+                }
+            }
+            if (floor2 > mem_0092A278) {
+                int32_t idx2 = static_cast<int32_t>(floor2);
+                void* k2 = reinterpret_cast<void*>(ext_006CA060(track2, 0, idx2));
+                uint32_t p2[2];
+                ext_006C9F00(k2, p2);
+                if (p2[0] == t_floor[0] && p2[1] == t_floor[1]) {
+                    v2 = ext_006CC600(track2, idx2);
+                }
+            }
+            double avg = (v2 + v1 + v0) * mem_00991558;
+            ext_00722A50(&q_tan_in[0], &v0, &q_ctrl1[0], &q_ctrl2[0]);
+            ext_00722A50(&q_tan_in[1], &v1, &q_ctrl1[1], &q_ctrl2[1]);
+            ext_00722A50(&q_tan_in[2], &v2, &q_ctrl1[2], &q_ctrl2[2]);
+            ext_00722A50(&q_tan_in[3], &avg, &q_ctrl1[3], &q_ctrl2[3]);
+        } else {
+            ext_006CCBF0(track0, static_cast<int32_t>(floor0));
+            int32_t idx1 = static_cast<int32_t>(floor1);
+            void* k1 = reinterpret_cast<void*>(ext_006CA060(track1, 0, idx1));
+            uint32_t p1[2];
+            ext_006C9F00(k1, p1);
+            if (p1[0] == t_floor[0] && p1[1] == t_floor[1]) {
+                floor1 = ext_006CCBF0(track1, idx1);
+            } else {
+                double t_val = ext_006DADE0(&dt_curr) * mem_00991558 + ext_006DADE0(&t_floor);
+                int64_t t_scaled = 0;
+                ext_006DAE00(&t_scaled, nullptr, t_val);
+                floor1 = ext_006CD350(track1, static_cast<uint32_t>(t_scaled), static_cast<uint32_t>(t_scaled >> 32), 0);
+            }
+
+            int32_t idx2 = static_cast<int32_t>(floor2);
+            void* k2 = reinterpret_cast<void*>(ext_006CA060(track2, 0, idx2));
+            uint32_t p2[2];
+            ext_006C9F00(k2, p2);
+            if (p2[0] == t_floor[0] && p2[1] == t_floor[1]) {
+                floor2 = ext_006CCBF0(track2, idx2);
+            } else {
+                double t_val = ext_006DADE0(&dt_curr) * mem_00991558 + ext_006DADE0(&t_floor);
+                int64_t t_scaled = 0;
+                ext_006DAE00(&t_scaled, nullptr, t_val);
+                floor2 = ext_006CD350(track2, static_cast<uint32_t>(t_scaled), static_cast<uint32_t>(t_scaled >> 32), 0);
+            }
+
+            double m_tmp[16];
+            ext_006C4A90(m_tmp);
+            ext_006C4340(m_tmp, 0.0, floor1, floor2);
+            ext_006C7BC0(m_tmp, m_tmp, mat_ceil_copy);
+            ext_006E00F0(q_tan_in, m_tmp);
+            has_tan_in = 1;
+        }
+
+        if (ext_006C9CD0(k_ceil) & 0x100) {
+            double v0 = ext_006CBDB0(track0, nKeys);
+            double v1 = v0, v2 = v0;
+            if (ceil1 <= static_cast<double>(ext_006CA6A0(track1) - 1)) {
+                int32_t idx1 = static_cast<int32_t>(ceil1);
+                void* k1 = reinterpret_cast<void*>(ext_006CA060(track1, 0, idx1));
+                uint32_t p1[2];
+                ext_006C9F00(k1, p1);
+                if (p1[0] == t_ceil[0] && p1[1] == t_ceil[1]) {
+                    v1 = ext_006CBDB0(track1, idx1);
+                }
+            }
+            if (ceil2 <= static_cast<double>(ext_006CA6A0(track2) - 1)) {
+                int32_t idx2 = static_cast<int32_t>(ceil2);
+                void* k2 = reinterpret_cast<void*>(ext_006CA060(track2, 0, idx2));
+                uint32_t p2[2];
+                ext_006C9F00(k2, p2);
+                if (p2[0] == t_ceil[0] && p2[1] == t_ceil[1]) {
+                    v2 = ext_006CBDB0(track2, idx2);
+                }
+            }
+            double avg = (v2 + v1 + v0) * mem_00991558;
+            ext_00722570(&q_tan_out[0], &v0, &q_ctrl2[0], &q_ctrl3[0]);
+            ext_00722570(&q_tan_out[1], &v1, &q_ctrl2[1], &q_ctrl3[1]);
+            ext_00722570(&q_tan_out[2], &v2, &q_ctrl2[2], &q_ctrl3[2]);
+            ext_00722570(&q_tan_out[3], &avg, &q_ctrl2[3], &q_ctrl3[3]);
+        } else {
+            ext_006CCD20(track0, nKeys);
+            int32_t idx1 = static_cast<int32_t>(ceil1);
+            void* k1 = reinterpret_cast<void*>(ext_006CA060(track1, 0, idx1));
+            uint32_t p1[2];
+            ext_006C9F00(k1, p1);
+            if (p1[0] == t_ceil[0] && p1[1] == t_ceil[1]) {
+                ceil1 = ext_006CCD20(track1, idx1);
+            } else {
+                double t_val = ext_006DADE0(&t_ceil) - ext_006DADE0(&dt_curr) * mem_00991558;
+                int64_t t_scaled = 0;
+                ext_006DAE00(&t_scaled, nullptr, t_val);
+                ceil1 = ext_006CD350(track1, static_cast<uint32_t>(t_scaled), static_cast<uint32_t>(t_scaled >> 32), 0);
+            }
+
+            int32_t idx2 = static_cast<int32_t>(ceil2);
+            void* k2 = reinterpret_cast<void*>(ext_006CA060(track2, 0, idx2));
+            uint32_t p2[2];
+            ext_006C9F00(k2, p2);
+            if (p2[0] == t_ceil[0] && p2[1] == t_ceil[1]) {
+                ceil2 = ext_006CCD20(track2, idx2);
+            } else {
+                double t_val = ext_006DADE0(&t_ceil) - ext_006DADE0(&dt_curr) * mem_00991558;
+                int64_t t_scaled = 0;
+                ext_006DAE00(&t_scaled, nullptr, t_val);
+                ceil2 = ext_006CD350(track2, static_cast<uint32_t>(t_scaled), static_cast<uint32_t>(t_scaled >> 32), 0);
+            }
+
+            double m_tmp[16];
+            ext_006C4A90(m_tmp);
+            ext_006C4340(m_tmp, 0.0, ceil1, ceil2);
+            ext_006C7BC0(m_tmp, m_tmp, mat_ceil_copy);
+            ext_006E00F0(q_tan_out, m_tmp);
+            has_tan_out = 1;
+        }
+
+        double q_p0[4], q_p1[4], q_p2[4], q_p3[4];
+        std::memcpy(q_p0, q_ceil, sizeof(q_p0));
+        std::memcpy(q_p3, q_prev, sizeof(q_p3));
+
+        if (!has_tan_in) {
+            double s = ext_006DADE0(&dt_curr) * mem_00991558;
+            for (int i = 0; i < 4; ++i) q_p1[i] = q_p0[i] + q_tan_in[i] * s;
+        } else {
+            std::memcpy(q_p1, q_tan_in, sizeof(q_p1));
+        }
+
+        if (!has_tan_out) {
+            double s = ext_006DADE0(&dt_curr) * mem_00993CB0;
+            for (int i = 0; i < 4; ++i) q_p2[i] = q_p3[i] + q_tan_out[i] * s;
+        } else {
+            std::memcpy(q_p2, q_tan_out, sizeof(q_p2));
+        }
+
+        if (quat_dot(q_p0, q_p1) < mem_0092A278) {
+            for (int i = 0; i < 4; ++i) q_p1[i] *= mem_00993830;
+        }
+        if (quat_dot(q_p2, q_p1) < mem_0092A278) {
+            for (int i = 0; i < 4; ++i) q_p2[i] *= mem_00993830;
+        }
+        if (quat_dot(q_p3, q_p2) < mem_0092A278) {
+            for (int i = 0; i < 4; ++i) q_p3[i] *= mem_00993830;
+        }
+
+        double t = d0 - floor0;
+        double omt = mem_0092A270 - t;
+        double a[4], b[4], c[4], d[4], e[4], f[4], q_res[4];
+        ext_006E3790(a, q_p0, omt, 4);
+        ext_006E3790(b, q_p1, t, 4);
+        ext_006E3760(c, a, b, 4);
+        ext_006E3790(b, q_p1, omt, 4);
+        ext_006E3790(a, q_p2, t, 4);
+        ext_006E3760(d, b, a, 4);
+        ext_006E3790(b, q_p2, omt, 4);
+        ext_006E3790(a, q_p3, t, 4);
+        ext_006E3760(e, b, a, 4);
+        ext_006E37C0(f, c, d, t, 4);
+        ext_006E37C0(a, d, e, t, 4);
+        ext_006E37C0(q_res, f, a, t, 4);
+        ext_006D2810(mat_out, q_res);
+    } else {
+        double t = d0 - floor0;
+        double omt = mem_0092A270 - t;
+        double a[4], b[4], q_res[4];
+        for (int i = 0; i < 4; ++i) {
+            a[i] = omt * q_ceil[i];
+            b[i] = t * q_prev[i];
+            q_res[i] = a[i] + b[i];
+        }
+        ext_006D2810(mat_out, q_res);
+    }
+
+    ext_006C8200(mat_out, mat_out, mat_ceil_copy);
+
+    if (rotOrder == 0) {
+        ext_006C4220(out, mat_out);
+    } else if (rotOrder == 0xc) {
+        if (mat_out[0] > mem_00993C90) {
+            double q_neg[4], q_m[4];
+            ext_006E0050(q_neg, mem_0092A270 + mat_out[0], 0, 0, 0, 0, 0, 0);
+            double norm = mem_0092A270 / ext_006DFFF0(q_neg);
+            ext_006E00C0(q_neg, q_neg, norm);
+
+            double sq = q_neg[2] * q_neg[2] * q_neg[1] * q_neg[1];
+            double k = 1.0;
+            if (sq > mem_00993C88) {
+                k = std::sqrt(((1.0 - std::sqrt(1.0 - sq * mem_0093F7B0)) * mem_00993828) / sq);
+            }
+            out[2] = std::asin(k * q_neg[2]) * mem_00993C80;
+            out[1] = std::asin(k * q_neg[1]) * mem_00993C80;
+
+            ext_006E00F0(q_m, mat_out);
+            ext_006E0090(q_neg, q_neg);
+            ext_006E0810(q_m, q_neg, q_m);
+            double norm2 = mem_0092A270 / ext_006DFFF0(q_m);
+            ext_006E00C0(q_m, q_m, norm2);
+
+            double y_axis[4] = {0.0, 0.0, 0.0, 1.0};
+            ext_006E0920(y_axis);
+            ext_006E0940(y_axis, q_m);
+            out[0] = std::atan2(y_axis[2], y_axis[1]) * mem_009937F8;
+        } else {
+            out[0] = 180.0;
+            out[1] = 180.0;
+            out[2] = 180.0;
+        }
+    } else {
+        double perm[3];
+        ext_006E0920(perm);
+        ext_006E01F0(perm, mat_out, rotOrder);
+        uint32_t i0 = mem_00996D70[rotOrder * 3 + 0];
+        uint32_t i1 = mem_00996D70[rotOrder * 3 + 1];
+        uint32_t i2 = mem_00996D70[rotOrder * 3 + 2];
+        out[i0] = perm[0];
+        out[i1] = perm[1];
+        out[i2] = perm[2];
+    }
+
+    if (arg4 != 0) {
+        for (int32_t i = 0; i < count; ++i) {
+            void* child = vtable_get_child(self, i);
+            void* tr = lift_field<void*>(child, 0x38);
+            if (tr) {
+                ext_006CE060(tr);
+            }
+            if (lift_field<uint32_t>(self, 0x58) == 0) {
+                lift_field<uint32_t>(child, 0x68) = 2;
+                lift_field<uint32_t>(child, 0x90) = time_lo;
+                lift_field<uint32_t>(child, 0x94) = time_hi;
+                uint64_t val = 0;
+                std::memcpy(&val, &out[i], sizeof(uint64_t));
+                lift_field<uint64_t>(child, 0x70) = val;
+            }
+        }
+    }
+}
+} // namespace lift_006E0990
