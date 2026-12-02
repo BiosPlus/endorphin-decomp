@@ -9148,3 +9148,51 @@ extern void __thiscall sub_0071B500(void* self, uint32_t mode, double a, double 
     lift_field<uint32_t>(lift_field<uint8_t*>(self, 0x0C), 0x380) = mode;
 }
 } // namespace lift_0071B500
+
+// [0x0071F570]
+namespace lift_0071F570 {
+// @name insertTimestampFloatAndNotify
+// @summary Inserts or finds a 64-bit timestamp, stores a float value into the entry, and optionally calls sub_0071F2A0.
+
+
+extern int32_t __thiscall ext_006CAA90(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern void __fastcall ext_00789BA0(void* self, int edx_unused, int32_t value);
+extern void __cdecl ext_0071F2A0(
+    int32_t index,
+    void* obj,
+    uint32_t a2,
+    uint32_t a3,
+    uint32_t a4,
+    uint32_t a5,
+    uint32_t a6);
+
+extern void __cdecl fn_0071F570(
+    uint32_t ts_lo,
+    uint32_t ts_hi,
+    double val,
+    void* obj,
+    uint32_t a4,
+    uint8_t flag,
+    uint32_t a6,
+    uint32_t a7,
+    uint32_t a8,
+    uint32_t a9)
+{
+    if (!obj) {
+        return;
+    }
+
+    int32_t index = ext_006CAA90(obj, ts_lo, ts_hi, 0);
+    void* entry = ext_006CA020(obj, index);
+
+    float fval = static_cast<float>(val);
+    int32_t fbits = 0;
+    std::memcpy(&fbits, &fval, sizeof(fbits));
+    ext_00789BA0(entry, 0, fbits);
+
+    if (flag == 1) {
+        ext_0071F2A0(index, obj, a4, a6, a7, a8, a9);
+    }
+}
+} // namespace lift_0071F570
