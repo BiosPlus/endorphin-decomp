@@ -8,7 +8,7 @@
 // Recovered field layout for ObjLoader:
 namespace lifted_layout {
 struct ObjLoader_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0074B9B0, 0x00750570) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    scene  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sceneManager  (evidence: 0x0074D850) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    targetScene  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0x4
@@ -22,12 +22,14 @@ struct ObjLoader_Fields {
     // +0xFC  int32_t                  materialCounter  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  int32_t                  nextMaterialId  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0xFC
     // +0x100 void*                    field_0x100  (evidence: 0x0074B9B0)
-    // +0x104 void*                    targetObj  (evidence: 0x00750EA0)
+    // +0x104 uint8_t                  field_0x104  (evidence: 0x00750570) // CONFLICT: multiple definitions at +0x104
+    // +0x104 void*                    targetObj  (evidence: 0x00750EA0) // CONFLICT: multiple definitions at +0x104
     // +0x11D uint8_t                  hasMtllib  (evidence: 0x0074B9B0)
     // +0x11E uint8_t                  hasMaterialTexture  (evidence: 0x0074B9B0)
     // +0x11F uint8_t                  hasTexcoords  (evidence: 0x0074B9B0)
     // +0x120 uint8_t[1]               groupMap  (evidence: 0x0074B9B0)
     // +0x124 uint8_t                  deduplicateVertices  (evidence: 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0)
+    // +0x128 uint8_t                  field_0x128  (evidence: 0x00750570) // CONFLICT: multiple definitions at +0x128
     // +0x128 uint8_t                  layerColorMap  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0x128
     // +0x128 SortedArray              materialMap  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0, 0x00753CA0, 0x00754200) // CONFLICT: multiple definitions at +0x128
     // +0x134 uint8_t[1]               materialMap  (evidence: 0x0074B9B0)

@@ -7805,3 +7805,128 @@ uint8_t __thiscall fn_00750EA0(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00750EA0
+
+// [0x00750570]
+namespace lift_00750570 {
+// @name ObjLoader::parseObject_00750570
+// @class ObjLoader
+// @summary Parses an OBJ-like object block, builds meshes from parsed vertex/face arrays, and attaches them to scene nodes.
+// @field ObjLoader +0x04 void* field_0x04
+// @field ObjLoader +0x104 uint8_t field_0x104
+// @field ObjLoader +0x128 uint8_t field_0x128
+
+
+    void __thiscall ext_00782D00(void* self, uint32_t arg);
+    void* ext_006A5C62(uint32_t size);
+    uint8_t __thiscall ext_007515F0(void* self, uint32_t* outFlag, char* buf);
+    void __thiscall ext_00753CA0(void* self, void* map1, void* map2);
+    void __thiscall ext_00752BF0(void* self, void* map1, void* map2);
+    void __thiscall ext_00751CA0(void* self, void* map1, void* map2);
+    uint8_t __thiscall ext_00750EA0(void* self, void* arg0);
+    void ext_006A5C5C(void* ptr);
+    void __thiscall ext_00782D20(void* self);
+    uint32_t __thiscall ext_00782EC0(void* self, int32_t index, uint32_t* out);
+    int32_t __thiscall ext_00782E70(void* self, uint32_t key, int32_t* outIndex);
+    void* __thiscall ext_00754870(void* self, void* arg0, void* arg1);
+    void* __thiscall ext_006E62C0(void* self, const char* s);
+    void* __thiscall ext_006E6340(void* self);
+    void* __thiscall ext_006D3560(void* self, void* arg1);
+    void* __thiscall ext_006C2F50(void* self, void* newChild);
+    void __thiscall ext_006C2E60(void* self, uint32_t flag);
+    uint8_t __thiscall ext_006C27E0(void* self, void* other);
+    void __thiscall ext_006DE460(void* self);
+    void __thiscall ext_006D2160(void* self);
+
+uint8_t __thiscall fn_00750570(void* self, void* arg0) {
+    uint8_t map1[0x14];
+    uint8_t map2[0x14];
+    ext_00782D00(map1, 0x14);
+    ext_00782D00(map2, 0x14);
+
+    uint32_t flag = 0;
+    char* buf = static_cast<char*>(ext_006A5C62(0x4D8));
+
+    if (!ext_007515F0(self, &flag, buf)) {
+        ext_006A5C5C(buf);
+        ext_00782D20(map2);
+        ext_00782D20(map1);
+        return 0;
+    }
+
+    for (;;) {
+        if (flag == 0) {
+            if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE85C)) == 0) {
+                ext_00753CA0(self, map1, map2);
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE854)) == 0) {
+                ext_00752BF0(self, map1, map2);
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE84C)) == 0) {
+                ext_00751CA0(self, map1, map2);
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE844)) == 0) {
+                ext_00750EA0(self, arg0);
+            }
+
+            if (flag == 0) {
+                if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE834)) == 0 ||
+                    std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE83C)) == 0) {
+                    break;
+                }
+            }
+        }
+
+        if (!ext_007515F0(self, &flag, buf)) {
+            ext_006A5C5C(buf);
+            ext_00782D20(map2);
+            ext_00782D20(map1);
+            return 0;
+        }
+    }
+
+    uint32_t count = *reinterpret_cast<uint32_t*>(map1 + 0x04);
+    for (uint32_t i = 0; i < count; ++i) {
+        uint32_t key = 0;
+        void* arr1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00782EC0(map1, static_cast<int32_t>(i), &key)));
+        void* arr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00782E70(map2, key, nullptr)));
+        void* mesh = ext_00754870(self, arr1, arr2);
+
+        if (mesh != nullptr) {
+            uint8_t tempObj[0xA0];
+            ext_006E62C0(tempObj, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
+
+            uint8_t* sub104 = static_cast<uint8_t*>(self) + 0x104;
+            void* vtbl = *reinterpret_cast<void**>(sub104);
+            typedef void(__thiscall* Vfn8)(void*, void*);
+            Vfn8 fn8 = *reinterpret_cast<Vfn8*>(static_cast<uint8_t*>(vtbl) + 0x08);
+            fn8(sub104, tempObj);
+
+            void* strArg = ext_006E6340(tempObj);
+            void* parent4 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+            void* node = ext_006D3560(parent4, strArg);
+
+            if (node != nullptr) {
+                ext_006C2F50(node, mesh);
+                int32_t idx = ext_00782E70(static_cast<uint8_t*>(self) + 0x128, key, nullptr);
+                if (idx < 0) {
+                    ext_006C2E60(node, 0);
+                }
+                ext_006C27E0(arg0, node);
+            }
+
+            ext_006DE460(tempObj);
+        }
+
+        if (arr1 != nullptr) {
+            ext_006D2160(arr1);
+            ext_006A5C5C(arr1);
+        }
+        if (arr2 != nullptr) {
+            ext_006D2160(arr2);
+            ext_006A5C5C(arr2);
+        }
+    }
+
+    ext_006A5C5C(buf);
+    ext_00782D20(map2);
+    ext_00782D20(map1);
+    return 1;
+}
+} // namespace lift_00750570
