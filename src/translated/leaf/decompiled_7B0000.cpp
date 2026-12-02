@@ -10888,3 +10888,48 @@ extern void* __cdecl sub_007B2760(
     return node;
 }
 } // namespace lift_007B2760
+
+// [0x007B2EF0] sub_007B2EF0 (128 bytes)
+namespace lift_007B2EF0 {
+// Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
+extern void ext_007AA510(uint32_t idx);
+// Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+// Known callee 0x007B2D20: clear3dsChunk (Recursively frees a 3DS chunk's child/payload data and resets its header fields.)
+extern void ext_007B2D20(void* chunk);
+// Known callee 0x007B2CA0: StoreDwordThroughSlotGated (Ensures slot is allocated via AllocBlock1C_CacheOnNull, then writes value as a DWORD through *slot when gate bytes allow it.)
+extern void ext_007B2CA0(void** slot, DWORD value);
+// Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
+extern void ext_007B2E50(void* list, void* node);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name SortedList::findOrStoreByKey
+// @class SortedList
+// @summary Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.
+// @field SortedList +0x14 uint32_t head
+void fn_007B2EF0(void* list, uint32_t key, uint32_t* out) {
+    if (list == nullptr || out == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t head = lift_field<uint32_t>(list, 0x14);
+    ext_007B2DF0(head, key, out);
+
+    uint32_t found = *out;
+    if (found != 0) {
+        ext_007B2D20(reinterpret_cast<void*>(static_cast<uintptr_t>(found)));
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*out)) = key;
+        return;
+    }
+
+    ext_007B2CA0(reinterpret_cast<void**>(out), key);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+    ext_007B2E50(list, reinterpret_cast<void*>(static_cast<uintptr_t>(*out)));
+}
+} // namespace lift_007B2EF0

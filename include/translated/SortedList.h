@@ -8,6 +8,7 @@
 // Recovered field layout for SortedList:
 namespace lifted_layout {
 struct SortedList_Fields {
-    // +0x14  void*                    head  (evidence: 0x007B2E50)
+    // +0x14  uint32_t                 head  (evidence: 0x007B2EF0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  void*                    head  (evidence: 0x007B2E50) // CONFLICT: multiple definitions at +0x14
 };
 } // namespace lifted_layout
