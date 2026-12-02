@@ -8762,3 +8762,18 @@ void __thiscall fn_006F5B10(void* self, double value) {
     }
 }
 } // namespace lift_006F5B10
+
+// [0x006F8C90]
+namespace lift_006F8C90 {
+// @name destroyObjectAndArrayField0x0C
+// @summary Calls cleanup on the object and runs vector destruction on 0xBF elements of size 0x50 at offset 0x0C.
+// @field Unknown +0x0C uint8_t[0x50*0xBF] field_0x0C
+
+extern void __thiscall ext_006F8CF0(void* self);
+extern void __stdcall ext_006A6D5C(void* ptr, uint32_t size, int32_t count, uint32_t dtor);
+
+void __thiscall sub_006F8C90(void* self) {
+    ext_006F8CF0(self);
+    ext_006A6D5C(static_cast<uint8_t*>(self) + 0xc, 0x50u, 0xbf, 0x006F7900u);
+}
+} // namespace lift_006F8C90
