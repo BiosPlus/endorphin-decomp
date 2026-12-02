@@ -6436,3 +6436,51 @@ extern void __thiscall fn_00734770(void* self, void* arg1, int32_t arg2) {
     ext_006B9D70(local_04);
 }
 } // namespace lift_00734770
+
+// [0x00734B50]
+namespace lift_00734B50 {
+// @name Unknown::setSlotFromConfig_00734B50
+// @class Unknown
+// @summary Looks up a slot index and target key from config and sets the slot in target to 1 if found.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern int32_t __cdecl ext_006F90F0(const char* s);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern uint32_t __thiscall ext_00736C90(void* self, uint32_t key);
+extern uint8_t __thiscall ext_006F8FF0(void* self, int32_t a1, int32_t a2, int32_t a3);
+extern void __thiscall ext_006B9D70(void* self);
+
+void __thiscall fn_00734B50(void* self, void* target) {
+    uint8_t str1[0x4C];
+    uint8_t str2[0x4C];
+    uint8_t str3[0x4C];
+
+    uint8_t* cfg = lift_field<uint8_t*>(self, 0xAC) + 4;
+    uint32_t slotName = ext_00726AA0(cfg, 0x00AAD720u, 0x00AAD7D8u);
+    ext_006B9D80(str1, reinterpret_cast<const char*>(static_cast<uintptr_t>(slotName)));
+
+    int32_t idx = ext_006F90F0(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(str1))));
+    if (idx != -1) {
+        uint8_t* cfg2 = lift_field<uint8_t*>(self, 0xAC) + 4;
+        uint32_t valName = ext_00726AA0(cfg2, 0x00AAD728u, 0x00B5D2C0u);
+        ext_006B9D80(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(valName)));
+
+        if (!ext_006B9950(str2)) {
+            ext_006D57D0(str3, reinterpret_cast<const char*>(0x00AA8704u),
+                         reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(str2))));
+            uint32_t found = ext_00736C90(self, static_cast<uint32_t>(ext_006E7460(str3)));
+            if (found != 0) {
+                ext_006F8FF0(target, idx, static_cast<int32_t>(found), 1);
+            }
+            ext_006B9D70(str3);
+        }
+        ext_006B9D70(str2);
+    }
+    ext_006B9D70(str1);
+}
+} // namespace lift_00734B50
