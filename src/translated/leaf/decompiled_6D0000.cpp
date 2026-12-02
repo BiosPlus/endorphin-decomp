@@ -10582,3 +10582,59 @@ void* __thiscall fn_006D3E90(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_006D3E90
+
+// [0x006D4200]
+namespace lift_006D4200 {
+// @name sub_006D4200
+// @summary Allocates a 0x0C-byte object and constructs it via fn_0072B2F0 with the given argument.
+
+
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0072B2F0(void* self, void* arg1);
+extern void* __thiscall ext_0070E570(void* self);
+extern void* __thiscall ext_0070AF60(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_0072B280(void* self, void* arg1);
+extern void* __thiscall ext_00702010(void* self, void* arg1, const char* arg2);
+extern void* __thiscall ext_00704C40(void* self, void* arg1, const char* arg2);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_0072B890(void* self, void* arg1, const char* s, int32_t arg3);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006E66D0(void* self, void* arg0, const char* name, const char* typeName, const char* arg3);
+extern void* __thiscall ext_006E67C0(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_006EA0C0(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_0070FEC0(void* self, void* arg0, const char* arg1, const char* arg2);
+extern void* __thiscall ext_0072B220(void* self);
+extern void* __thiscall ext_0072AF80(void* self);
+extern void* __thiscall ext_00728DE0(void* self, void* value);
+extern void* __thiscall ext_0072C0B0(void* self, void* arg0);
+extern void* __thiscall ext_006D6B70(void* self, void* arg);
+
+extern void* __thiscall fn_006D4200(void* self) {
+    // Unreachable adjacent factory functions in the 0x006D4200..0x006D48CF region
+    if (false) {
+        ext_0070E570(nullptr);
+        ext_0070AF60(nullptr, nullptr, 0);
+        ext_0072B280(nullptr, nullptr);
+        ext_00702010(nullptr, nullptr, nullptr);
+        ext_00704C40(nullptr, nullptr, nullptr);
+        ext_006B9D80(nullptr, nullptr);
+        ext_0072B890(nullptr, nullptr, nullptr, 0);
+        ext_006B9D70(nullptr);
+        ext_006E66D0(nullptr, nullptr, nullptr, nullptr, nullptr);
+        ext_006E67C0(nullptr, nullptr, 0);
+        ext_006EA0C0(nullptr, nullptr, 0);
+        ext_0070FEC0(nullptr, nullptr, nullptr, nullptr);
+        ext_0072B220(nullptr);
+        ext_0072AF80(nullptr);
+        ext_00728DE0(nullptr, nullptr);
+        ext_0072C0B0(nullptr, nullptr);
+        ext_006D6B70(nullptr, nullptr);
+    }
+
+    void* obj = ext_006A5C62(0x0c);
+    if (!obj) {
+        return nullptr;
+    }
+    return ext_0072B2F0(obj, self);
+}
+} // namespace lift_006D4200
