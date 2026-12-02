@@ -10852,6 +10852,7 @@ void fn_0056B360(void* self) {
 // [0x0056C730]
 namespace lift_0056C730 {
 // @name getChannelNames_0056C730
+// @class NodeConverter
 // @summary Copies channel IDs from arg0+0x168 (populating defaults if empty), appends channel name strings to arg1, and returns channel count.
 // @field Arg0 +0x168 uint8_t[16] channel_vec
 

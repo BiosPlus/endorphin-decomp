@@ -12626,6 +12626,7 @@ uint32_t __thiscall fn_006D0D30(void* self, void* reader, uint8_t flag1, uint8_t
 // [0x006D7500]
 namespace lift_006D7500 {
 // @name init_huge_constants_006D7500
+// @class FBXIO
 // @summary Sets *(uint32_t*)(self + 0xfc) = val; copies the two dwords of _HUGE into mem_00B5D780/84; stores -(_HUGE double) into mem_00B5D778.
 // @field unknown +0xfc uint32_t* field_0xfc
 
@@ -12694,6 +12695,7 @@ void* __thiscall fn_006D4140(void* self) {
 // [0x006DE4B0]
 namespace lift_006DE4B0 {
 // @name AppendChild_006DE4B0
+// @class FbxImporter
 // @summary Notifies child via vtable+0x2C if flag 0x08 is clear, appends it to array at +0x20, and returns the new index.
 // @field Unknown +0x20 DynamicArray field_0x20
 

@@ -8143,6 +8143,7 @@ extern void* (__cdecl* mem_00925290)(void*, size_t);
 extern void (__cdecl* mem_00925298)(void*, size_t, size_t, int (__cdecl*)(const void*, const void*));
 
 // @name insertAndSortEntry16
+// @class ObjLoader
 // @summary Appends a 16-byte entry to a dynamic array (growing by 10), tags it with its insertion index, and sorts with qsort
 int32_t __cdecl sub_0074F710(void** arrayPtr, int32_t* capacityPtr, int32_t* countPtr, const void* newElem) {
     int32_t cap = *capacityPtr;

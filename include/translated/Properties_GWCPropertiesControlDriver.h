@@ -15,10 +15,13 @@ struct Properties_GWCPropertiesControlDriver_Fields {
     // +0x4   uint32_t                 begin  (evidence: 0x005977A0, 0x00598FF0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0041E5A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   char[28]                 str  (evidence: 0x00677900) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 vec_proxy  (evidence: 0x0041DF10) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 end  (evidence: 0x005977A0, 0x00598FF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0041E5A0, 0x004622F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vec_begin  (evidence: 0x0041DF10) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    head  (evidence: 0x00673B90) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    owner  (evidence: 0x0041D3D0, 0x0041E400, 0x0041E5A0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 vec_end  (evidence: 0x0041DF10) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 field_0x10  (evidence: 0x0041E5A0)
     // +0x18  uint32_t                 field_0x18  (evidence: 0x0041D3D0)
     // +0x1C  uint32_t                 map  (evidence: 0x0041E400, 0x0041E5A0)

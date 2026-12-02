@@ -11016,6 +11016,7 @@ extern void* ext_005B11F0(void* renderer);
 extern void ext_004B0DD0(void* self, void* range);
 
 // @name processField0x1cRange
+// @class NodeView
 // @summary If this+0x1C is non-null, fetches an object via this+0x14->+0x34 and ext_005B11F0, calls its vtable slot 0x18, and passes the result with this+0x1C to ext_004B0DD0.
 // @field Unknown +0x14 void* field_0x14
 // @field Unknown +0x1C void* field_0x1c

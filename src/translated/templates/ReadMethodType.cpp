@@ -187859,3 +187859,49 @@ void fn_005FED10(void* self, void* out) {
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
 }
 } // namespace lift_005FED10
+
+// [0x005FCDE0]
+namespace lift_005FCDE0 {
+extern void* ext_00672110(void* self, void* value);
+extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0046C3C0(void* self);
+extern void ext_006A6DD2(void* exc, void* typeInfo);
+extern int mem_009DEC1C;
+
+using ThisCall0 = void* (*)(void* self);
+using ThisCall1 = void* (*)(void* self, void* a);
+using ThisCall2 = void* (*)(void* self, void* a, void* b);
+
+// @name ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>::vfunc_44
+// @class ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>
+// @summary Reads a value from self+0 via vtable slot 14, wraps it into a temporary, assigns into self, releases the temporary's inner object via slot 30, and forwards (self, arg2) to self+4's vtable slot 44.
+// @field ExprParser::ValuePtrType +0x00 void* field_0x00
+// @field ExprParser::ValuePtrType +0x04 void* field_0x04
+void* fn_005FCDE0(void* self, void* arg2) {
+    alignas(8) uint8_t tmp[64] = {};
+
+    void* obj = lift_field<void*>(self, 0);
+    if (obj == nullptr) {
+        alignas(8) uint8_t exc[64] = {};
+        ext_0046C3C0(exc);
+        ext_006A6DD2(exc, &mem_009DEC1C);
+        return nullptr;
+    }
+
+    void** objVt = *reinterpret_cast<void***>(obj);
+    void* value = reinterpret_cast<ThisCall0>(objVt[14])(obj);
+
+    ext_00672110(tmp, value);
+    ext_0041CF50(self, tmp);
+
+    void* inner = lift_field<void*>(tmp, 4);
+    if (inner != nullptr) {
+        void** innerVt = *reinterpret_cast<void***>(inner);
+        reinterpret_cast<ThisCall1>(innerVt[30])(inner, tmp);
+    }
+
+    void* target = lift_field<void*>(self, 4);
+    void** targetVt = *reinterpret_cast<void***>(target);
+    return reinterpret_cast<ThisCall2>(targetVt[44])(target, self, arg2);
+}
+} // namespace lift_005FCDE0

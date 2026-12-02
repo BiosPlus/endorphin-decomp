@@ -10412,8 +10412,8 @@ namespace lift_00483450 {
 extern void ext_0059A140(void* self, void* out, uint32_t owner, uint32_t pos, uint32_t value);
 extern void (*mem_00925134)(void);
 
-// @name sub_00483450
-// @class Unknown
+// @name Collector::call_vectorRangeInsertHelper
+// @class Collector
 // @summary Validates begin <= end on the vector at +0x18 and inserts arg0 at begin via vectorRangeInsertHelper.
 // @field Unknown +0x18 uint8_t field_0x18
 void fn_00483450(void* self, uint32_t arg0) {

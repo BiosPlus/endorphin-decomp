@@ -26,6 +26,7 @@ struct FbxImporter_Fields {
     // +0x0   uint8_t                  field_0x00  (evidence: 0x007155B0, 0x007155B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    field_0x00  (evidence: 0x006BC0D0, 0x006BC0F0, 0x006E6880, 0x006E70E0, 0x006E7150, 0x006E7D50, 0x006E8090, 0x006E8580, 0x006E8620, 0x006E8860, 0x006EFEA0, 0x006F8E50, 0x006F8F30, 0x007155B0, 0x0071F070, 0x0072B180, 0x00742E60, 0x0079DD50, 0x0079E0B0, 0x0079E260, 0x0079E4B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t                  flag  (evidence: 0x006E82D0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t[4] field_0x00 (16-byte value compared in fn_006C8520)  (evidence: 0x006C8520) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    impl  (evidence: 0x006BB900) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    inner  (evidence: 0x006BB7E0, 0x006E8750, 0x0079DF00) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    pendingArrayBase  (evidence: 0x00782F00) // CONFLICT: multiple definitions at +0x0
@@ -84,6 +85,7 @@ struct FbxImporter_Fields {
     // +0x8   uint8_t                  field_0x08  (evidence: 0x006F0120, 0x006F01A0, 0x006F0220, 0x006F08E0, 0x006F1120, 0x006F8B60, 0x006FC200, 0x0072CFB0, 0x0072DEF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void                     field_0x08  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x006BC0F0, 0x006E70E0, 0x006E7150, 0x007155B0, 0x0073D5F0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void* field_0x08 (target object pointer)  (evidence: 0x006C8520) // CONFLICT: multiple definitions at +0x8
     // +0x8   void* field_0x08 (subobject field; old value released, then replaced with result)  (evidence: 0x0072B1E0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  stringHelper  (evidence: 0x0072D640) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    subObject  (evidence: 0x007155B0, 0x0071F070) // CONFLICT: multiple definitions at +0x8
@@ -152,6 +154,7 @@ struct FbxImporter_Fields {
     // +0x20  uint8_t                  errorReporter  (evidence: 0x00787870) // CONFLICT: multiple definitions at +0x20
     // +0x20  DWORD                    field_0x20  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x20
     // +0x20  DWORD*                   field_0x20  (evidence: 0x006FC200) // CONFLICT: multiple definitions at +0x20
+    // +0x20  DynamicArray             field_0x20  (evidence: 0x006DE4B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  double                   field_0x20  (evidence: 0x00711B50, 0x007155B0) // CONFLICT: multiple definitions at +0x20
     // +0x20  int32_t                  field_0x20  (evidence: 0x006BD760) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint32_t                 field_0x20  (evidence: 0x007155B0) // CONFLICT: multiple definitions at +0x20
@@ -224,11 +227,13 @@ struct FbxImporter_Fields {
     // +0x50  uint32_t                 field_0x50  (evidence: 0x006BB5D0, 0x006BB5F0, 0x006DDF00) // CONFLICT: multiple definitions at +0x50
     // +0x50  uint8_t                  field_0x50  (evidence: 0x0071D630) // CONFLICT: multiple definitions at +0x50
     // +0x50  void*                    field_0x50  (evidence: 0x006DE060) // CONFLICT: multiple definitions at +0x50
+    // +0x50  void* field_0x50 (getter callback pointer)  (evidence: 0x006C8520) // CONFLICT: multiple definitions at +0x50
     // +0x54  int32_t                  arrayCount  (evidence: 0x006BC760) // CONFLICT: multiple definitions at +0x54
     // +0x54  int32_t                  field_0x54  (evidence: 0x006DEBA0, 0x006E3870) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 field_0x54  (evidence: 0x006BB5D0, 0x006BB5F0, 0x006DE1C0) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t                  field_0x54  (evidence: 0x006BC0F0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    field_0x54  (evidence: 0x0071E380) // CONFLICT: multiple definitions at +0x54
+    // +0x54  void* field_0x54 (setter enabled/callback flag)  (evidence: 0x006C8520) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint32_t                 mode  (evidence: 0x006DDF00) // CONFLICT: multiple definitions at +0x54
     // +0x58  int32_t                  field_0x58  (evidence: 0x006DE1C0, 0x006DECA0, 0x006E3870) // CONFLICT: multiple definitions at +0x58
     // +0x58  uint32_t                 field_0x58  (evidence: 0x006DDF00, 0x006DEBA0, 0x0070E870) // CONFLICT: multiple definitions at +0x58
@@ -274,6 +279,7 @@ struct FbxImporter_Fields {
     // +0x80  DynamicArray             field_0x80  (evidence: 0x006D0450) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint8_t                  field_0x80  (evidence: 0x007865D0) // CONFLICT: multiple definitions at +0x80
     // +0x80  uint32_t                 pairB_lo  (evidence: 0x007858A0) // CONFLICT: multiple definitions at +0x80
+    // +0x80  uint8_t[24] field_0x80 (cached property value storage)  (evidence: 0x006C8520) // CONFLICT: multiple definitions at +0x80
     // +0x84  DWORD                    field_0x84  (evidence: 0x0079DAC0) // CONFLICT: multiple definitions at +0x84
     // +0x84  void*                    field_0x84  (evidence: 0x0071E380) // CONFLICT: multiple definitions at +0x84
     // +0x84  uint32_t                 pairB_hi  (evidence: 0x007858A0) // CONFLICT: multiple definitions at +0x84

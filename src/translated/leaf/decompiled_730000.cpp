@@ -9094,7 +9094,8 @@ bool __thiscall fn_007391F0(void* self, void* container) {
 
 // [0x00739E90] sub_00739E90 (496 bytes)
 namespace lift_00739E90 {
-// @name sub_00739E90
+// @name FbxImporter::buildOptionRecords
+// @class FbxImporter
 // @summary Auto-lifted identical-shape clone of 0x007391F0 (FbxImporter::buildOptionRecords_007391F0).
 extern bool __thiscall ext_00726770(void* self, uint32_t key);
 extern void* __cdecl ext_006A5C62(uint32_t size);

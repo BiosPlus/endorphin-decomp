@@ -5272,7 +5272,7 @@ void __thiscall fn_005B5E50(uint8_t* self, uint8_t* src) {
 
 // [0x005B6970] sub_005B6970 (9 bytes)
 namespace lift_005B6970 {
-// @name sub_005B6970
+// @name getSubobjectFloat
 // @summary Auto-lifted identical-shape clone of 0x0058CFD0 (getSubobjectFloat_0058CFD0).
 extern void* ext_005B6930(void);
 

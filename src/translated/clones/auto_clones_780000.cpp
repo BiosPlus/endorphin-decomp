@@ -450,7 +450,7 @@ void fn_00787600(void) {
 
 // [0x00780270] sub_00780270 (16 bytes)
 namespace lift_00780270 {
-// @name sub_00780270
+// @name initAssignCString
 // @summary Auto-lifted identical-shape clone of 0x0072B820 (initAssignCString_0072B820).
 // Known callee 0x006B9D80: Unknown::initAssignCString_006B9D80 (Zero-initializes the object, assigns the C string argument to it, and returns this.)
 extern void* ext_00780030(void* ecx, const char* s);

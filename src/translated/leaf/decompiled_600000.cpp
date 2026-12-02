@@ -9160,6 +9160,7 @@ void fn_00609850(int32_t* first, int32_t* mid, int32_t* last) {
 // [0x00609730]
 namespace lift_00609730 {
 // @name sub_00609730_virtual_thunk
+// @class ExprParser::ReadMethodType<NMData::DisabledCollisionPairList, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::DisabledCollisionPairList::getCharacterName(void) const, 0}, 1>
 // @summary Tail-calls vtable slot +0x24 on sub-object at this+0x0c (adjusted by +0x04)
 // @field Self +0x0c void* field_0x0c
 

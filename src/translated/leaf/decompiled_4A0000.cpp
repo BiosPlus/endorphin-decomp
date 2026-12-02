@@ -9028,6 +9028,7 @@ void __thiscall fn_004A68E0(void* self, void* nodePtr) {
 // [0x004A5810]
 namespace lift_004A5810 {
 // @name sub_004A5810
+// @class ToolEngine
 // @summary Sets field_0x200 to inverted low bit of arg and updates field_0x204 from field_0x258->field_0x168
 // @field Unknown +0x200 uint32_t field_0x200
 // @field Unknown +0x204 uintptr_t field_0x204

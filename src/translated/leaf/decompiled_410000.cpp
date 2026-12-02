@@ -10009,6 +10009,7 @@ uint32_t fn_00415FB3(void* self, uint32_t mode) {
 // [0x0041DF10]
 namespace lift_0041DF10 {
 // @name copyStringVector
+// @class Properties::GWCPropertiesControlDriver
 // @summary Clears destination string vector and pushes back each 32-byte element from this+0x08..0x0C.
 // @field Unknown +0x04 uint32_t vec_proxy
 // @field Unknown +0x08 uint32_t vec_begin

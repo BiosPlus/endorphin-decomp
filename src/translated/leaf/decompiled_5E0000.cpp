@@ -5408,7 +5408,8 @@ void __thiscall fn_005E2280(void* self, float value) {
 
 // [0x005E29C0] sub_005E29C0 (34 bytes)
 namespace lift_005E29C0 {
-// @name sub_005E29C0
+// @name ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitRadiusFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C
+// @class ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getSoftLimitRadiusForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setSoftLimitRadiusFromValuePtr(float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x005E27E0 (ExprParser::ReadWriteMethodType<NMData::SkeletalJointData, float, {private: float __thiscall NMData::SkeletalJointData::getHardLimitSwing1SizeForValuePtr(void) const, 0}, float, {private: void __thiscall NMData::SkeletalJointData::setHardLimitSwing1SizeFromValuePtr(float), 0}>::forwardValueToSubobjectAt17C).
 // Known callee 0x006123C0: UnknownClass::setElement1AndNotify
 extern void ext_00612460(uintptr_t self, float value);
@@ -5435,6 +5436,7 @@ extern uint32_t mem_00B45F0C;
 extern int mem_00B45EF0;
 
 // @name GetStaticObject_005E46B0
+// @class Vector
 // @summary Lazily constructs a function-local static at mem_00B45EF0 on first call (guard bit 0 in mem_00B45F0C), registers its teardown, and returns its address.
 void* fn_005E46B0() {
     if ((mem_00B45F0C & 1u) == 0) {

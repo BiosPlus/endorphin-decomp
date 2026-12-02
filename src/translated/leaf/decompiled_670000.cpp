@@ -12009,7 +12009,7 @@ uint8_t __thiscall fn_00673130(void* self, void* arg0, void* arg1) {
 
 // [0x0067A080] sub_0067A080 (110 bytes)
 namespace lift_0067A080 {
-// @name sub_0067A080
+// @name LookupOrThrow
 // @summary Auto-lifted identical-shape clone of 0x005011B0 (LookupOrThrow_005011B0).
 extern void* __thiscall ext_00679FE0(void* self, DWORD arg);
 extern void* __cdecl ext_004276B0(void* dst, const void* src);
@@ -12042,7 +12042,7 @@ extern void* mem_00925134;
 extern void* mem_00924260;
 
 // @name Unknown_SetEventAtIndex
-// @class Unknown
+// @class OglRenderer
 // @summary If index >= 0, signals the event HANDLE at element `index` of the handle array held at this+0x0C (out-of-range index calls the CRT invalid-parameter handler).
 // @field Unknown +0x0C void* field_0x0C
 // @field Unknown_0x0C_Container +0x04 void** field_0x04
@@ -12092,7 +12092,6 @@ extern void* mem_00925134;
 extern void* mem_0092428C;
 
 // @name Unknown_ResetEventAtIndex
-// @class Unknown
 // @summary If index >= 0, resets the event HANDLE at element `index` of the handle array held at this+0x0C (out-of-range index calls the CRT invalid-parameter handler).
 // @field Unknown +0x0C void* field_0x0C
 // @field Unknown_0x0C_Container +0x04 void** field_0x04
@@ -12128,6 +12127,7 @@ extern uint32_t mem_00B59F28;
 extern int mem_00B59F0C;
 
 // @name GetStaticObject_00679DB0
+// @class Container
 // @summary Lazily constructs a function-local static at mem_00B59F0C on first call (guard bit 0 in mem_00B59F28), registers its teardown, and returns its address.
 void* fn_00679DB0() {
     if ((mem_00B59F28 & 1u) == 0) {

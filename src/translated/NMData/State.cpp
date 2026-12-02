@@ -1307,7 +1307,7 @@ bool __thiscall fn_004A0350(void* self, void* arg1, void* arg2) {
         void** vtbl = lift_field<void**>(childObj, 0x0);
         auto pred = reinterpret_cast<bool(__thiscall*)(void*, void*)>(vtbl[0x54 / 4]);
         if (pred(childObj, arg1)) {
-            uint32_t val = (static_cast<uint8_t*>(node) + 0x8 != nullptr)
+            uint32_t val = (node != nullptr)
                 ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(childObj))
                 : 0u;
             ext_0041A920(arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));

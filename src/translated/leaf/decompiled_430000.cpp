@@ -15281,6 +15281,7 @@ extern void ext_00419F20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint
 extern const double mem_0092BD70;
 
 // @name drawVerticalMarkerLine_0043E140
+// @class MultiTrackView::MultiTrackViewStates::WaitState
 // @summary Converts a double coordinate to pixel x, notifies virtual range, and draws a vertical styled line if enabled.
 // @field <unknown> +0xdc uint32_t field_0xdc
 // @field <unknown> +0xf8 int field_0xf8

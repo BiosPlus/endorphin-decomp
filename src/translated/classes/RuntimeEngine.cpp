@@ -228,7 +228,7 @@ extern void ext_00661650(void* self, void* arg);
 void* fn_0046F9E0(void* self, void* arg1, DWORD arg2) {
     if (arg2 == 0x21) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self);
-        void* sub = (base + 0x17C != nullptr) ? static_cast<void*>(base + 0x180) : nullptr;
+        void* sub = (base != nullptr) ? static_cast<void*>(base + 0x180) : nullptr;
         ext_00661650(arg1, sub);
         return arg1;
     }

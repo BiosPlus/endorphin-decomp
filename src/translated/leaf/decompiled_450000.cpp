@@ -9032,6 +9032,7 @@ extern int __fastcall ext_004090C0(void* self);
 extern int __fastcall ext_00455CB0(void* self);
 
 // @name checkModeE81COrE81DByState
+// @class ButtonPanel
 // @summary Dispatches to isModeE81COrE81D (0x00455CB0 or 0x004090C0) based on whether field_0x98 is 0xA or 0xB.
 // @field Self +0x98 int32_t field_0x98
 extern int __fastcall fn_00455CD0(void* self) {

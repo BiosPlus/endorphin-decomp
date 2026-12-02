@@ -10177,6 +10177,7 @@ uint8_t __thiscall fn_00788A20(void* self, uint32_t* curves, uint32_t count) {
 // [0x0078CA30]
 namespace lift_0078CA30 {
 // @name initDefaultBuffer_0078CA30
+// @class FbxWriter
 // @summary Initializes base fields via InitClampedMin1(16, 4), sets self-referential pointer at +0x14 to +0x10, sets +0x18 to -1 and +0x1C to 0, and returns this.
 // @field Unknown +0x10 uint32_t field_0x10
 // @field Unknown +0x14 void* field_0x14

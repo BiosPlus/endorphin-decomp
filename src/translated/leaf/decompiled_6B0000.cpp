@@ -10716,7 +10716,7 @@ void* fn_006BECD0(void* self, uint32_t arg) {
 
 // [0x006B8B10]
 namespace lift_006B8B10 {
-// @name sub_006B8B10
+// @name call_thunk_MFC80_ord_1903
 // @summary Tail-calls MFC80 ordinal 1903 thunk and cleans up 12 bytes of stack arguments.
 
 extern void ext_006A5EA8(void);
@@ -10733,7 +10733,8 @@ extern void __stdcall fn_006B8B10(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
 namespace lift_006B6270 {
 extern void ext_006B0DE0(void* self, void* arg0);
 
-// @name sub_006B6270
+// @name GWCPropertySpinEditFeel::call_sub
+// @class GWCPropertySpinEditFeel
 // @summary Stores arg0 at offset 0x114 and tail-calls ext_006B0DE0 on subobject at offset 0xa8.
 // @field unknown +0x114 void* field_0x114
 extern void __thiscall sub_006B6270(void* self, void* arg0) {

@@ -9598,6 +9598,7 @@ extern void ext_004E7490(void* self);
 extern void (*mem_00925134)();
 
 // @name clearSubobjectVectorAndResetFlags
+// @class ChangePrimarySelectionCommand
 // @summary Clears a flag at +0x20, and if the vector at +0x04 is non-empty, invokes subobject cleanup, erases the vector range, and enables all channel flags.
 // @field <unknown> +0x04 uint8_t field_0x04
 // @field <unknown> +0x08 uint32_t field_0x08

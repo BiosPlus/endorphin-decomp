@@ -2082,6 +2082,7 @@ namespace lift_005319E0 {
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 namespace lift_004796D0 {
 // @name validateStateAndDelegate
+// @class ViewportManager
 // @summary Validates state via ext_005DF5C0, throwing via ext_006A6DD2 if non-zero, otherwise delegates to ext_00478910.
 
 extern void* ext_004142E0(void* self, const void* a, const void* b);

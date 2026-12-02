@@ -16,6 +16,7 @@ struct Collector_Fields {
     // +0x14  void*                    field_0x14  (evidence: 0x00484970, 0x00484A70, 0x00484C00, 0x00484CA0) // CONFLICT: multiple definitions at +0x14
     // +0x18  std::vector<uint32_t>    collected  (evidence: 0x00483490, 0x00483550) // CONFLICT: multiple definitions at +0x18
     // +0x18  uint8_t[12]              collectedNodes  (evidence: 0x00484970, 0x00484C00) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  field_0x18  (evidence: 0x00483450) // CONFLICT: multiple definitions at +0x18
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x00486300, 0x00486430) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  uint8_t**                field_0x1c  (evidence: 0x00484CA0) // CONFLICT: multiple definitions at +0x1C
     // +0x1C  void**                   field_0x1c  (evidence: 0x00484A70) // CONFLICT: multiple definitions at +0x1C

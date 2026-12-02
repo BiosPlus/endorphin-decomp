@@ -19,6 +19,7 @@ struct OglRenderer_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x0054D0D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  field_0x04  (evidence: 0x00541260) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    field_0x04  (evidence: 0x0068AE30) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void**                   field_0x04  (evidence: 0x0067AEB0) // CONFLICT: multiple definitions at +0x4
     // +0x4   unknown                  field_0x4  (evidence: 0x005CFEC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t                  running_flag  (evidence: 0x00537950) // CONFLICT: multiple definitions at +0x4
     // +0x8   Thread                   base_0x08  (evidence: 0x005372F0) // CONFLICT: multiple definitions at +0x8
@@ -26,9 +27,11 @@ struct OglRenderer_Fields {
     // +0x8   std::string              field_0x08  (evidence: 0x0054C770) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0054D0D0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    field_0x08  (evidence: 0x00541260, 0x00541B50) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void**                   field_0x08  (evidence: 0x0067AEB0) // CONFLICT: multiple definitions at +0x8
     // +0x8   float                    field_0x08[4]  (evidence: 0x00534020) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 vtable_0x08  (evidence: 0x00536AB0) // CONFLICT: multiple definitions at +0x8
     // +0xC   float                    field_0x0C  (evidence: 0x00533FE0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0C  (evidence: 0x0067AEB0) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x0054D0D0) // CONFLICT: multiple definitions at +0xC
     // +0xC   void*                    field_0x0c  (evidence: 0x0052AA80, 0x005343A0) // CONFLICT: multiple definitions at +0xC
     // +0x10  float                    field_0x10  (evidence: 0x00533FE0) // CONFLICT: multiple definitions at +0x10

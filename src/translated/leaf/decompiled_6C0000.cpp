@@ -9674,6 +9674,7 @@ void fn_006C8E40() {
 // [0x006C8520]
 namespace lift_006C8520 {
 // @name equals128AndPropertyAccessors
+// @class FbxImporter
 // @summary Compares two 16-byte values at 0x006C8520 and defines adjacent property/destructor helpers in the 744B block.
 // @field Unknown +0x00 uint32_t[4] field_0x00 (16-byte value compared in fn_006C8520)
 // @field Unknown +0x08 void* field_0x08 (target object pointer)

@@ -7208,6 +7208,7 @@ void* __stdcall fn_0055CB30(void* key, void* ctx) {
 // [0x00557A30]
 namespace lift_00557A30 {
 // @name PopulateChannelIds
+// @class BVHIO
 // @summary Clears the 8-byte element vector and refills it with {id, 0.0f} entries (3,4,5 if vfunc_28 returns true, then 0,1,2).
 
 

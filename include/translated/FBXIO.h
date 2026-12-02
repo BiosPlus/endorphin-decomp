@@ -175,6 +175,7 @@ struct FBXIO_Fields {
     // +0xFC  void*                    field_0xFC  (evidence: 0x006D5F50, 0x006D5FD0, 0x006D6350, 0x006D6D10, 0x006D6FF0, 0x006D72B0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  BYTE                     field_0xfc  (evidence: 0x00772050) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  uint32_t                 field_0xfc  (evidence: 0x006F9BE0) // CONFLICT: multiple definitions at +0xFC
+    // +0xFC  uint32_t*                field_0xfc  (evidence: 0x006D7500) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  void*                    field_0xfc  (evidence: 0x006D66A0) // CONFLICT: multiple definitions at +0xFC
     // +0xFD  BYTE                     field_0xfd  (evidence: 0x00772050)
     // +0xFE  BYTE                     field_0xfe  (evidence: 0x00772050)

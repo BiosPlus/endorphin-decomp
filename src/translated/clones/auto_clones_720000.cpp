@@ -323,7 +323,7 @@ void fn_0072D340(void) {
 
 // [0x0072B850] sub_0072B850 (10 bytes)
 namespace lift_0072B850 {
-// @name sub_0072B850
+// @name callPair6B98E0
 // @summary Auto-lifted identical-shape clone of 0x006B98D0 (callPair6B98E0).
 extern void ext_0072B860(void);
 extern void ext_0072B870(void);

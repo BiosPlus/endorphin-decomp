@@ -8002,6 +8002,7 @@ void fn_006A4C20(void* self, uint8_t* digest) {
 // [0x006AD2E0]
 namespace lift_006AD2E0 {
 // @name copyConstructWithRefs
+// @class GWCPropertiesCtrl
 // @summary Copy-constructs object: sets vtable, initializes/copies CStrings at +0x8 and +0xC, copies fields, zeroes +0x20..+0x34 and +0x40..+0x41, and increments refcounts on +0x4 and +0x44.
 // @field Self +0x00 uint32_t vtable
 // @field Self +0x04 void* refObj_0x04

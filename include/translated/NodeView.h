@@ -14,6 +14,8 @@ struct NodeView_Fields {
     // +0x4   uint8_t* field_0x04 (range begin; range struct is the single stack argument)  (evidence: 0x004B0DD0)
     // +0x8   uint8_t* field_0x08 (range end)  (evidence: 0x004B0DD0)
     // +0xC   void*                    field_0x0C  (evidence: 0x00444520)
+    // +0x14  void*                    field_0x14  (evidence: 0x00469500)
+    // +0x1C  void*                    field_0x1c  (evidence: 0x00469500)
     // +0x2C  void*                    field_0x2C  (evidence: 0x00446990)
     // +0x80  DWORD                    field_0x80  (evidence: 0x00446360)
     // +0x84  DWORD                    field_0x84  (evidence: 0x00446360)
