@@ -9448,3 +9448,219 @@ extern void __thiscall fn_004E5D50(void* self, void* arg0, void* arg1) {
     ext_00466870(local_5c);
 }
 } // namespace lift_004E5D50
+
+// [0x004E52F0]
+namespace lift_004E52F0 {
+// @name Unknown::bakeAndSimulate_004E52F0
+// @class Unknown
+// @summary Initializes simulation state, optionally bakes pose and rig events, and runs the simulation step.
+// @field Unknown +0x168 void* field_0x168
+// @field Unknown +0x18c uint8_t field_0x18c
+// @field Unknown +0x19c uint8_t field_0x19c
+// @field Unknown +0x1a0 void* field_0x1a0
+// @field Unknown +0x1a4 void* field_0x1a4
+// @field Unknown +0x1a8 void* field_0x1a8
+// @field Unknown +0x7f8 uint8_t field_0x7f8
+// @field Unknown +0x864 uint8_t field_0x864
+// @field Unknown +0x9a0 uint32_t field_0x9a0
+// @field Unknown +0x9a8 uint8_t field_0x9a8
+// @field Unknown +0x9d0 int32_t field_0x9d0
+
+
+extern void* __cdecl ext_00594000(void);
+extern void __thiscall ext_004C4A00(void* self);
+extern void __thiscall ext_0065ECB0(void* self);
+extern void __thiscall ext_0065D0A0(void* self, float value);
+extern void __thiscall ext_00559180(void* self, void* arg);
+extern void* __thiscall ext_0041CCC0(void* self, uint32_t index);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005A9110(void* self);
+extern void* __thiscall ext_005A0FF0(void* self, const void* arg0, uint8_t arg1);
+extern void __thiscall ext_005A7570(void* dst, const void* src);
+extern uint32_t __thiscall ext_004DDE10(void* self, const void* str);
+extern void __thiscall ext_005A1070(void* self, uint32_t arg0);
+extern void __thiscall ext_004E3DE0(void* self);
+extern void __thiscall ext_005865D0(void* self, void* arg1, void* arg2);
+extern void __thiscall ext_006620E0(void* self);
+extern void* __thiscall ext_0065F100(void* self);
+extern void __thiscall ext_00661A10(void* self, float val);
+extern uint32_t __thiscall ext_00660210(void* self);
+extern float __thiscall ext_00661A30(void* self);
+extern void __fastcall ext_00557B20(void* self, void* edx, void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
+extern void __thiscall ext_005A9970(void* self);
+extern void __thiscall ext_004E51E0(void* self);
+extern void __thiscall ext_004C4650(void* self, void* val);
+extern void __thiscall ext_004DE180(void* self);
+extern void __thiscall ext_004DE130(void* self, int32_t val);
+extern void __thiscall ext_004E4690(void* self);
+
+extern void* mem_00924FEC;
+extern void* mem_00924FE8;
+extern void* mem_00924FF4;
+extern void* mem_00924FF0;
+extern uint32_t mem_00B40640;
+extern uint8_t mem_00A85D54;
+
+void __thiscall fn_004E52F0(void* self, void* arg0, void* arg1, int32_t arg2, uint8_t arg3) {
+    uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
+    uint8_t* esi = reinterpret_cast<uint8_t*>(arg1);
+
+    void** vtable_self = *reinterpret_cast<void***>(self);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable_self[0x15c / 4])(self);
+
+    uint8_t* global_obj = reinterpret_cast<uint8_t*>(ext_00594000());
+    float f20 = *reinterpret_cast<float*>(global_obj + 0x234);
+    uint8_t* p24 = *reinterpret_cast<uint8_t**>(global_obj + 0x26c);
+
+    if (*reinterpret_cast<uint8_t*>(esi + 0x72) != 0) {
+        ext_004C4A00(self_bytes + 0x18c);
+    }
+
+    uint8_t* ebp = self_bytes + 0x7f8;
+    ext_0065ECB0(ebp);
+
+    uint8_t* ebx = self_bytes + 0x1a0;
+    void** vtable_ebx = *reinterpret_cast<void***>(ebx);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable_ebx[0x84 / 4])(ebx);
+
+    ext_0065D0A0(ebp, f20);
+    ext_00559180(esi, self_bytes + 0x19c);
+
+    uint8_t* p864 = self_bytes + 0x864;
+    *reinterpret_cast<void**>(esi + 0x420) = p864;
+
+    void** vtable_esi = *reinterpret_cast<void***>(esi);
+    uint8_t e4_1 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable_esi[0xe4 / 4])(esi);
+    if ((e4_1 & 1) != 0 && *reinterpret_cast<uint8_t*>(esi + 0x114) == 0) {
+        void* elem0 = ext_0041CCC0(arg0, 0);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable_esi[0x28 / 4])(esi, elem0);
+
+        vtable_esi = *reinterpret_cast<void***>(esi);
+        uint8_t r_bc = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable_esi[0xbc / 4])(esi);
+        if (r_bc != 0) {
+            bool is_empty = reinterpret_cast<bool(__thiscall*)(void*)>(mem_00924FEC)(esi + 0xac);
+            if (!is_empty) {
+                vtable_esi = *reinterpret_cast<void***>(esi);
+                uint8_t r_c0 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable_esi[0xc0 / 4])(esi);
+                if (r_c0 == 0 || *reinterpret_cast<uint8_t*>(esi + 0x71) != 0) {
+                    void* mem = ext_006A5C62(0x65c);
+                    void* temp_obj = mem ? ext_005A9110(mem) : nullptr;
+                    uint8_t flag = (*reinterpret_cast<uint8_t*>(esi + 0x71) == 0) ? 1 : 0;
+                    void* resolved = ext_005A0FF0(self_bytes + 0x19c, esi + 0xac, flag);
+                    ext_005A7570(temp_obj, resolved);
+
+                    uint8_t str_buf[32];
+                    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(str_buf);
+                    void** vtable_temp = *reinterpret_cast<void***>(temp_obj);
+                    reinterpret_cast<void(__thiscall*)(void*, void*, uint32_t)>(vtable_temp[0x10 / 4])(temp_obj, str_buf, 1);
+                    ext_004DDE10(self_bytes + 0x19c, str_buf);
+                    reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(str_buf);
+
+                    vtable_temp = *reinterpret_cast<void***>(temp_obj);
+                    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable_temp[0])(temp_obj, 1);
+                }
+            }
+        }
+
+        uint8_t* p168 = *reinterpret_cast<uint8_t**>(self_bytes + 0x168);
+        void** vtable_p168_4 = *reinterpret_cast<void***>(p168 + 4);
+        uint32_t val = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable_p168_4[0x24 / 4])(p168 + 4);
+        vtable_ebx = *reinterpret_cast<void***>(ebx);
+        reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable_ebx[0x5c / 4])(ebx, val);
+        ext_005A1070(self_bytes + 0x19c, 2);
+    } else {
+        ext_004E3DE0(self);
+    }
+
+    ext_005865D0(ebx, global_obj + 0x258, p864);
+
+    uint8_t* p1a4 = self_bytes + 0x1a4;
+    void** vtable_p1a4 = *reinterpret_cast<void***>(p1a4);
+    float* mat = reinterpret_cast<float*(__thiscall*)(void*, uint32_t)>(vtable_p1a4[0x0c / 4])(p1a4, mem_00B40640);
+    for (int i = 0; i < 16; ++i) {
+        mat[i] = (i % 5 == 0) ? 1.0f : 0.0f;
+    }
+
+    vtable_esi = *reinterpret_cast<void***>(esi);
+    uint8_t e4_2 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable_esi[0xe4 / 4])(esi);
+    if ((e4_2 & 2) != 0 && *reinterpret_cast<uint8_t*>(esi + 0x428) != 0) {
+        mem_00A85D54 = 1;
+        ext_006620E0(p864);
+
+        void* obj2 = nullptr;
+        vtable_esi = *reinterpret_cast<void***>(esi);
+        uint8_t e4_3 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable_esi[0xe4 / 4])(esi);
+        if ((e4_3 & 1) != 0) {
+            void* mem2 = ext_006A5C62(0x65c);
+            obj2 = mem2 ? ext_005A9110(mem2) : nullptr;
+            *reinterpret_cast<void**>(esi + 0x414) = obj2;
+            void* elem0 = ext_0041CCC0(arg0, 0);
+            vtable_esi = *reinterpret_cast<void***>(esi);
+            reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable_esi[0x28 / 4])(esi, elem0);
+            ext_005A1070(obj2, 2);
+        }
+
+        if (*reinterpret_cast<uint8_t*>(esi + 0x114) != 0) {
+            uint8_t obj44[0x13c];
+            uint8_t obj180[0x65c];
+            ext_0065F100(obj44);
+            ext_005A9110(obj180);
+            ext_00661A10(obj44 + 0x6c, f20);
+
+            const char* cstr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(esi + 0x118);
+            void** vtable_obj180 = *reinterpret_cast<void***>(obj180);
+            reinterpret_cast<void(__thiscall*)(void*, const char*, uint32_t)>(vtable_obj180[0x20 / 4])(obj180, cstr, 0);
+            ext_005A1070(obj180, 2);
+            ext_005865D0(obj180, global_obj + 0x258, obj44 + 0x6c);
+            ext_006620E0(obj44 + 0x6c);
+            ext_00559180(esi, obj180);
+            *reinterpret_cast<void**>(esi + 0x420) = obj44 + 0x6c;
+
+            void* back_elem = reinterpret_cast<void*>(ext_00660210(arg0));
+            vtable_esi = *reinterpret_cast<void***>(esi);
+            reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable_esi[0x2c / 4])(esi, back_elem);
+
+            float f_val = ext_00661A30(obj44 + 0x6c);
+            ext_00661A10(p864, f_val);
+            ext_00557B20(esi, nullptr, self_bytes + 0x19c, obj180, p864, obj44 + 0x6c, esi + 0x5c);
+            ext_005A9970(obj180);
+            ext_004E51E0(obj44);
+        } else {
+            void* back_elem = reinterpret_cast<void*>(ext_00660210(arg0));
+            vtable_esi = *reinterpret_cast<void***>(esi);
+            reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable_esi[0x2c / 4])(esi, back_elem);
+        }
+
+        if (obj2 != nullptr) {
+            void** vtable_obj2 = *reinterpret_cast<void***>(obj2);
+            reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtable_obj2[0])(obj2, 1);
+        }
+
+        mem_00A85D54 = 0;
+        ext_004C4650(self_bytes + 0x18c, self_bytes + 0x9a8);
+        mem_00B40640 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p864));
+
+        uint8_t b75 = *reinterpret_cast<uint8_t*>(esi + 0x75);
+        uint8_t* p1a8 = self_bytes + 0x1a8;
+        void** vtable_p1a8 = *reinterpret_cast<void***>(p1a8);
+        reinterpret_cast<void(__thiscall*)(void*, void*, uint32_t, void*, uint32_t)>(vtable_p1a8[0x20 / 4])(
+            p1a8, self_bytes + 0x18c, static_cast<uint32_t>(b75), p864, 0);
+
+        mem_00B40640 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(global_obj + 0x168));
+        ext_004DE180(self);
+
+        if (arg3 != 0) {
+            vtable_self = *reinterpret_cast<void***>(self);
+            reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable_self[0x114 / 4])(self, arg2);
+            int32_t n9d0 = *reinterpret_cast<int32_t*>(self_bytes + 0x9d0);
+            ext_004DE130(self, n9d0 + arg2 + 1);
+        }
+
+        *reinterpret_cast<uint32_t*>(self_bytes + 0x9a0) = *reinterpret_cast<uint32_t*>(esi + 0x68);
+        *(p24 + 4) = 1;
+    }
+
+    ext_004E3DE0(self);
+    ext_004E4690(self);
+}
+} // namespace lift_004E52F0
