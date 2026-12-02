@@ -8523,3 +8523,24 @@ void __thiscall fn_006F69F0(void* self, uint8_t value) {
     ext_0077FEF0(table, 0xAB, value != 0 ? 1u : 0u);
 }
 } // namespace lift_006F69F0
+
+// [0x006F6CC0]
+namespace lift_006F6CC0 {
+// @name sub_006F6CC0
+// @summary Stores uint32_t value at +0x5F98 and updates parameter table entry 0x51 via +0x6958.
+// @field Unknown +0x5F98 uint32_t field_0x5F98
+// @field Unknown +0x6958 void* field_0x6958
+
+
+extern void* __fastcall ext_006F76F0(void* self);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern void __thiscall ext_0077FF90(void* self, int32_t index, double value);
+
+extern void __thiscall fn_006F6CC0(void* self, uint32_t value) {
+    (void)&ext_0077FF90;
+    lift_field<uint32_t>(self, 0x5F98) = value;
+    void* obj = lift_field<void*>(self, 0x6958);
+    void* table = ext_006F76F0(obj);
+    ext_0077FEF0(table, 0x51, value);
+}
+} // namespace lift_006F6CC0

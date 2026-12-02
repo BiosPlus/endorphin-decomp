@@ -7225,6 +7225,7 @@ struct Unknown_Fields {
     // +0x5E08 void*                    field_0x5e08  (evidence: 0x006F3190)
     // +0x5E90 void*                    field_0x5e90  (evidence: 0x006F3190)
     // +0x5F18 void*                    field_0x5f18  (evidence: 0x006F3190)
+    // +0x5F98 uint32_t                 field_0x5F98  (evidence: 0x006F6CC0)
     // +0x5FA0 void*                    field_0x5fa0  (evidence: 0x006F3190)
     // +0x6028 void*                    field_0x6028  (evidence: 0x006F3190)
     // +0x60B0 void*                    field_0x60b0  (evidence: 0x006F3190)
@@ -7242,7 +7243,7 @@ struct Unknown_Fields {
     // +0x6688 void*                    subobjVtbl  (evidence: 0x006F22C0)
     // +0x6718 void*                    field_0x6718  (evidence: 0x006F2330)
     // +0x67A8 void*                    field_0x67A8  (evidence: 0x006F23A0)
-    // +0x6958 void*                    field_0x6958  (evidence: 0x006EA880, 0x006F3190, 0x006F52F0, 0x006F5720, 0x006F6910, 0x006F69F0, 0x006FC200) // CONFLICT: multiple definitions at +0x6958
+    // +0x6958 void*                    field_0x6958  (evidence: 0x006EA880, 0x006F3190, 0x006F52F0, 0x006F5720, 0x006F6910, 0x006F69F0, 0x006F6CC0, 0x006FC200) // CONFLICT: multiple definitions at +0x6958
     // +0x6958 void*                    ptr_6958  (evidence: 0x006F69C0, 0x006FC200) // CONFLICT: multiple definitions at +0x6958
 };
 } // namespace lifted_layout
