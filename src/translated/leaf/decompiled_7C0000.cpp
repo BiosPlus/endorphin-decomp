@@ -10604,3 +10604,97 @@ int32_t fn_007C2160(void* self, int32_t flush) {
     return (flush == 4) ? 3 : 1;
 }
 } // namespace lift_007C2160
+
+// [0x007C3F60]
+namespace lift_007C3F60 {
+// @name DeflateState::flush_block
+// @class DeflateState
+// @summary Flushes the current deflate block as stored, static Huffman, or dynamic Huffman, then reinitializes the block.
+// @field DeflateState +0x08 uint8_t* pending_buf
+// @field DeflateState +0x14 uint32_t pending
+// @field DeflateState +0x1c uint8_t data_type
+// @field DeflateState +0x7c int32_t level
+// @field DeflateState +0x8c uint8_t dyn_ltree
+// @field DeflateState +0x980 uint8_t dyn_dtree
+// @field DeflateState +0xb10 uint8_t l_desc
+// @field DeflateState +0xb14 int32_t l_desc_max_code
+// @field DeflateState +0xb1c uint8_t d_desc
+// @field DeflateState +0xb20 int32_t d_desc_max_code
+// @field DeflateState +0x16a0 uint32_t opt_len
+// @field DeflateState +0x16a4 uint32_t static_len
+// @field DeflateState +0x16b0 uint16_t bi_buf
+// @field DeflateState +0x16b4 int32_t bi_valid
+
+
+void ext_007C53C0(void* self);
+void ext_007C4150(void* arg1, void* arg2);
+int32_t ext_007C46E0(void* s);
+void ext_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bits);
+void ext_007C4FB0(void* self, void* ltree, void* dtree);
+void ext_007C4840(void* s, int32_t lcodes, int32_t dcodes, int32_t blcodes);
+void ext_007C3C40(void* s);
+void ext_007C54F0(void* self);
+
+static inline void send_3bits(uint8_t* base, uint32_t val) {
+    int32_t bi_valid = *reinterpret_cast<int32_t*>(base + 0x16b4);
+    if (bi_valid > 13) {
+        *reinterpret_cast<uint16_t*>(base + 0x16b0) |= static_cast<uint16_t>(val << bi_valid);
+        uint8_t* pending_buf = *reinterpret_cast<uint8_t**>(base + 0x08);
+        uint32_t pending = *reinterpret_cast<uint32_t*>(base + 0x14);
+        uint16_t bi_buf = *reinterpret_cast<uint16_t*>(base + 0x16b0);
+        pending_buf[pending++] = static_cast<uint8_t>(bi_buf & 0xff);
+        pending_buf[pending++] = static_cast<uint8_t>((bi_buf >> 8) & 0xff);
+        *reinterpret_cast<uint32_t*>(base + 0x14) = pending;
+        *reinterpret_cast<uint16_t*>(base + 0x16b0) = static_cast<uint16_t>(val >> (16 - bi_valid));
+        *reinterpret_cast<int32_t*>(base + 0x16b4) = bi_valid - 13;
+    } else {
+        *reinterpret_cast<uint16_t*>(base + 0x16b0) |= static_cast<uint16_t>(val << bi_valid);
+        *reinterpret_cast<int32_t*>(base + 0x16b4) = bi_valid + 3;
+    }
+}
+
+void fn_007C3F60(void* s, const uint8_t* buf, uint32_t stored_len, int32_t last) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(s);
+    int32_t max_blindex = 0;
+    uint32_t opt_lenb;
+    uint32_t static_lenb;
+
+    if (*reinterpret_cast<int32_t*>(base + 0x7c) > 0) {
+        if (*reinterpret_cast<uint8_t*>(base + 0x1c) == 2) {
+            ext_007C53C0(s);
+        }
+        ext_007C4150(s, base + 0xb10);
+        ext_007C4150(s, base + 0xb1c);
+        max_blindex = ext_007C46E0(s);
+
+        opt_lenb = (*reinterpret_cast<uint32_t*>(base + 0x16a0) + 10u) >> 3;
+        static_lenb = (*reinterpret_cast<uint32_t*>(base + 0x16a4) + 10u) >> 3;
+        if (static_lenb <= opt_lenb) {
+            opt_lenb = static_lenb;
+        }
+    } else {
+        static_lenb = stored_len + 5u;
+        opt_lenb = static_lenb;
+    }
+
+    if (stored_len + 4u <= opt_lenb && buf != nullptr) {
+        ext_007C3CB0(s, buf, stored_len, static_cast<uint32_t>(last));
+    } else if (static_lenb == opt_lenb) {
+        send_3bits(base, static_cast<uint32_t>(last + 2));
+        ext_007C4FB0(s, reinterpret_cast<void*>(0x99c860), reinterpret_cast<void*>(0x99cce0));
+    } else {
+        send_3bits(base, static_cast<uint32_t>(last + 4));
+        ext_007C4840(
+            s,
+            *reinterpret_cast<int32_t*>(base + 0xb14) + 1,
+            *reinterpret_cast<int32_t*>(base + 0xb20) + 1,
+            max_blindex + 1);
+        ext_007C4FB0(s, base + 0x8c, base + 0x980);
+    }
+
+    ext_007C3C40(s);
+    if (last != 0) {
+        ext_007C54F0(s);
+    }
+}
+} // namespace lift_007C3F60
