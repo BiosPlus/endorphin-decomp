@@ -6567,3 +6567,92 @@ void fn_007AC690(uint32_t* arg0) {
     }
 }
 } // namespace lift_007AC690
+
+// [0x007A62F0]
+namespace lift_007A62F0 {
+// @name parse3dsCameraChunk
+// @summary Parses a 3DS object chunk (0x4000) containing a camera chunk (0x4700) into a 0x38-byte camera state struct.
+// @field CameraState +0x00 char[12] name
+// @field CameraState +0x0C float[3] pos
+// @field CameraState +0x18 float[3] target
+// @field CameraState +0x24 float roll
+// @field CameraState +0x28 float fov
+// @field CameraState +0x2C uint8_t seeCone
+// @field CameraState +0x30 float nearClip
+// @field CameraState +0x34 float farClip
+
+
+    void ext_007AA510(uint32_t idx);
+    void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+    void ext_007A5E50(void** pObj);
+    void ext_007B2F70(void* src, void** dst_slot);
+    void ext_007B3CF0(void* chunk);
+    void ext_007B2CD0(void** chunkPtr);
+
+    extern uint8_t mem_00B61219;
+    extern uint8_t mem_00B61218;
+    extern float mem_00997DA8;
+    extern uint32_t mem_00997D00;
+
+void fn_007A62F0(void* chunk, void** outCamera) {
+    if (!chunk || !outCamera) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) return;
+    }
+
+    if (lift_field<uint32_t>(chunk, 0x00) != 0x4000) {
+        ext_007AA510(8);
+        if (mem_00B61219 == 0) return;
+    }
+
+    uint32_t found = 0;
+    ext_007B2DF0(lift_field<uint32_t>(chunk, 0x14), 0x4700, &found);
+    if (found == 0) {
+        ext_007AA510(8);
+        if (mem_00B61219 == 0) return;
+    }
+
+    ext_007A5E50(outCamera);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    void* cloned = nullptr;
+    ext_007B2F70(chunk, &cloned);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    ext_007B2DF0(lift_field<uint32_t>(cloned, 0x14), 0x4700, &found);
+    ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(found)));
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    char* srcName = *lift_field<char**>(cloned, 0x0C);
+    std::strcpy(reinterpret_cast<char*>(*outCamera), srcName);
+
+    ext_007B3CF0(cloned);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) return;
+
+    void* foundPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(found));
+    void* camData = lift_field<void*>(foundPtr, 0x0C);
+    void* dst = *outCamera;
+
+    for (uint32_t i = 0; i < 7; ++i) {
+        lift_field<uint32_t>(dst, 0x0C + i * 4) = lift_field<uint32_t>(camData, i * 4);
+    }
+    lift_field<float>(dst, 0x28) = mem_00997DA8 / lift_field<float>(camData, 0x1C);
+
+    void* sub = lift_field<void*>(foundPtr, 0x14);
+    while (sub != nullptr) {
+        uint32_t tag = lift_field<uint32_t>(sub, 0x00);
+        if (tag == 0x4710) {
+            lift_field<uint8_t>(*outCamera, 0x2C) = static_cast<uint8_t>(mem_00997D00 & 0xFF);
+        } else if (tag == 0x4720) {
+            ext_007B3CF0(sub);
+            void* clipData = lift_field<void*>(sub, 0x0C);
+            void* camDst = *outCamera;
+            lift_field<uint32_t>(camDst, 0x30) = lift_field<uint32_t>(clipData, 0x00);
+            lift_field<uint32_t>(camDst, 0x34) = lift_field<uint32_t>(clipData, 0x04);
+        }
+        sub = lift_field<void*>(sub, 0x10);
+    }
+
+    ext_007B2CD0(&cloned);
+}
+} // namespace lift_007A62F0
