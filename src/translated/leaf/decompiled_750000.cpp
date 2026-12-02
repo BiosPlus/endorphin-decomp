@@ -6868,3 +6868,37 @@ extern void __thiscall fn_00757F30(void* self, void* arg1, int32_t arg2) {
     ext_007283B0(getStream(self));
 }
 } // namespace lift_00757F30
+
+// [0x0075D180] sub_0075D180 (176 bytes)
+namespace lift_0075D180 {
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006C7230(void* self);
+extern void __thiscall ext_0079C4F0(void* self, void* propList);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::serializeObjectProperties
+// @class Unknown
+// @summary Copies config on target, collects its properties via vtable+0x10, and serializes them to field_0xAC if flag 0xF88 is clear.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t __thiscall fn_0075D180(void* self, void* target) {
+    void* writer = lift_field<void*>(self, 0xAC);
+    if (ext_0079D6D0(writer) != 0) {
+        return 1;
+    }
+
+    alignas(8) uint8_t propList[0x18];
+    ext_006D2130(propList, 0x10, 4);
+
+    ext_006C7230(target);
+
+    using CollectPropsFn = void (__thiscall*)(void* obj, void* outPropList);
+    void** vtable = *reinterpret_cast<void***>(target);
+    reinterpret_cast<CollectPropsFn>(vtable[0x10 / sizeof(void*)])(target, propList);
+
+    ext_0079C4F0(writer, propList);
+    ext_006D2160(propList);
+
+    return 1;
+}
+} // namespace lift_0075D180
