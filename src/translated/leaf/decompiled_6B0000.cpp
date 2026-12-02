@@ -10768,3 +10768,194 @@ void* __thiscall fn_006B2230(void* self_raw, uint32_t arg0, uint8_t arg1, uint8_
     return self;
 }
 } // namespace lift_006B2230
+
+// [0x006B76D0]
+namespace lift_006B76D0 {
+// @name GWCPropInPlaceEdit::ShowDropDown
+// @class GWCPropInPlaceEdit
+// @summary Computes dropdown dimensions, positions and shows the in-place edit listbox, and installs a WH_MOUSE hook.
+// @field GWCPropInPlaceEdit +0x20 void* hwnd
+// @field GWCPropInPlaceEdit +0x54 void* propHost
+// @field GWCPropInPlaceEdit +0x64 int32_t maxDropItems
+// @field GWCPropInPlaceEdit +0x6c void* dropDownList
+
+
+extern void ext_008B7CB9(void);
+extern void __thiscall ext_006AD0C0(void* self, int32_t val);
+extern void* __cdecl ext_006A6004(void* hdc);
+extern void* __cdecl ext_006A5C68(void* hfont);
+extern void __thiscall ext_006A60E8(void* self, int32_t index, void* outStr);
+extern void* __thiscall ext_006B4440(void* self);
+extern void __thiscall ext_006A67CC(void* self, void* outRect);
+extern uint32_t __thiscall ext_0049AA40(void* self);
+extern int32_t __cdecl ext_006B3240(const int32_t* srcRect, int32_t* dstWorkRect);
+extern void* __thiscall ext_006AD1C0(void* self);
+extern uint32_t __thiscall ext_006A7D30(void* self);
+extern uint32_t __thiscall ext_006A7D50(void* self);
+extern void __thiscall ext_006A5E4E(void* self, void* insertAfter, int32_t x, int32_t y, int32_t cx, int32_t cy, uint32_t flags);
+extern void __thiscall ext_006A5E72(void* self, int32_t cmdShow);
+extern void __thiscall ext_006A60D0(void* self);
+extern int32_t __stdcall ext_006B7460(int32_t nCode, uintptr_t wParam, void* lParam);
+
+    extern uintptr_t mem_00925658; // USER32!GetDC
+    extern uintptr_t mem_00925694; // USER32!SendMessageA
+    extern uintptr_t mem_009242FC; // MFC80!ord_310 (CString::CString)
+    extern uintptr_t mem_0092431C; // MFC80!ord_2902 (CString::GetLength)
+    extern uintptr_t mem_00924300; // MFC80!ord_876 (CString::operator LPCSTR)
+    extern uintptr_t mem_00924080; // GDI32!GetTextExtentPoint32A
+    extern uintptr_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
+    extern int32_t   mem_00B5D25C;
+    extern uintptr_t mem_0092566C; // USER32!GetClientRect
+    extern uintptr_t mem_00925688; // USER32!InvalidateRect
+    extern uintptr_t mem_00924244; // KERNEL32!GetCurrentThreadId
+    extern uintptr_t mem_00925560; // USER32!SetWindowsHookExA
+    extern uintptr_t mem_00B5D258;
+    extern uintptr_t mem_00B5D254;
+
+void __thiscall fn_006B76D0(void* self) {
+    (void)&ext_008B7CB9;
+    using GetDC_t = void* (__stdcall*)(void*);
+    using SendMessageA_t = int32_t (__stdcall*)(void*, uint32_t, uintptr_t, uintptr_t);
+    using CStringCtor_t = void (__thiscall*)(void*);
+    using CStringDtor_t = void (__thiscall*)(void*);
+    using CStringGetLength_t = int32_t (__thiscall*)(void*);
+    using CStringCStr_t = const char* (__thiscall*)(void*);
+    using GetTextExtentPoint32A_t = int32_t (__stdcall*)(void*, const char*, int32_t, int32_t*);
+    using GetClientRect_t = int32_t (__stdcall*)(void*, int32_t*);
+    using InvalidateRect_t = int32_t (__stdcall*)(void*, const int32_t*, int32_t);
+    using GetCurrentThreadId_t = uint32_t (__stdcall*)(void);
+    using SetWindowsHookExA_t = void* (__stdcall*)(int32_t, void*, void*, uint32_t);
+
+    auto getDC = reinterpret_cast<GetDC_t>(mem_00925658);
+    auto sendMessage = reinterpret_cast<SendMessageA_t>(mem_00925694);
+    auto cstrCtor = reinterpret_cast<CStringCtor_t>(mem_009242FC);
+    auto cstrDtor = reinterpret_cast<CStringDtor_t>(mem_009242F4);
+    auto cstrLen = reinterpret_cast<CStringGetLength_t>(mem_0092431C);
+    auto cstrPtr = reinterpret_cast<CStringCStr_t>(mem_00924300);
+    auto getTextExtent = reinterpret_cast<GetTextExtentPoint32A_t>(mem_00924080);
+    auto getClientRect = reinterpret_cast<GetClientRect_t>(mem_0092566C);
+    auto invalidateRect = reinterpret_cast<InvalidateRect_t>(mem_00925688);
+    auto getCurrentThreadId = reinterpret_cast<GetCurrentThreadId_t>(mem_00924244);
+    auto setWindowsHookEx = reinterpret_cast<SetWindowsHookExA_t>(mem_00925560);
+
+    ext_006AD0C0(lift_field<void*>(self, 0x54), 1);
+
+    void* dropList = lift_field<void*>(self, 0x6C);
+    void* listHwnd = lift_field<void*>(dropList, 0x20);
+    void* hdc = getDC(listHwnd);
+    void* pDC = ext_006A6004(hdc);
+
+    void* hFont = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        sendMessage(lift_field<void*>(lift_field<void*>(self, 0x6C), 0x20), 0x31, 0, 0)));
+    void* pFont = ext_006A5C68(hFont);
+
+    using SelectObject_t = void* (__thiscall*)(void*, void*);
+    auto selectObj = reinterpret_cast<SelectObject_t>(
+        (*reinterpret_cast<uintptr_t**>(pDC))[0x30 / sizeof(uintptr_t)]);
+    void* oldFont = selectObj(pDC, pFont);
+
+    int32_t maxWidth = 0;
+    int32_t count = sendMessage(lift_field<void*>(lift_field<void*>(self, 0x6C), 0x20), 0x18B, 0, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        uintptr_t strBuf[4]{};
+        cstrCtor(strBuf);
+        ext_006A60E8(lift_field<void*>(self, 0x6C), i, strBuf);
+        int32_t sz[2]{};
+        int32_t len = cstrLen(strBuf);
+        const char* text = cstrPtr(strBuf);
+        getTextExtent(lift_field<void*>(pDC, 0x8), text, len, sz);
+        if (maxWidth <= sz[0]) {
+            maxWidth = sz[0];
+        }
+        cstrDtor(strBuf);
+    }
+
+    int32_t totalWidth = maxWidth + mem_00B5D25C + 4;
+    auto selectObj2 = reinterpret_cast<SelectObject_t>(
+        (*reinterpret_cast<uintptr_t**>(pDC))[0x30 / sizeof(uintptr_t)]);
+    selectObj2(pDC, oldFont);
+
+    int32_t clientRect[4]{};
+    getClientRect(lift_field<void*>(self, 0x20), clientRect);
+    int32_t invRect[4] = {
+        clientRect[0],
+        clientRect[1],
+        clientRect[2] - mem_00B5D25C,
+        clientRect[3]
+    };
+    invalidateRect(lift_field<void*>(self, 0x20), invRect, 1);
+
+    void* propObj = ext_006B4440(lift_field<void*>(self, 0x54));
+    uintptr_t tmpStr[4]{};
+    using GetPropText_t = void (__thiscall*)(void*, void*);
+    auto getPropText = reinterpret_cast<GetPropText_t>(
+        (*reinterpret_cast<uintptr_t**>(propObj))[0x8 / sizeof(uintptr_t)]);
+    getPropText(propObj, tmpStr);
+    const char* curText = cstrPtr(tmpStr);
+    int32_t foundIdx = sendMessage(
+        lift_field<void*>(lift_field<void*>(self, 0x6C), 0x20),
+        0x1A2,
+        0,
+        reinterpret_cast<uintptr_t>(curText));
+    sendMessage(
+        lift_field<void*>(lift_field<void*>(self, 0x6C), 0x20),
+        0x186,
+        static_cast<uintptr_t>(foundIdx),
+        0);
+    cstrDtor(tmpStr);
+
+    int32_t winRect[4]{};
+    ext_006A67CC(self, winRect);
+    int32_t x = winRect[0] - 2;
+    int32_t y = winRect[3];
+    int32_t w = winRect[2] - winRect[0] + 3;
+    if (w <= totalWidth) {
+        w = totalWidth;
+    }
+    if (w < 0x14) {
+        w = 0x14;
+    }
+
+    int32_t itemHeight = sendMessage(lift_field<void*>(lift_field<void*>(self, 0x6C), 0x20), 0x1A1, 0, 0);
+    uint32_t maxItems = ext_0049AA40(ext_006B4440(lift_field<void*>(self, 0x54)));
+    int32_t maxDrop = lift_field<int32_t>(self, 0x64);
+    uint32_t numItems = maxItems;
+    if (maxDrop != -1 && static_cast<uint32_t>(maxDrop) <= maxItems) {
+        numItems = static_cast<uint32_t>(maxDrop);
+    }
+    int32_t h = static_cast<int32_t>(numItems) * itemHeight + 2;
+
+    int32_t workRect[4]{};
+    ext_006B3240(winRect, workRect);
+    if (h + winRect[3] > workRect[3]) {
+        int32_t spaceAbove = winRect[1] - workRect[1];
+        int32_t spaceBelow = workRect[3] - winRect[3];
+        if (spaceBelow >= spaceAbove) {
+            h = workRect[3] - y;
+        } else {
+            if (h > spaceAbove) {
+                h = (spaceAbove / itemHeight) * itemHeight + 2;
+            }
+            y = winRect[1] - h;
+        }
+    }
+
+    if (w + x > workRect[2]) {
+        x = workRect[2] - w;
+    }
+
+    uint32_t val18C = ext_006A7D30(ext_006AD1C0(lift_field<void*>(self, 0x54)));
+    lift_field<uint32_t>(lift_field<void*>(self, 0x6C), 0x54) = val18C;
+    uint32_t val194 = ext_006A7D50(ext_006AD1C0(lift_field<void*>(self, 0x54)));
+    lift_field<uint32_t>(lift_field<void*>(self, 0x6C), 0x58) = val194;
+
+    ext_006A5E4E(lift_field<void*>(self, 0x6C), nullptr, x, y, w, h, 0x14);
+    ext_006A5E72(lift_field<void*>(self, 0x6C), 5);
+    ext_006A60D0(self);
+
+    uint32_t tid = getCurrentThreadId();
+    void* hook = setWindowsHookEx(7, reinterpret_cast<void*>(&ext_006B7460), nullptr, tid);
+    mem_00B5D258 = reinterpret_cast<uintptr_t>(self);
+    mem_00B5D254 = reinterpret_cast<uintptr_t>(hook);
+}
+} // namespace lift_006B76D0
