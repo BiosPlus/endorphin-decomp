@@ -10419,3 +10419,355 @@ uint32_t fn_008665E0(void* arg0) {
     return edi;
 }
 } // namespace lift_008665E0
+
+// [0x00865C80]
+namespace lift_00865C80 {
+int32_t ext_008665E0(uint8_t* ctx);
+void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+char* ext_0085E030(char* dst, const char* src);
+void ext_00860E90(char* dst, const uint8_t* src, int32_t len);
+char* ext_00860EF0(char* dst, uint8_t value);
+char* ext_0085E9E0(char* dst, const char* src);
+uint32_t ext_0085E1F0(const char* str);
+void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+void ext_00857490(uint32_t arg);
+int ext_0086E670(uint8_t* out_buf, const uint8_t* in_buf, int32_t in_len, const void* key, int a3);
+int32_t ext_0086E760(uint8_t* out, const uint8_t* a_bytes, const uint8_t* e_bytes, int32_t e_len, const void* modulus);
+uint32_t ext_0085D390(const uint8_t* src, uint32_t srcLen, uint8_t* dst, uint32_t* outLen, const void* key);
+
+extern uint8_t mem_00BC6660[];
+extern uint8_t mem_00BC6400[];
+extern uint8_t mem_00AC05C8[];
+extern uint8_t mem_00AC05D4[];
+extern uint8_t mem_00AC05E0[];
+extern uint8_t mem_00AC05E4[];
+extern uint8_t mem_00AC05E8[];
+extern uint8_t mem_00AC05EC[];
+extern uint8_t mem_00AC05F0[];
+extern uint8_t mem_00BC8D80[];
+extern uint8_t mem_00BC91A0[];
+extern uint8_t mem_00BC8B80[];
+extern uint8_t mem_00BC8980[];
+extern uint8_t mem_00BC8940[];
+extern uint8_t mem_00BC93A0[];
+extern uint8_t mem_00BC8FA0[];
+extern uint8_t mem_00BC8DA0[];
+
+// @name fn_00865C80
+// @summary Dispatches and processes network/crypto command operations on a session context.
+// @field SessionCtx +0x12 uint8_t* data_ptr
+// @field SessionCtx +0x16 uint16_t data_len_blocks
+// @field SessionCtx +0x18 uint16_t cmd
+// @field SessionCtx +0x1a uint16_t status
+// @field SessionCtx +0x24 uint8_t[16] state_buf
+// @field SessionCtx +0x28 int32_t byte_count
+// @field SessionCtx +0x2c uint16_t block_index
+// @field SessionCtx +0x2e uint16_t sub_cmd
+// @field SessionCtx +0x30 uint16_t flags_word
+// @field SessionCtx +0x3e uint16_t buf_len
+// @field SessionCtx +0x42 uint16_t addr_type
+// @field SessionCtx +0x55 uint8_t flags
+// @field SessionCtx +0x60 uint8_t* key_ptr
+// @field SessionCtx +0x64 uint32_t key_flag
+// @field SessionCtx +0xee uint8_t[4] addr_bytes_hi
+// @field SessionCtx +0xf2 uint8_t[6] addr_bytes_lo
+int32_t __cdecl fn_00865C80(uint8_t* ctx) {
+    uint8_t frame[0x400] = {};
+    uint16_t cmd = lift_field<uint16_t>(ctx, 0x18);
+
+    switch (cmd) {
+    case 0x29: {
+        lift_field<uint16_t>(ctx, 0x18) = 0x44;
+        int32_t res = ext_008665E0(ctx);
+        if (res != 0) {
+            return res;
+        }
+        lift_field<uint16_t>(ctx, 0x18) = 0x45;
+        if (ext_008665E0(ctx) == 7) {
+            return 0x12;
+        }
+        return 6;
+    }
+
+    case 0x6c: {
+        lift_field<uint16_t>(ctx, 0x1a) = 0;
+        uint16_t addr_type = lift_field<uint16_t>(ctx, 0x42);
+        if (addr_type == 1) {
+            if (lift_field<uint16_t>(ctx, 0x3e) < 0xe) {
+                lift_field<uint16_t>(ctx, 0x3e) = 0;
+                lift_field<uint16_t>(ctx, 0x1a) = 0x18;
+                return 0x18;
+            }
+            lift_field<uint16_t>(ctx, 0x3e) = 0xe;
+            ext_0085D530(lift_field<uint8_t*>(ctx, 0x12), mem_00BC6660, 0xe);
+            return 0;
+        }
+        if (addr_type == 8) {
+            if (lift_field<uint16_t>(ctx, 0x3e) < 0x10) {
+                lift_field<uint16_t>(ctx, 0x3e) = 0;
+                lift_field<uint16_t>(ctx, 0x1a) = 0x18;
+                return 0x18;
+            }
+            lift_field<uint16_t>(ctx, 0x3e) = 0x10;
+            ext_0085D530(lift_field<uint8_t*>(ctx, 0x12), mem_00BC6400, 0x10);
+            return 0;
+        }
+        lift_field<uint16_t>(ctx, 0x1a) = 0x17;
+        return 0x17;
+    }
+
+    case 0x6d: {
+        char* str_buf = reinterpret_cast<char*>(frame + 0x30);
+        ext_0085E030(str_buf, reinterpret_cast<const char*>(mem_00AC05C8));
+        uint16_t addr_type = lift_field<uint16_t>(ctx, 0x42);
+        switch (addr_type) {
+        case 1:
+            str_buf[0] = 'I';
+            str_buf[1] = 'P';
+            str_buf[2] = 'X';
+            str_buf[3] = '(';
+            ext_00860E90(str_buf + 4, ctx + 0xee, 4);
+            str_buf[12] = ':';
+            ext_00860E90(str_buf + 13, ctx + 0xf2, 6);
+            str_buf[25] = ')';
+            str_buf[26] = '\0';
+            break;
+        case 2:
+            ext_0085E030(str_buf, reinterpret_cast<const char*>(mem_00AC05D4));
+            break;
+        case 8:
+            str_buf[0] = 'I';
+            str_buf[1] = 'P';
+            str_buf[2] = '(';
+            str_buf[3] = '\0';
+            ext_00860EF0(str_buf, ctx[0xee]);
+            ext_0085E9E0(str_buf, reinterpret_cast<const char*>(mem_00AC05E0));
+            ext_00860EF0(str_buf, ctx[0xef]);
+            ext_0085E9E0(str_buf, reinterpret_cast<const char*>(mem_00AC05E4));
+            ext_00860EF0(str_buf, ctx[0xf0]);
+            ext_0085E9E0(str_buf, reinterpret_cast<const char*>(mem_00AC05E8));
+            ext_00860EF0(str_buf, ctx[0xf1]);
+            ext_0085E9E0(str_buf, reinterpret_cast<const char*>(mem_00AC05EC));
+            break;
+        case 16:
+            ext_0085E030(str_buf, reinterpret_cast<const char*>(mem_00AC05F0));
+            break;
+        default:
+            break;
+        }
+
+        uint32_t needed = ext_0085E1F0(str_buf) + 1;
+        if (needed > lift_field<uint16_t>(ctx, 0x3e)) {
+            lift_field<uint16_t>(ctx, 0x3e) = 0;
+            lift_field<uint16_t>(ctx, 0x1a) = 0x18;
+            return 0x18;
+        }
+        uint16_t copy_len = static_cast<uint16_t>(ext_0085E1F0(str_buf) + 1);
+        lift_field<uint16_t>(ctx, 0x3e) = copy_len;
+        ext_0085D530(lift_field<uint8_t*>(ctx, 0x12), reinterpret_cast<const uint8_t*>(str_buf), copy_len);
+        lift_field<uint16_t>(ctx, 0x1a) = 0;
+        return 0;
+    }
+
+    case 0x102: {
+        ext_0085D510(frame + 0x2ec, 0, 0x100);
+        uint8_t* key_ptr = lift_field<uint8_t*>(ctx, 0x60);
+        if (key_ptr != nullptr || lift_field<uint32_t>(ctx, 0x64) != 0) {
+            ext_0085D530(frame + 0x2ec, key_ptr, 0x60);
+        }
+        ext_0085D510(mem_00BC8D80, 0, 0x10);
+        lift_field<uint16_t>(ctx, 0x18) = 0x10e;
+        lift_field<uint8_t*>(ctx, 0x12) = frame + 0xec;
+        lift_field<uint16_t>(ctx, 0x16) = 0x10;
+        ext_008665E0(ctx);
+        if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+            return lift_field<uint16_t>(ctx, 0x1a);
+        }
+
+        ext_0085D530(mem_00BC91A0, frame + 0xe0, 0x40);
+        ext_0085D530(mem_00BC8B80, frame + 0x12c, 0x40);
+        lift_field<uint16_t>(ctx, 0x18) = 0x10f;
+        lift_field<uint8_t*>(ctx, 0x12) = frame + 0xec;
+        lift_field<uint16_t>(ctx, 0x16) = 0x10;
+        ext_008665E0(ctx);
+        if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+            return lift_field<uint16_t>(ctx, 0x1a);
+        }
+
+        ext_0085D530(mem_00BC8980, frame + 0xe0, 0x40);
+        lift_field<uint32_t>(mem_00BC8D80, 4) = 0x40;
+        lift_field<uint32_t>(mem_00BC8D80, 0) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC8B80));
+        lift_field<uint32_t>(mem_00BC8D80, 0xc) = 0x40;
+        lift_field<uint32_t>(mem_00BC8D80, 8) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC91A0));
+        ext_00857490(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC8940)));
+        ext_0086E670(mem_00BC8FA0, mem_00BC93A0, 0x200, mem_00BC8D80, static_cast<int>(reinterpret_cast<uintptr_t>(mem_00BC8940)));
+        ext_0086E760(mem_00BC8DA0, mem_00BC8980, mem_00BC93A0, 0x200, mem_00BC8D80);
+
+        lift_field<uint32_t>(frame, 0x30) = 0x70;
+        ext_0085D390(frame + 0x300, 0x60, frame + 0x134, reinterpret_cast<uint32_t*>(frame + 0x30), mem_00BC8DA0);
+        ext_0085D530(frame + 0xf4, mem_00BC8FA0, 0x40);
+        lift_field<uint16_t>(ctx, 0x18) = 0x110;
+        lift_field<uint8_t*>(ctx, 0x12) = frame + 0xec;
+        lift_field<uint16_t>(ctx, 0x16) = 0x16;
+        ext_008665E0(ctx);
+        if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+            return lift_field<uint16_t>(ctx, 0x1a);
+        }
+        lift_field<uint16_t>(ctx, 0x16) = 0;
+        lift_field<uint16_t>(ctx, 0x18) = 0x102;
+        return lift_field<uint16_t>(ctx, 0x1a);
+    }
+
+    case 0x103: {
+        uint8_t* saved_ptr = lift_field<uint8_t*>(ctx, 0x12);
+        uint32_t saved_blocks = lift_field<uint16_t>(ctx, 0x16);
+        if (saved_ptr == nullptr && saved_blocks != 0) {
+            lift_field<uint16_t>(ctx, 0x1a) = 0xa;
+        } else {
+            lift_field<uint16_t>(ctx, 0x16) = 0;
+            ext_008665E0(ctx);
+            lift_field<uint16_t>(ctx, 0x16) = static_cast<uint16_t>(saved_blocks);
+            if (lift_field<uint16_t>(ctx, 0x1a) == 0 && saved_blocks != 0) {
+                int32_t remaining = lift_field<uint16_t>(ctx, 0x3e);
+                if (static_cast<int32_t>(saved_blocks) < remaining) {
+                    lift_field<uint16_t>(ctx, 0x1a) = 0x18;
+                } else {
+                    uint32_t offset = 0;
+                    if (remaining > 0) {
+                        uint8_t* cur_ptr = saved_ptr;
+                        do {
+                            lift_field<uint16_t>(ctx, 0x18) = 0x121;
+                            lift_field<uint16_t>(ctx, 0x16) = (remaining > 0x16) ? 0x16 : static_cast<uint16_t>(remaining);
+                            lift_field<uint16_t>(ctx, 0x3e) = static_cast<uint16_t>(offset);
+                            remaining -= lift_field<uint16_t>(ctx, 0x16);
+                            lift_field<uint8_t*>(ctx, 0x12) = cur_ptr;
+                            ext_008665E0(ctx);
+                            if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+                                break;
+                            }
+                            cur_ptr += 0xb0;
+                            offset += 0x16;
+                        } while (remaining > 0);
+                    }
+                }
+            }
+        }
+        lift_field<uint16_t>(ctx, 0x16) = static_cast<uint16_t>(saved_blocks);
+        lift_field<uint8_t*>(ctx, 0x12) = saved_ptr;
+        return lift_field<uint16_t>(ctx, 0x1a);
+    }
+
+    case 0x10b: {
+        ext_0085D530(frame + 0x20, ctx + 0x24, 0x10);
+        if ((ctx[0x55] & 1) != 0) {
+            lift_field<uint16_t>(ctx, 0x1a) = 0;
+        } else {
+            uint8_t* base_ptr = lift_field<uint8_t*>(ctx, 0x12);
+            int32_t total_bytes = (static_cast<int32_t>(lift_field<uint16_t>(ctx, 0x16)) << 3) - lift_field<uint16_t>(ctx, 0x3e);
+            ext_0085D510(ctx + 0x24, 0, 0x10);
+            lift_field<int32_t>(ctx, 0x28) = total_bytes;
+            lift_field<uint16_t>(ctx, 0x2e) = 0x10b;
+            lift_field<uint16_t>(ctx, 0x30) = ctx[0x55];
+            lift_field<uint16_t>(ctx, 0x16) = 0;
+            lift_field<uint16_t>(ctx, 0x18) = 0x11b;
+            ext_008665E0(ctx);
+            if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+                ext_0085D530(ctx + 0x24, frame + 0x20, 0x10);
+                lift_field<uint16_t>(ctx, 0x18) = 0x10b;
+                return lift_field<uint16_t>(ctx, 0x1a);
+            }
+            while (total_bytes > 0) {
+                uint16_t blk = lift_field<uint16_t>(ctx, 0x2c);
+                uint8_t* blk_ptr = base_ptr + (static_cast<uint32_t>(blk) * 0xb0);
+                lift_field<uint16_t>(ctx, 0x18) = 0x11c;
+                if (total_bytes >= 0xb0) {
+                    lift_field<uint8_t*>(ctx, 0x12) = blk_ptr;
+                } else {
+                    ext_0085D530(frame + 0x30, blk_ptr, static_cast<uint32_t>(total_bytes));
+                    lift_field<uint8_t*>(ctx, 0x12) = frame + 0x30;
+                }
+                lift_field<uint16_t>(ctx, 0x16) = 0x16;
+                ext_008665E0(ctx);
+                if (total_bytes < 0xb0) {
+                    ext_0085D530(blk_ptr, frame + 0x30, static_cast<uint32_t>(total_bytes));
+                }
+                if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+                    ext_0085D530(ctx + 0x24, frame + 0x20, 0x10);
+                    lift_field<uint16_t>(ctx, 0x18) = 0x10b;
+                    return lift_field<uint16_t>(ctx, 0x1a);
+                }
+                lift_field<uint16_t>(ctx, 0x2c) = blk + 1;
+                total_bytes -= 0xb0;
+            }
+            lift_field<uint16_t>(ctx, 0x16) = 0;
+            lift_field<uint16_t>(ctx, 0x18) = 0x11d;
+            ext_008665E0(ctx);
+        }
+        ext_0085D530(ctx + 0x24, frame + 0x20, 0x10);
+        lift_field<uint16_t>(ctx, 0x18) = 0x10b;
+        return lift_field<uint16_t>(ctx, 0x1a);
+    }
+
+    case 0x10d: {
+        ext_0085D530(frame + 0x20, ctx + 0x24, 0x10);
+        int32_t saved_blocks = lift_field<uint16_t>(ctx, 0x16);
+        uint8_t* base_ptr = lift_field<uint8_t*>(ctx, 0x12);
+        ext_0085D510(ctx + 0x24, 0, 0x10);
+        lift_field<uint16_t>(ctx, 0x2e) = 0x10d;
+        lift_field<uint16_t>(ctx, 0x30) = ctx[0x55];
+        lift_field<uint16_t>(ctx, 0x16) = 0;
+        lift_field<uint16_t>(ctx, 0x18) = 0x118;
+        ext_008665E0(ctx);
+        if (lift_field<uint16_t>(ctx, 0x1a) == 0) {
+            int32_t byte_count = lift_field<int32_t>(ctx, 0x28);
+            int32_t needed_blocks = byte_count >> 3;
+            if ((byte_count & 7) != 0) {
+                needed_blocks += 1;
+            }
+            if (needed_blocks > saved_blocks) {
+                lift_field<uint16_t>(ctx, 0x16) = 0;
+                lift_field<uint16_t>(ctx, 0x18) = 0x11a;
+                ext_008665E0(ctx);
+                lift_field<uint16_t>(ctx, 0x3e) = static_cast<uint16_t>(needed_blocks);
+                lift_field<uint16_t>(ctx, 0x1a) = 0x18;
+            } else {
+                lift_field<uint16_t>(ctx, 0x2c) = 0;
+                while (byte_count > 0) {
+                    uint16_t blk = lift_field<uint16_t>(ctx, 0x2c);
+                    uint8_t* blk_ptr = base_ptr + (static_cast<uint32_t>(blk) * 0xb0);
+                    lift_field<uint16_t>(ctx, 0x18) = 0x119;
+                    if (byte_count >= 0xb0) {
+                        lift_field<uint8_t*>(ctx, 0x12) = blk_ptr;
+                    } else {
+                        lift_field<uint8_t*>(ctx, 0x12) = frame + 0x30;
+                    }
+                    lift_field<uint16_t>(ctx, 0x16) = 0x16;
+                    ext_008665E0(ctx);
+                    if (byte_count < 0xb0) {
+                        ext_0085D530(blk_ptr, frame + 0x30, static_cast<uint32_t>(byte_count));
+                    }
+                    if (lift_field<uint16_t>(ctx, 0x1a) != 0) {
+                        goto done_10d;
+                    }
+                    lift_field<uint16_t>(ctx, 0x2c) = blk + 1;
+                    byte_count -= 0xb0;
+                }
+                lift_field<uint16_t>(ctx, 0x16) = 0;
+                lift_field<uint16_t>(ctx, 0x18) = 0x11a;
+                ext_008665E0(ctx);
+                uint16_t rem = static_cast<uint16_t>(saved_blocks << 3) - static_cast<uint16_t>(lift_field<int32_t>(ctx, 0x28));
+                lift_field<uint16_t>(ctx, 0x3e) = rem;
+            }
+        }
+    done_10d:
+        ext_0085D530(ctx + 0x24, frame + 0x20, 0x10);
+        lift_field<uint16_t>(ctx, 0x18) = 0x10d;
+        lift_field<uint16_t>(ctx, 0x16) = static_cast<uint16_t>(saved_blocks);
+        return lift_field<uint16_t>(ctx, 0x1a);
+    }
+
+    default:
+        return ext_008665E0(ctx);
+    }
+}
+} // namespace lift_00865C80
