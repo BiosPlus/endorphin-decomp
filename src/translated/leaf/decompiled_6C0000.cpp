@@ -7170,3 +7170,93 @@ extern void* __thiscall fn_006C3C60(void* self, void* out_ptr, uint32_t index, u
     return out_ptr;
 }
 } // namespace lift_006C3C60
+
+// [0x006C3710] sub_006C3710 (1280 bytes)
+namespace lift_006C3710 {
+// @name Unknown::getEntryEulerAnglesDeg_006C3710
+// @class Unknown
+// @summary Extracts Euler angles (degrees) from the 4x4 double matrix of an entry in the +0xf0 table into a caller-provided output vector.
+// @field Unknown +0xf0 uint32_t entryTablePtr
+
+
+extern void ext_006D2370(void* self);
+extern void* ext_006C35D0(void* self, uint32_t index, uint8_t force);
+extern void ext_006C3C10(uint32_t out_ptr, uint32_t a_ptr, uint32_t b_ptr);
+extern void ext_006A73BA();
+extern void* ext_006D2390(void* self, uint32_t arg1);
+extern void ext_006D80A0();
+
+extern uint32_t mem_0092A278;
+extern double mem_0092A270;
+extern double mem_00993800;
+extern double mem_009937F8;
+extern double mem_009937F0;
+extern double mem_009937E8;
+
+void* fn_006C3710(void* self, void* out_raw, uint32_t index, uint8_t force) {
+    double out_vec[3];
+    ext_006D2370(out_vec);
+
+    ext_006C35D0(self, index, force);
+
+    const uint8_t* base = reinterpret_cast<const uint8_t*>(
+        static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xf0)));
+    const double* m = reinterpret_cast<const double*>(base + index * 0x1f0 + 0x1e80);
+
+    double v0[3] = {m[0], m[1], m[2]};
+    double v1[3] = {m[4], m[5], m[6]};
+    double v2[3] = {m[8], m[9], m[10]};
+
+    double cross[3];
+    ext_006C3C10(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cross)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v0)),
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v1)));
+
+    const double zero = static_cast<double>(mem_0092A278);
+    const double one = mem_0092A270;
+
+    const double dot = (cross[2] * v2[2] + cross[1] * v2[1]) + cross[0] * v2[0];
+    const double sgn = (!(dot >= zero)) ? -1.0 : 1.0;
+
+    const double len0 = sgn * std::sqrt((v0[0] * v0[0] + v0[1] * v0[1]) + v0[2] * v0[2]);
+    const double len1 = sgn * std::sqrt((v1[0] * v1[0] + v1[1] * v1[1]) + v1[2] * v1[2]);
+    const double len2 = sgn * std::sqrt((v2[0] * v2[0] + v2[1] * v2[1]) + v2[2] * v2[2]);
+
+    const double s = one / len0;
+    const double t = one / len1;
+    const double u = one / len2;
+
+    const double a0 = v0[0] * s;
+    const double a1 = v0[1] * s;
+    const double a2 = v0[2] * s;
+    const double b0 = v1[0] * t;
+    const double b1 = v1[1] * t;
+    const double b2 = v1[2] * t;
+    const double c0 = v2[0] * u;
+    const double c1 = v2[1] * u;
+    const double c2 = u * v2[2];
+
+    const double k_hi = mem_00993800;
+    const double k_lo = mem_009937F0;
+    const double rad2deg = mem_009937F8;
+    const double neg_rad2deg = mem_009937E8;
+
+    if (a2 >= k_hi) {
+        out_vec[0] = std::atan2(-c0, -c1) * rad2deg;
+        out_vec[1] = -90.0;
+        out_vec[2] = 0.0;
+    } else if (a2 <= k_lo) {
+        out_vec[0] = std::atan2(b0, b1) * rad2deg;
+        out_vec[1] = 90.0;
+        out_vec[2] = 0.0;
+    } else {
+        out_vec[0] = std::atan2(b2, c2) * rad2deg;
+        out_vec[1] = std::asin(a2) * neg_rad2deg;
+        out_vec[2] = std::atan2(a1, a0) * rad2deg;
+    }
+
+    ext_006D2390(out_raw, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out_vec)));
+    ext_006D80A0();
+    return out_raw;
+}
+} // namespace lift_006C3710
