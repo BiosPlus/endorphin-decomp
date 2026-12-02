@@ -10806,3 +10806,93 @@ void __thiscall fn_00473060(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_00473060
+
+// [0x00473120]
+namespace lift_00473120 {
+extern void __thiscall ext_00472420(void* self);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0059C770(void* self, int32_t targetStage);
+extern void __thiscall ext_006622C0(void* self);
+extern void __thiscall ext_00472BA0(void* self);
+extern void __thiscall ext_00598A90(void* self);
+extern void __thiscall ext_00597060(void* self);
+extern uint32_t __thiscall ext_004FFF60(void* self);
+extern void __thiscall ext_00594750(void* self, uint32_t arg);
+extern void __thiscall ext_0059D120(void* self);
+extern void __thiscall ext_004FFEF0(void* self, uint8_t flag);
+extern void __thiscall ext_00597470(void* self);
+extern void __thiscall ext_0065C650(void* self);
+
+// @name Unknown::resetAndAdvanceSimulation_00473120
+// @class Unknown
+// @summary Initializes or resets stage, advances simulation subobjects under critical section, and resets state flags.
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0x84 void* field_0x84
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xF8 void* field_0xF8
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x17C uint8_t field_0x17C
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x291 uint8_t field_0x291
+// @field Unknown +0x292 uint8_t field_0x292
+// @field Unknown +0x293 uint8_t field_0x293
+extern void __thiscall fn_00473120(void* self, uint8_t flag) {
+    if (lift_field<uint32_t>(self, 0x30) == 0) {
+        ext_00472420(self);
+    }
+
+    void* obj30 = lift_field<void*>(self, 0x30);
+    auto get_lock_fn = reinterpret_cast<void* (__thiscall*)(void*)>(
+        (*reinterpret_cast<void***>(obj30))[0x1d8 / 4]);
+    void* lock = get_lock_fn(obj30);
+    ext_0065C640(lock);
+
+    ext_0059C770(lift_field<void*>(self, 0xCC), 3);
+    ext_0059C770(lift_field<void*>(self, 0xCC), 6);
+
+    void* objF8 = lift_field<void*>(self, 0xF8);
+    ext_006622C0(static_cast<uint8_t*>(objF8) + 0x6C);
+
+    ext_00472BA0(self);
+
+    ext_00598A90(lift_field<void*>(self, 0xCC));
+    ext_00597060(lift_field<void*>(self, 0xCC));
+
+    void* objCC = lift_field<void*>(self, 0xCC);
+    void* sub270 = lift_field<void*>(objCC, 0x270);
+    if (flag != 0) {
+        uint32_t arg = 0;
+        if (sub270 != nullptr && lift_field<uint8_t>(sub270, 0x29) != 0) {
+            arg = ext_004FFF60(sub270);
+        }
+        ext_00594750(objCC, arg);
+    }
+
+    ext_0059D120(lift_field<void*>(self, 0xCC));
+
+    if (sub270 != nullptr) {
+        ext_004FFEF0(sub270, flag);
+    }
+
+    ext_00597470(lift_field<void*>(self, 0xCC));
+
+    obj30 = lift_field<void*>(self, 0x30);
+    lift_field<uint32_t>(self, 0x108) = 0;
+    lift_field<uint8_t>(self, 0x293) = 1;
+    lift_field<uint8_t>(self, 0x290) = 0;
+    lift_field<uint8_t>(self, 0x291) = 0;
+    lift_field<uint8_t>(self, 0x292) = 0;
+    lift_field<uint8_t>(self, 0x17C) = 0;
+
+    auto vfn154 = reinterpret_cast<void(__thiscall*)(void*)>(
+        (*reinterpret_cast<void***>(obj30))[0x154 / 4]);
+    vfn154(obj30);
+
+    void* obj84 = static_cast<uint8_t*>(self) + 0x84;
+    auto vfn08 = reinterpret_cast<void(__thiscall*)(void*)>(
+        (*reinterpret_cast<void***>(obj84))[0x8 / 4]);
+    vfn08(obj84);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00473120
