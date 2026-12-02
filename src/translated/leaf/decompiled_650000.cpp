@@ -8832,3 +8832,28 @@ void __thiscall fn_0065BA80(void* self, void* src) {
     ext_0065B6A0(base, src);
 }
 } // namespace lift_0065BA80
+
+// [0x0065B5E0]
+namespace lift_0065B5E0 {
+// @name Unknown::processCollisionAndRebuild_0065B5E0
+// @class Unknown
+// @summary Runs processCollisionBuckets on self->+0x34 using two indirected fields, then tail-calls clearAndRebuildActiveNodes on self.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x34 void* field_0x34
+
+extern void __cdecl ext_007CCE40(void* self, void* arg2, void* arg3);
+extern void __thiscall ext_0065B3C0(void* self);
+
+// Reads self->+0x00 (p) and self->+0x04 (q); arg3 = *(p+0x40), arg2 = *(q+0x18),
+// arg1 = self->+0x34; then tail-calls ext_0065B3C0 with self.
+extern void __thiscall sub_0065B5E0(void* self) {
+    void* p = lift_field<void*>(self, 0x00);
+    void* q = lift_field<void*>(self, 0x04);
+    void* arg3 = lift_field<void*>(p, 0x40);
+    void* arg2 = lift_field<void*>(q, 0x18);
+    void* arg1 = lift_field<void*>(self, 0x34);
+    ext_007CCE40(arg1, arg2, arg3);
+    ext_0065B3C0(self);
+}
+} // namespace lift_0065B5E0
