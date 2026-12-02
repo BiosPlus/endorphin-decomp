@@ -9049,3 +9049,145 @@ int32_t fn_00862980(uint16_t arg1, uint16_t arg2, uint32_t arg3, uint32_t arg4) 
     return -1;
 }
 } // namespace lift_00862980
+
+// [0x00860FD0]
+namespace lift_00860FD0 {
+// @name consumeNethaspSlotAndSendRequest
+// @summary Drops one reference on a NetHASP slot (releasing/closing its semaphore when the last reference goes), then either bails out or sends a request via the packet layer, waits for a matching 62- or 70-byte reply, and maps the status byte to mem_00AB98EC.
+
+extern uint32_t mem_00AB98EC;
+extern uint32_t mem_00AB98E0;
+extern uint8_t mem_00ABB36C[];   // slot table base; 1-based entry r is 20 bytes at +20*r; refcount is at +0
+extern uint8_t mem_00ABB370[];   // same table, +4 within each entry: semaphore handle (address = 0xABB370 + 20*r)
+extern uint8_t mem_00AB98B8[];
+extern uint32_t mem_00AB9864;
+extern uint8_t mem_00AC058C[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint8_t mem_009242D8[];   // IAT slot: KERNEL32 ReleaseSemaphore
+extern uint8_t mem_009241E0[];   // IAT slot: KERNEL32 CloseHandle
+extern uint8_t mem_009242D4[];   // IAT slot: KERNEL32 OpenSemaphoreA
+
+extern int32_t ext_00860670(void);
+extern int32_t ext_0085D9D0(uint16_t, uint16_t, uint16_t, uint32_t);
+extern void ext_0085DB40(uint16_t, uint16_t, uint16_t, uint32_t, uint8_t*);
+extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t);
+extern int32_t ext_0085F7E0(void*, int32_t);
+extern int32_t ext_0085FF80(void*, void*, int32_t);
+extern int32_t ext_0085F750(void*, void*);
+extern void ext_0085E720(void*, int32_t, void*);
+extern void ext_0085F700(void*);
+extern uint32_t ext_0085F740(void*);
+
+using ReleaseSemaphoreFn = int32_t (*)(uint32_t hSemaphore, int32_t lReleaseCount, uint32_t* lpPreviousCount);
+using CloseHandleFn = int32_t (*)(uint32_t hObject);
+using OpenSemaphoreAFn = uint32_t (*)(uint32_t dwDesiredAccess, int32_t bInheritHandle, const char* lpName);
+
+int32_t fn_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3, uint8_t a4) {
+    mem_00AB98EC = 0;
+
+    if (ext_00860670() == 0) {
+        return static_cast<int32_t>(0xfffffef2u);
+    }
+
+    bool needOpenPath = false;
+    const int32_t slot = ext_0085D9D0(a1, static_cast<uint16_t>(a3), static_cast<uint16_t>(a4), mem_00AB98E0);
+    if (slot <= 0 || slot > 1000) {
+        needOpenPath = true;
+    } else {
+        const ptrdiff_t entry = static_cast<ptrdiff_t>(slot) * 20;
+        uint32_t count = lift_field<uint32_t>(mem_00ABB36C, entry);
+        if (count == 0) {
+            needOpenPath = true;
+        } else {
+            --count;
+            lift_field<uint32_t>(mem_00ABB36C, entry) = count;
+            if (count != 0) {
+                mem_00AB98EC = 0;
+                return 0;
+            }
+            const uint32_t handle = lift_field<uint32_t>(mem_00ABB370, entry);
+            if (handle != 0) {
+                uint32_t prev = 0;
+                reinterpret_cast<ReleaseSemaphoreFn>(lift_field<uintptr_t>(mem_009242D8, 0))(handle, 1, &prev);
+                if (static_cast<int32_t>(prev) >= 0x3e6) {
+                    reinterpret_cast<CloseHandleFn>(lift_field<uintptr_t>(mem_009241E0, 0))(handle);
+                    lift_field<uint32_t>(mem_00ABB370, entry) = 0;
+                } else {
+                    mem_00AB98EC = 0;
+                    return 0;
+                }
+            }
+        }
+    }
+
+    if (needOpenPath) {
+        uint8_t out[0x40]{};
+        ext_0085DB40(a1, static_cast<uint16_t>(a2), static_cast<uint16_t>(a4), mem_00AB98E0, out);
+        const uint32_t sem = reinterpret_cast<OpenSemaphoreAFn>(lift_field<uintptr_t>(mem_009242D4, 0))(
+            0x1f0003u, 0, reinterpret_cast<const char*>(out + 0x14));
+        if (sem != 0) {
+            reinterpret_cast<CloseHandleFn>(lift_field<uintptr_t>(mem_009241E0, 0))(sem);
+            mem_00AB98EC = 0x87;
+            return 0;
+        }
+    }
+
+    ext_00860950(0x2b, a1, static_cast<uint16_t>(a2), 1, static_cast<uint8_t>(a3));
+    const int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    if (err != 0) {
+        return err;
+    }
+
+    uint8_t out_info[16]{};
+    bool matched = false;
+    while (!matched) {
+        const int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        if (len == 0) {
+            return -1;
+        }
+        if ((len == 0x3e || len == 0x46) && ext_0085F750(out_info, mem_00AB98B8) != 0) {
+            matched = true;
+        }
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC058C);
+    }
+    if (mem_00AB9864 != 0) {
+        ext_0085F700(mem_00BC6388);
+    } else {
+        ext_0085F740(mem_00BC6388);
+    }
+
+    const uint32_t code = mem_00BC6389;
+    mem_00AB98EC = 0;
+    if (code - 1u > 0x1bu) {
+        return static_cast<int32_t>(code);
+    }
+
+    switch (code) {
+        case 0x01: mem_00AB98EC = 0x81; break;
+        case 0x02: mem_00AB98EC = 0x82; break;
+        case 0x03: mem_00AB98EC = 0x83; break;
+        case 0x04: mem_00AB98EC = 0x84; break;
+        case 0x05: mem_00AB98EC = 0x85; break;
+        case 0x06: mem_00AB98EC = 0x86; break;
+        case 0x07: mem_00AB98EC = 0x87; break;
+        case 0x08: mem_00AB98EC = 0x88; break;
+        case 0x09: mem_00AB98EC = 0x89; break;
+        case 0x0a: mem_00AB98EC = 0x8a; break;
+        case 0x0b: mem_00AB98EC = 0x0a; break;
+        case 0x0c: mem_00AB98EC = 0x8c; break;
+        case 0x0d: mem_00AB98EC = 0x8d; break;
+        case 0x0e: mem_00AB98EC = 0x8e; break;
+        case 0x14: mem_00AB98EC = 0x94; break;
+        case 0x18: mem_00AB98EC = 0x98; break;
+        case 0x19: mem_00AB98EC = 0x99; break;
+        case 0x1b: mem_00AB98EC = 0x9b; break;
+        case 0x1c: mem_00AB98EC = 0x9c; break;
+        default: break;
+    }
+    return static_cast<int32_t>(code);
+}
+} // namespace lift_00860FD0
