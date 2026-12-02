@@ -12320,3 +12320,37 @@ uint8_t fn_0055E560(void* self, void* arg0, void* arg1, void* arg2) {
     return 0;
 }
 } // namespace lift_0055E560
+
+// [0x0055F2C0]
+namespace lift_0055F2C0 {
+// @name Unknown::checkStringAgainstTable_0055F2C0
+// @class Unknown
+// @summary Passes the c_str() of the string argument plus two member slots (+0x46C, +0x470) to the table resolver at 0x0055E560; the throw tail (0x0055F31C) builds an exception object and throws it via _CxxThrowException.
+
+extern uint8_t ext_0055E560(void* self, void* arg0, void* arg1, void* arg2);
+extern void ext_0055E290(void* self, void* arg);
+extern void ext_006A6DD2(void* exc, const void* info);
+
+// .rdata IAT slot for MSVCP80 basic_string::c_str.
+extern int mem_00924FF0;
+
+using CStrFn = const char* (__thiscall*)(void* self);
+
+void __thiscall fn_0055F2C0(void* self, void* str) {
+    // c_str() on the string argument (IAT call through mem_00924FF0).
+    CStrFn c_str = *reinterpret_cast<CStrFn*>(&mem_00924FF0);
+    const char* s = c_str(str);
+
+    // Callee args: (self+0x46C, self+0x470, s); resolver result is not used by the original.
+    uint8_t* base = static_cast<uint8_t*>(self);
+    ext_0055E560(self, base + 0x46C, base + 0x470, const_cast<char*>(s));
+    return;
+
+    // Throw tail (0x0055F31C): no branch in the 122B body reaches it; kept for byte-for-byte coverage.
+    // Locals occupy [ebp-0x60, ebp-0x38) and [ebp-0x38, ebp-0x10).
+    alignas(8) uint8_t msg[0x28];
+    alignas(8) uint8_t exc[0x28];
+    ext_0055E290(exc, msg);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009FA84Cu)));
+}
+} // namespace lift_0055F2C0
