@@ -10698,3 +10698,201 @@ void fn_007C3F60(void* s, const uint8_t* buf, uint32_t stored_len, int32_t last)
     }
 }
 } // namespace lift_007C3F60
+
+// [0x007C2450]
+namespace lift_007C2450 {
+extern void __cdecl ext_007C22B0(void* self);
+extern uint32_t __cdecl ext_007C27C0(void* s, uint32_t cur_match);
+extern uint32_t __cdecl ext_007C2930(void* self, uint32_t arg1);
+extern void __cdecl ext_007C3F60(void* s, uint8_t* buf, uint32_t stored_len, uint32_t eof);
+extern void __cdecl ext_007C1F90(void* self);
+
+extern const uint8_t mem_0099CF58[];
+extern const uint8_t mem_0099CD58[];
+extern const uint8_t mem_0099CE58[];
+
+// @name DeflateState::deflate_fast
+// @class DeflateState
+// @summary Compresses input using the fast zlib deflate strategy, emitting literals and matches until input is exhausted or flushed.
+// @field DeflateState +0x00 void* strm
+// @field DeflateState +0x24 uint32_t w_size
+// @field DeflateState +0x2C uint32_t w_mask
+// @field DeflateState +0x30 uint8_t* window
+// @field DeflateState +0x38 uint16_t* prev
+// @field DeflateState +0x3C uint16_t* head
+// @field DeflateState +0x40 uint32_t ins_h
+// @field DeflateState +0x4C uint32_t hash_mask
+// @field DeflateState +0x50 uint32_t hash_shift
+// @field DeflateState +0x54 int32_t block_start
+// @field DeflateState +0x58 uint32_t match_length
+// @field DeflateState +0x64 uint32_t strstart
+// @field DeflateState +0x68 uint32_t match_start
+// @field DeflateState +0x6C uint32_t lookahead
+// @field DeflateState +0x78 uint32_t max_lazy_match
+// @field DeflateState +0x80 int32_t strategy
+// @field DeflateState +0x8C uint16_t[] dyn_ltree_freq
+// @field DeflateState +0x490 uint16_t[] dyn_ltree_len_freq
+// @field DeflateState +0x980 uint16_t[] dyn_dtree_freq
+// @field DeflateState +0x1690 uint8_t* l_buf
+// @field DeflateState +0x1694 uint32_t lit_bufsize
+// @field DeflateState +0x1698 uint32_t last_lit
+// @field DeflateState +0x169C uint16_t* d_buf
+uint32_t __cdecl fn_007C2450(void* s, int32_t flush) {
+    uint32_t hash_head = 0;
+
+    while (true) {
+        uint32_t lookahead = lift_field<uint32_t>(s, 0x6C);
+        if (lookahead < 0x106) {
+            ext_007C22B0(s);
+            lookahead = lift_field<uint32_t>(s, 0x6C);
+            if (lookahead < 0x106 && flush == 0) {
+                return 0;
+            }
+            if (lookahead == 0) {
+                break;
+            }
+        }
+
+        if (lookahead >= 3) {
+            uint32_t ins_h = lift_field<uint32_t>(s, 0x40);
+            uint32_t hash_shift = lift_field<uint32_t>(s, 0x50);
+            uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+            uint32_t hash_mask = lift_field<uint32_t>(s, 0x4C);
+            uint8_t* window = lift_field<uint8_t*>(s, 0x30);
+            uint32_t w_mask = lift_field<uint32_t>(s, 0x2C);
+            uint16_t* prev = lift_field<uint16_t*>(s, 0x38);
+            uint16_t* head = lift_field<uint16_t*>(s, 0x3C);
+
+            ins_h = ((ins_h << (hash_shift & 0x1F)) ^ window[strstart + 2]) & hash_mask;
+            lift_field<uint32_t>(s, 0x40) = ins_h;
+
+            prev[strstart & w_mask] = head[ins_h];
+            uint32_t cur_strstart = lift_field<uint32_t>(s, 0x64);
+            hash_head = prev[cur_strstart & w_mask];
+            head[ins_h] = static_cast<uint16_t>(cur_strstart);
+        }
+
+        if (hash_head != 0) {
+            uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+            uint32_t w_size = lift_field<uint32_t>(s, 0x24);
+            if (strstart - hash_head <= w_size - 0x106) {
+                int32_t strategy = lift_field<int32_t>(s, 0x80);
+                if (strategy < 2) {
+                    lift_field<uint32_t>(s, 0x58) = ext_007C27C0(s, hash_head);
+                } else if (strategy == 3 && (strstart - hash_head) == 1) {
+                    lift_field<uint32_t>(s, 0x58) = ext_007C2930(s, hash_head);
+                }
+            }
+        }
+
+        uint32_t match_length = lift_field<uint32_t>(s, 0x58);
+        uint32_t bflush = 0;
+
+        if (match_length >= 3) {
+            uint32_t l_idx = lift_field<uint32_t>(s, 0x1698);
+            uint16_t* d_buf = lift_field<uint16_t*>(s, 0x169C);
+            uint8_t* l_buf = lift_field<uint8_t*>(s, 0x1690);
+            uint16_t dist = static_cast<uint16_t>(lift_field<uint32_t>(s, 0x64)) -
+                            static_cast<uint16_t>(lift_field<uint32_t>(s, 0x68));
+            uint8_t len_m3 = static_cast<uint8_t>(match_length) - 3;
+
+            d_buf[l_idx] = dist;
+            l_buf[l_idx] = len_m3;
+            lift_field<uint32_t>(s, 0x1698) = l_idx + 1;
+
+            uint8_t len_code = mem_0099CF58[len_m3];
+            lift_field<uint16_t>(s, 0x490 + 4 * static_cast<uint32_t>(len_code))++;
+
+            uint16_t dist_m1 = dist - 1;
+            uint8_t dist_code = (dist_m1 < 0x100) ? mem_0099CD58[dist_m1] : mem_0099CE58[dist_m1 >> 7];
+            lift_field<uint16_t>(s, 0x980 + 4 * static_cast<uint32_t>(dist_code))++;
+
+            bflush = (lift_field<uint32_t>(s, 0x1698) == lift_field<uint32_t>(s, 0x1694) - 1) ? 1 : 0;
+
+            uint32_t max_lazy = lift_field<uint32_t>(s, 0x78);
+            lookahead = lift_field<uint32_t>(s, 0x6C) - match_length;
+            lift_field<uint32_t>(s, 0x6C) = lookahead;
+
+            if (match_length <= max_lazy && lookahead >= 3) {
+                match_length--;
+                lift_field<uint32_t>(s, 0x58) = match_length;
+                do {
+                    uint32_t strstart = lift_field<uint32_t>(s, 0x64) + 1;
+                    lift_field<uint32_t>(s, 0x64) = strstart;
+                    uint8_t* window = lift_field<uint8_t*>(s, 0x30);
+                    uint32_t ins_h = lift_field<uint32_t>(s, 0x40);
+                    uint32_t hash_shift = lift_field<uint32_t>(s, 0x50);
+                    uint32_t hash_mask = lift_field<uint32_t>(s, 0x4C);
+                    uint32_t w_mask = lift_field<uint32_t>(s, 0x2C);
+                    uint16_t* prev = lift_field<uint16_t*>(s, 0x38);
+                    uint16_t* head = lift_field<uint16_t*>(s, 0x3C);
+
+                    ins_h = ((ins_h << (hash_shift & 0x1F)) ^ window[strstart + 2]) & hash_mask;
+                    lift_field<uint32_t>(s, 0x40) = ins_h;
+
+                    prev[strstart & w_mask] = head[ins_h];
+                    uint32_t cur_strstart = lift_field<uint32_t>(s, 0x64);
+                    hash_head = prev[cur_strstart & w_mask];
+                    head[ins_h] = static_cast<uint16_t>(cur_strstart);
+
+                    match_length = lift_field<uint32_t>(s, 0x58) - 1;
+                    lift_field<uint32_t>(s, 0x58) = match_length;
+                } while (match_length != 0);
+                lift_field<uint32_t>(s, 0x64)++;
+            } else {
+                lift_field<uint32_t>(s, 0x58) = 0;
+                uint32_t strstart = lift_field<uint32_t>(s, 0x64) + match_length;
+                lift_field<uint32_t>(s, 0x64) = strstart;
+                uint8_t* window = lift_field<uint8_t*>(s, 0x30);
+                uint32_t hash_shift = lift_field<uint32_t>(s, 0x50);
+                uint32_t hash_mask = lift_field<uint32_t>(s, 0x4C);
+                uint32_t ins_h = window[strstart];
+                ins_h = ((ins_h << (hash_shift & 0x1F)) ^ window[strstart + 1]) & hash_mask;
+                lift_field<uint32_t>(s, 0x40) = ins_h;
+            }
+        } else {
+            uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+            uint8_t* window = lift_field<uint8_t*>(s, 0x30);
+            uint8_t c = window[strstart];
+            uint32_t l_idx = lift_field<uint32_t>(s, 0x1698);
+            uint16_t* d_buf = lift_field<uint16_t*>(s, 0x169C);
+            uint8_t* l_buf = lift_field<uint8_t*>(s, 0x1690);
+
+            d_buf[l_idx] = 0;
+            l_buf[l_idx] = c;
+            lift_field<uint32_t>(s, 0x1698) = l_idx + 1;
+            lift_field<uint16_t>(s, 0x8C + 4 * static_cast<uint32_t>(c))++;
+
+            bflush = (lift_field<uint32_t>(s, 0x1698) == lift_field<uint32_t>(s, 0x1694) - 1) ? 1 : 0;
+            lift_field<uint32_t>(s, 0x6C)--;
+            lift_field<uint32_t>(s, 0x64)++;
+        }
+
+        if (bflush != 0) {
+            int32_t block_start = lift_field<int32_t>(s, 0x54);
+            uint8_t* buf = (block_start >= 0) ? (lift_field<uint8_t*>(s, 0x30) + block_start) : nullptr;
+            uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+            ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), 0);
+            lift_field<int32_t>(s, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(s, 0x64));
+            void* strm = lift_field<void*>(s, 0x00);
+            ext_007C1F90(strm);
+            if (lift_field<uint32_t>(strm, 0x10) == 0) {
+                return 0;
+            }
+        }
+    }
+
+    int32_t block_start = lift_field<int32_t>(s, 0x54);
+    uint8_t* buf = (block_start >= 0) ? (lift_field<uint8_t*>(s, 0x30) + block_start) : nullptr;
+    uint32_t strstart = lift_field<uint32_t>(s, 0x64);
+    uint32_t eof = (flush == 4) ? 1 : 0;
+    ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), eof);
+    lift_field<int32_t>(s, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(s, 0x64));
+    void* strm = lift_field<void*>(s, 0x00);
+    ext_007C1F90(strm);
+    if (lift_field<uint32_t>(strm, 0x10) == 0) {
+        return (flush == 4) ? 2 : 0;
+    }
+    return (flush == 4) ? 3 : 1;
+}
+} // namespace lift_007C2450
