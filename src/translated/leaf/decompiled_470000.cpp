@@ -10741,3 +10741,68 @@ void sub_00474430(void* self) {
     ext_0065C650(lock);
 }
 } // namespace lift_00474430
+
+// [0x00473060] sub_00473060 (189 bytes)
+namespace lift_00473060 {
+extern void __thiscall ext_00472350(void* self);
+extern void __thiscall ext_00472420(void* self);
+extern void __thiscall ext_0065C640(void* self);
+extern void __thiscall ext_0059C770(void* self, int32_t targetStage);
+extern void __thiscall ext_0065D120(void* self);
+extern void __thiscall ext_00472BA0(void* self);
+extern void __thiscall ext_00596FC0(void* self);
+extern void __thiscall ext_0065C650(void* self);
+
+namespace {
+
+using vfunc_getlock_t = void*(__thiscall*)(void* self);
+using vfunc_void_t = void(__thiscall*)(void* self);
+
+} // namespace
+
+// @name Unknown::resetAndSetStage4_00473060
+// @class Unknown
+// @summary Releases/stops timer, lazily initializes +0x30 if null, acquires its lock, sets +0xCC stage to 4, updates +0xF8 and bounds, drains +0xCC, resets state flags, invokes vtable +0x154, and releases the lock.
+// @field Unknown +0x30 void* field_0x30
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xF8 void* field_0xF8
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x293 uint8_t field_0x293
+void __thiscall fn_00473060(void* self) {
+    ext_00472350(self);
+
+    if (lift_field<void*>(self, 0x30) == nullptr) {
+        ext_00472420(self);
+    }
+
+    void* obj30 = lift_field<void*>(self, 0x30);
+    void** vtbl30 = lift_field<void**>(obj30, 0);
+    auto getLock = lift_field<vfunc_getlock_t>(vtbl30, 0x1D8);
+    void* lock = getLock(obj30);
+
+    ext_0065C640(lock);
+
+    void* fieldCC = lift_field<void*>(self, 0xCC);
+    ext_0059C770(fieldCC, 4);
+
+    void* fieldF8 = lift_field<void*>(self, 0xF8);
+    ext_0065D120(fieldF8);
+
+    ext_00472BA0(self);
+
+    fieldCC = lift_field<void*>(self, 0xCC);
+    ext_00596FC0(fieldCC);
+
+    obj30 = lift_field<void*>(self, 0x30);
+    lift_field<uint32_t>(self, 0x108) = 0;
+    lift_field<uint8_t>(self, 0x293) = 0;
+    lift_field<uint8_t>(self, 0x290) = 1;
+
+    vtbl30 = lift_field<void**>(obj30, 0);
+    auto vfunc154 = lift_field<vfunc_void_t>(vtbl30, 0x154);
+    vfunc154(obj30);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00473060
