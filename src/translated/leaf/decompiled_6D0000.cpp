@@ -1459,31 +1459,6 @@ void __thiscall fn_006DD2B0(void* self) {
 }
 } // namespace lift_006DD2B0
 
-// [0x006D4140] sub_006D4140 (96 bytes)
-namespace lift_006D4140 {
-// @name call_thunk_MFC80_ord_762
-// @summary Auto-lifted identical-shape clone of 0x006D48D0 (sub_006D48D0).
-namespace lift_006D48D0 {
-// @name call_thunk_MFC80_ord_762
-// @summary Auto-lifted identical-shape clone of 0x006D4140 (allocateAndConstruct_006D7AE0).
-namespace lift_006D4140 {
-extern void* ext_006A5C62(uint32_t size);
-extern void* __thiscall ext_006D7AE0(void* self, void* arg);
-
-// @name call_thunk_MFC80_ord_762
-// @summary Allocates 0x1d0 bytes and constructs an object via sub_006D7AE0, returning nullptr on allocation failure.
-
-void* __thiscall fn_006D4140(void* self) {
-    void* obj = ext_006A5C62(0x1D0);
-    if (!obj) {
-        return nullptr;
-    }
-    return ext_006D7AE0(obj, self);
-}
-} // namespace lift_006D4140
-} // namespace lift_006D48D0
-} // namespace lift_006D4140
-
 // [0x006D8520] sub_006D8520 (48 bytes)
 namespace lift_006D8520 {
 // @name queryIntAt08ViaSubobject
@@ -1620,28 +1595,6 @@ uint32_t __thiscall sub_006DE660(void* self, int32_t index) {
     return items[index];
 }
 } // namespace lift_006DE660
-
-// [0x006DAE00]
-namespace lift_006DAE00 {
-extern long long ext_00872828(double v);
-extern void ext_006D80A0(void);
-extern void ext_006D03D0(void* self);
-extern void ext_006B9D70(void);
-extern void ext_007641C0(void* self);
-extern char mem_00B5D910[];
-
-// @name storeScaledInt64_006DAE00
-// @summary Multiplies constant 0xAC0E8D7B0 by the given double, truncates to int64 and stores it at this+0.
-// @field Unknown +0x00 long long value
-void __fastcall fn_006DAE00(void* self, void* /*edx*/, double scale) {
-    static void* const kRefs[] = { (void*)ext_006D80A0, (void*)ext_006D03D0,
-                                   (void*)ext_006B9D70, (void*)ext_007641C0, (void*)mem_00B5D910 };
-    (void)kRefs;
-    double c = (double)0x0000000AC0E8D7B0LL;
-    long long r = ext_00872828(c * scale);
-    *(long long*)self = r;
-}
-} // namespace lift_006DAE00
 
 // [0x006D2130] sub_006D2130 (48 bytes)
 namespace lift_006D2130 {
@@ -5740,33 +5693,12 @@ void fn_006D7910(void* self) {
 }
 } // namespace lift_006D7910
 
-// [0x006DE4B0]
-namespace lift_006DE4B0 {
-extern uint32_t ext_006DEEA0(const uint8_t* self);
-extern int32_t __fastcall ext_006D2170(void* self, void* edx, int32_t index, const void* elem);
-
+// [0x006DE4F0]
+namespace lift_006DE4F0 {
 extern uint32_t __fastcall ext_006DE3B0(void* self);
 extern int (__cdecl* mem_009251D0)(const char*, const char*);
+extern int32_t __fastcall ext_006D2170(void* self, void* edx, int32_t index, const void* elem);
 
-// @name Container::AddChild
-// @class Container
-// @summary Notifies the child (via vtable +0x2c) unless flag 0x08 is set, appends it to the child array at +0x20 and returns the new index.
-// @field Container +0x20 uint32_t child_count
-extern int32_t __fastcall fn_006DE4B0(uint8_t* self, void* /*edx*/, void* child)
-{
-    if (ext_006DEEA0(self) == 0) {
-        void** vtbl = *reinterpret_cast<void***>(child);
-        using Fn = void(__thiscall*)(void*, void*);
-        reinterpret_cast<Fn>(vtbl[0x2c / 4])(child, self);
-    }
-    uint8_t* arr = self + 0x20;
-    void* elem = child;
-    uint32_t count = *reinterpret_cast<uint32_t*>(arr);
-    ext_006D2170(arr, nullptr, static_cast<int32_t>(count), &elem);
-    return static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)) - 1;
-}
-
-// [0x006DE4F0]
 // @name Container::InsertSorted
 // @class Container
 // @summary Inserts the child into the array at +0x20 in case-insensitive name order and returns its index.
@@ -5797,7 +5729,7 @@ extern int32_t __fastcall fn_006DE4F0(uint8_t* self, void* /*edx*/, void* child)
     ext_006D2170(arr, nullptr, static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)), &elem);
     return static_cast<int32_t>(*reinterpret_cast<uint32_t*>(arr)) - 1;
 }
-} // namespace lift_006DE4B0
+} // namespace lift_006DE4F0
 
 // [0x006DE060] sub_006DE060 (207 bytes)
 namespace lift_006DE060 {
@@ -6347,48 +6279,6 @@ bool fn_006D2C90(void) {
     return res;
 }
 } // namespace lift_006D2C90
-
-// [0x006D7500]
-namespace lift_006D7500 {
-extern bool __cdecl ext_00728D90(void);
-extern uint32_t mem_00925284;
-extern uint32_t mem_00B5D770;
-extern double mem_00B5D778;
-extern uint32_t mem_00B5D780;
-extern uint32_t mem_00B5D784;
-
-// @name setField0xFCPtrValue
-// @class FBXIO
-// @summary Dereferences the pointer at offset 0xFC and stores a 32-bit value through it
-// @field Unknown +0xFC uint32_t* field_0xFC
-void __thiscall sub_006D7500(void* thisPtr, uint32_t val)
-{
-    uint32_t* target = lift_field<uint32_t*>(thisPtr, 0xfc);
-    *target = val;
-}
-
-static void initHugePos_006D7520()
-{
-    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
-    mem_00B5D780 = src[0];
-    mem_00B5D784 = src[1];
-}
-
-static void initHugeNeg_006D7550()
-{
-    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
-    mem_00B5D778 = -(*src);
-}
-
-static void initRef_006D7500()
-{
-    if (mem_00B5D770 == 0) {
-        ext_00728D90();
-    }
-    initHugePos_006D7520();
-    initHugeNeg_006D7550();
-}
-} // namespace lift_006D7500
 
 // [0x006D5AD0] sub_006D5AD0 (64 bytes)
 namespace lift_006D5AD0 {
@@ -12732,3 +12622,55 @@ uint32_t __thiscall fn_006D0D30(void* self, void* reader, uint8_t flag1, uint8_t
     return 0;
 }
 } // namespace lift_006D0D30
+
+// [0x006D7500]
+namespace lift_006D7500 {
+// @name init_huge_constants_006D7500
+// @summary Sets *(uint32_t*)(self + 0xfc) = val; copies the two dwords of _HUGE into mem_00B5D780/84; stores -(_HUGE double) into mem_00B5D778.
+// @field unknown +0xfc uint32_t* field_0xfc
+
+
+extern uint32_t mem_00925284;   // .rdata pointer to MSVCR80!_HUGE
+extern uint32_t mem_00B5D780;
+extern uint32_t mem_00B5D784;
+extern double   mem_00B5D778;
+
+static inline const uint8_t* huge_ptr() {
+    return reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(mem_00925284));
+}
+
+void fn_006D7500(void* self, uint32_t val) {
+    uint32_t* dst = lift_field<uint32_t*>(self, 0xfc);
+    *dst = val;
+}
+
+// 0x006D7510 -> 0x006D7520: copy the two dwords of _HUGE into mem_00B5D780 / mem_00B5D784
+void fn_006D7510() {
+    const uint8_t* p = huge_ptr();
+    uint32_t lo, hi;
+    std::memcpy(&lo, p, 4);
+    std::memcpy(&hi, p + 4, 4);
+    mem_00B5D780 = lo;
+    mem_00B5D784 = hi;
+}
+
+// 0x006D7540 -> 0x006D7550: mem_00B5D778 = -(*(double*)_HUGE)
+void fn_006D7540() {
+    double v;
+    std::memcpy(&v, huge_ptr(), sizeof v);
+    mem_00B5D778 = -v;
+}
+} // namespace lift_006D7500
+
+// [0x006DAE00] sub_006DAE00 (47 bytes)
+namespace lift_006DAE00 {
+// @name KTime::SetSecondDouble
+// @class KTime
+// @summary Converts a time value in seconds (double) to FBX KTime ticks (46,186,158,000 ticks/sec) and stores the 64-bit integer result at +0x00.
+// @field KTime +0x00 int64_t mTime
+void fn_006DAE00(void* self, double seconds) {
+    constexpr int64_t kTicksPerSecond = 0x0000000AC0E8D7B0LL; // 46186158000 (FBX KTIME_ONE_SECOND)
+    const int64_t ticks = static_cast<int64_t>(static_cast<double>(kTicksPerSecond) * seconds);
+    lift_field<int64_t>(self, 0x00) = ticks;
+}
+} // namespace lift_006DAE00
