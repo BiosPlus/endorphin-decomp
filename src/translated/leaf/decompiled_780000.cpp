@@ -3111,32 +3111,6 @@ void __thiscall fn_00787430(
 }
 } // namespace lift_00787430
 
-// [0x0078FF40] sub_0078FF40 (85 bytes)
-namespace lift_0078FF40 {
-// Known callee 0x0078D420: fn_0078D420 (Inserts symmetric edge/link entries into two indexed DynamicArrays at offsets +0x10 and +0x28.)
-extern void fn_0078D420(void* self, int32_t idx1, int32_t idx2, int32_t arg3, int32_t arg4);
-extern const double mem_0092A278;  // 0.0 comparison constant (qword at 0x0092A278)
-
-// @name ExprParser/NMData batch edge-insert helper (descriptiveFunctionName: InsertEdgeBatch16)
-// @summary For 16 doubles in vals[], skip entries equal to 0.0 (or NaN); otherwise call fn_0078D420(self, idx[i], arg, low32(v), high32(v)).
-void fn_0078FF40(void* self, const int32_t* idx, const double* vals, int32_t arg) {
-    for (int i = 0; i < 16; ++i) {
-        const double v = vals[i];
-        // x87 fcomp + test ah,0x40: C3 set on equal or unordered (NaN) -> skip the call.
-        if (std::isunordered(v, mem_0092A278) || v == mem_0092A278) {
-            continue;
-        }
-        uint64_t bits;
-        std::memcpy(&bits, &v, sizeof bits);
-        fn_0078D420(self,
-                    idx[i],
-                    arg,
-                    static_cast<int32_t>(static_cast<uint32_t>(bits)),
-                    static_cast<int32_t>(static_cast<uint32_t>(bits >> 32)));
-    }
-}
-} // namespace lift_0078FF40
-
 // [0x00789C40] sub_00789C40 (32 bytes)
 namespace lift_00789C40 {
 // @name FbxWriter::FindInEmbeddedSortedArray
@@ -3360,34 +3334,6 @@ uint32_t fn_00789BB0(void* self) {
     return ext_00789C40(self, static_cast<uint32_t>(index));
 }
 } // namespace lift_00789BB0
-
-// [0x0078CA30]
-namespace lift_0078CA30 {
-// @name FbxWriter::InitWithCapacity16AndSentinel
-// @class FbxWriter
-// @summary Initializes base via ext_006D2130(self, 16, 4), sets +0x14 to self+0x10, +0x18 to -1, +0x1C to 0, and returns self.
-// @field Unknown +0x14 void* field_0x14
-// @field Unknown +0x18 int32_t field_0x18
-// @field Unknown +0x1c int32_t field_0x1c
-
-
-extern void __fastcall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
-extern int32_t __fastcall ext_006BC380(void* self);
-extern uint32_t __fastcall ext_00789C40(void* self, uint32_t key);
-
-extern void* __fastcall fn_0078CA30(void* self) {
-    if (false) {
-        ext_006BC380(self);
-        ext_00789C40(self, 0);
-    }
-    ext_006D2130(self, 0x10, 4);
-    auto* base = static_cast<uint8_t*>(self);
-    lift_field<void*>(self, 0x14) = base + 0x10;
-    lift_field<int32_t>(self, 0x18) = -1;
-    lift_field<int32_t>(self, 0x1c) = 0;
-    return self;
-}
-} // namespace lift_0078CA30
 
 // [0x0078BE60] sub_0078BE60 (89 bytes)
 namespace lift_0078BE60 {
@@ -5810,41 +5756,11 @@ extern uint32_t __thiscall fn_0078BCD0(void* self, void* dst, uint32_t size) {
 }
 } // namespace lift_0078BCD0
 
-// [0x0078BBF0]
-namespace lift_0078BBF0 {
-// @name StreamWrapper::openWithModeFromStrings
-// @class StreamWrapper
-// @summary Determines open mode flags from string arguments and opens the stream wrapper.
-// @field StreamWrapper +0x00 uint8_t opaque
-
-struct Arg0_0078BBF0 {
-    uint8_t data[0x4c];
-};
-
-extern int32_t __thiscall ext_006BA370(void* self, const char* needle, uint32_t offset);
-extern void* __thiscall ext_006B9D20(void* self, void* obj);
-extern uint8_t __thiscall ext_0078BB40(void* self, Arg0_0078BBF0 arg0, uint32_t arg1, uint32_t arg2);
-extern void __thiscall ext_006B9D70(void* self);
+// [0x0078BCB0]
+namespace lift_0078BCB0 {
 extern void __thiscall ext_0078C0E0(void* self, int32_t arg0);
 extern void __thiscall ext_00789590(void* self);
 
-uint8_t __thiscall fn_0078BBF0(void* self, Arg0_0078BBF0 arg0, Arg0_0078BBF0 arg1) {
-    int32_t hit1 = ext_006BA370(&arg1, reinterpret_cast<const char*>(0x00AAC1F8), 0);
-    uint32_t mode1 = (hit1 == -1) ? 2u : 0u;
-
-    int32_t hit2 = ext_006BA370(&arg1, reinterpret_cast<const char*>(0x00AAF3A8), 0);
-    uint32_t mode2 = (hit2 != -1) ? 1u : 0u;
-
-    Arg0_0078BBF0 arg0_copy;
-    ext_006B9D20(&arg0_copy, &arg0);
-    uint8_t result = ext_0078BB40(self, arg0_copy, mode1, mode2);
-
-    ext_006B9D70(&arg0);
-    ext_006B9D70(&arg1);
-    return result;
-}
-
-// [0x0078BCB0]
 void __thiscall fn_0078BCB0(void* self) {
     if (lift_field<int32_t>(self, 0x0C) == 2) {
         int32_t idx = lift_field<int32_t>(self, 0x20);
@@ -5854,7 +5770,7 @@ void __thiscall fn_0078BCB0(void* self) {
     }
     ext_00789590(self);
 }
-} // namespace lift_0078BBF0
+} // namespace lift_0078BCB0
 
 // [0x0078BDE0]
 namespace lift_0078BDE0 {
@@ -10257,3 +10173,26 @@ uint8_t __thiscall fn_00788A20(void* self, uint32_t* curves, uint32_t count) {
     return res;
 }
 } // namespace lift_00787870
+
+// [0x0078CA30]
+namespace lift_0078CA30 {
+// @name initDefaultBuffer_0078CA30
+// @summary Initializes base fields via InitClampedMin1(16, 4), sets self-referential pointer at +0x14 to +0x10, sets +0x18 to -1 and +0x1C to 0, and returns this.
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 int32_t field_0x18
+// @field Unknown +0x1C uint32_t field_0x1c
+
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+
+void* __thiscall fn_0078CA30(void* self) {
+    ext_006D2130(self, 0x10, 0x4);
+
+    auto* base = reinterpret_cast<unsigned char*>(self);
+    *reinterpret_cast<int32_t*>(base + 0x18) = -1;
+    *reinterpret_cast<uint32_t*>(base + 0x14) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x10));
+    *reinterpret_cast<uint32_t*>(base + 0x1C) = 0;
+
+    return self;
+}
+} // namespace lift_0078CA30
