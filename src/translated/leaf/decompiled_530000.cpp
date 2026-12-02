@@ -2218,40 +2218,6 @@ void fn_00532DD0(void* self, void* arg) {
 }
 } // namespace lift_00532DD0
 
-// [0x00531B70]
-namespace lift_00531B70 {
-// @name AddNamedEntry_00531B70
-// @class Owner
-// @summary Gets name string from arg via vtable+0x1c, copies it and passes it to sub-object at (this+0x10)+0x9c+0x10c.
-// @field Owner +0x10 void* field_0x10
-
-struct MsvcString { char raw[0x1c]; };
-
-extern void* mem_00924FE0;
-extern void ext_005A6650(void* self);
-extern void ext_006A6D5C();
-extern void ext_005319E0(void* self, MsvcString s);
-
-typedef void* (__thiscall *StrCopyCtor)(void* self, const void* src);
-typedef void* (__thiscall *GetNameFn)(void* self, void* arg);
-
-void __thiscall sub_00531B70(void* self, void* arg) {
-    char* base = *(char**)((char*)self + 0x10) + 0x9c;
-    if (arg == nullptr) return;
-    void** vtbl = *(void***)arg;
-    void* name = ((GetNameFn)vtbl[0x1c / 4])(arg, arg);
-    MsvcString tmp;
-    ((StrCopyCtor)mem_00924FE0)(&tmp, name);
-    try {
-        ext_005319E0(base + 0x10c, tmp);
-    } catch (...) {
-        ext_005A6650(base);
-        ext_006A6D5C();
-        throw;
-    }
-}
-} // namespace lift_00531B70
-
 // [0x00530370]
 namespace lift_00530370 {
 extern void ext_0065C640(void* self);
@@ -7581,3 +7547,38 @@ void __thiscall fn_00537870(void* self) {
     ext_00537590(self, hwnd);
 }
 } // namespace lift_00537870
+
+// [0x00531B70] sub_00531B70 (57 bytes)
+namespace lift_00531B70 {
+struct MsvcString {
+    uint8_t data[0x1C];
+};
+
+extern void* ext_005319E0(void* self, void* out, MsvcString arg_str);
+extern int mem_00924FE0;
+
+// @name forwardVirtualStringToInnerMember_00531B70
+// @summary If arg is non-null, calls arg's vtable slot 0x1c to get a std::string, copy-constructs it, and forwards it to [this+0x10]+0x9c+0x10c via ext_005319E0.
+// @field Unknown +0x10 void* field_0x10
+void fn_00531B70(void* self, void* arg) {
+    using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+    using VirtualStringGetterFn = void* (*)(void* obj);
+
+    uint8_t* inner = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(self) + 0x10);
+    inner += 0x9C;
+
+    if (arg == nullptr) {
+        return;
+    }
+
+    uint8_t* vtable = *reinterpret_cast<uint8_t**>(arg);
+    auto getter = *reinterpret_cast<VirtualStringGetterFn*>(vtable + 0x1C);
+    void* src = getter(arg);
+
+    auto copy_ctor = *reinterpret_cast<StringCopyCtorFn*>(&mem_00924FE0);
+    MsvcString tmp{};
+    copy_ctor(&tmp, src);
+
+    ext_005319E0(inner + 0x10C, &tmp, tmp);
+}
+} // namespace lift_00531B70
