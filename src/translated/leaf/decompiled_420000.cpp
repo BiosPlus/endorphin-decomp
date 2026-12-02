@@ -9023,3 +9023,238 @@ void fn_0042E770(void* self) {
     ext_0042C840(self);
 }
 } // namespace lift_0042E770
+
+// [0x00429430]
+namespace lift_00429430 {
+// @name KeyMap::initDefaultKeyNames_00429430
+// @class KeyMap
+// @summary Registers 140 key-name strings (54 from global char* slots and 86 from .rdata literals) mapped to key/command IDs into the map at +0x04.
+// @field KeyMap +0x04 void keyMap
+
+extern bool ext_00429350(void* self, const void* key, const uint32_t* value, uint8_t throw_on_dup);
+
+// MSVCP80 std::basic_string<char> IAT slots (ctor from const char*, dtor).
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+
+// Global const char* key-name pointers.
+extern uint32_t mem_00ACD9D8;
+extern uint32_t mem_00ACD9DC;
+extern uint32_t mem_00ACD9E0;
+extern uint32_t mem_00ACD9E4;
+extern uint32_t mem_00ACD9E8;
+extern uint32_t mem_00ACD9EC;
+extern uint32_t mem_00ACD9F0;
+extern uint32_t mem_00ACD9F4;
+extern uint32_t mem_00ACD9F8;
+extern uint32_t mem_00ACD9FC;
+extern uint32_t mem_00ACDA00;
+extern uint32_t mem_00ACDA04;
+extern uint32_t mem_00ACDA08;
+extern uint32_t mem_00ACDA0C;
+extern uint32_t mem_00ACDA10;
+extern uint32_t mem_00ACDA14;
+extern uint32_t mem_00ACDA18;
+extern uint32_t mem_00ACDA1C;
+extern uint32_t mem_00ACDA20;
+extern uint32_t mem_00ACDA24;
+extern uint32_t mem_00ACDA28;
+extern uint32_t mem_00ACDA2C;
+extern uint32_t mem_00ACDA30;
+extern uint32_t mem_00ACDA34;
+extern uint32_t mem_00ACDA38;
+extern uint32_t mem_00ACDA3C;
+extern uint32_t mem_00ACDA40;
+extern uint32_t mem_00ACDA44;
+extern uint32_t mem_00ACDA48;
+extern uint32_t mem_00ACDA4C;
+extern uint32_t mem_00ACDA50;
+extern uint32_t mem_00ACDA54;
+extern uint32_t mem_00ACDA58;
+extern uint32_t mem_00ACDA5C;
+extern uint32_t mem_00ACDA60;
+extern uint32_t mem_00ACDA64;
+extern uint32_t mem_00ACDA68;
+extern uint32_t mem_00ACDA6C;
+extern uint32_t mem_00ACDA70;
+extern uint32_t mem_00ACDA74;
+extern uint32_t mem_00ACDA78;
+extern uint32_t mem_00ACDA7C;
+extern uint32_t mem_00ACDA80;
+extern uint32_t mem_00ACDA84;
+extern uint32_t mem_00ACDA88;
+extern uint32_t mem_00ACDA8C;
+extern uint32_t mem_00ACDA90;
+extern uint32_t mem_00ACDA94;
+extern uint32_t mem_00ACDA98;
+extern uint32_t mem_00ACDA9C;
+extern uint32_t mem_00ACDAA0;
+extern uint32_t mem_00ACDAA4;
+extern uint32_t mem_00ACDAA8;
+extern uint32_t mem_00ACDAAC;
+
+namespace {
+
+using MsvcStringCtorCStrFn = void* (*)(void* self, const char* s);
+using MsvcStringDtorFn = void (*)(void* self);
+
+struct MsvcStringBuf {
+    alignas(4) uint8_t raw[0x28];
+};
+
+static void insert_key_name(void* map_ptr, const char* key_cstr, uint32_t value) {
+    auto str_ctor = reinterpret_cast<MsvcStringCtorCStrFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<MsvcStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    MsvcStringBuf key_str;
+    str_ctor(&key_str, key_cstr);
+    ext_00429350(map_ptr, &key_str, &value, 1);
+    str_dtor(&key_str);
+}
+
+} // namespace
+
+void fn_00429430(void* self) {
+    void* map_ptr = static_cast<uint8_t*>(self) + 0x04;
+
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9D8)), 0xE100u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9DC)), 0xE101u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9E0)), 0xE103u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9E4)), 0x123u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9E8)), 0x85u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9EC)), 0xB7u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9F0)), 0x8109u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9F4)), 0x81D2u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9F8)), 0x816Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACD9FC)), 0x69u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA00)), 0x6Cu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA04)), 0x8151u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA08)), 0x8111u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA0C)), 0x829Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA10)), 0x6Fu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA14)), 0x72u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA18)), 0x816Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA1C)), 0x70u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA20)), 0x816Fu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA24)), 0x8170u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA28)), 0x8171u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA2C)), 0x8172u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA30)), 0x74u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA34)), 0x75u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA38)), 0x6Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA3C)), 0x6Du);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA40)), 0xB9u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA44)), 0xE123u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA48)), 0xE122u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA4C)), 0xE125u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA50)), 0x10Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA54)), 0xE12Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA58)), 0xE12Cu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA5C)), 0x6Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA60)), 0x8024u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA64)), 0x8026u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA68)), 0x8027u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA6C)), 0x809Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA70)), 0x8108u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA74)), 0x8105u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA78)), 0x81CAu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA7C)), 0x81CBu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA80)), 0x81CCu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA84)), 0x81CDu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA88)), 0x800Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA8C)), 0x8194u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA90)), 0x8195u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA94)), 0x8010u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA98)), 0x8011u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDA9C)), 0x814Fu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDAA0)), 0x8150u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDAA4)), 0x8178u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDAA8)), 0x8138u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00ACDAAC)), 0xE143u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2ECu)), 0x26u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2E4u)), 0x25u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2DCu)), 0x28u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2D4u)), 0x27u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2CCu)), 0x2Du);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2C0u)), 0x8u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2B8u)), 0x24u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2B4u)), 0x23u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092E8CCu)), 0x20u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2ACu)), 0x2Eu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F2A4u)), 0x6Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F29Cu)), 0x6Du);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F298u)), 0x9u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F28Cu)), 0x6Eu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F280u)), 0x6Fu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F278u)), 0x6Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F270u)), 0x60u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F268u)), 0x61u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F260u)), 0x62u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F258u)), 0x63u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F250u)), 0x64u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F248u)), 0x65u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F240u)), 0x66u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F238u)), 0x67u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F230u)), 0x68u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F228u)), 0x69u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F220u)), 0x21u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F218u)), 0x22u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F214u)), 0x70u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F210u)), 0x71u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F20Cu)), 0x72u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F208u)), 0x73u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F204u)), 0x74u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F200u)), 0x75u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1FCu)), 0x76u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1F8u)), 0x77u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1F4u)), 0x78u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1F0u)), 0x79u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1ECu)), 0x7Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1E8u)), 0x7Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1E4u)), 0x41u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1E0u)), 0x42u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1DCu)), 0x43u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1D8u)), 0x44u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1D4u)), 0x45u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1D0u)), 0x46u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1CCu)), 0x47u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1C8u)), 0x48u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1C4u)), 0x49u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1C0u)), 0x4Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1BCu)), 0x4Bu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1B8u)), 0x4Cu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1B4u)), 0x4Du);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1B0u)), 0x4Eu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1ACu)), 0x4Fu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1A8u)), 0x50u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1A4u)), 0x51u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F1A0u)), 0x52u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F19Cu)), 0x53u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F198u)), 0x54u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F194u)), 0x55u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F190u)), 0x56u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F18Cu)), 0x57u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F188u)), 0x58u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F184u)), 0x59u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F180u)), 0x5Au);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092A0D0u)), 0x30u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F17Cu)), 0x31u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F178u)), 0x32u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F174u)), 0x33u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F170u)), 0x34u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F16Cu)), 0x35u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F168u)), 0x36u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F164u)), 0x37u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F160u)), 0x38u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F15Cu)), 0x39u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092AB70u)), 0xBEu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F158u)), 0xBCu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F154u)), 0xBBu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F150u)), 0xBDu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F14Cu)), 0xBAu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092B4ACu)), 0xBFu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F148u)), 0xC0u);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F144u)), 0xDBu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092B4B0u)), 0xDCu);
+    insert_key_name(map_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092F140u)), 0xDDu);
+}
+} // namespace lift_00429430
