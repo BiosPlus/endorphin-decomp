@@ -8,7 +8,7 @@
 // Recovered field layout for SceneContext:
 namespace lifted_layout {
 struct SceneContext_Fields {
-    // +0x26C void*                    field_0x26C  (evidence: 0x0047CB30)
+    // +0x26C void*                    field_0x26C  (evidence: 0x00412720, 0x0047CB30)
     // +0x538 int32_t                  field_0x538  (evidence: 0x0047CB30)
 };
 } // namespace lifted_layout

@@ -9916,3 +9916,194 @@ void __thiscall fn_00418CE0(void* self) {
     ext_0040D9E0(guard);
 }
 } // namespace lift_00418CE0
+
+// [0x00412720] sub_00412720 (1022 bytes)
+namespace lift_00412720 {
+// Known callee 0x0047CB30: Unknown::rebuildFloatPairs_0047CB30 (Collects matching keyed records from the self+0x30 vector into static float vectors A/B, erases a list, then sorts both and emits paired thresholds.)
+extern void ext_0047CB30(void* self, uint32_t arg1, uint32_t arg2, void* arg3, uint8_t arg4);
+// Known callee 0x00419FC0: drawHorizontalGradientRect_00419FC0 (Draws a horizontal two-color gradient fill over the rect (x0,y0)-(x1,y1) on the HDC stored at +0x04 of the first argument (0 if that argument is null), going from color c0 at the left vertex to color c1 at the right vertex, via MSIMG32!GradientFill with GRADIENT_FILL_RECT_H.)
+extern void ext_00419FC0(void* self, const int32_t* rect, uint32_t c0, uint32_t c1);
+// Known callee 0x006A6172: thunk_MFC80_ord_2264 (IAT jump thunk forwarding to MFC80!ord_2264, CDC::FillSolidRect.)
+extern void ext_006A6172(void* self, const int32_t* rect, uint32_t color);
+// Known callee 0x00412690: Container_EmplaceOrGrow_00412690 (Appends an 8-byte element when capacity allows (via sub_00596300, advancing end); otherwise calls sub_004115D0 to handle growth.)
+extern void ext_00412690(void* self, uint32_t arg1);
+extern int mem_00925134;      // IAT slot for MSVCR80!_invalid_parameter_noinfo
+extern double mem_0092BD70;
+extern double mem_0092C180;
+
+namespace {
+
+// Calls the MSVCR80!_invalid_parameter_noinfo IAT slot when a bounds assert from the asm fails.
+inline void invalidParameterIf(bool bad) {
+    if (bad) {
+        reinterpret_cast<void (*)()>(static_cast<intptr_t>(mem_00925134))();
+    }
+}
+
+// Guest (32-bit) address to host pointer, as used by the other lifted leaves.
+inline void* guest_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+// Guest-style address of a host-side temporary (the asm passes the address of a stack slot).
+inline uint32_t guest_addr(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// fld dword [sample]; fsub qword [P+0x110]; fmul qword [P+0x120];
+// fadd qword [P+0x118]; fadd qword [mem_0092BD70]; fistp dword  (round-to-nearest).
+inline int32_t fistpSample(float v, const void* P) {
+    const double t = (static_cast<double>(v) - lift_field<double>(P, 0x110)) * lift_field<double>(P, 0x120)
+                   + lift_field<double>(P, 0x118);
+    return static_cast<int32_t>(std::nearbyint(t + mem_0092BD70));
+}
+
+}  // namespace
+
+// @name Unknown::drawPairedBands_00412720
+// @class Unknown
+// @summary Walks the self+0x54 float-pair vector; for each pair maps the samples through the scale/offset at P+0x110..0x120 (P = self+0x30), clamps the resulting integer range, then either fills bands via drawHorizontalGradientRect/FillSolidRect or appends rect-band records to the container at P+0x208.
+// @field Unknown +0x08 uint32_t field_0x08
+// @field Unknown +0x0C uint32_t field_0x0C
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x3C int32_t field_0x3C
+// @field Unknown +0x40 int32_t field_0x40
+// @field Unknown +0x44 int32_t field_0x44
+// @field Unknown +0x48 int32_t field_0x48
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x5C uint32_t field_0x5C
+// @field SceneContext +0x26C void* field_0x26C
+void __thiscall fn_00412720(void* self, void* arg1, uint32_t arg2, uint32_t arg3, void* arg4, int32_t arg5, uint8_t arg6) {
+    // arg1 = [E+4] (ecx for FillSolidRect, first stack arg for gradient), arg2 = [E+8] (scene),
+    // arg3 = [E+0xC], arg4 = [E+0x10] (object with int at +8), arg5 = [E+0x14], arg6 = [E+0x18] (byte flag).
+
+    uint8_t* const vec = static_cast<uint8_t*>(self) + 0x54;       // lea edi,[ebp+0x54]
+    const uint32_t P = lift_field<uint32_t>(self, 0x30);           // mov eax,[ebp+0x30]
+    const uint32_t container = P + 0x1B4 + 0x54;                   // [S+0x20]=P+0x1b4; esi=+0x54 later
+
+    // 0041275x: sub_0047CB30 with this = [arg2+0x26C], args (arg3, arg5, vec, arg6).
+    ext_0047CB30(guest_ptr(lift_field<uint32_t>(guest_ptr(arg2), 0x26C)), arg3,
+                 static_cast<uint32_t>(arg5), vec, arg6);
+
+    uint32_t it = lift_field<uint32_t>(vec, 4);                    // mov esi,[edi+4]
+    const uint32_t end = lift_field<uint32_t>(vec, 8);             // [S+0x28] = [edi+8]
+    invalidParameterIf(it > end);                                  // 00412766 bounds assert
+
+    while (it != end) {                                            // 0041279A cmp esi,[S+0x28]
+        invalidParameterIf(!(it < end));                           // 00412787 bounds assert
+        const uint8_t* const p = static_cast<const uint8_t*>(guest_ptr(P));
+        const float x = lift_field<float>(guest_ptr(it), 0);       // fld dword [esi]
+        const float y = lift_field<float>(guest_ptr(it), 4);       // fld dword [esi+4]
+
+        // 004127A6..004127BE: snapshot self+0x3C..0x48 into frame slots.
+        int32_t L5C = lift_field<int32_t>(self, 0x3C);
+        int32_t L60 = lift_field<int32_t>(self, 0x40);
+        int32_t L64 = lift_field<int32_t>(self, 0x44);
+        const int32_t L68 = lift_field<int32_t>(self, 0x48);
+
+        // 004127CD..0041280B: ix = round(f(x)); L5C = max(ix, P->[0xfc]).
+        const int32_t ix = fistpSample(x, p);
+        L5C = ix;
+        if (ix < lift_field<int32_t>(p, 0xFC)) {
+            L5C = lift_field<int32_t>(p, 0xFC);
+        }
+
+        // 00412816..00412871: iy = round(f(y)); the 0x24 store is dead, only iy is used.
+        const int32_t iy = fistpSample(y, p);
+
+        // 00412871..004128B0: clamp = (iy <= arg4->+8 && y > C) ? iy : arg4->+8.
+        const int32_t arg4Lim = lift_field<int32_t>(arg4, 8);
+        int32_t clamp = iy;
+        const bool keepIy = (iy <= arg4Lim) && (static_cast<double>(y) > mem_0092C180);
+        if (!keepIy) {
+            clamp = arg4Lim;
+        }
+        L64 = clamp;
+
+        // 004128B5: if (clamp > P->[0xfc]) { ... }  else skip to advance.
+        if (clamp > lift_field<int32_t>(p, 0xFC)) {
+            // 00412A8B (emit) is reached directly when clamp <= L5C or arg5 == 6.
+            if (clamp > L5C && arg5 != 6) {
+                if (arg6 == 0) {
+                    // 004129A4: pick band colours from arg5. Other arg5 values leave the asm slots unset.
+                    uint32_t C18 = 0;  // [S+0x18]
+                    uint32_t C1C = 0;  // [S+0x1c]
+                    if (arg5 == 0) {
+                        C1C = 0xB59F85u;
+                        C18 = 0xA38F78u;
+                    } else if (arg5 == 2) {
+                        C1C = 0xA6917Cu;
+                        C18 = 0x968370u;
+                    } else if (arg5 == 4) {
+                        C1C = 0x9C8776u;
+                        C18 = 0x8D7A6Au;
+                    }
+
+                    // 004129E7..00412A87: per-band FillSolidRect over vec[+8..+0xC] elements.
+                    const uint32_t first = lift_field<uint32_t>(self, 0x08);
+                    if (first != 0) {
+                        const int32_t cnt = static_cast<int32_t>(lift_field<uint32_t>(self, 0x0C) - first) >> 2;
+                        if (cnt != 0) {
+                            const uint32_t obj = lift_field<uint32_t>(guest_ptr(first), 0);
+                            const int32_t stride = lift_field<int32_t>(guest_ptr(obj), 0x28);
+                            int32_t r7c[4];                       // [S+0x7c..0x88] rect
+                            r7c[0] = L5C;
+                            r7c[1] = L60;
+                            r7c[2] = clamp;
+                            r7c[3] = L60;
+                            for (int32_t k = 0; k < cnt; ++k) {
+                                r7c[3] += stride;                 // add [S+0x88], esi
+                                const uint32_t color = (k & 1) ? C18 : C1C;
+                                ext_006A6172(arg1, r7c, color);
+                                r7c[1] += stride;                 // add [S+0x80], esi
+                            }
+                        }
+                    }
+                } else {
+                    // 004128E9: gradient path over the same element vector.
+                    const uint32_t first = lift_field<uint32_t>(self, 0x08);
+                    if (first != 0) {
+                        const int32_t cnt = static_cast<int32_t>(lift_field<uint32_t>(self, 0x0C) - first) >> 2;
+                        if (cnt != 0) {
+                            const uint32_t obj = lift_field<uint32_t>(guest_ptr(first), 0);
+                            const int32_t stride = lift_field<int32_t>(guest_ptr(obj), 0x28);
+                            int32_t r6c[4];                       // [S+0x6c..0x78] rect
+                            r6c[0] = L5C;
+                            r6c[1] = L60 + stride;
+                            r6c[2] = clamp;
+                            r6c[3] = L60 + stride;
+                            for (int32_t k = 1; k < cnt; ++k) {   // ebx starts at 1
+                                r6c[3] += stride;                 // add [S+0x78], esi
+                                uint32_t c0;
+                                uint32_t c1;
+                                if (k & 1) {                      // test bl,1 ; jne
+                                    c0 = 0x6D5C58u;
+                                    c1 = 0xA38F78u;
+                                } else {
+                                    c0 = 0x79665Cu;
+                                    c1 = 0xB59F85u;
+                                }
+                                ext_00419FC0(arg1, r6c, c0, c1);
+                                r6c[1] += stride;                 // add [S+0x70], esi
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 00412A8B: emit four 8-byte {x,y} records into the container at P+0x208.
+            uint32_t e1[2] = {static_cast<uint32_t>(L5C), static_cast<uint32_t>(L60)};
+            ext_00412690(guest_ptr(container), guest_addr(e1));
+            uint32_t e2[2] = {static_cast<uint32_t>(L5C), static_cast<uint32_t>(L68)};
+            ext_00412690(guest_ptr(container), guest_addr(e2));
+            uint32_t e3[2] = {static_cast<uint32_t>(clamp), static_cast<uint32_t>(L60)};
+            ext_00412690(guest_ptr(container), guest_addr(e3));
+            uint32_t e4[2] = {static_cast<uint32_t>(clamp), static_cast<uint32_t>(L68)};
+            ext_00412690(guest_ptr(container), guest_addr(e4));
+        }
+
+        // 00412AFA / 00412B08: advance to the next pair.
+        it += 8;
+    }
+}
+} // namespace lift_00412720
