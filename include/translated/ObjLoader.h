@@ -9,26 +9,34 @@
 namespace lifted_layout {
 struct ObjLoader_Fields {
     // +0x4   void*                    field_0x04  (evidence: 0x0074B9B0, 0x00750110, 0x00750570, 0x007509E0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x4  (evidence: 0x0074FA50) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    scene  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sceneManager  (evidence: 0x0074D850) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    targetScene  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint8_t[1]               field_0x08  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  field_0x8  (evidence: 0x0074FA50) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 hasTextureCoords  (evidence: 0x005505B0) // CONFLICT: multiple definitions at +0x8
     // +0x20  float**                  textureCoordPtrs  (evidence: 0x005505B0)
     // +0x60  uint8_t[1]               errorLog  (evidence: 0x0074B9B0)
+    // +0xAC  void*                    file_handle  (evidence: 0x0074FA50) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  FILE*                    stream  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    stream  (evidence: 0x00750EA0, 0x007516A0, 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0) // CONFLICT: multiple definitions at +0xAC
+    // +0xB0  uint8_t                  path_str  (evidence: 0x0074FA50)
     // +0xFC  uint8_t                  field_0xfc  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  int32_t                  materialCounter  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0xFC
     // +0xFC  int32_t                  nextMaterialId  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0xFC
-    // +0x100 void*                    field_0x100  (evidence: 0x0074B9B0)
+    // +0x100 int32_t                  entities_offset  (evidence: 0x0074FA50) // CONFLICT: multiple definitions at +0x100
+    // +0x100 void*                    field_0x100  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0x100
     // +0x104 uint8_t                  field_0x104  (evidence: 0x00750110, 0x00750570) // CONFLICT: multiple definitions at +0x104
     // +0x104 void*                    targetObj  (evidence: 0x00750EA0) // CONFLICT: multiple definitions at +0x104
     // +0x11D uint8_t                  hasMtllib  (evidence: 0x0074B9B0)
     // +0x11E uint8_t                  hasMaterialTexture  (evidence: 0x0074B9B0)
     // +0x11F uint8_t                  hasTexcoords  (evidence: 0x0074B9B0)
-    // +0x120 uint8_t[1]               groupMap  (evidence: 0x0074B9B0)
-    // +0x124 uint8_t                  deduplicateVertices  (evidence: 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0)
+    // +0x120 uint8_t[1]               groupMap  (evidence: 0x0074B9B0) // CONFLICT: multiple definitions at +0x120
+    // +0x120 uint32_t                 import_mode  (evidence: 0x0074FA50) // CONFLICT: multiple definitions at +0x120
+    // +0x124 uint8_t                  deduplicateVertices  (evidence: 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0) // CONFLICT: multiple definitions at +0x124
+    // +0x124 uint8_t                  field_0x124  (evidence: 0x0074FA50) // CONFLICT: multiple definitions at +0x124
+    // +0x125 uint8_t                  create_group_node  (evidence: 0x0074FA50)
     // +0x128 uint8_t                  field_0x128  (evidence: 0x00750570) // CONFLICT: multiple definitions at +0x128
     // +0x128 uint8_t                  layerColorMap  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0x128
     // +0x128 SortedArray              materialMap  (evidence: 0x007516A0, 0x00751CA0, 0x00752240, 0x00752BF0, 0x007531B0, 0x00753CA0, 0x00754200) // CONFLICT: multiple definitions at +0x128

@@ -7764,3 +7764,135 @@ extern uint8_t __thiscall fn_007486D0(void* self) {
     return 1;
 }
 } // namespace lift_007486D0
+
+// [0x0074FA50]
+namespace lift_0074FA50 {
+extern void* ext_006A5C62(uint32_t size);
+extern void ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern uint32_t __thiscall ext_007AC510(void* self);
+extern uint32_t __thiscall ext_007AA910(void* self, int32_t index);
+extern void* __fastcall ext_006BC370(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* ext_006FE4B0(void* out, const char* path, char keepExt);
+extern void* __thiscall ext_006BA220(void* self, const char* str);
+extern void* __thiscall ext_006D3560(void* self, void* arg1);
+extern uint8_t __thiscall ext_006C27E0(void* self, void* other);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t __thiscall ext_007515F0(void* self, int32_t* out_type, char* buf);
+extern uint8_t __thiscall ext_0074FDB0(void* self);
+extern uint8_t __thiscall ext_00750110(void* self, void* arg0);
+extern uint8_t __thiscall ext_00750570(void* self, void* arg0);
+extern uint32_t __stdcall ext_00750940(void* arg0, uint32_t arg1);
+
+extern uint32_t mem_00B61260;
+extern uint32_t mem_00925184;
+
+// @name ObjLoader::loadFile_0074FA50
+// @class ObjLoader
+// @summary Loads and parses a DXF/OBJ file into scene nodes based on import options.
+// @field ObjLoader +0x4 void* field_0x4
+// @field ObjLoader +0x8 uint8_t field_0x8
+// @field ObjLoader +0xac void* file_handle
+// @field ObjLoader +0xb0 uint8_t path_str
+// @field ObjLoader +0x100 int32_t entities_offset
+// @field ObjLoader +0x120 uint32_t import_mode
+// @field ObjLoader +0x124 uint8_t field_0x124
+// @field ObjLoader +0x125 uint8_t create_group_node
+uint8_t __thiscall fn_0074FA50(void* self, void* arg0, void* arg1) {
+    char* buf = static_cast<char*>(ext_006A5C62(0x4d8));
+    auto* vtbl = *reinterpret_cast<void***>(self);
+    auto init_fn = reinterpret_cast<uint8_t (__thiscall*)(void*)>(vtbl[3]);
+    if (!init_fn(self)) {
+        ext_006E7440(&lift_field<uint8_t>(self, 0x8), 3);
+        ext_006A5C5C(buf);
+        return 0;
+    }
+
+    if (arg1 == nullptr) {
+        ext_006E7440(&lift_field<uint8_t>(self, 0x8), 6);
+        return 0;
+    }
+
+    auto* arg1_vtbl = *reinterpret_cast<void***>(arg1);
+    auto check_fn = reinterpret_cast<uint8_t (__thiscall*)(void*, uint32_t)>(arg1_vtbl[5]);
+    if (!check_fn(arg1, mem_00B61260)) {
+        ext_006E7440(&lift_field<uint8_t>(self, 0x8), 6);
+        return 0;
+    }
+
+    lift_field<uint32_t>(self, 0x120) = ext_007AC510(arg1);
+    lift_field<uint8_t>(self, 0x124) = (ext_007AA910(arg1, 4) == 1) ? 1 : 0;
+    uint8_t create_group = (ext_007AA910(arg1, 1) == 1) ? 1 : 0;
+    lift_field<uint8_t>(self, 0x125) = create_group;
+
+    if (create_group != 0) {
+        void* node = ext_006BC370(arg0);
+        int32_t path = ext_006E7460(&lift_field<uint8_t>(self, 0xb0));
+        uint8_t str_obj[32] = {};
+        ext_006FE4B0(str_obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(path)), 0);
+        ext_006BA220(str_obj, reinterpret_cast<const char*>(0x00AAE7A4));
+        int32_t name_str = ext_006E7460(str_obj);
+        void* item = ext_006D3560(lift_field<void*>(self, 0x4), reinterpret_cast<void*>(static_cast<uintptr_t>(name_str)));
+        arg0 = item;
+        ext_006C27E0(node, item);
+        ext_006B9D70(str_obj);
+    } else {
+        arg0 = ext_006BC370(arg0);
+    }
+
+    int32_t token_type = 0;
+    while (true) {
+        if (!ext_007515F0(self, &token_type, buf)) {
+            ext_006A5C5C(buf);
+            return 0;
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE818)) == 0) {
+            ext_006A5C5C(buf);
+            return 1;
+        }
+        if (token_type != 0) {
+            continue;
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE810)) != 0) {
+            continue;
+        }
+        if (!ext_007515F0(self, &token_type, buf)) {
+            ext_006A5C5C(buf);
+            return 0;
+        }
+        if (token_type != 2) {
+            continue;
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE808)) == 0) {
+            ext_0074FDB0(self);
+            if (token_type != 2) {
+                continue;
+            }
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE800)) == 0) {
+            auto ftell_fn = reinterpret_cast<int32_t (__cdecl*)(void*)>(static_cast<uintptr_t>(mem_00925184));
+            lift_field<int32_t>(self, 0x100) = ftell_fn(lift_field<void*>(self, 0xac));
+            if (token_type != 2) {
+                continue;
+            }
+        }
+        if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE7F4)) == 0) {
+            break;
+        }
+    }
+
+    uint32_t mode = lift_field<uint32_t>(self, 0x120);
+    uint8_t res = 0;
+    if (mode == 1) {
+        res = ext_00750110(self, arg0);
+    } else if (mode == 0) {
+        res = ext_00750570(self, arg0);
+    } else if (mode == 2) {
+        res = static_cast<uint8_t>(ext_00750940(arg0, 0x00AAE7F4));
+    }
+
+    ext_006A5C5C(buf);
+    return res;
+}
+} // namespace lift_0074FA50
