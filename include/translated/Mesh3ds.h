@@ -8,38 +8,50 @@
 // Recovered field layout for Mesh3ds:
 namespace lifted_layout {
 struct Mesh3ds_Fields {
-    // +0x0   char[11]                 name  (evidence: 0x007A7530)
-    // +0xB   uint8_t                  flag_4010  (evidence: 0x007A7530)
-    // +0xC   uint8_t                  flag_4011  (evidence: 0x007A7530)
-    // +0xD   uint8_t                  flag_4013  (evidence: 0x007A7530)
-    // +0xE   uint8_t                  flag_4012  (evidence: 0x007A7530)
-    // +0xF   uint8_t                  flag_4014  (evidence: 0x007A7530)
-    // +0x10  uint8_t                  flag_4017  (evidence: 0x007A7530)
-    // +0x11  uint8_t                  flag_4016  (evidence: 0x007A7530)
-    // +0x12  uint16_t                 num_vertices  (evidence: 0x007A7530)
-    // +0x14  void*                    vertices  (evidence: 0x007A7530)
-    // +0x18  uint16_t                 num_vertex_flags  (evidence: 0x007A7530)
+    // +0x0   char                     name  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x0
+    // +0x0   char[11]                 name  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x0
+    // +0xB   uint8_t                  flag_4010  (evidence: 0x007A7530, 0x007A7C90)
+    // +0xC   uint8_t                  flag_4011  (evidence: 0x007A7530, 0x007A7C90)
+    // +0xD   uint8_t                  flag_4013  (evidence: 0x007A7530, 0x007A7C90)
+    // +0xE   uint8_t                  flag_4012  (evidence: 0x007A7530, 0x007A7C90)
+    // +0xF   uint8_t                  flag_4014  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x10  uint8_t                  flag_4017  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x11  uint8_t                  flag_4016  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x12  uint16_t                 num_vertices  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x14  void*                    vertices  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x18  uint16_t                 num_vertex_flags  (evidence: 0x007A7530, 0x007A7C90)
     // +0x1A  uint16_t                 pad_1a  (evidence: 0x007A7530)
-    // +0x1C  void*                    vertex_flags  (evidence: 0x007A7530)
-    // +0x20  uint16_t                 num_texcoords  (evidence: 0x007A7530)
-    // +0x24  void*                    texcoords  (evidence: 0x007A7530)
-    // +0x28  uint8_t                  has_tex_info  (evidence: 0x007A7530)
-    // +0x2C  uint16_t                 field_0x2c  (evidence: 0x007A7530)
+    // +0x1C  void*                    vertex_flags  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x20  uint16_t                 num_texcoords  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x20
+    // +0x20  uint16_t                 num_uvs  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x20
+    // +0x24  void*                    texcoords  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x24
+    // +0x24  void*                    uvs  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x24
+    // +0x28  uint8_t                  has_mesh_info  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x28
+    // +0x28  uint8_t                  has_tex_info  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x28
+    // +0x2C  uint16_t                 field_0x2c  (evidence: 0x007A7530, 0x007A7C90)
     // +0x30  uint32_t[6]              field_0x30  (evidence: 0x007A7530)
     // +0x48  uint32_t[12]             field_0x48  (evidence: 0x007A7530)
     // +0x78  uint32_t[3]              field_0x78  (evidence: 0x007A7530)
-    // +0x84  uint32_t[12]             local_matrix  (evidence: 0x007A7530)
-    // +0xB4  uint16_t                 num_faces  (evidence: 0x007A7530)
-    // +0xB8  void*                    faces  (evidence: 0x007A7530)
-    // +0xBC  void*                    smooth_groups  (evidence: 0x007A7530)
-    // +0xC0  uint8_t                  has_unk_4190  (evidence: 0x007A7530)
-    // +0xC1  char[6][17]              unk_4190_strings  (evidence: 0x007A7530)
-    // +0x127 uint8_t                  field_0x127  (evidence: 0x007A7530)
-    // +0x128 uint16_t                 num_materials  (evidence: 0x007A7530)
-    // +0x12C void*                    materials  (evidence: 0x007A7530)
-    // +0x130 uint8_t                  flag_4015  (evidence: 0x007A7530)
-    // +0x134 uint32_t                 field_0x134  (evidence: 0x007A7530)
-    // +0x138 char[16]                 field_0x138  (evidence: 0x007A7530)
-    // +0x148 void*                    field_0x148  (evidence: 0x007A7530)
+    // +0x84  uint32_t[12]             local_matrix  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x84
+    // +0x84  uint8_t                  local_matrix[48]  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x84
+    // +0xB4  uint16_t                 num_faces  (evidence: 0x007A7530, 0x007A7C90)
+    // +0xB8  void*                    faces  (evidence: 0x007A7530, 0x007A7C90)
+    // +0xBC  void*                    smooth_groups  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0xBC
+    // +0xBC  void*                    smoothing_groups  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0xBC
+    // +0xC0  uint8_t                  has_4190  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0xC0
+    // +0xC0  uint8_t                  has_unk_4190  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0xC0
+    // +0xC1  char                     field_0xc1[6][17]  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0xC1
+    // +0xC1  char[6][17]              unk_4190_strings  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0xC1
+    // +0x127 uint8_t                  field_0x127  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x128 uint16_t                 num_materials  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x12C void*                    materials  (evidence: 0x007A7530, 0x007A7C90)
+    // +0x130 uint8_t                  field_0x130  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x130
+    // +0x130 uint8_t                  flag_4015  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x130
+    // +0x134 uint32_t                 field_0x134  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x134
+    // +0x134 uint32_t                 proc_data_size  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x134
+    // +0x138 char[16]                 field_0x138  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x138
+    // +0x138 char                     proc_name  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x138
+    // +0x148 void*                    field_0x148  (evidence: 0x007A7530) // CONFLICT: multiple definitions at +0x148
+    // +0x148 void*                    proc_data  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x148
 };
 } // namespace lifted_layout

@@ -10518,3 +10518,435 @@ void fn_007A0D40(void* db, uint32_t index, void** outMeshBufferSet) {
     ext_007B3250(&nameList);
 }
 } // namespace lift_007A0D40
+
+// [0x007A7C90]
+namespace lift_007A7C90 {
+// @name Scene3ds::AddMesh
+// @class Scene3ds
+// @summary Serializes a Mesh3ds structure into 3DS chunks and inserts it into the scene's 3D3D chunk tree.
+// @field Scene3ds +0x00 void* root_chunk
+// @field Mesh3ds +0x00 char name
+// @field Mesh3ds +0x0b uint8_t flag_4010
+// @field Mesh3ds +0x0c uint8_t flag_4011
+// @field Mesh3ds +0x0d uint8_t flag_4013
+// @field Mesh3ds +0x0e uint8_t flag_4012
+// @field Mesh3ds +0x0f uint8_t flag_4014
+// @field Mesh3ds +0x10 uint8_t flag_4017
+// @field Mesh3ds +0x11 uint8_t flag_4016
+// @field Mesh3ds +0x12 uint16_t num_vertices
+// @field Mesh3ds +0x14 void* vertices
+// @field Mesh3ds +0x18 uint16_t num_vertex_flags
+// @field Mesh3ds +0x1c void* vertex_flags
+// @field Mesh3ds +0x20 uint16_t num_uvs
+// @field Mesh3ds +0x24 void* uvs
+// @field Mesh3ds +0x28 uint8_t has_mesh_info
+// @field Mesh3ds +0x2c uint16_t field_0x2c
+// @field Mesh3ds +0x84 uint8_t local_matrix[48]
+// @field Mesh3ds +0xb4 uint16_t num_faces
+// @field Mesh3ds +0xb8 void* faces
+// @field Mesh3ds +0xbc void* smoothing_groups
+// @field Mesh3ds +0xc0 uint8_t has_4190
+// @field Mesh3ds +0xc1 char field_0xc1[6][17]
+// @field Mesh3ds +0x127 uint8_t field_0x127
+// @field Mesh3ds +0x128 uint16_t num_materials
+// @field Mesh3ds +0x12c void* materials
+// @field Mesh3ds +0x130 uint8_t field_0x130
+// @field Mesh3ds +0x134 uint32_t proc_data_size
+// @field Mesh3ds +0x138 char proc_name
+// @field Mesh3ds +0x148 void* proc_data
+
+
+void ext_007AA510(uint32_t idx);
+void ext_007B2D80(void* node, uint32_t key, void** out);
+void ext_007B2C20(void** slot);
+void ext_007B2E50(void* list, void* node);
+void ext_007A94F0(void* self, const char* name, void** out);
+void ext_007B2F70(void* src, void** dst_slot);
+void ext_007B2D20(void* chunk);
+void ext_007B2CA0(void** slot, uint32_t value);
+void* ext_007B3380(void* chunk);
+char* ext_007B2480(const char* src);
+void ext_007A95C0(void* p);
+
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00997E70;
+extern void* (*mem_00925208)(size_t);
+
+static bool alloc_chunk_checked(void** slot, uint32_t chunk_id) {
+    *slot = nullptr;
+    ext_007B2C20(slot);
+    if (mem_00B61218) {
+        ext_007AA510(0x15);
+        if (!mem_00B61219) {
+            return false;
+        }
+    }
+    *reinterpret_cast<uint32_t*>(*slot) = chunk_id;
+    return true;
+}
+
+static bool alloc_chunk_with_data(void** slot, uint32_t chunk_id, void** out_data) {
+    if (!alloc_chunk_checked(slot, chunk_id)) {
+        return false;
+    }
+    *out_data = ext_007B3380(*slot);
+    if (mem_00B61218) {
+        ext_007AA510(0x15);
+        if (!mem_00B61219) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static bool add_flag_chunk(void* parent, uint32_t chunk_id) {
+    void* c = nullptr;
+    ext_007B2C20(&c);
+    if (mem_00B61218) {
+        ext_007AA510(0x15);
+        if (!mem_00B61219) {
+            return false;
+        }
+    }
+    *reinterpret_cast<uint32_t*>(c) = chunk_id;
+    ext_007B2E50(parent, c);
+    return true;
+}
+
+void fn_007A7C90(void* scene, void* mesh) {
+    void* saved_8000 = nullptr;
+
+    if (!scene || !mesh) {
+        ext_007AA510(2);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    if (*reinterpret_cast<void**>(scene) == nullptr) {
+        ext_007AA510(5);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    uint32_t root_id = **reinterpret_cast<uint32_t**>(scene);
+    if (root_id != 0x4D4D && root_id != 0xC23D) {
+        ext_007AA510(6);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    void* chunk_3d3d = nullptr;
+    ext_007B2D80(*reinterpret_cast<void**>(scene), 0x3D3D, &chunk_3d3d);
+    if (!chunk_3d3d) {
+        ext_007B2C20(&chunk_3d3d);
+        if (mem_00B61218) {
+            ext_007AA510(0x15);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        *reinterpret_cast<uint32_t*>(chunk_3d3d) = 0x3D3D;
+        ext_007B2E50(*reinterpret_cast<void**>(scene), chunk_3d3d);
+    }
+
+    void* obj_chunk = nullptr;
+    ext_007A94F0(scene, reinterpret_cast<const char*>(mesh), &obj_chunk);
+    if (mem_00B61218 && !mem_00B61219) {
+        return;
+    }
+
+    if (obj_chunk != nullptr) {
+        void* tmp_8000 = nullptr;
+        ext_007B2D80(obj_chunk, 0x8000, &tmp_8000);
+        if (tmp_8000 != nullptr) {
+            ext_007B2F70(tmp_8000, &saved_8000);
+            if (mem_00B61218) {
+                ext_007AA510(0x15);
+                if (!mem_00B61219) {
+                    return;
+                }
+            }
+        }
+        ext_007B2D20(obj_chunk);
+        *reinterpret_cast<uint32_t*>(obj_chunk) = 0x4000;
+    } else {
+        ext_007B2CA0(&obj_chunk, 0x4000);
+        if (mem_00B61218) {
+            ext_007AA510(0x15);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        ext_007B2E50(chunk_3d3d, obj_chunk);
+    }
+
+    void* obj_data = ext_007B3380(obj_chunk);
+    if (mem_00B61218) {
+        ext_007AA510(0x15);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+    *reinterpret_cast<char**>(obj_data) = ext_007B2480(reinterpret_cast<const char*>(mesh));
+    ext_007A95C0(scene);
+
+    void* mesh_chunk = nullptr;
+    ext_007B2C20(&mesh_chunk);
+    if (mem_00B61218) {
+        ext_007AA510(0x15);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+    *reinterpret_cast<uint32_t*>(mesh_chunk) = 0x4100;
+    ext_007B2E50(obj_chunk, mesh_chunk);
+
+    uint16_t num_verts = lift_field<uint16_t>(mesh, 0x12);
+    void* verts = lift_field<void*>(mesh, 0x14);
+    if (num_verts > 0 && verts != nullptr) {
+        void* c = nullptr;
+        void* d = nullptr;
+        if (!alloc_chunk_with_data(&c, 0x4110, &d)) {
+            return;
+        }
+        *reinterpret_cast<uint16_t*>(d) = num_verts;
+        uint32_t sz = static_cast<uint32_t>(num_verts) * 12;
+        void* buf = mem_00925208(sz);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(d) + 4) = buf;
+        if (!buf) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        std::memcpy(buf, verts, sz);
+        ext_007B2E50(mesh_chunk, c);
+    }
+
+    uint16_t num_uvs = lift_field<uint16_t>(mesh, 0x20);
+    if (num_uvs > 0) {
+        void* c = nullptr;
+        void* d = nullptr;
+        if (!alloc_chunk_with_data(&c, 0x4140, &d)) {
+            return;
+        }
+        *reinterpret_cast<uint16_t*>(d) = num_uvs;
+        uint32_t sz = static_cast<uint32_t>(num_uvs) * 8;
+        void* buf = mem_00925208(sz);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(d) + 4) = buf;
+        if (!buf) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        std::memcpy(buf, lift_field<void*>(mesh, 0x24), sz);
+        ext_007B2E50(mesh_chunk, c);
+    }
+
+    if (lift_field<uint8_t>(mesh, 0x28) != 0) {
+        void* c = nullptr;
+        void* d = nullptr;
+        if (!alloc_chunk_with_data(&c, 0x4170, &d)) {
+            return;
+        }
+        uint8_t* dst = reinterpret_cast<uint8_t*>(d);
+        *reinterpret_cast<uint16_t*>(dst + 0x00) = lift_field<uint16_t>(mesh, 0x2c);
+        *reinterpret_cast<uint32_t*>(dst + 0x04) = lift_field<uint32_t>(mesh, 0x30);
+        *reinterpret_cast<uint32_t*>(dst + 0x08) = lift_field<uint32_t>(mesh, 0x34);
+        *reinterpret_cast<uint32_t*>(dst + 0x0c) = lift_field<uint32_t>(mesh, 0x38);
+        *reinterpret_cast<uint32_t*>(dst + 0x10) = lift_field<uint32_t>(mesh, 0x3c);
+        *reinterpret_cast<uint32_t*>(dst + 0x14) = lift_field<uint32_t>(mesh, 0x40);
+        *reinterpret_cast<uint32_t*>(dst + 0x18) = lift_field<uint32_t>(mesh, 0x44);
+        std::memcpy(dst + 0x1c, reinterpret_cast<uint8_t*>(mesh) + 0x48, 0x30);
+        *reinterpret_cast<uint32_t*>(dst + 0x4c) = lift_field<uint32_t>(mesh, 0x78);
+        *reinterpret_cast<uint32_t*>(dst + 0x50) = lift_field<uint32_t>(mesh, 0x7c);
+        *reinterpret_cast<uint32_t*>(dst + 0x54) = lift_field<uint32_t>(mesh, 0x80);
+        ext_007B2E50(mesh_chunk, c);
+    }
+
+    uint16_t num_vflags = lift_field<uint16_t>(mesh, 0x18);
+    void* vflags = lift_field<void*>(mesh, 0x1c);
+    if (num_vflags > 0 && vflags != nullptr) {
+        void* c = nullptr;
+        void* d = nullptr;
+        if (!alloc_chunk_with_data(&c, 0x4111, &d)) {
+            return;
+        }
+        *reinterpret_cast<uint16_t*>(d) = num_vflags;
+        uint32_t sz = static_cast<uint32_t>(num_vflags) * 2;
+        void* buf = mem_00925208(sz);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(d) + 4) = buf;
+        if (!buf) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        std::memcpy(buf, vflags, sz);
+        ext_007B2E50(mesh_chunk, c);
+    }
+
+    {
+        void* c = nullptr;
+        void* d = nullptr;
+        if (!alloc_chunk_with_data(&c, 0x4160, &d)) {
+            return;
+        }
+        std::memcpy(d, reinterpret_cast<uint8_t*>(mesh) + 0x84, 0x30);
+        ext_007B2E50(mesh_chunk, c);
+    }
+
+    {
+        void* c = nullptr;
+        if (!alloc_chunk_checked(&c, 0x4165)) {
+            return;
+        }
+        ext_007B3380(c);
+        if (mem_00B61218) {
+            ext_007AA510(0x15);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        void* c_data = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c) + 0x0c);
+        *reinterpret_cast<uint8_t*>(c_data) = lift_field<uint8_t>(mesh, 0x127);
+        ext_007B2E50(mesh_chunk, c);
+    }
+
+    uint16_t num_faces = lift_field<uint16_t>(mesh, 0xb4);
+    if (num_faces > 0) {
+        void* face_chunk = nullptr;
+        void* face_data = nullptr;
+        if (!alloc_chunk_with_data(&face_chunk, 0x4120, &face_data)) {
+            return;
+        }
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(face_chunk) + 0x0c) = face_data;
+        *reinterpret_cast<uint16_t*>(face_data) = num_faces;
+        uint32_t sz = static_cast<uint32_t>(num_faces) * 8;
+        void* buf = mem_00925208(sz);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(face_data) + 4) = buf;
+        if (!buf) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        std::memcpy(buf, lift_field<void*>(mesh, 0xb8), sz);
+        ext_007B2E50(mesh_chunk, face_chunk);
+
+        uint16_t num_mats = lift_field<uint16_t>(mesh, 0x128);
+        for (uint16_t i = 0; i < num_mats; ++i) {
+            void* mat_chunk = nullptr;
+            void* mat_data = nullptr;
+            if (!alloc_chunk_with_data(&mat_chunk, 0x4130, &mat_data)) {
+                return;
+            }
+            uint8_t* mats = lift_field<uint8_t*>(mesh, 0x12c);
+            uint8_t* entry = mats + static_cast<uint32_t>(i) * 0x18;
+            *reinterpret_cast<char**>(mat_data) = ext_007B2480(reinterpret_cast<const char*>(entry));
+            uint16_t n_mat_faces = *reinterpret_cast<uint16_t*>(entry + 0x12);
+            *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(mat_data) + 4) = n_mat_faces;
+            if (n_mat_faces > 0) {
+                uint32_t msz = static_cast<uint32_t>(n_mat_faces) * 2;
+                void* mbuf = mem_00925208(msz);
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mat_data) + 8) = mbuf;
+                if (!mbuf) {
+                    ext_007AA510(1);
+                    if (!mem_00B61219) {
+                        return;
+                    }
+                }
+                std::memcpy(mbuf, *reinterpret_cast<void**>(entry + 0x14), msz);
+            } else {
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(mat_data) + 8) = nullptr;
+            }
+            ext_007B2E50(face_chunk, mat_chunk);
+        }
+
+        void* smooth = lift_field<void*>(mesh, 0xbc);
+        if (smooth != nullptr) {
+            void* sm_chunk = nullptr;
+            void* sm_data = nullptr;
+            if (!alloc_chunk_with_data(&sm_chunk, 0x4150, &sm_data)) {
+                return;
+            }
+            uint16_t nf = lift_field<uint16_t>(mesh, 0xb4);
+            *reinterpret_cast<uint16_t*>(sm_data) = nf;
+            uint32_t ssz = static_cast<uint32_t>(nf) * 4;
+            void* sbuf = mem_00925208(ssz);
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sm_data) + 4) = sbuf;
+            if (!sbuf) {
+                ext_007AA510(1);
+                if (!mem_00B61219) {
+                    return;
+                }
+            }
+            std::memcpy(sbuf, smooth, ssz);
+            ext_007B2E50(face_chunk, sm_chunk);
+        }
+
+        if (lift_field<uint8_t>(mesh, 0xc0) != 0) {
+            void* c = nullptr;
+            void* d = nullptr;
+            if (!alloc_chunk_with_data(&c, 0x4190, &d)) {
+                return;
+            }
+            uint8_t* src = reinterpret_cast<uint8_t*>(mesh) + 0xc1;
+            char** dst = reinterpret_cast<char**>(d);
+            for (int j = 0; j < 6; ++j) {
+                dst[j] = ext_007B2480(reinterpret_cast<const char*>(src + j * 0x11));
+            }
+            ext_007B2E50(face_chunk, c);
+        }
+    }
+
+    void* proc_data = lift_field<void*>(mesh, 0x148);
+    if (proc_data != nullptr) {
+        void* c1 = nullptr;
+        void* d1 = nullptr;
+        if (!alloc_chunk_with_data(&c1, 0x4181, &d1)) {
+            return;
+        }
+        void* c2 = nullptr;
+        void* d2 = nullptr;
+        if (!alloc_chunk_with_data(&c2, 0x4182, &d2)) {
+            return;
+        }
+        *reinterpret_cast<char**>(d1) = ext_007B2480(reinterpret_cast<const char*>(mesh) + 0x138);
+        uint32_t psz = lift_field<uint32_t>(mesh, 0x134);
+        *reinterpret_cast<uint32_t*>(d2) = psz;
+        void* pbuf = mem_00925208(psz);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(d2) + 4) = pbuf;
+        if (!pbuf) {
+            ext_007AA510(1);
+            if (!mem_00B61219) {
+                return;
+            }
+        }
+        std::memcpy(pbuf, proc_data, psz);
+        ext_007B2E50(mesh_chunk, c1);
+        ext_007B2E50(c1, c2);
+    }
+
+    if (lift_field<uint8_t>(mesh, 0x0b) && !add_flag_chunk(obj_chunk, 0x4010)) return;
+    if (lift_field<uint8_t>(mesh, 0x0c) && !add_flag_chunk(obj_chunk, 0x4011)) return;
+    if (lift_field<uint8_t>(mesh, 0x0d) && !add_flag_chunk(obj_chunk, 0x4013)) return;
+    if (lift_field<uint8_t>(mesh, 0x0e) && !add_flag_chunk(obj_chunk, 0x4012)) return;
+    if (lift_field<uint8_t>(mesh, 0x0f) && !add_flag_chunk(obj_chunk, 0x4014)) return;
+    if (lift_field<uint8_t>(mesh, 0x10) && !add_flag_chunk(obj_chunk, 0x4017)) return;
+    if (lift_field<uint8_t>(mesh, 0x11) && !add_flag_chunk(obj_chunk, 0x4016)) return;
+    if (lift_field<uint8_t>(mesh, 0x130) == mem_00997E70 &&
+        lift_field<void*>(mesh, 0x148) != nullptr) {
+        if (!add_flag_chunk(obj_chunk, 0x4015)) return;
+    }
+
+    if (saved_8000 != nullptr) {
+        ext_007B2E50(mesh_chunk, saved_8000);
+    }
+}
+} // namespace lift_007A7C90
