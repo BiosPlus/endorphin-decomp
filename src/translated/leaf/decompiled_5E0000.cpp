@@ -5445,3 +5445,28 @@ void* fn_005E46B0() {
     return reinterpret_cast<void*>(&mem_00B45EF0);
 }
 } // namespace lift_005E46B0
+
+// [0x005E0BB0]
+namespace lift_005E0BB0 {
+// @name Vec3::isNormalized
+// @class Vec3
+// @summary Checks whether a 3D vector has unit length within the given tolerance.
+// @field Vec3 +0x00 float x
+// @field Vec3 +0x04 float y
+// @field Vec3 +0x08 float z
+
+extern uint32_t __thiscall fn_005E0BB0(void* self, float tol) {
+    float x = lift_field<float>(self, 0x00);
+    float y = lift_field<float>(self, 0x04);
+    float z = lift_field<float>(self, 0x08);
+
+    float len = std::sqrt(x * x + y * y + z * z);
+    if (len < 1.0f - tol) {
+        return 0;
+    }
+    if (len > 1.0f + tol) {
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_005E0BB0
