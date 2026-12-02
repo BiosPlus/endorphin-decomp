@@ -12006,3 +12006,362 @@ void fn_0057D840(void* self, const std::string* filename) {
     ofs.close();
 }
 } // namespace lift_0057D840
+
+// [0x00570BB0]
+namespace lift_00570BB0 {
+// @name AcclaimImporter::readSegment_00570BB0
+// @class AcclaimImporter
+// @summary Parses a segment/bone block from an Acclaim (ASF) stream, creating transform and marker nodes, reading limits/axis/DOF/children, and attaching them to the hierarchy.
+// @field AcclaimImporter +0x5c uint8_t angleScaler
+// @field AcclaimImporter +0x78 float scaleFactor
+// @field AcclaimImporter +0x414 void* skeletonOwner
+// @field AcclaimImporter +0x420 uint32_t frameIndex
+// @field AcclaimImporter +0x46c MsvcString currentToken
+
+struct MsvcString {
+    uint32_t words[7];
+};
+
+struct Vec8 {
+    uint32_t proxy;
+    void* begin;
+    void* end;
+    void* cap;
+};
+
+struct DofLimitEntry {
+    int32_t index;
+    float value;
+};
+
+bool __thiscall ext_00570700(void* self, void* marker, void* stream);
+void* __cdecl ext_006A5C62(size_t size);
+void __cdecl ext_006A5C5C(void* ptr);
+void* __thiscall ext_005C0E70(void* self);
+void __thiscall ext_005A3540(void* self, void* arg);
+void* __thiscall ext_005CF150(void* self);
+void __thiscall ext_005B6750(void* self, void* arg);
+void __stdcall ext_006A6C99(void* arr, size_t elemSize, size_t count, void* ctor, void* dtor);
+void __stdcall ext_006A6D5C(void* arr, size_t elemSize, size_t count, void* dtor);
+void* __thiscall ext_005A0FF0(void* self, const void* arg0);
+void* __thiscall ext_00570A90(void* self, void* dst);
+void __thiscall ext_005B5A70(void* self, const void* name);
+float* __thiscall ext_00554EB0(void* self, float* out, float x, float y, float z);
+void __thiscall ext_0067DED0(void* self, float angle);
+void __thiscall ext_0067DE70(void* self, float angle);
+void __thiscall ext_00570850(void* self, void* out_matrix, float x, float y, float z);
+uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index);
+void __thiscall ext_00570410(void* self, void* out, void* in);
+bool __thiscall ext_005703C0(void* self, void* stream);
+void* __thiscall ext_00570930(void* self, uint32_t kind, void* entries);
+uint32_t __thiscall ext_0048EF80(void* self, uint32_t ret_iter, uint32_t first_proxy, uint32_t first_ptr, uint32_t last_proxy, uint32_t last_ptr);
+void __thiscall ext_00412690(void* self, uint32_t arg1);
+void __thiscall ext_00570570(void* self, void* target, float x, float y, float z);
+void* __cdecl ext_00435D00(void* os, const char* str);
+void __thiscall ext_00570460(void* self, void* mat, void* istream);
+bool __stdcall ext_00570380(void* stream);
+void* __thiscall ext_00505F00(void* self, const void* src);
+void __thiscall ext_005BE460(void* self, void* owner, void* arg);
+void __thiscall ext_005EE9A0(void* self, void* child);
+void* __thiscall ext_005A35D0(void* self, void* child);
+
+extern void(__thiscall* mem_00924FE4)(void* str, const char* s);
+extern void(__thiscall* mem_00924FF4)(void* str);
+extern void* (__cdecl* mem_009250EC)(void* stream, void* str);
+extern void* (__cdecl* mem_00924ECC)(void* dst, const void* lhs, const char* rhs);
+extern void(__thiscall* mem_00924FE0)(void* dst, const void* src);
+extern void(__thiscall* mem_00924FE8)(void* str);
+extern void* (__thiscall* mem_009250DC)(void* ios);
+extern bool(__cdecl* mem_00924FC8)(const void* lhs, const char* rhs);
+extern bool(__cdecl* mem_00924FC0)(const void* lhs, const char* rhs);
+extern bool(__cdecl* mem_00924FC4)(const void* lhs, const void* rhs);
+extern void* (__thiscall* mem_009250F0)(void* stream, float* out);
+extern void(__thiscall* mem_00924FD8)(void* dst, const void* src);
+extern uint32_t(__thiscall* mem_00924FB4)(const void* str, const void* sub, uint32_t pos);
+extern uint32_t* mem_00924EC4;
+extern const char* (__thiscall* mem_00924FF0)(const void* str);
+extern double(__cdecl* mem_00925224)(const char* s, char** endptr);
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void(__thiscall* mem_00924E98)(void* os, void* manip);
+extern void(__thiscall* mem_00924FDC)(void* dst, const void* src);
+
+extern const char* mem_00A9F608;
+extern const char* mem_00A9F5B8;
+extern const char* mem_00A9F420;
+extern const char* mem_00A9F428;
+extern float mem_00957754;
+extern float mem_00957768;
+extern const char* mem_00A9F760;
+extern const char* mem_00A9F8C4;
+extern const char* mem_00A9F988;
+extern const char* mem_00A9F934;
+extern const char* mem_00A9F938;
+extern const char* mem_00A9F93C;
+extern const char* mem_00A9FA64;
+extern const char* mem_00A9FA68;
+extern const char* mem_00A9FA78;
+extern const char* mem_00A9F5CC;
+extern void(__cdecl* mem_00925134)();
+extern const char* mem_00A9F944;
+
+static void* istream_ios(void* istream) {
+    uint8_t** vptr = *reinterpret_cast<uint8_t***>(istream);
+    int32_t offset = *reinterpret_cast<int32_t*>(vptr[0] + 4);
+    return reinterpret_cast<uint8_t*>(istream) + offset;
+}
+
+static void* get_sub4_mat(void* node, uint32_t frameIdx) {
+    uint8_t* sub4 = reinterpret_cast<uint8_t*>(node) + 4;
+    void** vt = *reinterpret_cast<void***>(sub4);
+    auto fn = reinterpret_cast<void* (__thiscall*)(void*, uint32_t)>(vt[3]);
+    return fn(sub4, frameIdx);
+}
+
+static void call_sub4_slot1(void* node, int32_t arg) {
+    uint8_t* sub4 = reinterpret_cast<uint8_t*>(node) + 4;
+    void** vt = *reinterpret_cast<void***>(sub4);
+    auto fn = reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vt[1]);
+    fn(sub4, arg);
+}
+
+extern bool __thiscall fn_00570BB0(void* self, void* stream) {
+    MsvcString markerStr;
+    mem_00924FE4(&markerStr, reinterpret_cast<const char*>(0x9594a0));
+    bool ok = ext_00570700(self, &markerStr, stream);
+    mem_00924FF4(&markerStr);
+    if (!ok) {
+        return false;
+    }
+
+    void* raw1c = ext_006A5C62(0x220);
+    void* node1c = raw1c ? ext_005C0E70(raw1c) : nullptr;
+
+    MsvcString* token = reinterpret_cast<MsvcString*>(reinterpret_cast<uint8_t*>(self) + 0x46c);
+    mem_009250EC(stream, token);
+
+    MsvcString tempStr;
+    mem_00924ECC(&tempStr, token, reinterpret_cast<const char*>(0x95771c));
+    void** vt1c = *reinterpret_cast<void***>(node1c);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vt1c[0x5c / 4])(node1c, &tempStr);
+    mem_00924FF4(&tempStr);
+
+    void* skelOwner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x414);
+    ext_005A3540(skelOwner, node1c);
+
+    void* raw10 = ext_006A5C62(0xb4);
+    void* node10 = raw10 ? ext_005CF150(raw10) : nullptr;
+    ext_005B6750(node1c, node10);
+    call_sub4_slot1(node1c, 2);
+
+    MsvcString strE8;
+    mem_00924FE0(&strE8, token);
+
+    void* node20 = nullptr;
+    void* parentNode = nullptr;
+    uint32_t dofCount = 0;
+
+    MsvcString strC4;
+    mem_00924FE8(&strC4);
+
+    Vec8 vec2c{ 0, nullptr, nullptr, nullptr };
+    uint8_t arr110[12 * 0x18];
+    ext_006A6C99(arr110, 0x18, 0xc, reinterpret_cast<void*>(0x566ff0), reinterpret_cast<void*>(0x5b1130));
+
+    mem_009250EC(stream, token);
+    if (mem_009250DC(istream_ios(stream)) != nullptr) {
+        while (mem_00924FC8(token, mem_00A9F608) &&
+               mem_00924FC8(token, reinterpret_cast<const char*>(0x9594a0))) {
+            uint32_t frameIdx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x420);
+
+            if (mem_00924FC0(token, reinterpret_cast<const char*>(0x945380))) {
+                mem_009250EC(stream, token);
+                void* owner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x414);
+                uint8_t* sub160 = reinterpret_cast<uint8_t*>(owner) + 0x160;
+                void** vt160 = *reinterpret_cast<void***>(sub160);
+                void* namePtr = reinterpret_cast<void* (__thiscall*)(void*)>(vt160[0x24 / 4])(sub160);
+                if (mem_00924FC4(namePtr, token)) {
+                    parentNode = sub160;
+                } else {
+                    parentNode = ext_005A0FF0(owner, token);
+                }
+            } else if (mem_00924FC0(token, mem_00A9F5B8)) {
+                float f = 0.0f;
+                mem_009250F0(stream, &f);
+                float scale = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x78);
+                *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(node10) + 0x70) = f / scale;
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x959600))) {
+                mem_009250EC(stream, token);
+                MsvcString kindStr;
+                void* ret = ext_00570A90(self, &kindStr);
+                ext_005B5A70(reinterpret_cast<uint8_t*>(node10) + 0x24, ret);
+                mem_00924FF4(&kindStr);
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x9595f8))) {
+                void* mat = get_sub4_mat(node1c, frameIdx);
+                float x = 0.0f, y = 0.0f, z = 0.0f;
+                mem_009250F0(stream, &x);
+                mem_009250F0(stream, &y);
+                mem_009250F0(stream, &z);
+                float vecOut[3];
+                float* scaled = ext_00554EB0(reinterpret_cast<uint8_t*>(self) + 0x5c, vecOut, x, y, z);
+                *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(mat) + 0x30) = scaled[0];
+                *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(mat) + 0x34) = scaled[1];
+                *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(mat) + 0x38) = scaled[2];
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x958fb8))) {
+                mem_009250EC(stream, token);
+                void* mat = get_sub4_mat(node1c, frameIdx);
+                if (mem_00924FC0(token, mem_00A9F420)) {
+                    ext_0067DED0(mat, mem_00957754);
+                } else if (mem_00924FC0(token, mem_00A9F428)) {
+                    ext_0067DE70(mat, mem_00957768);
+                }
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x9595ec))) {
+                if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node10) + 0x2c) == 5) {
+                    void* mat = get_sub4_mat(node1c, frameIdx);
+                    float x = 0.0f, y = 0.0f, z = 0.0f;
+                    mem_009250F0(stream, &x);
+                    mem_009250F0(stream, &y);
+                    mem_009250F0(stream, &z);
+                    ext_00570850(self, mat, x, y, z);
+                }
+            } else if (mem_00924FC0(token, mem_00A9F760)) {
+                uint32_t* p = ext_005B11D0(reinterpret_cast<uintptr_t>(node10) + 0x24, 1);
+                mem_009250F0(stream, reinterpret_cast<float*>(p));
+            } else if (mem_00924FC0(token, mem_00A9F8C4)) {
+                uint32_t* p = ext_005B11D0(reinterpret_cast<uintptr_t>(node10) + 0x24, 0);
+                mem_009250F0(stream, reinterpret_cast<float*>(p));
+            } else if (mem_00924FC0(token, mem_00A9F988)) {
+                mem_009250F0(stream, reinterpret_cast<float*>(ext_005B11D0(reinterpret_cast<uintptr_t>(node10) + 0x24, 0)));
+                mem_009250F0(stream, reinterpret_cast<float*>(ext_005B11D0(reinterpret_cast<uintptr_t>(node10) + 0x24, 1)));
+                mem_009250F0(stream, reinterpret_cast<float*>(ext_005B11D0(reinterpret_cast<uintptr_t>(node10) + 0x24, 2)));
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x959038))) {
+                mem_009250EC(stream, token);
+                while (mem_009250DC(istream_ios(stream)) != nullptr) {
+                    const char* keys[6] = {
+                        mem_00A9F934, mem_00A9F938, mem_00A9F93C,
+                        mem_00A9FA64, mem_00A9FA68, mem_00A9FA78
+                    };
+                    size_t offsets[6] = { 0x00, 0x30, 0x60, 0x90, 0xc0, 0xf0 };
+                    bool matched = false;
+                    for (int i = 0; i < 6; ++i) {
+                        if (mem_00924FC0(token, keys[i])) {
+                            ext_00570410(self, arr110 + offsets[i], stream);
+                            matched = true;
+                            break;
+                        }
+                    }
+                    if (!matched) {
+                        break;
+                    }
+                    mem_009250EC(stream, token);
+                }
+            }
+
+            if (mem_00924FC0(token, mem_00A9F5CC)) {
+                dofCount = 0;
+                while (ext_005703C0(self, stream)) {
+                    dofCount++;
+                    mem_00924FD8(&strC4, token);
+                }
+                node20 = ext_00570930(self, dofCount, arr110);
+                *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(node20) + 0x178) = 0;
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x958fc0))) {
+                if (vec2c.begin > vec2c.end) {
+                    mem_00925134();
+                }
+                uint32_t retIter = 0;
+                ext_0048EF80(&vec2c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&retIter)),
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec2c)),
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2c.begin)),
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec2c)),
+                             static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec2c.end)));
+                while (ext_005703C0(self, stream)) {
+                    if (dofCount == 0 || mem_00924FB4(&strC4, token, 0) != *mem_00924EC4) {
+                        const char* keys[6] = {
+                            mem_00A9F934, mem_00A9F938, mem_00A9F93C,
+                            mem_00A9FA64, mem_00A9FA68, mem_00A9FA78
+                        };
+                        for (int32_t i = 0; i < 6; ++i) {
+                            if (mem_00924FC0(token, keys[i])) {
+                                DofLimitEntry entry{ i, 0.0f };
+                                ext_00412690(&vec2c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&entry)));
+                                break;
+                            }
+                        }
+                    }
+                }
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x9595e4)) ||
+                       mem_00924FC0(token, reinterpret_cast<const char*>(0x9595d8)) ||
+                       mem_00924FC0(token, reinterpret_cast<const char*>(0x9595d0))) {
+                // Ignored tokens
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x9595c4))) {
+                float vals[3] = { 0.0f, 0.0f, 0.0f };
+                int count = 0;
+                while (ext_005703C0(self, stream)) {
+                    char* endptr = nullptr;
+                    vals[count] = static_cast<float>(mem_00925224(mem_00924FF0(token), &endptr));
+                    count++;
+                }
+                if (count == 3) {
+                    void* mat = get_sub4_mat(node20, frameIdx);
+                    ext_00570570(self, mat, vals[0], vals[1], vals[2]);
+                }
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x9595bc))) {
+                void* mat = get_sub4_mat(node20, frameIdx);
+                float x = 0.0f, y = 0.0f, z = 0.0f;
+                mem_009250F0(stream, &x);
+                mem_009250F0(stream, &y);
+                mem_009250F0(stream, &z);
+                ext_00570850(self, mat, x, y, z);
+            } else if (mem_00924FC0(token, mem_00A9F944)) {
+                void* os = ext_00435D00(mem_00924FA0, reinterpret_cast<const char*>(0x959580));
+                mem_00924E98(os, mem_00924E90);
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x959574))) {
+                void* mat = get_sub4_mat(node20, frameIdx);
+                ext_00570460(self, mat, stream);
+            } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x92f148))) {
+                ext_00570380(stream);
+            }
+
+            mem_009250EC(stream, token);
+            if (mem_009250DC(istream_ios(stream)) == nullptr) {
+                break;
+            }
+        }
+    }
+
+    if (node20 == nullptr) {
+        void* owner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x414);
+        node20 = reinterpret_cast<uint8_t*>(owner) + 0x160;
+    }
+
+    void* name1c = reinterpret_cast<void* (__thiscall*)(void*)>(vt1c[0x24 / 4])(node1c);
+    mem_00924FDC(reinterpret_cast<uint8_t*>(node20) + 0x1b4, name1c);
+
+    void** vt20 = *reinterpret_cast<void***>(node20);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(vt20[0x5c / 4])(node20, &strE8);
+
+    ext_00505F00(reinterpret_cast<uint8_t*>(node20) + 0x168, &vec2c);
+
+    void* child158 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node1c) + 0x158);
+    ext_005BE460(node1c, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x414),
+                 reinterpret_cast<uint8_t*>(child158) + 0x24);
+
+    call_sub4_slot1(node1c, 2);
+    call_sub4_slot1(node20, 2);
+
+    if (parentNode != nullptr) {
+        ext_005EE9A0(parentNode, node20);
+        ext_005A35D0(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x414), node20);
+    }
+
+    ext_006A6D5C(arr110, 0x18, 0xc, reinterpret_cast<void*>(0x5b1130));
+    if (vec2c.begin != nullptr) {
+        ext_006A5C5C(vec2c.begin);
+    }
+    mem_00924FF4(&strC4);
+    mem_00924FF4(&strE8);
+
+    return true;
+}
+} // namespace lift_00570BB0
