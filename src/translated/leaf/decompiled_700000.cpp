@@ -11507,3 +11507,108 @@ void __stdcall fn_00702F90(void* arg0) {
     addFn(target, single);
 }
 } // namespace lift_00702F90
+
+// [0x0070B0F0]
+namespace lift_0070B0F0 {
+// @name Unknown::buildPropertyNodes_0070B0F0
+// @class Unknown
+// @summary Builds and attaches 3D vector and scalar property nodes (with optional child bindings) to the target object.
+// @field Unknown +0xF0 void* field_0xF0
+
+
+    const char* __fastcall ext_006C9330(void* obj);
+    uint32_t __fastcall ext_00708000(void* self, void* /*edx*/, const char* name);
+    void* __fastcall ext_0071E680(void* self);
+    void __fastcall ext_00710F80(void* target, void* /*edx*/, uint32_t mask, uint8_t flag);
+    void __fastcall ext_00711CF0(void* self, void* /*edx*/, uint32_t mask, uint8_t flag);
+    void* __cdecl ext_006DDC90(const char* name, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+    void* __cdecl ext_006CA0E0();
+    uint32_t __fastcall ext_006DEED0(void* self, void* /*edx*/, void* newValue, uint8_t releaseOld);
+    uint32_t __fastcall ext_006CD330(void* self, void* /*edx*/, float value);
+    void __fastcall ext_006CA2D0(void* self, void* /*edx*/, const float* src);
+    void __fastcall ext_006DD1D0(void* self, void* /*edx*/, void* a1, uint32_t a2, void* a3);
+    void* __fastcall ext_006C9360(void* self);
+
+    extern int (__cdecl *mem_009251D0)(const char* s1, const char* s2);
+    extern uint32_t mem_00AAC0E0;
+    extern uint32_t mem_00AAC084;
+
+namespace {
+
+void configureChild(void* child, void* outValues) {
+    if (!child) return;
+    auto** vtbl = *reinterpret_cast<void***>(child);
+    using GetValFn = void (__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+    reinterpret_cast<GetValFn>(vtbl[0x88 / 4])(child, outValues, 0, 0, 0);
+    ext_00710F80(ext_0071E680(child), nullptr, 2, 1);
+    ext_00711CF0(child, nullptr, 8, 1);
+}
+
+void attachToContainer(void* container, void* node) {
+    auto** vtbl = *reinterpret_cast<void***>(container);
+    using AddChildFn = void (__thiscall*)(void*, void*);
+    reinterpret_cast<AddChildFn>(vtbl[0x8 / 4])(container, node);
+}
+
+void addVec3Property(void* self, void* arg1, bool bindToSelf, const char* name, double initVal) {
+    double vals[3] = { initVal, initVal, initVal };
+    void* child = reinterpret_cast<void*>(ext_00708000(lift_field<void*>(self, 0xF0), nullptr, name));
+    configureChild(child, vals);
+
+    void* parentNode = ext_006DDC90(name, mem_00AAC0E0, 1, 0);
+
+    static constexpr uintptr_t kAxisNameAddrs[3] = { 0x00AA8CA8, 0x00AA8CA4, 0x00AA8CA0 };
+    static constexpr float kAxisColors[3][3] = {
+        { 1.0f, 0.0f, 0.0f },
+        { 0.0f, 1.0f, 0.0f },
+        { 0.0f, 0.0f, 1.0f },
+    };
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        void* axisNode = ext_006DDC90(reinterpret_cast<const char*>(kAxisNameAddrs[i]), 0, 0, 0);
+        void* val = ext_006CA0E0();
+        ext_006DEED0(axisNode, nullptr, val, 0);
+        ext_006CD330(val, nullptr, static_cast<float>(vals[i]));
+        ext_006CA2D0(val, nullptr, kAxisColors[i]);
+        if (bindToSelf) {
+            ext_006DD1D0(self, nullptr, child, i, val);
+        }
+        attachToContainer(parentNode, axisNode);
+    }
+
+    attachToContainer(ext_006C9360(arg1), parentNode);
+}
+
+void addScalarProperty(void* self, void* arg1, bool bindToSelf, const char* name, double initVal) {
+    double dval = initVal;
+    void* child = reinterpret_cast<void*>(ext_00708000(lift_field<void*>(self, 0xF0), nullptr, name));
+    configureChild(child, &dval);
+
+    void* node = ext_006DDC90(name, mem_00AAC084, 1, 0);
+    void* val = ext_006CA0E0();
+    ext_006DEED0(node, nullptr, val, 0);
+    ext_006CD330(val, nullptr, static_cast<float>(dval));
+
+    static constexpr float kColor[3] = { 0.75f, 0.0f, 0.0f };
+    ext_006CA2D0(val, nullptr, kColor);
+    if (bindToSelf) {
+        ext_006DD1D0(self, nullptr, child, 0, val);
+    }
+    attachToContainer(ext_006C9360(arg1), node);
+}
+
+} // namespace
+
+extern void __fastcall fn_0070B0F0(void* self, void* /*edx*/, void* arg1) {
+    const char* s = ext_006C9330(arg1);
+    bool bindToSelf = (mem_009251D0(s, reinterpret_cast<const char*>(0x00AA8CB0)) == 0);
+
+    addVec3Property(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DB8), 0.0);
+    addVec3Property(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DC4), std::bit_cast<double>(0x3fc999999999999aULL));
+    addVec3Property(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DCC), std::bit_cast<double>(0x3fe999999999999aULL));
+
+    addScalarProperty(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DE0), 1.0);
+    addScalarProperty(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DE8), std::bit_cast<double>(0x3fd3333333333333ULL));
+    addScalarProperty(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DF8), std::bit_cast<double>(0x401999999999999aULL));
+}
+} // namespace lift_0070B0F0
