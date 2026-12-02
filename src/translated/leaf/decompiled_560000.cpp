@@ -10244,3 +10244,141 @@ void __thiscall fn_005619C0(void* self) {
     ext_006BC800(*reinterpret_cast<void**>(base + 0x470), statusCStr);
 }
 } // namespace lift_005619C0
+
+// [0x0056CE30]
+namespace lift_0056CE30 {
+// @name NodeConverter::convertJointNode
+// @class NodeConverter
+// @summary Finds or creates a joint target node for srcNode, computes its bone vector/length and Euler rotation, copies channel labels if active, and recursively converts children.
+// @field NodeConverter +0x16c uint8_t unitConverter
+// @field NodeConverter +0x420 uint32_t frameIndex
+// @field NodeConverter +0x46c uint8_t nodeLookup
+// @field NodeConverter +0x470 uint8_t nodeVector
+
+extern void* __thiscall ext_00584BD0(void* self);
+extern uint32_t __thiscall ext_00567070(void* self, const void* name);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00569F20(void* self);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern bool __thiscall ext_0056B690(void* self, float a, float b, float c, double d);
+extern void __thiscall ext_0067B7F0(void* self);
+extern float __thiscall ext_00554D00(void* self, float value);
+extern void __thiscall ext_0067DAD0(void* self, float* outMat3);
+extern void ext_00694B60(const float* mat, int order, float* out);
+extern float* __thiscall ext_00554D60(void* self, float* out, float x, float y, float z);
+extern uint32_t __thiscall ext_0056C730(void* self, void* srcNode, void* out);
+extern void __thiscall ext_0056D170(void* self, void* srcNode, void* dstParent);
+
+extern void (*mem_00925134)(void);
+extern void (__thiscall *mem_00924FDC)(void* dst, const void* src);
+extern void (__thiscall *mem_00924FD4)(void* dst, const char* src);
+extern double mem_009590F8;
+extern const char mem_009590F4[];
+
+void __thiscall fn_0056CE30(void* self, void* srcNode, void* dstParent) {
+    uint8_t* selfBytes = static_cast<uint8_t*>(self);
+    uint8_t* srcBytes = static_cast<uint8_t*>(srcNode);
+    uint8_t* dstParentBytes = static_cast<uint8_t*>(dstParent);
+
+    void* namePtr = ext_00584BD0(srcNode);
+    uint32_t found = ext_00567070(selfBytes + 0x46c, namePtr);
+    uint8_t* dstNode = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(found));
+
+    if (dstNode == nullptr) {
+        void* mem = ext_006A5C62(0x20C);
+        if (mem != nullptr) {
+            dstNode = static_cast<uint8_t*>(ext_00569F20(mem));
+        } else {
+            dstNode = nullptr;
+        }
+        uint32_t tmpPtr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dstNode));
+        ext_0041A920(selfBytes + 0x470, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmpPtr)));
+    }
+
+    uint8_t* vec = dstNode + 0x24;
+    int32_t* endPtr = *reinterpret_cast<int32_t**>(dstNode + 0x2c);
+    if (*reinterpret_cast<int32_t**>(dstNode + 0x28) > endPtr) {
+        mem_00925134();
+    }
+    int32_t* beginPtr = *reinterpret_cast<int32_t**>(vec + 0x04);
+    if (beginPtr > *reinterpret_cast<int32_t**>(vec + 0x08)) {
+        mem_00925134();
+    }
+    void* outPair[2];
+    ext_00596660(vec, outPair, vec, beginPtr, vec, endPtr);
+
+    uint32_t dstNodeVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dstNode));
+    ext_0041A920(dstParentBytes + 0x24, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dstNodeVal)));
+
+    void* namePtr2 = ext_00584BD0(srcNode);
+    mem_00924FDC(dstNode + 0x08, namePtr2);
+
+    float dir[3] = { 1.0f, 0.0f, 0.0f };
+    uint32_t frameIndex = *reinterpret_cast<uint32_t*>(selfBytes + 0x420);
+
+    float mat1[16];
+    using GetTransformFn = float* (__thiscall *)(void* obj, float* outMat, uint32_t flag, uint32_t frame);
+    void** srcSubVtable = *reinterpret_cast<void***>(srcBytes + 0x04);
+    GetTransformFn getSrcTransform = reinterpret_cast<GetTransformFn>(srcSubVtable[0x10 / 4]);
+    getSrcTransform(srcBytes + 0x04, mat1, 1, frameIndex);
+
+    uint32_t* childBegin = *reinterpret_cast<uint32_t**>(srcBytes + 0x1d4);
+    uint32_t* childEnd = *reinterpret_cast<uint32_t**>(srcBytes + 0x1d8);
+    if (childBegin == nullptr || (childEnd - childBegin) == 0) {
+        mem_00925134();
+    }
+    uint8_t* firstChild = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*childBegin));
+    float mat2[16];
+    void** childSubVtable = *reinterpret_cast<void***>(firstChild + 0x04);
+    GetTransformFn getChildTransform = reinterpret_cast<GetTransformFn>(childSubVtable[0x10 / 4]);
+    float* childMat = getChildTransform(firstChild + 0x04, mat2, 1, frameIndex);
+
+    float dx = childMat[0x30 / 4] - mat1[0x30 / 4];
+    float dy = childMat[0x34 / 4] - mat1[0x34 / 4];
+    float dz = childMat[0x38 / 4] - mat1[0x38 / 4];
+    dir[0] = dx;
+    dir[1] = dy;
+    dir[2] = dz;
+
+    float len = std::sqrt(dx * dx + dy * dy + dz * dz);
+    if (ext_0056B690(dir, 0.0f, 0.0f, 0.0f, mem_009590F8)) {
+        dir[0] = 1.0f;
+    } else {
+        ext_0067B7F0(dir);
+    }
+
+    float scaledLen = ext_00554D00(selfBytes + 0x16c, len);
+    *reinterpret_cast<float*>(dstNode + 0x60) = scaledLen;
+    *reinterpret_cast<float*>(dstNode + 0x54) = dir[0];
+    *reinterpret_cast<float*>(dstNode + 0x58) = dir[1];
+    *reinterpret_cast<float*>(dstNode + 0x5c) = dir[2];
+
+    float euler[3] = { 0.0f, 0.0f, 0.0f };
+    float mat3x3[9] = {
+        1.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 1.0f
+    };
+    ext_0067DAD0(mat1, mat3x3);
+    ext_00694B60(mat3x3, 0, euler);
+
+    float scaledEuler[3];
+    float* res = ext_00554D60(selfBytes + 0x16c, scaledEuler, euler[0], euler[1], euler[2]);
+    *reinterpret_cast<float*>(dstNode + 0x64) = res[0];
+    *reinterpret_cast<float*>(dstNode + 0x68) = res[1];
+    *reinterpret_cast<float*>(dstNode + 0x6c) = res[2];
+
+    mem_00924FD4(dstNode + 0x70, mem_009590F4);
+
+    using HasChannelsFn = int (__thiscall *)(void* obj);
+    void** srcVtable = *reinterpret_cast<void***>(srcBytes);
+    HasChannelsFn hasChannelsFn = reinterpret_cast<HasChannelsFn>(srcVtable[0xf0 / 4]);
+    if (hasChannelsFn(srcNode) != 0) {
+        uint32_t count = ext_0056C730(self, srcNode, dstNode + 0x1e8);
+        *reinterpret_cast<uint32_t*>(dstNode + 0x1dc) = count;
+    }
+
+    ext_0056D170(self, srcNode, dstNode);
+}
+} // namespace lift_0056CE30
