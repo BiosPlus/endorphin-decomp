@@ -9364,3 +9364,185 @@ void fn_007CEA00(void* buf, void* src) {
     }
 }
 } // namespace lift_007CEA00
+
+// [0x007C8140]
+namespace lift_007C8140 {
+// @name Unknown::stepSimulationPartitions_007C8140
+// @class Unknown
+// @summary Partitions simulation bodies and constraints into memory-bounded groups, runs the solver per partition, cleans up link sets, and optionally emits debug bounding-box callbacks.
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x70 uint8_t field_0x70
+// @field Unknown +0x10c int32_t field_0x10c
+// @field Unknown +0x158 int32_t field_0x158
+// @field Unknown +0x1bc uint8_t field_0x1bc
+// @field Unknown +0x210 uint8_t field_0x210
+// @field Unknown +0x248 uint8_t field_0x248
+// @field Unknown +0x5d0 int32_t field_0x5d0
+// @field Unknown +0x5d8 int32_t field_0x5d8
+// @field Unknown +0x5dc int32_t field_0x5dc
+// @field Unknown +0x5e0 int32_t field_0x5e0
+// @field Unknown +0x5e4 int32_t field_0x5e4
+// @field Unknown +0x5e8 int32_t field_0x5e8
+// @field Unknown +0x5ec int32_t field_0x5ec
+// @field Unknown +0x5f0 void* field_0x5f0
+
+
+extern void* ext_007DA850(void* self, int32_t n, int32_t m);
+extern void ext_007DA920(void* root, void* self, void* cb, void* arg3, void* arg4);
+extern int32_t ext_007C9280(int32_t val);
+extern void ext_007D5950(int32_t a, void* b, const char* fmt, int32_t bodies, int32_t constraints, int32_t rows);
+extern void ext_007C7A70(void* chunk, void* self, int32_t startIdx, int32_t endIdx, float dt);
+extern void ext_007D6360(void* self, void* chunk);
+extern void* ext_007D4A70(void* head);
+extern void ext_007C6790(void* obj);
+extern void* ext_007D4AA0(void* head, void* node);
+extern void ext_007C93A0(void* obj, uint32_t flag, void* out);
+extern void ext_007C9460(void* obj, void* outA, void* outB);
+
+extern void* mem_007D63A0;
+extern const char mem_0099D188[];
+
+void fn_007C8140(void* self, float dt) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    int32_t m = *reinterpret_cast<int32_t*>(base + 0x158);
+    int32_t n = *reinterpret_cast<int32_t*>(base + 0x10c);
+    void* chunk = ext_007DA850(base + 0x1bc, n, m);
+
+    ext_007DA920(
+        base + 0x70,
+        chunk,
+        &mem_007D63A0,
+        base + 0x210,
+        *reinterpret_cast<void**>(base + 0x5f0)
+    );
+
+    auto* chunkBytes = static_cast<uint8_t*>(chunk);
+    int32_t groupCount = *reinterpret_cast<int32_t*>(chunkBytes + 0x2c);
+
+    int32_t startIdx = 0;
+    int32_t bodySum = 0;
+
+    while (startIdx < groupCount) {
+        int32_t constraintSum = 0;
+        int32_t rowSum = 0;
+        int32_t sum1c = 0;
+        int32_t sum20 = 0;
+        int32_t endIdx = startIdx;
+
+        if (startIdx < groupCount) {
+            int32_t offset12 = startIdx * 12;
+            int32_t innerCount = 0;
+
+            while (innerCount <= *reinterpret_cast<int32_t*>(base + 0x5e4)) {
+                int32_t* countsArr = *reinterpret_cast<int32_t**>(chunkBytes + 0x08);
+                int32_t cnt = countsArr[endIdx];
+                constraintSum += cnt;
+
+                int32_t* bodyCountsArr = *reinterpret_cast<int32_t**>(chunkBytes + 0x1c);
+                bodySum += bodyCountsArr[endIdx];
+
+                uint8_t* groupRecBase = *reinterpret_cast<uint8_t**>(chunkBytes + 0x28);
+                int32_t val = *reinterpret_cast<int32_t*>(groupRecBase + offset12);
+
+                int32_t aligned4 = val;
+                if ((val % 4) != 0) {
+                    aligned4 = val - (val % 4) + 4;
+                }
+                sum20 += aligned4 / 4;
+
+                int32_t aligned12 = val;
+                if ((val % 12) != 0) {
+                    aligned12 = val - (val % 12) + 12;
+                }
+                sum1c += aligned12 / 4;
+
+                if (cnt > 0) {
+                    int32_t* startsArr = *reinterpret_cast<int32_t**>(chunkBytes + 0x04);
+                    int32_t* indicesArr = *reinterpret_cast<int32_t**>(chunkBytes + 0x00);
+                    int32_t baseIdx = startsArr[endIdx];
+                    for (int32_t j = 0; j < cnt; ++j) {
+                        constraintSum += ext_007C9280(indicesArr[baseIdx + j]);
+                    }
+                }
+
+                if (bodySum > *reinterpret_cast<int32_t*>(base + 0x5d8)) break;
+                if (constraintSum > *reinterpret_cast<int32_t*>(base + 0x5dc)) break;
+                if (rowSum > *reinterpret_cast<int32_t*>(base + 0x5e0)) break;
+
+                if (*reinterpret_cast<int32_t*>(base + 0x5d0) == 0) {
+                    if (sum1c > *reinterpret_cast<int32_t*>(base + 0x5ec)) break;
+                    if (sum20 > *reinterpret_cast<int32_t*>(base + 0x5e8)) break;
+                }
+
+                ++innerCount;
+                offset12 += 12;
+                ++endIdx;
+                if (endIdx >= *reinterpret_cast<int32_t*>(chunkBytes + 0x2c)) {
+                    break;
+                }
+            }
+        }
+
+        if (endIdx == startIdx) {
+            ext_007D5950(
+                0,
+                *reinterpret_cast<void**>(base + 0x5f0),
+                mem_0099D188,
+                bodySum,
+                constraintSum,
+                rowSum
+            );
+        }
+
+        ext_007C7A70(chunk, self, startIdx, endIdx, dt);
+
+        startIdx = endIdx;
+        groupCount = *reinterpret_cast<int32_t*>(chunkBytes + 0x2c);
+    }
+
+    ext_007D6360(base + 0x1bc, chunk);
+
+    void* head70 = base + 0x70;
+    void* node = ext_007D4A70(head70);
+    while (node != nullptr) {
+        ext_007C6790(*reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x14));
+        node = ext_007D4AA0(head70, node);
+    }
+
+    if ((*(base + 0x248) & 0x04) != 0) {
+        void* head38 = base + 0x38;
+        void* dbgNode = ext_007D4A70(head38);
+        while (dbgNode != nullptr) {
+            void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(dbgNode) + 0x14);
+            float buf30[6];
+            float buf48[3];
+            float buf54[6];
+            float buf6c[6];
+
+            ext_007C93A0(obj, 1, buf30);
+            ext_007C9460(obj, buf48, buf54);
+
+            buf6c[0] = buf54[0] + buf48[0];
+            buf6c[1] = buf54[1] + buf48[1];
+            buf6c[2] = buf54[2] + buf48[2];
+            buf6c[3] = buf54[3] + buf48[0];
+            buf6c[4] = buf54[4] + buf48[1];
+            buf6c[5] = buf54[5] + buf48[2];
+
+            using DebugCb = void (*)(int32_t, float*, float*, void*);
+            auto* cbObj1 = static_cast<uint8_t*>(*reinterpret_cast<void**>(base + 0x5f0));
+            auto fn1 = *reinterpret_cast<DebugCb*>(cbObj1 + 0x20);
+            void* ctx1 = *reinterpret_cast<void**>(cbObj1 + 0x24);
+            fn1(2, buf48, buf6c, ctx1);
+
+            auto* cbObj2 = static_cast<uint8_t*>(*reinterpret_cast<void**>(base + 0x5f0));
+            auto fn2 = *reinterpret_cast<DebugCb*>(cbObj2 + 0x20);
+            void* ctx2 = *reinterpret_cast<void**>(cbObj2 + 0x24);
+            fn2(2, buf48, buf6c + 3, ctx2);
+
+            dbgNode = ext_007D4AA0(head38, dbgNode);
+        }
+    }
+}
+} // namespace lift_007C8140
