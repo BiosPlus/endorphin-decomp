@@ -10275,3 +10275,40 @@ uint32_t fn_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return ext_007C1780(a1, a2, 8, 15, 8, 0, a3, a4);
 }
 } // namespace lift_007C1750
+
+// [0x007C3BD0]
+namespace lift_007C3BD0 {
+// @name initObjectPointersAndFields
+// @summary Initializes internal buffer pointers, vtable/metadata pointers, and trailing status fields, then tail-calls sub_007C3C40.
+// @field Object +0xB10 uint32_t field_0xB10
+// @field Object +0xB18 uint32_t field_0xB18
+// @field Object +0xB1C uint32_t field_0xB1C
+// @field Object +0xB24 uint32_t field_0xB24
+// @field Object +0xB28 uint32_t field_0xB28
+// @field Object +0xB30 uint32_t field_0xB30
+// @field Object +0x16AC uint32_t field_0x16AC
+// @field Object +0x16B0 uint16_t field_0x16B0
+// @field Object +0x16B4 uint32_t field_0x16B4
+
+
+extern void __cdecl ext_006D80A0(void);
+extern void __cdecl ext_007C3C40(void* obj);
+
+extern void __cdecl fn_007C3BD0(void* obj) {
+    ext_006D80A0();
+
+    uint8_t* base = static_cast<uint8_t*>(obj);
+
+    lift_field<uint32_t>(base, 0xB10) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x8C));
+    lift_field<uint32_t>(base, 0xB28) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0xA74));
+    lift_field<uint32_t>(base, 0xB18) = 0x00AB286Cu;
+    lift_field<uint32_t>(base, 0xB1C) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x980));
+    lift_field<uint32_t>(base, 0xB24) = 0x00AB2880u;
+    lift_field<uint32_t>(base, 0xB30) = 0x00AB2894u;
+    lift_field<uint16_t>(base, 0x16B0) = 0;
+    lift_field<uint32_t>(base, 0x16B4) = 0;
+    lift_field<uint32_t>(base, 0x16AC) = 8;
+
+    ext_007C3C40(obj);
+}
+} // namespace lift_007C3BD0

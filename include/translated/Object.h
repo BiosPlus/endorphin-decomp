@@ -408,6 +408,15 @@ struct Object_Fields {
     // +0x3DC uint32_t                 field_0x3dc  (evidence: 0x004AC5A0)
     // +0x3E0 uint32_t                 field_0x3e0  (evidence: 0x004AC5A0)
     // +0x3E4 uint32_t                 field_0x3e4  (evidence: 0x004AC5A0)
+    // +0xB10 uint32_t                 field_0xB10  (evidence: 0x007C3BD0)
+    // +0xB18 uint32_t                 field_0xB18  (evidence: 0x007C3BD0)
+    // +0xB1C uint32_t                 field_0xB1C  (evidence: 0x007C3BD0)
+    // +0xB24 uint32_t                 field_0xB24  (evidence: 0x007C3BD0)
+    // +0xB28 uint32_t                 field_0xB28  (evidence: 0x007C3BD0)
+    // +0xB30 uint32_t                 field_0xB30  (evidence: 0x007C3BD0)
     // +0xF88 uint8_t                  field_0xF88  (evidence: 0x0079D6D0)
+    // +0x16AC uint32_t                 field_0x16AC  (evidence: 0x007C3BD0)
+    // +0x16B0 uint16_t                 field_0x16B0  (evidence: 0x007C3BD0)
+    // +0x16B4 uint32_t                 field_0x16B4  (evidence: 0x007C3BD0)
 };
 } // namespace lifted_layout
