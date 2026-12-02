@@ -10950,3 +10950,309 @@ void fn_007A7C90(void* scene, void* mesh) {
     }
 }
 } // namespace lift_007A7C90
+
+// [0x007A4C40]
+namespace lift_007A4C40 {
+// @name Scene3ds::AddMaterial
+// @class Scene3ds
+// @summary Serializes a 3DS material descriptor into a 0xAFFF material chunk tree in the scene.
+// @field Scene3ds +0x00 void* rootChunk
+// @field Material3ds +0x00 char name
+// @field Material3ds +0x14 float[3] ambientColor
+// @field Material3ds +0x20 float[3] diffuseColor
+// @field Material3ds +0x2C float[3] specularColor
+// @field Material3ds +0x38 float shininess
+// @field Material3ds +0x3C float shinStrength
+// @field Material3ds +0x40 float blur
+// @field Material3ds +0x44 float transparency
+// @field Material3ds +0x48 float selfIllum
+// @field Material3ds +0x4C float wireSize
+// @field Material3ds +0x50 uint32_t shadingFlags
+// @field Material3ds +0x54 uint16_t shading
+// @field Material3ds +0x58 uint8_t useBlur
+// @field Material3ds +0x59 uint8_t useFalloff
+// @field Material3ds +0x5A uint8_t twoSided
+// @field Material3ds +0x5B uint8_t selfIllumFlag
+// @field Material3ds +0x5C uint8_t additive
+// @field Material3ds +0x5D uint8_t useWire
+// @field Material3ds +0x5E uint8_t wireUnits
+// @field Material3ds +0x5F uint8_t faceMap
+// @field Material3ds +0x60 uint8_t soften
+// @field Material3ds +0x820 uint8_t useAutoReflect
+// @field Material3ds +0x824 uint8_t autoReflectFlags1
+// @field Material3ds +0x825 uint8_t autoReflectFlags2
+// @field Material3ds +0x828 uint32_t autoReflectMapSize
+// @field Material3ds +0x82C uint32_t autoReflectFrameStep
+
+extern uint8_t mem_00B61219;
+extern uint32_t mem_00997CF4;
+extern uint16_t mem_00997CF6;
+extern void* (*mem_00925208)(size_t);
+
+void ext_007AA510(uint32_t idx);
+void ext_007B2D80(void* root, uint32_t key, void** out);
+void ext_007B2CA0(void** slot, uint32_t value);
+void ext_007B2E50(void* list, void* node);
+void ext_007A9760(void* self, const char* name, void** out);
+void ext_007B2F70(void* src, void** dst_slot);
+void ext_007B2D20(void* chunk);
+void ext_007A9920(void* self);
+void* ext_007B3CB0(void** slot, uint32_t value);
+char* ext_007B2480(const char* src);
+void ext_007A3A00(void* list, const char* tex);
+
+static void addColorChunk(void* matChunk, uint32_t chunkId, const float* rgb) {
+    void* parentChunk = nullptr;
+    ext_007B2CA0(&parentChunk, chunkId);
+
+    for (uint32_t subId : {0x11u, 0x12u}) {
+        void* subChunk = nullptr;
+        uint8_t* c = reinterpret_cast<uint8_t*>(ext_007B3CB0(&subChunk, subId));
+        c[0] = static_cast<uint8_t>(static_cast<int32_t>(rgb[0] * 255.0f));
+        c[1] = static_cast<uint8_t>(static_cast<int32_t>(rgb[1] * 255.0f));
+        c[2] = static_cast<uint8_t>(static_cast<int32_t>(rgb[2] * 255.0f));
+        ext_007B2E50(parentChunk, subChunk);
+    }
+
+    ext_007B2E50(matChunk, parentChunk);
+}
+
+static void addPercentChunk(void* matChunk, uint32_t chunkId, float val) {
+    void* parentChunk = nullptr;
+    ext_007B2CA0(&parentChunk, chunkId);
+
+    void* subChunk = nullptr;
+    int16_t* pct = reinterpret_cast<int16_t*>(ext_007B3CB0(&subChunk, 0x30));
+    *pct = static_cast<int16_t>(static_cast<int32_t>(val * 100.0f));
+    ext_007B2E50(parentChunk, subChunk);
+    ext_007B2E50(matChunk, parentChunk);
+}
+
+static void addTextureMap(void* matChunk, const uint8_t* mat, uint32_t texOffset,
+                          uint32_t mapChunkId, uint32_t maskChunkId) {
+    const uint8_t* tex = mat + texOffset;
+    if (tex[0] == 0) {
+        return;
+    }
+
+    void* texChunk = nullptr;
+    ext_007B2CA0(&texChunk, mapChunkId);
+    ext_007A3A00(texChunk, reinterpret_cast<const char*>(tex));
+    ext_007B2E50(matChunk, texChunk);
+
+    uint32_t maskSize = *reinterpret_cast<const uint32_t*>(tex + 0x7C);
+    const void* maskData = *reinterpret_cast<void* const*>(tex + 0x80);
+    if (maskData != nullptr && maskSize > 0) {
+        void* maskChunk = nullptr;
+        uint8_t* maskHdr = reinterpret_cast<uint8_t*>(ext_007B3CB0(&maskChunk, maskChunkId));
+        *reinterpret_cast<uint32_t*>(maskHdr) = maskSize;
+        void* dst = mem_00925208(maskSize);
+        *reinterpret_cast<void**>(maskHdr + 4) = dst;
+        std::memcpy(dst, maskData, maskSize);
+        ext_007B2E50(matChunk, maskChunk);
+    }
+}
+
+void __cdecl fn_007A4C40(void* scene, const void* mat) {
+    void* savedUserData = nullptr;
+
+    if (scene == nullptr || mat == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* root = *reinterpret_cast<void**>(scene);
+    if (root == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t rootId = *reinterpret_cast<uint32_t*>(*reinterpret_cast<void**>(scene));
+    if (rootId != 0x4D4D && rootId != 0xC23D && rootId != 0x3DAA) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    root = *reinterpret_cast<void**>(scene);
+    void* mdata = nullptr;
+    if (*reinterpret_cast<uint32_t*>(root) == 0x3DAA) {
+        mdata = root;
+    } else {
+        ext_007B2D80(root, 0x3D3D, &mdata);
+        if (mdata == nullptr) {
+            ext_007B2CA0(&mdata, 0x3D3D);
+            ext_007B2E50(*reinterpret_cast<void**>(scene), mdata);
+        }
+    }
+
+    const uint8_t* m = reinterpret_cast<const uint8_t*>(mat);
+    void* matChunk = nullptr;
+    ext_007A9760(scene, reinterpret_cast<const char*>(m), &matChunk);
+    if (matChunk != nullptr) {
+        void* userData = nullptr;
+        ext_007B2D80(matChunk, 0x8000, &userData);
+        if (userData != nullptr) {
+            ext_007B2F70(userData, &savedUserData);
+        }
+        ext_007B2D20(matChunk);
+        *reinterpret_cast<uint32_t*>(matChunk) = 0xAFFF;
+    } else {
+        ext_007B2CA0(&matChunk, 0xAFFF);
+        ext_007B2E50(mdata, matChunk);
+    }
+
+    ext_007A9920(scene);
+
+    void* nameChunk = nullptr;
+    char** nameData = reinterpret_cast<char**>(ext_007B3CB0(&nameChunk, 0xA000));
+    *nameData = ext_007B2480(reinterpret_cast<const char*>(m));
+    ext_007B2E50(matChunk, nameChunk);
+
+    addColorChunk(matChunk, 0xA010, reinterpret_cast<const float*>(m + 0x14));
+    addColorChunk(matChunk, 0xA020, reinterpret_cast<const float*>(m + 0x20));
+    addColorChunk(matChunk, 0xA030, reinterpret_cast<const float*>(m + 0x2C));
+
+    addPercentChunk(matChunk, 0xA040, *reinterpret_cast<const float*>(m + 0x38));
+    addPercentChunk(matChunk, 0xA041, *reinterpret_cast<const float*>(m + 0x3C));
+    addPercentChunk(matChunk, 0xA050, *reinterpret_cast<const float*>(m + 0x44));
+
+    float selfIllum = *reinterpret_cast<const float*>(m + 0x48);
+    float bias = (selfIllum > 0.0f) ? 0.5f : -0.5f;
+    int16_t selfIllumVal = static_cast<int16_t>(static_cast<int32_t>(selfIllum * 100.0f + bias));
+    if (selfIllumVal < 0) {
+        selfIllumVal = static_cast<int16_t>(-selfIllumVal);
+    }
+    void* selfIllumChunk = nullptr;
+    ext_007B2CA0(&selfIllumChunk, 0xA052);
+    void* selfIllumSub = nullptr;
+    *reinterpret_cast<int16_t*>(ext_007B3CB0(&selfIllumSub, 0x30)) = selfIllumVal;
+    ext_007B2E50(selfIllumChunk, selfIllumSub);
+    ext_007B2E50(matChunk, selfIllumChunk);
+
+    if (selfIllum < 0.0f) {
+        void* flagChunk = nullptr;
+        ext_007B2CA0(&flagChunk, 0xA08A);
+        ext_007B2E50(matChunk, flagChunk);
+    }
+
+    addPercentChunk(matChunk, 0xA053, *reinterpret_cast<const float*>(m + 0x40));
+
+    void* shadingChunk = nullptr;
+    *reinterpret_cast<uint16_t*>(ext_007B3CB0(&shadingChunk, 0xA100)) =
+        *reinterpret_cast<const uint16_t*>(m + 0x54);
+    ext_007B2E50(matChunk, shadingChunk);
+
+    addPercentChunk(matChunk, 0xA084, *reinterpret_cast<const float*>(m + 0x4C));
+
+    if (m[0x5A] != 0) {
+        void* flagChunk = nullptr;
+        ext_007B2CA0(&flagChunk, 0xA081);
+        ext_007B2E50(matChunk, flagChunk);
+    }
+
+    void* wireChunk = nullptr;
+    *reinterpret_cast<uint32_t*>(ext_007B3CB0(&wireChunk, 0xA087)) =
+        *reinterpret_cast<const uint32_t*>(m + 0x50);
+    ext_007B2E50(matChunk, wireChunk);
+
+    struct FlagEntry {
+        uint32_t offset;
+        uint32_t chunkId;
+    };
+    static constexpr FlagEntry kFlagEntries[] = {
+        {0x58, 0xA250},
+        {0x59, 0xA240},
+        {0x5B, 0xA080},
+        {0x5C, 0xA083},
+        {0x5D, 0xA085},
+        {0x5E, 0xA08E},
+        {0x5F, 0xA088},
+        {0x60, 0xA08C},
+    };
+    for (const auto& entry : kFlagEntries) {
+        if (m[entry.offset] != 0) {
+            void* flagChunk = nullptr;
+            ext_007B2CA0(&flagChunk, entry.chunkId);
+            ext_007B2E50(matChunk, flagChunk);
+        }
+    }
+
+    addTextureMap(matChunk, m, 0x064, 0xA200, 0xA320);
+    addTextureMap(matChunk, m, 0x0E8, 0xA33E, 0xA32A);
+    addTextureMap(matChunk, m, 0x16C, 0xA33A, 0xA321);
+    addTextureMap(matChunk, m, 0x1F0, 0xA340, 0xA32C);
+    addTextureMap(matChunk, m, 0x274, 0xA210, 0xA322);
+    addTextureMap(matChunk, m, 0x2F8, 0xA342, 0xA32E);
+
+    if (m[0x37C] != 0) {
+        void* bumpChunk = nullptr;
+        ext_007B2CA0(&bumpChunk, 0xA230);
+        ext_007A3A00(bumpChunk, reinterpret_cast<const char*>(m + 0x37C));
+        void* pctChunk = nullptr;
+        *reinterpret_cast<int16_t*>(ext_007B3CB0(&pctChunk, 0xA252)) =
+            static_cast<int16_t>(static_cast<int32_t>(*reinterpret_cast<const float*>(m + 0x38C) * 100.0f));
+        ext_007B2E50(bumpChunk, pctChunk);
+        ext_007B2E50(matChunk, bumpChunk);
+
+        uint32_t maskSize = *reinterpret_cast<const uint32_t*>(m + 0x3F8);
+        const void* maskData = *reinterpret_cast<void* const*>(m + 0x3FC);
+        if (maskData != nullptr && maskSize > 0) {
+            void* maskChunk = nullptr;
+            uint8_t* maskHdr = reinterpret_cast<uint8_t*>(ext_007B3CB0(&maskChunk, 0xA324));
+            *reinterpret_cast<uint32_t*>(maskHdr) = maskSize;
+            void* dst = mem_00925208(maskSize);
+            *reinterpret_cast<void**>(maskHdr + 4) = dst;
+            std::memcpy(dst, maskData, maskSize);
+            ext_007B2E50(matChunk, maskChunk);
+        }
+    }
+
+    addTextureMap(matChunk, m, 0x400, 0xA344, 0xA330);
+    addTextureMap(matChunk, m, 0x484, 0xA204, 0xA325);
+    addTextureMap(matChunk, m, 0x508, 0xA348, 0xA32E);
+    addTextureMap(matChunk, m, 0x58C, 0xA33C, 0xA326);
+    addTextureMap(matChunk, m, 0x610, 0xA346, 0xA334);
+    addTextureMap(matChunk, m, 0x694, 0xA33D, 0xA328);
+    addTextureMap(matChunk, m, 0x718, 0xA34A, 0xA336);
+
+    if (m[0x79C] != 0 || m[0x820] != 0) {
+        void* reflChunk = nullptr;
+        ext_007B2CA0(&reflChunk, 0xA220);
+
+        void* pctChunk = nullptr;
+        *reinterpret_cast<int16_t*>(ext_007B3CB0(&pctChunk, 0x30)) =
+            static_cast<int16_t>(static_cast<int32_t>(*reinterpret_cast<const float*>(m + 0x7AC) * 100.0f));
+        ext_007B2E50(reflChunk, pctChunk);
+
+        void* reflNameChunk = nullptr;
+        *reinterpret_cast<char**>(ext_007B3CB0(&reflNameChunk, 0xA300)) =
+            ext_007B2480(reinterpret_cast<const char*>(m + 0x79C));
+        ext_007B2E50(reflChunk, reflNameChunk);
+
+        ext_007B2E50(matChunk, reflChunk);
+    }
+
+    addTextureMap(matChunk, m, 0x830, 0xA34C, 0xA338);
+
+    if (m[0x820] != 0) {
+        void* autoChunk = nullptr;
+        uint8_t* autoData = reinterpret_cast<uint8_t*>(ext_007B3CB0(&autoChunk, 0xA310));
+        *reinterpret_cast<uint16_t*>(autoData + 2) = 1;
+        if (m[0x824] != 0) {
+            *reinterpret_cast<uint16_t*>(autoData + 2) = static_cast<uint16_t>(mem_00997CF4 | 1);
+        }
+        if (m[0x825] != 0) {
+            *reinterpret_cast<uint16_t*>(autoData + 2) |= mem_00997CF6;
+        }
+        *reinterpret_cast<uint32_t*>(autoData + 4) = *reinterpret_cast<const uint32_t*>(m + 0x828);
+        *reinterpret_cast<uint32_t*>(autoData + 8) = *reinterpret_cast<const uint32_t*>(m + 0x82C);
+        ext_007B2E50(matChunk, autoChunk);
+    }
+}
+} // namespace lift_007A4C40

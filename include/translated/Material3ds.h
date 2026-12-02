@@ -8,26 +8,44 @@
 // Recovered field layout for Material3ds:
 namespace lifted_layout {
 struct Material3ds_Fields {
-    // +0x0   char[16]                 name  (evidence: 0x007A3E40)
-    // +0x14  float[3]                 ambient  (evidence: 0x007A3E40)
-    // +0x20  float[3]                 diffuse  (evidence: 0x007A3E40)
-    // +0x2C  float[3]                 specular  (evidence: 0x007A3E40)
-    // +0x38  float                    shininess  (evidence: 0x007A3E40)
-    // +0x3C  float                    shininess2  (evidence: 0x007A3E40)
-    // +0x40  float                    transparency  (evidence: 0x007A3E40)
-    // +0x44  float                    xpfall  (evidence: 0x007A3E40)
-    // +0x48  float                    refblur  (evidence: 0x007A3E40)
-    // +0x4C  float                    selfIllumPct  (evidence: 0x007A3E40)
-    // +0x50  uint32_t                 wireSize  (evidence: 0x007A3E40)
-    // +0x54  int32_t                  shading  (evidence: 0x007A3E40)
-    // +0x58  uint8_t                  field_0x58  (evidence: 0x007A3E40)
-    // +0x59  uint8_t                  field_0x59  (evidence: 0x007A3E40)
-    // +0x5A  uint8_t                  twoSided  (evidence: 0x007A3E40)
-    // +0x5B  uint8_t                  selfIllum  (evidence: 0x007A3E40)
-    // +0x5C  uint8_t                  additive  (evidence: 0x007A3E40)
-    // +0x5E  uint8_t                  field_0x5E  (evidence: 0x007A3E40)
-    // +0x5F  uint8_t                  field_0x5F  (evidence: 0x007A3E40)
-    // +0x60  uint8_t                  field_0x60  (evidence: 0x007A3E40)
+    // +0x0   char                     name  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   char[16]                 name  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x0
+    // +0x14  float[3]                 ambient  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x14
+    // +0x14  float[3]                 ambientColor  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x14
+    // +0x20  float[3]                 diffuse  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x20
+    // +0x20  float[3]                 diffuseColor  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x20
+    // +0x2C  float[3]                 specular  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x2C
+    // +0x2C  float[3]                 specularColor  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x2C
+    // +0x38  float                    shininess  (evidence: 0x007A3E40, 0x007A4C40)
+    // +0x3C  float                    shinStrength  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  float                    shininess2  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x3C
+    // +0x40  float                    blur  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x40
+    // +0x40  float                    transparency  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x40
+    // +0x44  float                    transparency  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x44
+    // +0x44  float                    xpfall  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x44
+    // +0x48  float                    refblur  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x48
+    // +0x48  float                    selfIllum  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x48
+    // +0x4C  float                    selfIllumPct  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x4C
+    // +0x4C  float                    wireSize  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x4C
+    // +0x50  uint32_t                 shadingFlags  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x50
+    // +0x50  uint32_t                 wireSize  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x50
+    // +0x54  int32_t                  shading  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x54
+    // +0x54  uint16_t                 shading  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x54
+    // +0x58  uint8_t                  field_0x58  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x58
+    // +0x58  uint8_t                  useBlur  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x58
+    // +0x59  uint8_t                  field_0x59  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x59
+    // +0x59  uint8_t                  useFalloff  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x59
+    // +0x5A  uint8_t                  twoSided  (evidence: 0x007A3E40, 0x007A4C40)
+    // +0x5B  uint8_t                  selfIllum  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x5B
+    // +0x5B  uint8_t                  selfIllumFlag  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x5B
+    // +0x5C  uint8_t                  additive  (evidence: 0x007A3E40, 0x007A4C40)
+    // +0x5D  uint8_t                  useWire  (evidence: 0x007A4C40)
+    // +0x5E  uint8_t                  field_0x5E  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x5E
+    // +0x5E  uint8_t                  wireUnits  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x5E
+    // +0x5F  uint8_t                  faceMap  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x5F
+    // +0x5F  uint8_t                  field_0x5F  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x5F
+    // +0x60  uint8_t                  field_0x60  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x60
+    // +0x60  uint8_t                  soften  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x60
     // +0x64  uint8_t[0x84]            texMap  (evidence: 0x007A3E40)
     // +0xE8  uint8_t[0x84]            tex2Map  (evidence: 0x007A3E40)
     // +0x16C uint8_t[0x84]            shinMap  (evidence: 0x007A3E40)
@@ -44,11 +62,16 @@ struct Material3ds_Fields {
     // +0x694 uint8_t[0x84]            map_0x694  (evidence: 0x007A3E40)
     // +0x718 uint8_t[0x84]            map_0x718  (evidence: 0x007A3E40)
     // +0x79C uint8_t[0x84]            reflMap  (evidence: 0x007A3E40)
-    // +0x820 uint8_t                  field_0x820  (evidence: 0x007A3E40)
-    // +0x824 uint8_t                  field_0x824  (evidence: 0x007A3E40)
-    // +0x825 uint8_t                  field_0x825  (evidence: 0x007A3E40)
-    // +0x828 uint32_t                 field_0x828  (evidence: 0x007A3E40)
-    // +0x82C uint32_t                 field_0x82C  (evidence: 0x007A3E40)
+    // +0x820 uint8_t                  field_0x820  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x820
+    // +0x820 uint8_t                  useAutoReflect  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x820
+    // +0x824 uint8_t                  autoReflectFlags1  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x824
+    // +0x824 uint8_t                  field_0x824  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x824
+    // +0x825 uint8_t                  autoReflectFlags2  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x825
+    // +0x825 uint8_t                  field_0x825  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x825
+    // +0x828 uint32_t                 autoReflectMapSize  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x828
+    // +0x828 uint32_t                 field_0x828  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x828
+    // +0x82C uint32_t                 autoReflectFrameStep  (evidence: 0x007A4C40) // CONFLICT: multiple definitions at +0x82C
+    // +0x82C uint32_t                 field_0x82C  (evidence: 0x007A3E40) // CONFLICT: multiple definitions at +0x82C
     // +0x830 uint8_t[0x84]            map_0x830  (evidence: 0x007A3E40)
 };
 } // namespace lifted_layout
