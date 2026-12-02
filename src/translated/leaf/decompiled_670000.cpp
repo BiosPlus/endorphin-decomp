@@ -11731,3 +11731,39 @@ void fn_00675050(void* self, void* arg) {
     }
 }
 } // namespace lift_00675050
+
+// [0x00673830] sub_00673830 (115 bytes)
+namespace lift_00673830 {
+extern void ext_006735D0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+
+// @name sub_00673830
+// @summary Installs vtable 0x0098BF2C, zeroes fields at +0x08..+0x30, and initializes via ext_006735D0.
+// @field sub_00673830 +0x00 uint32_t vtable_0
+// @field sub_00673830 +0x08 uint32_t field_0x08
+// @field sub_00673830 +0x0C uint32_t field_0x0C
+// @field sub_00673830 +0x10 uint32_t field_0x10
+// @field sub_00673830 +0x18 uint32_t field_0x18
+// @field sub_00673830 +0x1C uint32_t field_0x1C
+// @field sub_00673830 +0x20 uint32_t field_0x20
+// @field sub_00673830 +0x28 uint32_t field_0x28
+// @field sub_00673830 +0x2C uint32_t field_0x2C
+// @field sub_00673830 +0x30 uint32_t field_0x30
+void* fn_00673830(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    lift_field<uint32_t>(self, 0x00) = 0x0098BF2Cu;
+
+    uint32_t zero = 0;
+    lift_field<uint32_t>(self, 0x08) = zero;
+    lift_field<uint32_t>(self, 0x0C) = zero;
+    lift_field<uint32_t>(self, 0x10) = zero;
+    lift_field<uint32_t>(self, 0x18) = zero;
+    lift_field<uint32_t>(self, 0x1C) = zero;
+    lift_field<uint32_t>(self, 0x20) = zero;
+    lift_field<uint32_t>(self, 0x28) = zero;
+    lift_field<uint32_t>(self, 0x2C) = zero;
+    lift_field<uint32_t>(self, 0x30) = zero;
+
+    ext_006735D0(self, arg1, arg2, arg3);
+
+    return self;
+}
+} // namespace lift_00673830
