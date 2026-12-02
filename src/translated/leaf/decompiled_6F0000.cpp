@@ -8820,3 +8820,44 @@ uint8_t __thiscall fn_006F8F30(void* self, int32_t idx, int32_t a2, int32_t a3, 
     return 1;
 }
 } // namespace lift_006F8F30
+
+// [0x006F8E50]
+namespace lift_006F8E50 {
+// @name Unknown::setSlot_006F8E50
+// @class Unknown
+// @summary Sets or clears an 80-byte slot at +0x0C[idx] (0 <= idx < 191), notifying via ext_006C4DB0/ext_006C4D70.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x0C uint8_t[15280] field_0x0C
+
+
+extern void __stdcall ext_006C4DB0(void* a0, int32_t a1, int32_t a2, int32_t a3);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern void* __thiscall ext_006F8AC0(void* self);
+extern void* __thiscall ext_006F8AD0(void* self, const void* src);
+extern void __thiscall ext_006C4D70(void* self, void* a1, int32_t a2, int32_t a3, int32_t a4);
+
+uint8_t __thiscall fn_006F8E50(void* self, int32_t idx, const void* src) {
+    if (idx < 0 || idx >= 0xBF) {
+        return 0;
+    }
+
+    uint8_t* slot = reinterpret_cast<uint8_t*>(self) + 0x0C + idx * 80;
+    if (*reinterpret_cast<uint32_t*>(slot) != 0) {
+        ext_006C4DB0(*reinterpret_cast<void**>(self), 1, idx, 0);
+    }
+
+    const uint32_t* src_words = reinterpret_cast<const uint32_t*>(src);
+    if (src_words[0] == 0 && ext_006B9950(const_cast<uint32_t*>(src_words + 1)) != 0) {
+        ext_006F8AC0(slot);
+        return 1;
+    }
+
+    ext_006F8AD0(slot, src);
+    if (src_words[0] != 0) {
+        ext_006C4D70(reinterpret_cast<void*>(static_cast<uintptr_t>(src_words[0])),
+                     *reinterpret_cast<void**>(self), 1, idx, 0);
+    }
+
+    return 1;
+}
+} // namespace lift_006F8E50
