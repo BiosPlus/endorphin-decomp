@@ -211,33 +211,6 @@ uint32_t __thiscall fn_005EE360(void* self, uint32_t out, uint32_t code) {
 }
 } // namespace lift_005EE360
 
-// [0x005E09B0] NMData::FixedPathJointData::vfunc_44 (20 bytes)
-namespace lift_005E09B0 {
-// @name NMData::FixedPathJointData::vfunc_44
-// @class NMData::FixedPathJointData
-// @summary Auto-lifted identical-shape clone of 0x00609730 (ThunkForwardToEmbeddedVfunc24).
-namespace lift_00609730 {
-// Callee 0x00602F20 (sub_00602F20, auto-lifted clone of 0x00602F00). The asm reaches it only
-// through the vtable slot at +0x24, so it is recorded here as the known dispatch target and not called directly.
-extern void ext_00602F20();
-
-// @name NMData::FixedPathJointData::vfunc_44
-// @summary Thunk: loads the subobject at self+0x0C, calls its secondary vtable slot at +0x24 with this adjusted to subobject+4, and returns that result.
-// @field UnknownClass +0x0C void* field_0x0C
-// @field UnknownSubobject +0x04 void* field_0x04
-void* fn_005E09B0(void* self) {
-    using VFn = void* (*)(void*);
-    [[maybe_unused]] void* const knownSlot24Target = reinterpret_cast<void*>(&ext_00602F20);  // address only, never called
-
-    void* inner = lift_field<void*>(self, 0x18C);                         // mov ecx, [self+0x0C]
-    void* vptr = lift_field<void*>(inner, 0x04);                         // mov eax, [inner+0x04]
-    VFn target = reinterpret_cast<VFn>(lift_field<void*>(vptr, 0xB0));   // mov edx, [vptr+0x24]
-    void* adjusted = static_cast<uint8_t*>(inner) + 0x04;                // add ecx, 4
-    return target(adjusted);                                             // jmp edx
-}
-} // namespace lift_00609730
-} // namespace lift_005E09B0
-
 // [0x005EFF60]
 namespace lift_005EFF60 {
 // @name NMData::FixedPathJointData::vfunc_59
@@ -1409,3 +1382,18 @@ bool __thiscall fn_005EEE30(void* self, void* arg0) {
     return true;
 }
 } // namespace lift_005EEE30
+
+// [0x005E09B0]
+namespace lift_005E09B0 {
+// @name NMData::FixedPathJointData::vfunc_44
+// @class NMData::FixedPathJointData
+// @summary Forwards vfunc_44 call to subobject at +0x4 of member at +0x18C.
+// @field NMData::FixedPathJointData +0x18C void* field_0x18C
+void __thiscall fn_005E09B0(void* this_) {
+    void* obj = lift_field<void*>(this_, 0x18C);
+    void* subobj = static_cast<uint8_t*>(obj) + 4;
+    void** vtable = *reinterpret_cast<void***>(subobj);
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xB0 / 4]);
+    fn(subobj);
+}
+} // namespace lift_005E09B0

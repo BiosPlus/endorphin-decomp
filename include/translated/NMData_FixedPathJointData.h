@@ -87,6 +87,7 @@ struct NMData_FixedPathJointData_Fields {
     // +0x184 int32_t                  field_0x184  (evidence: 0x005BE9F0, 0x005C2BE0) // CONFLICT: multiple definitions at +0x184
     // +0x184 uint32_t                 field_0x184  (evidence: 0x005C1D50) // CONFLICT: multiple definitions at +0x184
     // +0x184 void*                    field_0x184  (evidence: 0x005E02D0) // CONFLICT: multiple definitions at +0x184
+    // +0x18C void*                    field_0x18C  (evidence: 0x005E09B0) // CONFLICT: multiple definitions at +0x18C
     // +0x18C void*                    field_0x18c  (evidence: 0x005E0EB0, 0x005E4710, 0x005E4C80, 0x005EBC10) // CONFLICT: multiple definitions at +0x18C
     // +0x18C uint32_t                 predicateTarget  (evidence: 0x005EBCF0) // CONFLICT: multiple definitions at +0x18C
     // +0x18C void* field_0x18c (at    this+0x180)  (evidence: 0x005EE110) // CONFLICT: multiple definitions at +0x18C
