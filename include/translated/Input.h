@@ -10,8 +10,11 @@
 // Recovered field layout for Input:
 namespace lifted_layout {
 struct Input_Fields {
-    // +0x8   void*                    field_0x08  (evidence: 0x005304B0)
-    // +0xC   void*                    field_0x0c  (evidence: 0x00530400)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0080BCC0)
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x0080BCC0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    field_0x08  (evidence: 0x005304B0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x0080BCC0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void*                    field_0x0c  (evidence: 0x00530400) // CONFLICT: multiple definitions at +0xC
     // +0x30  uint32_t                 field_0x30  (evidence: 0x005304B0)
     // +0x38  uint8_t                  field_0x38  (evidence: 0x005315F0)
     // +0x40  void*                    field_0x40  (evidence: 0x005307A0)

@@ -10091,3 +10091,62 @@ extern uint32_t fn_0080BBF0(void* rec, void* out) {
     return 0;
 }
 } // namespace lift_0080BA60
+
+// [0x0080BCC0]
+namespace lift_0080BCC0 {
+// @name sub_0080BCC0
+// @summary Hashes a record chain with SHA-1, derives an AES-128 key, decrypts data, and stores two 16-bit values into the target struct.
+// @field Record +0x00 uint32_t* target
+// @field Record +0x04 uint8_t hashCtx
+// @field Record +0x60 uint8_t sha1Ctx
+// @field Input +0x04 uint32_t field_0x04
+// @field Input +0x08 uint32_t field_0x08
+// @field Input +0x0C uint32_t field_0x0C
+
+extern void ext_0080BA60(void* node, void* hashCtx, void* outSha1Ctx);
+extern void ext_00853840(void* digest, void* sha1Ctx);
+extern int ext_008529D0(uint8_t* ctx, uint8_t mode, int32_t keyBits, const uint8_t* key);
+extern int32_t ext_00852AD0(void* dst, uint8_t tag, const void* src);
+extern uint32_t ext_00859E50(uint32_t a, uint32_t b, void* outBuf);
+extern int32_t ext_00853410(const uint8_t* modeAndIv, const uint8_t* ctx, const uint8_t* in, int32_t len, uint8_t* out);
+
+int32_t sub_0080BCC0(void* input, void* record) {
+    uint8_t* inp = static_cast<uint8_t*>(input);
+    uint8_t* rec = static_cast<uint8_t*>(record);
+
+    uint8_t digest[20];
+    uint8_t outBuf[16];
+    uint8_t modeAndIv[24];
+    uint8_t aesCtx[256];
+
+    ext_0080BA60(inp, rec + 0x04, nullptr);
+    ext_00853840(digest, rec + 0x60);
+    ext_008529D0(aesCtx, 1, 128, digest);
+
+    uint32_t* digest32 = reinterpret_cast<uint32_t*>(digest);
+    for (int i = 0; i < 5; ++i) {
+        digest32[i] = 0xFAFAFAFAu;
+    }
+
+    ext_00852AD0(modeAndIv, 2, nullptr);
+
+    uint32_t offset = ext_00859E50(
+        *reinterpret_cast<uint32_t*>(inp + 0x04),
+        *reinterpret_cast<uint32_t*>(inp + 0x0C),
+        outBuf
+    );
+    uint32_t inPtrVal = offset + *reinterpret_cast<uint32_t*>(inp + 0x08);
+    const uint8_t* inPtr = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(inPtrVal));
+    int32_t len = *reinterpret_cast<int32_t*>(inp + 0x0C);
+
+    ext_00853410(modeAndIv + 4, aesCtx, inPtr, len, outBuf);
+
+    uint8_t* target = *reinterpret_cast<uint8_t**>(rec);
+    *reinterpret_cast<uint16_t*>(target + 0x08) =
+        static_cast<uint16_t>((static_cast<uint16_t>(outBuf[5]) << 8) | outBuf[2]);
+    *reinterpret_cast<uint16_t*>(target + 0x0A) =
+        static_cast<uint16_t>((static_cast<uint16_t>(outBuf[8]) << 8) | modeAndIv[0]);
+
+    return 0;
+}
+} // namespace lift_0080BCC0

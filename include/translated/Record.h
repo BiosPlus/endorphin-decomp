@@ -15,6 +15,7 @@ struct Record_Fields {
     // +0x0   uint32_t                 field_0x00  (evidence: 0x004060F0, 0x00492C60, 0x0079A230) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 owner  (evidence: 0x007DC600) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint16_t                 tag  (evidence: 0x0086EFD0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t*                target  (evidence: 0x0080BCC0) // CONFLICT: multiple definitions at +0x0
     // +0x2   uint16_t                 field_0x02  (evidence: 0x0086EFD0)
     // +0x4   uint32_t                 data_ptr  (evidence: 0x00859F60) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x04  (evidence: 0x005554B0) // CONFLICT: multiple definitions at +0x4
@@ -24,6 +25,7 @@ struct Record_Fields {
     // +0x4   std::string              field_0x04  (evidence: 0x004060F0, 0x00503BC0, 0x00508BC0, 0x0050C4D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint16_t                 field_0x04  (evidence: 0x007AF8F0, 0x0086EFD0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00492C60) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t                  hashCtx  (evidence: 0x0080BCC0) // CONFLICT: multiple definitions at +0x4
     // +0x4   std::string              name  (evidence: 0x005A7D20) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    stream  (evidence: 0x0080BA60) // CONFLICT: multiple definitions at +0x4
     // +0x6   uint16_t                 field_0x06  (evidence: 0x0086EFD0)
@@ -73,5 +75,6 @@ struct Record_Fields {
     // +0x3C  std::string              field_0x3c  (evidence: 0x004060F0)
     // +0x40  double                   field_0x40  (evidence: 0x00621040, 0x00622B40)
     // +0x4E  uint16_t                 stringCount  (evidence: 0x0079A230)
+    // +0x60  uint8_t                  sha1Ctx  (evidence: 0x0080BCC0)
 };
 } // namespace lifted_layout
