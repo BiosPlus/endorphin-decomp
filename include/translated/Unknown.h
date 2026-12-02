@@ -3640,7 +3640,7 @@ struct Unknown_Fields {
     // +0xAD  BYTE                     field_0xAD  (evidence: 0x004A8D00) // CONFLICT: multiple definitions at +0xAD
     // +0xAD  uint8_t                  field_0xAD  (evidence: 0x00743750) // CONFLICT: multiple definitions at +0xAD
     // +0xAE  uint8_t                  field_0xAE  (evidence: 0x00743750) // CONFLICT: multiple definitions at +0xAE
-    // +0xAE  uint8_t                  field_0xae  (evidence: 0x0074A300, 0x0074A670) // CONFLICT: multiple definitions at +0xAE
+    // +0xAE  uint8_t                  field_0xae  (evidence: 0x0074A300, 0x0074A670, 0x0074A9E0) // CONFLICT: multiple definitions at +0xAE
     // +0xAF  uint8_t                  field_0xAF  (evidence: 0x00743750) // CONFLICT: multiple definitions at +0xAF
     // +0xAF  uint8_t                  field_0xaf  (evidence: 0x007476B0) // CONFLICT: multiple definitions at +0xAF
     // +0xB0  uint8_t                  deque_0xB0  (evidence: 0x0043E800) // CONFLICT: multiple definitions at +0xB0
@@ -3681,7 +3681,7 @@ struct Unknown_Fields {
     // +0xB1  uint8_t                  field_0xB1  (evidence: 0x00689E20, 0x00743750) // CONFLICT: multiple definitions at +0xB1
     // +0xB1  uint8_t                  field_0xb1  (evidence: 0x0068AE30, 0x007476B0) // CONFLICT: multiple definitions at +0xB1
     // +0xB2  uint8_t                  field_0xB2  (evidence: 0x00689E20, 0x00743750) // CONFLICT: multiple definitions at +0xB2
-    // +0xB2  uint8_t                  field_0xb2  (evidence: 0x006872E0, 0x0068AE30, 0x0074A300, 0x0074A670) // CONFLICT: multiple definitions at +0xB2
+    // +0xB2  uint8_t                  field_0xb2  (evidence: 0x006872E0, 0x0068AE30, 0x0074A300, 0x0074A670, 0x0074A9E0) // CONFLICT: multiple definitions at +0xB2
     // +0xB3  uint8_t                  field_0xB3  (evidence: 0x00689E20, 0x00743750) // CONFLICT: multiple definitions at +0xB3
     // +0xB3  uint8_t                  field_0xb3  (evidence: 0x006872E0, 0x0068AE30) // CONFLICT: multiple definitions at +0xB3
     // +0xB4  uint32_t field_0xB4      (zeroed)  (evidence: 0x006BAB80) // CONFLICT: multiple definitions at +0xB4

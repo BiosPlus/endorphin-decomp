@@ -6735,3 +6735,130 @@ void fn_007425F0(void* self, void* node, int32_t flag) {
     }
 }
 } // namespace lift_007425F0
+
+// [0x0074A9E0] sub_0074A9E0 (880 bytes)
+namespace lift_0074A9E0 {
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+static inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+template <typename T>
+static inline T& at(uint32_t a) {
+    return *reinterpret_cast<T*>(static_cast<uintptr_t>(a));
+}
+static inline uint32_t fbits(float f) {
+    return std::bit_cast<uint32_t>(f);
+}
+
+extern void* ext_006C3180(void* self);
+extern void* ext_006C9570(void* self);
+extern void ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void* ext_006CA020(void* self, int n);
+extern void ext_006CA500(void* self, int32_t n);
+extern uint32_t ext_006CA540(void* self, uint32_t value);
+extern void ext_006D2370(void* self);
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+extern void ext_006D80A0(void* self);
+extern void ext_006DA370(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern int32_t ext_006DC480(void* self);
+extern void ext_0071CDA0(void* self, void* edx, double value);
+extern void* ext_007AB2F0(void* self);
+extern void ext_007AB370(void* self);
+extern void ext_007AB450(void* self, uint32_t a1, uint32_t a2);
+extern void ext_007AB740(void* self, double a1);
+
+// @name Unknown::ProcessRecordsAndDispatch_0074A9E0
+// @class Unknown
+// @summary Walks a 28-byte record array (key, flags, three floats) with a float scale array, feeds each record through the entry/field setters, then conditionally sends a default or scaled value and always returns true.
+// @field Unknown +0xae uint8_t field_0xae
+// @field Unknown +0xb2 uint8_t field_0xb2
+
+uint8_t fn_0074A9E0(void* self, void* owner, uint32_t n, void* recs, const float* scale) {
+    uint8_t tmp[0x40];
+    int32_t threshold = INT32_MIN;
+    uint32_t pair[2] = {0, 0};
+    double last_scale = 0.0;
+
+    ext_006D2370(tmp);
+
+    if (n > 1 && lift_field<uint8_t>(self, 0xae) != 0) {
+        void* obj = ext_006C9570(ptr_of(static_cast<uint32_t>(ext_006DC480(owner))));
+        ext_006CA500(obj, static_cast<int32_t>(n));
+
+        const uint8_t* rec = static_cast<const uint8_t*>(recs);
+        const float* sc = scale;
+        for (uint32_t i = 0; i < n; ++i) {
+            int32_t key = *reinterpret_cast<const int32_t*>(rec);
+            if (key > threshold) {
+                last_scale = static_cast<double>(*sc);
+                threshold = key;
+                ext_006DA370(pair, 0, 0, 0, static_cast<uint32_t>(key), 0, 6);
+
+                for (uint32_t slot = 0; slot < 3; ++slot) {
+                    uint32_t p = ext_006D23F0(addr_of(tmp), slot);
+                    at<uint32_t>(p) = 0;
+                    at<uint32_t>(p + 4) = 0;
+                }
+
+                uint16_t flags = *reinterpret_cast<const uint16_t*>(rec + 4);
+                if (flags & 0x1) {
+                    double v = static_cast<double>(*reinterpret_cast<const float*>(rec + 8));
+                    at<double>(ext_006D23F0(addr_of(tmp), 0)) = v;
+                }
+                if (flags & 0x2) {
+                    double v = static_cast<double>(*reinterpret_cast<const float*>(rec + 12));
+                    at<double>(ext_006D23F0(addr_of(tmp), 1)) = v;
+                }
+                if (flags & 0x4) {
+                    double v = static_cast<double>(*reinterpret_cast<const float*>(rec + 16));
+                    at<double>(ext_006D23F0(addr_of(tmp), 2)) = v;
+                }
+
+                void* entry = ext_006CA020(obj, static_cast<int>(i));
+                float f2 = static_cast<float>(at<double>(ext_006D23F0(addr_of(tmp), 2)));
+                float f1 = static_cast<float>(at<double>(ext_006D23F0(addr_of(tmp), 1)));
+                float f0 = static_cast<float>(at<double>(ext_006D23F0(addr_of(tmp), 0)));
+                float fs = static_cast<float>(last_scale);
+                ext_006C9B70(entry, pair[0], pair[1], fbits(fs), fbits(f0), fbits(f1), fbits(f2));
+            }
+            ++sc;
+            rec += 0x1c;
+        }
+
+        ext_006CA540(obj, n);
+        if (lift_field<uint8_t>(self, 0xb2) != 0) {
+            uint8_t helper[0x80];
+            ext_007AB2F0(helper);
+            ext_007AB740(helper, 1.0);
+            uint32_t obj_addr = addr_of(obj);
+            ext_007AB450(helper, addr_of(&obj_addr), 1);
+            ext_007AB370(helper);
+        }
+    } else {
+        void* obj = ext_006C9570(ptr_of(static_cast<uint32_t>(ext_006DC480(owner))));
+        ext_006CA500(obj, 1);
+        void* entry = ext_006CA020(obj, 0);
+        float f2 = static_cast<float>(at<double>(ext_006D23F0(addr_of(tmp), 2)));
+        float f1 = static_cast<float>(at<double>(ext_006D23F0(addr_of(tmp), 1)));
+        float f0 = static_cast<float>(at<double>(ext_006D23F0(addr_of(tmp), 0)));
+        if (scale != nullptr) {
+            uint32_t sbits = *reinterpret_cast<const uint32_t*>(scale);
+            ext_006C9B70(entry, pair[0], pair[1], sbits, fbits(f0), fbits(f1), fbits(f2));
+            if (ext_006C3180(owner) != nullptr) {
+                ext_0071CDA0(ext_006C3180(owner), nullptr, static_cast<double>(*scale));
+            }
+        } else {
+            ext_006C9B70(entry, pair[0], pair[1], 0, fbits(f0), fbits(f1), fbits(f2));
+            if (ext_006C3180(owner) != nullptr) {
+                ext_0071CDA0(ext_006C3180(owner), nullptr, 0.0);
+            }
+        }
+        ext_006CA540(obj, 1);
+    }
+
+    ext_006D80A0(tmp);
+    return 1;
+}
+} // namespace lift_0074A9E0
