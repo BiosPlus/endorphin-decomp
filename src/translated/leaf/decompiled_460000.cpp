@@ -11036,3 +11036,58 @@ void __thiscall fn_00466F70(void* self, uint8_t flag) {
     ext_0065C650(lock);
 }
 } // namespace lift_00466F70
+
+// [0x00466970]
+namespace lift_00466970 {
+// MFC80 thunks (IAT jump thunks)
+extern int32_t ext_006A6A96(void);
+extern void* ext_006A5EDE(void);
+extern void __thiscall ext_006A60D6(void* self);
+
+// Sub-object / app helpers (all __thiscall on self)
+extern void __thiscall ext_00466450(void* self);
+extern void __thiscall ext_00465F10(void* self);
+extern void __thiscall ext_00466900(void* self);
+extern void __thiscall ext_00465940(void* self);
+extern void __thiscall ext_00465ED0(void* self);
+extern void __thiscall ext_00465B00(void* self);
+extern void __thiscall ext_00465DE0(void* self);
+extern void __thiscall ext_0040BF20(void* self);
+
+// Exception reporter (catch funclet): receives self and the exception argument
+extern void __thiscall ext_00465FB0(void* self, void* exc);
+
+// @name Unknown::runAppFromSelf_00466970
+// @class Unknown
+// @summary Initializes MFC thread, dispatches the sub-object setup chain, then runs the app loop; returns FALSE on MFC init failure or exception (reporting it), TRUE otherwise.
+
+BOOL __thiscall fn_00466970(void* self) {
+    try {
+        if (ext_006A6A96() == 0) {
+            return FALSE;
+        }
+
+        void* sub = ext_006A5EDE();
+        ext_006A60D6(lift_field<void*>(sub, 0x04));
+
+        ext_00466450(self);
+        ext_00465F10(self);
+        ext_00466900(self);
+        ext_00465940(self);
+        ext_00465ED0(self);
+        ext_00465B00(self);
+        ext_00465DE0(self);
+
+        // Stack-local object at [ebp-0x11] passed as `this` to the app runner.
+        uint8_t local[0x0d] = {};
+        ext_0040BF20(local);
+        return TRUE;
+    } catch (...) {
+        // The exception argument at [ebp-0x1c] is written by the unwinder and
+        // is not recoverable from this function's disassembly; passed as null.
+        void* exc_arg = nullptr;
+        ext_00465FB0(self, exc_arg);
+        return FALSE;
+    }
+}
+} // namespace lift_00466970
