@@ -10382,3 +10382,158 @@ void __thiscall fn_0056CE30(void* self, void* srcNode, void* dstParent) {
     ext_0056D170(self, srcNode, dstNode);
 }
 } // namespace lift_0056CE30
+
+// [0x005614E0]
+namespace lift_005614E0 {
+// @name Unknown::SampleTransformAtTimestamp
+// @class Unknown
+// @summary Samples position (and optionally rotation when +0x4B8 >= 6) from an object's animation track at a given timestamp.
+// @field Unknown +0x5C float[9] transform_matrix
+// @field Unknown +0x4B8 int32_t version_or_mode
+
+struct Vec3 {
+    float x, y, z;
+};
+
+struct Mat3x3 {
+    float m[9];
+    int32_t order;
+};
+
+struct SampleVec {
+    void* begin;
+    void* end;
+    void* cap;
+};
+
+extern void __stdcall ext_0055E1A0(void* obj, int32_t val1, int32_t val2);
+extern void* __fastcall ext_006C9360(void* self);
+extern void* __fastcall ext_006DE7C0(void* self, int edx_unused, char* path);
+extern int64_t* __fastcall ext_006E53E0(void* self, int edx_unused, int64_t* out, int64_t target, const uint8_t* flags);
+extern int64_t* __fastcall ext_006E5230(void* self, int edx_unused, int64_t* out, int64_t target, const uint8_t* flags);
+extern void* __fastcall ext_006C93D0(void* self, int edx_unused, int64_t ts, const uint8_t* flags);
+extern void* __fastcall ext_006C93F0(void* self, int edx_unused, int64_t ts, const uint8_t* flags);
+extern void* __fastcall ext_006C9410(void* self, int edx_unused, int64_t ts, const uint8_t* flags);
+extern double __fastcall ext_006CD350(void* self);
+extern Vec3* __fastcall ext_00553340(void* self, int edx_unused, Vec3* out, Vec3 v);
+extern double __fastcall ext_006DADE0(void* self);
+extern bool __fastcall ext_00561290(void* vec, int edx_unused, const float* a, const float* b, uint8_t flag);
+extern void* __cdecl ext_005285A0(int32_t mode);
+extern uint32_t __fastcall ext_006C3500(void* self, int edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006C3590(void* self, int edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006D23F0(uint32_t self, int edx_unused, uint32_t index);
+extern void __fastcall ext_00694A70(void* self, int edx_unused, int32_t order_bits, const float* angles);
+extern float* __fastcall ext_005542B0(void* self, int edx_unused, float* out, const float* m);
+extern void __fastcall ext_00694B60(const float* mat, int edx_unused, int32_t order, float* out);
+extern void __cdecl ext_006A5C5C(void* ptr);
+
+extern void (*mem_00925134)(void);
+
+static void init_identity_3x3(float* m) {
+    for (int i = 0; i < 9; ++i) {
+        m[i] = 0.0f;
+    }
+    m[0] = 1.0f;
+    m[4] = 1.0f;
+    m[8] = 1.0f;
+}
+
+extern void __fastcall fn_005614E0(void* self, int edx_unused, float* out_pos, void* obj, uint32_t unused_arg, int64_t target) {
+    (void)edx_unused;
+    (void)unused_arg;
+
+    ext_0055E1A0(obj, 8, 2);
+
+    void* node_base = ext_006C9360(obj);
+    void* node = ext_006DE7C0(node_base, 0, reinterpret_cast<char*>(0x0092F1A0));
+
+    int64_t t_next = 0;
+    ext_006E53E0(node, 0, &t_next, target, nullptr);
+
+    int64_t t_prev = 0;
+    ext_006E5230(node, 0, &t_prev, target, nullptr);
+
+    void* xform = static_cast<uint8_t*>(self) + 0x5C;
+
+    Vec3 v1_raw;
+    v1_raw.x = static_cast<float>(ext_006CD350(ext_006C93D0(obj, 0, t_next, nullptr)));
+    v1_raw.y = static_cast<float>(ext_006CD350(ext_006C93F0(obj, 0, t_next, nullptr)));
+    v1_raw.z = static_cast<float>(ext_006CD350(ext_006C9410(obj, 0, t_next, nullptr)));
+    Vec3 v1_tmp;
+    Vec3* v1_ptr = ext_00553340(xform, 0, &v1_tmp, v1_raw);
+    Vec3 v1 = *v1_ptr;
+
+    Vec3 v2_raw;
+    v2_raw.x = static_cast<float>(ext_006CD350(ext_006C93D0(obj, 0, t_prev, nullptr)));
+    v2_raw.y = static_cast<float>(ext_006CD350(ext_006C93F0(obj, 0, t_prev, nullptr)));
+    v2_raw.z = static_cast<float>(ext_006CD350(ext_006C9410(obj, 0, t_prev, nullptr)));
+    Vec3 v2_tmp;
+    Vec3* v2_ptr = ext_00553340(xform, 0, &v2_tmp, v2_raw);
+    Vec3 v2 = *v2_ptr;
+
+    SampleVec vec = {nullptr, nullptr, nullptr};
+    float t_next_f = static_cast<float>(ext_006DADE0(&t_next));
+    ext_00561290(&vec, 0, &t_next_f, &v1.x, 0);
+
+    float t_prev_f = static_cast<float>(ext_006DADE0(&t_prev));
+    ext_00561290(&vec, 0, &t_prev_f, &v2.x, 0);
+
+    void* interp = ext_005285A0(1);
+    if (vec.begin > vec.end) {
+        mem_00925134();
+    }
+
+    float target_f = static_cast<float>(ext_006DADE0(&target));
+    using InterpFn = Vec3*(__fastcall*)(void* self, int edx_unused, Vec3* out, void* begin, float t);
+    void** vtable = *reinterpret_cast<void***>(interp);
+    InterpFn interp_fn = reinterpret_cast<InterpFn>(vtable[1]);
+    Vec3 interp_out;
+    Vec3* res = interp_fn(interp, 0, &interp_out, vec.begin, target_f);
+
+    out_pos[0] = res->x;
+    out_pos[1] = res->y;
+    out_pos[2] = res->z;
+
+    if (lift_field<int32_t>(self, 0x4B8) >= 6) {
+        uint32_t s0 = ext_006C3500(obj, 0, 0);
+        Vec3 a1_raw;
+        a1_raw.x = static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(s0, 0, 0)));
+        a1_raw.y = static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(s0, 0, 1)));
+        a1_raw.z = static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(s0, 0, 2)));
+        Vec3 a1_tmp;
+        Vec3* a1_ptr = ext_00553340(xform, 0, &a1_tmp, a1_raw);
+        float angles1[3] = {a1_ptr->x, a1_ptr->y, a1_ptr->z};
+
+        Mat3x3 m1;
+        init_identity_3x3(m1.m);
+        ext_00694A70(&m1, 0, 0, angles1);
+
+        uint32_t s1 = ext_006C3590(obj, 0, 0);
+        Vec3 a2_raw;
+        a2_raw.x = static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(s1, 0, 0)));
+        a2_raw.y = static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(s1, 0, 1)));
+        a2_raw.z = static_cast<float>(*reinterpret_cast<double*>(ext_006D23F0(s1, 0, 2)));
+        Vec3 a2_tmp;
+        Vec3* a2_ptr = ext_00553340(xform, 0, &a2_tmp, a2_raw);
+        float angles2[3] = {a2_ptr->x, a2_ptr->y, a2_ptr->z};
+
+        Mat3x3 m2;
+        init_identity_3x3(m2.m);
+        ext_00694A70(&m2, 0, 0, angles2);
+
+        Mat3x3 m3;
+        init_identity_3x3(m3.m);
+        ext_00694A70(&m3, 0, 0, nullptr);
+
+        float mul1[9];
+        float mul2[9];
+        float* r1 = ext_005542B0(&m2, 0, mul1, m1.m);
+        float* r2 = ext_005542B0(r1, 0, mul2, m3.m);
+        ext_00694B60(r2, 0, 0, out_pos);
+    }
+
+    if (vec.begin != nullptr) {
+        ext_006A5C5C(vec.begin);
+    }
+}
+} // namespace lift_005614E0
