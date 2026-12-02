@@ -258,47 +258,6 @@ extern void __thiscall fn_0074B330(void* self) {
 }
 } // namespace lift_0074B330
 
-// [0x0074F710] sub_0074F710 (134 bytes)
-namespace lift_0074F710 {
-// Known callee 0x0074F7A0: Compare3Int32Keys (Three-key ordering compare of two 12-byte records: keys at +0x00, +0x08, +0x04 (in that priority); returns 0 if all equal, else 1 or -1.)
-extern int ext_0074F7A0(const void* a, const void* b);
-// IAT slots for MSVCR80 realloc (0x925290) and qsort (0x925298).
-extern void* mem_00925290;
-extern void* mem_00925298;
-
-// @name AppendRecordSorted16
-// @class ObjLoader
-// @summary Appends a 16-byte record to a growable array (grows by 10 when full), stamps its slot index into dword +0x0C, re-sorts the array with Compare3Int32Keys, and returns the new record's index.
-// @field Record16 +0x00 uint32_t field_0x00
-// @field Record16 +0x04 uint32_t field_0x04
-// @field Record16 +0x08 uint32_t field_0x08
-// @field Record16 +0x0C uint32_t field_0x0C
-int fn_0074F710(void** buf, int32_t* capacity, int32_t* count, const void* rec) {
-    if (*capacity == *count) {
-        *capacity += 10;
-        auto realloc_fn = reinterpret_cast<void* (*)(void*, size_t)>(mem_00925290);
-        *buf = realloc_fn(*buf, static_cast<size_t>(*capacity) << 4);
-    }
-
-    const int32_t n = *count;
-    auto* base = static_cast<unsigned char*>(*buf);
-    auto* dst = reinterpret_cast<uint32_t*>(base + (static_cast<size_t>(n) << 4));
-    const auto* src = static_cast<const uint32_t*>(rec);
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[3] = static_cast<uint32_t>(n);
-
-    *count = n + 1;
-
-    auto qsort_fn = reinterpret_cast<void (*)(void*, size_t, size_t,
-                                              int (*)(const void*, const void*))>(mem_00925298);
-    qsort_fn(*buf, static_cast<size_t>(n + 1), 16, &ext_0074F7A0);
-    return n;
-}
-} // namespace lift_0074F710
-
 // [0x0074AE00] sub_0074AE00 (32 bytes)
 namespace lift_0074AE00 {
 // Callees listed in metadata but not called by these bytes. Address-only references
@@ -8177,3 +8136,45 @@ uint8_t __thiscall fn_00744A20(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00744A20
+
+// [0x0074F710]
+namespace lift_0074F710 {
+extern void* (__cdecl* mem_00925290)(void*, size_t);
+extern void (__cdecl* mem_00925298)(void*, size_t, size_t, int (__cdecl*)(const void*, const void*));
+
+// @name insertAndSortEntry16
+// @summary Appends a 16-byte entry to a dynamic array (growing by 10), tags it with its insertion index, and sorts with qsort
+int32_t __cdecl sub_0074F710(void** arrayPtr, int32_t* capacityPtr, int32_t* countPtr, const void* newElem) {
+    int32_t cap = *capacityPtr;
+    if (cap == *countPtr) {
+        cap += 10;
+        *capacityPtr = cap;
+        *arrayPtr = mem_00925290(*arrayPtr, static_cast<size_t>(cap) << 4);
+    }
+
+    int32_t idx = *countPtr;
+    uint8_t* base = static_cast<uint8_t*>(*arrayPtr);
+    uint32_t* dst = reinterpret_cast<uint32_t*>(base + (static_cast<size_t>(idx) << 4));
+    const uint32_t* src = static_cast<const uint32_t*>(newElem);
+
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+
+    idx = *countPtr;
+    base = static_cast<uint8_t*>(*arrayPtr);
+    *reinterpret_cast<int32_t*>(base + (static_cast<size_t>(idx) << 4) + 0xc) = idx;
+
+    idx = *countPtr;
+    base = static_cast<uint8_t*>(*arrayPtr);
+    int32_t result = *reinterpret_cast<int32_t*>(base + (static_cast<size_t>(idx) << 4) + 0xc);
+    int32_t newCount = idx + 1;
+    *countPtr = newCount;
+
+    auto cmp = reinterpret_cast<int (__cdecl*)(const void*, const void*)>(static_cast<uintptr_t>(0x0074F7A0));
+    mem_00925298(*arrayPtr, static_cast<size_t>(newCount), 0x10, cmp);
+
+    return result;
+}
+} // namespace lift_0074F710
