@@ -9507,3 +9507,82 @@ uint8_t __cdecl fn_00785E70(void* self, int index, int minIndex, int maxIndex, f
     return 1;
 }
 } // namespace lift_00785E70
+
+// [0x00785CA0]
+namespace lift_00785CA0 {
+// @name Unknown::simplifyRange_00785CA0
+// @class Unknown
+// @summary Simplifies or removes redundant entries in a range based on neighborhood tolerance.
+// @field Unknown +0x20 uint8_t[1] field_0x20
+// @field Unknown +0x80 double tolerance
+// @field Unknown +0xA9 uint8_t keepEndpoints
+
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern int32_t __fastcall ext_00785550(void* self, uint32_t edx_unused, void* obj);
+extern void* __thiscall ext_006CA020(void* self, int n);
+extern float __fastcall ext_006C9E80(void* self);
+extern int32_t __fastcall ext_007854A0(void* self, uint32_t edx_unused, void* obj);
+extern uint8_t __cdecl ext_00785E70(void* self, int index, int minIndex, int maxIndex, float minVal, float maxVal);
+extern void __thiscall ext_006CE8B0(void* self, int startIdx, int endIdx);
+extern void __fastcall ext_006CA2F0(void* self, void* edx_unused);
+extern uint32_t __fastcall ext_006CD330(void* self, void* edx_unused, uint32_t value);
+
+extern uint8_t __thiscall fn_00785CA0(void* self, void* obj) {
+    if (ext_006CA6A0(obj) == 0) {
+        ext_006E7410(static_cast<uint8_t*>(self) + 0x20, 0, 0x00AAF430u);
+        return 0;
+    }
+
+    int32_t index = ext_00785550(self, 0, obj) - 1;
+    int32_t startRun = 0;
+
+    while (true) {
+        void* entry = ext_006CA020(obj, index);
+        float val = ext_006C9E80(entry);
+        int32_t minIdx = ext_007854A0(self, 0, obj);
+        int32_t maxIdx = ext_00785550(self, 0, obj) - 1;
+
+        double tol = lift_field<double>(self, 0x80);
+        float minVal = static_cast<float>(static_cast<double>(val) - tol);
+        float maxVal = static_cast<float>(static_cast<double>(val) + tol);
+        int32_t count = 0;
+
+        if (index < minIdx) {
+            break;
+        }
+
+        while (index >= minIdx) {
+            if (ext_00785E70(obj, index, minIdx, maxIdx, minVal, maxVal) != 0) {
+                startRun = index;
+                --index;
+                ++count;
+            } else {
+                --index;
+                break;
+            }
+        }
+
+        if (count > 0) {
+            int32_t total = ext_006CA6A0(obj);
+            if (count != total) {
+                ext_006CE8B0(obj, startRun, count + startRun - 1);
+            } else if (lift_field<uint8_t>(self, 0xA9) != 0) {
+                ext_006CE8B0(obj, minIdx + 1, maxIdx);
+            } else {
+                void* firstEntry = ext_006CA020(obj, 0);
+                float firstVal = ext_006C9E80(firstEntry);
+                ext_006CA2F0(obj, nullptr);
+                ext_006CD330(obj, nullptr, std::bit_cast<uint32_t>(firstVal));
+            }
+        }
+
+        if (index < minIdx) {
+            break;
+        }
+    }
+
+    return 1;
+}
+} // namespace lift_00785CA0
