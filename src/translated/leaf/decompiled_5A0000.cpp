@@ -11360,3 +11360,204 @@ void* __thiscall sub_005A9BC0(void* self) {
     return self;
 }
 } // namespace lift_005A9BC0
+
+// [0x005AD3F0]
+namespace lift_005AD3F0 {
+// @name Unknown::reconcileAndDispatchPairs_005AD3F0
+// @class Unknown
+// @summary Iterates over object pairs at +0x78, dynamic-casts them to matching types, reconciles bindings at +0xa0, dispatches newly allocated objects via +0x210, and optionally logs to std::cout.
+// @field Unknown +0x78 uint8_t[12] field_0x78
+// @field Unknown +0xa0 uint8_t field_0xa0
+// @field Unknown +0x200 uint8_t field_0x200
+// @field Unknown +0x210 void* field_0x210
+
+
+extern void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2);
+extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfdelta, void* src_type, void* target_type, int32_t is_reference);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005AC670(void* self, uint32_t arg);
+extern void __thiscall ext_00666670(void* self, void* arg);
+extern void __thiscall ext_00697340(void* self, void* arg1, void* arg2, uint32_t arg3);
+extern void* __thiscall ext_005AC9C0(void* self, void* arg1, void* arg2, void* arg3);
+extern void* __cdecl ext_00435D00(void* os, const char* str);
+extern void __thiscall ext_006667D0(void* self);
+
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E98;
+
+namespace {
+
+using StdStringCtorFn = void* (__thiscall*)(void* self, const char* str);
+using StdStringDtorFn = void (__thiscall*)(void* self);
+using InvalidParamFn = void (__cdecl*)();
+using OstreamInsertStrFn = void* (__cdecl*)(void* os, const void* str);
+using OstreamEndlFn = void* (__thiscall*)(void* os, void* manipulator);
+using GetNameFn = void* (__thiscall*)(void* self, void* out_str);
+
+struct PairEntry {
+    void* first;
+    void* second;
+};
+
+static void log_pair(PairEntry* entry, const char* prefix) {
+    uint8_t str0[0x1c] = {};
+    uint8_t str1[0x1c] = {};
+
+    void* obj1 = entry->second;
+    void** vt1 = *reinterpret_cast<void***>(obj1);
+    auto get_name1 = reinterpret_cast<GetNameFn>(vt1[3]);
+    void* name1 = get_name1(obj1, str1);
+
+    void* obj0 = entry->first;
+    void** vt0 = *reinterpret_cast<void***>(obj0);
+    auto get_name0 = reinterpret_cast<GetNameFn>(vt0[3]);
+    void* name0 = get_name0(obj0, str0);
+
+    void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+    void* endl_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+    auto insert_std_str = reinterpret_cast<OstreamInsertStrFn>(static_cast<uintptr_t>(mem_00924E94));
+    auto insert_manip = reinterpret_cast<OstreamEndlFn>(static_cast<uintptr_t>(mem_00924E98));
+
+    void* os = ext_00435D00(cout_ptr, prefix);
+    os = insert_std_str(os, name0);
+    os = ext_00435D00(os, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095F660)));
+    os = insert_std_str(os, name1);
+    insert_manip(os, endl_ptr);
+
+    auto str_dtor = reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    str_dtor(str0);
+    str_dtor(str1);
+}
+
+static void dispatch_pair(void* self, void* arg1, void* arg2) {
+    void* obj = ext_006A5C62(0xa8);
+    if (obj) {
+        obj = ext_005AC9C0(obj, arg1, arg2, static_cast<uint8_t*>(self) + 0x200);
+    }
+    ext_00666670(lift_field<void*>(self, 0x210), obj);
+}
+
+} // namespace
+
+void __thiscall fn_005AD3F0(void* self, uint8_t arg0) {
+    uint8_t temp_str[0x1c] = {};
+    uint8_t guard[0x14] = {};
+
+    auto str_ctor = reinterpret_cast<StdStringCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto str_dtor = reinterpret_cast<StdStringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    str_ctor(temp_str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093A4C0)));
+    ext_00666320(guard, lift_field<void*>(self, 0x210), temp_str);
+    str_dtor(temp_str);
+
+    uint32_t saved_18c = 0;
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x78;
+    PairEntry* it = *reinterpret_cast<PairEntry**>(vec + 0x04);
+    PairEntry* end = *reinterpret_cast<PairEntry**>(vec + 0x08);
+    if (it > end) {
+        invalid_param();
+    }
+
+    for (;;) {
+        end = *reinterpret_cast<PairEntry**>(vec + 0x08);
+        if (*reinterpret_cast<PairEntry**>(vec + 0x04) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<PairEntry**>(vec + 0x08)) {
+            invalid_param();
+        }
+
+        void* base_rtti = reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2E2BC));
+
+        void* c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FBBC)), 0);
+        void* c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FBBC)), 0);
+        if (c0 && c1) {
+            if (saved_18c == 0) {
+                saved_18c = lift_field<uint32_t>(c1, 0x18c);
+                void* obj = ext_006A5C62(0x14);
+                if (obj) {
+                    obj = ext_005AC670(obj, saved_18c);
+                }
+                ext_00666670(lift_field<void*>(self, 0x210), obj);
+            }
+            if (lift_field<uint8_t>(c0, 0x179) == 0 && lift_field<uint8_t>(c1, 0x179) == 0) {
+                ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                dispatch_pair(self, c1, c0);
+                if (arg0 != 0) {
+                    log_pair(it, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095F648)));
+                }
+            }
+        } else {
+            c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FB78)), 0);
+            c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FB78)), 0);
+            if (c0 && c1) {
+                ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                dispatch_pair(self, c1, c0);
+                if (arg0 != 0) {
+                    log_pair(it, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095F634)));
+                }
+            } else {
+                c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FC0C)), 0);
+                c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FC0C)), 0);
+                if (c0 && c1) {
+                    ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                    dispatch_pair(self, c1, c0);
+                    if (arg0 != 0) {
+                        log_pair(it, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095F618)));
+                    }
+                } else {
+                    c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FC34)), 0);
+                    c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FC34)), 0);
+                    if (c0 && c1) {
+                        dispatch_pair(self, c1, c0);
+                        if (arg0 != 0) {
+                            log_pair(it, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095F604)));
+                        }
+                    } else {
+                        c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FBE4)), 0);
+                        c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FBE4)), 0);
+                        if (c0 && c1) {
+                            ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                            dispatch_pair(self, c1, c0);
+                            if (arg0 != 0) {
+                                log_pair(it, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095F5F0)));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (it >= *reinterpret_cast<PairEntry**>(vec + 0x08)) {
+            invalid_param();
+        }
+        ++it;
+    }
+
+    if (saved_18c != 0) {
+        void* obj = ext_006A5C62(0x14);
+        if (obj) {
+            obj = ext_005AC670(obj, saved_18c);
+        }
+        ext_00666670(lift_field<void*>(self, 0x210), obj);
+    }
+
+    if (arg0 != 0) {
+        void* cout_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0));
+        void* endl_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924E90));
+        auto insert_manip = reinterpret_cast<OstreamEndlFn>(static_cast<uintptr_t>(mem_00924E98));
+        insert_manip(cout_ptr, endl_ptr);
+    }
+
+    ext_006667D0(guard);
+}
+} // namespace lift_005AD3F0
