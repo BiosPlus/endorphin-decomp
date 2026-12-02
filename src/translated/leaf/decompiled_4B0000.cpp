@@ -7664,3 +7664,67 @@ void __thiscall fn_004BD0A0(void* self, void* record) {
     }
 }
 } // namespace lift_004BD0A0
+
+// [0x004B6180]
+namespace lift_004B6180 {
+// @name sub_004B6180
+// @summary Copies a string into +0x04, lazily initializes global registry 0x00AE0DC8, runs a temporary container operation, and sets status flags at +0x00/+0x02/+0x03.
+// @field Unknown +0x00 uint8_t field_0x00
+// @field Unknown +0x02 uint8_t field_0x02
+// @field Unknown +0x03 uint8_t field_0x03
+// @field Unknown +0x04 uint8_t[0x1C] field_0x04
+
+extern uint32_t mem_00AE0E00;
+extern uint32_t mem_00AE0DF8;
+extern void* (__thiscall* mem_00924FDC)(void* self, const void* src);
+extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall* mem_00924FF4)(void* self);
+
+extern void* __thiscall ext_00687150(void* this_ptr, void* arg1);
+extern int ext_006A6C87(void* fn);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004919B0(void* self, uint32_t arg0);
+extern void* __thiscall ext_006870D0(void* self, const void* src, void* out);
+extern void* __thiscall ext_006609B0(void* self, uint32_t arg1);
+extern void* __thiscall ext_00680F90(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void __thiscall ext_0048B4C0(void* self);
+extern void __thiscall ext_006601E0(void* self);
+
+void __thiscall fn_004B6180(void* self, const void* arg0) {
+    mem_00924FDC(static_cast<uint8_t*>(self) + 0x04, arg0);
+
+    if ((mem_00AE0E00 & 1u) == 0) {
+        mem_00AE0E00 |= 1u;
+        uint8_t tmp_str[0x20];
+        mem_00924FE4(tmp_str, reinterpret_cast<const char*>(0x00928B5D));
+        ext_00687150(reinterpret_cast<void*>(0x00AE0DC8), tmp_str);
+        mem_00924FF4(tmp_str);
+        ext_006A6C87(reinterpret_cast<void*>(0x009182E0));
+    }
+
+    if (mem_00AE0DF8 == 0) {
+        void* obj = ext_006A5C62(0x68);
+        void* res = (obj != nullptr) ? ext_004919B0(obj, 0) : nullptr;
+        void* esi = (res != nullptr) ? (static_cast<uint8_t*>(res) + 0x10) : nullptr;
+
+        uint8_t tmp_str[0x20];
+        mem_00924FE4(tmp_str, reinterpret_cast<const char*>(0x0093A708));
+        ext_006870D0(reinterpret_cast<void*>(0x00AE0DC8), tmp_str, esi);
+        mem_00924FF4(tmp_str);
+    }
+
+    uint8_t local_40[0x10];
+    ext_006609B0(local_40, 0x00AE0DC8);
+
+    uint8_t local_9c[0x60];
+    ext_00680F90(local_9c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg0)), 0, 1, 0);
+
+    lift_field<uint8_t>(self, 0x03) = 1;
+    lift_field<uint8_t>(self, 0x02) = 0;
+
+    ext_0048B4C0(local_9c);
+    ext_006601E0(local_40);
+
+    lift_field<uint8_t>(self, 0x00) = 1;
+}
+} // namespace lift_004B6180
