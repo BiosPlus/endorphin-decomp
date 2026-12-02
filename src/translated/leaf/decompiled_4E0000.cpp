@@ -8457,3 +8457,155 @@ extern void __thiscall fn_004E4350(void* self, void* arg0, uint32_t arg1) {
     }
 }
 } // namespace lift_004E4350
+
+// [0x004E6BF0]
+namespace lift_004E6BF0 {
+extern void* __thiscall ext_004C32A0(void* self, void* src);
+extern void __thiscall ext_004C4C70(void* self, void* src);
+extern void __thiscall ext_005A9110(void* self);
+extern void __thiscall ext_0065F100(void* self);
+extern void __thiscall ext_005B5BA0(void* self, void* other);
+extern void __thiscall ext_006720C0(void* self);
+extern void __thiscall ext_005ABA70(void* self, void* other);
+extern uint32_t* __cdecl ext_004E13C0(uint32_t* dst, uint32_t value);
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void __thiscall ext_004C4650(void* self, uint32_t val);
+extern uint32_t __cdecl ext_00594000(void);
+extern void __thiscall ext_00662420(void* self, uint32_t arg);
+
+static inline uint32_t addr32(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+
+// @name Unknown::copyCtor_004E6BF0
+// @class Unknown
+// @summary Copy-constructs an Unknown object from another instance: installs vtables, copy-constructs the TreeMap, string/list sub-objects and the AnimatableTransformDerived at +0x9E0, copies scalar fields, then links the tail pointer at +0xB70.
+// @field Unknown +0x0 uint32_t field_0x00
+// @field Unknown +0x4 uint32_t field_0x04
+// @field Unknown +0x8 uint32_t field_0x08
+// @field Unknown +0xC uint32_t field_0x0c
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 uint32_t field_0x154
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x180 uint32_t field_0x180
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x18C uint8_t field_0x18c
+// @field Unknown +0x19C uint8_t field_0x19c
+// @field Unknown +0x7F8 uint8_t field_0x7f8
+// @field Unknown +0x8C4 uint8_t field_0x8c4
+// @field Unknown +0x934 uint8_t field_0x934
+// @field Unknown +0x940 void* field_0x940
+// @field Unknown +0x984 uint32_t field_0x984
+// @field Unknown +0x988 uint32_t field_0x988
+// @field Unknown +0x98C uint32_t field_0x98c
+// @field Unknown +0x990 uint8_t field_0x990
+// @field Unknown +0x994 float field_0x994
+// @field Unknown +0x998 float field_0x998
+// @field Unknown +0x99C uint8_t field_0x99c
+// @field Unknown +0x9A0 uint32_t field_0x9a0
+// @field Unknown +0x9A4 uint32_t field_0x9a4
+// @field Unknown +0x9A8 uint8_t field_0x9a8
+// @field Unknown +0x9B4 uint32_t field_0x9b4
+// @field Unknown +0x9B8 uint32_t field_0x9b8
+// @field Unknown +0x9BC uint32_t field_0x9bc
+// @field Unknown +0x9C0 uint32_t field_0x9c0
+// @field Unknown +0x9C4 uint32_t field_0x9c4
+// @field Unknown +0x9D0 uint32_t field_0x9d0
+// @field Unknown +0x9D4 uint8_t field_0x9d4
+// @field Unknown +0x9D5 uint8_t field_0x9d5
+// @field Unknown +0x9D6 uint8_t field_0x9d6
+// @field Unknown +0x9D8 float field_0x9d8
+// @field Unknown +0x9DC float field_0x9dc
+// @field Unknown +0x9E0 uint32_t field_0x9e0
+// @field Unknown +0x9E4 uint32_t field_0x9e4
+// @field Unknown +0x9E8 uint32_t field_0x9e8
+// @field Unknown +0x9EC uint32_t field_0x9ec
+// @field Unknown +0xB30 uint32_t field_0xb30
+// @field Unknown +0xB70 uint32_t field_0xb70
+// @field Unknown +0xB74 uint32_t field_0xb74
+// @field Unknown +0xB78 uint32_t field_0xb78
+
+extern void* __thiscall fn_004E6BF0(void* self, void* src) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t* edi = static_cast<uint8_t*>(src);
+
+    ext_004C32A0(esi, src);
+    lift_field<uint32_t>(esi, 0x180) = 0x949d5c;
+    lift_field<uint32_t>(esi, 0x184) = 0x949d64;
+    lift_field<uint32_t>(esi, 0x188) = 0x947afc;
+
+    lift_field<uint32_t>(esi, 0x0) = 0x94af44;
+    lift_field<uint32_t>(esi, 0x4) = 0x94aefc;
+    lift_field<uint32_t>(esi, 0x8) = 0x94aebc;
+    lift_field<uint32_t>(esi, 0xc) = 0x94ae6c;
+    lift_field<uint32_t>(esi, 0x150) = 0x94ae58;
+    lift_field<uint32_t>(esi, 0x154) = 0x94ae48;
+    lift_field<uint32_t>(esi, 0x158) = 0x94ae1c;
+    lift_field<uint32_t>(esi, 0x180) = 0x94ae14;
+    lift_field<uint32_t>(esi, 0x184) = 0x94ae0c;
+    lift_field<uint32_t>(esi, 0x188) = 0x94ae00;
+
+    ext_004C4C70(esi + 0x18c, edi + 0x18c);
+    ext_005A9110(esi + 0x19c);
+    ext_0065F100(esi + 0x7f8);
+    ext_005B5BA0(esi + 0x934, edi + 0x934);
+
+    lift_field<uint32_t>(esi, 0x984) = 0;
+    lift_field<uint32_t>(esi, 0x988) = 0;
+    lift_field<uint32_t>(esi, 0x98c) = 0;
+    lift_field<uint8_t>(esi, 0x990) = lift_field<uint8_t>(edi, 0x990);
+    lift_field<float>(esi, 0x994) = lift_field<float>(edi, 0x994);
+    lift_field<uint8_t>(esi, 0x99c) = 0;
+    lift_field<float>(esi, 0x998) = lift_field<float>(edi, 0x998);
+    lift_field<uint32_t>(esi, 0x9a0) = lift_field<uint32_t>(edi, 0x9a0);
+    lift_field<uint32_t>(esi, 0x9a4) = lift_field<uint32_t>(edi, 0x9a4);
+    ext_006720C0(esi + 0x9a8);
+    lift_field<uint32_t>(esi, 0x9b4) = 0;
+    lift_field<uint32_t>(esi, 0x9b8) = 0;
+    lift_field<uint32_t>(esi, 0x9bc) = 0;
+    lift_field<uint32_t>(esi, 0x9c0) = 0;
+    lift_field<uint32_t>(esi, 0x9c4) = 0;
+    lift_field<uint32_t>(esi, 0x9d0) = lift_field<uint32_t>(edi, 0x9d0);
+    lift_field<uint8_t>(esi, 0x9d4) = lift_field<uint8_t>(edi, 0x9d4);
+    lift_field<uint8_t>(esi, 0x9d5) = lift_field<uint8_t>(edi, 0x9d5);
+    lift_field<float>(esi, 0x9d8) = 0.0f;
+    lift_field<uint8_t>(esi, 0x9d6) = lift_field<uint8_t>(edi, 0x9d6);
+    lift_field<float>(esi, 0x9dc) = 0.0f;
+
+    uint8_t* ebp = esi + 0x9e0;
+    ext_005ABA70(ebp, edi + 0x9e0);
+    lift_field<uint32_t>(ebp, 0x0) = 0x93ee24;
+    lift_field<uint32_t>(ebp, 0x4) = 0x93eddc;
+    lift_field<uint32_t>(ebp, 0x8) = 0x93ed9c;
+    lift_field<uint32_t>(ebp, 0xc) = 0x93ed4c;
+    lift_field<uint32_t>(ebp, 0x150) = 0x93ed38;
+    lift_field<uint32_t>(esi, 0xb74) = 0;
+    lift_field<uint32_t>(esi, 0xb78) = 0;
+
+    void* p940 = lift_field<void*>(esi, 0x940);
+    void** vt940 = *reinterpret_cast<void***>(p940);
+    using VFunc28 = void(__thiscall*)(void*, void*, void*);
+    reinterpret_cast<VFunc28>(vt940[0x28 / 4])(p940, esi + 0x19c, esi + 0x8c4);
+
+    uint32_t local = 0;
+    uint32_t* r = ext_004E13C0(&local, addr32(esi));
+    uint8_t* esi_9a8 = esi + 0x9a8;
+    ext_0041CF50(esi_9a8, r);
+
+    if (local != 0) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(local));
+        void** vt_obj = *reinterpret_cast<void***>(obj);
+        using VFun78 = void(__thiscall*)(void*, uint32_t*);
+        reinterpret_cast<VFun78>(vt_obj[0x78 / 4])(obj, &local);
+    }
+
+    ext_004C4650(esi + 0x18c, addr32(esi_9a8));
+    uint32_t g = ext_00594000();
+    uint8_t* sub = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(g)) + 0x1c8;
+    ext_00662420(sub, addr32(esi + 0x184));
+    lift_field<uint32_t>(esi, 0xb70) = addr32(esi + 0x188);
+
+    return esi;
+}
+} // namespace lift_004E6BF0
