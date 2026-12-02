@@ -8,13 +8,19 @@
 // Recovered field layout for MD5Context:
 namespace lifted_layout {
 struct MD5Context_Fields {
-    // +0x0   uint32_t                 field_0x00  (evidence: 0x00869380, 0x0086EFD0)
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x00869380, 0x0086EFD0)
-    // +0x8   uint32_t                 field_0x08  (evidence: 0x00869380, 0x0086EFD0)
-    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00869380, 0x0086EFD0)
+    // +0x0   uint32_t                 field_0x00  (evidence: 0x00869380, 0x0086EFD0) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 state0  (evidence: 0x00869460) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x00869380, 0x0086EFD0) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 state1  (evidence: 0x00869460) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 field_0x08  (evidence: 0x00869380, 0x0086EFD0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 state2  (evidence: 0x00869460) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 field_0x0C  (evidence: 0x00869380, 0x0086EFD0) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 state3  (evidence: 0x00869460) // CONFLICT: multiple definitions at +0xC
     // +0x10  uint32_t                 bitCountLo  (evidence: 0x008693B0) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 count0  (evidence: 0x00869460) // CONFLICT: multiple definitions at +0x10
     // +0x10  uint32_t                 field_0x10  (evidence: 0x00869380, 0x0086EFD0) // CONFLICT: multiple definitions at +0x10
     // +0x14  uint32_t                 bitCountHi  (evidence: 0x008693B0) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 count1  (evidence: 0x00869460) // CONFLICT: multiple definitions at +0x14
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00869380, 0x0086EFD0) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint8_t                  buffer[64]  (evidence: 0x008693B0)
 };

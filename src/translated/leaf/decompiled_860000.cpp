@@ -9996,3 +9996,62 @@ void fn_008693B0(void* self, const uint8_t* data, uint32_t len) {
     ext_00869310(buffer + index, data + off, len - off);
 }
 } // namespace lift_008693B0
+
+// [0x00869460] sub_00869460 (208 bytes)
+namespace lift_00869460 {
+// Known callee 0x008693B0: MD5Context::update_008693B0 (Feeds `len` bytes into an MD5 context: updates the 64-bit bit count, fills and transforms the pending 64-byte block, then buffers the remainder.)
+extern void ext_008693B0(void* self, const uint8_t* data, uint32_t len);
+// Known callee 0x008692F0: fillBytes (Writes the low byte of a value to `count` consecutive bytes starting at `dst` (cdecl, memset-like; no-op when count is 0).)
+extern void ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+// RDATA padding block (0x80 followed by zeros), 0x00AC3900
+extern int mem_00AC3900;
+
+namespace {
+inline uint32_t read_u32_le(const uint8_t* p) {
+    return static_cast<uint32_t>(p[0]) | (static_cast<uint32_t>(p[1]) << 8) |
+           (static_cast<uint32_t>(p[2]) << 16) | (static_cast<uint32_t>(p[3]) << 24);
+}
+}  // namespace
+
+// @name MD5Context::final_00869460
+// @class MD5Context
+// @summary Finalizes an MD5 context: encodes the bit count, pads to 56 mod 64, appends the count, writes the 16-byte digest, and zeroes the 88-byte context.
+// @field MD5Context +0x00 uint32_t state0
+// @field MD5Context +0x04 uint32_t state1
+// @field MD5Context +0x08 uint32_t state2
+// @field MD5Context +0x0C uint32_t state3
+// @field MD5Context +0x10 uint32_t count0
+// @field MD5Context +0x14 uint32_t count1
+void fn_00869460(uint8_t* digest, void* ctx) {
+    uint8_t* c = static_cast<uint8_t*>(ctx);
+
+    // Encode the 64-bit bit count (count0 then count1, little-endian) into bits[8].
+    uint8_t bits[8];
+    uint32_t count0 = read_u32_le(c + 0x10);
+    uint32_t count1 = read_u32_le(c + 0x14);
+    for (int i = 0; i < 4; ++i) {
+        bits[i]     = static_cast<uint8_t>(count0 >> (8 * i));
+        bits[4 + i] = static_cast<uint8_t>(count1 >> (8 * i));
+    }
+
+    // Pad so that the message length is 56 mod 64.
+    uint32_t index = (count0 >> 3) & 0x3F;
+    uint32_t padLen = (index < 0x38) ? (0x38 - index) : (0x78 - index);
+    ext_008693B0(ctx, reinterpret_cast<const uint8_t*>(&mem_00AC3900), padLen);
+
+    // Append the encoded bit count.
+    ext_008693B0(ctx, bits, 8);
+
+    // Write the digest: state words 0..3, each little-endian, into digest[0..15].
+    for (int w = 0; w < 4; ++w) {
+        uint32_t v = read_u32_le(c + 4 * w);
+        digest[4 * w + 0] = static_cast<uint8_t>(v);
+        digest[4 * w + 1] = static_cast<uint8_t>(v >> 8);
+        digest[4 * w + 2] = static_cast<uint8_t>(v >> 16);
+        digest[4 * w + 3] = static_cast<uint8_t>(v >> 24);
+    }
+
+    // Zero the 88-byte context.
+    ext_008692F0(c, 0, 0x58);
+}
+} // namespace lift_00869460
