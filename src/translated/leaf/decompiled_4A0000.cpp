@@ -9024,3 +9024,28 @@ void __thiscall fn_004A68E0(void* self, void* nodePtr) {
     }
 }
 } // namespace lift_004A68E0
+
+// [0x004A5810]
+namespace lift_004A5810 {
+// @name sub_004A5810
+// @summary Sets field_0x200 to inverted low bit of arg and updates field_0x204 from field_0x258->field_0x168
+// @field Unknown +0x200 uint32_t field_0x200
+// @field Unknown +0x204 uintptr_t field_0x204
+// @field Unknown +0x258 uintptr_t field_0x258
+
+
+void __thiscall sub_004A5810(void* self, uint8_t flag) {
+    uint32_t inverted = static_cast<uint32_t>(static_cast<uint8_t>(~flag)) & 1u;
+    lift_field<uint32_t>(self, 0x200) = inverted;
+
+    uintptr_t obj = lift_field<uintptr_t>(self, 0x258);
+    if (obj != 0) {
+        uintptr_t inner = lift_field<uintptr_t>(reinterpret_cast<void*>(obj), 0x168);
+        if (inner != 0) {
+            lift_field<uintptr_t>(self, 0x204) = inner + 4;
+        } else {
+            lift_field<uintptr_t>(self, 0x204) = 0;
+        }
+    }
+}
+} // namespace lift_004A5810
