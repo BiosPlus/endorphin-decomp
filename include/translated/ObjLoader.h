@@ -8,7 +8,7 @@
 // Recovered field layout for ObjLoader:
 namespace lifted_layout {
 struct ObjLoader_Fields {
-    // +0x4   void*                    field_0x04  (evidence: 0x0074B9B0, 0x00750110, 0x00750570) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    field_0x04  (evidence: 0x0074B9B0, 0x00750110, 0x00750570, 0x007509E0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    scene  (evidence: 0x007516A0) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    sceneManager  (evidence: 0x0074D850) // CONFLICT: multiple definitions at +0x4
     // +0x4   void*                    targetScene  (evidence: 0x00753720) // CONFLICT: multiple definitions at +0x4

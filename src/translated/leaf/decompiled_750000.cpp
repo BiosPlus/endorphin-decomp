@@ -8537,3 +8537,172 @@ extern uint8_t __thiscall fn_007558D0(void* self, void* arg1, void* arg2, void* 
     return ok;
 }
 } // namespace lift_007558D0
+
+// [0x007509E0]
+namespace lift_007509E0 {
+// @name ObjLoader::parseBlock_007509E0
+// @class ObjLoader
+// @summary Parses a DXF-like block/section, builds geometry from POLYLINE/3DFACE/LINE/INSERT, applies transforms, and attaches to parent node.
+// @field ObjLoader +0x04 void* field_0x04
+
+
+    void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+    void* ext_006A5C62(uint32_t size);
+    int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+    void* __thiscall ext_006D3560(void* self, void* arg1);
+    uint8_t __thiscall ext_007515F0(void* self, uint32_t* outFlag, char* buf);
+    void __thiscall ext_00753F70(void* self, void* arr1, void* arr2);
+    void __thiscall ext_007531B0(void* self, void* mesh, void* faceArray);
+    void __thiscall ext_00752240(void* self, void* mesh, void* faceArray);
+    uint8_t __thiscall ext_00750EA0(void* self, void* arg0);
+    void ext_006A5C5C(void* ptr);
+    void __thiscall ext_006D2160(void* self);
+    void* __thiscall ext_00754870(void* self, void* arg0, void* arg1);
+    void* __thiscall ext_006C2F50(void* self, void* newChild);
+    uint32_t* __thiscall ext_006D23B0(uint32_t* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+    void __thiscall ext_006C32F0(void* self, void* arg);
+    void __thiscall ext_006D80A0(void* self);
+    void __thiscall ext_006C3280(void* self, void* arg);
+    void __thiscall ext_006C3210(void* self, void* arg);
+    uint8_t __thiscall ext_006C27E0(void* self, void* other);
+
+static inline void split_double(double v, uint32_t& lo, uint32_t& hi) {
+    uint64_t bits;
+    std::memcpy(&bits, &v, sizeof(bits));
+    lo = static_cast<uint32_t>(bits & 0xFFFFFFFFu);
+    hi = static_cast<uint32_t>(bits >> 32);
+}
+
+uint8_t __thiscall fn_007509E0(void* self, void* arg0, void* arg1, void* arg2, uint8_t arg3) {
+    uint8_t arr1[0x18];
+    uint8_t arr2[0x18];
+    ext_006D2130(arr1, 0x10, 0x20);
+    *reinterpret_cast<void**>(arr1 + 0x14) = arr1 + 0x10;
+
+    ext_006D2130(arr2, 0x10, 4);
+    *reinterpret_cast<void**>(arr2 + 0x14) = arr2 + 0x10;
+
+    uint8_t flag12 = 1;
+    uint8_t flag13 = 0;
+    uint32_t flag = 0;
+
+    char* buf = static_cast<char*>(ext_006A5C62(0x4D8));
+
+    uint32_t zero = 0;
+    ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &zero);
+    zero = 0;
+    ext_006D2170(arr2, *reinterpret_cast<int32_t*>(arr2), &zero);
+
+    void* field04 = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    arg1 = ext_006D3560(field04, arg1);
+    if (arg1 == nullptr) {
+        ext_006A5C5C(buf);
+        ext_006D2160(arr2);
+        ext_006D2160(arr1);
+        return 0;
+    }
+
+    if (!ext_007515F0(self, &flag, buf)) {
+        ext_006A5C5C(buf);
+        ext_006D2160(arr2);
+        ext_006D2160(arr1);
+        return 0;
+    }
+
+    for (;;) {
+        if (flag == 0) {
+            if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE85C)) == 0) {
+                flag12 = 0;
+                ext_00753F70(self, arr1, arr2);
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE854)) == 0) {
+                flag12 = 0;
+                ext_007531B0(self, arr1, arr2);
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE84C)) == 0) {
+                flag12 = 0;
+                ext_00752240(self, arr1, arr2);
+            } else if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE844)) == 0) {
+                if (arg3 != 0) {
+                    ext_00750EA0(self, arg0);
+                } else {
+                    flag13 = 1;
+                    ext_00750EA0(self, arg1);
+                }
+            }
+
+            if (flag == 0) {
+                if (std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE834)) == 0 ||
+                    std::strcmp(buf, reinterpret_cast<const char*>(0x00AAE83C)) == 0) {
+                    break;
+                }
+            }
+        }
+
+        if (!ext_007515F0(self, &flag, buf)) {
+            ext_006A5C5C(buf);
+            ext_006D2160(arr2);
+            ext_006D2160(arr1);
+            return 0;
+        }
+    }
+
+    if (flag12 != 0) {
+        if (flag13 == 0) {
+            void* mgr = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+            void** vtbl = *reinterpret_cast<void***>(mgr);
+            using VFn74 = void(__thiscall*)(void*, void*, int32_t);
+            reinterpret_cast<VFn74>(vtbl[0x74 / 4])(mgr, arg1, 1);
+
+            ext_006A5C5C(buf);
+            ext_006D2160(arr2);
+            ext_006D2160(arr1);
+            return 1;
+        }
+    } else {
+        void* mesh = ext_00754870(self, arr1, arr2);
+        if (mesh != nullptr) {
+            ext_006C2F50(arg1, mesh);
+        }
+    }
+
+    const double* vals = static_cast<const double*>(arg2);
+    const double one = *reinterpret_cast<const double*>(0x0092A270);
+    const double zero_d = *reinterpret_cast<const double*>(0x0092A278);
+
+    uint32_t tmp[8];
+
+    if (vals[3] != one || vals[4] != 1.0 || vals[5] != 1.0) {
+        uint32_t lo3, hi3, lo5, hi5, lo_ny, hi_ny;
+        split_double(vals[3], lo3, hi3);
+        split_double(vals[5], lo5, hi5);
+        split_double(-vals[4], lo_ny, hi_ny);
+        ext_006D23B0(tmp, lo3, hi3, lo5, hi5, lo_ny, hi_ny, 0, 0x3FF00000u);
+        ext_006C32F0(arg1, tmp);
+        ext_006D80A0(tmp);
+    }
+
+    if (vals[6] != zero_d) {
+        uint32_t lo6, hi6;
+        split_double(vals[6], lo6, hi6);
+        ext_006D23B0(tmp, 0, 0, lo6, hi6, 0, 0, 0, 0x3FF00000u);
+        ext_006C3280(arg1, tmp);
+        ext_006D80A0(tmp);
+    }
+
+    if (vals[0] != zero_d || vals[1] != zero_d || vals[2] != zero_d) {
+        uint32_t lo0, hi0, lo2, hi2, lo_ny, hi_ny;
+        split_double(vals[0], lo0, hi0);
+        split_double(vals[2], lo2, hi2);
+        split_double(-vals[1], lo_ny, hi_ny);
+        ext_006D23B0(tmp, lo0, hi0, lo2, hi2, lo_ny, hi_ny, 0, 0x3FF00000u);
+        ext_006C3210(arg1, tmp);
+        ext_006D80A0(tmp);
+    }
+
+    ext_006C27E0(arg0, arg1);
+
+    ext_006A5C5C(buf);
+    ext_006D2160(arr2);
+    ext_006D2160(arr1);
+    return 1;
+}
+} // namespace lift_007509E0
