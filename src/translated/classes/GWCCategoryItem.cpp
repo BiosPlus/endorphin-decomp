@@ -40,60 +40,6 @@ void fn_006AF890(void* self, uint8_t flag) {
 }
 } // namespace lift_006AF890
 
-// [0x006ACF60]
-namespace lift_006ACF60 {
-// @name GWCCategoryItem::vfunc_8
-// @class GWCCategoryItem
-// @summary Stores a flag byte into the linked object and forwards the value to the owner's virtual slot 0x13C.
-// @field GWCCategoryItem +0x04 void* field_0x04
-// @field GWCCategoryItem +0x14 void* field_0x14
-// @field GWCCategoryItem +0x3c uint8_t* field_0x3c
-
-extern void ext_008B76A9();
-extern void ext_006A5E00();
-extern void ext_006A6010();
-extern void ext_006A7C00();
-extern void ext_006A7D50();
-extern void ext_006A7D70();
-extern uint32_t mem_00925654;
-extern uint32_t mem_009256BC;
-extern uint32_t mem_009242F0;
-extern uint32_t mem_0092431C;
-extern uint32_t mem_00924300;
-extern uint32_t mem_009242F4;
-
-typedef void (__stdcall *GWCOwnerSlotFn)(void* self, uint32_t value);
-
-void __stdcall fn_006ACF60(char* self, uint32_t value)
-{
-    // Address references only (no calls/reads) to keep the original external references.
-    static void* volatile refs[12];
-    refs[0] = (void*)&ext_008B76A9;
-    refs[1] = (void*)&ext_006A5E00;
-    refs[2] = (void*)&ext_006A6010;
-    refs[3] = (void*)&ext_006A7C00;
-    refs[4] = (void*)&ext_006A7D50;
-    refs[5] = (void*)&ext_006A7D70;
-    refs[6] = (void*)&mem_00925654;
-    refs[7] = (void*)&mem_009256BC;
-    refs[8] = (void*)&mem_009242F0;
-    refs[9] = (void*)&mem_0092431C;
-    refs[10] = (void*)&mem_00924300;
-    refs[11] = (void*)&mem_009242F4;
-
-    uint8_t flag = (uint8_t)value;
-    uint8_t* gate = *(uint8_t**)(self + 0x3c);
-    if (flag == 0 || gate == nullptr || *gate == 1) {
-        char* target = *(char**)(self + 0x04);
-        *(uint8_t*)(target + 4) = flag;
-    }
-    void** owner = *(void***)(self + 0x14);
-    void** vtbl = (void**)*owner;
-    GWCOwnerSlotFn fn = (GWCOwnerSlotFn)*(void**)((char*)vtbl + 0x13c);
-    fn(self, value);
-}
-} // namespace lift_006ACF60
-
 // [0x006AECA0] GWCCategoryItem::vfunc_5 (32 bytes)
 namespace lift_006AECA0 {
 // Known callee 0x006A7B90: sub_006A7B90 (7 bytes), takes the object pointer in ecx.
@@ -505,3 +451,36 @@ void fn_006AED70(void* self, void* dc, int32_t rect_left, int32_t rect_top, int3
     ext_006A5FF2(cfont);
 }
 } // namespace lift_006AED70
+
+// [0x006ACF60]
+namespace lift_006ACF60 {
+// @name GWCCategoryItem::vfunc_8
+// @class GWCCategoryItem
+// @summary Updates visibility/state byte on field_0x04 and notifies field_0x14 via vtable+0x13C
+// @field GWCCategoryItem +0x04 void* field_0x04
+// @field GWCCategoryItem +0x14 void* field_0x14
+// @field GWCCategoryItem +0x3C uint8_t* field_0x3c
+
+
+int32_t __thiscall fn_006ACF60(void* self, uint32_t arg1) {
+    uint8_t flag = static_cast<uint8_t>(arg1 & 0xFF);
+    bool shouldUpdate = (flag == 0);
+    if (!shouldUpdate) {
+        uint8_t* ptr3c = lift_field<uint8_t*>(self, 0x3C);
+        if (ptr3c == nullptr || *ptr3c == 1) {
+            shouldUpdate = true;
+        }
+    }
+
+    if (shouldUpdate) {
+        void* obj04 = lift_field<void*>(self, 0x04);
+        lift_field<uint8_t>(obj04, 0x04) = flag;
+    }
+
+    void* obj14 = lift_field<void*>(self, 0x14);
+    void** vtable = lift_field<void**>(obj14, 0x00);
+    using VFunc13C = int32_t(__thiscall*)(void*, void*, uint32_t);
+    auto fn = reinterpret_cast<VFunc13C>(vtable[0x13C / sizeof(void*)]);
+    return fn(obj14, self, arg1);
+}
+} // namespace lift_006ACF60

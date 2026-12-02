@@ -11,10 +11,11 @@
 namespace lifted_layout {
 struct GWCCategoryItem_Fields {
     // +0x0   void*                    vftable  (evidence: 0x006AF490)
-    // +0x4   void*                    field_0x04  (evidence: 0x006AF890)
+    // +0x4   void*                    field_0x04  (evidence: 0x006ACF60, 0x006AF890)
     // +0x10  uint32_t                 field_0x10  (evidence: 0x006AF910)
-    // +0x14  void*                    field_0x14  (evidence: 0x00647C70, 0x006AECA0, 0x006AED70, 0x006AF0B0, 0x006AF1F0, 0x006AFAD0)
+    // +0x14  void*                    field_0x14  (evidence: 0x00647C70, 0x006ACF60, 0x006AECA0, 0x006AED70, 0x006AF0B0, 0x006AF1F0, 0x006AFAD0)
     // +0x3C  void*                    cachedProc  (evidence: 0x006A7FF0) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  uint8_t*                 field_0x3c  (evidence: 0x006ACF60) // CONFLICT: multiple definitions at +0x3C
     // +0x3C  PfnInvoke6               pfnInvoke6  (evidence: 0x006A8020) // CONFLICT: multiple definitions at +0x3C
     // +0x50  void*                    field_0x50  (evidence: 0x006AF490)
     // +0x54  void**                   children  (evidence: 0x006AF7E0) // CONFLICT: multiple definitions at +0x54
