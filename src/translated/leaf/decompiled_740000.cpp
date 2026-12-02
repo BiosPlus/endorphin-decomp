@@ -6188,3 +6188,83 @@ uint8_t __thiscall fn_007475B0(void* self, uint8_t* src, void* target) {
     return 1;
 }
 } // namespace lift_007475B0
+
+// [0x00746020]
+namespace lift_00746020 {
+// @name MeshImporter::importSceneObjects
+// @class MeshImporter
+// @summary Allocates target objects for meshes, materials, cameras, and scene settings and imports each from source arrays.
+// @field MeshImporter +0x04 void* field_0x04
+// @field MeshImporter +0xDC uint32_t field_0xDC
+// @field MeshImporter +0xF0 void** field_0xF0
+// @field MeshImporter +0x108 int32_t* field_0x108
+// @field MeshImporter +0x16C uint32_t field_0x16C
+// @field MeshImporter +0x180 void** field_0x180
+// @field MeshImporter +0x198 int32_t* field_0x198
+// @field MeshImporter +0x1D4 uint32_t field_0x1D4
+// @field MeshImporter +0x1E8 void** field_0x1E8
+// @field MeshImporter +0x200 int32_t* field_0x200
+// @field MeshImporter +0x218 int32_t* field_0x218
+// @field MeshImporter +0x26C uint32_t field_0x26C
+// @field MeshImporter +0x280 uint8_t** field_0x280
+// @field MeshImporter +0x2B4 int32_t* field_0x2B4
+// @field MeshImporter +0x2CC int32_t* field_0x2CC
+
+extern int32_t ext_006D36F0(void* self);
+extern void ext_00746180(void* self, void* src, void* dst);
+extern int32_t ext_006D3690(void* self);
+extern bool ext_00747570(void* arg0, void* arg1);
+extern int32_t ext_006D3630(void* self);
+extern bool ext_00747580(void* self, void* src, void* obj);
+extern int32_t ext_006D3660(void* self);
+extern uint8_t ext_007475B0(void* self, uint8_t* src, void* target);
+
+bool fn_00746020(void* self) {
+    uint32_t meshCount = lift_field<uint32_t>(self, 0xDC);
+    for (uint32_t i = 0; i < meshCount; ++i) {
+        void** srcMeshes = lift_field<void**>(self, 0xF0);
+        void* srcMesh = srcMeshes[i];
+        int32_t id = ext_006D36F0(lift_field<void*>(self, 0x04));
+        int32_t* dstMeshes = lift_field<int32_t*>(self, 0x108);
+        dstMeshes[i] = id;
+        if (lift_field<uint16_t>(srcMesh, 0xB4) != 0) {
+            ext_00746180(self, srcMesh, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(id))));
+        }
+    }
+
+    uint32_t count2 = lift_field<uint32_t>(self, 0x16C);
+    for (uint32_t i = 0; i < count2; ++i) {
+        int32_t id = ext_006D3690(lift_field<void*>(self, 0x04));
+        int32_t* dstArr = lift_field<int32_t*>(self, 0x198);
+        dstArr[i] = id;
+        void** srcArr = lift_field<void**>(self, 0x180);
+        ext_00747570(srcArr[i], reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(id))));
+    }
+
+    uint32_t count3 = lift_field<uint32_t>(self, 0x1D4);
+    for (uint32_t i = 0; i < count3; ++i) {
+        int32_t id1 = ext_006D3690(lift_field<void*>(self, 0x04));
+        int32_t* arr1 = lift_field<int32_t*>(self, 0x200);
+        arr1[i] = id1;
+        int32_t id2 = ext_006D3630(lift_field<void*>(self, 0x04));
+        int32_t* arr2 = lift_field<int32_t*>(self, 0x218);
+        arr2[i] = id2;
+        void** srcArr = lift_field<void**>(self, 0x1E8);
+        ext_00747580(self, srcArr[i], reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(id1))));
+    }
+
+    uint32_t count4 = lift_field<uint32_t>(self, 0x26C);
+    for (uint32_t i = 0; i < count4; ++i) {
+        int32_t id1 = ext_006D3660(lift_field<void*>(self, 0x04));
+        int32_t* arr1 = lift_field<int32_t*>(self, 0x2B4);
+        arr1[i] = id1;
+        int32_t id2 = ext_006D3630(lift_field<void*>(self, 0x04));
+        int32_t* arr2 = lift_field<int32_t*>(self, 0x2CC);
+        arr2[i] = id2;
+        uint8_t** srcArr = lift_field<uint8_t**>(self, 0x280);
+        ext_007475B0(self, srcArr[i], reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(id1))));
+    }
+
+    return true;
+}
+} // namespace lift_00746020

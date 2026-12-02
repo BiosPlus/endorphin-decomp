@@ -8,14 +8,29 @@
 // Recovered field layout for MeshImporter:
 namespace lifted_layout {
 struct MeshImporter_Fields {
-    // +0x4   void*                    materialResolver  (evidence: 0x00746180)
+    // +0x4   void*                    field_0x04  (evidence: 0x00746020) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    materialResolver  (evidence: 0x00746180) // CONFLICT: multiple definitions at +0x4
     // +0xAC  uint8_t                  field_0xAC  (evidence: 0x00746180)
     // +0xAD  uint8_t                  field_0xAD  (evidence: 0x00746180)
     // +0xB4  uint8_t                  useSmoothingGroups  (evidence: 0x00746180)
     // +0xB5  uint8_t                  skipScale  (evidence: 0x00746180)
     // +0xC8  double                   scale  (evidence: 0x00746180)
+    // +0xDC  uint32_t                 field_0xDC  (evidence: 0x00746020)
+    // +0xF0  void**                   field_0xF0  (evidence: 0x00746020)
+    // +0x108 int32_t*                 field_0x108  (evidence: 0x00746020)
     // +0x14C int32_t                  nameCount  (evidence: 0x00746180)
     // +0x160 void**                   nameEntries  (evidence: 0x00746180)
     // +0x168 void*                    materialMap  (evidence: 0x00746180)
+    // +0x16C uint32_t                 field_0x16C  (evidence: 0x00746020)
+    // +0x180 void**                   field_0x180  (evidence: 0x00746020)
+    // +0x198 int32_t*                 field_0x198  (evidence: 0x00746020)
+    // +0x1D4 uint32_t                 field_0x1D4  (evidence: 0x00746020)
+    // +0x1E8 void**                   field_0x1E8  (evidence: 0x00746020)
+    // +0x200 int32_t*                 field_0x200  (evidence: 0x00746020)
+    // +0x218 int32_t*                 field_0x218  (evidence: 0x00746020)
+    // +0x26C uint32_t                 field_0x26C  (evidence: 0x00746020)
+    // +0x280 uint8_t**                field_0x280  (evidence: 0x00746020)
+    // +0x2B4 int32_t*                 field_0x2B4  (evidence: 0x00746020)
+    // +0x2CC int32_t*                 field_0x2CC  (evidence: 0x00746020)
 };
 } // namespace lifted_layout
