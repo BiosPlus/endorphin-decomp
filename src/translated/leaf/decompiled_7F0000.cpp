@@ -8125,3 +8125,242 @@ int32_t __cdecl fn_007FCAB0(void* pair, float dt, void* outResult) {
     return 0;
 }
 } // namespace lift_007FCAB0
+
+// [0x007F0EE0]
+namespace lift_007F0EE0 {
+void ext_006A6EC0();
+void ext_006A745E();
+extern uint32_t mem_00AA7E40;
+void ext_00803990(void* heap, void* buf, uint32_t cap, void* cmp);
+uint32_t ext_007F0B90(void* a, void* b);
+void* ext_007D8710(void* self);
+uint32_t ext_007C9280(void* self);
+float ext_007F0990(void* self, void* params);
+uint32_t ext_008039C0(void* heap, void* item);
+void* ext_00803A20(void* heap);
+uint32_t ext_007F0B60(void* unk);
+uint32_t ext_007F0E30(void* unk, void* params, void* heap, void* owner);
+void ext_007F0B00(void* unk, uint32_t index, void* item);
+void ext_007F0DA0(void* unk, uint32_t j, uint32_t i);
+void ext_007DA8D0(void* self);
+void ext_007F0C00(void* arg0, void* arg1);
+void ext_007DA8E0(void* stats, void* item);
+void ext_007D63A0(void* self_ptr, void* param_ptr);
+
+// @name sub_007F0EE0
+// @summary Partitions and groups items from a staged frame using a priority heap and bucket table, then rebuilds the staged frame.
+// @field StageState +0x00 void** field_0x00
+// @field StageState +0x04 uint32_t* field_0x04
+// @field StageState +0x08 uint32_t* field_0x08
+// @field StageState +0x0C uint32_t field_0x0C
+// @field StageState +0x14 void** field_0x14
+// @field StageState +0x18 uint32_t* field_0x18
+// @field StageState +0x1C uint32_t* field_0x1C
+// @field StageState +0x20 uint32_t field_0x20
+// @field StageState +0x28 uint32_t* field_0x28
+// @field StageState +0x2C uint32_t field_0x2C
+// @field StageState +0x34 uint32_t field_0x34
+// @field StageState +0x38 uint32_t field_0x38
+// @field StageState +0x3C uint32_t field_0x3C
+extern void fn_007F0EE0(void* arg0, void* arg1) {
+    (void)ext_006A6EC0;
+    (void)ext_006A745E;
+    (void)mem_00AA7E40;
+    uint8_t* esi = static_cast<uint8_t*>(arg0);
+    uint32_t frameIdx = lift_field<uint32_t>(esi, 0x2C);
+    uint32_t* counts1C = lift_field<uint32_t*>(esi, 0x1C);
+    int32_t ebx = static_cast<int32_t>(counts1C[frameIdx - 1]);
+    uint32_t* offsets18 = lift_field<uint32_t*>(esi, 0x18);
+    uint32_t off18 = offsets18[frameIdx - 1];
+    void** arr14 = lift_field<void**>(esi, 0x14);
+    void** list14 = arr14 + off18;
+
+    uint32_t prevIdx = frameIdx - 1;
+    uint32_t* counts08 = lift_field<uint32_t*>(esi, 0x08);
+    int32_t count08 = static_cast<int32_t>(counts08[prevIdx]);
+    uint32_t* offsets04 = lift_field<uint32_t*>(esi, 0x04);
+    uint32_t off04 = offsets04[prevIdx];
+    void** arr00 = lift_field<void**>(esi, 0x00);
+    void** list00 = arr00 + off04;
+
+    std::vector<uint32_t> heapBuf(static_cast<size_t>(count08 + 1));
+    uint8_t heap[20]{};
+    ext_00803990(heap, heapBuf.data(), static_cast<uint32_t>(count08 + 1), reinterpret_cast<void*>(&ext_007F0B90));
+
+    std::vector<uint8_t> bucketsBuf(static_cast<size_t>(ebx > 0 ? ebx * 20 : 1));
+    std::vector<uint8_t> buf2(static_cast<size_t>(ebx > 0 ? ebx * 8 : 1));
+    std::vector<uint8_t> buf3(static_cast<size_t>(count08 > 0 ? count08 * 8 : 1));
+
+    uint8_t unk[28]{};
+    lift_field<void*>(unk, 0x00) = bucketsBuf.data();
+    lift_field<int32_t>(unk, 0x04) = 0;
+    lift_field<void*>(unk, 0x08) = buf2.data();
+    lift_field<void*>(unk, 0x0C) = buf3.data();
+    lift_field<uint32_t>(unk, 0x10) = 0;
+    lift_field<uint32_t>(unk, 0x14) = 0;
+    lift_field<int32_t>(unk, 0x18) = ebx;
+
+    for (int32_t i = 0; i < ebx; ++i) {
+        uint8_t* item = static_cast<uint8_t*>(list14[i]);
+        lift_field<int32_t>(item, 0x218) = -1;
+    }
+
+    for (int32_t i = 0; i < count08; ++i) {
+        uint8_t* obj = static_cast<uint8_t*>(list00[i]);
+        lift_field<int32_t>(obj, 0x154) = -1;
+        lift_field<uint32_t>(obj, 0x158) = 0;
+        void* ret = ext_007D8710(obj);
+        if (ret != nullptr) {
+            lift_field<uint32_t>(obj, 0xA4) = ext_007C9280(obj);
+        }
+        lift_field<float>(obj, 0x15C) = ext_007F0990(obj, arg1);
+        if (ret == nullptr || lift_field<int32_t>(ret, 0xA4) > 0) {
+            ext_008039C0(heap, obj);
+        }
+    }
+
+    while (void* edi_ptr = ext_00803A20(heap)) {
+        uint8_t* owner = static_cast<uint8_t*>(edi_ptr);
+        uint8_t* c94 = lift_field<uint8_t*>(owner, 0x94);
+        uint8_t* c98 = lift_field<uint8_t*>(owner, 0x98);
+        uint8_t* first = c94;
+        uint8_t* second = c98;
+        if (first == nullptr) {
+            first = c98;
+            second = nullptr;
+        }
+
+        int32_t idx1 = lift_field<int32_t>(first, 0x218);
+        if (second == nullptr) {
+            if (idx1 == -1) {
+                uint32_t newIdx = ext_007F0B60(unk);
+                if (ext_007F0E30(unk, arg1, heap, owner) != 0) {
+                    ext_007F0B00(unk, newIdx, first);
+                }
+            } else {
+                ext_007F0E30(unk, arg1, heap, owner);
+            }
+        } else {
+            int32_t idx2 = lift_field<int32_t>(second, 0x218);
+            if (idx1 == -1) {
+                if (idx2 == -1) {
+                    uint32_t newIdx = ext_007F0B60(unk);
+                    if (ext_007F0E30(unk, arg1, heap, owner) != 0) {
+                        ext_007F0B00(unk, newIdx, first);
+                        ext_007F0B00(unk, newIdx, second);
+                    }
+                } else {
+                    if (ext_007F0E30(unk, arg1, heap, owner) != 0) {
+                        ext_007F0B00(unk, static_cast<uint32_t>(idx2), first);
+                    }
+                }
+            } else {
+                if (idx2 == -1) {
+                    if (ext_007F0E30(unk, arg1, heap, owner) != 0) {
+                        ext_007F0B00(unk, static_cast<uint32_t>(idx1), second);
+                    }
+                } else {
+                    if (idx1 != idx2) {
+                        uint8_t* bucketsBase = lift_field<uint8_t*>(unk, 0x00);
+                        int32_t sum = lift_field<int32_t>(bucketsBase, idx2 * 20) +
+                                      lift_field<int32_t>(bucketsBase, idx1 * 20);
+                        void* ret = ext_007D8710(owner);
+                        int32_t limit = lift_field<int32_t>(arg1, 0x18);
+                        if (sum + 1 < limit || ret == nullptr) {
+                            ext_007F0DA0(unk, static_cast<uint32_t>(idx1), static_cast<uint32_t>(idx2));
+                        }
+                    }
+                    ext_007F0E30(unk, arg1, heap, owner);
+                }
+            }
+        }
+    }
+
+    lift_field<uint32_t>(esi, 0x2C) -= 1;
+    uint32_t* c1C = lift_field<uint32_t*>(esi, 0x1C);
+    lift_field<uint32_t>(esi, 0x20) -= c1C[prevIdx];
+    uint32_t* c08 = lift_field<uint32_t*>(esi, 0x08);
+    lift_field<uint32_t>(esi, 0x0C) -= c08[prevIdx];
+
+    uint32_t* arr28 = lift_field<uint32_t*>(esi, 0x28);
+    uint32_t* frameStats = arr28 + prevIdx * 3;
+    lift_field<uint32_t>(esi, 0x34) -= frameStats[0];
+    lift_field<uint32_t>(esi, 0x3C) -= frameStats[2];
+    lift_field<uint32_t>(esi, 0x38) -= frameStats[1];
+
+    int32_t bucketCount = lift_field<int32_t>(unk, 0x04);
+    if (bucketCount > 0) {
+        uint8_t* bucketPtr = lift_field<uint8_t*>(unk, 0x00) + 4;
+        for (int32_t b = 0; b < bucketCount; ++b, bucketPtr += 20) {
+            if (lift_field<int32_t>(bucketPtr, 0x04) <= 0) {
+                continue;
+            }
+            uint32_t curFrame = lift_field<uint32_t>(esi, 0x2C);
+            lift_field<uint32_t*>(esi, 0x1C)[curFrame] = 0;
+            lift_field<uint32_t*>(esi, 0x08)[curFrame] = 0;
+
+            uint32_t* curStats = lift_field<uint32_t*>(esi, 0x28) + curFrame * 3;
+            ext_007DA8D0(curStats);
+
+            curFrame = lift_field<uint32_t>(esi, 0x2C);
+            lift_field<uint32_t*>(esi, 0x18)[curFrame] = lift_field<uint32_t>(esi, 0x20);
+            lift_field<uint32_t*>(esi, 0x04)[curFrame] = lift_field<uint32_t>(esi, 0x0C);
+
+            uint8_t* node = lift_field<uint8_t*>(bucketPtr, 0x00);
+            while (node != nullptr) {
+                uint8_t* val = lift_field<uint8_t*>(node, 0x04);
+                uint32_t f = lift_field<uint32_t>(esi, 0x2C);
+                uint32_t cnt1C = lift_field<uint32_t*>(esi, 0x1C)[f];
+                lift_field<uint32_t>(val, 0x1C0) = cnt1C;
+                lift_field<uint32_t>(val, 0x1BC) = cnt1C + lift_field<uint32_t*>(esi, 0x18)[f];
+                lift_field<uint32_t>(val, 0x1B8) = f;
+
+                uint32_t idx20 = lift_field<uint32_t>(esi, 0x20);
+                lift_field<void**>(esi, 0x14)[idx20] = val;
+                lift_field<uint32_t>(esi, 0x20) = idx20 + 1;
+                lift_field<uint32_t*>(esi, 0x1C)[f] += 1;
+
+                node = lift_field<uint8_t*>(node, 0x00);
+            }
+
+            uint8_t* node2 = lift_field<uint8_t*>(bucketPtr, 0x08);
+            while (node2 != nullptr) {
+                void* val2 = lift_field<void*>(node2, 0x04);
+                ext_007F0C00(val2, arg1);
+
+                uint32_t idx0C = lift_field<uint32_t>(esi, 0x0C);
+                lift_field<void**>(esi, 0x00)[idx0C] = val2;
+                uint32_t f = lift_field<uint32_t>(esi, 0x2C);
+                lift_field<uint32_t>(esi, 0x0C) = idx0C + 1;
+                lift_field<uint32_t*>(esi, 0x08)[f] += 1;
+
+                uint32_t* st = lift_field<uint32_t*>(esi, 0x28) + f * 3;
+                ext_007DA8E0(st, val2);
+
+                node2 = lift_field<uint8_t*>(node2, 0x00);
+            }
+
+            uint32_t f = lift_field<uint32_t>(esi, 0x2C);
+            uint32_t* st = lift_field<uint32_t*>(esi, 0x28) + f * 3;
+            int32_t val0 = static_cast<int32_t>(st[0]);
+            int32_t rem = val0 % 4;
+            if (rem != 0) {
+                val0 = val0 - rem + 4;
+            }
+            st[0] = static_cast<uint32_t>(val0);
+
+            lift_field<uint32_t>(esi, 0x34) += st[0];
+            lift_field<uint32_t>(esi, 0x3C) += st[2];
+            lift_field<uint32_t>(esi, 0x38) += st[1];
+
+            uint32_t nextF = f + 1;
+            lift_field<uint32_t>(esi, 0x2C) = nextF;
+
+            int32_t prevSt0 = static_cast<int32_t>(lift_field<uint32_t*>(esi, 0x28)[nextF * 3 - 3]);
+            if (prevSt0 <= lift_field<int32_t>(arg1, 0x18)) {
+                ext_007D63A0(esi, arg1);
+            }
+        }
+    }
+}
+} // namespace lift_007F0EE0
