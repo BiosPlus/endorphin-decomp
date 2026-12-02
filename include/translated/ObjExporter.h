@@ -8,15 +8,23 @@
 // Recovered field layout for ObjExporter:
 namespace lifted_layout {
 struct ObjExporter_Fields {
-    // +0xAC  FILE*                    fileStream  (evidence: 0x007649B0)
-    // +0x14D uint8_t                  applySkinning  (evidence: 0x007649B0)
+    // +0x4   void*                    sceneContext  (evidence: 0x00764460)
+    // +0x8   uint8_t                  errorState  (evidence: 0x00764460)
+    // +0xAC  FILE*                    fileStream  (evidence: 0x007649B0) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    objFile  (evidence: 0x00764460) // CONFLICT: multiple definitions at +0xAC
+    // +0x100 uint8_t                  mtlPath  (evidence: 0x00764460)
+    // +0x14C uint8_t                  exportFlag_0x14c  (evidence: 0x00764460)
+    // +0x14D uint8_t                  applySkinning  (evidence: 0x007649B0) // CONFLICT: multiple definitions at +0x14D
+    // +0x14D uint8_t                  exportFlag_0x14d  (evidence: 0x00764460) // CONFLICT: multiple definitions at +0x14D
     // +0x14E uint8_t                  forceExport  (evidence: 0x007649B0)
-    // +0x14F uint8_t                  exportDefaultMaterial  (evidence: 0x007649B0)
+    // +0x14F uint8_t                  exportDefaultMaterial  (evidence: 0x007649B0) // CONFLICT: multiple definitions at +0x14F
+    // +0x14F uint8_t                  exportMaterials  (evidence: 0x00764460) // CONFLICT: multiple definitions at +0x14F
     // +0x150 uint32_t                 vertexOffset  (evidence: 0x007649B0)
     // +0x154 uint32_t                 texCoordOffset  (evidence: 0x007649B0)
-    // +0x158 void*                    defaultMaterial  (evidence: 0x007649B0)
+    // +0x158 void*                    defaultMaterial  (evidence: 0x00764460, 0x007649B0)
     // +0x15C uint32_t                 materialCount  (evidence: 0x007649B0)
     // +0x16C void**                   materialTable  (evidence: 0x007649B0)
-    // +0x174 void*                    materialCache  (evidence: 0x007649B0)
+    // +0x174 void*                    materialCache  (evidence: 0x007649B0) // CONFLICT: multiple definitions at +0x174
+    // +0x174 void*                    materialNameProvider  (evidence: 0x00764460) // CONFLICT: multiple definitions at +0x174
 };
 } // namespace lifted_layout

@@ -5655,3 +5655,111 @@ extern uint8_t __thiscall fn_00766920(void* self, void* arg0, void* arg1) {
     return ext_00771AF0(self);
 }
 } // namespace lift_00766920
+
+// [0x00764460]
+namespace lift_00764460 {
+// @name ObjExporter::exportScene_00764460
+// @class ObjExporter
+// @summary Validates export options, opens the OBJ output file, writes header and optional MTL library/material lookup, exports the scene hierarchy, cleans up, and closes files.
+// @field ObjExporter +0x04 void* sceneContext
+// @field ObjExporter +0x08 uint8_t errorState
+// @field ObjExporter +0xac void* objFile
+// @field ObjExporter +0x100 uint8_t mtlPath
+// @field ObjExporter +0x14c uint8_t exportFlag_0x14c
+// @field ObjExporter +0x14d uint8_t exportFlag_0x14d
+// @field ObjExporter +0x14f uint8_t exportMaterials
+// @field ObjExporter +0x158 void* defaultMaterial
+// @field ObjExporter +0x174 void* materialNameProvider
+
+extern uint32_t mem_00B61248;
+extern void* mem_0092525C;
+extern const char mem_00AAEB90[];
+extern const char mem_00AAEB78[];
+extern const char mem_00AAEB5C[];
+extern const char mem_00AAEB50[];
+extern const char mem_00AAE79C[];
+
+extern uint32_t __thiscall ext_007AA910(void* self, int32_t index);
+extern void* __thiscall ext_006BC370(void* self);
+extern uint8_t __thiscall fn_007646E0(void* self, void* rootNode);
+extern uint8_t __thiscall ext_00764740(void* self);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006E62C0(void* self, const char* str);
+extern uint32_t __thiscall ext_006E6340(void* self);
+extern void* __thiscall ext_006D37E0(void* self, uint32_t key);
+extern void __thiscall ext_006DE460(void* self);
+extern void __thiscall ext_007649B0(void* self, void* node, int32_t recurse);
+extern uint8_t __thiscall ext_00764930(void* self);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+namespace {
+using FprintfFn = int(__cdecl*)(void*, const char*, ...);
+using CheckTypeFn = uint8_t(__thiscall*)(void*, uint32_t);
+using FillNameFn = void(__thiscall*)(void*, void*);
+using ReleaseObjFn = void(__thiscall*)(void*, void*);
+} // namespace
+
+extern uint8_t __thiscall fn_00764460(void* self, void* arg0, void* options) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    if (options == nullptr) {
+        ext_006E7440(base + 0x08, 4);
+        return 0;
+    }
+
+    auto** optVtbl = *reinterpret_cast<void***>(options);
+    auto checkType = reinterpret_cast<CheckTypeFn>(optVtbl[0x14 / 4]);
+    if (checkType(options, mem_00B61248) == 0) {
+        ext_006E7440(base + 0x08, 4);
+        return 0;
+    }
+
+    base[0x14c] = (ext_007AA910(options, 2) == 1) ? 1 : 0;
+    base[0x14d] = (ext_007AA910(options, 3) == 1) ? 1 : 0;
+
+    void* rootNode = ext_006BC370(arg0);
+    if (fn_007646E0(self, rootNode) == 0) {
+        return 0;
+    }
+
+    auto fp = reinterpret_cast<FprintfFn>(mem_0092525C);
+    fp(lift_field<void*>(self, 0xac), mem_00AAEB90);
+    fp(lift_field<void*>(self, 0xac), mem_00AAEB78);
+    fp(lift_field<void*>(self, 0xac), mem_00AAEB5C);
+    fp(lift_field<void*>(self, 0xac), mem_00AAEB90);
+
+    if (base[0x14f] != 0) {
+        ext_00764740(self);
+        const char* mtlName = ext_006E7460(base + 0x100);
+        fp(lift_field<void*>(self, 0xac), mem_00AAEB50, mtlName);
+
+        uint8_t tempStr[0x98];
+        ext_006E62C0(tempStr, mem_00AAE79C);
+
+        void* provider = base + 0x174;
+        auto** providerVtbl = *reinterpret_cast<void***>(provider);
+        auto fillName = reinterpret_cast<FillNameFn>(providerVtbl[0x08 / 4]);
+        fillName(provider, tempStr);
+
+        uint32_t key = ext_006E6340(tempStr);
+        void* found = ext_006D37E0(lift_field<void*>(self, 0x04), key);
+        lift_field<void*>(self, 0x158) = found;
+
+        ext_006DE460(tempStr);
+    }
+
+    ext_007649B0(self, rootNode, 1);
+
+    void* defaultMat = lift_field<void*>(self, 0x158);
+    if (defaultMat != nullptr) {
+        void* sceneCtx = lift_field<void*>(self, 0x04);
+        auto** ctxVtbl = *reinterpret_cast<void***>(sceneCtx);
+        auto releaseObj = reinterpret_cast<ReleaseObjFn>(ctxVtbl[0x80 / 4]);
+        releaseObj(sceneCtx, defaultMat);
+        lift_field<void*>(self, 0x158) = nullptr;
+    }
+
+    ext_00764930(self);
+    return 1;
+}
+} // namespace lift_00764460
