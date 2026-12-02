@@ -7512,3 +7512,189 @@ extern double sub_00796C60(double t, int32_t i, uint32_t k, const double* knots)
     return mem_0092A278 + term1;
 }
 } // namespace lift_00796C60
+
+// [0x00792A80]
+namespace lift_00792A80 {
+extern void __thiscall ext_00792470(void* self);
+
+// @name SurfaceEvaluator::evaluateRationalGrid
+// @class SurfaceEvaluator
+// @summary Evaluates a 2D rational (NURBS) biquadratic surface grid (positions, du, dv, and normals) and calls ext_00792470 for boundary normals.
+// @field SurfaceEvaluator +0x08 uint32_t u_closed
+// @field SurfaceEvaluator +0x0c uint32_t v_closed
+// @field SurfaceEvaluator +0x18 uint32_t u_subdiv
+// @field SurfaceEvaluator +0x1c uint32_t v_subdiv
+// @field SurfaceEvaluator +0x28 uint32_t out_u_count
+// @field SurfaceEvaluator +0x2c uint32_t out_v_count
+// @field SurfaceEvaluator +0x30 double* out_pos
+// @field SurfaceEvaluator +0x34 double* out_norm
+// @field SurfaceEvaluator +0x48 uint32_t ctrl_u_count
+// @field SurfaceEvaluator +0x4c uint32_t ctrl_v_count
+// @field SurfaceEvaluator +0x50 double* ctrl_pts
+// @field SurfaceEvaluator +0x54 double* out_du
+// @field SurfaceEvaluator +0x58 double* out_dv
+// @field SurfaceEvaluator +0x244 const double* weights_pos
+// @field SurfaceEvaluator +0x248 const double* weights_du
+// @field SurfaceEvaluator +0x24c const double* weights_dv
+// @field SurfaceEvaluator +0x250 const double* ctrl_weights
+// @field SurfaceEvaluator +0x254 double* weighted_pts
+// @field SurfaceEvaluator +0x258 const double* rat_weights
+// @field SurfaceEvaluator +0x26c uint32_t u_span_count
+// @field SurfaceEvaluator +0x270 uint32_t v_span_count
+// @field SurfaceEvaluator +0x278 const uint32_t* u_steps
+// @field SurfaceEvaluator +0x27c const uint32_t* v_steps
+
+static inline void eval_rational_point_3x3(
+    double* const p[4][4],
+    const double* w_pos, const double* w_du, const double* w_dv,
+    const double* rat_w,
+    double* out_pos, double* out_du, double* out_dv, double* out_norm)
+{
+    double w0 = rat_w[0];
+    double dwu = rat_w[1];
+    double dwv = rat_w[2];
+
+    for (int c = 0; c < 3; ++c) {
+        double sp = 0.0, su = 0.0, sv = 0.0;
+        for (int r = 0; r < 3; ++r) {
+            for (int k = 0; k < 3; ++k) {
+                double val = p[r][k][c];
+                sp += val * w_pos[r * 4 + k];
+                su += val * w_du[r * 4 + k];
+                sv += val * w_dv[r * 4 + k];
+            }
+        }
+        double pos_c = sp / w0;
+        out_pos[c] = pos_c;
+        out_du[c] = (su - pos_c * dwu) / w0;
+        out_dv[c] = (sv - pos_c * dwv) / w0;
+    }
+    out_norm[0] = out_dv[1] * out_du[2] - out_du[1] * out_dv[2];
+    out_norm[1] = out_du[0] * out_dv[2] - out_dv[0] * out_du[2];
+    out_norm[2] = out_du[1] * out_dv[0] - out_dv[1] * out_du[0];
+}
+
+void __thiscall sub_00792A80(void* self) {
+    uint8_t* edi = static_cast<uint8_t*>(self);
+
+    uint32_t ctrl_u_count = *reinterpret_cast<uint32_t*>(edi + 0x48);
+    uint32_t ctrl_v_count = *reinterpret_cast<uint32_t*>(edi + 0x4c);
+    const double* ctrl_pts = *reinterpret_cast<const double**>(edi + 0x50);
+    const double* ctrl_weights = *reinterpret_cast<const double**>(edi + 0x250);
+    double* weighted_pts = *reinterpret_cast<double**>(edi + 0x254);
+
+    uint32_t total_ctrl = ctrl_u_count * ctrl_v_count;
+    for (uint32_t i = 0; i < total_ctrl; ++i) {
+        double w = ctrl_weights[i];
+        weighted_pts[i * 3 + 0] = w * ctrl_pts[i * 3 + 0];
+        weighted_pts[i * 3 + 1] = w * ctrl_pts[i * 3 + 1];
+        weighted_pts[i * 3 + 2] = w * ctrl_pts[i * 3 + 2];
+    }
+
+    double* out_pos = *reinterpret_cast<double**>(edi + 0x30);
+    double* out_norm = *reinterpret_cast<double**>(edi + 0x34);
+    const double* rat_w = *reinterpret_cast<const double**>(edi + 0x258);
+    double* out_du = *reinterpret_cast<double**>(edi + 0x54);
+    double* out_dv = *reinterpret_cast<double**>(edi + 0x58);
+
+    uint32_t u_subdiv = *reinterpret_cast<uint32_t*>(edi + 0x18);
+    uint32_t v_subdiv = *reinterpret_cast<uint32_t*>(edi + 0x1c);
+    uint32_t u_last_count = (*reinterpret_cast<uint32_t*>(edi + 0x08) == 1) ? u_subdiv : (u_subdiv + 1);
+    uint32_t v_last_count = (*reinterpret_cast<uint32_t*>(edi + 0x0c) == 1) ? v_subdiv : (v_subdiv + 1);
+
+    uint32_t v_span_count = *reinterpret_cast<uint32_t*>(edi + 0x270);
+    uint32_t u_span_count = *reinterpret_cast<uint32_t*>(edi + 0x26c);
+
+    const double* w_pos = *reinterpret_cast<const double**>(edi + 0x244);
+    const double* w_du = *reinterpret_cast<const double**>(edi + 0x248);
+    const double* w_dv = *reinterpret_cast<const double**>(edi + 0x24c);
+
+    const uint32_t* u_steps = *reinterpret_cast<const uint32_t**>(edi + 0x278);
+    const uint32_t* v_steps = *reinterpret_cast<const uint32_t**>(edi + 0x27c);
+
+    uint32_t row_stride = ctrl_u_count * 3;
+    uint32_t total_doubles = ctrl_v_count * row_stride;
+    double* base_end = weighted_pts + total_doubles;
+
+    double* p[4][4];
+    for (int r = 0; r < 4; ++r) {
+        double* row_ptr = weighted_pts + r * row_stride;
+        for (int k = 0; k < 4; ++k) {
+            p[r][k] = row_ptr + k * 3;
+        }
+    }
+
+    for (uint32_t vs = 0; vs < v_span_count; ++vs) {
+        uint32_t v_step = v_steps[vs];
+        uint32_t v_offset = v_step * row_stride;
+        for (int r = 0; r < 4; ++r) {
+            for (int k = 0; k < 4; ++k) {
+                p[r][k] += v_offset;
+            }
+        }
+        for (int r = 1; r < 4; ++r) {
+            if (p[r][0] >= base_end) {
+                for (int k = 0; k < 4; ++k) {
+                    p[r][k] -= total_doubles;
+                }
+            }
+        }
+
+        uint32_t v_rows = (vs == v_span_count - 1) ? v_last_count : v_subdiv;
+        for (uint32_t vr = 0; vr < v_rows; ++vr) {
+            double* row0_end = p[0][0] + row_stride;
+            uint32_t u_wrap_mask = 0;
+
+            for (uint32_t us = 0; us < u_span_count; ++us) {
+                uint32_t u_step = u_steps[us];
+                uint32_t u_offset = u_step * 3;
+                for (int r = 0; r < 4; ++r) {
+                    for (int k = 0; k < 4; ++k) {
+                        p[r][k] += u_offset;
+                    }
+                }
+                for (int k = 1; k < 4; ++k) {
+                    if (p[0][k] >= row0_end) {
+                        for (int r = 0; r < 4; ++r) {
+                            p[r][k] -= row_stride;
+                        }
+                        u_wrap_mask |= (1u << (3 - k));
+                    }
+                }
+
+                uint32_t u_cols = (us == u_span_count - 1) ? u_last_count : u_subdiv;
+                for (uint32_t uc = 0; uc < u_cols; ++uc) {
+                    eval_rational_point_3x3(p, w_pos, w_du, w_dv, rat_w, out_pos, out_du, out_dv, out_norm);
+                    out_pos += 3;
+                    out_du += 3;
+                    out_dv += 3;
+                    out_norm += 3;
+                    rat_w += 3;
+                    w_pos += 16;
+                    w_du += 16;
+                    w_dv += 16;
+                }
+            }
+
+            if (u_wrap_mask != 0) {
+                for (int k = 1; k < 4; ++k) {
+                    if (u_wrap_mask & (1u << (3 - k))) {
+                        for (int r = 0; r < 4; ++r) {
+                            p[r][k] += row_stride;
+                        }
+                    }
+                }
+            }
+            for (int r = 0; r < 4; ++r) {
+                for (int k = 0; k < 4; ++k) {
+                    p[r][k] -= row_stride;
+                }
+            }
+        }
+    }
+
+    *reinterpret_cast<uint32_t*>(edi + 0x2c) = (v_span_count - 1) * v_subdiv + v_last_count;
+    *reinterpret_cast<uint32_t*>(edi + 0x28) = (u_span_count - 1) * u_subdiv + u_last_count;
+    ext_00792470(self);
+}
+} // namespace lift_00792A80
