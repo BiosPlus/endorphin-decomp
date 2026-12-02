@@ -7011,3 +7011,157 @@ uint32_t sub_007A7390(uint32_t self)
     return count;
 }
 } // namespace lift_007A7390
+
+// [0x007A3530]
+namespace lift_007A3530 {
+extern uint8_t mem_00B61219;
+extern float mem_0093F8F0;
+extern uint32_t mem_00997CE0;
+extern uint32_t mem_00997CE2;
+extern uint32_t mem_00997CE6;
+extern uint32_t mem_00997CE8;
+extern uint32_t mem_00997CEA;
+extern uint32_t mem_00997CEC;
+extern uint32_t mem_00997CEE;
+extern uint32_t mem_00997CF0;
+extern uint32_t mem_00997CF2;
+extern float mem_00997CF8;
+void ext_007AA510(uint32_t idx);
+void ext_007B2F70(void* src, void** dst_slot);
+void* ext_007B3CF0(void* chunk);
+void ext_007B2CD0(void** chunkPtr);
+
+static inline uint16_t w16(const uint32_t& g) { return *reinterpret_cast<const uint16_t*>(&g); }
+
+static inline void readRgb(uint8_t* out, int off, const uint8_t* p) {
+    for (int i = 0; i < 3; ++i)
+        lift_field<float>(out, off + 4 * i) = (float)(int32_t)p[i] * mem_00997CF8;
+}
+
+// @name parse3dsTextureMap
+// @summary Walks child chunks of a 3DS material map chunk, filling a texture-map descriptor (filename, strength, tiling flags, scale/offset/rotation, tint colors).
+// @field TexMap +0x00 char[] filename
+// @field TexMap +0x10 float strength
+// @field TexMap +0x14 int32_t field_0x14
+// @field TexMap +0x18 uint8_t field_0x18
+// @field TexMap +0x1C int32_t field_0x1C
+// @field TexMap +0x20 float blur
+// @field TexMap +0x24 uint8_t field_0x24
+// @field TexMap +0x25 uint8_t field_0x25
+// @field TexMap +0x28 float uScale
+// @field TexMap +0x2C float vScale
+// @field TexMap +0x30 float uOffset
+// @field TexMap +0x34 float vOffset
+// @field TexMap +0x38 float rotation
+// @field TexMap +0x3C int32_t field_0x3C
+// @field TexMap +0x40 float[3] tint1
+// @field TexMap +0x4C float[3] tint2
+// @field TexMap +0x58 float[3] redTint
+// @field TexMap +0x64 float[3] greenTint
+// @field TexMap +0x70 float[3] blueTint
+void fn_007A3530(void* chunk, void* outp) {
+    uint8_t* out = static_cast<uint8_t*>(outp);
+    if (!chunk || !out) {
+        ext_007AA510(2);
+        if (!mem_00B61219) return;
+    }
+    void* child = lift_field<void*>(chunk, 0x14);
+    while (child) {
+        void* clone = nullptr;
+        ext_007B2F70(child, &clone);
+        uint32_t tag = *static_cast<uint32_t*>(clone);
+        switch (tag) {
+        case 0xA300: {
+            ext_007B3CF0(clone);
+            const char* s = *lift_field<char**>(clone, 0x0C);
+            std::strcpy(reinterpret_cast<char*>(out), s);
+            break;
+        }
+        case 0x31:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x10) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0x30:
+            ext_007B3CF0(clone);
+            lift_field<float>(out, 0x10) =
+                (float)(int32_t)*lift_field<int16_t*>(clone, 0x0C) * mem_0093F8F0;
+            break;
+        case 0xA351: {
+            ext_007B3CF0(clone);
+            const uint16_t* fp = lift_field<uint16_t*>(clone, 0x0C);
+            uint16_t f = *fp;
+            uint16_t m10 = w16(mem_00997CE8);
+            if (!(f & w16(mem_00997CE0)) && !(f & m10))
+                lift_field<int32_t>(out, 0x14) = 1;
+            else if (f & m10)
+                lift_field<int32_t>(out, 0x14) = 2;
+            else
+                lift_field<int32_t>(out, 0x14) = 3;
+            uint16_t c = w16(mem_00997CF0);
+            lift_field<uint8_t>(out, 0x18) = (uint16_t)(*fp & c) == c;
+            lift_field<int32_t>(out, 0x1C) = (*fp & w16(mem_00997CEA)) ? 1 : 0;
+            c = w16(mem_00997CE2);
+            lift_field<uint8_t>(out, 0x24) = (uint16_t)(*fp & c) == c;
+            c = w16(mem_00997CE6);
+            lift_field<uint8_t>(out, 0x25) = (uint16_t)(*fp & c) == c;
+            f = *fp;
+            if (f & w16(mem_00997CEE))
+                lift_field<int32_t>(out, 0x3C) = (f & w16(mem_00997CEC)) ? 3 : 2;
+            else if (f & w16(mem_00997CF2))
+                lift_field<int32_t>(out, 0x3C) = 4;
+            else
+                lift_field<int32_t>(out, 0x3C) = (f & w16(mem_00997CEC)) ? 1 : 0;
+            break;
+        }
+        case 0xA353:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x20) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0xA354:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x28) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0xA356:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x2C) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0xA358:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x30) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0xA35A:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x34) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0xA35C:
+            ext_007B3CF0(clone);
+            lift_field<uint32_t>(out, 0x38) = *lift_field<uint32_t*>(clone, 0x0C);
+            break;
+        case 0xA360:
+            ext_007B3CF0(clone);
+            readRgb(out, 0x40, lift_field<uint8_t*>(clone, 0x0C));
+            break;
+        case 0xA362:
+            ext_007B3CF0(clone);
+            readRgb(out, 0x4C, lift_field<uint8_t*>(clone, 0x0C));
+            break;
+        case 0xA364:
+            ext_007B3CF0(clone);
+            readRgb(out, 0x58, lift_field<uint8_t*>(clone, 0x0C));
+            break;
+        case 0xA366:
+            ext_007B3CF0(clone);
+            readRgb(out, 0x64, lift_field<uint8_t*>(clone, 0x0C));
+            break;
+        case 0xA368:
+            ext_007B3CF0(clone);
+            readRgb(out, 0x70, lift_field<uint8_t*>(clone, 0x0C));
+            break;
+        default:
+            break;
+        }
+        ext_007B2CD0(&clone);
+        child = lift_field<void*>(child, 0x10);
+    }
+}
+} // namespace lift_007A3530
