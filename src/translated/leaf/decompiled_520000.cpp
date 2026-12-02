@@ -7187,3 +7187,58 @@ void fn_00520BF0(void* self, uint32_t count) {
     lift_field<uint32_t>(self, 0x04) = newBegin;
 }
 } // namespace lift_00520BF0
+
+// [0x00520650]
+namespace lift_00520650 {
+extern void __thiscall ext_0051F840(void* self, std::uint32_t* out, std::uint32_t first, std::uint32_t dest, std::uint32_t expectFirst, std::uint32_t srcFirst);
+extern void __thiscall ext_0051FD80(void* self, std::uint32_t newCap);
+extern void* __thiscall ext_0051EE90(void* self, void* arg1, std::uint32_t arg2);
+extern void __thiscall ext_005205A0(void* self, const void* val);
+extern void __thiscall ext_0051EC40(void* self);
+extern void (*mem_00925134)();
+
+// @name Unknown::rebuildRecords_00520650
+// @class Unknown
+// @summary Clears the target vector, reserves capacity, and populates it with 0xC0-byte records built from non-empty list entries.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint32_t field_0x08
+void __thiscall fn_00520650(void* self, void* arg1, std::uint32_t arg2) {
+    (void)arg2;
+    std::uint8_t* vec = static_cast<std::uint8_t*>(arg1);
+    std::uint32_t endPtr = *reinterpret_cast<std::uint32_t*>(vec + 0x08);
+    if (*reinterpret_cast<std::uint32_t*>(vec + 0x04) > endPtr) {
+        mem_00925134();
+    }
+    std::uint32_t beginPtr = *reinterpret_cast<std::uint32_t*>(vec + 0x04);
+    if (beginPtr > *reinterpret_cast<std::uint32_t*>(vec + 0x08)) {
+        mem_00925134();
+    }
+
+    std::uint32_t outPair[2]{};
+    std::uint32_t vecAddr = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(vec));
+    ext_0051F840(vec, outPair, vecAddr, beginPtr, vecAddr, endPtr);
+
+    std::uint8_t* listBase = static_cast<std::uint8_t*>(arg1);
+    ext_0051FD80(vec, *reinterpret_cast<std::uint32_t*>(listBase + 0x08));
+
+    std::uint32_t head = *reinterpret_cast<std::uint32_t*>(listBase + 0x04);
+    std::uint8_t* node = reinterpret_cast<std::uint8_t*>(*reinterpret_cast<std::uint32_t*>(head));
+    while (node != reinterpret_cast<std::uint8_t*>(*reinterpret_cast<std::uint32_t*>(listBase + 0x04))) {
+        std::uint8_t* payload = node + 0x08;
+        if (*reinterpret_cast<std::uint32_t*>(node + 0xC0) != 0 &&
+            *reinterpret_cast<std::uint32_t*>(payload + 0xBC) != 0) {
+            alignas(8) std::uint8_t tempRecord[0xC0]{};
+            void* built = ext_0051EE90(
+                tempRecord,
+                payload,
+                static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(self)));
+            ext_005205A0(vec, built);
+            ext_0051EC40(tempRecord);
+        }
+        if (node == reinterpret_cast<std::uint8_t*>(*reinterpret_cast<std::uint32_t*>(listBase + 0x04))) {
+            mem_00925134();
+        }
+        node = reinterpret_cast<std::uint8_t*>(*reinterpret_cast<std::uint32_t*>(node));
+    }
+}
+} // namespace lift_00520650
