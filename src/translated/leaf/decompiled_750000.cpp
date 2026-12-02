@@ -6744,3 +6744,127 @@ uint8_t __thiscall fn_0075AFE0(void* self, void* pathObj, uint8_t includeContent
     return result;
 }
 } // namespace lift_0075AFE0
+
+// [0x00757F30]
+namespace lift_00757F30 {
+// @name Unknown::serializeRig_00757F30
+// @class Unknown
+// @summary Serializes a rig/character object's metadata, transforms, body parts, parameter table, and pose properties to the stream at +0xAC+4.
+// @field Unknown +0xAC void* streamContainer
+
+
+extern void* __thiscall ext_006BC440(void* self, int32_t index);
+extern int32_t __thiscall ext_006B99C0(void* self);
+extern void __thiscall ext_007275F0(void* self, const char* key);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern int32_t __thiscall ext_006F7550(void* self);
+extern int32_t __thiscall ext_00715550(void* self);
+extern void* __thiscall ext_006F7560(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_00758890(void* self, void* obj, int32_t type, int32_t id, uint8_t writeAll);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_007586C0(void* self, void* obj, int32_t type, int32_t id, uint8_t writeAll);
+extern void* __thiscall ext_006F76F0(void* self);
+extern void __thiscall ext_00758F40(void* self, void* arg);
+extern void* __thiscall ext_006F76E0(void* self);
+extern void __thiscall ext_007590D0(void* self, void* arg1, int32_t id, uint8_t writeAll);
+
+static inline void* getStream(void* self) {
+    return lift_field<uint8_t*>(self, 0xAC) + 4;
+}
+
+static void writeStreamInt(void* self, uintptr_t keyAddr, int32_t val) {
+    void* stream = getStream(self);
+    ext_007275F0(stream, reinterpret_cast<const char*>(keyAddr));
+    ext_00727C80(stream, val);
+    ext_007283B0(stream);
+}
+
+static void writeTransformSection(void* self, uintptr_t keyAddr, void* obj, int32_t type, int32_t id) {
+    ext_007275F0(getStream(self), reinterpret_cast<const char*>(keyAddr));
+    ext_00728410(getStream(self));
+    ext_00758890(self, obj, type, id, 1);
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+}
+
+static void writeMatchingTransformsSection(void* self, uintptr_t keyAddr, void* obj, int32_t type, int32_t id) {
+    ext_007275F0(getStream(self), reinterpret_cast<const char*>(keyAddr));
+    ext_00728410(getStream(self));
+    ext_007586C0(self, obj, type, id, 1);
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+}
+
+extern void __thiscall fn_00757F30(void* self, void* arg1, int32_t arg2) {
+    void* obj = ext_006BC440(arg1, arg2);
+    int32_t id = ext_006B99C0(arg1);
+
+    writeStreamInt(self, 0xAAD69C, 1);
+    writeStreamInt(self, 0xAAD690, 0);
+    writeStreamInt(self, 0xAAD684, 0);
+
+    const char* name = ext_006BADB0(obj);
+    void* stream = getStream(self);
+    ext_007275F0(stream, reinterpret_cast<const char*>(0xAAD564));
+    ext_007279A0(stream, name);
+    ext_007283B0(stream);
+
+    int32_t mode = ext_006F7550(obj);
+    writeStreamInt(self, 0xAAD674, mode);
+
+    if (ext_006F7550(obj) != 0) {
+        if (ext_006F7550(obj) == 1) {
+            int32_t foundIdx = -1;
+            int32_t count = ext_00715550(arg1);
+            for (int32_t i = 0; i < count; ++i) {
+                void* item = ext_006BC440(arg1, i);
+                if (ext_006F7560(obj) == item) {
+                    foundIdx = i;
+                    break;
+                }
+            }
+            writeStreamInt(self, 0xAAD668, -1);
+            writeStreamInt(self, 0xAAD658, foundIdx);
+        } else {
+            writeStreamInt(self, 0xAAD668, -1);
+            writeStreamInt(self, 0xAAD658, -1);
+        }
+    }
+
+    writeTransformSection(self, 0xAAD64C, obj, 0x43, id);
+    writeTransformSection(self, 0xAAD640, obj, 0x44, id);
+    writeTransformSection(self, 0xAAD634, obj, 0x45, id);
+    writeTransformSection(self, 0xAAD624, obj, 0x58, id);
+    writeTransformSection(self, 0xAAD614, obj, 0x59, id);
+
+    writeMatchingTransformsSection(self, 0xAAD60C, obj, 0x0, id);
+    writeMatchingTransformsSection(self, 0xAAD600, obj, 0x1, id);
+    writeMatchingTransformsSection(self, 0xAAD5F8, obj, 0x2, id);
+    writeMatchingTransformsSection(self, 0xAAD5F0, obj, 0x9, id);
+    writeMatchingTransformsSection(self, 0xAAD5E8, obj, 0x3, id);
+    writeMatchingTransformsSection(self, 0xAAD5E0, obj, 0x4, id);
+    writeMatchingTransformsSection(self, 0xAAD5D4, obj, 0x5, id);
+    writeMatchingTransformsSection(self, 0xAAD5C8, obj, 0x6, id);
+    writeMatchingTransformsSection(self, 0xAAD5BC, obj, 0xA, id);
+    writeMatchingTransformsSection(self, 0xAAD5B0, obj, 0xB, id);
+    writeMatchingTransformsSection(self, 0xAAD5A8, obj, 0x7, id);
+
+    ext_007275F0(getStream(self), reinterpret_cast<const char*>(0xAAD58C));
+    ext_00728410(getStream(self));
+    ext_00758F40(self, ext_006F76F0(obj));
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+
+    writeMatchingTransformsSection(self, 0xAAD598, obj, 0x8, id);
+
+    ext_007275F0(getStream(self), reinterpret_cast<const char*>(0xAAD570));
+    ext_00728410(getStream(self));
+    ext_007590D0(self, ext_006F76E0(obj), id, 1);
+    ext_007284D0(getStream(self));
+    ext_007283B0(getStream(self));
+}
+} // namespace lift_00757F30
