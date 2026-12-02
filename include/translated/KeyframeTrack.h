@@ -8,7 +8,7 @@
 // Recovered field layout for KeyframeTrack:
 namespace lifted_layout {
 struct KeyframeTrack_Fields {
-    // +0x24  int32_t                  keyframeCount  (evidence: 0x006CA3A0)
+    // +0x24  int32_t                  keyframeCount  (evidence: 0x006CA3A0, 0x006CDB40)
     // +0x48  int32_t                  dirtyMinIndex  (evidence: 0x006CA3A0)
     // +0x4C  int32_t                  dirtyMaxIndex  (evidence: 0x006CA3A0)
 };
