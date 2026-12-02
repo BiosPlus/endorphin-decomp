@@ -6857,3 +6857,24 @@ extern uint8_t __thiscall fn_0077CB60(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0077CB60
+
+// [0x00777EE0] sub_00777EE0 (48 bytes)
+namespace lift_00777EE0 {
+// @name Unknown::initEntries_00777EE0
+// @class Unknown
+// @summary Forwards one argument to three sibling initialization/refresh routines on this, then returns true.
+// @field Unknown +0x00 void* self (implicit this; no fields accessed directly)
+
+
+extern void __thiscall ext_00777F10(void* self, void* arg);
+extern void __thiscall ext_00777FF0(void* self, void* arg);
+extern uint8_t __thiscall ext_00777FC0(void* self, void* arg);
+
+bool __thiscall fn_00777EE0(void* self, void* arg)
+{
+    ext_00777F10(self, arg);
+    ext_00777FF0(self, arg);
+    ext_00777FC0(self, arg);
+    return true;
+}
+} // namespace lift_00777EE0

@@ -73,7 +73,7 @@ struct Unknown_Fields {
     // +0x0   uint8_t*                 data  (evidence: 0x006B9A90, 0x0085BB40) // CONFLICT: multiple definitions at +0x0
     // +0x0   float*                   data0  (evidence: 0x007CE490) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (pointer to the sorted vector object; dereferenced)  (evidence: 0x00678C00) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void* self (implicit this; no fields accessed directly)  (evidence: 0x0077A840) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void* self (implicit this; no fields accessed directly)  (evidence: 0x00777EE0, 0x0077A840) // CONFLICT: multiple definitions at +0x0
     // +0x0   float field_0x00 (read via both pointer args: ecx and eax)  (evidence: 0x007FC2B0) // CONFLICT: multiple definitions at +0x0
     // +0x0   int32_t                  elementCount  (evidence: 0x006D2B30) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t*                 elements  (evidence: 0x00782EC0) // CONFLICT: multiple definitions at +0x0
