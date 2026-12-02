@@ -8690,3 +8690,47 @@ static const char* __stdcall fn_006F5710(uint32_t mode) {
     return ext_00782B80(mode);
 }
 } // namespace lift_006F53E0
+
+// [0x006F5760]
+namespace lift_006F5760 {
+// @name sub_006F5760
+// @summary Clamps a double to [0.01, 1000.0], stores it at +0x25B0, and updates parameter table entry 0x2D.
+// @field Unknown +0x25B0 double field_0x25B0
+// @field Unknown +0x6958 void* field_0x6958
+
+extern void* __fastcall ext_006F76F0(void* self);
+extern void __thiscall ext_0077FF90(void* self, int32_t index, double value);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern uint32_t __cdecl ext_00782BD0(uint32_t selector);
+
+extern double mem_009939D8;
+extern double mem_00928E78;
+
+extern void __thiscall fn_006F5760(void* self, double value) {
+    double clamped;
+    if (value < mem_009939D8) {
+        clamped = mem_009939D8;
+    } else if (value > mem_00928E78) {
+        clamped = mem_00928E78;
+    } else {
+        clamped = value;
+    }
+
+    lift_field<double>(self, 0x25B0) = clamped;
+    void* inner = lift_field<void*>(self, 0x6958);
+    void* table = ext_006F76F0(inner);
+    ext_0077FF90(table, 0x2D, clamped);
+}
+
+// Trailing functions in the 944B disassembly block
+[[maybe_unused]] static void __thiscall fn_006F5A70(void* self, uint8_t flag) {
+    lift_field<uint8_t>(self, 0x2C10) = flag;
+    void* inner = lift_field<void*>(self, 0x6958);
+    void* table = ext_006F76F0(inner);
+    ext_0077FEF0(table, 0x37, flag != 0 ? 1u : 0u);
+}
+
+[[maybe_unused]] static uint32_t __stdcall fn_006F5B00(uint32_t selector) {
+    return ext_00782BD0(selector);
+}
+} // namespace lift_006F5760
