@@ -11388,3 +11388,48 @@ void __thiscall fn_007050F0(void* self, void* arg) {
     }
 }
 } // namespace lift_007050F0
+
+// [0x0070E490]
+namespace lift_0070E490 {
+extern int32_t ext_0070CF00(void* self);
+extern uint32_t ext_0070CF10(void* self, int32_t index);
+extern void ext_0070D2A0(void* self);
+extern void* ext_006D3880(void* self);
+extern const char* ext_0070CF50(void* self, int32_t index);
+extern void* ext_006B9D80(void* self, const char* s);
+extern void* ext_0072B2D0(void* self, void* arg);
+extern int32_t ext_006E7460(void* self);
+extern void ext_0070D0B0(void* self, void* obj, int32_t key);
+extern void ext_006B9D70(void* self);
+
+// @name Unknown::copyEntriesFrom_0070E490
+// @class Unknown
+// @summary Releases existing entries via the sub-object at +0x08 and tears down nested resources, then copies entries from another object by allocating new items, forwarding their keys, and inserting them.
+// @field Unknown +0x08 void* field_0x08
+void fn_0070E490(void* self, void* other) {
+    const int32_t count = ext_0070CF00(self);
+    for (int32_t i = 0; i < count; ++i) {
+        void* obj = lift_field<void*>(self, 0x08);
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        const uint32_t entry = ext_0070CF10(self, i);
+        using RemoveFn = void (*)(void* self, uint32_t entry);
+        reinterpret_cast<RemoveFn>(vtbl[0x84 / sizeof(void*)])(obj, entry);
+    }
+
+    ext_0070D2A0(self);
+
+    const int32_t otherCount = ext_0070CF00(other);
+    for (int32_t i = 0; i < otherCount; ++i) {
+        void* newObj = ext_006D3880(lift_field<void*>(self, 0x08));
+        const uint32_t entry = ext_0070CF10(other, i);
+        const char* name = ext_0070CF50(other, i);
+
+        uint8_t tempStr[0x40] = {};
+        ext_006B9D80(tempStr, name);
+        ext_0072B2D0(newObj, reinterpret_cast<void*>(static_cast<uintptr_t>(entry)));
+        const int32_t key = ext_006E7460(tempStr);
+        ext_0070D0B0(self, newObj, key);
+        ext_006B9D70(tempStr);
+    }
+}
+} // namespace lift_0070E490
