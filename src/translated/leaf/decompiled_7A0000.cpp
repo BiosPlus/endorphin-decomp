@@ -11587,3 +11587,84 @@ extern uint8_t __thiscall fn_007AE420(void* self, void** items, int32_t count) {
     return 1;
 }
 } // namespace lift_007AE420
+
+// [0x007AB920]
+namespace lift_007AB920 {
+// @name CurveFitter::subdivideAndFit
+// @class CurveFitter
+// @summary Recursively subdivides a curve segment at the point of maximum squared error until within tolerance.
+// @field CurveFitter +0x00 void** vtable
+// @field CurveFitter +0x78 double tolerance
+// @field CurveFitter +0x80 int32_t depth
+
+double __stdcall ext_007ABB30(void* a1, void* a2, int32_t start, int32_t end, int32_t* out_idx);
+void* __thiscall ext_006CA020(void* self, int32_t n);
+uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+int32_t __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1);
+double __thiscall ext_006CBF00(void* self, int32_t idx);
+double __thiscall ext_006CB190(void* self, int32_t idx);
+float __thiscall ext_006C9DC0(void* self, int32_t idx);
+float __thiscall ext_006C9E80(void* self);
+void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, float a3, int32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, float a11, float a12);
+void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+uint32_t* __thiscall ext_0055DA20(uint32_t* self, uint32_t a, uint32_t b);
+
+extern uint8_t __thiscall fn_007AB920(void* self, void* a1, void* a2, int32_t start, int32_t end) {
+    int32_t max_idx = 0;
+    double max_err = ext_007ABB30(a1, a2, start, end, &max_idx);
+    double tol = lift_field<double>(self, 0x78);
+    if (max_err <= tol * tol) {
+        return 0;
+    }
+
+    lift_field<int32_t>(self, 0x80) += 1;
+
+    void* src_entry = ext_006CA020(a1, max_idx);
+    uint32_t pair1[2];
+    uint32_t* p1 = ext_006C9F00(src_entry, pair1);
+    int32_t inserted_idx = ext_006CADF0(a2, p1[0], p1[1]);
+
+    void* k_prev = ext_006CA020(a2, inserted_idx - 1);
+    void* k_curr = ext_006CA020(a2, inserted_idx);
+
+    double t_out = ext_006CBF00(a1, max_idx);
+    double t_in = ext_006CB190(a1, max_idx);
+    uint32_t flags = (t_out == t_in) ? 0x400u : 0xc00u;
+
+    float v1 = ext_006C9DC0(k_prev, 1);
+    float v0 = ext_006C9E80(src_entry);
+    uint32_t pair2[2];
+    uint32_t* p2 = ext_006C9F00(src_entry, pair2);
+    const float one_third = 1.0f / 3.0f;
+    ext_006C9AB0(k_curr, p2[0], p2[1], v0, 8, flags, static_cast<float>(t_out), v1, 0, one_third, one_third, 0.0f, 0.0f);
+    ext_006C9DF0(k_prev, 1, static_cast<float>(t_in));
+
+    struct DwordPair { uint32_t lo, hi; };
+    using VtableFn = void(__thiscall*)(void*, DwordPair, DwordPair);
+
+    auto notify_subdivision = [&](int32_t a, int32_t b) {
+        if (lift_field<int32_t>(self, 0x80) < 10) {
+            DwordPair p_a{}, p_b{};
+            int64_t a64 = static_cast<int64_t>(a);
+            int64_t b64 = static_cast<int64_t>(b);
+            ext_0055DA20(&p_a.lo, static_cast<uint32_t>(a64), static_cast<uint32_t>(a64 >> 32));
+            ext_0055DA20(&p_b.lo, static_cast<uint32_t>(b64), static_cast<uint32_t>(b64 >> 32));
+            void** vtable = lift_field<void**>(self, 0x00);
+            reinterpret_cast<VtableFn>(vtable[8])(self, p_a, p_b);
+        }
+    };
+
+    if (max_idx - start > 1) {
+        fn_007AB920(self, a1, a2, start, max_idx);
+        notify_subdivision(start, max_idx);
+    }
+
+    if (end - max_idx > 1) {
+        fn_007AB920(self, a1, a2, max_idx, end);
+        notify_subdivision(max_idx, end);
+    }
+
+    lift_field<int32_t>(self, 0x80) -= 1;
+    return 1;
+}
+} // namespace lift_007AB920
