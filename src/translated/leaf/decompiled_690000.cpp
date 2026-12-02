@@ -9304,3 +9304,52 @@ int fn_00697DD0(void* self, void* nextIn, uint32_t availIn, void* nextOut, uint3
     return rc;
 }
 } // namespace lift_00697DD0
+
+// [0x00698060]
+namespace lift_00698060 {
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
+extern int ext_00697DD0(void* self, const void* nextIn, uint32_t availIn, void* nextOut, uint32_t* availOutIo);
+
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00924FFC;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00925058;
+extern uint32_t mem_0092500C;
+
+// @name ZlibInflateWrapper::inflateString
+// @class ZlibInflateWrapper
+// @summary Decompress a zlib-compressed std::string with a 4-byte trailing uncompressed-size footer into a destination std::string, throwing on size-ratio or inflate errors.
+void __thiscall fn_00698060(void* self, const void* src, void* dst) {
+    using size_t_fn = uint32_t(__thiscall*)(const void*);
+    using index_const_t = const char*(__thiscall*)(const void*, uint32_t);
+    using index_mut_t = char*(__thiscall*)(void*, uint32_t);
+    using resize_t = void(__thiscall*)(void*, uint32_t);
+    using str_ctor_t = void*(__thiscall*)(void*, const char*);
+
+    uint32_t totalLen = reinterpret_cast<size_t_fn>(mem_00924EAC)(src);
+    uint32_t availIn = totalLen - 4u;
+    const char* footerPtr = reinterpret_cast<index_const_t>(mem_00924FFC)(src, availIn);
+    uint32_t outSize = *reinterpret_cast<const uint32_t*>(footerPtr);
+
+    if (outSize > availIn * 0x64u) {
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x0098FA48));
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D47A4));
+    }
+
+    reinterpret_cast<resize_t>(mem_00925058)(dst, outSize);
+    char* outPtr = reinterpret_cast<index_mut_t>(mem_0092500C)(dst, 0u);
+    const char* inPtr = reinterpret_cast<index_const_t>(mem_00924FFC)(src, 0u);
+
+    if (ext_00697DD0(self, inPtr, availIn, outPtr, &outSize) != 0) {
+        uint8_t msg[0x1C];
+        reinterpret_cast<str_ctor_t>(mem_00924FE4)(msg, reinterpret_cast<const char*>(0x0098FA48));
+        uint8_t exc[0x28];
+        ext_00403560(exc, msg);
+        ext_006A6DD2(exc, reinterpret_cast<void*>(0x009D47A4));
+    }
+}
+} // namespace lift_00698060
