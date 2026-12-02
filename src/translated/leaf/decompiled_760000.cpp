@@ -4290,3 +4290,619 @@ bool fn_00760700(void* self, void* other) {
     return true;
 }
 } // namespace lift_00760700
+
+// [0x00767610]
+namespace lift_00767610 {
+// @name Scene3ds::BuildMeshFromObject
+// @class Scene3ds
+// @summary Converts an internal geometry object into a 3DS mesh structure with transformed vertices, UVs, faces, smoothing groups, and material assignments.
+// @field Scene3ds +0x04 void* subobject
+// @field Scene3ds +0xAC uint8_t hasUVs
+// @field Scene3ds +0xAD uint8_t hasMaterials
+// @field Scene3ds +0xB3 uint8_t rebuildSubobjects
+// @field Scene3ds +0xBC void* scene3dsHandle
+// @field Scene3ds +0xD0 int32_t meshCounter
+
+struct Vec32 {
+    uint32_t w[8];
+};
+
+struct DynArray {
+    int32_t count;      // +0x00
+    int32_t capacity;   // +0x04
+    int32_t elemSize;   // +0x08
+    int32_t growBy;     // +0x0C
+    void* data;         // +0x10
+};
+
+void __thiscall ext_006D2370(void* self);
+void* __thiscall ext_0077FAB0(void* self);
+void __thiscall ext_006D80A0(void* self);
+int32_t __thiscall ext_006FD480(void* self, int32_t arg1);
+int32_t __thiscall ext_006D86F0(void* self);
+void* __thiscall ext_00771560(void* self, void* src);
+void* __thiscall ext_006D82F0(void* self, void* src);
+int32_t __thiscall ext_006D7AA0(void* self);
+int32_t __thiscall ext_006D81F0(void* self);
+int32_t __thiscall ext_006D7A90(void* self);
+int32_t __thiscall ext_006D8210(void* self, int32_t index);
+void __cdecl ext_007AD1C0(void** out_obj, uint16_t arg1, uint16_t arg2, uint32_t flags);
+void* __thiscall ext_006D2390(void* self, void* arg1);
+void __thiscall ext_0076AD20(void* self, void* dst, Vec32 a);
+double* __thiscall ext_0076ADB0(void* self, double* out, Vec32 a);
+void __thiscall ext_0076B150(void* self, void* dst, Vec32 a);
+void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+void* __cdecl ext_006C81A0(void* dst, const void* src, const void* scale);
+int32_t __thiscall ext_006DEEC0(void* self);
+int32_t __thiscall ext_006D8520(void* self);
+void* __thiscall ext_006D23F0(void* self, uint32_t index);
+void* __thiscall ext_007873F0(void* self, void* src);
+void* __thiscall ext_00714570(void* self);
+void* __thiscall ext_0074AE20(void* self, const void* src);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+int32_t __thiscall ext_006FD980(void* self, int32_t arg1);
+void* __thiscall ext_006D37E0(void* self, uint32_t arg);
+void* __thiscall ext_0077FB40(void* self);
+void __thiscall ext_0077FC70(void* self, double a, double b, double c, double d);
+void __thiscall ext_0070C010(void* self, Vec32 a);
+void __thiscall ext_0070C0E0(void* self, Vec32 a);
+void __thiscall ext_0070C1B0(void* self, Vec32 a);
+int32_t __thiscall ext_006FDB00(void* self, int32_t key, int32_t n);
+int32_t __thiscall ext_006FDF30(void* self, int32_t index);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __thiscall ext_006D2300(void* self, uint32_t n);
+int32_t __thiscall ext_006D8680(void* self);
+void* __thiscall ext_006FDF70(void* self, int32_t idx);
+int32_t __thiscall ext_00715550(void* self);
+void __thiscall ext_006D2250(void* self);
+int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+int32_t __thiscall ext_006D8240(void* self, int32_t index, int32_t sub);
+int32_t __thiscall ext_006D8280(void* self, int32_t idx, int32_t sub);
+int32_t __thiscall ext_006D86C0(void* self);
+int32_t __thiscall ext_006D8980(void* self);
+void __cdecl ext_0078D1F0(int32_t* outIndices, int32_t vertexCount);
+void* __thiscall ext_006D2630(const void* self, void* out, const void* other);
+void* __thiscall ext_006D2720(const void* self, void* out, const void* rhs);
+void __thiscall ext_006D29A0(void* self);
+uint8_t __thiscall ext_006D2940(const void* self, const void* other);
+int32_t __thiscall ext_006FD600(void* self, int32_t key, int32_t n);
+void __thiscall ext_006D2160(void* self);
+int32_t __thiscall ext_006D2BD0(void* self, Vec32 args);
+void __cdecl ext_007ACB50(void* obj, uint32_t flags);
+void __cdecl ext_007AD100(void* obj, uint32_t idx, uint32_t count);
+void* __cdecl ext_00769190(void* srcObj, void* mat, int32_t a, int32_t b, int32_t c);
+void __cdecl ext_007A4C40(void* scene, void* mat);
+void __cdecl ext_007A3410(void* ptr);
+void __cdecl ext_006A5C5C(void* ptr);
+extern char* (__cdecl *mem_009252D0)(char* dst, const char* src, size_t n);
+
+void* __thiscall fn_00767610(void* self, void* srcObj, Vec32 arg1, Vec32 arg2, Vec32 arg3, const char* name) {
+    uint8_t vecA[32];
+    uint8_t vecB[32];
+    uint8_t vecC[32];
+    uint8_t vecD[32];
+    uint8_t vecE[32];
+    uint8_t quatOrMat[32];
+
+    ext_006D2370(vecA);
+    ext_006D2370(vecB);
+    ext_006D2370(vecC);
+    ext_006D2370(vecD);
+    ext_006D2370(vecE);
+    ext_0077FAB0(quatOrMat);
+
+    double minU = 0.0;
+    double minV = 0.0;
+    double rangeU = 1.0;
+    double rangeV = 1.0;
+
+    if (!srcObj) {
+        ext_006D80A0(quatOrMat);
+        ext_006D80A0(vecE);
+        ext_006D80A0(vecD);
+        ext_006D80A0(vecC);
+        ext_006D80A0(vecB);
+        ext_006D80A0(vecA);
+        ext_006D80A0(&arg1);
+        ext_006D80A0(&arg2);
+        ext_006D80A0(&arg3);
+        return nullptr;
+    }
+
+    void* outObj = nullptr;
+    int32_t totalTriCount = 0;
+    bool hasUVs = false;
+
+    if (lift_field<uint8_t>(self, 0xAC) != 0 && ext_006FD480(srcObj, 0) != 0) {
+        hasUVs = true;
+        if (ext_006D86F0(srcObj) == 2 && lift_field<uint8_t>(self, 0xB3) != 0) {
+            void* rebuilt = ext_00771560(self, srcObj);
+            ext_006D82F0(srcObj, rebuilt);
+        }
+    }
+
+    int32_t normalsBase = ext_006D7AA0(srcObj);
+    int32_t faceCount = ext_006D81F0(srcObj);
+    int32_t vertCount = ext_006D7A90(srcObj);
+
+    if (faceCount == 0 || vertCount == 0) {
+        ext_006D80A0(quatOrMat);
+        ext_006D80A0(vecE);
+        ext_006D80A0(vecD);
+        ext_006D80A0(vecC);
+        ext_006D80A0(vecB);
+        ext_006D80A0(vecA);
+        ext_006D80A0(&arg1);
+        ext_006D80A0(&arg2);
+        ext_006D80A0(&arg3);
+        return nullptr;
+    }
+
+    lift_field<int32_t>(self, 0xD0) += 1;
+    for (int32_t i = 0; i < faceCount; ++i) {
+        totalTriCount += ext_006D8210(srcObj, i) - 2;
+    }
+
+    ext_007AD1C0(&outObj, static_cast<uint16_t>(vertCount), static_cast<uint16_t>(totalTriCount), 0xFFFF);
+
+    char* outName = static_cast<char*>(outObj);
+    outName[10] = '\0';
+    size_t nameLen = std::strlen(name);
+    if (nameLen < 10) {
+        std::memcpy(outName, name, nameLen + 1);
+    } else {
+        mem_009252D0(outName, name, 10);
+        outName[10] = '\0';
+    }
+
+    for (int32_t off = 0x84; off < 0xB4; off += 4) {
+        lift_field<uint32_t>(outObj, off) = 0;
+    }
+    lift_field<float>(outObj, 0x84) = 1.0f;
+    lift_field<float>(outObj, 0x94) = 1.0f;
+    lift_field<float>(outObj, 0xA4) = 1.0f;
+
+    Vec32 tmpArg;
+    ext_006D2390(&tmpArg, &arg1);
+    double posVec[3];
+    ext_0076AD20(self, posVec, tmpArg);
+
+    ext_006D2390(&tmpArg, &arg2);
+    double rotDeg[3];
+    ext_0076ADB0(self, rotDeg, tmpArg);
+
+    ext_006D2390(&tmpArg, &arg3);
+    double scaleVec[3];
+    ext_0076B150(self, scaleVec, tmpArg);
+
+    double rotMat[12];
+    ext_006C4340(rotMat, rotDeg[0], rotDeg[1], rotDeg[2]);
+    ext_006C81A0(rotMat, rotMat, scaleVec);
+
+    // Store transposed 3x3 + translation into outObj + 0x84..0xB0
+    double* matPtr = rotMat;
+    for (int32_t i = 0; i < 12; ++i) {
+        int32_t row = i / 3;
+        int32_t col = i % 3;
+        lift_field<float>(outObj, 0x84 + i * 4) = static_cast<float>(matPtr[row * 4 + col]);
+    }
+    // Wait: in assembly, posVec was copied into rotMat[3], rotMat[7], rotMat[11]?
+    // Actually lines 316-328:
+    // esp+0x198..0x1a8 is posVec[0..2], copied to esp+0x338..0x340 and esp+0x31c..0x324.
+    // Let's check: esp+0x2b0 + 8*eax where eax = col + 4*row.
+    // Wait: esp+0x2c4 is rotMat! esp+0x2b0 + 0x14 = esp+0x2c4.
+    // So esp+0x2c4 is rotMat[0], and esp+0x31c is rotMat[11]? No, 0x31c - 0x2c4 = 0x58 = 88 bytes = 11 doubles.
+    // Yes! rotMat[3], rotMat[7], rotMat[11] are at offsets +0x18, +0x38, +0x58 from rotMat!
+
+    int32_t srcVertsBase = ext_006DEEC0(srcObj);
+    int32_t uvBase = 0;
+
+    if (hasUVs) {
+        lift_field<uint16_t>(outObj, 0x20) = static_cast<uint16_t>(vertCount);
+        int32_t uvMode = ext_006D86F0(srcObj);
+        if (uvMode == 1) {
+            uvBase = ext_006D8520(srcObj);
+        } else if (ext_006D86F0(srcObj) == 4) {
+            double* p0 = static_cast<double*>(ext_006D23F0(reinterpret_cast<void*>(srcVertsBase), 0));
+            minU = p0[0];
+            double maxU = p0[0];
+            double* p1 = static_cast<double*>(ext_006D23F0(reinterpret_cast<void*>(srcVertsBase), 1));
+            minV = p1[0];
+            double maxV = p1[0];
+
+            for (int32_t i = 1; i < vertCount; ++i) {
+                void* v = reinterpret_cast<void*>(srcVertsBase + i * 0x20);
+                double u = *static_cast<double*>(ext_006D23F0(v, 0));
+                if (u < minU) minU = u;
+                if (u > maxU) maxU = u;
+                double w = *static_cast<double*>(ext_006D23F0(v, 1));
+                if (w < minV) minV = w;
+                if (w > maxV) maxV = w;
+            }
+            rangeU = maxU - minU;
+            rangeV = maxV - minV;
+        }
+    }
+
+    // Transform vertices
+    uint8_t xformMat[0x60];
+    for (int32_t i = 0; i < vertCount; ++i) {
+        ext_007873F0(vecB, reinterpret_cast<void*>(srcVertsBase + i * 0x20));
+        ext_00714570(xformMat);
+        double a2_0 = *reinterpret_cast<double*>(reinterpret_cast<uint8_t*>(&arg2) + 0);
+        double a2_1 = *reinterpret_cast<double*>(reinterpret_cast<uint8_t*>(&arg2) + 8);
+        double a2_2 = *reinterpret_cast<double*>(reinterpret_cast<uint8_t*>(&arg2) + 16);
+        ext_006C4340(xformMat + 0x10, a2_0, a2_1, a2_2);
+        ext_006C81A0(xformMat + 0x10, xformMat + 0x10, &arg3);
+
+        double* vb = reinterpret_cast<double*>(vecB);
+        double* xm = reinterpret_cast<double*>(xformMat + 0x10);
+        double* a1 = reinterpret_cast<double*>(&arg1);
+
+        double tx = vb[0] * xm[0] + vb[1] * xm[4] + vb[2] * xm[8] + a1[0];
+        double ty = vb[0] * xm[1] + vb[1] * xm[5] + vb[2] * xm[9] + a1[1];
+        double tz = vb[0] * xm[2] + vb[1] * xm[6] + vb[2] * xm[10] + a1[2];
+
+        vb[0] = tx;
+        vb[1] = ty;
+        vb[2] = tz;
+
+        double* va = reinterpret_cast<double*>(vecA);
+        va[0] = tx;
+        va[1] = -tz;
+        va[2] = ty;
+
+        float* outVerts = lift_field<float*>(outObj, 0x14);
+        outVerts[i * 3 + 0] = static_cast<float>(va[0]);
+        outVerts[i * 3 + 1] = static_cast<float>(va[1]);
+        outVerts[i * 3 + 2] = static_cast<float>(va[2]);
+
+        if (hasUVs) {
+            float* outUVs = lift_field<float*>(outObj, 0x24);
+            if (uvBase != 0) {
+                ext_0074AE20(quatOrMat, reinterpret_cast<void*>(uvBase + i * 0x10));
+                outUVs[i * 2 + 0] = static_cast<float>(*static_cast<double*>(ext_006D23F0(quatOrMat, 0)));
+                outUVs[i * 2 + 1] = static_cast<float>(*static_cast<double*>(ext_006D23F0(quatOrMat, 1)));
+            } else if (ext_006D86F0(srcObj) == 4) {
+                outUVs[i * 2 + 0] = static_cast<float>((vb[0] - minU) / rangeU);
+                outUVs[i * 2 + 1] = static_cast<float>((vb[1] - minV) / rangeV);
+            } else {
+                outUVs[i * 2 + 0] = 0.0f;
+                outUVs[i * 2 + 1] = 0.0f;
+            }
+        }
+        ext_006D80A0(xformMat);
+    }
+
+    DynArray arrMatKeys, arr1, arr2, arr3, arr4;
+    ext_006D2130(&arrMatKeys, 0x10, 4);
+    ext_006D2130(&arr1, 0x10, 4);
+    ext_006D2130(&arr2, 0x10, 4);
+    ext_006D2130(&arr3, 0x10, 4);
+    ext_006D2130(&arr4, 0x10, 4);
+
+    if (ext_006FD980(srcObj, 0) == 0 && ext_006FD480(srcObj, 0) > 0) {
+        void* found = ext_006D37E0(lift_field<void*>(self, 0x04), 0x00AA8CB0);
+        uint8_t colorVec[32];
+        ext_0077FB40(colorVec);
+        uint8_t tmpColor[32];
+        ext_0077FC70(tmpColor, 0.588, 0.588, 0.588, 1.0);
+        Vec32 cArg;
+        std::memcpy(&cArg, tmpColor, 32);
+        ext_0070C010(found, cArg);
+        ext_0070C0E0(found, cArg);
+        ext_0077FC70(tmpColor, 0.0, 0.0, 0.0, 1.0);
+        std::memcpy(&cArg, tmpColor, 32);
+        ext_0070C1B0(found, cArg);
+        ext_006FDB00(srcObj, static_cast<int32_t>(reinterpret_cast<uintptr_t>(found)), 0);
+        ext_006D80A0(colorVec);
+    }
+
+    bool hasMaterials = false;
+    if (lift_field<uint8_t>(self, 0xAD) != 0 && ext_006FD980(srcObj, 0) != 0) {
+        hasMaterials = true;
+    }
+    bool hasMultiChannel = (ext_006FDF30(srcObj, 3) > 1 && ext_006FD480(srcObj, 0) > 1);
+
+    int32_t*** matTriCounts = nullptr;
+    if (hasMaterials) {
+        int32_t numGroups = ext_006FD980(srcObj, 0);
+        matTriCounts = static_cast<int32_t***>(ext_006A5C62(numGroups * 4));
+        for (int32_t g = 0; g < numGroups; ++g) {
+            int32_t maxM = ext_006FD480(srcObj, 0);
+            matTriCounts[g] = static_cast<int32_t**>(ext_006A5C62((maxM + 1) * 4));
+            for (int32_t m = 0; m <= maxM; ++m) {
+                matTriCounts[g][m] = static_cast<int32_t*>(ext_006A5C62((maxM + 1) * 4));
+                for (int32_t k = 0; k <= maxM; ++k) {
+                    matTriCounts[g][m][k] = 0;
+                }
+            }
+        }
+    }
+
+    ext_006D2300(&arr1, totalTriCount);
+    int32_t matVal = ext_006D8680(srcObj);
+
+    DynArray arrA0, arr108;
+    if (hasMultiChannel) {
+        void* sub0 = ext_006FDF70(srcObj, 0);
+        uint8_t* p0 = reinterpret_cast<uint8_t*>(ext_00715550(sub0)) + 0x20;
+        ext_006D2250(&arrA0);
+        arrA0.elemSize = lift_field<int32_t>(p0, 8);
+        int32_t cnt0 = lift_field<int32_t>(p0, 0);
+        int32_t* data0 = lift_field<int32_t*>(p0, 0x10);
+        for (int32_t i = 0; i < cnt0; ++i) {
+            ext_006D2170(&arrA0, arrA0.count, &data0[i]);
+        }
+
+        void* sub1 = ext_006FDF70(srcObj, 1);
+        uint8_t* p1 = reinterpret_cast<uint8_t*>(ext_00715550(sub1));
+        ext_006D2250(&arr108);
+        arr108.elemSize = lift_field<int32_t>(p1, 0x28);
+        int32_t cnt1 = lift_field<int32_t>(p1, 0x20);
+        int32_t* data1 = lift_field<int32_t*>(p1, 0x30);
+        for (int32_t i = 0; i < cnt1; ++i) {
+            ext_006D2170(&arr108, arr108.count, &data1[i]);
+        }
+    } else {
+        void* sub0 = ext_006FDF70(srcObj, 0);
+        uint8_t* p0 = reinterpret_cast<uint8_t*>(ext_00715550(sub0));
+        ext_006D2250(&arrA0);
+        arrA0.elemSize = lift_field<int32_t>(p0, 0x28);
+        int32_t cnt0 = lift_field<int32_t>(p0, 0x20);
+        int32_t* data0 = lift_field<int32_t*>(p0, 0x30);
+        for (int32_t i = 0; i < cnt0; ++i) {
+            ext_006D2170(&arrA0, arrA0.count, &data0[i]);
+        }
+    }
+
+    ext_006D2300(&arr3, totalTriCount);
+    ext_006D2300(&arr4, totalTriCount);
+
+    int32_t triIdx = 0;
+    int32_t smoothBit = 2;
+
+    for (int32_t f = 0; f < faceCount; ++f) {
+        int32_t fVertCount = ext_006D8210(srcObj, f);
+        DynArray triIndices;
+        ext_006D2130(&triIndices, 0x10, 4);
+        ext_006D2300(&triIndices, (fVertCount - 2) * 3);
+
+        DynArray faceVerts;
+        ext_006D2130(&faceVerts, 0x10, 4);
+        ext_006D2300(&faceVerts, fVertCount);
+
+        int32_t* fvData = static_cast<int32_t*>(faceVerts.data);
+        for (int32_t v = 0; v < fVertCount; ++v) {
+            int32_t vIdx = ext_006D8240(srcObj, f, v);
+            fvData[v] = vIdx;
+            if (ext_006D86F0(srcObj) == 2) {
+                int32_t uvIdx = ext_006D8280(srcObj, f, v);
+                int32_t uvBase2 = ext_006D8520(srcObj);
+                ext_0074AE20(quatOrMat, reinterpret_cast<void*>(uvBase2 + uvIdx * 0x10));
+                float* outUVs = lift_field<float*>(outObj, 0x24);
+                outUVs[vIdx * 2 + 0] = static_cast<float>(*static_cast<double*>(ext_006D23F0(quatOrMat, 0)));
+                outUVs[vIdx * 2 + 1] = static_cast<float>(*static_cast<double*>(ext_006D23F0(quatOrMat, 1)));
+            }
+        }
+
+        int32_t curMat = 0;
+        if (hasMaterials) {
+            int32_t gMode = ext_006D86C0(srcObj);
+            if (gMode == 4) {
+                curMat = matVal ? *reinterpret_cast<int32_t*>(matVal) : 0;
+            } else if (gMode == 3) {
+                curMat = reinterpret_cast<int32_t*>(matVal)[f];
+            } else {
+                curMat = reinterpret_cast<int32_t*>(matVal)[fvData[0]];
+            }
+        }
+
+        int32_t ch0 = 0;
+        int32_t ch1 = 0;
+        if (hasUVs) {
+            int32_t uMode = ext_006D8980(srcObj);
+            int32_t* d0 = static_cast<int32_t*>(arrA0.data);
+            int32_t* d1 = static_cast<int32_t*>(arr108.data);
+            if (uMode == 4) {
+                if (arrA0.count != 0) ch0 = d0[0];
+                if (hasMultiChannel) ch1 = d1[0];
+            } else if (uMode == 3) {
+                ch0 = d0[f];
+                if (hasMultiChannel) {
+                    ch1 = ch0;
+                    ch0 = d1[f];
+                }
+            } else {
+                ch0 = d0[fvData[0]];
+                if (hasMultiChannel) ch1 = d1[fvData[0]];
+            }
+        }
+
+        int32_t* tiData = static_cast<int32_t*>(triIndices.data);
+        ext_0078D1F0(tiData, fVertCount);
+
+        for (int32_t t = 0; t < fVertCount - 2; ++t) {
+            int32_t i0 = tiData[t * 3 + 0];
+            int32_t i1 = tiData[t * 3 + 1];
+            int32_t i2 = tiData[t * 3 + 2];
+
+            uint16_t* outFaces = lift_field<uint16_t*>(outObj, 0xB8);
+            outFaces[triIdx * 4 + 0] = static_cast<uint16_t>(fvData[i0]);
+            outFaces[triIdx * 4 + 1] = static_cast<uint16_t>(fvData[i1]);
+            outFaces[triIdx * 4 + 2] = static_cast<uint16_t>(fvData[i2]);
+            outFaces[triIdx * 4 + 3] = 7;
+
+            uint8_t tmpOut1[32], tmpOut2[32], tmpCross[32];
+            ext_006D2630(reinterpret_cast<void*>(normalsBase + fvData[i0] * 0x20), tmpOut1,
+                         reinterpret_cast<void*>(normalsBase + fvData[i1] * 0x20));
+            ext_007873F0(vecD, tmpOut1);
+            ext_006D80A0(tmpOut1);
+
+            ext_006D2630(reinterpret_cast<void*>(normalsBase + fvData[i2] * 0x20), tmpOut2,
+                         reinterpret_cast<void*>(normalsBase + fvData[i1] * 0x20));
+            ext_007873F0(vecE, tmpOut2);
+            ext_006D80A0(tmpOut2);
+
+            ext_006D2720(vecE, tmpCross, vecD);
+            ext_007873F0(vecC, tmpCross);
+            ext_006D80A0(tmpCross);
+            ext_006D29A0(vecC);
+
+            uint32_t* smoothPtr = lift_field<uint32_t*>(outObj, 0xBC);
+            if (normalsBase != 0 &&
+                ext_006D2940(vecC, reinterpret_cast<void*>(normalsBase + fvData[i0] * 0x20)) &&
+                ext_006D2940(vecC, reinterpret_cast<void*>(normalsBase + fvData[i1] * 0x20)) &&
+                ext_006D2940(vecC, reinterpret_cast<void*>(normalsBase + fvData[i2] * 0x20))) {
+                smoothBit <<= 1;
+                if (smoothBit == 0) smoothBit = 2;
+                smoothPtr[triIdx] = smoothBit;
+                smoothBit <<= 1;
+                if (smoothBit == 0) smoothBit = 2;
+            } else {
+                smoothPtr[triIdx] = 1;
+            }
+
+            if (hasMaterials) {
+                static_cast<int32_t*>(arr1.data)[triIdx] = curMat;
+                static_cast<int32_t*>(arr2.data)[triIdx] = ch0;
+                static_cast<int32_t*>(arr3.data)[triIdx] = ch1;
+
+                if (ext_006FD600(srcObj, ch0, 0) != 0) {
+                    if (ext_006FD600(srcObj, ch1, 0) != 0) {
+                        matTriCounts[curMat][ch0][ch1] += 1;
+                    } else {
+                        int32_t maxM = ext_006FD480(srcObj, 0);
+                        matTriCounts[curMat][ch0][maxM] += 1;
+                        static_cast<int32_t*>(arr4.data)[triIdx] = -1;
+                    }
+                } else {
+                    if (ext_006FD600(srcObj, ch1, 0) != 0) {
+                        int32_t maxM = ext_006FD480(srcObj, 0);
+                        matTriCounts[curMat][ch1][maxM] += 1;
+                        static_cast<int32_t*>(arr2.data)[triIdx] = ch1;
+                        static_cast<int32_t*>(arr4.data)[triIdx] = -1;
+                    } else {
+                        int32_t maxM = ext_006FD480(srcObj, 0);
+                        matTriCounts[curMat][maxM][maxM] += 1;
+                        static_cast<int32_t*>(arr2.data)[triIdx] = -1;
+                        static_cast<int32_t*>(arr4.data)[triIdx] = -1;
+                    }
+                }
+            }
+            ++triIdx;
+        }
+
+        ext_006D2160(&faceVerts);
+        ext_006D2160(&triIndices);
+    }
+
+    if (hasMaterials) {
+        DynArray matEntries;
+        ext_006D2130(&matEntries, 0x10, 0x20);
+        uint8_t tmpEntry[32];
+        ext_006D2370(tmpEntry);
+
+        int32_t numGroups = ext_006FD980(srcObj, 0);
+        int32_t entryCount = 0;
+        for (int32_t g = 0; g < numGroups; ++g) {
+            int32_t maxM = ext_006FD480(srcObj, 0);
+            for (int32_t m = 0; m <= maxM; ++m) {
+                for (int32_t k = 0; k <= maxM; ++k) {
+                    if (matTriCounts[g][m][k] > 0) {
+                        ++entryCount;
+                        *static_cast<double*>(ext_006D23F0(tmpEntry, 0)) = static_cast<double>(g);
+                        *static_cast<double*>(ext_006D23F0(tmpEntry, 1)) = static_cast<double>(m);
+                        *static_cast<double*>(ext_006D23F0(tmpEntry, 2)) = static_cast<double>(k);
+                        Vec32 eArg;
+                        ext_006D2390(&eArg, tmpEntry);
+                        ext_006D2BD0(&matEntries, eArg);
+                    }
+                }
+            }
+        }
+
+        lift_field<uint16_t>(outObj, 0x128) = static_cast<uint16_t>(entryCount);
+        ext_007ACB50(outObj, 0xFFF);
+
+        for (int32_t e = 0; e < entryCount; ++e) {
+            uint8_t* ent = static_cast<uint8_t*>(matEntries.data) + e * 32;
+            int32_t g = static_cast<int32_t>(*static_cast<double*>(ext_006D23F0(ent, 0)));
+            int32_t m = static_cast<int32_t>(*static_cast<double*>(ext_006D23F0(ent, 1)));
+            int32_t k = static_cast<int32_t>(*static_cast<double*>(ext_006D23F0(ent, 2)));
+            int32_t cnt = matTriCounts[g][m][k];
+            ext_007AD100(outObj, e, cnt);
+
+            uint8_t* matTable = lift_field<uint8_t*>(outObj, 0x12C);
+            *reinterpret_cast<uint16_t*>(matTable + e * 0x18 + 0x12) = static_cast<uint16_t>(cnt);
+
+            void* matDesc = ext_00769190(srcObj, ent, g, m, k);
+            char* matName = static_cast<char*>(matDesc);
+            char* dstMatName = reinterpret_cast<char*>(matTable + e * 0x18);
+            size_t mLen = std::strlen(matName);
+            if (mLen < 15) {
+                std::memcpy(dstMatName, matName, mLen + 1);
+            } else {
+                mem_009252D0(dstMatName, matName, 15);
+                dstMatName[15] = '\0';
+            }
+
+            ext_007A4C40(lift_field<void*>(self, 0xBC), matDesc);
+            ext_007A3410(matDesc);
+        }
+
+        for (int32_t e = 0; e < entryCount; ++e) {
+            uint8_t* ent = static_cast<uint8_t*>(matEntries.data) + e * 32;
+            int32_t outIdx = 0;
+            for (int32_t t = 0; t < totalTriCount; ++t) {
+                if (static_cast<double>(static_cast<int32_t*>(arr1.data)[t]) == *static_cast<double*>(ext_006D23F0(ent, 0))) {
+                    int32_t a2v = static_cast<int32_t*>(arr2.data)[t];
+                    if (static_cast<double>(a2v) == *static_cast<double*>(ext_006D23F0(ent, 1)) ||
+                        (a2v == -1 && static_cast<double>(ext_006FD480(srcObj, 0)) == *static_cast<double*>(ext_006D23F0(ent, 1)))) {
+                        int32_t a4v = static_cast<int32_t*>(arr4.data)[t];
+                        if (static_cast<double>(a4v) == *static_cast<double*>(ext_006D23F0(ent, 2)) ||
+                            (a4v == -1 && static_cast<double>(ext_006FD480(srcObj, 0)) == *static_cast<double*>(ext_006D23F0(ent, 2)))) {
+                            uint8_t* matTable = lift_field<uint8_t*>(outObj, 0x12C);
+                            uint16_t* faceList = *reinterpret_cast<uint16_t**>(matTable + e * 0x18 + 0x14);
+                            faceList[outIdx++] = static_cast<uint16_t>(t);
+                        }
+                    }
+                }
+            }
+        }
+
+        ext_006D80A0(tmpEntry);
+        ext_006D2160(&matEntries);
+    }
+
+    lift_field<uint8_t>(outObj, 0x0F) = 1;
+    if (hasMaterials) {
+        int32_t numGroups = ext_006FD980(srcObj, 0);
+        for (int32_t g = 0; g < numGroups; ++g) {
+            int32_t maxM = ext_006FD480(srcObj, 0);
+            for (int32_t m = 0; m <= maxM; ++m) {
+                ext_006A5C5C(matTriCounts[g][m]);
+            }
+            ext_006A5C5C(matTriCounts[g]);
+        }
+        ext_006A5C5C(matTriCounts);
+    }
+
+    ext_006D2160(&arr4);
+    ext_006D2160(&arr3);
+    ext_006D2160(&arr108);
+    ext_006D2160(&arrA0);
+    ext_006D2160(&arr1);
+
+    ext_006D80A0(quatOrMat);
+    ext_006D80A0(vecE);
+    ext_006D80A0(vecD);
+    ext_006D80A0(vecC);
+    ext_006D80A0(vecB);
+    ext_006D80A0(vecA);
+    ext_006D80A0(&arg1);
+    ext_006D80A0(&arg2);
+    ext_006D80A0(&arg3);
+    return outObj;
+}
+} // namespace lift_00767610

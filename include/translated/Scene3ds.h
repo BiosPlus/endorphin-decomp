@@ -11,7 +11,8 @@ struct Scene3ds_Fields {
     // +0x0   uint32_t                 rootChunk  (evidence: 0x007A9360) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    rootChunk  (evidence: 0x007A4C40, 0x007A6850, 0x007A6950, 0x007A7400, 0x007A9760) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    root_chunk  (evidence: 0x007A7C90) // CONFLICT: multiple definitions at +0x0
-    // +0x4   uint8_t                  dirtyFlag  (evidence: 0x007A9360)
+    // +0x4   uint8_t                  dirtyFlag  (evidence: 0x007A9360) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    subobject  (evidence: 0x00767610) // CONFLICT: multiple definitions at +0x4
     // +0x8   uint32_t                 list  (evidence: 0x007A7390) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objectArray  (evidence: 0x007A6850, 0x007A6950, 0x007A7400) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint32_t                 objectList  (evidence: 0x007A67C0) // CONFLICT: multiple definitions at +0x8
@@ -30,5 +31,10 @@ struct Scene3ds_Fields {
     // +0x3C  uint16_t                 flagB  (evidence: 0x007A1C80)
     // +0x40  void*                    recordsB1  (evidence: 0x007A1C80)
     // +0x44  void*                    recordsB2  (evidence: 0x007A1C80)
+    // +0xAC  uint8_t                  hasUVs  (evidence: 0x00767610)
+    // +0xAD  uint8_t                  hasMaterials  (evidence: 0x00767610)
+    // +0xB3  uint8_t                  rebuildSubobjects  (evidence: 0x00767610)
+    // +0xBC  void*                    scene3dsHandle  (evidence: 0x00767610)
+    // +0xD0  int32_t                  meshCounter  (evidence: 0x00767610)
 };
 } // namespace lifted_layout
