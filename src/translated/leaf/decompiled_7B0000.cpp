@@ -11402,3 +11402,361 @@ void fn_007B6210(void* src_ptr, void* dst_ptr) {
     lift_field<void*>(dst_ptr, 0x0c) = out_data;
 }
 } // namespace lift_007B6210
+
+// [0x007B52A0]
+namespace lift_007B52A0 {
+// @name writeChunkPayload
+// @summary Serializes a tagged chunk's payload to the output stream based on its chunk type ID.
+// @field Chunk +0x00 uint32_t typeId
+// @field Chunk +0x04 uint32_t size
+// @field Chunk +0x0C void* data
+// @field Chunk +0x19 uint8_t field_0x19
+
+
+extern void ext_0079EA90(uint32_t a1);
+extern void ext_007B7720(uint8_t val);
+extern void ext_007B7790(uint16_t val);
+extern void ext_007B7890(uint32_t val);
+extern void ext_007B78D0(uint32_t val);
+extern void ext_007B7970(uint32_t count, const uint8_t* data);
+extern void ext_007B79F0(const char* str);
+extern void ext_007B7A30(const char* str, uint32_t max_len);
+extern void ext_007B7D90(void* arg);
+extern void ext_007B7E40(void* arg);
+extern void ext_007B7EB0(void* arg);
+extern void ext_007B7F90(void* arg);
+extern void ext_007B8090(void* arg);
+
+static void writeDwordArray(void* data, int count, int startOffset = 0) {
+    for (int i = 0; i < count; ++i) {
+        ext_007B78D0(lift_field<uint32_t>(data, startOffset + i * 4));
+    }
+}
+
+static void writeWordArray(void* data, int count) {
+    for (int i = 0; i < count; ++i) {
+        ext_007B7790(lift_field<uint16_t>(data, i * 2));
+    }
+}
+
+extern void sub_007B52A0(void* arg) {
+    uint8_t* node = static_cast<uint8_t*>(arg);
+    void* data = lift_field<void*>(node, 0x0C);
+    if (!data) {
+        return;
+    }
+
+    ext_0079EA90(lift_field<uint8_t>(node, 0x19));
+    uint32_t tag = lift_field<uint32_t>(node, 0x00);
+
+    switch (tag) {
+    case 0x0000:
+    case 0x80F0:
+        return;
+
+    case 0x0002:
+    case 0x1440:
+    case 0x3D3E:
+    case 0xB009:
+        ext_007B7890(lift_field<uint32_t>(data, 0x00));
+        return;
+
+    case 0x0010:
+    case 0x0013:
+        writeDwordArray(data, 3);
+        return;
+
+    case 0x0011:
+    case 0x0012:
+    case 0xA360:
+    case 0xA362:
+    case 0xA364:
+    case 0xA366:
+    case 0xA368:
+        ext_007B7720(lift_field<uint8_t>(data, 0x00));
+        ext_007B7720(lift_field<uint8_t>(data, 0x01));
+        ext_007B7720(lift_field<uint8_t>(data, 0x02));
+        return;
+
+    case 0x0030:
+    case 0x1420:
+    case 0x1430:
+    case 0xA100:
+    case 0xA252:
+    case 0xA351:
+    case 0xB030:
+        ext_007B7790(lift_field<uint16_t>(data, 0x00));
+        return;
+
+    case 0x0031:
+    case 0x0100:
+    case 0x1300:
+    case 0x1400:
+    case 0x1410:
+    case 0x1450:
+    case 0x1460:
+    case 0x4656:
+    case 0x4657:
+    case 0x4658:
+    case 0x4659:
+    case 0x465A:
+    case 0x465B:
+    case 0xA087:
+    case 0xA353:
+    case 0xA354:
+    case 0xA356:
+    case 0xA358:
+    case 0xA35A:
+    case 0xA35C:
+    case 0xB015:
+        ext_007B78D0(lift_field<uint32_t>(data, 0x00));
+        return;
+
+    case 0x1100:
+    case 0x3080:
+    case 0x4000:
+    case 0x4181:
+    case 0x4653:
+    case 0x4654:
+    case 0x8002:
+    case 0x8003:
+    case 0xA000:
+    case 0xA300:
+    case 0xB011:
+        ext_007B79F0(lift_field<const char*>(data, 0x00));
+        return;
+
+    case 0x1500:
+    case 0x4600:
+    case 0xB013:
+        ext_007B7D90(data);
+        return;
+
+    case 0x2200:
+    case 0x2300:
+        writeDwordArray(data, 4);
+        return;
+
+    case 0x2302:
+        writeDwordArray(data, 3);
+        ext_007B7890(lift_field<uint32_t>(data, 0x0C));
+        return;
+
+    case 0x3010:
+    case 0x3020:
+    case 0x3030:
+    case 0x3040:
+    case 0x3050:
+    case 0x3060:
+        ext_007B78D0(lift_field<uint32_t>(data, 0x0C));
+        ext_007B7D90(data);
+        return;
+
+    case 0x3070:
+        writeDwordArray(data, 4, 0x0C);
+        ext_007B7D90(data);
+        return;
+
+    case 0x4110: {
+        uint16_t count = lift_field<uint16_t>(data, 0x00);
+        ext_007B7790(count);
+        uint8_t* arr = lift_field<uint8_t*>(data, 0x04);
+        for (uint16_t i = 0; i < count; ++i) {
+            ext_007B7D90(arr + i * 12);
+        }
+        return;
+    }
+
+    case 0x4111: {
+        uint16_t count = lift_field<uint16_t>(data, 0x00);
+        ext_007B7790(count);
+        uint16_t* arr = lift_field<uint16_t*>(data, 0x04);
+        for (uint16_t i = 0; i < count; ++i) {
+            ext_007B7790(arr[i]);
+        }
+        return;
+    }
+
+    case 0x4120: {
+        uint16_t count = lift_field<uint16_t>(data, 0x00);
+        ext_007B7790(count);
+        uint8_t* arr = lift_field<uint8_t*>(data, 0x04);
+        for (uint16_t i = 0; i < count; ++i) {
+            ext_007B7EB0(arr + i * 8);
+        }
+        return;
+    }
+
+    case 0x4130: {
+        ext_007B79F0(lift_field<const char*>(data, 0x00));
+        uint16_t count = lift_field<uint16_t>(data, 0x04);
+        ext_007B7790(count);
+        uint16_t* arr = lift_field<uint16_t*>(data, 0x08);
+        for (uint16_t i = 0; i < count; ++i) {
+            ext_007B7790(arr[i]);
+        }
+        return;
+    }
+
+    case 0x4140: {
+        uint16_t count = lift_field<uint16_t>(data, 0x00);
+        ext_007B7790(count);
+        uint8_t* arr = lift_field<uint8_t*>(data, 0x04);
+        for (uint16_t i = 0; i < count; ++i) {
+            ext_007B7E40(arr + i * 8);
+        }
+        return;
+    }
+
+    case 0x4150: {
+        uint16_t count = lift_field<uint16_t>(data, 0x00);
+        uint32_t* arr = lift_field<uint32_t*>(data, 0x04);
+        for (uint16_t i = 0; i < count; ++i) {
+            ext_007B7890(arr[i]);
+        }
+        return;
+    }
+
+    case 0x4160:
+        writeDwordArray(data, 12);
+        return;
+
+    case 0x4165:
+        ext_007B7720(lift_field<uint8_t>(data, 0x00));
+        return;
+
+    case 0x4170:
+        ext_007B7790(lift_field<uint16_t>(data, 0x00));
+        ext_007B78D0(lift_field<uint32_t>(data, 0x04));
+        ext_007B78D0(lift_field<uint32_t>(data, 0x08));
+        ext_007B7D90(static_cast<uint8_t*>(data) + 0x0C);
+        ext_007B78D0(lift_field<uint32_t>(data, 0x18));
+        writeDwordArray(data, 12, 0x1C);
+        writeDwordArray(data, 3, 0x4C);
+        return;
+
+    case 0x4182:
+    case 0xA320:
+    case 0xA321:
+    case 0xA322:
+    case 0xA324:
+    case 0xA325:
+    case 0xA326:
+    case 0xA328:
+    case 0xA32A:
+    case 0xA32C:
+    case 0xA32E:
+    case 0xA330:
+    case 0xA332:
+    case 0xA334:
+    case 0xA336:
+    case 0xA338:
+        ext_007B7970(lift_field<uint32_t>(data, 0x00), lift_field<const uint8_t*>(data, 0x04));
+        return;
+
+    case 0x4190:
+        for (int i = 0; i < 6; ++i) {
+            ext_007B79F0(lift_field<const char*>(data, i * 4));
+        }
+        return;
+
+    case 0x4610:
+        ext_007B7D90(data);
+        writeDwordArray(data, 2, 0x0C);
+        return;
+
+    case 0x4641:
+        writeDwordArray(data, 2);
+        ext_007B7790(lift_field<uint16_t>(data, 0x08));
+        return;
+
+    case 0x4700:
+    case 0xB014:
+        ext_007B7D90(data);
+        ext_007B7D90(static_cast<uint8_t*>(data) + 0x0C);
+        if (tag == 0x4700) {
+            writeDwordArray(data, 2, 0x18);
+        }
+        return;
+
+    case 0x4720:
+    case 0xB008:
+        if (tag == 0x4720) {
+            writeDwordArray(data, 2);
+        } else {
+            ext_007B7890(lift_field<uint32_t>(data, 0x00));
+            ext_007B7890(lift_field<uint32_t>(data, 0x04));
+        }
+        return;
+
+    case 0x7001:
+        writeWordArray(data, 7);
+        return;
+
+    case 0x7011:
+    case 0x7012:
+        writeWordArray(data, 7);
+        ext_007B78D0(lift_field<uint32_t>(data, 0x10));
+        ext_007B7D90(static_cast<uint8_t*>(data) + 0x14);
+        writeDwordArray(data, 2, 0x20);
+        ext_007B7A30(lift_field<const char*>(data, 0x28), 0x0B);
+        return;
+
+    case 0x7020:
+        writeWordArray(data, 4);
+        return;
+
+    case 0xB00A:
+        ext_007B7790(lift_field<uint16_t>(data, 0x00));
+        ext_007B79F0(lift_field<const char*>(data, 0x04));
+        ext_007B7890(lift_field<uint32_t>(data, 0x08));
+        return;
+
+    case 0xB010:
+        ext_007B79F0(lift_field<const char*>(data, 0x00));
+        ext_007B7790(lift_field<uint16_t>(data, 0x04));
+        ext_007B7790(lift_field<uint16_t>(data, 0x06));
+        ext_007B7790(lift_field<uint16_t>(data, 0x08));
+        return;
+
+    case 0xB020:
+    case 0xB021:
+    case 0xB022:
+    case 0xB023:
+    case 0xB024:
+    case 0xB025:
+    case 0xB026:
+    case 0xB027:
+    case 0xB028:
+    case 0xB029: {
+        ext_007B7F90(data);
+        uint32_t count = lift_field<uint32_t>(data, 0x0C);
+        uint8_t* arr10 = lift_field<uint8_t*>(data, 0x10);
+        uint8_t* arr14 = lift_field<uint8_t*>(data, 0x14);
+        for (uint32_t i = 0; i < count; ++i) {
+            ext_007B8090(arr10 + i * 0x1C);
+            if (tag == 0xB020) {
+                ext_007B7D90(arr14 + i * 0x0C);
+            } else if (tag == 0xB021) {
+                writeDwordArray(arr14 + i * 0x10, 4);
+            } else if (tag == 0xB022 || tag == 0xB025) {
+                writeDwordArray(arr14 + i * 0x0C, 3);
+            } else if (tag == 0xB026) {
+                ext_007B79F0(reinterpret_cast<const char*>(arr14 + i * 0x0D));
+            } else if (tag != 0xB029) {
+                ext_007B78D0(lift_field<uint32_t>(arr14, i * 4));
+            }
+        }
+        return;
+    }
+
+    default: {
+        uint32_t size = lift_field<uint32_t>(node, 0x04);
+        if (size > 6) {
+            ext_007B7970(size - 6, static_cast<const uint8_t*>(data));
+        }
+        return;
+    }
+    }
+}
+} // namespace lift_007B52A0
