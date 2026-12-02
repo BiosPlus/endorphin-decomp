@@ -8138,3 +8138,135 @@ extern uint8_t __fastcall fn_006CE8B0(void* self, void* /*edx*/, int32_t startIn
     return 1;
 }
 } // namespace lift_006CE8B0
+
+// [0x006CBF00]
+namespace lift_006CBF00 {
+// @name KeyframeTrack::ComputeTangent
+// @class KeyframeTrack
+// @summary Computes the outgoing/interpolated tangent slope at keyframe index idx based on interpolation mode and flags.
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern double __fastcall ext_006CB190(void* self, void* edx_unused, int32_t idx);
+extern void* __fastcall ext_006CA060(void* self, void* edx_unused, int32_t idx);
+extern uint32_t __fastcall ext_006C9C30(void* self);
+extern uint32_t __fastcall ext_006C9CD0(void* self);
+extern float __fastcall ext_006C9E60(void* self, void* edx_unused, uint32_t idx);
+extern float __fastcall ext_006C9E80(void* self);
+extern DWORD* __fastcall ext_006C9F00(void* self, void* edx_unused, DWORD* out);
+extern void* __fastcall ext_006DBE10(void* self, DWORD edx_unused, void* arg);
+extern double __fastcall ext_006DADE0(void* self);
+extern float __fastcall ext_006C9DC0(void* self, int edx_unused, int32_t idx);
+extern void* __cdecl ext_00722D60(void* out1, void* out2, void* src, int32_t idx);
+
+extern const double mem_0092A270;
+extern const double mem_00993828;
+extern const uint32_t mem_00993838;
+
+double __thiscall fn_006CBF00(void* self, int32_t idx) {
+    int32_t count = ext_006CA6A0(self);
+    if (idx >= count - 1) {
+        if (ext_006CA6A0(self) <= 1) {
+            return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+        }
+        return ext_006CB190(self, nullptr, idx);
+    }
+
+    void* k0 = ext_006CA060(self, nullptr, idx);
+    uint32_t flags_low = ext_006C9C30(k0);
+
+    if (flags_low == 2) {
+        return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+    }
+
+    if (flags_low == 4) {
+        void* k1 = ext_006CA060(self, nullptr, idx + 1);
+        float v0 = ext_006C9E80(k0);
+        float v1 = ext_006C9E80(k1);
+        double dv = static_cast<double>(v1) - static_cast<double>(v0);
+        DWORD pair0[2];
+        DWORD pair1[2];
+        DWORD* p0 = ext_006C9F00(k0, nullptr, pair0);
+        DWORD* p1 = ext_006C9F00(k1, nullptr, pair1);
+        void* diff = ext_006DBE10(p1, 0, p0);
+        double dt = ext_006DADE0(diff);
+        return dv / dt;
+    }
+
+    if (flags_low != 8) {
+        return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+    }
+
+    uint32_t mode = ext_006C9CD0(k0);
+    if (mode == 0x400 || mode == 0xC00) {
+        return static_cast<double>(ext_006C9DC0(k0, 0, 0));
+    }
+
+    if (mode == 0x100 || mode == 0x900) {
+        double val1 = 0.0;
+        double val2 = 0.0;
+        if (ext_006CA6A0(self) <= 1) {
+            return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+        }
+        if (idx < ext_006CA6A0(self) - 1) {
+            val2 = static_cast<double>(ext_006C9DC0(k0, 0, 0));
+        }
+        ext_00722D60(&val1, &val2, self, idx);
+        return val1;
+    }
+
+    if (mode != 0x200) {
+        return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
+    }
+
+    if (idx < 1) {
+        void* k1 = ext_006CA060(self, nullptr, idx + 1);
+        float f0 = ext_006C9E60(k0, nullptr, 0);
+        float f1 = ext_006C9E60(k0, nullptr, 1);
+        float f2 = ext_006C9E60(k0, nullptr, 2);
+        float v0 = ext_006C9E80(k0);
+        float v1 = ext_006C9E80(k1);
+        double dv = static_cast<double>(v1) - static_cast<double>(v0);
+        double num = dv * (mem_0092A270 - static_cast<double>(f2)) * (mem_0092A270 - static_cast<double>(f1));
+        DWORD pair0[2];
+        DWORD pair1[2];
+        DWORD* p0 = ext_006C9F00(k0, nullptr, pair0);
+        DWORD* p1 = ext_006C9F00(k1, nullptr, pair1);
+        double dt = ext_006DADE0(ext_006DBE10(p1, 0, p0));
+        return (num / dt) * (mem_0092A270 - static_cast<double>(f0));
+    }
+
+    void* k_prev = ext_006CA060(self, nullptr, idx - 1);
+    void* k1 = ext_006CA060(self, nullptr, idx + 1);
+    float f0 = ext_006C9E60(k0, nullptr, 0);
+    float f1 = ext_006C9E60(k0, nullptr, 1);
+    float f2 = ext_006C9E60(k0, nullptr, 2);
+    float v0 = ext_006C9E80(k0);
+    float v1 = ext_006C9E80(k1);
+    double num1 = (static_cast<double>(v1) - static_cast<double>(v0))
+                * (mem_0092A270 - static_cast<double>(f2))
+                * (mem_0092A270 - static_cast<double>(f1));
+    DWORD pair0[2];
+    DWORD pair1[2];
+    DWORD* p0 = ext_006C9F00(k0, nullptr, pair0);
+    DWORD* p1 = ext_006C9F00(k1, nullptr, pair1);
+    double dt1 = ext_006DADE0(ext_006DBE10(p1, 0, p0));
+    float s1 = static_cast<float>(num1 / dt1);
+
+    if (k_prev == k0) {
+        return (mem_0092A270 - static_cast<double>(f0)) * static_cast<double>(s1);
+    }
+
+    float v_prev = ext_006C9E80(k_prev);
+    float v0_2 = ext_006C9E80(k0);
+    double num2 = (static_cast<double>(v0_2) - static_cast<double>(v_prev))
+                * (static_cast<double>(f2) + mem_0092A270)
+                * (static_cast<double>(f1) + mem_0092A270);
+    DWORD pair2[2];
+    DWORD pair3[2];
+    DWORD* p2 = ext_006C9F00(k_prev, nullptr, pair2);
+    DWORD* p3 = ext_006C9F00(k0, nullptr, pair3);
+    double dt2 = ext_006DADE0(ext_006DBE10(p3, 0, p2));
+    double s2 = num2 / dt2;
+    return (s2 + static_cast<double>(s1)) * (mem_0092A270 - static_cast<double>(f0)) * mem_00993828;
+}
+} // namespace lift_006CBF00
