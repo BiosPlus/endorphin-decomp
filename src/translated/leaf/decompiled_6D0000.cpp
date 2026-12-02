@@ -10654,3 +10654,50 @@ void* fn_006DDD50(void* src) {
     return ext_006DDDB0(obj, src);
 }
 } // namespace lift_006DDD50
+
+// [0x006D82F0] sub_006D82F0 (208 bytes)
+namespace lift_006D82F0 {
+extern void* ext_0070E3D0(void* self, void* arg);
+extern void ext_006D2250(void* self);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+
+// @name Unknown::copyAndRebuildArrays_006D82F0
+// @class Unknown
+// @summary Copies base data via ext_0070E3D0, then resets and refills the 12-byte element array at +0x1C4 and the 4-byte element array at +0x1DC from src; returns self.
+// @field Unknown +0x1C4 int32_t field_0x1C4
+// @field Unknown +0x1CC int32_t field_0x1CC
+// @field Unknown +0x1D4 uint8_t* field_0x1D4
+// @field Unknown +0x1DC int32_t field_0x1DC
+// @field Unknown +0x1E4 int32_t field_0x1E4
+// @field Unknown +0x1EC int32_t* field_0x1EC
+void* fn_006D82F0(void* self, void* src) {
+    ext_0070E3D0(self, src);
+
+    uint8_t* const sub1c4 = static_cast<uint8_t*>(self) + 0x1C4;
+    ext_006D2250(sub1c4);
+    lift_field<int32_t>(self, 0x1CC) = lift_field<int32_t>(src, 0x1CC);
+
+    const int32_t count1 = lift_field<int32_t>(src, 0x1C4);
+    for (int32_t i = 0; i < count1; ++i) {
+        const uint8_t* const arr1 = lift_field<const uint8_t*>(src, 0x1D4);
+        int32_t elem[3];
+        std::memcpy(elem, arr1 + static_cast<ptrdiff_t>(i) * 0x0C, sizeof(elem));
+        const int32_t index = lift_field<int32_t>(sub1c4, 0x00);
+        ext_006D2170(sub1c4, index, elem);
+    }
+
+    uint8_t* const sub1dc = static_cast<uint8_t*>(self) + 0x1DC;
+    ext_006D2250(sub1dc);
+    lift_field<int32_t>(self, 0x1E4) = lift_field<int32_t>(src, 0x1E4);
+
+    const int32_t count2 = lift_field<int32_t>(src, 0x1DC);
+    for (int32_t i = 0; i < count2; ++i) {
+        const int32_t* const vals = lift_field<const int32_t*>(src, 0x1EC);
+        int32_t value = vals[i];
+        const int32_t index = lift_field<int32_t>(sub1dc, 0x00);
+        ext_006D2170(sub1dc, index, &value);
+    }
+
+    return self;
+}
+} // namespace lift_006D82F0
