@@ -7282,3 +7282,225 @@ uint8_t fn_00748A00(void* self, void* owner, uint32_t n, const uint8_t* recs, co
     return 1;
 }
 } // namespace lift_00748A00
+
+// [0x00749050] sub_00749050 (2304 bytes)
+namespace lift_00749050 {
+static inline uint32_t addr_of(const void* p) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p));
+}
+static inline void* ptr_of(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+static inline uint32_t fbits(float f) {
+    return std::bit_cast<uint32_t>(f);
+}
+
+extern void ext_006D2370(void* self);
+extern void ext_00714570(void* self);
+extern void ext_00786270(void* self);
+extern void ext_00787430(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern int32_t ext_006DC480(void* self);
+extern void* ext_006C93D0(void* self);
+extern void* ext_006C93F0(void* self);
+extern void* ext_006C9410(void* self);
+extern void ext_006CA500(void* self, uint32_t n);
+extern uint32_t ext_006D23F0(uint32_t self, uint32_t index);
+extern void ext_006D29A0(void* self);
+extern void ext_007873F0(void* self, void* src);
+extern void ext_00716EF0(void* self, const void* quat);
+extern void* ext_00716110(void* self, void* out_raw);
+extern void ext_006D80A0(void* self);
+extern void ext_006DA370(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void* ext_006CA020(void* self, int n);
+extern void ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t ext_006CA540(void* self, uint32_t value);
+extern void ext_00787000(void* self, uint8_t value);
+extern void ext_007AB740(void* self, double a1);
+extern uint8_t ext_007863A0(void* self, const void* arr, uint32_t count);
+extern void* ext_007AB2F0(void* self);
+extern void ext_007AB450(void* self, void* arr, uint32_t count);
+extern void ext_007AB370(void* self);
+extern uint32_t ext_006CD330(void* self, uint32_t value);
+extern void ext_006C3280(void* self, void* arg);
+extern void ext_007862F0(void* self);
+
+extern const double mem_00993828;
+extern const double mem_0092A270;
+
+// @name Unknown::ProcessQuatRecordsAndDispatch
+// @class Unknown
+// @summary Accumulates axis-angle rotations into a quaternion, converts to Euler angles, and populates three channels or dispatches a single Euler sample.
+// @field Unknown +0xae uint8_t field_0xae
+// @field Unknown +0xb2 uint8_t field_0xb2
+
+uint8_t fn_00749050(void* self, void* owner, uint32_t n, const uint8_t* recs, const float* vec) {
+    uint8_t tmp1[0x20];
+    uint8_t tmp2[0x20];
+    uint8_t mat[0x80];
+    uint8_t quat1[0x20];
+    uint8_t quat2[0x20];
+    uint8_t quat3[0x20];
+    uint8_t container[0x88];
+    uint8_t tmp_euler[0x20];
+    int32_t threshold = INT32_MIN;
+    uint64_t int64_val = 0;
+
+    ext_006D2370(tmp1);
+    ext_006D2370(tmp2);
+    ext_00714570(mat);
+    ext_006D2370(quat1);
+    ext_006D2370(quat2);
+    ext_006D2370(quat3);
+    ext_00786270(container);
+    ext_00787430(quat2, 0, 0, 0, 0, 0, 0, 0, 0x3ff00000);
+
+    if (n > 1 && lift_field<uint8_t>(self, 0xae) != 0) {
+        void* entry = ptr_of(static_cast<uint32_t>(ext_006DC480(owner)));
+        void* ch0 = ext_006C93D0(entry);
+        void* ch1 = ext_006C93F0(entry);
+        void* ch2 = ext_006C9410(entry);
+
+        ext_006CA500(ch0, n);
+        ext_006CA500(ch1, n);
+        ext_006CA500(ch2, n);
+
+        for (uint32_t i = 0; i < n; ++i) {
+            const uint8_t* rec = recs + 0x1c * i;
+            int32_t rec_key = *reinterpret_cast<const int32_t*>(rec);
+            if (rec_key > threshold) {
+                threshold = rec_key;
+                const float* q = vec + 4 * i;
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 0))) = static_cast<double>(q[1]);
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 1))) = static_cast<double>(q[3]);
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 2))) = -static_cast<double>(q[2]);
+                double angle = -static_cast<double>(q[0]);
+
+                ext_006D29A0(tmp2);
+                double half_angle = angle * mem_00993828;
+                double s = std::sin(half_angle);
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 0))) = s * (*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 0))));
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 1))) = s * (*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 1))));
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 2))) = s * (*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 2))));
+                *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 3))) = std::cos(half_angle);
+
+                const double* q2 = reinterpret_cast<const double*>(quat2);
+                const double* q1 = reinterpret_cast<const double*>(quat1);
+                double* q3 = reinterpret_cast<double*>(quat3);
+                q3[0] = q2[2] * q1[1] + q1[3] * q2[0] + q2[3] * q1[0] - q2[1] * q1[2];
+                q3[1] = q2[1] * q1[3] - q2[2] * q1[0] + q2[3] * q1[1] + q1[2] * q2[0];
+                q3[2] = q2[2] * q1[3] + q2[1] * q1[0] - q1[1] * q2[0] + q2[3] * q1[2];
+                q3[3] = q2[3] * q1[3] - q2[0] * q1[0] - q2[1] * q1[1] - q2[2] * q1[2];
+
+                double norm = std::sqrt(q3[0] * q3[0] + q3[1] * q3[1] + q3[2] * q3[2] + q3[3] * q3[3]);
+                double inv_norm = mem_0092A270 / norm;
+                q3[0] *= inv_norm;
+                q3[1] *= inv_norm;
+                q3[2] *= inv_norm;
+                q3[3] *= inv_norm;
+
+                ext_007873F0(quat2, quat3);
+                ext_00716EF0(mat, quat3);
+                void* euler_ptr = ext_00716110(mat, tmp_euler);
+                ext_007873F0(tmp1, euler_ptr);
+                ext_006D80A0(tmp_euler);
+
+                ext_006DA370(&int64_val, 0, 0, 0, static_cast<uint32_t>(rec_key), 0, 6);
+                uint16_t mask = *reinterpret_cast<const uint16_t*>(rec + 4);
+                double d[3] = {0.0, 0.0, 0.0};
+                if (mask & 1) d[0] = static_cast<double>(*reinterpret_cast<const float*>(rec + 8));
+                if (mask & 2) d[1] = static_cast<double>(*reinterpret_cast<const float*>(rec + 12));
+                if (mask & 4) d[2] = static_cast<double>(*reinterpret_cast<const float*>(rec + 16));
+
+                float f0 = static_cast<float>(d[0]);
+                float f1 = static_cast<float>(d[1]);
+                float f2 = static_cast<float>(d[2]);
+                uint32_t lo = static_cast<uint32_t>(int64_val & 0xffffffffULL);
+                uint32_t hi = static_cast<uint32_t>((int64_val >> 32) & 0xffffffffULL);
+
+                void* e0 = ext_006CA020(ch0, static_cast<int>(i));
+                float v0 = static_cast<float>(*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp1), 0))));
+                ext_006C9B70(e0, lo, hi, fbits(v0), fbits(f0), fbits(f1), fbits(f2));
+
+                void* e1 = ext_006CA020(ch1, static_cast<int>(i));
+                float v1 = static_cast<float>(*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp1), 1))));
+                ext_006C9B70(e1, lo, hi, fbits(v1), fbits(f0), fbits(f1), fbits(f2));
+
+                void* e2 = ext_006CA020(ch2, static_cast<int>(i));
+                float v2 = static_cast<float>(*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp1), 2))));
+                ext_006C9B70(e2, lo, hi, fbits(v2), fbits(f0), fbits(f1), fbits(f2));
+            }
+        }
+
+        ext_006CA540(ch0, n);
+        ext_006CA540(ch1, n);
+        ext_006CA540(ch2, n);
+
+        ext_00787000(container, 1);
+        ext_007AB740(container, 0.25);
+        void* arr[3] = {ch0, ch1, ch2};
+        ext_007863A0(container, arr, 3);
+
+        if (lift_field<uint8_t>(self, 0xb2) != 0) {
+            uint8_t obj[0x88];
+            ext_007AB2F0(obj);
+            ext_007AB740(obj, 1.0);
+            void* arr2[3] = {ch0, ch1, ch2};
+            ext_007AB450(obj, arr2, 3);
+            ext_007AB370(obj);
+        }
+    } else {
+        void* entry = ptr_of(static_cast<uint32_t>(ext_006DC480(owner)));
+        void* ch0 = ext_006C93D0(entry);
+        void* ch1 = ext_006C93F0(entry);
+        void* ch2 = ext_006C9410(entry);
+
+        double angle = 0.0;
+        if (vec != nullptr) {
+            *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 0))) = static_cast<double>(vec[1]);
+            *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 1))) = static_cast<double>(vec[3]);
+            *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 2))) = -static_cast<double>(vec[2]);
+            angle = -static_cast<double>(vec[0]);
+        } else {
+            *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 0))) = 0.0;
+            *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 1))) = 1.0;
+            *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 2))) = 0.0;
+        }
+
+        ext_006D29A0(tmp2);
+        double half_angle = angle * mem_00993828;
+        double s = std::sin(half_angle);
+        *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 0))) = s * (*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 0))));
+        *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 1))) = s * (*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 1))));
+        *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 2))) = s * (*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp2), 2))));
+        *reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(quat1), 3))) = std::cos(half_angle);
+
+        double* q1 = reinterpret_cast<double*>(quat1);
+        double norm = std::sqrt(q1[0] * q1[0] + q1[1] * q1[1] + q1[2] * q1[2] + q1[3] * q1[3]);
+        double inv_norm = mem_0092A270 / norm;
+        q1[0] *= inv_norm;
+        q1[1] *= inv_norm;
+        q1[2] *= inv_norm;
+        q1[3] *= inv_norm;
+
+        ext_00716EF0(mat, quat1);
+        void* euler_ptr = ext_00716110(mat, tmp_euler);
+        ext_007873F0(tmp1, euler_ptr);
+        ext_006D80A0(tmp_euler);
+
+        ext_006CD330(ch0, fbits(static_cast<float>(*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp1), 0))))));
+        ext_006CD330(ch1, fbits(static_cast<float>(*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp1), 1))))));
+        ext_006CD330(ch2, fbits(static_cast<float>(*reinterpret_cast<double*>(ptr_of(ext_006D23F0(addr_of(tmp1), 2))))));
+        ext_006C3280(owner, tmp1);
+    }
+
+    ext_007862F0(container);
+    ext_006D80A0(quat3);
+    ext_006D80A0(quat2);
+    ext_006D80A0(quat1);
+    ext_006D80A0(mat);
+    ext_006D80A0(tmp2);
+    ext_006D80A0(tmp1);
+
+    return 1;
+}
+} // namespace lift_00749050
