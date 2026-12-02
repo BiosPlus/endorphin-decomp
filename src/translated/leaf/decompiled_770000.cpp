@@ -7469,3 +7469,126 @@ extern bool __thiscall fn_0077B230(void* self, void* arg) {
     return true;
 }
 } // namespace lift_0077B230
+
+// [0x0077E1C0]
+namespace lift_0077E1C0 {
+// @name Unknown::exportObjectsAndModels_0077E1C0
+// @class Unknown
+// @summary Serializes object properties, model hierarchy, asset/entry lists, and finalizes the stream at +0xAC+4.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xB4 void* field_0xB4
+// @field Unknown +0xBC uint32_t field_0xBC
+// @field Unknown +0xC0 int32_t field_0xC0
+
+
+extern "C++" {
+    extern void __thiscall ext_007287E0(void* self, const char* text);
+    extern void __thiscall ext_007275F0(void* self, const char* name);
+    extern void __thiscall ext_00728410(void* self);
+    extern int32_t __thiscall ext_006BC7E0(void* self);
+    extern void* __thiscall ext_006BC370(void* self);
+    extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+    extern int32_t __thiscall ext_006B99C0(void* self);
+    extern int32_t __thiscall ext_006E9420(void* self);
+    extern bool __thiscall ext_007765F0(void* self, void* arg);
+    extern uint32_t __thiscall ext_006E8030(void* self);
+    extern bool __thiscall ext_00777EE0(void* self, void* arg);
+    extern uint32_t __thiscall ext_006E8810(void* self);
+    extern uint32_t __thiscall ext_006E8040(void* self);
+    extern uint32_t __thiscall ext_006E8050(void* self);
+    extern uint32_t __thiscall ext_006E8060(void* self);
+    extern uint32_t __thiscall ext_006E8070(void* self);
+    extern uint32_t __thiscall ext_006E8080(void* self);
+    extern int32_t __thiscall ext_006BC380(void* self);
+    extern void __thiscall ext_0077D910(void* self);
+    extern bool __thiscall ext_00776680(void* self, void* arg);
+    extern int32_t __thiscall ext_006BC7B0(void* self);
+    extern void __thiscall ext_007785B0(void* self, void* arg);
+    extern uint8_t __thiscall ext_007779C0(void* self, void* arg);
+    extern bool __thiscall ext_0077CFB0(void* self, void* arg);
+    extern bool __thiscall ext_0077B230(void* self, void* arg);
+    extern uint8_t __thiscall ext_0077D240(void* self, void* arg);
+    extern uint32_t __thiscall ext_0077CB10(void* self, void* arg);
+    extern uint8_t __thiscall ext_0072CF10(void* self, int32_t index);
+    extern void __thiscall ext_00776810(void* self, void* arg);
+    extern void __thiscall ext_00776CE0(void* self, void* arg);
+    extern uint32_t ext_0079D7A0(void);
+    extern void __thiscall ext_007284D0(void* self);
+    extern void __thiscall ext_007283B0(void* self);
+}
+
+extern const char mem_00B5D2C0[];
+extern const char mem_00AAEFF4[];
+extern const char mem_00AAEF3C[];
+extern const char mem_00AAD3E4[];
+extern const char mem_00AAE894[];
+
+extern "C++" void __thiscall fn_0077E1C0(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto streamTarget = [base]() -> void* {
+        return lift_field<uint8_t*>(base, 0xAC) + 0x4;
+    };
+
+    ext_007287E0(streamTarget(), mem_00B5D2C0);
+    ext_007287E0(streamTarget(), mem_00AAEFF4);
+    ext_007287E0(streamTarget(), mem_00AAEF3C);
+    ext_007287E0(streamTarget(), mem_00B5D2C0);
+    ext_007275F0(streamTarget(), mem_00AAD3E4);
+    ext_00728410(streamTarget());
+
+    void* progress = lift_field<void*>(base, 0xB0);
+    void** progressVtbl = *static_cast<void***>(progress);
+    using ProgressFn = void (__thiscall*)(void*, int32_t, const char*, int32_t, int32_t);
+    reinterpret_cast<ProgressFn>(progressVtbl[2])(progress, 0, mem_00AAE894, 0, 0);
+
+    lift_field<uint32_t>(base, 0xBC) = 0;
+
+    ext_006BC7E0(arg);
+    int32_t count1 = ext_006C2860(ext_006BC370(arg), 1);
+    int32_t count2 = ext_006E9420(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B99C0(arg))));
+    lift_field<int32_t>(base, 0xC0) = count1 + count2 + 8;
+
+    if (ext_006BC370(arg) != nullptr) {
+        ext_007765F0(self, ext_006BC370(arg));
+    }
+
+    using VtableGetter = uint32_t (__thiscall*)(void*);
+    const VtableGetter getters[] = {
+        ext_006E8030,
+        ext_006E8810,
+        ext_006E8040,
+        ext_006E8050,
+        ext_006E8060,
+        ext_006E8070,
+        ext_006E8080,
+    };
+    for (VtableGetter getter : getters) {
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC7E0(arg)));
+        ext_00777EE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(getter(obj))));
+    }
+
+    ext_00777EE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC380(arg))));
+    ext_0077D910(self);
+    ext_00776680(self, arg);
+    ext_007785B0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BC7B0(arg))));
+    ext_007779C0(self, arg);
+    ext_0077CFB0(self, arg);
+    ext_0077B230(self, arg);
+    ext_0077D240(self, arg);
+    ext_0077CB10(self, arg);
+
+    if (ext_0072CF10(lift_field<void*>(base, 0xB4), 8) != 0) {
+        ext_00776810(self, arg);
+        ext_00776CE0(self, arg);
+    }
+
+    void* singleton = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0()));
+    void** singletonVtbl = *static_cast<void***>(singleton);
+    using SingletonFn = void (__thiscall*)(void*, int32_t, int32_t);
+    reinterpret_cast<SingletonFn>(singletonVtbl[0x64 / 4])(singleton, 0, 0);
+
+    ext_007284D0(streamTarget());
+    ext_007283B0(streamTarget());
+}
+} // namespace lift_0077E1C0
