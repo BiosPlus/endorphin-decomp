@@ -2256,54 +2256,6 @@ void* fn_00595C90(void* self, const void* src) {
 } // namespace lift_0052A140
 } // namespace lift_00595C90
 
-// [0x005978F0] sub_005978F0 (141 bytes)
-namespace lift_005978F0 {
-// @name _Tree::destroyNodeList
-// @summary Auto-lifted identical-shape clone of 0x00667810 (Unknown::destroyNodeList).
-namespace lift_00667810 {
-// Known callee 0x006668B0: ReleaseFiveStringMembers_006668B0 (Destroys five std::string members (at +0x74, +0x54, +0x38, +0x1C, +0x00) in reverse order via the MSVCP80 basic_string destructor import.)
-extern void ext_00682FD0(void* self);
-extern void ext_00667810(void* self, void* node);
-// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; called cdecl with one pointer argument.)
-extern void ext_006A5C5C(void* arg);
-extern int mem_00924FF4;
-
-// @name _Tree::destroyNodeList
-// @class _Tree
-// @summary Recursively walks a singly linked node list starting at node; for each node it recurses on the child at +0x08, destroys the ObjectWithStrings at +0x28 and the std::string at +0x0C, then frees the node via MFC80!ord_764, until a node with the flag at +0xC1 set is reached.
-// @field Unknown +0x00 Unknown* field_0x00
-// @field Unknown +0x08 void* field_0x08
-// @field Unknown +0x0C std::string field_0x0C
-// @field Unknown +0x28 ObjectWithStrings field_0x28
-// @field Unknown +0xC1 BYTE field_0xC1
-void fn_005978F0(void* self, void* node) {
-    // MSVCP80 std::basic_string<char>::~basic_string, called thiscall on the string object.
-    using StringDtorFn = void (*)(void*);
-    const StringDtorFn string_dtor = *reinterpret_cast<StringDtorFn*>(&mem_00924FF4);
-
-    uint8_t* edi = static_cast<uint8_t*>(node);
-    uint8_t* esi = edi;
-
-    // Nothing to do when the starting node is already flagged.
-    if (lift_field<uint8_t>(edi, 0xB9) != 0) {
-        return;
-    }
-
-    do {
-        ext_00667810(self, lift_field<void*>(esi, 0x08));
-        esi = lift_field<uint8_t*>(esi, 0x00);
-
-        uint8_t* const str_obj = edi + 0x0C;
-        ext_00682FD0(edi + 0x28);
-        string_dtor(str_obj);
-        ext_006A5C5C(edi);
-
-        edi = esi;
-    } while (lift_field<uint8_t>(esi, 0xB9) == 0);
-}
-} // namespace lift_00667810
-} // namespace lift_005978F0
-
 // [0x00594330] sub_00594330 (154 bytes)
 namespace lift_00594330 {
 // Import slot (IAT) holding MSVCR80!_invalid_parameter_noinfo.
@@ -8755,3 +8707,33 @@ void __thiscall fn_0059D120(void* self) {
     ext_00594020(self, 6);
 }
 } // namespace lift_0059D120
+
+// [0x00596A30]
+namespace lift_00596A30 {
+// @name forEachOffsetThiscall
+// @summary Iterates over [begin, end) of 32-bit offsets, invokes a thiscall callback on (offset + base), and stores (fn, base) into out.
+// @field OutPair +0x00 uint32_t fn
+// @field OutPair +0x04 uint32_t base
+
+
+extern void* __cdecl sub_00596A30(
+    uint32_t* out,
+    uint32_t /*unused1*/,
+    const uint32_t* begin,
+    uint32_t /*unused2*/,
+    const uint32_t* end,
+    uintptr_t fn,
+    uint32_t base)
+{
+    using ThiscallFn = void(__thiscall*)(uintptr_t);
+    auto callback = reinterpret_cast<ThiscallFn>(fn);
+
+    for (const uint32_t* it = begin; it != end; ++it) {
+        callback(*it + base);
+    }
+
+    out[0] = static_cast<uint32_t>(fn);
+    out[1] = base;
+    return out;
+}
+} // namespace lift_00596A30
