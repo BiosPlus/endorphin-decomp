@@ -9,8 +9,17 @@
 namespace lifted_layout {
 struct RangeTracker_Fields {
     // +0x0   uint32_t                 flags  (evidence: 0x006C9A60)
-    // +0x8   int32_t                  minValue  (evidence: 0x006C9A60)
-    // +0xC   int32_t                  maxValue  (evidence: 0x006C9A60)
-    // +0x10  int32_t                  count  (evidence: 0x006C9A60)
+    // +0x4   void*                    state  (evidence: 0x00490DC0)
+    // +0x8   int32_t                  minValue  (evidence: 0x006C9A60) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 vec_unused  (evidence: 0x00490DC0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   int32_t                  maxValue  (evidence: 0x006C9A60) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t*                vec_begin  (evidence: 0x00490DC0) // CONFLICT: multiple definitions at +0xC
+    // +0x10  int32_t                  count  (evidence: 0x006C9A60) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t*                vec_end  (evidence: 0x00490DC0) // CONFLICT: multiple definitions at +0x10
+    // +0x18  uint8_t                  registry  (evidence: 0x00490DC0)
+    // +0x6C  uint32_t                 getter_arg  (evidence: 0x00490DC0)
+    // +0x70  void*                    source  (evidence: 0x00490DC0)
+    // +0x74  float                    min_value  (evidence: 0x00490DC0)
+    // +0x78  float                    max_value  (evidence: 0x00490DC0)
 };
 } // namespace lifted_layout

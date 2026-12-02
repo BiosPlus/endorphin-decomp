@@ -9994,3 +9994,94 @@ void __thiscall fn_0049E070(void* self, uint32_t arg) {
     }
 }
 } // namespace lift_0049E070
+
+// [0x00490DC0]
+namespace lift_00490DC0 {
+extern void __thiscall ext_00680800(void* self);
+extern void __thiscall ext_0047B170(void* self, const float* value);
+extern uint32_t* __thiscall ext_00477470(void* self, void* out, int n);
+extern void* __cdecl ext_00490860(void* out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void __thiscall ext_004909E0(void* self, uint32_t n, void* value);
+extern void* __cdecl ext_004908A0(void* out, void* a, uint32_t b, void* c, uint32_t d);
+extern void* __cdecl ext_004908E0(void* out, void* a, uint32_t b, void* c, uint32_t d);
+extern float* __thiscall ext_00492A50(void* self);
+extern void (*mem_00925134)();
+extern uint32_t mem_00924E90;
+extern uint32_t mem_00924FA0;
+extern uint32_t mem_00924E94;
+extern uint32_t mem_00924E98;
+
+// @name RangeTracker::sampleAndUpdateRange
+// @class RangeTracker
+// @summary Samples a value via a vtable getter, tracks min/max, appends it, and rebuilds min/max from the history vector.
+// @field RangeTracker +0x04 void* state
+// @field RangeTracker +0x08 uint32_t vec_unused
+// @field RangeTracker +0x0C uint32_t* vec_begin
+// @field RangeTracker +0x10 uint32_t* vec_end
+// @field RangeTracker +0x18 uint8_t registry
+// @field RangeTracker +0x6C uint32_t getter_arg
+// @field RangeTracker +0x70 void* source
+// @field RangeTracker +0x74 float min_value
+// @field RangeTracker +0x78 float max_value
+void __thiscall fn_00490DC0(void* self, int n)
+{
+    uint8_t* s = (uint8_t*)self;
+    (void)&mem_00924E90; (void)&mem_00924FA0; (void)&mem_00924E94; (void)&mem_00924E98;
+    uint8_t* state = *(uint8_t**)(s + 4);
+    if (!state[1]) return;
+
+    ext_00680800(s + 0x18);
+    void* src = *(void**)(s + 0x70);
+    void** vt = *(void***)src;
+    float v = ((float(__thiscall*)(void*, void*))vt[1])(src, s + 0x6c);
+
+    uint8_t* vec = s + 8;
+    uint32_t begin = *(uint32_t*)(vec + 4);
+    uint32_t end = *(uint32_t*)(vec + 8);
+    float* pmin = (float*)(s + 0x74);
+    float* pmax = (float*)(s + 0x78);
+    bool empty = (begin == 0) || (((end - begin) >> 2) == 0);
+    if (empty) {
+        *pmin = v;
+        *pmax = v;
+    } else {
+        if (*pmin > v) *pmin = v;
+        if (*pmax < v) *pmax = v;
+    }
+    ext_0047B170(vec, &v);
+    if (n <= 0) return;
+
+    begin = *(uint32_t*)(vec + 4);
+    uint32_t cnt = begin ? ((*(uint32_t*)(vec + 8) - begin) >> 2) : 0;
+    if (cnt < (uint32_t)n * 2) return;
+
+    uint32_t b = *(uint32_t*)(vec + 4);
+    if (b > *(uint32_t*)(vec + 8)) mem_00925134();
+    uint32_t e = *(uint32_t*)(vec + 8);
+    if (*(uint32_t*)(vec + 4) > e) mem_00925134();
+    uint32_t b2 = *(uint32_t*)(vec + 4);
+    if (b2 > *(uint32_t*)(vec + 8)) mem_00925134();
+
+    uint32_t iter28[2];
+    uint32_t iter30[2];
+    iter28[0] = (uint32_t)(uintptr_t)vec;
+    iter28[1] = b2;
+    uint32_t* pr = ext_00477470(iter28, iter30, n);
+    ext_00490860(iter28, pr[0], pr[1], (uint32_t)(uintptr_t)vec, e, (uint32_t)(uintptr_t)vec, b);
+    ext_004909E0(vec, (uint32_t)n, (void*)0);
+
+    uint32_t e2 = *(uint32_t*)(vec + 8);
+    if (*(uint32_t*)(vec + 4) > e2) mem_00925134();
+    uint32_t b3 = *(uint32_t*)(vec + 4);
+    if (b3 > *(uint32_t*)(vec + 8)) mem_00925134();
+    void* r = ext_004908A0(iter30, vec, b3, vec, e2);
+    *pmin = *ext_00492A50(r);
+
+    uint32_t e3 = *(uint32_t*)(vec + 8);
+    if (*(uint32_t*)(vec + 4) > e3) mem_00925134();
+    uint32_t b4 = *(uint32_t*)(vec + 4);
+    if (b4 > *(uint32_t*)(vec + 8)) mem_00925134();
+    void* r2 = ext_004908E0(iter30, vec, b4, vec, e3);
+    *pmax = *ext_00492A50(r2);
+}
+} // namespace lift_00490DC0
