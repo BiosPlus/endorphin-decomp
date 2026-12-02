@@ -14043,3 +14043,53 @@ extern void fn_007B27D0(uint32_t* db, const char* name, uint32_t tag, uint32_t* 
     }
 }
 } // namespace lift_007B27D0
+
+// [0x007B2A60]
+namespace lift_007B2A60 {
+// @name Unknown::Collect3dsNodeNamesByType
+// @class Unknown
+// @summary Builds the 3DS object table and collects duplicated names of nodes matching the given type into a PtrArray.
+// @field Unknown +0x10 void* field_0x10
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9950(void* self);
+extern uint32_t ext_007B2A10(void* self, uint32_t nodeType);
+extern void ext_007B3190(void* pp, uint32_t cap);
+extern char* ext_007B2480(const char* src);
+
+void fn_007B2A60(void* self, uint32_t nodeType, void* outArray) {
+    if (!self || !outArray) {
+        ext_007AA510(2);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    ext_007A9950(self);
+    if (mem_00B61218 && !mem_00B61219) {
+        return;
+    }
+
+    uint32_t count = ext_007B2A10(self, nodeType);
+    ext_007B3190(outArray, count);
+
+    uint32_t* table = lift_field<uint32_t*>(self, 0x10);
+    uint32_t total = table[0];
+    uint32_t outIdx = 0;
+
+    for (uint32_t i = 0; i < total && outIdx < count; ++i) {
+        uint8_t* entry = reinterpret_cast<uint8_t*>(table[1]) + i * 8;
+        uint32_t* info = *reinterpret_cast<uint32_t**>(entry + 4);
+        if (*info == nodeType) {
+            const char* name = *reinterpret_cast<const char**>(entry);
+            char* dup = ext_007B2480(name);
+            void* arr = *reinterpret_cast<void**>(outArray);
+            char** data = lift_field<char**>(arr, 0x08);
+            data[outIdx++] = dup;
+        }
+    }
+}
+} // namespace lift_007B2A60
