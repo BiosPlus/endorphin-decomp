@@ -9838,3 +9838,227 @@ void* __thiscall fn_006D3DF0(void* self) {
     }
 }
 } // namespace lift_006D3DF0
+
+// [0x006D9FC0] sub_006D9FC0 (944 bytes)
+namespace lift_006D9FC0 {
+// Known callee 0x006D98D0: sub_006D98D0 (Returns global int32 value from mem_00AA91C0.)
+extern int32_t __cdecl ext_006D98D0(void);
+// Known callee 0x006D98E0: sub_006D98E0 (Returns global int32 value from mem_00AA91C4.)
+extern int32_t __cdecl ext_006D98E0(void);
+// Known callee 0x006DAB00: Int64SelectorAccumulate (Folds six int32 inputs through the selector fold; when a6 is nonzero, also adds ext_006A7310(self+99, 100) into the int64 at self+0.)
+void ext_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+// Known callee 0x006DA370: Int64SelectorFold (Selector-driven 64-bit fold of six int32 inputs; result stored through self.)
+void ext_006DA370(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6);
+// Known callee 0x006DBDF0: Unknown::AddInt64ToOutParam (Adds the 64-bit value at this (ecx) into the 64-bit value pointed to by the second stack argument, in place.)
+extern void ext_006DBDF0(void* self, uint32_t /*unused*/, void* dst);
+// Not lifted: sub_006A6F00 (832B). Returns int64 in edx:eax.
+extern int64_t ext_006A6F00(int32_t a1, int32_t a2, int32_t a3, int32_t a4);
+
+// MSVCR80 import slots (IAT entries). Calls go through the slot value.
+extern int mem_009252D0;  // strncpy
+extern int mem_00925240;  // strstr
+extern int mem_009252BC;  // strtok
+extern int mem_009251E4;  // atoi
+extern int mem_0092521C;  // sscanf
+
+// .rdata string literals referenced by address.
+extern const char mem_00AA93A0[];
+extern const char mem_00AA93A4[];
+extern const char mem_00AA93A8[];
+extern const char mem_00AA93AC[];
+extern const char mem_00AA939C[];
+extern const char mem_00AA92D4[];
+
+namespace {
+
+using StrncpyFn = char* (*)(char*, const char*, size_t);
+using StrstrFn = char* (*)(char*, const char*);
+using StrtokFn = char* (*)(char*, const char*);
+using AtoiFn = int (*)(const char*);
+using SscanfFn = int (*)(const char*, const char*, ...);
+
+template <typename Fn>
+inline Fn iat(const int* slot) {
+    return reinterpret_cast<Fn>(*reinterpret_cast<void* const*>(slot));
+}
+
+// Divide by 10 until the value is within (-100, 100).
+inline int32_t clampTo2Digits(int32_t v) {
+    while (v >= 100 || v <= -100) {
+        v /= 10;
+    }
+    return v;
+}
+
+}  // namespace
+
+// @name Unknown::parseDelimitedInt64_006D9FC0
+// @class Unknown
+// @summary Parses a delimited numeric string into a 64-bit value written through self (ecx), using the selector folds.
+// @field Unknown +0x00 int64_t field_0x00
+void fn_006D9FC0(void* self, char* s, int32_t arg2, int32_t arg3) {
+    auto* out = static_cast<int64_t*>(self);
+
+    const int32_t len = static_cast<int32_t>(std::strlen(s));
+    const int32_t a14 = (arg2 != 0) ? arg2 : ext_006D98D0();
+    const int32_t r = (arg3 == 2) ? ext_006D98E0() : arg3;
+
+    if (len <= 0 || len >= 0x13) {
+        return;
+    }
+
+    if (r != 0) {
+        // ---- Path B: r != 0 ----
+        int64_t acc = 0;
+        ext_006DA370(&acc, 0, 0, 0, 1, 0, a14);
+
+        bool flag50 = false;
+        bool flag54 = false;
+        int32_t m2 = 0;
+        int32_t x = 0;
+        int32_t extra24 = 0;  // [esp+0x24]; never written on this path
+
+        char* q = iat<StrstrFn>(&mem_00925240)(s, mem_00AA93AC);
+        if (!q) {
+            q = iat<StrstrFn>(&mem_00925240)(s, mem_00AA93A0);
+            if (q) {
+                flag50 = true;
+            }
+        }
+
+        bool toAggregate = false;
+        if (q) {
+            char* t = iat<StrtokFn>(&mem_009252BC)(q, mem_00AA939C);
+            if (t) {
+                m2 = iat<AtoiFn>(&mem_009251E4)(t);
+                if (flag50) {
+                    m2 = clampTo2Digits(m2);
+                    if (std::strlen(t) < 2) {
+                        m2 *= 10;
+                    }
+                }
+            }
+            *q = 0;
+            if (q == s) {
+                out[0] = 0;
+                toAggregate = true;
+            }
+        }
+
+        if (!toAggregate) {
+            const int32_t lo = static_cast<int32_t>(static_cast<uint32_t>(acc & 0xFFFFFFFFu));
+            const int32_t hi = static_cast<int32_t>(static_cast<uint32_t>(static_cast<uint64_t>(acc) >> 32));
+            const int count = iat<SscanfFn>(&mem_0092521C)(s, mem_00AA92D4, &x);
+            if (count != 0) {
+                out[0] = ext_006A6F00(x, extra24, lo, hi);
+                flag54 = true;
+            }
+
+            if (s[0] == '-' && (x | extra24) == 0) {
+                if (m2 > 0) {
+                    m2 -= 100;
+                } else {
+                    m2 += 100;
+                }
+            }
+
+            if (!flag54) {
+                return;
+            }
+        }
+
+        // Aggregate: fold m2 and the current output into acc2, then store back.
+        int64_t acc2 = 0;
+        ext_006DAB00(&acc2, 0, 0, 0, 0, 0, m2, a14);
+        ext_006DBDF0(out, 0, &acc2);
+        out[0] = acc2;
+        return;
+    }
+
+    // ---- Path A: r == 0 ----
+    char buf[32] = {};
+    iat<StrncpyFn>(&mem_009252D0)(buf, s, 0x13);
+
+    int32_t xv = 0;     // [esp+0x20]
+    int32_t yv = 0;     // [esp+0x18]
+    int32_t zv = 0;     // [esp+0x58]
+    int32_t lv = 0;     // [esp+0x50]
+    int32_t dots = 0;   // [esp+0x54]
+    int32_t mv = 0;     // ebp counter / value
+    const int32_t wv = 0;  // [esp+0x28]
+
+    char* p = iat<StrstrFn>(&mem_00925240)(buf, mem_00AA93AC);
+    if (p) {
+        char* t = iat<StrtokFn>(&mem_009252BC)(p, mem_00AA93A8);
+        if (t) {
+            lv = iat<AtoiFn>(&mem_009251E4)(t);
+        }
+        *p = 0;
+    }
+
+    buf[len] = '.';
+    const int32_t m = len + 1;
+    buf[m] = 0;
+
+    for (int32_t i = 0; i < m; ++i) {
+        const char c = buf[i];
+        if (c == ':' || c == ';') {
+            ++mv;
+        } else if (c == '.') {
+            buf[i] = ':';
+            ++dots;
+        }
+    }
+
+    char* esi = buf;
+    if (mv > 1) {
+        char* t = iat<StrtokFn>(&mem_009252BC)(buf, mem_00AA93A4);
+        if (t) {
+            xv = iat<AtoiFn>(&mem_009251E4)(t);
+            esi = nullptr;
+        }
+    }
+    if (mv > 0) {
+        char* t = iat<StrtokFn>(&mem_009252BC)(esi, mem_00AA93A4);
+        if (t) {
+            yv = iat<AtoiFn>(&mem_009251E4)(t);
+            esi = nullptr;
+        }
+    }
+
+    if (dots > 0) {
+        if (!(buf[0] == ':' && mv == 0)) {
+            char* t = iat<StrtokFn>(&mem_009252BC)(esi, mem_00AA93A4);
+            if (t) {
+                zv = iat<AtoiFn>(&mem_009251E4)(t);
+                esi = nullptr;
+            }
+        }
+    }
+
+    if (dots > 1) {
+        char* t = iat<StrtokFn>(&mem_009252BC)(esi, mem_00AA93A4);
+        if (t) {
+            mv = iat<AtoiFn>(&mem_009251E4)(t);
+            esi = nullptr;
+        } else {
+            mv = wv;
+        }
+    } else {
+        mv = wv;
+    }
+
+    if (dots > 2) {
+        char* t = iat<StrtokFn>(&mem_009252BC)(esi, mem_00AA93A4);
+        if (t) {
+            int32_t nn = clampTo2Digits(iat<AtoiFn>(&mem_009251E4)(t));
+            if (std::strlen(t) < 2) {
+                nn *= 10;
+            }
+            lv += nn;
+        }
+    }
+
+    ext_006DAB00(out, xv, yv, zv, mv, 0, lv, a14);
+}
+} // namespace lift_006D9FC0
