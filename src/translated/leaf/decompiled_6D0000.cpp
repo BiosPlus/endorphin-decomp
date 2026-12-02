@@ -9760,3 +9760,44 @@ void fn_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int
     *acc = static_cast<int64_t>(static_cast<uint64_t>(*acc) + g);
 }
 } // namespace lift_006DAB00
+
+// [0x006D61A0]
+namespace lift_006D61A0 {
+// @name Unknown::loadFbxSummary_006D61A0
+// @class Unknown
+// @summary Builds a temporary FBX reader from this+0xA8; if arg1 is nonzero, dispatches it to the subobject loader and returns the pending handle, otherwise (or on failure) reports error 4 or 7 through ext_006E7440 on this+4 and returns 0. The temporary is destroyed on every path.
+// @field Unknown +0x04 uint8_t field_0x04 (sub-object; its address is passed to ext_006E7440)
+// @field Unknown +0xA8 uint32_t field_0xa8
+extern void* ext_0072D520(void* self, DWORD arg1, DWORD arg2);
+extern void* ext_0072DDD0(void* self, void* sub, uint8_t flag);
+extern void* ext_006E7440(void* self, DWORD index);
+extern void ext_0072D640(void* self);
+extern void ext_008B90EB();
+
+void* fn_006D61A0(void* self, DWORD arg1) {
+    // The original pushes the SEH handler address (ext_008B90EB) into the frame. Keep the
+    // reference as the EH record's handler slot; the explicit destructor calls below
+    // replace the unwind funclet on each path.
+    void* eh_handler = reinterpret_cast<void*>(&ext_008B90EB);
+    (void)eh_handler;
+
+    // Stack-local FBX reader temporary (frame slot [esp+0xc]); size is an upper bound
+    // derived from the 0x1D0-byte frame.
+    alignas(8) uint8_t tmp[0x1D0] = {};
+    ext_0072D520(tmp, lift_field<DWORD>(self, 0xa8),
+                 static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+
+    if (arg1 == 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x04, 4);
+        ext_0072D640(tmp);
+        return nullptr;
+    }
+
+    void* pending = ext_0072DDD0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), 1);
+    if (pending == nullptr) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x04, 7);
+    }
+    ext_0072D640(tmp);
+    return pending;
+}
+} // namespace lift_006D61A0
