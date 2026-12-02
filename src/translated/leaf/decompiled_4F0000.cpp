@@ -4920,3 +4920,79 @@ void* fn_004FB710(void* self, void* vec, void* ctx) {
 
     return result;
 }
+
+// [0x004FD750]
+namespace lift_004FD750 {
+// Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
+extern int32_t ext_00468180(void);
+// Known callee 0x00666320: Unknown::InitWithAcquiredObject (Stores arg1 at +0x00, calls AcquireConstructedObject on arg1 with arg2, and returns self.)
+extern void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2);
+// Known callee 0x00468CC0: Unknown::createEventAndDispatch_00468CC0 (five stack args, returns event.)
+extern void* __thiscall ext_00468CC0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+// Known callee 0x006667D0: sub_006667D0 (Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_006667A0.)
+extern void __fastcall ext_006667D0(void* self);
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+namespace {
+
+// MSVC __thiscall: this in ECX, callee cleans stack (__thiscall expands to nothing off-MSVC).
+using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+using StrDtorFn = void(__thiscall*)(void* self);
+using EventVFn  = void(__thiscall*)(void* self, uint32_t arg);
+
+// Import slots hold the target address as their value.
+inline uintptr_t slot_target(int slot_value) {
+    return static_cast<uintptr_t>(static_cast<uint32_t>(slot_value));
+}
+
+// Image-relative literal address (e.g. .rdata string at 0x94e0e4).
+inline const char* image_str(uint32_t va) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(va));
+}
+
+// Global object pointer returned by sub_00468180 (a 32-bit image address).
+inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+} // namespace
+
+// @name Unknown::dispatchNamedEvent_004FD750
+// @class Unknown
+// @summary Builds a named animation event via the global object, wraps the acquired object, dispatches the event through the global's vtable slot +0x60 when a5 is set, then releases the wrapper.
+// @field Unknown +0x38 void* field_0x38
+void* fn_004FD750(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
+    // Global object pointer.
+    void* self = as_ptr(static_cast<uint32_t>(ext_00468180()));
+
+    // Temporary std::string (MSVC layout, 0x1C bytes) built from literal 0x0094E0E4.
+    uint8_t name_buf[0x20];
+    // Wrapper object whose +0x00 receives the acquired object.
+    uint32_t wrapper[4] = {0, 0, 0, 0};
+
+    StrCtorFn str_ctor = reinterpret_cast<StrCtorFn>(slot_target(mem_00924FE4));
+    StrDtorFn str_dtor = reinterpret_cast<StrDtorFn>(slot_target(mem_00924FF4));
+
+    str_ctor(name_buf, image_str(0x0094E0E4u));
+
+    void* acquired = as_ptr(lift_field<uint32_t>(self, 0x38));
+    ext_00666320(wrapper, acquired, name_buf);
+
+    str_dtor(name_buf);
+
+    void* event = ext_00468CC0(self, a4, a3, a2, a1, a0);
+
+    if (a5 != 0) {
+        // Virtual dispatch through vtable slot +0x60 of the event.
+        uintptr_t vfptr = static_cast<uintptr_t>(lift_field<uint32_t>(event, 0x00));
+        uint32_t slot = lift_field<uint32_t>(reinterpret_cast<void*>(vfptr), 0x60);
+        EventVFn fn = reinterpret_cast<EventVFn>(slot_target(static_cast<int>(slot)));
+        fn(event, a5);
+    }
+
+    ext_006667D0(wrapper);
+
+    return event;
+}
+} // namespace lift_004FD750
