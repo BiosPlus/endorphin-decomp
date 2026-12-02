@@ -7164,45 +7164,6 @@ extern void* __stdcall fn_005F35D0(void* self, void* arg) {
 }
 } // namespace lift_005F35D0
 
-// [0x00603480]
-namespace lift_00603480 {
-extern void ext_0067A670();
-extern int mem_00AD9E48;
-extern int mem_00AD9E44;
-
-struct Pair { void* first; void* second; };
-typedef bool (__thiscall *BoolFn)(void* self, void* arg);
-typedef void (__thiscall *VoidFn)(void* self);
-typedef void** (__thiscall *OutFn)(void* self, void** out, void* arg);
-
-// @name ExprParser::WriteMethodType<EffectorBase,bool,setEnabled>::vfunc_48
-// @class ExprParser::WriteMethodType<EffectorBase, bool, &public: void __thiscall EffectorBase::setEnabled(bool)>
-// @summary Reads a bool from the source value, invokes the target's enable/disable virtual, and returns a (result, source->+4) pair.
-// @field ExprParser::ValuePtrType +0x04 void* inner
-Pair* __stdcall fn_00603480(Pair* out, void** target, char* src) {
-    // Template-shared references (not executed in this function's own path).
-    static void* const kRefs[] = { (void*)&ext_0067A670, (void*)&mem_00AD9E48, (void*)&mem_00AD9E44 };
-    (void)kRefs;
-    void* inner = *(void**)(src + 4);
-    void** vt = *(void***)inner;
-    void* local = nullptr;
-    bool b = ((BoolFn)vt[3])(inner, src);
-    void* obj = *(void**)((char*)*target + 4);
-    void** ovt = *(void***)obj;
-    ((VoidFn)(b ? ovt[6] : ovt[7]))(obj);
-    void* second = *(void**)(src + 4);
-    if (second) {
-        void** ivt = *(void***)second;
-        void** r = ((OutFn)ivt[0x1c])(second, &local, src);
-        out->first = *r;
-    } else {
-        out->first = nullptr;
-    }
-    out->second = *(void**)(src + 4);
-    return out;
-}
-} // namespace lift_00603480
-
 // [0x00595770] ExprParser::WriteMethodType<World, float, {private: void __thiscall World::setFriction(float), 0}>::vfunc_40 (122 bytes)
 namespace lift_00595770 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
@@ -10573,3 +10534,56 @@ void fn_00604AF0(void* out, void* arg2, void* arg3) {
 }
 } // namespace lift_00487000
 } // namespace lift_00604AF0
+
+// [0x00603480] ExprParser::WriteMethodType<EffectorBase, bool, &public: void __thiscall EffectorBase::setEnabled(bool)>::vfunc_48 (121 bytes)
+namespace lift_00603480 {
+// @name ExprParser::WriteMethodType<EffectorBase, bool, &public: void __thiscall EffectorBase::setEnabled(bool)>::vfunc_48
+// @class ExprParser::WriteMethodType<EffectorBase, bool, &public: void __thiscall EffectorBase::setEnabled(bool)>
+// @summary Evaluates a boolean via holder->subObject vslot +0x0c, dispatches vslot +0x18 or +0x1c on io->first's subObject (+0x04), and writes the result pair.
+// @field ExprParser::WriteMethodType +0x04 void* subObject
+
+namespace {
+
+struct Pair {
+    uint32_t first;
+    uint32_t second;
+};
+
+struct Holder {
+    void* vtableUnused;
+    void* subObject;
+};
+
+static inline void* vslot(void* obj, size_t byteOffset) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return vt[byteOffset / sizeof(void*)];
+}
+
+} // namespace
+
+void fn_00603480(Pair* out, uint32_t ioArg, Holder* holder) {
+    void* self = reinterpret_cast<void*>(static_cast<uintptr_t>(
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ioArg))));
+
+    using Slot0CFn = uint8_t (__thiscall*)(void*, Holder*);
+    uint8_t enabled = reinterpret_cast<Slot0CFn>(vslot(holder->subObject, 0x0c))(
+        holder->subObject, holder);
+
+    void* target = *reinterpret_cast<void**>(static_cast<uint8_t*>(self) + 0x04);
+    using VoidFn = void (__thiscall*)(void*);
+    size_t slotOffset = (enabled != 0) ? 0x18 : 0x1c;
+    reinterpret_cast<VoidFn>(vslot(target, slotOffset))(target);
+
+    if (holder->subObject != nullptr) {
+        using Slot70Fn = uint32_t* (__thiscall*)(void*, uint32_t*, Holder*);
+        uint32_t* p = reinterpret_cast<Slot70Fn>(vslot(holder->subObject, 0x70))(
+            holder->subObject, &ioArg, holder);
+        out->first = *p;
+        out->second = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(holder->subObject));
+    } else {
+        ioArg = 0;
+        out->first = ioArg;
+        out->second = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(holder->subObject));
+    }
+}
+} // namespace lift_00603480
