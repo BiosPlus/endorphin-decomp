@@ -8254,3 +8254,78 @@ void __cdecl fn_0086C840(const uint8_t* msg, int msg_len, const uint8_t* curve, 
     ext_0086F0A0(rem4, sig + 5);
 }
 } // namespace lift_0086C840
+
+// [0x0086CA70]
+namespace lift_0086CA70 {
+// @name ec_gf2_verify_sig_0086CA70
+// @summary Verifies a GF(2^158) signature variant: reduces the point-sum x-coordinate and message hash modulo the curve order and returns 1 when the reduced difference is zero.
+// @field EcCurve +0x2A uint8_t[] base_point
+// @field EcCurve +0x52 uint32_t[5] order
+// @field EcSig +0x00 uint32_t[5] r
+// @field EcSig +0x14 uint32_t[5] s
+
+extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3, const void* curve);
+extern void ext_0086F050(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+extern void ext_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out);
+extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst);
+extern void ext_0086F000(uint32_t* dst);
+
+int __cdecl fn_0086CA70(const uint8_t* msg, int msg_len, const void* curve, const void* pub_key, const void* sig) {
+    const uint8_t* curve_bytes = reinterpret_cast<const uint8_t*>(curve);
+    const uint8_t* sig_bytes = reinterpret_cast<const uint8_t*>(sig);
+
+    uint32_t order_limbs[20];
+    uint32_t work[20];      // scratch: s limbs, then hash*inv, then inv*r, then x limbs, then final tmp
+    uint32_t s_inv[20];
+    uint32_t hash_limbs[20];
+    uint32_t quot[20];
+    uint32_t r_limbs[20];
+    uint32_t rem1[20];
+    uint32_t rem2[20];
+    uint32_t rem3[20];
+    uint32_t pack1[5];
+    uint32_t pack2[5];
+    uint8_t pt1[40];
+    uint8_t pt2[40];
+    uint8_t pt_sum[40];
+
+    ext_0086F050(reinterpret_cast<const uint32_t*>(curve_bytes + 0x52), order_limbs);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(sig_bytes + 0x14), work);
+    ext_0086FC60(work, order_limbs, s_inv);
+    ext_0086C210(msg, msg_len, hash_limbs);
+    ext_0086F1A0(hash_limbs, s_inv, work);
+    ext_0086F240(work, order_limbs, quot, rem1);
+    ext_0086F0A0(rem1, pack1);
+
+    ext_0086F050(reinterpret_cast<const uint32_t*>(sig_bytes), r_limbs);
+    ext_0086F1A0(s_inv, r_limbs, work);
+    ext_0086F240(work, order_limbs, quot, rem2);
+    ext_0086F0A0(rem2, pack2);
+
+    ext_0086EE60(pack1, curve_bytes + 0x2A, pt1, curve);
+    ext_0086EE60(pack2, pub_key, pt2, curve);
+    ext_0086EAF0(pt1, pt2, pt_sum, curve);
+
+    ext_0086F050(reinterpret_cast<const uint32_t*>(pt_sum), work);
+    ext_0086F240(work, order_limbs, quot, rem3);
+    ext_0086F000(work);
+    ext_0086F160(r_limbs, rem3, work);
+
+    while ((work[0] & 0x8000u) != 0) {
+        ext_0086F120(order_limbs, work, work);
+    }
+
+    for (int i = 19; i >= 0; --i) {
+        if (work[i] != 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+} // namespace lift_0086CA70

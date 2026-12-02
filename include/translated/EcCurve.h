@@ -8,7 +8,7 @@
 // Recovered field layout for EcCurve:
 namespace lifted_layout {
 struct EcCurve_Fields {
-    // +0x2A  uint8_t[]                base_point  (evidence: 0x0086C4B0)
-    // +0x52  uint32_t[5]              order  (evidence: 0x0086C4B0)
+    // +0x2A  uint8_t[]                base_point  (evidence: 0x0086C4B0, 0x0086CA70)
+    // +0x52  uint32_t[5]              order  (evidence: 0x0086C4B0, 0x0086CA70)
 };
 } // namespace lifted_layout

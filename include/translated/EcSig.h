@@ -8,7 +8,7 @@
 // Recovered field layout for EcSig:
 namespace lifted_layout {
 struct EcSig_Fields {
-    // +0x0   uint32_t[5]              r  (evidence: 0x0086C4B0)
-    // +0x14  uint32_t[5]              s  (evidence: 0x0086C4B0)
+    // +0x0   uint32_t[5]              r  (evidence: 0x0086C4B0, 0x0086CA70)
+    // +0x14  uint32_t[5]              s  (evidence: 0x0086C4B0, 0x0086CA70)
 };
 } // namespace lifted_layout
