@@ -3,6 +3,7 @@
 #include <cstring>
 #include <cstdint>
 #include <cstddef>
+#include <cstdio>
 
 // [0x00736C90] sub_00736C90 (32 bytes)
 namespace lift_00736C90 {
@@ -5577,3 +5578,81 @@ uint8_t __thiscall fn_00738B90(void* self, void* owner) {
     return 1;
 }
 } // namespace lift_00738B90
+
+// [0x00733C80]
+namespace lift_00733C80 {
+// @name loadParametersFromSubobject
+// @summary Iterates over parameter entries in the +0xAC subobject and populates the target parameter table.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern double __thiscall ext_00726C20(void* self, uint32_t key, double dflt);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern int32_t ext_0077FE70(const char* name);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+extern void __thiscall ext_0077FF90(void* self, int32_t index, double value);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern uint32_t mem_00925218;
+
+static void applyParameter(void* paramTable, const char* name, uint32_t val0, double dval) {
+    int32_t idx = ext_0077FE70(name);
+    if (idx != -1) {
+        ext_0077FEF0(paramTable, static_cast<uint32_t>(idx), val0);
+        ext_0077FF90(paramTable, idx, dval);
+    }
+}
+
+extern void __thiscall fn_00733C80(void* self, void* arg0) {
+    uint8_t strObj[64];
+    ext_006B9D10(strObj);
+
+    void* sub = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    if (ext_00726770(sub, 0xAAD76Cu)) {
+        do {
+            if (ext_00726860(sub)) {
+                uint32_t keyStr = ext_00726AA0(sub, 0xAAD720u, 0xAAD76Cu);
+                ext_006B9EC0(strObj, reinterpret_cast<const char*>(static_cast<uintptr_t>(keyStr)));
+
+                uint32_t val0 = ext_00726B40(sub, 0xAAD764u, 0);
+                double d0 = ext_00726C20(sub, 0xAAD75Cu, 0.0);
+                double d1 = ext_00726C20(sub, 0xAAD754u, d0);
+                (void)ext_00726C20(sub, 0xAAD750u, 0.0);
+                (void)ext_00726C20(sub, 0xAAD74Cu, 0.0);
+
+                const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strObj)));
+                if (std::strcmp(name, reinterpret_cast<const char*>(0xAAAFC8u)) == 0 ||
+                    std::strcmp(name, reinterpret_cast<const char*>(0xAAAFD8u)) == 0) {
+                    double dx = ext_00726C20(sub, 0xAAD744u, d1);
+                    double dy = ext_00726C20(sub, 0xAAD73Cu, d1);
+
+                    char buf[1024];
+                    const uint32_t formats[3] = {0xAAD738u, 0xAAD734u, 0xAAD730u};
+                    const double values[3] = {d1, dx, dy};
+                    for (int i = 0; i < 3; ++i) {
+                        const char* curName = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(strObj)));
+                        std::sprintf(buf, reinterpret_cast<const char*>(static_cast<uintptr_t>(formats[i])), curName);
+                        applyParameter(arg0, buf, val0, values[i]);
+                    }
+                } else {
+                    applyParameter(arg0, name, val0, d1);
+                }
+
+                ext_007268D0(sub);
+            }
+            ext_00726840(sub);
+        } while (ext_00726770(sub, 0xAAD76Cu));
+    }
+
+    (void)mem_00925218;
+    ext_006B9D70(strObj);
+}
+} // namespace lift_00733C80
