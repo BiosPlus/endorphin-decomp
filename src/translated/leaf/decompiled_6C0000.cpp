@@ -8009,3 +8009,132 @@ void* __fastcall fn_006CB860(void* self, int32_t /*edx*/, void* out, int32_t ind
     return out;
 }
 } // namespace lift_006CB860
+
+// [0x006CE8B0]
+namespace lift_006CE8B0 {
+// @name Unknown::removeSlotRange
+// @class Unknown
+// @summary Removes a range of slots [startIndex, endIndex] from the chunked 25-slot block array and updates the remaining slots and range tracker.
+// @field Unknown +0x20 void** pages
+// @field Unknown +0x24 int32_t count
+// @field Unknown +0x2c int32_t lastBlockIndex
+// @field Unknown +0x48 int32_t cachedMin
+// @field Unknown +0x4c int32_t cachedMax
+
+
+extern void* (__cdecl *mem_0092528C)(void* dst, const void* src, size_t size);
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __fastcall ext_006CA020(void* self, void* /*edx*/, int32_t n);
+extern float __fastcall ext_006C9E80(void* self);
+extern int32_t __fastcall ext_006CA7D0(void* self, void* /*edx*/, int32_t index);
+extern void __fastcall ext_006CA2F0(void* self, void* /*edx*/);
+extern uint8_t* __fastcall ext_006C9A90(uint8_t* self);
+extern void* __fastcall ext_006CB860(void* self, void* /*edx*/, void* out, int32_t index);
+extern void ext_006CA090(void* block, uint32_t size);
+extern void __fastcall ext_006CBAC0(void* self, void* /*edx*/, int32_t index, float arg1, float arg2, uint8_t arg3, float arg4, uint8_t arg5, float arg6);
+extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
+extern uint32_t __fastcall ext_006CD330(void* self, void* /*edx*/, uint32_t value);
+
+extern uint8_t __fastcall fn_006CE8B0(void* self, void* /*edx*/, int32_t startIndex, int32_t endIndex) {
+    if (ext_006CA6A0(self) == 0) {
+        return 0;
+    }
+
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4c) = 0x7fffffff;
+
+    void* entry0 = ext_006CA020(self, nullptr, 0);
+    float f0 = ext_006C9E80(entry0);
+    uint32_t f0_bits = 0;
+    std::memcpy(&f0_bits, &f0, sizeof(f0_bits));
+
+    if (endIndex == startIndex) {
+        ext_006CA7D0(self, nullptr, startIndex);
+    } else if (startIndex == 0 && endIndex == ext_006CA6A0(self) - 1) {
+        ext_006CA2F0(self, nullptr);
+    } else if (startIndex < endIndex) {
+        uint8_t stateBlock[0x18];
+        ext_006C9A90(stateBlock);
+
+        int32_t nextIdx = endIndex + 1;
+        if (nextIdx < ext_006CA6A0(self)) {
+            uint8_t tmpBlock[0x18];
+            void* res = ext_006CB860(self, nullptr, tmpBlock, nextIdx);
+            std::memcpy(stateBlock, res, sizeof(stateBlock));
+        }
+
+        int32_t dstBlock = startIndex / 25;
+        int32_t dstSlot = startIndex % 25;
+        int32_t lastBlockIndex = lift_field<int32_t>(self, 0x2c);
+        int32_t srcBlock = nextIdx / 25;
+        int32_t srcSlot = nextIdx % 25;
+
+        if (dstBlock + 1 < srcBlock) {
+            for (int32_t i = dstBlock + 1; i < srcBlock; ++i) {
+                void** pages = lift_field<void**>(self, 0x20);
+                ext_006CA090(pages[i], 0x400);
+                pages = lift_field<void**>(self, 0x20);
+                pages[i] = nullptr;
+                lift_field<int32_t>(self, 0x2c) -= 1;
+            }
+
+            void** pages = lift_field<void**>(self, 0x20);
+            int32_t moveCount = lastBlockIndex - srcBlock + 1;
+            mem_0092528C(&pages[dstBlock + 1], &pages[srcBlock], sizeof(void*) * moveCount);
+
+            int32_t removedBlocks = srcBlock - (dstBlock + 1);
+            std::memset(&pages[lastBlockIndex - removedBlocks + 1], 0, sizeof(void*) * removedBlocks);
+            lastBlockIndex -= removedBlocks;
+            srcBlock = dstBlock + 1;
+        }
+
+        while (srcBlock <= lastBlockIndex) {
+            void** pages = lift_field<void**>(self, 0x20);
+            if (dstSlot <= srcSlot) {
+                int32_t bytesToCopy = 0x3e8 - srcSlot * 40;
+                mem_0092528C(
+                    static_cast<uint8_t*>(pages[dstBlock]) + dstSlot * 40,
+                    static_cast<uint8_t*>(pages[srcBlock]) + srcSlot * 40,
+                    bytesToCopy
+                );
+                int32_t diff = dstSlot - srcSlot + 25;
+                dstBlock += diff / 25;
+                dstSlot = diff % 25;
+                srcBlock += 1;
+                srcSlot = 0;
+            } else {
+                int32_t bytesToCopy = 0x3e8 - dstSlot * 40;
+                mem_0092528C(
+                    static_cast<uint8_t*>(pages[dstBlock]) + dstSlot * 40,
+                    static_cast<uint8_t*>(pages[srcBlock]) + srcSlot * 40,
+                    bytesToCopy
+                );
+                int32_t diff = srcSlot - dstSlot + 25;
+                srcBlock += diff / 25;
+                srcSlot = diff % 25;
+                dstBlock += 1;
+                dstSlot = 0;
+            }
+        }
+
+        lift_field<int32_t>(self, 0x24) += (startIndex - endIndex - 1);
+
+        float arg1, arg2, arg4, arg6;
+        std::memcpy(&arg1, stateBlock + 0x00, sizeof(arg1));
+        std::memcpy(&arg2, stateBlock + 0x04, sizeof(arg2));
+        uint8_t arg3 = stateBlock[0x08];
+        std::memcpy(&arg4, stateBlock + 0x0c, sizeof(arg4));
+        uint8_t arg5 = stateBlock[0x10];
+        std::memcpy(&arg6, stateBlock + 0x14, sizeof(arg6));
+
+        ext_006CBAC0(self, nullptr, startIndex, arg1, arg2, arg3, arg4, arg5, arg6);
+        ext_006D03E0(self, nullptr, 0x10, -1);
+    }
+
+    if (ext_006CA6A0(self) == 0) {
+        ext_006CD330(self, nullptr, f0_bits);
+    }
+    return 1;
+}
+} // namespace lift_006CE8B0
