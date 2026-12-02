@@ -5653,3 +5653,414 @@ bool __thiscall fn_00746180(void* selfp, void* srcp, void* ctxp) {
     return true;
 }
 } // namespace lift_00746180
+
+// [0x0074B9B0]
+namespace lift_0074B9B0 {
+// @name ObjLoader::parseObjFile
+// @class ObjLoader
+// @summary Parses a Wavefront OBJ stream into vertices, normals, texcoords, faces, materials, and NURBS/curve/surface elements.
+// @field ObjLoader +0x04 void* field_0x04
+// @field ObjLoader +0x08 uint8_t[1] field_0x08
+// @field ObjLoader +0x60 uint8_t[1] errorLog
+// @field ObjLoader +0xAC FILE* stream
+// @field ObjLoader +0xFC uint8_t field_0xfc
+// @field ObjLoader +0x100 void* field_0x100
+// @field ObjLoader +0x11D uint8_t hasMtllib
+// @field ObjLoader +0x11E uint8_t hasMaterialTexture
+// @field ObjLoader +0x11F uint8_t hasTexcoords
+// @field ObjLoader +0x120 uint8_t[1] groupMap
+// @field ObjLoader +0x134 uint8_t[1] materialMap
+// @field ObjLoader +0x148 uint8_t[1] textureMap
+// @field ObjLoader +0x18C uint8_t[1] texcoordArray
+// @field ObjLoader +0x1BC uint8_t[1] normalArray
+
+
+struct Vec2D_0074B9B0 {
+    double u;
+    double v;
+};
+
+struct Vec4D_0074B9B0 {
+    double x;
+    double y;
+    double z;
+    double w;
+};
+
+extern uint32_t mem_00B61248;
+extern uint8_t mem_00B5D2C0;
+extern uint32_t mem_00AAE638;
+extern int (__cdecl *mem_0092521C)(const char*, const char*, ...);
+
+uint32_t __thiscall ext_007AA910(const uint8_t* self, int32_t index);
+void __cdecl ext_0074D170(void* fp);
+void* __cdecl ext_006A5C62(uint32_t size);
+bool __thiscall ext_0074D270(void* self, char* outToken, char* outLine);
+uint8_t __thiscall ext_0074D5F0(void* self, const char* file_list);
+void* __thiscall ext_006BA220(void* ecx, const char* str);
+uint32_t __thiscall ext_00782E70(void* self, const char* key, int32_t* outIndex);
+uint8_t __thiscall ext_0074D850(void* self, const char* matName, uint32_t* outA, uint32_t* outB);
+void __thiscall ext_00782D90(void* self, const char* key, uint32_t value);
+void __cdecl ext_006A5C5C(void* ptr);
+void* __thiscall ext_006B9D80(void* ecx, const char* s);
+uint8_t __thiscall ext_006BA3D0(void* self, const char* needle, const char* replacement, uint32_t offset);
+const char* __thiscall ext_006E7460(void* self);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_006D2370(void* self);
+void __thiscall ext_006D2400(void* self, int32_t index, double value);
+void* __thiscall ext_006D2390(void* self, void* arg1);
+int32_t __thiscall ext_006D2BD0(void* self, Vec4D_0074B9B0 vec);
+void __thiscall ext_006D80A0(void* self);
+void* __thiscall ext_0077FAB0(void* self);
+void* __thiscall ext_0077FAC0(void* self, void* arg1);
+int32_t __thiscall ext_006D89D0(void* self, Vec2D_0074B9B0 vec);
+void* __thiscall ext_0074B080(void* self);
+void* __thiscall ext_0074AE40(void* self, int32_t a, int32_t b, int32_t c);
+uint8_t __thiscall ext_0074EFF0(void* self, void* trackList, const char* str);
+void __thiscall ext_0074B170(void* self, void* flags, uint32_t key);
+void __thiscall ext_0074AEF0(void* self);
+void* __thiscall ext_0074B230(void* self, int32_t arg1, uint8_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6);
+bool __thiscall ext_0074F180(void* self, void* outObj, const char* str);
+void __thiscall ext_0074B440(void* self, const char* str);
+void* __thiscall ext_0074E870(void* self, void* desc);
+void* __thiscall ext_006E62C0(void* self, const char* s);
+void* __thiscall ext_006E6340(void* self);
+void* __thiscall ext_006D3560(void* self, void* arg1);
+void* __thiscall ext_006C2F50(void* self, void* newChild);
+void* __thiscall ext_006BC370(void* self);
+uint8_t __thiscall ext_006C27E0(void* self, void* other);
+void __thiscall ext_006DE460(void* self);
+void __thiscall ext_0074B330(void* self);
+bool __thiscall ext_0074D800(void* self);
+bool __thiscall ext_0074D430(void* self, void* arg0);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+
+static inline bool is_eof(FILE* fp) {
+    return (reinterpret_cast<const uint8_t*>(fp)[0x0C] & 0x10) != 0;
+}
+
+bool __thiscall fn_0074B9B0(void* self, void* arg0, void* arg1) {
+    uint8_t* obj = static_cast<uint8_t*>(self);
+    if (!arg1) {
+        ext_006E7440(obj + 0x08, 6);
+        return false;
+    }
+
+    using CheckFn = uint8_t(__thiscall*)(void*, uint32_t);
+    void** vtbl = *reinterpret_cast<void***>(arg1);
+    CheckFn checkFn = reinterpret_cast<CheckFn>(vtbl[0x14 / 4]);
+    if (!checkFn(arg1, mem_00B61248)) {
+        ext_006E7440(obj + 0x08, 6);
+        return false;
+    }
+
+    uint32_t idxVal = ext_007AA910(static_cast<const uint8_t*>(arg1), 1);
+    obj[0xFC] = (idxVal == 1) ? 1 : 0;
+
+    FILE* fp = *reinterpret_cast<FILE**>(obj + 0xAC);
+    ext_0074D170(fp);
+
+    char token[32];
+    std::memset(token, 0, sizeof(token));
+    token[0] = static_cast<char>(mem_00B5D2C0);
+
+    char* lineBuf = static_cast<char*>(ext_006A5C62(mem_00AAE638));
+    char* curGroupName = static_cast<char*>(ext_006A5C62(mem_00AAE638));
+    std::strcpy(curGroupName, reinterpret_cast<const char*>(0x00AAE79C));
+
+    int32_t smoothingGroup = 0;
+    uint32_t curMatA = 0;
+    uint32_t curMatB = 0;
+    uint8_t isRational = 0;
+    int32_t curveType = 0;
+    int32_t curveSubtype = 0;
+    int32_t degU = 0;
+    int32_t degV = 0;
+    int32_t stepU = 0;
+    int32_t stepV = 0;
+
+    ext_0074D270(obj, token, lineBuf);
+
+    while (!is_eof(*reinterpret_cast<FILE**>(obj + 0xAC))) {
+        if (token[0] == '#') {
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE794)) == 0) {
+            obj[0x11D] = 1;
+            if (!ext_0074D5F0(obj, lineBuf)) {
+                ext_006BA220(obj + 0x60, reinterpret_cast<const char*>(0x00AAE770));
+            }
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE768)) == 0) {
+            char* matName = static_cast<char*>(ext_006A5C62(mem_00AAE638));
+            mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE62C), matName);
+            if (std::strcmp(matName, reinterpret_cast<const char*>(&mem_00B5D2C0)) != 0) {
+                curMatA = ext_00782E70(obj + 0x134, matName, nullptr);
+                if (curMatA == 0) {
+                    if (!ext_0074D850(obj, matName, &curMatA, &curMatB)) {
+                        ext_006BA220(obj + 0x60, reinterpret_cast<const char*>(0x00AAE74C));
+                        ext_006BA220(obj + 0x60, matName);
+                        ext_006BA220(obj + 0x60, reinterpret_cast<const char*>(0x00AAE73C));
+                    }
+                    if (curMatB != 0) {
+                        obj[0x11E] = 1;
+                    }
+                    ext_00782D90(obj + 0x134, matName, curMatA);
+                    ext_00782D90(obj + 0x148, matName, curMatB);
+                } else {
+                    curMatB = ext_00782E70(obj + 0x148, matName, nullptr);
+                }
+            }
+            ext_0074D270(obj, token, lineBuf);
+            ext_006A5C5C(matName);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAC1F4)) == 0) {
+            if (std::strcmp(lineBuf, reinterpret_cast<const char*>(&mem_00B5D2C0)) == 0) {
+                std::strcpy(curGroupName, reinterpret_cast<const char*>(0x00AAE79C));
+            } else {
+                uint8_t strObj[0x28];
+                ext_006B9D80(strObj, lineBuf);
+                ext_006BA3D0(strObj, reinterpret_cast<const char*>(0x00AA9490), reinterpret_cast<const char*>(0x00AAE738), 0);
+                std::strcpy(curGroupName, ext_006E7460(strObj));
+                ext_006B9D70(strObj);
+            }
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE734)) == 0) {
+            int32_t sVal = 0;
+            if (mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AA86A4), &sVal) >= 1) {
+                smoothingGroup = sVal;
+            } else {
+                char sBuf[32];
+                std::memset(sBuf, 0, sizeof(sBuf));
+                sBuf[0] = static_cast<char>(mem_00B5D2C0);
+                mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE72C), sBuf);
+                if (std::strcmp(sBuf, reinterpret_cast<const char*>(0x00AAE728)) == 0) {
+                    smoothingGroup = 0;
+                }
+            }
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE724)) == 0 ||
+            std::strcmp(token, reinterpret_cast<const char*>(0x00AAE720)) == 0) {
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE63C)) == 0) {
+            while (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE63C)) == 0) {
+                Vec4D_0074B9B0 vec{};
+                ext_006D2370(&vec);
+                double x = 0.0, y = 0.0, z = 0.0, w = 1.0;
+                int n = mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE710), &x, &y, &z, &w);
+                if (n < 3) {
+                    ext_006A5C5C(curGroupName);
+                    ext_006A5C5C(lineBuf);
+                    ext_0074D800(obj);
+                    ext_006D80A0(&vec);
+                    return false;
+                }
+                ext_006D2400(&vec, 0, x);
+                ext_006D2400(&vec, 1, y);
+                ext_006D2400(&vec, 2, z);
+                ext_006D2400(&vec, 3, (n == 4) ? w : 1.0);
+                Vec4D_0074B9B0 argVec{};
+                ext_006D2390(&argVec, &vec);
+                ext_006D2BD0(obj + 0x18C, argVec);
+                ext_0074D270(obj, token, lineBuf);
+                ext_006D80A0(&vec);
+            }
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6FC)) == 0) {
+            obj[0x11F] = 1;
+            while (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6FC)) == 0) {
+                Vec2D_0074B9B0 vec{};
+                ext_0077FAB0(&vec);
+                double u = 0.0, v = 0.0, w = 0.0;
+                int n = mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE700), &u, &v, &w);
+                if (n < 1) {
+                    ext_006A5C5C(curGroupName);
+                    ext_006A5C5C(lineBuf);
+                    ext_0074D800(obj);
+                    ext_006D80A0(&vec);
+                    return false;
+                }
+                ext_006D2400(&vec, 0, u);
+                if (n >= 2) {
+                    ext_006D2400(&vec, 1, v);
+                }
+                Vec2D_0074B9B0 argVec{};
+                ext_0077FAC0(&argVec, &vec);
+                ext_006D89D0(obj + 0x18C, argVec);
+                ext_0074D270(obj, token, lineBuf);
+                ext_006D80A0(&vec);
+            }
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6F8)) == 0) {
+            while (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6F8)) == 0) {
+                Vec4D_0074B9B0 vec{};
+                ext_006D2370(&vec);
+                double x = 0.0, y = 0.0, z = 0.0;
+                int n = mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE700), &x, &y, &z);
+                if (n < 1) {
+                    ext_006A5C5C(lineBuf);
+                    ext_006A5C5C(curGroupName);
+                    ext_0074D800(obj);
+                    ext_006D80A0(&vec);
+                    return false;
+                }
+                ext_006D2400(&vec, 0, x);
+                ext_006D2400(&vec, 1, y);
+                ext_006D2400(&vec, 2, z);
+                Vec4D_0074B9B0 argVec{};
+                ext_006D2390(&argVec, &vec);
+                ext_006D2BD0(obj + 0x1BC, argVec);
+                ext_0074D270(obj, token, lineBuf);
+                ext_006D80A0(&vec);
+            }
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6F4)) == 0) {
+            void* groupObj = reinterpret_cast<void*>(ext_00782E70(obj + 0x120, curGroupName, nullptr));
+            if (!groupObj) {
+                void* mem = ext_006A5C62(0x1C);
+                groupObj = mem ? ext_0074B080(mem) : nullptr;
+                ext_00782D90(obj + 0x120, curGroupName, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(groupObj)));
+            }
+            while (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6F4)) == 0) {
+                void* mem = ext_006A5C62(0x5C);
+                void* faceObj = mem ? ext_0074AE40(mem, curMatA, curMatB, smoothingGroup) : nullptr;
+                if (faceObj) {
+                    if (ext_0074EFF0(obj, faceObj, lineBuf)) {
+                        ext_0074B170(groupObj, faceObj, smoothingGroup);
+                    } else {
+                        ext_0074AEF0(faceObj);
+                        ext_006A5C5C(faceObj);
+                    }
+                }
+                ext_0074D270(obj, token, lineBuf);
+            }
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6EC)) == 0) {
+            char ctype1[128];
+            char ctype2[128];
+            mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE6E0), ctype1, ctype2);
+            if (std::strcmp(ctype1, reinterpret_cast<const char*>(0x00AAE6DC)) == 0) {
+                isRational = 1;
+                std::strcpy(ctype1, ctype2);
+            }
+            if (std::strcmp(ctype1, reinterpret_cast<const char*>(0x00AAE6D4)) == 0) {
+                curveSubtype = 1;
+            } else if (std::strcmp(ctype1, reinterpret_cast<const char*>(0x00AAE6CC)) == 0) {
+                curveSubtype = 2;
+            } else if (std::strcmp(ctype1, reinterpret_cast<const char*>(0x00AAE6C4)) == 0) {
+                curveSubtype = 3;
+            } else if (std::strcmp(ctype1, reinterpret_cast<const char*>(0x00AAE6B8)) == 0) {
+                curveSubtype = 4;
+            } else if (std::strcmp(ctype1, reinterpret_cast<const char*>(0x00AAE6B0)) == 0) {
+                curveType = 5;
+            }
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE6AC)) == 0) {
+            mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE6A4), &degU, &degV);
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE69C)) == 0) {
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE694)) == 0) {
+            mem_0092521C(lineBuf, reinterpret_cast<const char*>(0x00AAE6A4), &stepU, &stepV);
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE68C)) == 0) {
+            do {
+                ext_0074D270(obj, token, lineBuf);
+            } while (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE688)) != 0);
+            ext_0074D270(obj, token, lineBuf);
+            continue;
+        }
+
+        if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE678)) == 0) {
+            if (curveType == 0) {
+                ext_006A5C5C(lineBuf);
+                ext_006A5C5C(curGroupName);
+                ext_0074D800(obj);
+                return false;
+            }
+            uint8_t surfDesc[0xE8];
+            ext_0074B230(surfDesc, curveType, isRational, degU, degV, stepU, stepV);
+            ext_0074F180(obj, surfDesc, lineBuf);
+            ext_0074D270(obj, token, lineBuf);
+            while (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE688)) != 0) {
+                if (std::strcmp(token, reinterpret_cast<const char*>(0x00AAE670)) == 0) {
+                    ext_0074B440(surfDesc, lineBuf);
+                } else {
+                    std::strcmp(token, reinterpret_cast<const char*>(0x00AAE668));
+                }
+                ext_0074D270(obj, token, lineBuf);
+            }
+            void* gridObj = ext_0074E870(obj, surfDesc);
+            if (gridObj) {
+                uint8_t nameObj[0x98];
+                ext_006E62C0(nameObj, curGroupName);
+                void** tblVtbl = *reinterpret_cast<void***>(obj + 0x100);
+                using AddNameFn = void(__thiscall*)(void*, void*);
+                reinterpret_cast<AddNameFn>(tblVtbl[0x08 / 4])(obj + 0x100, nameObj);
+                void* item = ext_006D3560(*reinterpret_cast<void**>(obj + 0x04), ext_006E6340(nameObj));
+                if (item) {
+                    ext_006C2F50(item, gridObj);
+                    void* node = ext_006BC370(arg0);
+                    ext_006C27E0(node, item);
+                }
+                ext_006DE460(nameObj);
+            }
+            ext_0074D270(obj, token, lineBuf);
+            ext_0074B330(surfDesc);
+            continue;
+        }
+
+        ext_006BA220(obj + 0x60, reinterpret_cast<const char*>(0x00AAE650));
+        ext_006BA220(obj + 0x60, token);
+        ext_006BA220(obj + 0x60, reinterpret_cast<const char*>(0x00AAD034));
+        ext_0074D270(obj, token, lineBuf);
+    }
+
+    ext_0074D800(obj);
+    if (!ext_0074D430(obj, arg0)) {
+        ext_006A5C5C(lineBuf);
+        ext_006A5C5C(curGroupName);
+        return false;
+    }
+
+    ext_006A5C5C(lineBuf);
+    ext_006A5C5C(curGroupName);
+    return true;
+}
+} // namespace lift_0074B9B0
