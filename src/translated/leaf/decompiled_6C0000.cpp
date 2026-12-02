@@ -2177,35 +2177,6 @@ void* __thiscall sub_006C30A0(void* self) {
 }
 } // namespace lift_006C30A0
 
-// [0x006C8E00]
-namespace lift_006C8E00 {
-extern uint32_t mem_00925284; // IAT: MSVCR80!_HUGE (pointer to double)
-extern uint32_t mem_00B5D5E8;
-extern uint32_t mem_00B5D5EC;
-
-// @name initHugeValGlobal
-// @summary Static initializer: copies the CRT _HUGE double into a global (0xB5D5E8)
-void __cdecl sub_006C8E00()
-{
-    const uint32_t* src = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(mem_00925284));
-    uint32_t lo = src[0];
-    uint32_t hi = src[1];
-    mem_00B5D5E8 = lo;
-    mem_00B5D5EC = hi;
-}
-
-extern double mem_00B5D5E0;
-
-// [0x006C8E30]
-// @name initNegHugeValGlobal
-// @summary Static initializer: stores -_HUGE (negative infinity) into a global (0xB5D5E0)
-void __cdecl sub_006C8E30()
-{
-    const double* src = reinterpret_cast<const double*>(static_cast<uintptr_t>(mem_00925284));
-    mem_00B5D5E0 = -*src;
-}
-} // namespace lift_006C8E00
-
 // [0x006C9C40]
 namespace lift_006C9C40 {
 // @name KeyframeTrack::applyModeBits10
@@ -5639,174 +5610,6 @@ extern int32_t __thiscall fn_006CABD0(void* self, int64_t timestamp, void* src, 
     return insertIdx;
 }
 } // namespace lift_006CABD0
-
-// [0x006C8520] sub_006C8520 (744 bytes)
-namespace lift_006C8520 {
-// Known callee 0x0071E680: sub_0071E680 (Returns pointer to subobject/field at offset +0x40.)
-extern void* ext_0071E680(void* self);
-// Known callee 0x006BC380: sub_006BC380 (Getter returning int32_t field at offset +0x8.)
-extern int32_t ext_006BC380(void* self);
-// Known callee 0x00701C00: sub_00701C00 (Pure jump thunk forwarding to sub_00711220.)
-extern void ext_00701C00(void* self);
-// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p);
-
-// Virtual slot at byte offset 0x38 (6 stack args after this).
-using VSlot38 = void (*)(void* self, int32_t a0, int32_t a1, void* a2, void* a3, void* a4, int32_t a5);
-// Virtual slot at byte offset 0x14 on a subobject, pointer argument.
-using VSlot14Ptr = void (*)(void* self, void* arg);
-// Virtual slot at byte offset 0x14 on a subobject, double argument.
-using VSlot14Dbl = void (*)(void* self, double arg);
-// Virtual slot at byte offset 0x14 on a subobject, byte argument.
-using VSlot14Byte = void (*)(void* self, int32_t arg);
-
-// The 744-byte range holds eight functions: the entry at 0x006C8520 plus helpers below.
-
-// @name equals16
-// @class FbxImporter
-// @summary Returns 1 if the four uint32 words at +0x00..+0x0C of self and other are all identical, else 0.
-// @field Unknown +0x00 uint32_t field_0x00
-// @field Unknown +0x04 uint32_t field_0x04
-// @field Unknown +0x08 uint32_t field_0x08
-// @field Unknown +0x0C uint32_t field_0x0C
-uint8_t fn_006C8520(void* self, const void* other) {
-    if (lift_field<uint32_t>(self, 0x00) != lift_field<uint32_t>(other, 0x00)) return 0;
-    if (lift_field<uint32_t>(self, 0x04) != lift_field<uint32_t>(other, 0x04)) return 0;
-    if (lift_field<uint32_t>(self, 0x08) != lift_field<uint32_t>(other, 0x08)) return 0;
-    if (lift_field<uint32_t>(self, 0x0C) != lift_field<uint32_t>(other, 0x0C)) return 0;
-    return 1;
-}
-
-// [0x006C8560] Helper: cached byte result via callback at +0x50.
-// @name Unknown::cachedByteCallback
-// @summary Calls the callback at +0x50 (this = +0x08) if set, caches its byte in +0x80, and writes the byte to *out.
-void fn_006C8560(void* self, uint8_t* out) {
-    auto cb = lift_field<uint8_t (*)(void*)>(self, 0x50);
-    uint8_t r;
-    if (cb != nullptr) {
-        r = cb(lift_field<void*>(self, 0x08));
-        lift_field<uint8_t>(self, 0x80) = r;
-    } else {
-        r = lift_field<uint8_t>(self, 0x80);
-    }
-    *out = r;
-}
-
-// [0x006C8590] Helper: virtual store of a byte with conditional subobject path.
-// @name Unknown::storeByteVirtual
-// @summary Calls vtable slot 14 with (0,0x14,...), then either forwards the byte to subobject slot 5 or stores it at +0x80, then calls vtable slot 14 with (0,0x15,...).
-void fn_006C8590(void* self, void* in) {
-    void* vt = lift_field<void*>(self, 0x00);
-    void* dst = static_cast<uint8_t*>(self) + 0x80;
-    lift_field<VSlot38>(vt, 0x38)(self, 0, 0x14, self, in, dst, 0);
-
-    if (lift_field<void*>(self, 0x54) != nullptr) {
-        void* target = lift_field<void*>(self, 0x08);
-        void* sub = ext_0071E680(self);
-        lift_field<VSlot14Byte>(lift_field<void*>(sub, 0x00), 0x14)(
-            target, static_cast<int32_t>(lift_field<uint8_t>(in, 0)));
-    } else {
-        lift_field<uint8_t>(dst, 0) = lift_field<uint8_t>(in, 0);
-    }
-
-    vt = lift_field<void*>(self, 0x00);
-    lift_field<VSlot38>(vt, 0x38)(self, 0, 0x15, self, in, nullptr, 0);
-}
-
-// [0x006C85F0] Helper: copy 24-byte struct from callback result into +0x80 and out.
-// @name Unknown::copyVec3FromCallback
-// @summary Calls the callback at +0x50 (this = +0x08) which returns a pointer to a 24-byte struct, copies it to +0x80..+0x94, then copies +0x80..+0x94 to out.
-void fn_006C85F0(void* self, void* out) {
-    auto cb = lift_field<void* (*)(void*, void*)>(self, 0x50);
-    if (cb != nullptr) {
-        uint32_t buf[8] = {};
-        void* src = cb(lift_field<void*>(self, 0x08), buf);
-        for (int i = 0; i < 6; ++i) {
-            lift_field<uint32_t>(self, 0x80 + 4 * i) = lift_field<uint32_t>(src, 4 * i);
-        }
-    }
-    for (int i = 0; i < 6; ++i) {
-        lift_field<uint32_t>(out, 4 * i) = lift_field<uint32_t>(self, 0x80 + 4 * i);
-    }
-}
-
-// [0x006C8690] Helper: virtual store of a 24-byte vector with conditional subobject path.
-// @name Unknown::storeVec3Virtual
-// @summary Calls vtable slot 14 with (0,0x14,...), then either passes a homogeneous {x,y,z,1.0} temp to subobject slot 5 or copies src to +0x80, then calls vtable slot 14 with (0,0x15,...).
-void fn_006C8690(void* self, void* src) {
-    void* vt = lift_field<void*>(self, 0x00);
-    void* dst = static_cast<uint8_t*>(self) + 0x80;
-    lift_field<VSlot38>(vt, 0x38)(self, 0, 0x14, self, src, dst, 0);
-
-    if (lift_field<void*>(self, 0x54) != nullptr) {
-        double tmp[4] = {};
-        std::memcpy(tmp, src, 0x18);
-        tmp[3] = 1.0;
-        void* sub = ext_0071E680(self);
-        void* target = reinterpret_cast<void*>(
-            static_cast<uintptr_t>(static_cast<uint32_t>(ext_006BC380(self))));
-        lift_field<VSlot14Ptr>(lift_field<void*>(sub, 0x00), 0x14)(target, tmp);
-    } else {
-        for (int i = 0; i < 6; ++i) {
-            lift_field<uint32_t>(dst, 4 * i) = lift_field<uint32_t>(src, 4 * i);
-        }
-    }
-
-    vt = lift_field<void*>(self, 0x00);
-    lift_field<VSlot38>(vt, 0x38)(self, 0, 0x15, self, src, nullptr, 0);
-}
-
-// [0x006C8740] Helper: cached double via callback at +0x50.
-// @name Unknown::cachedDoubleCallback
-// @summary Calls the callback at +0x50 (this = +0x08) returning a double if set, caches it in +0x80, and writes the double to *out.
-void fn_006C8740(void* self, void* out) {
-    auto cb = lift_field<double (*)(void*)>(self, 0x50);
-    if (cb != nullptr) {
-        lift_field<double>(self, 0x80) = cb(lift_field<void*>(self, 0x08));
-    }
-    lift_field<double>(out, 0) = lift_field<double>(self, 0x80);
-}
-
-// [0x006C8780] Helper: virtual store of a double with conditional subobject path.
-// @name Unknown::storeDoubleVirtual
-// @summary Calls vtable slot 14 with (0,0x14,...), then either forwards the double to subobject slot 5 or stores it at +0x80, then calls vtable slot 14 with (0,0x15,...).
-void fn_006C8780(void* self, void* in) {
-    void* vt = lift_field<void*>(self, 0x00);
-    void* dst = static_cast<uint8_t*>(self) + 0x80;
-    lift_field<VSlot38>(vt, 0x38)(self, 0, 0x14, self, in, dst, 0);
-
-    if (lift_field<void*>(self, 0x54) != nullptr) {
-        void* target = lift_field<void*>(self, 0x08);
-        void* sub = ext_0071E680(self);
-        lift_field<VSlot14Dbl>(lift_field<void*>(sub, 0x00), 0x14)(target, lift_field<double>(in, 0));
-    } else {
-        lift_field<double>(dst, 0) = lift_field<double>(in, 0);
-    }
-
-    vt = lift_field<void*>(self, 0x00);
-    lift_field<VSlot38>(vt, 0x38)(self, 0, 0x15, self, in, nullptr, 0);
-}
-
-// [0x006C87E0] Helper: scalar deleting destructor shape.
-// @name Unknown::scalarDeletingDtor
-// @summary Runs ext_00701C00 on self; if flags bit 0 is set, also calls ext_006A5C5C(self); returns self.
-void* fn_006C87E0(void* self, uint32_t flags) {
-    ext_00701C00(self);
-    if ((flags & 1u) != 0) {
-        ext_006A5C5C(self);
-    }
-    return self;
-}
-
-// [0x006C8800] Helper: vtable slot 167 thunk.
-// @name Unknown::forwardVirtualSlot167
-// @summary Tail-jumps through vtable byte offset 0x29C of self, returning its result.
-uintptr_t fn_006C8800(void* self) {
-    using Fn = uintptr_t (*)(void*);
-    void* vt = lift_field<void*>(self, 0x00);
-    return lift_field<Fn>(vt, 0x29C)(self);
-}
-} // namespace lift_006C8520
 
 // [0x006C4CF0] sub_006C4CF0 (128 bytes)
 namespace lift_006C4CF0 {
@@ -9827,3 +9630,43 @@ extern void __thiscall fn_006CF320(
     ext_006CA520(self);
 }
 } // namespace lift_006CF320
+
+// [0x006C8E00]
+namespace lift_006C8E00 {
+// @name initHugeBounds_006C8E00
+// @summary Static initializer block: copies the two dwords of _HUGE into mem_00B5D5E8/EC (0x006C8E00/10) and stores -(_HUGE double) into mem_00B5D5E0 (0x006C8E30/40).
+// @field none
+
+extern uint32_t mem_00925284;   // .rdata pointer to MSVCR80!_HUGE
+extern uint32_t mem_00B5D5E8;
+extern uint32_t mem_00B5D5EC;
+extern double   mem_00B5D5E0;
+
+// 0x006C8E00 -> 0x006C8E10: copy the two dwords of _HUGE into mem_00B5D5E8 / mem_00B5D5EC
+void fn_006C8E00() {
+    const auto* p = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(mem_00925284));
+    uint32_t lo, hi;
+    std::memcpy(&lo, p, 4);
+    std::memcpy(&hi, p + 4, 4);
+    mem_00B5D5E8 = lo;
+    mem_00B5D5EC = hi;
+}
+
+// 0x006C8E10: body jumped to by 0x006C8E00
+void fn_006C8E10() {
+    fn_006C8E00();
+}
+
+// 0x006C8E30 -> 0x006C8E40: mem_00B5D5E0 = -(*(double*)_HUGE)
+void fn_006C8E30() {
+    const auto* p = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(mem_00925284));
+    double v;
+    std::memcpy(&v, p, sizeof v);
+    mem_00B5D5E0 = -v;
+}
+
+// 0x006C8E40: body jumped to by 0x006C8E30
+void fn_006C8E40() {
+    fn_006C8E30();
+}
+} // namespace lift_006C8E00
