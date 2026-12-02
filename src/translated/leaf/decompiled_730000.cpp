@@ -8269,3 +8269,206 @@ uint8_t __thiscall fn_00730220(void* self, void* arg0, void* arg1, void* arg2, v
     return 1;
 }
 } // namespace lift_00730220
+
+// [0x00735700]
+namespace lift_00735700 {
+int32_t __fastcall ext_006BC7E0(void* self);
+int32_t __fastcall ext_006BC7F0(void* self);
+void __thiscall ext_006E7780(void* obj);
+void __thiscall ext_006BB730(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_006E7F90(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+void* __thiscall ext_006B9D80(void* ecx, const char* s);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void* __thiscall ext_007421F0(void* self, void* out, void* str_copy);
+void* __thiscall ext_006B9E60(void* self, void* arg);
+void __thiscall ext_006B9D70(void* self);
+int32_t __fastcall ext_006E7460(void* self);
+uint8_t __thiscall ext_006E7D50(void* self, const char* name);
+uint32_t __thiscall ext_006E7FB0(void* self);
+uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+void __thiscall ext_006E7FA0(void* self, uint32_t value);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+void* __thiscall ext_006B9D10(void* self);
+int32_t __thiscall ext_007266C0(void* self, uint32_t key);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+int32_t __thiscall ext_006BA660(const void* self, const char* other);
+uint32_t __thiscall ext_006E7FC0(void* self);
+uint32_t __thiscall ext_006E7FD0(void* self);
+uint32_t __thiscall ext_006E7FE0(void* self);
+uint32_t __thiscall ext_006E7FF0(void* self);
+uint32_t __thiscall ext_006E8000(void* self);
+uint32_t __thiscall ext_006E8010(void* self);
+uint32_t __thiscall ext_006E8020(void* self);
+void __thiscall ext_0073B010(void* self, uint32_t slot);
+bool __thiscall ext_006BA7C0(const void* self, const char* other);
+uint32_t __thiscall ext_006BB760(void* self);
+uint32_t __cdecl ext_006D97C0(uint32_t key);
+uint32_t __cdecl ext_006D9800(const char* name);
+void __thiscall ext_006BB750(void* self, uint32_t value);
+int32_t __thiscall ext_006BB790(void* self);
+void __thiscall ext_006BB780(void* self, uint32_t value);
+void* __thiscall ext_006BB7C0(void* self);
+void __thiscall ext_006BB7B0(void* self, uint32_t value);
+void* __thiscall ext_006BB5D0(void* self);
+void __thiscall ext_00726C60(void* self, uint64_t* out, uint32_t key);
+void* __thiscall ext_006BB5F0(void* self, void* src);
+void __thiscall ext_006BB870(void* self, void* item_copy);
+uint32_t __thiscall ext_006BB7D0(void* self);
+uintptr_t __thiscall ext_006BB820(void* self);
+uint8_t __thiscall ext_006BB7E0(void* self, uint32_t index);
+
+// @name Unknown::loadViewportAndRenderConfig_00735700
+// @class Unknown
+// @summary Resets viewport and render state, then loads viewport target, camera slots, and render/extension settings from the +0xAC config subobject.
+// @field Unknown +0xAC void* config_subobject
+
+static void classifyAndUpdateString(void* self, void* str_buf) {
+    uint8_t ret_tmp[0x4C];
+    uint8_t stack_copy[0x4C];
+    ext_006B9D20(stack_copy, str_buf);
+    void* res = ext_007421F0(self, ret_tmp, stack_copy);
+    ext_006B9E60(str_buf, res);
+    ext_006B9D70(ret_tmp);
+}
+
+static void dispatchCameraSlot(void* self, void* viewport_cfg, const void* str_buf) {
+    struct SlotEntry {
+        uint32_t key_addr;
+        uint32_t (__thiscall* getter)(void*);
+    };
+    static const SlotEntry kSlots[] = {
+        {0x00AA9554u, ext_006E7FC0},
+        {0x00AA9544u, ext_006E7FD0},
+        {0x00AA9534u, ext_006E7FE0},
+        {0x00AA9524u, ext_006E7FF0},
+        {0x00AA9514u, ext_006E8000},
+        {0x00AA9504u, ext_006E8010},
+        {0x00AA94F4u, ext_006E8020},
+    };
+    for (const auto& entry : kSlots) {
+        if (ext_006BA660(str_buf, reinterpret_cast<const char*>(entry.key_addr)) == 0) {
+            uint32_t slot = entry.getter(viewport_cfg);
+            ext_0073B010(self, slot);
+            return;
+        }
+    }
+}
+
+void __thiscall fn_00735700(void* self, void* arg) {
+    void* viewport_cfg = reinterpret_cast<void*>(static_cast<intptr_t>(ext_006BC7E0(arg)));
+    void* render_cfg = reinterpret_cast<void*>(static_cast<intptr_t>(ext_006BC7F0(arg)));
+
+    ext_006E7780(viewport_cfg);
+    ext_006BB730(render_cfg);
+
+    void* config = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+
+    if (ext_00726770(config, 0x00AAD890u)) {
+        if (ext_00726860(config)) {
+            uint32_t def_target = ext_006E7F90(viewport_cfg);
+            uint32_t target_val = ext_00726AA0(config, 0x00AAD880u, def_target);
+            uint8_t str_buf[0x4C];
+            ext_006B9D80(str_buf, reinterpret_cast<const char*>(target_val));
+            classifyAndUpdateString(self, str_buf);
+
+            int32_t target_name = ext_006E7460(str_buf);
+            ext_006E7D50(viewport_cfg, reinterpret_cast<const char*>(target_name));
+
+            uint32_t def_slot3 = ext_006E7FB0(viewport_cfg);
+            uint32_t val2 = ext_00726B40(config, 0x00AAD86Cu, def_slot3);
+            ext_006E7FA0(viewport_cfg, val2);
+            ext_007268D0(config);
+            ext_006B9D70(str_buf);
+        }
+        ext_00726840(config);
+    }
+
+    if (ext_00726770(config, 0x00AAD860u)) {
+        if (ext_00726860(config)) {
+            uint8_t str_buf2[0x4C];
+            ext_006B9D10(str_buf2);
+
+            int32_t count = ext_007266C0(config, 0x00AACAB8u);
+            for (int32_t i = 0; i < count; ++i) {
+                if (!ext_00726770(config, 0x00AACAB8u)) {
+                    continue;
+                }
+                const char* s = ext_00726A40(config);
+                ext_006B9EC0(str_buf2, s);
+                classifyAndUpdateString(self, str_buf2);
+
+                if (ext_00726860(config)) {
+                    dispatchCameraSlot(self, viewport_cfg, str_buf2);
+                    ext_007268D0(config);
+                }
+                ext_00726840(config);
+            }
+
+            uint8_t str_buf3[0x4C];
+            uint32_t val3 = ext_00726AA0(config, 0x00AAD85Cu, 0x00AABC84u);
+            ext_006B9D80(str_buf3, reinterpret_cast<const char*>(val3));
+
+            uint32_t ext_id;
+            if (ext_006BA7C0(str_buf3, reinterpret_cast<const char*>(0x00AAD85Cu))) {
+                uint32_t key = ext_006BB760(render_cfg);
+                uint32_t rec_key = ext_00726B40(config, 0x00AAD850u, key);
+                ext_id = ext_006D97C0(rec_key);
+            } else {
+                int32_t ext_name = ext_006E7460(str_buf3);
+                ext_id = ext_006D9800(reinterpret_cast<const char*>(ext_name));
+            }
+            ext_006BB750(render_cfg, ext_id);
+
+            int32_t st = ext_006BB790(render_cfg);
+            uint32_t val4 = ext_00726B40(config, 0x00AAD844u, static_cast<uint32_t>(st));
+            ext_006BB780(render_cfg, val4);
+
+            void* vt2 = ext_006BB7C0(render_cfg);
+            uint32_t val5 = ext_00726B40(config, 0x00AAD834u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vt2)));
+            ext_006BB7B0(render_cfg, val5);
+
+            int32_t count2 = ext_007266C0(config, 0x00AAD828u);
+            for (int32_t j = 0; j < count2; ++j) {
+                uint8_t item[0x60];
+                ext_006BB5D0(item);
+
+                if (ext_00726770(config, 0x00AAD828u)) {
+                    const char* s = ext_00726A40(config);
+                    ext_006B9EC0(item, s);
+                    if (ext_00726860(config)) {
+                        uint64_t qval = 0;
+                        ext_00726C60(config, &qval, 0x00AAC1C4u);
+                        lift_field<uint32_t>(item, 0x50) = static_cast<uint32_t>(qval & 0xFFFFFFFFULL);
+                        lift_field<uint32_t>(item, 0x54) = static_cast<uint32_t>(qval >> 32);
+                        uint32_t flag = ext_00726B40(config, 0x00AABC10u, lift_field<uint8_t>(item, 0x58));
+                        lift_field<uint8_t>(item, 0x58) = (flag != 0) ? 1 : 0;
+                        ext_007268D0(config);
+
+                        uint8_t item_copy[0x60];
+                        ext_006BB5F0(item_copy, item);
+                        ext_006BB870(render_cfg, item_copy);
+                    }
+                    ext_00726840(config);
+                }
+
+                if (ext_006BB7D0(render_cfg) != 0) {
+                    uintptr_t vt24 = ext_006BB820(render_cfg);
+                    uint32_t idx = ext_00726B40(config, 0x00AAD814u, static_cast<uint32_t>(vt24));
+                    ext_006BB7E0(render_cfg, idx);
+                }
+                ext_006B9D70(item);
+            }
+
+            ext_007268D0(config);
+            ext_006B9D70(str_buf3);
+            ext_006B9D70(str_buf2);
+        }
+        ext_00726840(config);
+    }
+}
+} // namespace lift_00735700
