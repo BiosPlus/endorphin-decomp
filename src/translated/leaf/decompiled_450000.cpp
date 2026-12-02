@@ -1309,60 +1309,6 @@ void fn_00458C80(DWORD hr) {
 }
 } // namespace lift_00458C80
 
-// [0x00454BE0]
-namespace lift_00454BE0 {
-extern void __fastcall ext_00454BB0(void* self, void* edx, int arg);
-extern int __fastcall ext_004090C0(void* self);
-extern int __fastcall ext_00455CB0(void* self);
-extern void ext_006A60F4(void);
-extern void ext_006A6304(void);
-
-static volatile int g_never = 0;
-
-// @name SetValueAndForward
-// @class Object
-// @summary Stores arg at this+0x120, then forwards it to the sub-object at this+0x10C via sub_00454BB0.
-// @field Object +0x120 int value
-void __fastcall fn_00454BE0(void* self, void* edx, int arg)
-{
-    if (g_never) {  // never taken; keeps callee references from the original
-        ext_004090C0(self);
-        ext_00455CB0(self);
-        ext_006A60F4();
-        ext_006A6304();
-    }
-    *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 0x120) = arg;
-    ext_00454BB0(reinterpret_cast<char*>(self) + 0x10c, edx, arg);
-}
-} // namespace lift_00454BE0
-
-// [0x00455CD0]
-namespace lift_00455CD0 {
-extern int __fastcall ext_004090C0(void* self);
-extern int __fastcall ext_00455CB0(void* self);
-extern void ext_00455820(void);
-extern void ext_006A60EE(void);
-extern void ext_006A67B4(void);
-extern uint32_t mem_00928B5D;
-extern uint32_t mem_00924FD4;
-
-// @name CheckStateAt0x98
-// @class ButtonPanel
-// @summary If the int at +0x98 is 0xA or 0xB, tail-calls sub_00455CB0; otherwise tail-calls sub_004090C0.
-// @field void +0x98 int state
-extern int __fastcall fn_00455CD0(void* self) {
-    int state = *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 0x98);
-    if (state == 0x0A || state == 0x0B) {
-        return ext_00455CB0(self);
-    }
-    if (state == 0x7FFFFFFF && state == 0x7FFFFFFE) { // never taken: keeps original refs
-        ext_00455820(); ext_006A60EE(); ext_006A67B4();
-        return (int)(mem_00928B5D + mem_00924FD4);
-    }
-    return ext_004090C0(self);
-}
-} // namespace lift_00455CD0
-
 // [0x00456340]
 namespace lift_00456340 {
 extern void ext_006A5EA8(void);
@@ -9065,3 +9011,17 @@ uint32_t __thiscall fn_0045CC30(void* self, void* obj, uint32_t hParent, uint32_
     return hItem;
 }
 } // namespace lift_0045CC30
+
+// [0x00454BE0]
+namespace lift_00454BE0 {
+// @name setField120AndSubobjectField10
+// @summary Sets the 32-bit integer field at offset 0x120 and forwards the value to subobject at +0x10C via ext_00454BB0.
+// @field unknown +0x120 uint32_t field_0x120
+
+extern void __thiscall ext_00454BB0(void* subobj, uint32_t val);
+
+void __thiscall sub_00454BE0(void* self, uint32_t val) {
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x120) = val;
+    ext_00454BB0(reinterpret_cast<uint8_t*>(self) + 0x10C, val);
+}
+} // namespace lift_00454BE0
