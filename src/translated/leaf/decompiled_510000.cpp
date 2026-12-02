@@ -6761,3 +6761,105 @@ void* fn_0051F8C0(void* self, const void* src) {
     return self;
 }
 } // namespace lift_0051F8C0
+
+// [0x0051F9E0]
+namespace lift_0051F9E0 {
+extern void* __thiscall ext_0067FA00(void* self);
+extern uint32_t* __thiscall ext_00685900(void* self, uint32_t* out, uint32_t arg1, uint32_t arg2);
+extern bool __thiscall ext_005021B0(void* self, const void* arg1, uint32_t arg2, uint8_t throw_on_dup);
+extern void __cdecl ext_00521280(void* arg1, void* arg2);
+extern void (*mem_00925134)();
+
+// @name Unknown::ctor_0051F9E0
+// @class Unknown
+// @summary Constructor: sets vtable 0x95269C, initializes three 0x5C-byte sub-objects, zeroes vector/state fields, copies metadata from arg1, populates unique map at +0x158 from arg1's +0x120 vector, and rebuilds elements at +0x140 from arg1+0xDC.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0x09 uint8_t field_0x09
+// @field Unknown +0x0C uint8_t field_0x0C
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0xC4 uint8_t field_0xC4
+// @field Unknown +0x124 uint32_t field_0x124
+// @field Unknown +0x128 uint32_t field_0x128
+// @field Unknown +0x12C uint32_t field_0x12C
+// @field Unknown +0x134 uint32_t field_0x134
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13C uint32_t field_0x13C
+// @field Unknown +0x140 uint8_t field_0x140
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14C uint32_t field_0x14C
+// @field Unknown +0x150 uint32_t field_0x150
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x158 uint8_t field_0x158
+// @field Unknown +0x15C uint32_t field_0x15C
+// @field Unknown +0x160 uint32_t field_0x160
+// @field Unknown +0x164 uint32_t field_0x164
+void* __thiscall fn_0051F9E0(void* self, void* arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t* src = static_cast<uint8_t*>(arg1);
+
+    *reinterpret_cast<void**>(base + 0x00) = reinterpret_cast<void*>(0x0095269C);
+    ext_0067FA00(base + 0x0C);
+    ext_0067FA00(base + 0x68);
+    ext_0067FA00(base + 0xC4);
+
+    *reinterpret_cast<uint32_t*>(base + 0x124) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x128) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x12C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x134) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x138) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x13C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x144) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x148) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x14C) = 0;
+
+    *reinterpret_cast<uint32_t*>(base + 0x15C) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x160) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x164) = 0;
+
+    *reinterpret_cast<void**>(base + 0x154) = arg1;
+    *reinterpret_cast<uint32_t*>(base + 0x04) = *reinterpret_cast<uint32_t*>(src + 0x68);
+    *(base + 0x08) = *(src + 0x6C);
+    *(base + 0x09) = 0;
+    *reinterpret_cast<uint32_t*>(base + 0x150) = 0;
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(src + 0x120);
+    if (it > *reinterpret_cast<uint32_t**>(src + 0x124)) {
+        mem_00925134();
+    }
+
+    while (true) {
+        uint32_t* end = *reinterpret_cast<uint32_t**>(src + 0x124);
+        if (*reinterpret_cast<uint32_t**>(src + 0x120) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(src + 0x124)) {
+            mem_00925134();
+        }
+
+        void* elem = reinterpret_cast<void*>(*it);
+        uint32_t pair[2] = {0, 0};
+        uint32_t* key_ptr = ext_00685900(elem, pair, 0, 0);
+
+        auto elem_vtbl = *reinterpret_cast<uint32_t (__thiscall***)(void*)>(elem);
+        uint32_t val = elem_vtbl[0x24 / 4](elem);
+        ext_005021B0(base + 0x158, key_ptr, val, 1);
+
+        if (pair[1] != 0) {
+            void* ref_obj = reinterpret_cast<void*>(pair[1]);
+            auto ref_vtbl = *reinterpret_cast<void (__thiscall***)(void*, uint32_t*)>(ref_obj);
+            ref_vtbl[0x78 / 4](ref_obj, &pair[0]);
+        }
+
+        ++it;
+    }
+
+    ext_00521280(src + 0xDC, base + 0x140);
+    return self;
+}
+} // namespace lift_0051F9E0
