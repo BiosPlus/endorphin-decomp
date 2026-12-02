@@ -6203,3 +6203,40 @@ extern uint8_t __thiscall fn_00738B10(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00738B10
+
+// [0x00734EE0] sub_00734EE0 (192 bytes)
+namespace lift_00734EE0 {
+extern void* __thiscall ext_006D3DF0(void* self);
+extern void* __thiscall ext_006D61A0(void* self, uint32_t arg1);
+extern void __thiscall ext_0072CEF0(uint8_t* self, int32_t index, uint8_t value);
+extern uint8_t __thiscall ext_006D6250(void* self, uint32_t arg1, void* arg2, uint32_t arg3);
+extern bool __thiscall ext_006D5190(void* self, void* item);
+
+// @name Unknown::importFbxScene_00734EE0
+// @class Unknown
+// @summary Obtains a temporary FBX loader, loads a scene summary, clears specific channel flags, imports using arg1+0xB8, releases the loader, and returns the import result.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xAC uint32_t field_0xAC
+uint8_t __thiscall fn_00734EE0(void* self, void* arg1) {
+    uint8_t result = 0;
+    void* subobj = lift_field<void*>(self, 0x04);
+    void* loader = ext_006D3DF0(subobj);
+    uint32_t param = lift_field<uint32_t>(self, 0xAC);
+    void* handle = ext_006D61A0(loader, param);
+    if (handle != nullptr) {
+        static constexpr int32_t kClearIndices[] = {0, 1, 2, 5, 6, 0xA, 7, 9};
+        for (int32_t idx : kClearIndices) {
+            ext_0072CEF0(static_cast<uint8_t*>(handle), idx, 0);
+        }
+        uint32_t arg_b8 = lift_field<uint32_t>(arg1, 0xB8);
+        uint32_t self_ac = lift_field<uint32_t>(self, 0xAC);
+        result = ext_006D6250(loader, arg_b8, handle, self_ac);
+
+        void* vtbl = lift_field<void*>(handle, 0x00);
+        auto release_slot = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(lift_field<void*>(vtbl, 0x04));
+        release_slot(handle, 0);
+    }
+    ext_006D5190(lift_field<void*>(self, 0x04), loader);
+    return result;
+}
+} // namespace lift_00734EE0
