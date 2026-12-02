@@ -5048,3 +5048,238 @@ L_79EF:
 #undef CD
 }
 } // namespace lift_007E7000
+
+// [0x007EE320]
+namespace lift_007EE320 {
+// @name intersectBoxCylinderSAT
+// @summary Performs SAT collision detection between an oriented box and a finite cylinder, then computes contact points.
+
+extern void ext_007E4770(void* self);
+extern void ext_006A7250(void);
+extern void ext_007ED7B0(void* outContacts, const float* cylTransform, const float* boxExtents,
+                             float cylRadius, float cylHalfHeight, const float* axis1,
+                             const float* axis2, const float* cylZAxis, float param10);
+
+extern const uint32_t mem_0093C1A8;
+extern const uint32_t mem_0099ECA0;
+extern const float mem_0093F7B8;
+
+namespace {
+
+inline float f32_from_bits(uint32_t bits) {
+    float v;
+    std::memcpy(&v, &bits, sizeof(v));
+    return v;
+}
+
+inline void cross3(const float* a, const float* b, float* out) {
+    out[0] = a[1] * b[2] - a[2] * b[1];
+    out[1] = a[2] * b[0] - a[0] * b[2];
+    out[2] = a[0] * b[1] - a[1] * b[0];
+}
+
+} // namespace
+
+uint8_t fn_007EE320(float* outMaxSep, float* outNormal, float* outGap, uint32_t* outContactCount,
+                    float margin, const float* boxExtents, float cylRadius, float cylHalfHeight,
+                    const float* cylTransform, float param10) {
+    const float* cylZ = cylTransform + 8;   // +0x20
+    const float* cylPos = cylTransform + 12; // +0x30
+
+    float maxSep = f32_from_bits(mem_0093C1A8);
+    float eps = f32_from_bits(mem_0099ECA0);
+    float negOne = mem_0093F7B8;
+
+    float sign = 1.0f;
+    float gap = 0.0f;
+    uint8_t bestCode = 0x0f;
+    bool earlyOut = true;
+
+    float arrA[3][3] = {};
+    float arrB[3][3] = {};
+    float axisArr[3][3] = {};
+    float tmpVec[3] = {};
+    float vec3_30[3] = {};
+    float vec3_14[3] = {};
+
+    // Phase 1: Box face axes (0, 1, 2)
+    for (int i = 0; i < 3; ++i) {
+        int edx = (1 << i) & 3;
+        int eax = (1 << edx) & 3;
+
+        tmpVec[i] = 0.0f;
+        tmpVec[edx] = cylZ[eax];
+        tmpVec[eax] = -cylZ[edx];
+
+        arrA[i][0] = tmpVec[0];
+        arrA[i][1] = tmpVec[1];
+        arrA[i][2] = tmpVec[2];
+
+        float lenSq = arrA[i][0] * arrA[i][0] + arrA[i][1] * arrA[i][1] + arrA[i][2] * arrA[i][2];
+        if (lenSq <= eps) {
+            arrA[i][0] = 0.0f;
+            arrA[i][1] = 0.0f;
+            arrA[i][2] = 0.0f;
+            arrA[i][eax] = 1.0f;
+            arrB[i][0] = 0.0f;
+            arrB[i][1] = 0.0f;
+            arrB[i][2] = 0.0f;
+            arrB[i][edx] = 1.0f;
+        } else {
+            ext_007E4770(arrA[i]);
+            cross3(arrA[i], cylZ, arrB[i]);
+        }
+
+        float centerProj = cylPos[i];
+        float rCyl = std::fabs(cylZ[i]) * cylHalfHeight + std::fabs(arrB[i][i]) * cylRadius;
+        float sep = std::fabs(centerProj) - (rCyl + boxExtents[i]);
+        if (sep > maxSep) {
+            maxSep = sep;
+            sign = (centerProj > 0.0f) ? 1.0f : negOne;
+            bestCode = static_cast<uint8_t>(i | 0x0c);
+            gap = -boxExtents[i] - sep;
+            if (sep > margin) {
+                earlyOut = true;
+                vec3_14[0] = tmpVec[0];
+                vec3_14[1] = tmpVec[1];
+                vec3_14[2] = tmpVec[2];
+                goto finish;
+            }
+            earlyOut = false;
+        }
+    }
+
+    // Phase 2: Cylinder-box cross-product axes
+    for (int i = 0; i < 3; ++i) {
+        int eax = (1 << i) & 3;
+        int edx = (1 << eax) & 3;
+
+        tmpVec[i] = 0.0f;
+        tmpVec[eax] = -cylZ[edx];
+        tmpVec[edx] = cylZ[eax];
+
+        axisArr[i][0] = tmpVec[0];
+        axisArr[i][1] = tmpVec[1];
+        axisArr[i][2] = tmpVec[2];
+
+        float lenSq = axisArr[i][0] * axisArr[i][0] + axisArr[i][1] * axisArr[i][1] + axisArr[i][2] * axisArr[i][2];
+        float len = std::sqrt(lenSq);
+        if (len > 0.0f) {
+            float inv = 1.0f / len;
+            axisArr[i][0] *= inv;
+            axisArr[i][1] *= inv;
+            axisArr[i][2] *= inv;
+        }
+        if (len > eps) {
+            float centerProj = axisArr[i][0] * cylPos[0] + axisArr[i][1] * cylPos[1] + axisArr[i][2] * cylPos[2];
+            float rBox = std::fabs(axisArr[i][0]) * boxExtents[0]
+                       + std::fabs(axisArr[i][1]) * boxExtents[1]
+                       + std::fabs(axisArr[i][2]) * boxExtents[2]
+                       + cylRadius;
+            float sep = std::fabs(centerProj) - rBox;
+            if (sep > maxSep) {
+                maxSep = sep;
+                sign = (centerProj > 0.0f) ? 1.0f : negOne;
+                bestCode = static_cast<uint8_t>(i | 0x08);
+                gap = cylRadius - sep;
+                if (sep > margin) {
+                    earlyOut = true;
+                    vec3_14[0] = tmpVec[0];
+                    vec3_14[1] = tmpVec[1];
+                    vec3_14[2] = tmpVec[2];
+                    goto finish;
+                }
+                earlyOut = false;
+            }
+        }
+    }
+
+    // Phase 3: Radial axis perpendicular to cylinder Z
+    {
+        float v[3] = { -cylPos[0], -cylPos[1], -cylPos[2] };
+        float proj = v[0] * cylZ[0] + v[1] * cylZ[1] + v[2] * cylZ[2];
+        tmpVec[0] = v[0] - proj * cylZ[0];
+        tmpVec[1] = v[1] - proj * cylZ[1];
+        tmpVec[2] = v[2] - proj * cylZ[2];
+
+        float lenSq = tmpVec[0] * tmpVec[0] + tmpVec[1] * tmpVec[1] + tmpVec[2] * tmpVec[2];
+        float len = std::sqrt(lenSq);
+        if (len > 0.0f) {
+            float inv = 1.0f / len;
+            tmpVec[0] *= inv;
+            tmpVec[1] *= inv;
+            tmpVec[2] *= inv;
+        }
+        if (len > eps) {
+            float centerProj = tmpVec[0] * cylPos[0] + tmpVec[1] * cylPos[1] + tmpVec[2] * cylPos[2];
+            float rBox = std::fabs(tmpVec[0]) * boxExtents[0]
+                       + std::fabs(tmpVec[1]) * boxExtents[1]
+                       + std::fabs(tmpVec[2]) * boxExtents[2]
+                       + cylRadius;
+            float sep = std::fabs(centerProj) - rBox;
+            if (sep > maxSep) {
+                maxSep = sep;
+                sign = (centerProj > 0.0f) ? 1.0f : negOne;
+                bestCode = 0x03;
+                gap = cylRadius - sep;
+                earlyOut = (sep > margin);
+            }
+        }
+    }
+
+finish:
+    *outMaxSep = maxSep;
+    *outGap = gap;
+    uint32_t initialCount = *outContactCount;
+
+    if (!earlyOut) {
+        if ((bestCode & 0x0c) == 0x0c) {
+            int idx = bestCode & 0x03;
+            vec3_30[0] = arrA[idx][0];
+            vec3_30[1] = arrA[idx][1];
+            vec3_30[2] = arrA[idx][2];
+            vec3_14[0] = arrB[idx][0];
+            vec3_14[1] = arrB[idx][1];
+            vec3_14[2] = arrB[idx][2];
+            outNormal[0] = 0.0f;
+            outNormal[1] = 0.0f;
+            outNormal[2] = 0.0f;
+            outNormal[idx] = sign;
+        } else if ((bestCode & 0x03) == 0x03) {
+            if ((bestCode & 0x0c) == 0x08) {
+                vec3_30[0] = cylTransform[0];
+                vec3_30[1] = cylTransform[1];
+                vec3_30[2] = cylTransform[2];
+                vec3_14[0] = cylTransform[4];
+                vec3_14[1] = cylTransform[5];
+                vec3_14[2] = cylTransform[6];
+                outNormal[0] = cylZ[0] * sign;
+                outNormal[1] = cylZ[1] * sign;
+                outNormal[2] = cylZ[2] * sign;
+            } else {
+                vec3_14[0] = tmpVec[0];
+                vec3_14[1] = tmpVec[1];
+                vec3_14[2] = tmpVec[2];
+                cross3(cylZ, vec3_14, vec3_30);
+                outNormal[0] = vec3_14[0] * sign;
+                outNormal[1] = vec3_14[1] * sign;
+                outNormal[2] = vec3_14[2] * sign;
+            }
+        } else {
+            int idx = bestCode & 0x03;
+            vec3_14[0] = axisArr[idx][0];
+            vec3_14[1] = axisArr[idx][1];
+            vec3_14[2] = axisArr[idx][2];
+            cross3(cylZ, vec3_14, vec3_30);
+            outNormal[0] = vec3_14[0] * sign;
+            outNormal[1] = vec3_14[1] * sign;
+            outNormal[2] = vec3_14[2] * sign;
+        }
+
+        ext_007ED7B0(outContactCount, cylTransform, boxExtents, cylRadius, cylHalfHeight,
+                     vec3_14, vec3_30, cylZ, param10);
+    }
+
+    return static_cast<uint8_t>(*outContactCount != initialCount);
+}
+} // namespace lift_007EE320
