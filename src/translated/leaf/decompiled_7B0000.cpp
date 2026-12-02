@@ -13708,3 +13708,31 @@ extern void* __cdecl fn_007B3CF0(void* chunk) {
     }
 }
 } // namespace lift_007B3CF0
+
+// [0x007B8DD0]
+namespace lift_007B8DD0 {
+extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+extern uint32_t ext_007B3CF0(uint32_t node);
+extern uint32_t ext_007B7110(uint32_t node);
+extern uint32_t mem_009998FE;
+
+// @name findKeyAndReadChunkTag_007B8DD0
+// @summary Looks up key 0xB030 under root via ext_007B2D80; if found, reads a 16-bit chunk tag via ext_007B3CF0 (default 0xFFFF), then calls ext_007B7110 on the found node and returns the tag.
+uint16_t fn_007B8DD0(uint32_t root) {
+    uint16_t si = *reinterpret_cast<const uint16_t*>(&mem_009998FE);
+
+    // out-pointer aliases the stack argument slot, so the search result overwrites it
+    uint32_t found = root;
+    ext_007B2D80(root, 0xB030, &found);
+
+    if (found != 0) {
+        uint32_t ptr = ext_007B3CF0(found);
+        if (ptr != 0) {
+            si = *reinterpret_cast<const uint16_t*>(static_cast<uintptr_t>(ptr));
+        }
+        ext_007B7110(found);
+    }
+
+    return si;
+}
+} // namespace lift_007B8DD0
