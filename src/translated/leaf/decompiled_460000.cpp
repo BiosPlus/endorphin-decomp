@@ -10769,3 +10769,104 @@ void* __thiscall fn_0046B1F0(void* self) {
     }
 }
 } // namespace lift_0046B1F0
+
+// [0x00465B60] sub_00465B60 (377 bytes)
+namespace lift_00465B60 {
+// Known callee 0x006A6A1E: thunk_MFC80_ord_368 (IAT jump thunk forwarding to MFC80!ord_368.)
+extern void ext_006A6A1E(void* self);
+// Known callee 0x006A6C99: sub_006A6C99 (77B). Stdcall; constructs a 0x1C-element array at arg1.
+extern void ext_006A6C99(void* base, uint32_t count, uint32_t arg3, uintptr_t ctor, uintptr_t dtor);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; operator new, cdecl).
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x00668FC0: Unknown::ctor_00668FC0 (thiscall; arg1 selects file load vs singleton copy.)
+extern void* ext_00668FC0(void* self, uint8_t arg1);
+// Known callee 0x0046B1F0: AppContext::ctor_0046B1F0 (thiscall.)
+extern void* ext_0046B1F0(void* self);
+// Known callee 0x004684C0: setGlobalByte_00B58DFC (stdcall; stores byte into mem_00B58DFC.)
+extern void ext_004684C0(uint8_t value);
+// Known callee 0x00462D50: Unknown::initAllocAndArg (thiscall, one stack arg; returns this.)
+extern void* ext_00462D50(void* self, uint32_t arg);
+// Known callee 0x00465960: Unknown::assignConstStringFields_00465960 (thiscall.)
+extern void ext_00465960(void* self);
+
+// Import slots (MSVCP80 std::string ctor / default ctor / dtor) and rdata.
+extern uint32_t mem_00924FE4;  // IAT slot: basic_string(const char*) ctor
+extern uint32_t mem_00924FF4;  // IAT slot: basic_string dtor
+extern uint32_t mem_00924FE8;  // IAT slot: basic_string() default ctor
+extern const char mem_00928B5D[];  // C string literal
+extern void* mem_00AD6C80;  // global: last constructed instance
+
+// @name Unknown::ctor_00465B60
+// @class Unknown
+// @summary Constructor: sets vtable, builds a std::string at +0x68 and a 0x1C-element string array at +0x84, then allocates and installs three owned sub-objects (+0x54/+0x58/+0x5C) and records self in mem_00AD6C80.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x54 void* obj_0x54
+// @field Unknown +0x58 void* obj_0x58
+// @field Unknown +0x5C void* obj_0x5c
+// @field Unknown +0x60 uint32_t field_0x60
+// @field Unknown +0x64 uint32_t field_0x64
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0x84 uint8_t field_0x84
+// @field Unknown +0xD8 uint32_t field_0xd8
+void* fn_00465B60(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_006A6A1E(self);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00939BB4u;
+    lift_field<void*>(self, 0x54) = nullptr;
+    lift_field<void*>(self, 0x58) = nullptr;
+    lift_field<void*>(self, 0x5C) = nullptr;
+    lift_field<uint32_t>(self, 0x60) = 2;
+    lift_field<uint32_t>(self, 0x64) = 2;
+
+    // std::string(const char*) at +0x68 via IAT slot.
+    using StrCtorFn = void(__thiscall*)(void* self, const char* s);
+    auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    str_ctor(base + 0x68, mem_00928B5D);
+
+    // 0x1C-element std::string array at +0x84.
+    uintptr_t dtor_ptr = static_cast<uintptr_t>(mem_00924FF4);
+    uintptr_t ctor_ptr = static_cast<uintptr_t>(mem_00924FE8);
+    ext_006A6C99(base + 0x84, 0x1Cu, 3u, ctor_ptr, dtor_ptr);
+
+    lift_field<uint32_t>(self, 0xD8) = 0;
+
+    // Replace an owned sub-object, destroying the previous one via vtable slot.
+    auto replace_slot = [&](ptrdiff_t off, void* next, int vt_index) {
+        void* old = lift_field<void*>(self, off);
+        if (next != old && old != nullptr) {
+            auto* vt = *reinterpret_cast<uintptr_t**>(old);
+            reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vt[vt_index])(old, 1);
+        }
+        lift_field<void*>(self, off) = next;
+    };
+
+    mem_00AD6C80 = self;
+
+    // Sub-object at +0x54 (type 0x88 bytes).
+    void* alloc_54 = ext_006A5C62(0x88u);
+    void* obj_54 = alloc_54 ? ext_00668FC0(alloc_54, 0) : nullptr;
+    replace_slot(0x54, obj_54, 0);
+
+    // Sub-object at +0x58 (0x64 bytes).
+    void* alloc_58 = ext_006A5C62(0x64u);
+    void* obj_58 = alloc_58 ? ext_0046B1F0(alloc_58) : nullptr;
+    replace_slot(0x58, obj_58, 2);
+    ext_004684C0(1);
+
+    // Sub-object at +0x5C (0x10 bytes), initialised from the +0x58 object's field +0x20.
+    void* alloc_5c = ext_006A5C62(0x10u);
+    void* obj_5c = nullptr;
+    if (alloc_5c) {
+        void* sub_58 = lift_field<void*>(self, 0x58);
+        uint32_t arg = lift_field<uint32_t>(sub_58, 0x20);
+        obj_5c = ext_00462D50(alloc_5c, arg);
+    }
+    replace_slot(0x5C, obj_5c, 0);
+
+    ext_00465960(self);
+
+    return self;
+}
+} // namespace lift_00465B60
