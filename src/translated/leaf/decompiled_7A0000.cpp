@@ -7829,3 +7829,153 @@ void fn_007A1A60(void* root, void** outMeshPtr) {
     }
 }
 } // namespace lift_007A1A60
+
+// [0x007AAB70]
+namespace lift_007AAB70 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out);
+extern void ext_007AAA90(void** ctx_ptr);
+extern void* ext_007B3CF0(uint32_t chunk);
+extern char* ext_007B2480(const char* src);
+extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+
+extern uint8_t mem_00B61219;
+extern const char mem_00B5D2C0[];
+
+// @name parse3dsBackgroundSettings
+// @summary Parses 3DS EDIT3DS background settings (bitmap, solid color, vertical gradient, and active background mode) into a 0x3C-byte struct.
+void fn_007AAB70(uint32_t* root_ptr, void** out_ptr) {
+    if (root_ptr == nullptr || out_ptr == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t edit_node = 0;
+    ext_007B2D80(*root_ptr, 0x3D3D, &edit_node);
+    if (edit_node == 0) {
+        return;
+    }
+
+    ext_007AAA90(out_ptr);
+
+    uint32_t chunk = 0;
+    ext_007B2D80(edit_node, 0x1100, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        const char* bitmap_name = *reinterpret_cast<const char**>(
+            *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(chunk) + 0x0C));
+        char* dup = (bitmap_name != nullptr)
+            ? ext_007B2480(bitmap_name)
+            : ext_007B2480(mem_00B5D2C0);
+        *reinterpret_cast<char**>(static_cast<uint8_t*>(*out_ptr) + 0x00) = dup;
+    }
+
+    ext_007B2D80(edit_node, 0x1200, &chunk);
+    if (chunk != 0) {
+        uint32_t sub = 0;
+        ext_007B2D80(chunk, 0x10, &sub);
+        if (sub != 0) {
+            uint32_t* data = static_cast<uint32_t*>(ext_007B3CF0(sub));
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x04) = data[0];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x08) = data[1];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x0C) = data[2];
+        }
+
+        ext_007B2D80(chunk, 0x13, &sub);
+        if (sub != 0) {
+            uint32_t* data = static_cast<uint32_t*>(ext_007B3CF0(sub));
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x04) = data[0];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x08) = data[1];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x0C) = data[2];
+        }
+    }
+
+    ext_007B2D80(edit_node, 0x1300, &chunk);
+    if (chunk != 0) {
+        ext_007B3CF0(chunk);
+        uint32_t* grad_data = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(chunk) + 0x0C);
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x10) = grad_data[0];
+
+        uint32_t sub = 0;
+        ext_007B2D80(chunk, 0x10, &sub);
+        if (sub != 0) {
+            ext_007B3CF0(sub);
+            uint32_t* c1 = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub) + 0x0C);
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x14) = c1[0];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x18) = c1[1];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x1C) = c1[2];
+
+            uint32_t sub2 = 0;
+            ext_007B2DF0(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(sub) + 0x10), 0x10, &sub2);
+            if (sub2 != 0) {
+                ext_007B3CF0(sub2);
+                uint32_t* c2 = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub2) + 0x0C);
+                *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x20) = c2[0];
+                *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x24) = c2[1];
+                *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x28) = c2[2];
+
+                uint32_t sub3 = 0;
+                ext_007B2DF0(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(sub2) + 0x10), 0x10, &sub3);
+                if (sub3 != 0) {
+                    ext_007B3CF0(sub3);
+                    uint32_t* c3 = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub3) + 0x0C);
+                    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x2C) = c3[0];
+                    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x30) = c3[1];
+                    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x34) = c3[2];
+                }
+            }
+        }
+
+        ext_007B2D80(chunk, 0x13, &sub);
+        if (sub != 0) {
+            ext_007B3CF0(sub);
+            uint32_t* c1 = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub) + 0x0C);
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x14) = c1[0];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x18) = c1[1];
+            *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x1C) = c1[2];
+
+            uint32_t sub2 = 0;
+            ext_007B2DF0(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(sub) + 0x10), 0x13, &sub2);
+            if (sub2 != 0) {
+                ext_007B3CF0(sub2);
+                uint32_t* c2 = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub2) + 0x0C);
+                *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x20) = c2[0];
+                *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x24) = c2[1];
+                *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x28) = c2[2];
+
+                uint32_t sub3 = 0;
+                ext_007B2DF0(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(sub2) + 0x10), 0x13, &sub3);
+                if (sub3 != 0) {
+                    ext_007B3CF0(sub3);
+                    uint32_t* c3 = *reinterpret_cast<uint32_t**>(static_cast<uintptr_t>(sub3) + 0x0C);
+                    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x2C) = c3[0];
+                    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x30) = c3[1];
+                    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x34) = c3[2];
+                }
+            }
+        }
+    }
+
+    ext_007B2D80(edit_node, 0x1101, &chunk);
+    if (chunk != 0) {
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x38) = 3;
+        return;
+    }
+
+    ext_007B2D80(edit_node, 0x1201, &chunk);
+    if (chunk != 0) {
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x38) = 1;
+        return;
+    }
+
+    ext_007B2D80(edit_node, 0x1301, &chunk);
+    if (chunk != 0) {
+        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x38) = 2;
+        return;
+    }
+
+    *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(*out_ptr) + 0x38) = 0;
+}
+} // namespace lift_007AAB70
