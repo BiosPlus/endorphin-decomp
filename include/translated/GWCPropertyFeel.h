@@ -11,10 +11,14 @@
 namespace lifted_layout {
 struct GWCPropertyFeel_Fields {
     // +0x0   void* vtable (set to&    mem_00991348)  (evidence: 0x006B0C60) // CONFLICT: multiple definitions at +0x0
-    // +0x0   uint32_t                 vtable  (evidence: 0x006B0C40) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x006B0C40, 0x006B2230) // CONFLICT: multiple definitions at +0x0
     // +0x4   void* field_0x04 (child object; slot 1 invoked with arg 1)  (evidence: 0x006B0C60) // CONFLICT: multiple definitions at +0x4
     // +0x4   DWORD                    field_0x04  (evidence: 0x006B0C10) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 field_0x04  (evidence: 0x006B0C40) // CONFLICT: multiple definitions at +0x4
     // +0xC   uint32_t                 field_0x0c  (evidence: 0x006B0C40)
+    // +0x10  uint8_t                  field_0x10  (evidence: 0x006B2230)
+    // +0x11  uint8_t                  field_0x11  (evidence: 0x006B2230)
+    // +0x12  uint8_t                  field_0x12  (evidence: 0x006B2230)
+    // +0x13  uint8_t                  field_0x13  (evidence: 0x006B2230)
 };
 } // namespace lifted_layout

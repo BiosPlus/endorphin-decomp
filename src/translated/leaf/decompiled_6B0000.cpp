@@ -10741,3 +10741,30 @@ extern void __thiscall sub_006B6270(void* self, void* arg0) {
     ext_006B0DE0(static_cast<uint8_t*>(self) + 0xa8, arg0);
 }
 } // namespace lift_006B6270
+
+// [0x006B2230] sub_006B2230 (53 bytes)
+namespace lift_006B2230 {
+extern uint32_t __thiscall ext_006B0C40(void* self, uint32_t arg0);
+
+// @name GWCPropertyFeel::initColor
+// @class GWCPropertyFeel
+// @summary Calls base constructor ext_006B0C40, sets vtable to 0x009917D8, stores 4 byte fields at +0x10..+0x13, and returns self.
+// @field GWCPropertyFeel +0x00 uint32_t vtable
+// @field GWCPropertyFeel +0x10 uint8_t field_0x10
+// @field GWCPropertyFeel +0x11 uint8_t field_0x11
+// @field GWCPropertyFeel +0x12 uint8_t field_0x12
+// @field GWCPropertyFeel +0x13 uint8_t field_0x13
+void* __thiscall fn_006B2230(void* self_raw, uint32_t arg0, uint8_t arg1, uint8_t arg2, uint8_t arg3, uint8_t arg4) {
+    uint8_t* self = static_cast<uint8_t*>(self_raw);
+
+    ext_006B0C40(self, arg0);
+
+    *reinterpret_cast<uint32_t*>(self + 0x00) = 0x009917D8u;
+    *reinterpret_cast<uint8_t*>(self + 0x10) = arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x11) = arg3;
+    *reinterpret_cast<uint8_t*>(self + 0x12) = arg2;
+    *reinterpret_cast<uint8_t*>(self + 0x13) = arg4;
+
+    return self;
+}
+} // namespace lift_006B2230
