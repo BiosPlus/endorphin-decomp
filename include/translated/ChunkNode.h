@@ -13,9 +13,9 @@ struct ChunkNode_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x007B2F70)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x007B2F70)
     // +0xC   void*                    payload  (evidence: 0x007B2F70)
-    // +0x10  uint32_t                 nextSibling  (evidence: 0x007B8C10) // CONFLICT: multiple definitions at +0x10
+    // +0x10  uint32_t                 nextSibling  (evidence: 0x007B8C10, 0x007B9070) // CONFLICT: multiple definitions at +0x10
     // +0x10  void*                    next_sibling  (evidence: 0x007B2F70) // CONFLICT: multiple definitions at +0x10
-    // +0x14  uint32_t                 firstChild  (evidence: 0x007B8C10) // CONFLICT: multiple definitions at +0x14
+    // +0x14  uint32_t                 firstChild  (evidence: 0x007B8C10, 0x007B9070) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    first_child  (evidence: 0x007B2F70) // CONFLICT: multiple definitions at +0x14
     // +0x18  uint8_t                  flags_0x18  (evidence: 0x007B2F70)
     // +0x19  uint8_t                  flags_0x19  (evidence: 0x007B2F70)

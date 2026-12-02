@@ -14301,3 +14301,119 @@ void fn_007B8C10(void* rootPtr) {
     ext_007B8E30();
 }
 } // namespace lift_007B8C10
+
+// [0x007B9070]
+namespace lift_007B9070 {
+// @name resolve3dsKeyframeHierarchy
+// @summary Builds the 3DS keyframe node list from the 0xB000 chunk and resolves parent object indices via 0xB010/0x80F0 chunks.
+// @field ChunkNode +0x10 uint32_t nextSibling
+// @field ChunkNode +0x14 uint32_t firstChild
+// @field KeyframeHeader +0x08 int16_t parentIndex
+
+extern uint8_t mem_00999858;
+extern uint8_t mem_00999859;
+
+void ext_007B8BA0();
+void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
+void ext_007B92D0(uint32_t node, int32_t index);
+uint32_t ext_007B8B60(uint32_t tag);
+void ext_007B8C70(uint32_t root);
+uint32_t ext_007B3CF0(uint32_t node);
+uint32_t ext_007B91B0(uint32_t namePtr);
+void ext_007B7110(uint32_t ptr);
+
+static inline void* as_ptr(uint32_t addr) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
+}
+
+void sub_007B9070(uint32_t* arg0) {
+    uint32_t idx = 0;
+    ext_007B8BA0();
+
+    uint32_t kfdataNode = 0;
+    ext_007B2D80(*arg0, 0xB000u, &kfdataNode);
+    if (!kfdataNode) {
+        return;
+    }
+
+    uint32_t esi = lift_field<uint32_t>(as_ptr(kfdataNode), 0x14);
+    if (esi) {
+        do {
+            uint32_t tag = *reinterpret_cast<uint32_t*>(as_ptr(esi));
+            if (tag == 0xB001u) {
+                ext_007B92D0(esi, -1);
+            } else {
+                int16_t typeCode = static_cast<int16_t>(ext_007B8B60(tag));
+                int16_t expected = static_cast<int16_t>(static_cast<int8_t>(mem_00999858));
+                if (typeCode == expected) {
+                    ext_007B92D0(esi, static_cast<int32_t>(idx));
+                    ext_007B8C70(esi);
+                    ++idx;
+                }
+            }
+            esi = lift_field<uint32_t>(as_ptr(esi), 0x10);
+        } while (esi);
+    }
+
+    esi = lift_field<uint32_t>(as_ptr(kfdataNode), 0x14);
+    if (!esi) {
+        return;
+    }
+
+    do {
+        uint32_t tag = *reinterpret_cast<uint32_t*>(as_ptr(esi));
+        int16_t typeCode = static_cast<int16_t>(ext_007B8B60(tag));
+        int16_t skipCode = static_cast<int16_t>(static_cast<int8_t>(mem_00999859));
+        if (typeCode != skipCode) {
+            uint32_t objHdrNode = 0;
+            ext_007B2D80(esi, 0xB010u, &objHdrNode);
+            if (objHdrNode) {
+                uint32_t hdrData = ext_007B3CF0(objHdrNode);
+                if (hdrData) {
+                    uint32_t parentChunk = 0;
+                    ext_007B2D80(objHdrNode, 0x80F0u, &parentChunk);
+                    if (!parentChunk) {
+                        lift_field<int16_t>(as_ptr(hdrData), 0x08) = -1;
+                    } else {
+                        uint32_t parentData = ext_007B3CF0(parentChunk);
+                        if (parentData) {
+                            uint32_t namePtr = *reinterpret_cast<uint32_t*>(as_ptr(parentData));
+                            uint32_t entry = ext_007B91B0(namePtr);
+                            int16_t parentIdx = entry
+                                ? *reinterpret_cast<int16_t*>(as_ptr(entry))
+                                : -1;
+                            lift_field<int16_t>(as_ptr(hdrData), 0x08) = parentIdx;
+                            ext_007B7110(parentChunk);
+                        }
+                    }
+                }
+            }
+        }
+        esi = lift_field<uint32_t>(as_ptr(esi), 0x10);
+    } while (esi);
+}
+} // namespace lift_007B9070
+
+// [0x007B9620]
+namespace lift_007B9620 {
+// @name Chunk3DS::initChunksForMode
+// @class Chunk3DS
+// @summary Dispatches on the double-indirect tag of a 3DS chunk slot to initialize main, editor, and keyframe chunks for the given mode.
+
+
+extern int32_t ext_007AA3D0(const void* const* pp);
+extern void ext_007B9310(void* arg1, uint32_t mode);
+extern void ext_007B93E0(void* slot, uint32_t mode);
+extern void ext_007B94E0(void* slot, uint32_t mode);
+
+void fn_007B9620(void* slot, uint32_t mode) {
+    int32_t tag = ext_007AA3D0(static_cast<const void* const*>(slot));
+    if (tag == 1) {
+        ext_007B9310(slot, mode);
+    } else if (tag != 2) {
+        return;
+    }
+    ext_007B93E0(slot, mode);
+    ext_007B94E0(slot, mode);
+}
+} // namespace lift_007B9620
