@@ -7116,3 +7116,61 @@ extern uint8_t __thiscall fn_0077B350(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_0077B350
+
+// [0x0077CFB0]
+namespace lift_0077CFB0 {
+// @name Unknown::serializeEntries_0077CFB0
+// @class Unknown
+// @summary Iterates over entries from the argument, serializes each entry's name, vslot-6 string, and object body via sub_0077D0D0 to the writer at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void* __thiscall ext_006B99C0(void* self);
+extern int32_t __thiscall ext_006D55F0(void* self);
+extern void* __thiscall ext_006E8E20(void* self, int32_t index);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void __thiscall ext_007279A0(void* self, const char* str);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern uint8_t __thiscall ext_0077D0D0(void* self, void* arg1);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_007283B0(void* self);
+
+extern const char mem_00AAD40C[];
+
+extern bool __thiscall fn_0077CFB0(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    int32_t count = ext_006D55F0(ext_006B99C0(arg));
+    if (count <= 0) {
+        return true;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = ext_006E8E20(ext_006B99C0(arg), i);
+        void** vtbl = *reinterpret_cast<void***>(item);
+
+        ext_007275F0(getTarget(), mem_00AAD40C);
+        ext_007279A0(getTarget(), ext_006BADB0(item));
+
+        uint8_t tmpStr[32] = {};
+        using VSlot6Fn = void* (__thiscall*)(void*, void*);
+        void* strObj = reinterpret_cast<VSlot6Fn>(vtbl[6])(item, tmpStr);
+        ext_007279A0(getTarget(), ext_006E7460(strObj));
+        ext_006B9D70(tmpStr);
+
+        ext_00728410(getTarget());
+        ext_0077D0D0(self, item);
+        ext_007284D0(getTarget());
+        ext_007283B0(getTarget());
+    }
+
+    return true;
+}
+} // namespace lift_0077CFB0
