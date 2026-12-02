@@ -10927,3 +10927,17 @@ void* __cdecl fn_0080B570(void* dst, uint8_t value, uint32_t count) {
     return ext_00859740(dst, value, count);
 }
 } // namespace lift_0080B570
+
+// [0x0080FAE0] sub_0080FAE0 (16 bytes)
+namespace lift_0080FAE0 {
+extern uint32_t ext_00859730(void* hMem);
+
+// @name LocalFreeIfNotNull
+// @summary Frees hMem via ext_00859730 (LocalFreeWrapper) if non-null, returning 0 when null or the callee's result.
+uint32_t fn_0080FAE0(void* hMem) {
+    if (hMem != nullptr) {
+        return ext_00859730(hMem);
+    }
+    return 0;
+}
+} // namespace lift_0080FAE0
