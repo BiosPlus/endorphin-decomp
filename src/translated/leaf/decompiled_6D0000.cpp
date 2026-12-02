@@ -10734,3 +10734,68 @@ extern double* __thiscall fn_006DF100(void* self, double* out, uint32_t a2, uint
     return out;
 }
 } // namespace lift_006DF100
+
+// [0x006DECF0]
+namespace lift_006DECF0 {
+// @name insertSortedNode
+// @summary Inserts a value into a sorted linked list at +0x40 if flag 0x40 is set, then notifies via +0x44.
+// @field Node +0x40 void* next
+// @field Node +0x58 int32_t key
+
+
+    uint32_t __thiscall ext_006DEEB0(void* self);
+    void __thiscall ext_006DED80(void* self, int32_t value, int32_t flag);
+    void* __thiscall ext_006DECD0(void* self);
+    void __thiscall ext_006E5750(void* self, uint32_t flags);
+
+extern void __thiscall fn_006DECF0(void* self, int32_t value) {
+    if (ext_006DEEB0(self) == 0) {
+        return;
+    }
+
+    int32_t key = lift_field<int32_t>(self, 0x58);
+    if (key == value) {
+        return;
+    }
+
+    void* next = lift_field<void*>(self, 0x40);
+    if (next == nullptr) {
+        if (value == 0) {
+            return;
+        }
+        ext_006DED80(self, value, 1);
+    } else {
+        void* curr = self;
+        if (key < value) {
+            while (true) {
+                void* candidate = lift_field<void*>(curr, 0x40);
+                if (candidate == nullptr) {
+                    break;
+                }
+                if (lift_field<int32_t>(candidate, 0x58) >= value) {
+                    break;
+                }
+                curr = candidate;
+                if (lift_field<int32_t>(curr, 0x58) >= value) {
+                    break;
+                }
+            }
+        }
+
+        void* after = lift_field<void*>(curr, 0x40);
+        if (after == nullptr) {
+            ext_006DED80(curr, value, 1);
+        } else {
+            if (lift_field<int32_t>(after, 0x58) <= value) {
+                return;
+            }
+            ext_006DED80(self, value, 0);
+            void* inserted = lift_field<void*>(curr, 0x40);
+            lift_field<void*>(inserted, 0x40) = after;
+        }
+    }
+
+    void* obj = ext_006DECD0(self);
+    ext_006E5750(obj, 0x10);
+}
+} // namespace lift_006DECF0
