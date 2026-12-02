@@ -12365,3 +12365,89 @@ extern bool __thiscall fn_00570BB0(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00570BB0
+
+// [0x00571970]
+namespace lift_00571970 {
+// @name AcclaimImporter::readRootAndBonadata
+// @class AcclaimImporter
+// @summary Reads the :root and :bonedata sections from an Acclaim (ASF) stream, parsing root order and bone segments.
+// @field AcclaimImporter +0x84 uint32_t rootOrder
+// @field AcclaimImporter +0x414 void* field_0x414
+// @field AcclaimImporter +0x424 void* field_0x424
+// @field AcclaimImporter +0x46c uint8_t[28] currentToken
+
+    void (__thiscall* mem_00924FE4)(void* str, const char* s);
+    void (__thiscall* mem_00924FF4)(void* str);
+    void* (__cdecl* mem_009250EC)(void* stream, void* str);
+    void* (__thiscall* mem_009250DC)(void* ios);
+    bool (__cdecl* mem_00924FC0)(const void* lhs, const char* rhs);
+    bool (__cdecl* mem_00924FC8)(const void* lhs, const char* rhs);
+    void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
+    extern const char* mem_00A9F608;
+
+    bool (__thiscall* ext_00570700)(void* self, void* marker, void* stream);
+    void* (__cdecl* ext_00665010)(void* str);
+    bool (__thiscall* ext_00570380)(void* self, void* stream);
+    bool (__thiscall* ext_00570BB0)(void* self, void* stream);
+
+bool __thiscall fn_00571970(void* self, void* stream) {
+    uint8_t marker[28];
+    mem_00924FE4(marker, reinterpret_cast<const char*>(0x0095963C));
+    bool found = ext_00570700(self, marker, stream);
+    mem_00924FF4(marker);
+    if (!found) {
+        return false;
+    }
+
+    uint8_t* token = reinterpret_cast<uint8_t*>(self) + 0x46C;
+    mem_009250EC(stream, token);
+
+    void* obj414 = lift_field<void*>(self, 0x414);
+    void* sub414 = reinterpret_cast<uint8_t*>(obj414) + 4;
+    void** vtable414 = *reinterpret_cast<void***>(sub414);
+    reinterpret_cast<void (__thiscall*)(void*, void*)>(vtable414[0x5C / 4])(sub414, token);
+
+    void* strm = mem_009250EC(stream, token);
+    int32_t ios_offset = *reinterpret_cast<int32_t*>(*reinterpret_cast<uint8_t**>(strm) + 4);
+    if (mem_009250DC(reinterpret_cast<uint8_t*>(strm) + ios_offset) != nullptr) {
+        while (mem_00924FC8(token, reinterpret_cast<const char*>(0x009594A0))) {
+            if (mem_00924FC0(token, reinterpret_cast<const char*>(0x00959634))) {
+                mem_009250EC(stream, token);
+                void* lowered = ext_00665010(token);
+                mem_00924FDC(token, lowered);
+                if (mem_00924FC0(token, reinterpret_cast<const char*>(0x0095962C))) {
+                    lift_field<uint32_t>(self, 0x84) = 0;
+                } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x00959624))) {
+                    lift_field<uint32_t>(self, 0x84) = 1;
+                } else if (mem_00924FC0(token, reinterpret_cast<const char*>(0x00959618))) {
+                    lift_field<uint32_t>(self, 0x84) = 2;
+                }
+            }
+            if (!mem_00924FC0(token, reinterpret_cast<const char*>(0x0095960C)) &&
+                mem_00924FC0(token, reinterpret_cast<const char*>(0x0092F148))) {
+                ext_00570380(self, stream);
+            }
+
+            strm = mem_009250EC(stream, token);
+            ios_offset = *reinterpret_cast<int32_t*>(*reinterpret_cast<uint8_t**>(strm) + 4);
+            if (mem_009250DC(reinterpret_cast<uint8_t*>(strm) + ios_offset) == nullptr) {
+                break;
+            }
+        }
+    }
+
+    while (mem_00924FC8(token, mem_00A9F608)) {
+        void* obj424 = lift_field<void*>(self, 0x424);
+        if (obj424 != nullptr) {
+            void** vtable424 = *reinterpret_cast<void***>(obj424);
+            reinterpret_cast<void (__thiscall*)(void*)>(vtable424[0])(obj424);
+        }
+        if (!ext_00570BB0(self, stream)) {
+            return false;
+        }
+    }
+
+    ext_00570380(self, stream);
+    return true;
+}
+} // namespace lift_00571970

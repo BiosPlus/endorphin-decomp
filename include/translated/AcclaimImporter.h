@@ -10,8 +10,12 @@ namespace lifted_layout {
 struct AcclaimImporter_Fields {
     // +0x5C  uint8_t                  angleScaler  (evidence: 0x00570BB0)
     // +0x78  float                    scaleFactor  (evidence: 0x00570BB0)
-    // +0x414 void*                    skeletonOwner  (evidence: 0x00570BB0)
+    // +0x84  uint32_t                 rootOrder  (evidence: 0x00571970)
+    // +0x414 void*                    field_0x414  (evidence: 0x00571970) // CONFLICT: multiple definitions at +0x414
+    // +0x414 void*                    skeletonOwner  (evidence: 0x00570BB0) // CONFLICT: multiple definitions at +0x414
     // +0x420 uint32_t                 frameIndex  (evidence: 0x00570BB0)
-    // +0x46C MsvcString               currentToken  (evidence: 0x00570BB0)
+    // +0x424 void*                    field_0x424  (evidence: 0x00571970)
+    // +0x46C MsvcString               currentToken  (evidence: 0x00570BB0) // CONFLICT: multiple definitions at +0x46C
+    // +0x46C uint8_t[28]              currentToken  (evidence: 0x00571970) // CONFLICT: multiple definitions at +0x46C
 };
 } // namespace lifted_layout
