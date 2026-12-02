@@ -11582,3 +11582,49 @@ void __thiscall fn_00677FB0(void* self, const void* arg1, uint32_t arg2, uint8_t
     ext_00677460(self);
 }
 } // namespace lift_00677FB0
+
+// [0x006781F0] sub_006781F0 (138 bytes)
+namespace lift_006781F0 {
+// Known callee 0x006A4B20: sub_006A4B20 (unlifted; MD5 context init, called with the local context buffer)
+extern void ext_006A4B20(void* ctx);
+// Known callee 0x006A4B50: MD5::update (Appends len bytes to the MD5 context, buffering partial blocks at +0x18 and running transform on each full 64-byte block.)
+extern void ext_006A4B50(void* ctx, const void* data, int32_t len);
+// Known callee 0x006A4C20: MD5::final (Pads the MD5 context to 56 mod 64, appends the 64-bit bit count, and writes the 16-byte little-endian digest.)
+extern void ext_006A4C20(void* ctx, uint8_t* digest);
+
+// Import slot: MSVCP80 std::basic_string<char>::c_str() const (thiscall; this in ecx).
+extern uint32_t mem_00924FF0;
+// Import slot: MSVCR80 sprintf.
+extern uint32_t mem_00925218;
+// Import slot: MSVCP80 std::basic_string<char>::assign(const char*) (thiscall; this in ecx).
+extern uint32_t mem_00924FF8;
+
+// @name Unknown::md5HexAssign_006781F0
+// @class Unknown
+// @summary Takes the MD5 of the C string from self's string object (length taken from self+0x14), formats the 16-byte digest as 32 hex characters, and assigns that hex string back into self.
+// @field Unknown +0x14 int32_t field_0x14
+void fn_006781F0(void* self, uint32_t /*a2 unused: stdcall ret 8 but never read*/) {
+    alignas(4) uint8_t md5ctx[0x58];
+    uint8_t digest[16];
+    char hex[33];
+
+    ext_006A4B20(md5ctx);
+
+    using CStrFn = const char* (*)(void* thisObj);
+    auto cstr = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    const int32_t len = lift_field<int32_t>(self, 0x14);
+    ext_006A4B50(md5ctx, cstr(self), len);
+
+    ext_006A4C20(md5ctx, digest);
+
+    using SprintfFn = int (*)(char* buf, const char* fmt, ...);
+    auto sprintfFn = reinterpret_cast<SprintfFn>(static_cast<uintptr_t>(mem_00925218));
+    for (int i = 0; i < 16; ++i) {
+        sprintfFn(hex + 2 * i, "%02x", static_cast<int>(digest[i]));
+    }
+
+    using AssignFn = void* (*)(void* thisObj, const char* src);
+    auto assign = reinterpret_cast<AssignFn>(static_cast<uintptr_t>(mem_00924FF8));
+    assign(self, hex);
+}
+} // namespace lift_006781F0
