@@ -497,3 +497,33 @@ void __thiscall ManagedDisplayList_UtilityGraphics_Grid_vfunc_22(void* this_ptr,
     reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253F0)(displayList);
 }
 } // namespace lift_00533D80
+
+// [0x00533E30]
+namespace lift_00533E30 {
+extern void __thiscall ext_0054C160(void* this_ptr, uint32_t arg1);
+extern uint32_t mem_009253F8;
+extern uint32_t mem_009253F4;
+extern uint32_t mem_009253F0;
+
+// @name ManagedDisplayList<RenderableList>::vfunc_22
+// @class ManagedDisplayList<RenderableList>
+// @summary Renders the renderable list using a cached OpenGL display list, compiling it first if dirty.
+// @field ManagedDisplayList<RenderableList> +0x04 uint8_t isDirty
+// @field ManagedDisplayList<RenderableList> +0x2C uint32_t displayList
+void __thiscall ManagedDisplayList_RenderableList_vfunc_22(void* this_ptr, uint32_t arg1) {
+    uint32_t displayList = lift_field<uint32_t>(this_ptr, 0x2C);
+    if (displayList == 0) {
+        return;
+    }
+
+    if (lift_field<uint8_t>(this_ptr, 0x04) != 0) {
+        reinterpret_cast<void(__stdcall*)(uint32_t, uint32_t)>(mem_009253F8)(displayList, 0x1301);
+        ext_0054C160(this_ptr, arg1);
+        reinterpret_cast<void(__stdcall*)()>(mem_009253F4)();
+        lift_field<uint8_t>(this_ptr, 0x04) = 0;
+        return;
+    }
+
+    reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253F0)(displayList);
+}
+} // namespace lift_00533E30
