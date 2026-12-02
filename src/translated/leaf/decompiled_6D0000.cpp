@@ -9801,3 +9801,40 @@ void* fn_006D61A0(void* self, DWORD arg1) {
     return pending;
 }
 } // namespace lift_006D61A0
+
+// [0x006D3DF0]
+namespace lift_006D3DF0 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void* __thiscall ext_006BBCC0(void* self, void* arg0);
+
+// @name Unknown::virtGetAndAppend_006D3DF0
+// @class Unknown
+// @summary Calls virtual slot 27 on self; if it returns non-null, appends that pointer to the DynamicArray at +0x19C via InsertAt and returns it.
+// @field Unknown +0x00 void* vtbl
+// @field Unknown +0x19C DynamicArray field_0x19c
+void* __thiscall fn_006D3DF0(void* self) {
+    uint8_t* const base = static_cast<uint8_t*>(self);
+    void** const vtbl = *reinterpret_cast<void***>(base);
+    using VirtGetFn = void* (__thiscall*)(void* self);
+    void* const value = reinterpret_cast<VirtGetFn>(vtbl[27])(self);
+
+    if (value != nullptr) {
+        void* local = value;
+        const int32_t index = *reinterpret_cast<int32_t*>(base + 0x19C);
+        (void)ext_006D2170(base + 0x19C, index, &local);
+    }
+    return value;
+
+    // Second entry at 0x006D3E30 (same 160B range): allocate 0x138 bytes and construct.
+    // Its SEH frame setup/teardown (fs:[0]) is not expressible in portable C++ and is omitted.
+    if (false) {
+        void* obj = ext_006A5C62(0x138u);
+        if (obj != nullptr) {
+            (void)ext_006BBCC0(obj, self);
+            return obj;
+        }
+        return nullptr;
+    }
+}
+} // namespace lift_006D3DF0
