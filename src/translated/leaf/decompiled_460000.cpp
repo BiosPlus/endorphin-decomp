@@ -11041,7 +11041,7 @@ void fn_00469500(void* self) {
 
 // [0x00469530]
 namespace lift_00469530 {
-// @name sub_00469530
+// @name dispatchToChildAtIndex
 // @summary Bounds-checks an index into a pointer vector and invokes vtable slot 1 on the element.
 // @field Unknown +0x54 void** field_0x54
 // @field Unknown +0x58 uint8_t* field_0x58
