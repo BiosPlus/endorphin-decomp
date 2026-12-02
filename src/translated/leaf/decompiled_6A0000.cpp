@@ -7954,3 +7954,31 @@ void fn_006A43D0(uint8_t* state, const void* block) {
     lift_field<uint32_t>(state, 0x14) += d;
 }
 } // namespace lift_006A43D0
+
+// [0x006A3FA0] sub_006A3FA0 (79 bytes)
+namespace lift_006A3FA0 {
+// Known callee 0x00804C10: haspLoginWrapper_00804C10 (Logs HASP login attempt, validates handle prefix, delegates to haspLogin_00805DB0, and logs result.)
+extern uint32_t __stdcall ext_00804C10(uint32_t feature, const uint8_t* vendorCode, uint32_t* handleOut);
+extern uint32_t mem_00AA4B74;
+extern const uint8_t mem_009905A0[0x2E1];
+
+// @name haspLoginWithTemplate_006A3FA0
+// @summary Builds a 0x2E1-byte HASP login template from rdata, sets feature flags from the global and the stack flag, calls haspLoginWrapper, and returns a boolean-style result (ZF of the callee's return in AL, upper bits preserved).
+uint32_t fn_006A3FA0(uint32_t* handleOut, uint32_t flag) {
+    // ecx on entry is passed through as handleOut (mov edx, ecx).
+    uint32_t feature = mem_00AA4B74 | 0xFFFF0000u;
+    if ((flag & 0xFFu) != 0) {
+        feature |= 0x8000u;
+    }
+
+    // rep movsd 0xB8 dwords + movsb 1 byte == copy of 0x2E1 bytes.
+    uint8_t buf[0x2E1];
+    std::memcpy(buf, mem_009905A0, sizeof(buf));
+
+    uint32_t ret = ext_00804C10(feature, buf, handleOut);
+
+    // test eax,eax / sete al: only AL is replaced; upper 24 bits of eax are kept.
+    uint32_t result = (ret & 0xFFFFFF00u) | (ret == 0 ? 1u : 0u);
+    return result;
+}
+} // namespace lift_006A3FA0
