@@ -7959,3 +7959,129 @@ void* __thiscall fn_0059C7F0(void* self) {
     return self;
 }
 } // namespace lift_0059C7F0
+
+// [0x00597250]
+namespace lift_00597250 {
+// @name Unknown::notifyPendingAndDispatchRanges_00597250
+// @class Unknown
+// @summary Bumps field_0xf0, calls sub_0059F400 on each pointer in the pending vector at +0x238, dispatches sub_006750B0 on +0x274, runs ext_0051EAC0 over the 0x168-stride object range at +0x2AC..+0x2B0, then calls vtable slots 0x154 and 0x150 on each element of the vector at +0x26C with the result of ext_00596330, and tail-calls ext_00642680 on +0xF8.
+// @field Unknown +0xf0 uint32_t field_0xf0
+// @field Unknown +0xf8 void* subobject_f8
+// @field Unknown +0x23c uint32_t pending_begin
+// @field Unknown +0x240 uint32_t pending_end
+// @field Unknown +0x26c PointerVector* pointer_vector
+// @field PointerVector +0x34 uint32_t begin
+// @field PointerVector +0x38 uint32_t end
+// @field Unknown +0x274 void* field_0x274
+// @field Unknown +0x2ac uint32_t object_range_begin
+// @field Unknown +0x2b0 uint32_t object_range_end
+
+extern void __thiscall ext_0059F400(void* self);
+extern void __thiscall ext_006750B0(void* self);
+extern void __thiscall ext_0051EAC0(void* self);
+extern uint32_t __thiscall ext_00596330(void* self);
+extern void __fastcall ext_00642680(void* self);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00597250(void* self) {
+    lift_field<uint32_t>(self, 0xf0) += 1;
+
+    // Pending pointer vector at +0x238: begin +0x23c, end +0x240.
+    if (lift_field<uint32_t>(self, 0x23c) > lift_field<uint32_t>(self, 0x240)) {
+        mem_00925134();
+    }
+    uint32_t cur = lift_field<uint32_t>(self, 0x23c);
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(self, 0x240);
+        if (lift_field<uint32_t>(self, 0x23c) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            break;
+        }
+        if (cur >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(cur));
+        ext_0059F400(elem);
+        if (cur >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        cur += 4;
+    }
+
+    ext_006750B0(lift_field<void*>(self, 0x274));
+
+    // Object range at +0x2AC..+0x2B0, stride 0x168.
+    if (lift_field<uint32_t>(self, 0x2ac) > lift_field<uint32_t>(self, 0x2b0)) {
+        mem_00925134();
+    }
+    uint32_t range_end = lift_field<uint32_t>(self, 0x2b0);
+    uint32_t obj = lift_field<uint32_t>(self, 0x2ac);
+    while (obj != range_end) {
+        ext_0051EAC0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+        obj += 0x168;
+    }
+
+    uint32_t counter = ext_00596330(self);
+
+    // Vector at +0x26C: first pass calls vtable slot 0x154 on each element.
+    void* q = lift_field<void*>(self, 0x26c);
+    if (lift_field<uint32_t>(q, 0x34) > lift_field<uint32_t>(q, 0x38)) {
+        mem_00925134();
+    }
+    uint32_t it = lift_field<uint32_t>(q, 0x34);
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(q, 0x38);
+        if (lift_field<uint32_t>(q, 0x34) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(q, 0x38)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        void* vtbl = lift_field<void*>(elem, 0);
+        auto fn = *reinterpret_cast<void(__thiscall**)(void*, uint32_t)>(
+            static_cast<uint8_t*>(vtbl) + 0x154);
+        fn(elem, counter);
+        if (it >= lift_field<uint32_t>(q, 0x38)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+
+    // Second pass over the same range calls vtable slot 0x150.
+    if (lift_field<uint32_t>(q, 0x34) > lift_field<uint32_t>(q, 0x38)) {
+        mem_00925134();
+    }
+    it = lift_field<uint32_t>(q, 0x34);
+    for (;;) {
+        uint32_t end = lift_field<uint32_t>(q, 0x38);
+        if (lift_field<uint32_t>(q, 0x34) > end) {
+            mem_00925134();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= lift_field<uint32_t>(q, 0x38)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(it));
+        void* vtbl = lift_field<void*>(elem, 0);
+        auto fn = *reinterpret_cast<void(__thiscall**)(void*, uint32_t)>(
+            static_cast<uint8_t*>(vtbl) + 0x150);
+        fn(elem, counter);
+        if (it >= lift_field<uint32_t>(q, 0x38)) {
+            mem_00925134();
+        }
+        it += 4;
+    }
+
+    // Tail call: forward to the subobject at +0xF8.
+    ext_00642680(lift_field<void*>(self, 0xf8));
+}
+} // namespace lift_00597250

@@ -16,5 +16,7 @@ struct PointerVector_Fields {
     // +0x8   uint32_t                 field_0x08  (evidence: 0x0045F610) // CONFLICT: multiple definitions at +0x8
     // +0xC   void*                    cap  (evidence: 0x004EFF00) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t                 capacity  (evidence: 0x00531AE0) // CONFLICT: multiple definitions at +0xC
+    // +0x34  uint32_t                 begin  (evidence: 0x00597250)
+    // +0x38  uint32_t                 end  (evidence: 0x00597250)
 };
 } // namespace lifted_layout
