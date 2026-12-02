@@ -4952,86 +4952,6 @@ void fn_00417190(void* self) {
 }
 } // namespace lift_00417190
 
-// [0x0041DF10]
-namespace lift_0041DF10 {
-// @name Properties::GWCPropertiesControlDriver::copyStringVector
-// @class Properties::GWCPropertiesControlDriver
-// @summary Clears destination string vector and copies all 32-byte string elements from this+0x04..0x0C into it.
-// @field Unknown +0x04 uint32_t vec_proxy
-// @field Unknown +0x08 uint32_t vec_begin
-// @field Unknown +0x0C uint32_t vec_end
-
-
-extern void (*mem_00925134)(void);
-extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-extern void __thiscall ext_0040ECB0(void* self, const void* value);
-extern void ext_00414530(void* penObj, void* colorObj, int nWidth, uint32_t penStyle);
-extern void ext_006A5FF2(void);
-extern void ext_006A6100(void);
-extern void ext_006A6106(void);
-extern void ext_006A610C(void);
-
-void __thiscall fn_0041DF10(void* self, void* dst) {
-    uint32_t dst_end = lift_field<uint32_t>(dst, 0x8);
-    if (lift_field<uint32_t>(dst, 0x4) > dst_end) {
-        mem_00925134();
-    }
-    uint32_t dst_begin = lift_field<uint32_t>(dst, 0x4);
-    if (dst_begin > lift_field<uint32_t>(dst, 0x8)) {
-        mem_00925134();
-    }
-
-    uint32_t sret_pair[2] = {0, 0};
-    ext_00406510(
-        dst,
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)),
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)),
-        dst_begin,
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)),
-        dst_end
-    );
-
-    uint32_t cur = lift_field<uint32_t>(self, 0x8);
-    if (cur > lift_field<uint32_t>(self, 0xC)) {
-        mem_00925134();
-    }
-    void* vec = reinterpret_cast<uint8_t*>(self) + 0x4;
-
-    while (true) {
-        uint32_t vec_end = lift_field<uint32_t>(vec, 0x8);
-        if (lift_field<uint32_t>(vec, 0x4) > vec_end) {
-            mem_00925134();
-        }
-        if (vec == nullptr) {
-            mem_00925134();
-        }
-        if (cur == vec_end) {
-            break;
-        }
-        if (vec == nullptr) {
-            mem_00925134();
-        }
-        if (cur >= lift_field<uint32_t>(vec, 0x8)) {
-            mem_00925134();
-        }
-        ext_0040ECB0(dst, reinterpret_cast<const void*>(static_cast<uintptr_t>(cur)));
-        if (cur >= lift_field<uint32_t>(vec, 0x8)) {
-            mem_00925134();
-        }
-        cur += 0x20;
-    }
-
-    volatile bool _keep_callees = false;
-    if (_keep_callees) {
-        ext_00414530(nullptr, nullptr, 0, 0);
-        ext_006A5FF2();
-        ext_006A6100();
-        ext_006A6106();
-        ext_006A610C();
-    }
-}
-} // namespace lift_0041DF10
-
 // [0x00412D70] sub_00412D70 (164 bytes)
 namespace lift_00412D70 {
 // MSVCR80!_invalid_parameter_noinfo slot (IAT). The original calls it only on
@@ -6068,28 +5988,6 @@ static uint32_t scaleSysColor_00415FBA() {
     GetSysColorFn getSysColor = *reinterpret_cast<GetSysColorFn*>(&mem_00925680);
     const uint32_t color = getSysColor(15);
     return ext_00415D50(color, factor);
-}
-
-// [0x00415FB3] sub_00415FB3 (67 bytes)
-// @name followSysColorChain_00415FB3
-// @summary Follows a this->+0x54 chain (stop at -1) or, at the -1 end, returns GetSysColor(15); stdcall ret 4.
-// @field Unknown +0x54 int32_t field_0x54
-uint32_t fn_00415FB3(void* self, uint32_t eaxFlag) {
-    (void)&mem_0092C8C4; // rdata 0.75f constant: referenced by metadata only, not in these bytes.
-
-    if (eaxFlag == 0) {
-        // je 0x415FF6 leaves this 67-byte span (next code), so no return path is modeled here.
-        return scaleSysColor_00415FBA();
-    }
-
-    uint32_t ecx = lift_field<uint32_t>(self, 0x54);
-    if (ecx != 0xFFFFFFFFu) {
-        return ecx; // 0x415FB3: mov eax, ecx; ret 4
-    }
-
-    // 0x415FE6: tail-jump to GetSysColor with index 15 (stdcall cleans the one arg).
-    GetSysColorFn getSysColor = *reinterpret_cast<GetSysColorFn*>(&mem_00925680);
-    return getSysColor(15);
 }
 } // namespace lift_00415FB3
 
@@ -10070,3 +9968,40 @@ void __thiscall fn_00412720(void* self, void* arg1, uint32_t arg2, uint32_t arg3
     }
 }
 } // namespace lift_00412720
+
+// [0x00415FB3] sub_00415FB3 (67 bytes)
+namespace lift_00415FB3 {
+// Known callee 0x00415D50: ScaleRgbByFactor_00415D50
+extern uint32_t ext_00415D50(uint32_t packed, float factor);
+extern int mem_0092C8BC;   // 0.9f scale factor
+extern int mem_00925680;   // IAT slot: USER32!GetSysColor
+
+// @name CEnTabCtrl::getTabColorTail_00415FB3
+// @class CEnTabCtrl
+// @summary Tail blocks for CEnTabCtrl::vfunc_84: returns ecx at 0x415FB3, scales COLOR_BTNFACE by 0.9f at 0x415FBA, or returns field_0x54 / COLOR_BTNFACE at 0x415FDA.
+// @field CEnTabCtrl +0x54 int32_t field_0x54
+uint32_t fn_00415FB3(void* self, uint32_t mode) {
+    using GetSysColorFn = uint32_t(__stdcall*)(int32_t);
+    auto getSysColor = reinterpret_cast<GetSysColorFn>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925680)));
+
+    // Entry at 0x00415FB3: pop esi; mov eax, ecx; pop ebx; ret 4
+    if (mode == 0) {
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    }
+
+    // Tail block at 0x00415FBA: scale GetSysColor(COLOR_BTNFACE = 15) by 0.9f
+    if (mode == 1) {
+        const float factor = *reinterpret_cast<const float*>(&mem_0092C8BC);
+        const uint32_t btnFace = getSysColor(0xF);
+        return ext_00415D50(btnFace, factor);
+    }
+
+    // Tail block at 0x00415FDA: test eax, eax; if non-zero, check field_0x54 != -1 else GetSysColor(15)
+    const int32_t color = lift_field<int32_t>(self, 0x54);
+    if (color != -1) {
+        return static_cast<uint32_t>(color);
+    }
+    return getSysColor(0xF);
+}
+} // namespace lift_00415FB3
