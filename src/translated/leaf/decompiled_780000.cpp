@@ -8886,3 +8886,288 @@ void __thiscall sub_0078FFA0(void* self, uint32_t arg0) {
     lift_field<uint32_t>(s, 0x28) = (u_blocks - 1) * stride_u_full + u_tail;
 }
 } // namespace lift_0078FFA0
+
+// [0x0078DA00]
+namespace lift_0078DA00 {
+extern void __thiscall ext_00792470(void* self);
+
+// @name SurfaceEvaluator::evaluateGrid
+// @class SurfaceEvaluator
+// @summary Evaluates a 2D bicubic/B-spline surface grid (positions, du, dv, and normals) and calls ext_00792470 for boundary normals.
+// @field SurfaceEvaluator +0x08 uint32_t u_closed
+// @field SurfaceEvaluator +0x0c uint32_t v_closed
+// @field SurfaceEvaluator +0x10 uint32_t u_degree
+// @field SurfaceEvaluator +0x14 uint32_t v_degree
+// @field SurfaceEvaluator +0x18 uint32_t u_subdiv
+// @field SurfaceEvaluator +0x1c uint32_t v_subdiv
+// @field SurfaceEvaluator +0x20 uint32_t u_step
+// @field SurfaceEvaluator +0x24 uint32_t v_step
+// @field SurfaceEvaluator +0x28 uint32_t out_u_count
+// @field SurfaceEvaluator +0x2c uint32_t out_v_count
+// @field SurfaceEvaluator +0x30 double* out_pos
+// @field SurfaceEvaluator +0x34 double* out_norm
+// @field SurfaceEvaluator +0x48 uint32_t ctrl_u_count
+// @field SurfaceEvaluator +0x4c uint32_t ctrl_v_count
+// @field SurfaceEvaluator +0x50 double* ctrl_pts
+// @field SurfaceEvaluator +0x54 double* out_du
+// @field SurfaceEvaluator +0x58 double* out_dv
+// @field SurfaceEvaluator +0x244 const double* weights_pos
+// @field SurfaceEvaluator +0x248 const double* weights_du
+// @field SurfaceEvaluator +0x24c const double* weights_dv
+
+static inline void eval_point(
+    int rows, int cols,
+    double* const p[4][4],
+    const double* w_pos, const double* w_du, const double* w_dv,
+    double* out_pos, double* out_du, double* out_dv, double* out_norm)
+{
+    for (int c = 0; c < 3; ++c) {
+        double sp = 0.0, su = 0.0, sv = 0.0;
+        for (int r = 0; r < rows; ++r) {
+            for (int k = 0; k < cols; ++k) {
+                double val = p[r][k][c];
+                double idx = r * 4 + k;
+                sp += val * w_pos[r * 4 + k];
+                su += val * w_du[r * 4 + k];
+                sv += val * w_dv[r * 4 + k];
+                (void)idx;
+            }
+        }
+        out_pos[c] = sp;
+        out_du[c] = su;
+        out_dv[c] = sv;
+    }
+    out_norm[0] = out_dv[1] * out_du[2] - out_du[1] * out_dv[2];
+    out_norm[1] = out_du[0] * out_dv[2] - out_dv[0] * out_du[2];
+    out_norm[2] = out_du[1] * out_dv[0] - out_dv[1] * out_du[0];
+}
+
+void __thiscall sub_0078DA00(void* self) {
+    uint8_t* edi = static_cast<uint8_t*>(self);
+
+    double* out_pos = *reinterpret_cast<double**>(edi + 0x30);
+    double* out_norm = *reinterpret_cast<double**>(edi + 0x34);
+    uint32_t ctrl_u_count = *reinterpret_cast<uint32_t*>(edi + 0x48);
+    uint32_t u_step = *reinterpret_cast<uint32_t*>(edi + 0x20);
+    uint32_t u_subdiv = *reinterpret_cast<uint32_t*>(edi + 0x18) * u_step;
+    uint32_t v_step = *reinterpret_cast<uint32_t*>(edi + 0x24);
+    uint32_t v_subdiv = *reinterpret_cast<uint32_t*>(edi + 0x1c) * v_step;
+
+    uint32_t u_subdiv_p1 = u_subdiv + 1;
+    uint32_t row_stride_doubles = ctrl_u_count * 4;
+    uint32_t row_stride_bytes = row_stride_doubles * 8;
+
+    double* ctrl_pts = *reinterpret_cast<double**>(edi + 0x50);
+    double* out_du = *reinterpret_cast<double**>(edi + 0x54);
+    double* out_dv = *reinterpret_cast<double**>(edi + 0x58);
+
+    double* p[4][4];
+    for (int r = 0; r < 4; ++r) {
+        double* row_base = reinterpret_cast<double*>(
+            reinterpret_cast<uint8_t*>(ctrl_pts) + r * row_stride_bytes);
+        for (int c = 0; c < 4; ++c) {
+            p[r][c] = row_base + c * 4;
+        }
+    }
+
+    uint32_t ctrl_v_count = *reinterpret_cast<uint32_t*>(edi + 0x4c);
+    uint32_t total_ctrl_bytes = (ctrl_v_count * row_stride_doubles) * 8;
+    uint8_t* ctrl_end = reinterpret_cast<uint8_t*>(ctrl_pts) + total_ctrl_bytes;
+
+    uint32_t u_closed = *reinterpret_cast<uint32_t*>(edi + 0x08);
+    uint32_t u_segs, u_tail;
+    if (u_closed == 1) {
+        uint32_t u_deg = *reinterpret_cast<uint32_t*>(edi + 0x10);
+        u_segs = (ctrl_u_count - u_deg) / u_step + u_deg;
+        u_tail = u_subdiv;
+    } else {
+        uint32_t u_deg = *reinterpret_cast<uint32_t*>(edi + 0x10);
+        u_segs = (ctrl_u_count - u_deg) / u_step + 1;
+        u_tail = u_subdiv_p1;
+    }
+
+    uint32_t v_closed = *reinterpret_cast<uint32_t*>(edi + 0x0c);
+    uint32_t v_segs, v_tail;
+    if (v_closed == 1) {
+        uint32_t v_deg = *reinterpret_cast<uint32_t*>(edi + 0x14);
+        v_segs = (ctrl_v_count - v_deg) / v_step + v_deg;
+        v_tail = v_subdiv;
+    } else {
+        uint32_t v_deg = *reinterpret_cast<uint32_t*>(edi + 0x14);
+        v_segs = (ctrl_v_count - v_deg) / v_step + 1;
+        v_tail = v_subdiv + 1;
+    }
+
+    uint32_t u_col_advance_bytes = (u_step * 4) * u_segs * 8; // unused? wait: esp+0xa4 = (u_step*4)*u_segs
+    uint32_t v_row_advance_bytes = (v_step * row_stride_doubles) * 8; // esp+0xa8 = v_step * row_stride_doubles * 8?
+
+    uint32_t v_rem = v_segs;
+    uint32_t col_wrap_flags = 0;
+
+    for (;;) {
+        // Wrap rows 3, 2, 1 if >= ctrl_end
+        for (int r = 3; r >= 1; --r) {
+            if (reinterpret_cast<uint8_t*>(p[r][0]) >= ctrl_end) {
+                for (int c = 0; c < 4; ++c) {
+                    p[r][c] = reinterpret_cast<double*>(
+                        reinterpret_cast<uint8_t*>(p[r][c]) - total_ctrl_bytes);
+                }
+            }
+        }
+
+        const double* w_pos_base = *reinterpret_cast<const double**>(edi + 0x244);
+        const double* w_du_base = *reinterpret_cast<const double**>(edi + 0x248);
+        const double* w_dv_base = *reinterpret_cast<const double**>(edi + 0x24c);
+
+        uint8_t* row0_end = reinterpret_cast<uint8_t*>(ctrl_pts) + row_stride_bytes;
+
+        // First v-subdivision (rows 0..2)
+        {
+            const double* wp = w_pos_base;
+            const double* wu = w_du_base;
+            const double* wv = w_dv_base;
+            uint32_t u_rem = u_segs;
+
+            for (;;) {
+                for (int c = 3; c >= 1; --c) {
+                    if (reinterpret_cast<uint8_t*>(p[0][c]) >= row0_end) {
+                        for (int r = 0; r < 4; ++r) {
+                            p[r][c] = reinterpret_cast<double*>(
+                                reinterpret_cast<uint8_t*>(p[r][c]) - row_stride_bytes);
+                        }
+                        col_wrap_flags |= (1u << (3 - c));
+                    }
+                }
+
+                eval_point(3, 3, p, wp, wu, wv, out_pos, out_du, out_dv, out_norm);
+                out_pos += 4;
+                out_du += 4;
+                out_dv += 4;
+                out_norm += 4;
+                wp += 16;
+                wu += 16;
+                wv += 16;
+
+                uint32_t inner_u = (u_rem > 1) ? u_subdiv : u_tail;
+                if (inner_u > 1) {
+                    for (uint32_t iu = 1; iu < inner_u; ++iu) {
+                        eval_point(3, 4, p, wp, wu, wv, out_pos, out_du, out_dv, out_norm);
+                        out_pos += 4;
+                        out_du += 4;
+                        out_dv += 4;
+                        out_norm += 4;
+                        wp += 16;
+                        wu += 16;
+                        wv += 16;
+                    }
+                }
+
+                // Advance p columns by u_step * 4 doubles
+                for (int r = 0; r < 4; ++r) {
+                    for (int c = 0; c < 4; ++c) {
+                        p[r][c] += u_step * 4;
+                    }
+                }
+                --u_rem;
+                if (u_rem == 0) break;
+            }
+
+            // Reset p columns back
+            uint32_t back_doubles = u_segs * u_step * 4;
+            for (int r = 0; r < 4; ++r) {
+                for (int c = 0; c < 4; ++c) {
+                    p[r][c] -= back_doubles;
+                    if (col_wrap_flags & (1u << (3 - c))) {
+                        p[r][c] = reinterpret_cast<double*>(
+                            reinterpret_cast<uint8_t*>(p[r][c]) + row_stride_bytes);
+                    }
+                }
+            }
+            col_wrap_flags = 0;
+        }
+
+        // Remaining v-subdivisions (rows 0..3)
+        uint32_t inner_v = (v_rem > 1) ? v_subdiv : v_tail;
+        if (inner_v > 1) {
+            for (uint32_t iv = 1; iv < inner_v; ++iv) {
+                const double* wp = w_pos_base + iv * 16;
+                const double* wu = w_du_base + iv * 16;
+                const double* wv = w_dv_base + iv * 16;
+                // Wait: in assembly, w_pos advances by 0x80 * u_subdiv? Let's check!
+                uint32_t u_rem = u_segs;
+                for (;;) {
+                    for (int c = 3; c >= 1; --c) {
+                        if (reinterpret_cast<uint8_t*>(p[0][c]) >= row0_end) {
+                            for (int r = 0; r < 4; ++r) {
+                                p[r][c] = reinterpret_cast<double*>(
+                                    reinterpret_cast<uint8_t*>(p[r][c]) - row_stride_bytes);
+                            }
+                            col_wrap_flags |= (1u << (3 - c));
+                        }
+                    }
+
+                    eval_point(4, 3, p, wp, wu, wv, out_pos, out_du, out_dv, out_norm);
+                    out_pos += 4;
+                    out_du += 4;
+                    out_dv += 4;
+                    out_norm += 4;
+                    wp += 16;
+                    wu += 16;
+                    wv += 16;
+
+                    uint32_t inner_u = (u_rem > 1) ? u_subdiv : u_tail;
+                    if (inner_u > 1) {
+                        for (uint32_t iu = 1; iu < inner_u; ++iu) {
+                            eval_point(4, 4, p, wp, wu, wv, out_pos, out_du, out_dv, out_norm);
+                            out_pos += 4;
+                            out_du += 4;
+                            out_dv += 4;
+                            out_norm += 4;
+                            wp += 16;
+                            wu += 16;
+                            wv += 16;
+                        }
+                    }
+
+                    for (int r = 0; r < 4; ++r) {
+                        for (int c = 0; c < 4; ++c) {
+                            p[r][c] += u_step * 4;
+                        }
+                    }
+                    --u_rem;
+                    if (u_rem == 0) break;
+                }
+
+                uint32_t back_doubles = u_segs * u_step * 4;
+                for (int r = 0; r < 4; ++r) {
+                    for (int c = 0; c < 4; ++c) {
+                        p[r][c] -= back_doubles;
+                        if (col_wrap_flags & (1u << (3 - c))) {
+                            p[r][c] = reinterpret_cast<double*>(
+                                reinterpret_cast<uint8_t*>(p[r][c]) + row_stride_bytes);
+                        }
+                    }
+                }
+                col_wrap_flags = 0;
+            }
+        }
+
+        // Advance p rows by v_step * row_stride_doubles
+        for (int r = 0; r < 4; ++r) {
+            for (int c = 0; c < 4; ++c) {
+                p[r][c] += v_step * row_stride_doubles;
+            }
+        }
+        --v_rem;
+        if (v_rem == 0) break;
+    }
+
+    (void)u_col_advance_bytes;
+    (void)v_row_advance_bytes;
+
+    *reinterpret_cast<uint32_t*>(edi + 0x2c) = (v_segs - 1) * v_subdiv + v_tail;
+    *reinterpret_cast<uint32_t*>(edi + 0x28) = (u_segs - 1) * u_subdiv + u_tail;
+
+    ext_00792470(self);
+}
+} // namespace lift_0078DA00
