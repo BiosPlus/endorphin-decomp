@@ -9085,3 +9085,38 @@ void fn_00563460(void* self, uint32_t arg1) {
     ext_00565F00(self, effector);
 }
 } // namespace lift_00563460
+
+// [0x00565F00] sub_00565F00 (141 bytes)
+namespace lift_00565F00 {
+void __thiscall ext_00565B00(void* self, void* model);
+void* __thiscall ext_00563520(void* self, void* outStr, void* model);
+void* __thiscall ext_005A0F70(void* self, const void* key);
+void __thiscall ext_005655C0(void* self, void* model, void* obj);
+void __thiscall ext_00563460(void* self, void* model);
+void __thiscall ext_00565F90(void* self, void* model);
+extern uint32_t mem_00924FF4;
+
+// @name Unknown::processModelHierarchy
+// @class Unknown
+// @summary Processes a model by setting up FCurves, looking up a named object from its delimiter-trimmed name, applying transform keyframes, dispatching IK joints, and recursing on children.
+// @field Unknown +0x414 void* field_0x414
+void __thiscall fn_00565F00(void* self, void* model) {
+    if (!model) {
+        return;
+    }
+
+    ext_00565B00(self, model);
+
+    alignas(8) uint8_t nameStr[0x1C];
+    ext_00563520(self, nameStr, model);
+
+    void* namedObj = ext_005A0F70(lift_field<void*>(self, 0x414), nameStr);
+    ext_005655C0(self, model, namedObj);
+    ext_00563460(self, model);
+    ext_00565F90(self, model);
+
+    using DtorFn = void(__thiscall*)(void* s);
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    strDtor(nameStr);
+}
+} // namespace lift_00565F00
