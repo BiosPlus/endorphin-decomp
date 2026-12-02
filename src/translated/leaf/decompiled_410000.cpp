@@ -9519,3 +9519,87 @@ void* fn_0041C9F0(void* self, uint32_t arg) {
     return self;
 }
 } // namespace lift_0041C9F0
+
+// [0x0041DBC0]
+namespace lift_0041DBC0 {
+// Thiscall callee 0x006A5C62 (thunk_MFC80_ord_762): cdecl, one size argument; returns allocated pointer.
+extern void* ext_006A5C62(uint32_t size);
+// Thiscall callee 0x0041C9F0 (Unknown::ctor_0041C9F0): this = new object, one stack arg (owner).
+extern void* ext_0041C9F0(void* self, void* owner);
+// Thiscall callee 0x00448280 (Unknown::ctorSetVtable93333C): this = new object, one stack arg (owner).
+extern void* ext_00448280(void* self, void* owner);
+// Thiscall callee 0x006A7BF0 (sub_006A7BF0): this in ecx, no stack args; returns pointer.
+extern void* ext_006A7BF0(void* self);
+// Thiscall callee 0x006A63B8 (thunk_MFC80_ord_1968): this only.
+extern void ext_006A63B8(void* self);
+// Thiscall callee 0x006A617E (thunk_MFC80_ord_1728): this + three stack args.
+extern void ext_006A617E(void* self, uint32_t a, uint32_t b, uint32_t c);
+// Thiscall callee 0x0041D7B0 (applyColorSettingsAndRepaint): this only.
+extern void ext_0041D7B0(void* self);
+
+extern int mem_0092DF48;  // .rdata "Properties"
+extern int mem_0092DF38;  // .rdata "PropertiesCtrl"
+extern int mem_0093A0BC;  // .rdata u32 0x00939F88
+extern int mem_0093A0B0;  // .rdata u32 0x00000055
+
+// @name Unknown::recreateSubobjects_0041DBC0
+// @class Unknown
+// @summary Replaces the object at +0x0C with a fresh 0x1A4-byte constructed object, creates a child control via vtable slot 0x60, replaces the object at +0x08 with a fresh 0x10-byte constructed object, then applies color settings and repaints.
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x10 uint32_t field_0x10
+void fn_0041DBC0(void* self, uint32_t arg1, uint32_t arg2) {
+    using DeleteFn = void (*)(void*, int);
+    using CreateFn = void (*)(void*, uint32_t, const void*, const void*,
+                              uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+
+    // Stage 1: allocate and construct the new object for slot +0x0C.
+    void* alloc1 = ext_006A5C62(0x1A4);
+    void* obj1 = nullptr;
+    if (alloc1 != nullptr) {
+        obj1 = ext_0041C9F0(alloc1, self);
+    }
+
+    // Delete the previous +0x0C object if it is being replaced.
+    void*& slot0c = lift_field<void*>(self, 0x0C);
+    void* old0c = slot0c;
+    if (obj1 != old0c && old0c != nullptr) {
+        void** vtbl = *static_cast<void***>(old0c);
+        reinterpret_cast<DeleteFn>(vtbl[1])(old0c, 1);
+    }
+    slot0c = obj1;
+
+    // Virtual slot 0x60 on the new object: create the child control.
+    void** newVtbl = *static_cast<void***>(obj1);
+    reinterpret_cast<CreateFn>(newVtbl[0x60 / 4])(
+        obj1, 0x200, &mem_0092DF38, &mem_0092DF48,
+        0x50000000u, arg2, arg1, 0x494, 0);
+
+    // Stage 2: allocate and construct the new object for slot +0x08.
+    lift_field<uint32_t>(self, 0x10) = 0;
+    void* alloc2 = ext_006A5C62(0x10);
+    void* obj2 = nullptr;
+    if (alloc2 != nullptr) {
+        obj2 = ext_00448280(alloc2, lift_field<void*>(self, 0x0C));
+    }
+
+    void*& slot08 = lift_field<void*>(self, 0x08);
+    void* old08 = slot08;
+    if (obj2 != old08 && old08 != nullptr) {
+        void** vtbl = *static_cast<void***>(old08);
+        reinterpret_cast<DeleteFn>(vtbl[1])(old08, 1);
+    }
+    slot08 = obj2;
+
+    // Stage 3: post-process the +0x0C object and apply settings.
+    void* obj3 = ext_006A7BF0(lift_field<void*>(self, 0x0C));
+    if (obj3 != nullptr) {
+        ext_006A63B8(obj3);
+        ext_006A617E(obj3,
+                     static_cast<uint32_t>(mem_0093A0B0),
+                     static_cast<uint32_t>(mem_0093A0BC),
+                     0);
+    }
+    ext_0041D7B0(self);
+}
+} // namespace lift_0041DBC0
