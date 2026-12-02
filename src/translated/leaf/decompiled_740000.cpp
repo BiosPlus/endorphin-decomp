@@ -7978,3 +7978,220 @@ extern uint8_t __thiscall fn_00748440(void* self) {
     return 1;
 }
 } // namespace lift_00748440
+
+// [0x00744A20]
+namespace lift_00744A20 {
+// @name Unknown::buildScene_00744A20
+// @class Unknown
+// @summary Configures color/background settings, builds materials, syncs scene/animation channels, and registers the time range on the target.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0xad uint8_t field_0xad
+// @field Unknown +0xb3 uint8_t field_0xb3
+// @field Unknown +0xb5 uint8_t field_0xb5
+// @field Unknown +0xbc uint32_t field_0xbc
+// @field Unknown +0xc8 uint32_t field_0xc8
+// @field Unknown +0xcc uint32_t field_0xcc
+// @field Unknown +0xd0 float field_0xd0
+// @field Unknown +0xd4 float field_0xd4
+// @field Unknown +0xd8 float field_0xd8
+// @field Unknown +0x148 void* field_0x148
+
+
+extern void* __thiscall ext_0077FB40(void* self);
+extern void* __thiscall ext_006BC7D0(void* self);
+extern void __thiscall ext_006E8580(void* this_ptr, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_007AAB70(uint32_t root_ptr, void** out_ptr);
+extern void* __thiscall ext_006BC7E0(void* self);
+extern void* __thiscall ext_006E8000(void* self);
+extern void __thiscall ext_0071CE40(void* self, const double* vec3);
+extern void* __thiscall ext_006E7FE0(void* self);
+extern void* __thiscall ext_006E7FF0(void* self);
+extern void* __thiscall ext_006E8020(void* self);
+extern void* __thiscall ext_006E7FC0(void* self);
+extern void* __thiscall ext_006E8010(void* self);
+extern void* __thiscall ext_006E7FD0(void* self);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern uint8_t __thiscall ext_00744F40(void* self);
+extern uint8_t __thiscall ext_007476B0(void* self);
+extern void* __thiscall ext_006D3560(void* self, void* arg1);
+extern void* __thiscall ext_006BC370(void* self);
+extern uint8_t __thiscall ext_006C27E0(void* self, void* other);
+extern void __thiscall ext_006D2370(void* self);
+extern void __thiscall ext_00787430(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern void __thiscall ext_006C32F0(void* self, void* arg);
+extern void __thiscall ext_006D80A0(void* self);
+extern uint8_t __thiscall ext_00747F00(void* self, void* arg);
+extern uint8_t __thiscall ext_00747FD0(void* self, void* arg);
+extern uint8_t __thiscall ext_00748070(void* self, void* arg);
+extern uint8_t __thiscall ext_00748290(void* self, void* arg);
+extern uint8_t __thiscall ext_00748440(void* self);
+extern uint8_t __thiscall ext_00748590(void* self);
+extern uint8_t __thiscall ext_007486D0(void* self);
+extern uint8_t __thiscall ext_00748890(void* self);
+extern void* __thiscall ext_006F9B30(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_006DA370(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5);
+extern uint8_t __thiscall ext_006BCE00(void* self, void* arg0);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern uint8_t __thiscall ext_006BC800(void* self, const char* s);
+extern void __thiscall ext_006B9D70(void* self);
+
+uint8_t __thiscall fn_00744A20(void* self, void* arg0) {
+    int32_t start_lo = 1;
+    int32_t start_hi = static_cast<int32_t>(0x80000000u);
+    int32_t end_lo = -1;
+    int32_t end_hi = 0x7fffffff;
+
+    double color_quad[4];
+    ext_0077FB40(color_quad);
+
+    if (lift_field<uint8_t>(self, 0xb3) != 0) {
+        color_quad[0] = static_cast<double>(lift_field<float>(self, 0xd0));
+        color_quad[1] = static_cast<double>(lift_field<float>(self, 0xd4));
+        color_quad[2] = static_cast<double>(lift_field<float>(self, 0xd8));
+    } else {
+        color_quad[0] = 0.0;
+        color_quad[1] = 0.0;
+        color_quad[2] = 0.0;
+    }
+
+    auto* color_u32 = reinterpret_cast<uint32_t*>(color_quad);
+    ext_006E8580(ext_006BC7D0(arg0),
+                 color_u32[0], color_u32[1], color_u32[2], color_u32[3],
+                 color_u32[4], color_u32[5], color_u32[6], color_u32[7]);
+
+    double bg_vec[4];
+    ext_0077FB40(bg_vec);
+
+    void* bg_ptr = ext_006A5C62(0x3c);
+    ext_007AAB70(lift_field<uint32_t>(self, 0xbc), &bg_ptr);
+
+    bg_vec[0] = static_cast<double>(lift_field<float>(bg_ptr, 0x4));
+    bg_vec[1] = static_cast<double>(lift_field<float>(bg_ptr, 0x8));
+    bg_vec[2] = static_cast<double>(lift_field<float>(bg_ptr, 0xc));
+
+    ext_0071CE40(ext_006E8000(ext_006BC7E0(arg0)), bg_vec);
+    ext_0071CE40(ext_006E7FE0(ext_006BC7E0(arg0)), bg_vec);
+    ext_0071CE40(ext_006E7FF0(ext_006BC7E0(arg0)), bg_vec);
+    ext_0071CE40(ext_006E8020(ext_006BC7E0(arg0)), bg_vec);
+    ext_0071CE40(ext_006E7FC0(ext_006BC7E0(arg0)), bg_vec);
+    ext_0071CE40(ext_006E8010(ext_006BC7E0(arg0)), bg_vec);
+    ext_0071CE40(ext_006E7FD0(ext_006BC7E0(arg0)), bg_vec);
+
+    ext_006A5C5C(bg_ptr);
+
+    uint8_t status = 1;
+    if (lift_field<uint8_t>(self, 0xad) != 0) {
+        status = ext_00744F40(self);
+        if (status != 1) {
+            ext_006D80A0(bg_vec);
+            ext_006D80A0(color_quad);
+            return status;
+        }
+    }
+
+    auto vtable = *reinterpret_cast<void***>(self);
+    auto slot_0x20 = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable[0x20 / 4]);
+    status = slot_0x20(self);
+    if (status != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return status;
+    }
+
+    status = ext_007476B0(self);
+    if (status != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return status;
+    }
+
+    if (lift_field<uint8_t>(self, 0xb5) != 0) {
+        void* item = ext_006D3560(lift_field<void*>(self, 0x4), reinterpret_cast<void*>(0x00AAE5EC));
+        lift_field<void*>(self, 0x148) = item;
+        ext_006C27E0(ext_006BC370(arg0), item);
+
+        uint8_t local_70[0x20];
+        ext_006D2370(local_70);
+        uint32_t c8 = lift_field<uint32_t>(self, 0xc8);
+        uint32_t cc = lift_field<uint32_t>(self, 0xcc);
+        ext_00787430(local_70, c8, cc, c8, cc, c8, cc, 0, 0x3ff00000u);
+        ext_006C32F0(lift_field<void*>(self, 0x148), local_70);
+        ext_006D80A0(local_70);
+    }
+
+    status = ext_00747F00(self, arg0);
+    if (status != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return status;
+    }
+
+    ext_00747FD0(self, arg0);
+    ext_00748070(self, arg0);
+    ext_00748290(self, arg0);
+
+    status = ext_00748440(self);
+    if (status != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return status;
+    }
+
+    status = ext_00748590(self);
+    if (status != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return status;
+    }
+
+    status = ext_007486D0(self);
+    if (status != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return status;
+    }
+
+    uint8_t res = ext_00748890(self);
+    if (res != 1) {
+        ext_006D80A0(bg_vec);
+        ext_006D80A0(color_quad);
+        return res;
+    }
+
+    void* sub = ext_006BC370(arg0);
+    auto sub_vtable = *reinterpret_cast<void***>(sub);
+    auto slot_0x30 = reinterpret_cast<void(__thiscall*)(void*, int32_t*, int32_t*)>(sub_vtable[0x30 / 4]);
+    slot_0x30(sub, &end_lo, &start_lo);
+
+    uint8_t obj_90[0x108];
+    ext_006F9B30(obj_90);
+    ext_006B9EC0(obj_90 + 0x4, reinterpret_cast<const char*>(0x00AAE5DC));
+
+    if ((start_lo == 1 && start_hi == static_cast<int32_t>(0x80000000u)) ||
+        (end_lo == -1 && end_hi == 0x7fffffff)) {
+        ext_006DA370(&end_lo, 0, 0, 0, 0, 0, 6);
+        ext_006DA370(&start_lo, 0, 0, 0, 0x96, 0, 6);
+    }
+
+    *reinterpret_cast<int32_t*>(obj_90 + 0xe8) = end_lo;
+    *reinterpret_cast<int32_t*>(obj_90 + 0xec) = end_hi;
+    *reinterpret_cast<int32_t*>(obj_90 + 0xf0) = start_lo;
+    *reinterpret_cast<int32_t*>(obj_90 + 0xf4) = start_hi;
+    *reinterpret_cast<int32_t*>(obj_90 + 0xf8) = end_lo;
+    *reinterpret_cast<int32_t*>(obj_90 + 0xfc) = end_hi;
+    *reinterpret_cast<int32_t*>(obj_90 + 0x100) = start_lo;
+    *reinterpret_cast<int32_t*>(obj_90 + 0x104) = start_hi;
+
+    ext_006BCE00(arg0, obj_90);
+    ext_006BC800(arg0, reinterpret_cast<const char*>(ext_006E7460(obj_90)));
+
+    ext_006B9D70(obj_90 + 0x98);
+    ext_006B9D70(obj_90 + 0x4c);
+    ext_006B9D70(obj_90);
+    ext_006D80A0(bg_vec);
+    ext_006D80A0(color_quad);
+    return 1;
+}
+} // namespace lift_00744A20
