@@ -10085,3 +10085,51 @@ void __thiscall fn_00490DC0(void* self, int n)
     *pmax = *ext_00492A50(r2);
 }
 } // namespace lift_00490DC0
+
+// [0x00491030] sub_00491030 (174 bytes)
+namespace lift_00491030 {
+// Known callee 0x00490DC0: RangeTracker::sampleAndUpdateRange (Samples a value via a vtable getter, tracks min/max, appends it, and rebuilds min/max from the history vector.)
+extern void __thiscall ext_00490DC0(void* self, int n);
+// Known callee 0x0048FC70: fn_0048FC70 (Updates range and bounds on the target object at +0x60 and notifies listener at +0x14)
+extern void __thiscall ext_0048FC70(void* self, uint8_t flag);
+// MSVCR80!_invalid_parameter_noinfo IAT slot (debug range-check failure path)
+extern void (*mem_00925134)();
+
+// @name Unknown::sweepRangeTrackers_00491030
+// @class Unknown
+// @summary Reads a per-target value (+0x34 of the target at +0x60, or 0), runs sampleAndUpdateRange on each RangeTracker in the vector at +0x1C..+0x20 (stride 0x7C), bumps the counter at +0x44 and updates the accumulator at +0x40, then notifies the target and the listener at +0x14.
+// @field Unknown +0x14 void* listener
+// @field Unknown +0x1C uint8_t* tracker_begin
+// @field Unknown +0x20 uint8_t* tracker_end
+// @field Unknown +0x40 uint32_t accumulator
+// @field Unknown +0x44 uint32_t counter
+// @field Unknown +0x60 void* target
+void fn_00491030(void* self) {
+    uint8_t* s = (uint8_t*)self;
+
+    uint8_t* target = lift_field<uint8_t*>(s, 0x60);
+    uint32_t t = target ? lift_field<uint32_t>(target, 0x34) : 0u;
+
+    uint8_t* e = lift_field<uint8_t*>(s, 0x1C);
+    if (e > lift_field<uint8_t*>(s, 0x20)) (*mem_00925134)();
+    while (e != lift_field<uint8_t*>(s, 0x20)) {
+        ext_00490DC0(e, (int)t);
+        e += 0x7C;
+    }
+
+    lift_field<uint32_t>(s, 0x44) += 1;
+    uint32_t cnt = lift_field<uint32_t>(s, 0x44);
+    if (t != 0 && cnt >= t * 2u) {
+        lift_field<uint32_t>(s, 0x40) += t;
+        lift_field<uint32_t>(s, 0x44) = t;
+    }
+
+    ext_0048FC70(s, 1);
+
+    void* listener = lift_field<void*>(s, 0x14);
+    if (listener) {
+        void** vt = *(void***)listener;
+        ((void(__thiscall*)(void*, uint8_t))vt[1])(listener, 0);
+    }
+}
+} // namespace lift_00491030
