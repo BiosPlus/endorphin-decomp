@@ -9910,3 +9910,231 @@ void fn_007A2620(void* chunk, void** out_obj) {
     ext_007B2CD0(&chunk);
 }
 } // namespace lift_007A2620
+
+// [0x007A7530]
+namespace lift_007A7530 {
+// @name parse3dsMeshObject
+// @summary Parses a 3DS mesh object chunk (0x4100) and its subchunks into a 0x14c-byte mesh structure.
+// @field Mesh3ds +0x00 char[11] name
+// @field Mesh3ds +0x0b uint8_t flag_4010
+// @field Mesh3ds +0x0c uint8_t flag_4011
+// @field Mesh3ds +0x0d uint8_t flag_4013
+// @field Mesh3ds +0x0e uint8_t flag_4012
+// @field Mesh3ds +0x0f uint8_t flag_4014
+// @field Mesh3ds +0x10 uint8_t flag_4017
+// @field Mesh3ds +0x11 uint8_t flag_4016
+// @field Mesh3ds +0x12 uint16_t num_vertices
+// @field Mesh3ds +0x14 void* vertices
+// @field Mesh3ds +0x18 uint16_t num_vertex_flags
+// @field Mesh3ds +0x1a uint16_t pad_1a
+// @field Mesh3ds +0x1c void* vertex_flags
+// @field Mesh3ds +0x20 uint16_t num_texcoords
+// @field Mesh3ds +0x24 void* texcoords
+// @field Mesh3ds +0x28 uint8_t has_tex_info
+// @field Mesh3ds +0x2c uint16_t field_0x2c
+// @field Mesh3ds +0x30 uint32_t[6] field_0x30
+// @field Mesh3ds +0x48 uint32_t[12] field_0x48
+// @field Mesh3ds +0x78 uint32_t[3] field_0x78
+// @field Mesh3ds +0x84 uint32_t[12] local_matrix
+// @field Mesh3ds +0xb4 uint16_t num_faces
+// @field Mesh3ds +0xb8 void* faces
+// @field Mesh3ds +0xbc void* smooth_groups
+// @field Mesh3ds +0xc0 uint8_t has_unk_4190
+// @field Mesh3ds +0xc1 char[6][17] unk_4190_strings
+// @field Mesh3ds +0x127 uint8_t field_0x127
+// @field Mesh3ds +0x128 uint16_t num_materials
+// @field Mesh3ds +0x12c void* materials
+// @field Mesh3ds +0x130 uint8_t flag_4015
+// @field Mesh3ds +0x134 uint32_t field_0x134
+// @field Mesh3ds +0x138 char[16] field_0x138
+// @field Mesh3ds +0x148 void* field_0x148
+
+
+void ext_007AA510(uint32_t idx);
+void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+void ext_007AD1C0(void** out_obj, uint16_t arg1, uint16_t arg2, uint32_t flags);
+void ext_007B2F70(void* src, void** dst_slot);
+void* ext_007B3CF0(void* chunk);
+void ext_007B2D80(void* root, uint32_t key, void** out);
+uint32_t ext_007A74E0(void* root);
+void ext_007B2CD0(void** chunkPtr);
+
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00997E70;
+extern uint8_t mem_00997E71;
+extern void* (*mem_0092522C)(size_t, size_t);
+
+void fn_007A7530(void* src_chunk, void** out_obj) {
+    if (!src_chunk || !out_obj) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t found_4100 = 0;
+    ext_007B2DF0(lift_field<uint32_t>(src_chunk, 0x14), 0x4100, &found_4100);
+    if (found_4100 == 0) {
+        ext_007AA510(8);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007AD1C0(out_obj, 0, 0, 0);
+    void* local_chunk = nullptr;
+    ext_007B2F70(src_chunk, &local_chunk);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    uint32_t chunk_4100 = 0;
+    ext_007B2DF0(lift_field<uint32_t>(local_chunk, 0x14), 0x4100, &chunk_4100);
+    void* name_data = ext_007B3CF0(local_chunk);
+    std::strcpy(static_cast<char*>(*out_obj), *static_cast<char**>(name_data));
+
+    void* cur = reinterpret_cast<void*>(lift_field<uint32_t>(reinterpret_cast<void*>(chunk_4100), 0x14));
+    while (cur != nullptr) {
+        uint32_t tag = lift_field<uint32_t>(cur, 0x00);
+        switch (tag) {
+            case 0x4110: {
+                void* d = ext_007B3CF0(cur);
+                lift_field<uint16_t>(*out_obj, 0x12) = lift_field<uint16_t>(d, 0x00);
+                lift_field<uint32_t>(*out_obj, 0x14) = lift_field<uint32_t>(d, 0x04);
+                lift_field<uint32_t>(d, 0x04) = 0;
+                break;
+            }
+            case 0x4111: {
+                void* d = ext_007B3CF0(cur);
+                lift_field<uint16_t>(*out_obj, 0x18) = lift_field<uint16_t>(d, 0x00);
+                lift_field<uint32_t>(*out_obj, 0x1c) = lift_field<uint32_t>(d, 0x04);
+                lift_field<uint32_t>(d, 0x04) = 0;
+                break;
+            }
+            case 0x4120: {
+                void* d = ext_007B3CF0(cur);
+                lift_field<uint16_t>(*out_obj, 0xb4) = lift_field<uint16_t>(d, 0x00);
+                lift_field<uint32_t>(*out_obj, 0xb8) = lift_field<uint32_t>(d, 0x04);
+                lift_field<uint32_t>(d, 0x04) = 0;
+
+                if (lift_field<uint32_t>(cur, 0x14) != 0) {
+                    void* mat_node = nullptr;
+                    ext_007B2D80(cur, 0x4130, &mat_node);
+                    if (mat_node != nullptr) {
+                        uint32_t count = ext_007A74E0(mat_node);
+                        lift_field<uint16_t>(*out_obj, 0x128) = static_cast<uint16_t>(count);
+                        uint32_t n = count & 0xffff;
+                        void* mats = mem_0092522C(n, 0x18);
+                        lift_field<void*>(*out_obj, 0x12c) = mats;
+                        for (uint32_t i = 0; i < n; ++i) {
+                            void* mdata = ext_007B3CF0(mat_node);
+                            uint8_t* entry = static_cast<uint8_t*>(lift_field<void*>(*out_obj, 0x12c)) + i * 0x18;
+                            std::strcpy(reinterpret_cast<char*>(entry), *static_cast<char**>(mdata));
+                            lift_field<uint16_t>(entry, 0x12) = lift_field<uint16_t>(mdata, 0x04);
+                            lift_field<uint32_t>(entry, 0x14) = lift_field<uint32_t>(mdata, 0x08);
+                            lift_field<uint32_t>(mdata, 0x08) = 0;
+
+                            uint32_t next_mat = 0;
+                            ext_007B2DF0(lift_field<uint32_t>(mat_node, 0x10), 0x4130, &next_mat);
+                            mat_node = reinterpret_cast<void*>(next_mat);
+                        }
+                    }
+
+                    uint32_t smooth_node = 0;
+                    ext_007B2DF0(lift_field<uint32_t>(cur, 0x14), 0x4150, &smooth_node);
+                    if (smooth_node != 0) {
+                        void* sdata = ext_007B3CF0(reinterpret_cast<void*>(smooth_node));
+                        lift_field<uint32_t>(*out_obj, 0xbc) = lift_field<uint32_t>(sdata, 0x04);
+                        lift_field<uint32_t>(sdata, 0x04) = 0;
+                    }
+
+                    uint32_t unk_node = 0;
+                    ext_007B2DF0(lift_field<uint32_t>(cur, 0x14), 0x4190, &unk_node);
+                    if (unk_node != 0) {
+                        ext_007B3CF0(reinterpret_cast<void*>(unk_node));
+                        char** arr = lift_field<char**>(reinterpret_cast<void*>(unk_node), 0x0c);
+                        for (uint32_t j = 0; j < 6; ++j) {
+                            std::strcpy(static_cast<char*>(*out_obj) + 0xc1 + j * 0x11, arr[j]);
+                        }
+                        lift_field<uint8_t>(*out_obj, 0xc0) = mem_00997E70;
+                    }
+                }
+                break;
+            }
+            case 0x4140: {
+                ext_007B3CF0(cur);
+                void* d = lift_field<void*>(cur, 0x0c);
+                lift_field<uint16_t>(*out_obj, 0x20) = lift_field<uint16_t>(d, 0x00);
+                lift_field<uint32_t>(*out_obj, 0x24) = lift_field<uint32_t>(d, 0x04);
+                lift_field<uint32_t>(d, 0x04) = 0;
+                break;
+            }
+            case 0x4160: {
+                ext_007B3CF0(cur);
+                std::memcpy(static_cast<uint8_t*>(*out_obj) + 0x84, lift_field<void*>(cur, 0x0c), 0x30);
+                break;
+            }
+            case 0x4170: {
+                lift_field<uint8_t>(*out_obj, 0x28) = mem_00997E70;
+                ext_007B3CF0(cur);
+                uint8_t* d = lift_field<uint8_t*>(cur, 0x0c);
+                lift_field<uint16_t>(*out_obj, 0x2c) = lift_field<uint16_t>(d, 0x00);
+                for (uint32_t off = 0x04; off <= 0x18; off += 4) {
+                    lift_field<uint32_t>(*out_obj, 0x2c + off) = lift_field<uint32_t>(d, off);
+                }
+                std::memcpy(static_cast<uint8_t*>(*out_obj) + 0x48, d + 0x1c, 0x30);
+                lift_field<uint32_t>(*out_obj, 0x78) = lift_field<uint32_t>(d, 0x4c);
+                lift_field<uint32_t>(*out_obj, 0x7c) = lift_field<uint32_t>(d, 0x50);
+                lift_field<uint32_t>(*out_obj, 0x80) = lift_field<uint32_t>(d, 0x54);
+                break;
+            }
+            case 0x4180: {
+                ext_007B3CF0(cur);
+                char** d = lift_field<char**>(cur, 0x0c);
+                std::strcpy(static_cast<char*>(*out_obj) + 0x138, *d);
+                break;
+            }
+            case 0x4181: {
+                void* d = ext_007B3CF0(cur);
+                lift_field<uint32_t>(*out_obj, 0x134) = lift_field<uint32_t>(d, 0x00);
+                lift_field<uint32_t>(*out_obj, 0x148) = lift_field<uint32_t>(d, 0x04);
+                lift_field<uint32_t>(d, 0x04) = 0;
+                break;
+            }
+            case 0x4182: {
+                ext_007B3CF0(cur);
+                uint8_t* d = lift_field<uint8_t*>(cur, 0x0c);
+                lift_field<uint8_t>(*out_obj, 0x127) = *d;
+                break;
+            }
+            default:
+                break;
+        }
+        cur = reinterpret_cast<void*>(lift_field<uint32_t>(cur, 0x10));
+    }
+
+    struct FlagMapping {
+        uint32_t tag;
+        uint32_t offset;
+    };
+    static constexpr FlagMapping kFlags[] = {
+        {0x4010, 0x0b},
+        {0x4011, 0x0c},
+        {0x4012, 0x0e},
+        {0x4013, 0x0d},
+        {0x4014, 0x0f},
+        {0x4016, 0x11},
+        {0x4017, 0x10},
+        {0x4015, 0x130},
+    };
+    uint32_t child_list = lift_field<uint32_t>(local_chunk, 0x14);
+    for (const auto& m : kFlags) {
+        uint32_t hit = 0;
+        ext_007B2DF0(child_list, m.tag, &hit);
+        lift_field<uint8_t>(*out_obj, m.offset) = (hit != 0) ? mem_00997E70 : mem_00997E71;
+    }
+
+    ext_007B2CD0(&local_chunk);
+}
+} // namespace lift_007A7530
