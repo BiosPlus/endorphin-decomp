@@ -12674,3 +12674,19 @@ void fn_006DAE00(void* self, double seconds) {
     lift_field<int64_t>(self, 0x00) = ticks;
 }
 } // namespace lift_006DAE00
+
+// [0x006D4140]
+namespace lift_006D4140 {
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall fn_006D7AE0(void* self, void* arg);
+
+// @name allocateAndConstruct_006D7AE0
+// @summary Allocates 0x1d0 bytes via operator new and constructs an object with sub_006D7AE0, returning nullptr on failure.
+void* __thiscall fn_006D4140(void* self) {
+    void* obj = ext_006A5C62(0x1d0);
+    if (!obj) {
+        return nullptr;
+    }
+    return fn_006D7AE0(obj, self);
+}
+} // namespace lift_006D4140
