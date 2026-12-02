@@ -27,6 +27,7 @@ void* __thiscall fn_0074F820(void* self, void* obj, uint32_t index) {
 } // namespace lift_0074F820
 #include <cstdio>
 #include <bit>
+#include <cmath>
 
 // [0x0074F650] sub_0074F650 (48 bytes)
 namespace lift_0074F650 {
@@ -4799,3 +4800,367 @@ L_end:
     return true;
 }
 } // namespace lift_00740470
+
+// [0x00744F40]
+namespace lift_00744F40 {
+// @name Unknown::buildMaterialsAndTextures
+// @class Unknown
+// @summary Builds material and texture objects from material definitions, configuring colors, opacity, and UV transforms.
+// @field Unknown +0x04 void* sceneManager
+// @field Unknown +0x60 uint8_t[0x4C] errorString
+// @field Unknown +0xAC uint8_t loadTexturesFlag
+// @field Unknown +0x14C int32_t materialCount
+// @field Unknown +0x160 void** materialDefs
+// @field Unknown +0x168 void* textureMap
+// @field Unknown +0x304 uint8_t[0x10] texturePairsArray
+// @field Unknown +0x314 void** texturePairs
+
+
+extern void* __thiscall ext_0077FB40(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_00782D00(void* self, uint32_t arg);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern void* __thiscall ext_006D37E0(void* self, void* arg);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006B9DA0(void* self, int32_t value);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006D3900(void* self, int32_t arg);
+extern bool __thiscall ext_00702360(void* self, int32_t s);
+extern void* __thiscall ext_006BA1C0(void* self, void* arg);
+extern void __thiscall ext_00782D90(void* self, void* key, void* value);
+extern void __thiscall ext_0070C010(void* self, double a, double b, double c, double d);
+extern void __thiscall ext_0070C0E0(void* self, double a, double b, double c, double d);
+extern void __thiscall ext_0070C1B0(void* self, double a, double b, double c, double d);
+extern void __thiscall ext_0070C380(void* self, double val);
+extern void __thiscall ext_0070C280(void* self, double a, double b, double c, double d);
+extern void __thiscall ext_0070C350(void* self, double val);
+extern void __thiscall ext_00702AF0(void* self, double val);
+extern void __thiscall ext_00702620(void* self, uint32_t arg);
+extern void __thiscall ext_007027A0(void* self, uint32_t arg);
+extern void __thiscall ext_00702B60(void* self, double x, double y);
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_00714570(void* self);
+extern void __thiscall ext_00787430(void* self, double x, double y, double z, double w);
+extern double* __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void __thiscall ext_00702CE0(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d, double e);
+extern void __thiscall ext_006D80A0(void* self);
+extern void __thiscall ext_00702DE0(void* self, double x, double y);
+extern void __thiscall ext_00702750(void* self, uint32_t a, uint32_t b);
+
+extern double mem_00996B88;
+extern double mem_0092A270;
+extern float mem_00993860;
+extern float mem_00993838;
+extern double mem_00993828;
+extern double mem_00993808;
+
+extern char mem_00AAE620[];
+extern char mem_00AAE61C[];
+extern char mem_00AAE5FC[];
+extern char mem_00AAE5F8[];
+
+static void applyUvTransformAndSubmit(void* tex, float uScale, float vScale, float uOffset, float vOffset, float rotDeg, uint32_t clampFlag) {
+    ext_007027A0(tex, 0);
+    if (rotDeg == mem_00993838) {
+        double y = -static_cast<double>(vScale) * (((mem_0092A270 / static_cast<double>(vScale)) - mem_0092A270) * mem_00993828 - static_cast<double>(vOffset));
+        double x = -static_cast<double>(uScale) * (((mem_0092A270 / static_cast<double>(uScale)) - mem_0092A270) * mem_00993828 + static_cast<double>(uOffset));
+        ext_00702B60(tex, x, y);
+    } else {
+        uint8_t uvVec[32];
+        uint8_t rotVec[32];
+        uint8_t mat[128];
+        ext_006D2370(uvVec);
+        ext_006D2370(rotVec);
+        ext_00714570(mat);
+
+        double vy = -static_cast<double>(vScale) * (mem_00993828 - static_cast<double>(vOffset));
+        double vx = -static_cast<double>(uScale) * (static_cast<double>(uOffset) + mem_00993828);
+        ext_00787430(uvVec, vx, vy, 0.0, 1.0);
+
+        double* rotZ = ext_006D23F0(rotVec, 2);
+        *rotZ = -static_cast<double>(rotDeg);
+
+        double rx = *reinterpret_cast<double*>(rotVec + 0x00) * mem_00993808;
+        double ry = *reinterpret_cast<double*>(rotVec + 0x08) * mem_00993808;
+        double rz = *reinterpret_cast<double*>(rotVec + 0x10) * mem_00993808;
+
+        double cx = std::cos(rx), sx = std::sin(rx);
+        double cy = std::cos(ry), sy = std::sin(ry);
+        double cz = std::cos(rz), sz = std::sin(rz);
+
+        double sxsy = sx * sy;
+        double cxsy = cx * sy;
+
+        double m00 = cz * cy;
+        double m01 = sz * cy;
+        double m02 = -sy;
+        double m10 = sxsy * cz - cx * sz;
+        double m11 = sxsy * sz + cx * cz;
+        double m12 = sx * cy;
+        double m20 = cxsy * cz + sx * sz;
+        double m21 = cxsy * sz - sx * cz;
+        double m22 = cx * cy;
+
+        double* p0 = reinterpret_cast<double*>(uvVec + 0x00);
+        double* p1 = reinterpret_cast<double*>(uvVec + 0x08);
+        double* p2 = reinterpret_cast<double*>(uvVec + 0x10);
+        double t0 = *reinterpret_cast<double*>(mat + 0x60);
+        double t1 = *reinterpret_cast<double*>(mat + 0x68);
+        double t2 = *reinterpret_cast<double*>(mat + 0x70);
+
+        double np0 = (*p0) * m00 + (*p2) * m20 + (*p1) * m10 + t0;
+        double np1 = (*p0) * m01 + (*p2) * m21 + (*p1) * m11 + t1;
+        double np2 = (*p2) * m22 + (*p1) * m12 + (*p0) * m02 + t2;
+        *p0 = np0;
+        *p1 = np1;
+        *p2 = np2;
+
+        double* px = ext_006D23F0(uvVec, 0);
+        *px += mem_00993828;
+        double* py = ext_006D23F0(uvVec, 1);
+        *py += mem_00993828;
+        py = ext_006D23F0(uvVec, 1);
+        px = ext_006D23F0(uvVec, 0);
+        ext_00702B60(tex, *px, *py);
+
+        ext_00702CE0(tex, 0, 0, 0, 0, -static_cast<double>(rotDeg));
+
+        ext_006D80A0(mat);
+        ext_006D80A0(rotVec);
+        ext_006D80A0(uvVec);
+    }
+
+    ext_00702DE0(tex, static_cast<double>(uScale), static_cast<double>(vScale));
+    uint32_t flag = (clampFlag == 1) ? 0u : 1u;
+    ext_00702750(tex, flag, flag);
+}
+
+extern uint8_t __thiscall fn_00744F40(void* self) {
+    double vec4[4];
+    ext_0077FB40(vec4);
+
+    void* texMap = ext_006A5C62(0x14);
+    if (texMap != nullptr) {
+        ext_00782D00(texMap, 0x14);
+    }
+    lift_field<void*>(self, 0x168) = texMap;
+
+    int32_t count = lift_field<int32_t>(self, 0x14C);
+    ext_006D2300(reinterpret_cast<uint8_t*>(self) + 0x304, static_cast<uint32_t>(count));
+
+    for (int32_t i = 0; i < lift_field<int32_t>(self, 0x14C); ++i) {
+        void** defs = lift_field<void**>(self, 0x160);
+        void* mat = ext_006D37E0(lift_field<void*>(self, 0x04), defs[i]);
+        if (mat == nullptr) {
+            ext_006D80A0(vec4);
+            return 0;
+        }
+
+        void* tex1 = nullptr;
+        void* tex2 = nullptr;
+
+        if (lift_field<uint8_t>(self, 0xAC) != 0) {
+            uint8_t str1[76];
+            uint8_t str2[76];
+            ext_006B9D10(str1);
+            ext_006B9D10(str2);
+
+            const char* texName1 = reinterpret_cast<const char*>(defs[i]) + 0x64;
+            if (std::strlen(texName1) != 0) {
+                ext_006B9EC0(str1, texName1);
+                void* sceneMgr = lift_field<void*>(self, 0x04);
+                typedef int32_t(__thiscall * VfnB0)(void*, int32_t, int32_t);
+                VfnB0 fnB0 = reinterpret_cast<VfnB0>((*reinterpret_cast<void***>(sceneMgr))[0xB0 / 4]);
+                if (fnB0(sceneMgr, ext_006E7460(str1), 0) != 0) {
+                    uint8_t idxStr[76], sepStr[76], tmp1[76], tmp2[76];
+                    ext_006B9DA0(idxStr, i);
+                    ext_006B9D80(sepStr, mem_00AAE620);
+                    void* c1 = ext_006B9F80(tmp1, str1, sepStr);
+                    void* c2 = ext_006B9F80(tmp2, c1, idxStr);
+                    ext_006B9E60(str2, c2);
+                    ext_006B9D70(tmp2);
+                    ext_006B9D70(tmp1);
+                    ext_006B9D70(sepStr);
+                    ext_006B9D70(idxStr);
+                } else {
+                    ext_006B9E60(str2, str1);
+                }
+
+                tex1 = ext_006D3900(lift_field<void*>(self, 0x04), ext_006E7460(str2));
+                void* pair = ext_006A5C62(8);
+                lift_field<void**>(self, 0x314)[i] = pair;
+                if (tex1 != nullptr) {
+                    ext_00702360(tex1, ext_006E7460(str1));
+                    *reinterpret_cast<void**>(pair) = tex1;
+                } else {
+                    *reinterpret_cast<void**>(pair) = nullptr;
+                    uint8_t sA[76], sB[76], sC[76], tA[76], tB[76];
+                    ext_006B9D80(sA, mem_00AAE61C);
+                    ext_006B9D80(sB, reinterpret_cast<const char*>(defs[i]) + 0x64);
+                    ext_006B9D80(sC, mem_00AAE5FC);
+                    void* c1 = ext_006B9F80(tA, sC, sB);
+                    void* c2 = ext_006B9F80(tB, c1, sA);
+                    ext_006B9E60(str2, c2);
+                    ext_006B9D70(tB);
+                    ext_006B9D70(tA);
+                    ext_006B9D70(sC);
+                    ext_006B9D70(sB);
+                    ext_006B9D70(sA);
+                    ext_006BA1C0(reinterpret_cast<uint8_t*>(self) + 0x60, str2);
+                }
+            } else {
+                void* pair = ext_006A5C62(8);
+                lift_field<void**>(self, 0x314)[i] = pair;
+                *reinterpret_cast<void**>(pair) = nullptr;
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pair) + 4) = nullptr;
+                ext_00782D90(lift_field<void*>(self, 0x168), defs[i], pair);
+                ext_006B9D70(str2);
+                ext_006B9D70(str1);
+                goto setup_mat;
+            }
+
+            const char* texName2 = reinterpret_cast<const char*>(defs[i]) + 0x16C;
+            if (std::strlen(texName2) != 0) {
+                ext_006B9EC0(str1, texName2);
+                void* sceneMgr = lift_field<void*>(self, 0x04);
+                typedef int32_t(__thiscall * VfnB0)(void*, int32_t, int32_t);
+                VfnB0 fnB0 = reinterpret_cast<VfnB0>((*reinterpret_cast<void***>(sceneMgr))[0xB0 / 4]);
+                if (fnB0(sceneMgr, ext_006E7460(str1), 0) != 0) {
+                    uint8_t pfx[76], idxStr[76], sepStr[76], t1[76], t2[76], t3[76];
+                    ext_006B9D80(pfx, mem_00AAE5F8);
+                    ext_006B9DA0(idxStr, i);
+                    ext_006B9D80(sepStr, mem_00AAE620);
+                    void* c1 = ext_006B9F80(t1, str1, sepStr);
+                    void* c2 = ext_006B9F80(t2, c1, idxStr);
+                    void* c3 = ext_006B9F80(t3, c2, pfx);
+                    ext_006B9E60(str2, c3);
+                    ext_006B9D70(t3);
+                    ext_006B9D70(t2);
+                    ext_006B9D70(t1);
+                    ext_006B9D70(sepStr);
+                    ext_006B9D70(idxStr);
+                    ext_006B9D70(pfx);
+                } else {
+                    ext_006B9E60(str2, str1);
+                }
+
+                tex2 = ext_006D3900(lift_field<void*>(self, 0x04), ext_006E7460(str2));
+                void* pair = lift_field<void**>(self, 0x314)[i];
+                if (tex2 != nullptr) {
+                    ext_00702360(tex2, ext_006E7460(str1));
+                    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pair) + 4) = tex2;
+                } else {
+                    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pair) + 4) = nullptr;
+                    ext_00782D90(lift_field<void*>(self, 0x168), defs[i], pair);
+                    uint8_t sA[76], sB[76], sC[76], tA[76], tB[76];
+                    ext_006B9D80(sA, mem_00AAE61C);
+                    ext_006B9D80(sB, texName2);
+                    ext_006B9D80(sC, mem_00AAE5FC);
+                    void* c1 = ext_006B9F80(tA, sC, sB);
+                    void* c2 = ext_006B9F80(tB, c1, sA);
+                    ext_006B9E60(str2, c2);
+                    ext_006B9D70(tB);
+                    ext_006B9D70(tA);
+                    ext_006B9D70(sC);
+                    ext_006B9D70(sB);
+                    ext_006B9D70(sA);
+                    ext_006BA1C0(reinterpret_cast<uint8_t*>(self) + 0x60, str2);
+                    ext_006B9D70(str2);
+                    ext_006B9D70(str1);
+                    goto setup_mat;
+                }
+            } else {
+                void* pair = lift_field<void**>(self, 0x314)[i];
+                *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pair) + 4) = nullptr;
+            }
+
+            ext_00782D90(lift_field<void*>(self, 0x168), defs[i], lift_field<void**>(self, 0x314)[i]);
+            ext_006B9D70(str2);
+            ext_006B9D70(str1);
+        } else {
+            void* pair = ext_006A5C62(8);
+            lift_field<void**>(self, 0x314)[i] = pair;
+            *reinterpret_cast<void**>(pair) = nullptr;
+            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pair) + 4) = nullptr;
+            ext_00782D90(lift_field<void*>(self, 0x168), defs[i], pair);
+        }
+
+    setup_mat:
+        void* def = lift_field<void**>(self, 0x160)[i];
+        vec4[0] = static_cast<double>(lift_field<float>(def, 0x14));
+        vec4[1] = static_cast<double>(lift_field<float>(def, 0x18));
+        vec4[2] = static_cast<double>(lift_field<float>(def, 0x1C));
+        ext_0070C010(mat, vec4[0], vec4[1], vec4[2], vec4[3]);
+
+        def = lift_field<void**>(self, 0x160)[i];
+        vec4[0] = static_cast<double>(lift_field<float>(def, 0x20));
+        vec4[1] = static_cast<double>(lift_field<float>(def, 0x24));
+        vec4[2] = static_cast<double>(lift_field<float>(def, 0x28));
+        ext_0070C0E0(mat, vec4[0], vec4[1], vec4[2], vec4[3]);
+
+        def = lift_field<void**>(self, 0x160)[i];
+        float specLvl = lift_field<float>(def, 0x3C);
+        vec4[0] = static_cast<double>(specLvl * lift_field<float>(def, 0x2C)) * mem_00996B88;
+        vec4[1] = static_cast<double>(specLvl * lift_field<float>(def, 0x30)) * mem_00996B88;
+        vec4[2] = static_cast<double>(specLvl * lift_field<float>(def, 0x34)) * mem_00996B88;
+        ext_0070C1B0(mat, vec4[0], vec4[1], vec4[2], vec4[3]);
+
+        def = lift_field<void**>(self, 0x160)[i];
+        double gloss = static_cast<double>(lift_field<float>(def, 0x38)) * 2.0;
+        if (gloss > mem_0092A270) {
+            gloss = 1.0;
+        }
+        ext_0070C380(mat, gloss);
+
+        def = lift_field<void**>(self, 0x160)[i];
+        float emitLvl = lift_field<float>(def, 0x4C);
+        vec4[0] = static_cast<double>(emitLvl * lift_field<float>(def, 0x20));
+        vec4[1] = static_cast<double>(emitLvl * lift_field<float>(def, 0x24));
+        vec4[2] = static_cast<double>(emitLvl * lift_field<float>(def, 0x28));
+        ext_0070C280(mat, vec4[0], vec4[1], vec4[2], vec4[3]);
+
+        def = lift_field<void**>(self, 0x160)[i];
+        double opacity = mem_0092A270 - static_cast<double>(lift_field<float>(def, 0x44));
+        ext_0070C350(mat, opacity);
+
+        if (tex1 != nullptr) {
+            def = lift_field<void**>(self, 0x160)[i];
+            float alpha1 = lift_field<float>(def, 0x74);
+            ext_00702AF0(tex1, static_cast<double>(alpha1));
+            ext_00702620(tex1, (lift_field<float>(def, 0x74) < mem_00993860) ? 0u : 1u);
+            applyUvTransformAndSubmit(
+                tex1,
+                lift_field<float>(def, 0x8C),
+                lift_field<float>(def, 0x90),
+                lift_field<float>(def, 0x94),
+                lift_field<float>(def, 0x98),
+                lift_field<float>(def, 0x9C),
+                lift_field<uint32_t>(def, 0x78)
+            );
+        }
+
+        if (tex2 != nullptr) {
+            def = lift_field<void**>(self, 0x160)[i];
+            float alpha2 = lift_field<float>(def, 0x17C);
+            ext_00702AF0(tex2, static_cast<double>(alpha2));
+            applyUvTransformAndSubmit(
+                tex2,
+                lift_field<float>(def, 0x194),
+                lift_field<float>(def, 0x198),
+                lift_field<float>(def, 0x19C),
+                lift_field<float>(def, 0x1A0),
+                lift_field<float>(def, 0x1A4),
+                lift_field<uint32_t>(def, 0x180)
+            );
+        }
+    }
+
+    ext_006D80A0(vec4);
+    return 1;
+}
+} // namespace lift_00744F40
