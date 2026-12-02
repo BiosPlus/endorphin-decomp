@@ -11190,3 +11190,343 @@ extern void __cdecl fn_00720780(
     }
 }
 } // namespace lift_00720780
+
+// [0x0072DEF0]
+namespace lift_0072DEF0 {
+// @name Unknown::loadSceneAndConfig_0072DEF0
+// @class Unknown
+// @summary Loads scene and configuration data into the target object, managing progress, temporary maps, and subobject updates.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 uint8_t field_0x08
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+// @field Unknown +0xB8 OwnedPtrArray field_0xB8
+// @field Unknown +0xBC int32_t field_0xBC
+// @field Unknown +0xCC OwnedPtrArray field_0xCC
+// @field Unknown +0xE0 OwnedPtrArray field_0xE0
+// @field Unknown +0xF4 OwnedPtrArray field_0xF4
+
+
+struct StrBuf_0072DEF0 {
+    uint8_t data[0x4C];
+};
+
+struct DynArray_0072DEF0 {
+    int32_t count;
+    uint32_t pad[3];
+    void** data;
+};
+
+extern void* mem_00B60288;
+
+extern void* ext_0079D7A0(void);
+extern void* ext_006E7440(void* self, uint32_t index);
+extern void* ext_006A5C62(uint32_t size);
+extern void* ext_00782D00(void* self, uint32_t arg);
+extern uint8_t ext_00724FA0(void* self);
+extern void ext_0072FDD0(void* self, uint8_t flag);
+extern void ext_00726690(void* self);
+extern void* ext_006B9D20(void* self, void* obj);
+extern uint8_t ext_00742D10(void* self, StrBuf_0072DEF0 s);
+extern void ext_006BC0F0(void* self);
+extern void ext_00782D30(void* self);
+extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern uint8_t ext_0072FEB0(void* self, void* arg1, void* list);
+extern void ext_00731EA0(void* self, void* arg);
+extern uint8_t ext_0079D6D0(const void* self);
+extern uint8_t ext_00730040(void* self, void* arg1, void* arg2);
+extern uint8_t ext_00730670(void* self);
+extern void* ext_006BC370(void* self);
+extern uint32_t ext_0079C410(void* self, const void* str);
+extern int32_t ext_0079C3F0(void* self, const void* str);
+extern void ext_0079C220(void* self, const void* key, void* val);
+extern uint8_t ext_00731870(void* self, void* arg);
+extern void* ext_00782F00(void* self, uint32_t idx);
+extern void* ext_006C3180(void* self);
+extern void* ext_006BADC0(void* self, void* out);
+extern void* ext_006BC7E0(void* self);
+extern void ext_006E8090(void* self, StrBuf_0072DEF0 arg1, void* edi);
+extern uint32_t ext_006C31B0(void* self);
+extern void ext_006BC0D0(void* self, void* value);
+extern int32_t ext_006D2170(void* self, int32_t index, const void* elem);
+extern void ext_00782F20(void* self, uint32_t index);
+extern void ext_006D2160(void* self);
+extern uint8_t ext_00731CE0(void* self, void* arg1);
+extern void ext_00735CD0(void* self, void* root);
+extern void ext_00735F30(void* self, void* root);
+extern uint8_t ext_0072CF10(void* self, int32_t index);
+extern void ext_00736190(void* self, void* root, const void* str);
+extern void ext_007327E0(void* self, void* arg);
+extern void ext_00732CB0(void* self, void* arg);
+extern void ext_00732CC0(void* self, void* container);
+extern void ext_00742DD0(void* self, void* arg);
+extern uint8_t ext_00726770(void* self, const void* key);
+extern uint8_t ext_00726860(void* self);
+extern void ext_00732160(void* self, void* arg);
+extern void ext_00735300(void* self, void* arg0);
+extern void ext_007355B0(void* self, void* arg0);
+extern void ext_007268D0(void* self);
+extern void ext_00726840(void* self);
+extern void ext_00735700(void* self, void* arg0);
+extern void ext_00741F20(void* self);
+extern uint8_t ext_00730830(void* self, void* arg1);
+extern void ext_006BD760(void* self);
+extern void ext_006BDB10(void* self);
+extern void ext_006BDEA0(void* self);
+extern void ext_006BE7D0(void* self);
+extern void ext_00731F10(void* self, void* arg1);
+extern void ext_006B9D70(void* self);
+extern void ext_006A5C5C(void* p);
+extern void ext_006D2250(void* self);
+
+template <typename R = void, typename... Args>
+static inline R vcall(void* obj, std::size_t byte_offset, Args... args) {
+    auto** vtbl = *reinterpret_cast<void***>(obj);
+    auto fn = reinterpret_cast<R(__thiscall*)(void*, Args...)>(vtbl[byte_offset / sizeof(void*)]);
+    return fn(obj, args...);
+}
+
+uint8_t fn_0072DEF0(void* self, void* arg0, void* arg1, void* arg2) {
+    uint8_t ok = 1;
+    void* saved_ac = nullptr;
+    void* saved_f64 = nullptr;
+    int32_t progress_steps = 1;
+    uint8_t has_arg2 = 0;
+
+    lift_field<void*>(self, 0xB4) = nullptr;
+    void* singleton = ext_0079D7A0();
+    vcall(singleton, 0x48);
+
+    if (arg1 != nullptr && vcall<uint8_t>(arg1, 0x14, mem_00B60288) != 0) {
+        lift_field<void*>(self, 0xB4) = arg1;
+        if (arg2 != nullptr) {
+            saved_ac = lift_field<void*>(self, 0xAC);
+            lift_field<void*>(self, 0xAC) = arg2;
+            saved_f64 = lift_field<void*>(arg2, 0xF64);
+            has_arg2 = 1;
+            void* mem = ext_006A5C62(0x14);
+            void* map = mem ? ext_00782D00(mem, 0x14) : nullptr;
+            lift_field<void*>(arg2, 0xF64) = map;
+            lift_field<uint8_t>(map, 0x11) = 1;
+
+            void* b4 = lift_field<void*>(self, 0xB4);
+            int32_t count = lift_field<int32_t>(b4, 0xF0);
+            if (count > 0) {
+                void** arr = lift_field<void**>(b4, 0x100);
+                for (int32_t i = 0; i < count; ++i) {
+                    if (lift_field<uint8_t>(arr[i], 0xE4) != 0) {
+                        ++progress_steps;
+                    }
+                }
+            }
+        } else {
+            void* ac = lift_field<void*>(self, 0xAC);
+            if (ac != nullptr) {
+                void* b4 = lift_field<void*>(self, 0xB4);
+                int32_t count = lift_field<int32_t>(b4, 0xF0);
+                if (count > 0) {
+                    void** arr = lift_field<void**>(b4, 0x100);
+                    for (int32_t i = 0; i < count; ++i) {
+                        if (lift_field<uint8_t>(arr[i], 0xE4) != 0) {
+                            ++progress_steps;
+                        }
+                    }
+                }
+            } else {
+                ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x8, 3);
+                ok = 0;
+            }
+        }
+    } else {
+        ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x8, 6);
+        ok = 0;
+    }
+
+    singleton = ext_0079D7A0();
+    vcall(singleton, 0x60, progress_steps);
+
+    if (ok) {
+        void* ac = lift_field<void*>(self, 0xAC);
+        if (lift_field<int32_t>(ac, 0x1C8) == -1) {
+            ok = ext_00724FA0(reinterpret_cast<uint8_t*>(ac) + 4);
+            ext_0072FDD0(self, 0);
+        } else if (!has_arg2) {
+            ext_00726690(reinterpret_cast<uint8_t*>(ac) + 4);
+        }
+    }
+
+    if (ok && !has_arg2) {
+        StrBuf_0072DEF0 tmp_str;
+        void* b4 = lift_field<void*>(self, 0xB4);
+        ext_006B9D20(&tmp_str, reinterpret_cast<uint8_t*>(b4) + 0x15C);
+        if (!ext_00742D10(self, tmp_str)) {
+            ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x8, 5);
+            ok = has_arg2;
+        }
+    }
+
+    ext_006BC0F0(arg0);
+    void* b8 = reinterpret_cast<uint8_t*>(self) + 0xB8;
+    ext_00782D30(b8);
+    ext_00782D30(reinterpret_cast<uint8_t*>(self) + 0xCC);
+    ext_00782D30(reinterpret_cast<uint8_t*>(self) + 0xE0);
+    ext_00782D30(reinterpret_cast<uint8_t*>(self) + 0xF4);
+
+    DynArray_0072DEF0 arr1{};
+    ext_006D2130(&arr1, 0x10, 4);
+
+    if (ok) {
+        ok = ext_0072FEB0(self, arg0, &arr1);
+    }
+
+    if (ok) {
+        ext_00731EA0(self, arg0);
+        ext_00726690(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+
+        if (!ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+            ok = ext_00730040(self, arg0, &arr1);
+        } else {
+            ok = ext_00730670(self);
+        }
+
+        if (ext_006BC370(arg0) != nullptr) {
+            void* ac = lift_field<void*>(self, 0xAC);
+            if (ext_0079C410(ac, reinterpret_cast<const void*>(0x00AAD1FC)) != 0) {
+                ext_0079C3F0(lift_field<void*>(self, 0xAC), reinterpret_cast<const void*>(0x00AAD1FC));
+            }
+            void* sub = ext_006BC370(arg0);
+            void* obj = vcall<void*>(sub, 0x0C);
+            void* val = vcall<void*>(obj, 0x00, 0, 0);
+            ext_0079C220(lift_field<void*>(self, 0xAC), reinterpret_cast<const void*>(0x00AAD1FC), val);
+        }
+    }
+
+    if (ok) {
+        ok = ext_00731870(self, ext_006BC370(arg0));
+        if (!ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+            DynArray_0072DEF0 arr2{};
+            ext_006D2130(&arr2, 0x10, 4);
+
+            int32_t bc = lift_field<int32_t>(self, 0xBC);
+            for (int32_t i = 0; i < bc; ++i) {
+                void* item = *reinterpret_cast<void**>(ext_00782F00(b8, static_cast<uint32_t>(i)));
+                void* sub7 = ext_006C3180(item);
+                if (sub7 != nullptr) {
+                    StrBuf_0072DEF0 key_str;
+                    ext_006BADC0(item, &key_str);
+                    void* target = ext_006BC7E0(arg0);
+                    ext_006E8090(target, key_str, sub7);
+                }
+                if (ext_006C31B0(item) != 0) {
+                    ext_006BC0D0(arg0, item);
+                    int32_t idx_val = i;
+                    ext_006D2170(&arr2, arr2.count, &idx_val);
+                }
+                bc = lift_field<int32_t>(self, 0xBC);
+            }
+
+            int32_t rem_count = arr2.count - 1;
+            for (int32_t i = 0; i < rem_count; ++i) {
+                uint32_t idx = static_cast<uint32_t>(reinterpret_cast<intptr_t>(arr2.data[i]));
+                void* item = *reinterpret_cast<void**>(ext_00782F00(b8, idx));
+                void* f04 = lift_field<void*>(self, 0x04);
+                vcall(f04, 0x74, item, 1);
+                ext_00782F20(b8, idx);
+                rem_count = arr2.count - 1;
+            }
+            ext_006D2160(&arr2);
+        }
+    }
+
+    if (ok) {
+        ok = ext_00731CE0(self, arg0);
+    }
+
+    if (ok) {
+        ext_00735CD0(self, arg0);
+        ext_00735F30(self, arg0);
+
+        void* b4 = lift_field<void*>(self, 0xB4);
+        if (ext_0072CF10(b4, 2) != 0) {
+            ext_00736190(self, arg0, reinterpret_cast<const void*>(0x00B5D2C0));
+        }
+        if (ext_0072CF10(lift_field<void*>(self, 0xB4), 6) != 0) {
+            ext_007327E0(self, arg0);
+        }
+        if (ext_0072CF10(lift_field<void*>(self, 0xB4), 8) != 0) {
+            ext_00732CB0(self, arg0);
+            ext_00732CB0(self, arg0);
+            ext_00732CC0(self, arg0);
+        }
+        ext_00742DD0(self, arg0);
+
+        if (ext_0072CF10(lift_field<void*>(self, 0xB4), 9) != 0) {
+            if (!ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+                void* ac4 = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+                if (ext_00726770(ac4, reinterpret_cast<const void*>(0x00AAD1F0)) != 0) {
+                    if (ext_00726860(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4) != 0) {
+                        ext_00732160(self, arg0);
+                        ext_00735300(self, arg0);
+                        ext_007355B0(self, arg0);
+                        ext_007268D0(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+                    }
+                    ext_00726840(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4);
+                }
+            } else {
+                ext_00732160(self, arg0);
+                ext_00735700(self, arg0);
+            }
+        }
+
+        if (!ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+            ext_00741F20(self);
+        }
+
+        if (ext_0072CF10(lift_field<void*>(self, 0xB4), 7) != 0) {
+            if (lift_field<int32_t>(lift_field<void*>(self, 0xB4), 0xF0) > 0) {
+                ok = ext_00730830(self, arg0);
+            }
+        }
+    }
+
+    if (ok) {
+        if (!ext_0079D6D0(lift_field<void*>(self, 0xAC))) {
+            ext_006BD760(arg0);
+            ext_006BDB10(arg0);
+            ext_006BDEA0(arg0);
+            ext_006BE7D0(arg0);
+        }
+        ext_00731F10(self, arg0);
+    }
+
+    if (arg2 != nullptr) {
+        lift_field<void*>(self, 0xAC) = saved_ac;
+    }
+
+    for (int32_t i = arr1.count; i > 0; --i) {
+        void* elem = arr1.data[i - 1];
+        if (elem != nullptr) {
+            ext_006B9D70(reinterpret_cast<uint8_t*>(elem) + 0x98);
+            ext_006B9D70(reinterpret_cast<uint8_t*>(elem) + 0x4C);
+            ext_006B9D70(elem);
+            ext_006A5C5C(elem);
+        }
+    }
+
+    ext_006D2250(&arr1);
+    lift_field<void*>(self, 0xB4) = nullptr;
+
+    singleton = ext_0079D7A0();
+    vcall(singleton, 0x68);
+    singleton = ext_0079D7A0();
+    vcall(singleton, 0x4C);
+
+    if (saved_f64 != nullptr) {
+        ext_00782D30(lift_field<void*>(arg2, 0xF64));
+        lift_field<void*>(arg2, 0xF64) = saved_f64;
+    }
+
+    ext_006D2160(&arr1);
+    return ok;
+}
+} // namespace lift_0072DEF0
