@@ -7608,3 +7608,47 @@ void fn_00857350(void* self) {
     lift_field<uint32_t>(self, 0x14) = 0x10u;
 }
 } // namespace lift_00857350
+
+// [0x00856F30] sub_00856F30 (163 bytes)
+namespace lift_00856F30 {
+// Known callee 0x00869380: MD5Context::init (Resets an MD5 context: zeroes the 64-bit bit count and loads the four standard MD5 initial state words.)
+extern void ext_00869380(void* ctx);
+// Known callee 0x008693B0: MD5Context::update_008693B0 (Feeds `len` bytes into an MD5 context.)
+extern void ext_008693B0(void* ctx, const uint8_t* data, uint32_t len);
+// Known callee 0x00869460: MD5Context::final_00869460 (Finalizes an MD5 context, writes the 16-byte digest, and zeroes the 88-byte context.)
+extern void ext_00869460(uint8_t* digest, void* ctx);
+// Known callee 0x008692F0: fillBytes (Writes the low byte of a value to `count` consecutive bytes starting at `dst`.)
+extern void ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+// @name MD5Accumulator::addDigest_00856F30
+// @class MD5Accumulator
+// @summary Hashes a buffer with MD5, adds the 16-byte digest into a 128-bit little-endian accumulator at +0x04 with carry, and decrements the 32-bit count at +0x00 by len (clamped at 0).
+// @field MD5Accumulator +0x00 uint32_t count
+// @field MD5Accumulator +0x04 uint8_t accum[16]
+void fn_00856F30(void* self, const uint8_t* data, uint32_t len) {
+    auto* base = static_cast<uint8_t*>(self);
+
+    alignas(4) uint8_t ctx[88];
+    uint8_t digest[16];
+
+    ext_00869380(ctx);
+    ext_008693B0(ctx, data, len);
+    ext_00869460(digest, ctx);
+
+    // Byte-wise add of digest into accum[0..15], big-end first, with carry.
+    uint32_t carry = 0;
+    for (int i = 0; i < 16; ++i) {
+        uint32_t sum = static_cast<uint32_t>(digest[15 - i]) + carry +
+                       static_cast<uint32_t>(base[4 + 15 - i]);
+        base[4 + 15 - i] = static_cast<uint8_t>(sum & 0xFF);
+        carry = (sum >> 8) & 0xFF;
+    }
+
+    uint32_t count;
+    std::memcpy(&count, base, sizeof(count));
+    count = (count >= len) ? count - len : 0;
+    std::memcpy(base, &count, sizeof(count));
+
+    ext_008692F0(digest, 0, 16);
+}
+} // namespace lift_00856F30
