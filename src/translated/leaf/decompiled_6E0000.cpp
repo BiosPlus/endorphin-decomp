@@ -7277,3 +7277,61 @@ void* __thiscall fn_006EA0C0(void* self, uint32_t arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_006EA0C0
+
+// [0x006E3990]
+namespace lift_006E3990 {
+extern uint32_t __thiscall ext_006E5710(void* self, uint32_t value);
+extern void __thiscall ext_006CE060(void* self);
+extern void __thiscall ext_006E3970(void* self);
+
+// @name sub_006E3990
+// @summary Recursively resets cached node bounds and propagates updates to children or parent/sibling node at +0x40
+// @field Node +0x00 void** vtable
+// @field Node +0x38 void* field_0x38
+// @field Node +0x40 void* field_0x40
+// @field Node +0x58 int32_t field_0x58
+// @field Node +0x64 uint32_t field_0x64
+// @field Node +0x68 uint32_t field_0x68
+// @field Node +0x90 int32_t field_0x90
+// @field Node +0x94 int32_t field_0x94
+extern uint32_t __thiscall fn_006E3990(void* self, uint32_t arg1, uint32_t arg2) {
+    int32_t val = static_cast<int32_t>(ext_006E5710(self, arg1));
+    int32_t cur = lift_field<int32_t>(self, 0x58);
+
+    if (val == cur) {
+        void* obj38 = lift_field<void*>(self, 0x38);
+        if (obj38 != nullptr) {
+            ext_006CE060(obj38);
+        }
+
+        lift_field<int32_t>(self, 0x90) = -1;
+        lift_field<int32_t>(self, 0x94) = 0x7fffffff;
+        lift_field<uint32_t>(self, 0x64) = 1;
+        lift_field<uint32_t>(self, 0x68) = 1;
+
+        using GetCountFn = int32_t(__thiscall*)(void*);
+        using GetChildFn = void*(__thiscall*)(void*, int32_t);
+
+        void** vtable = lift_field<void**>(self, 0x00);
+        int32_t count = reinterpret_cast<GetCountFn>(vtable[0x14 / 4])(self);
+        for (int32_t i = 0; i < count; ++i) {
+            vtable = lift_field<void**>(self, 0x00);
+            void* child = reinterpret_cast<GetChildFn>(vtable[0x18 / 4])(self, i);
+            fn_006E3990(child, static_cast<uint32_t>(val), arg2);
+            vtable = lift_field<void**>(self, 0x00);
+            count = reinterpret_cast<GetCountFn>(vtable[0x14 / 4])(self);
+        }
+
+        if ((arg2 & 0xFFu) != 0) {
+            ext_006E3970(self);
+        }
+    } else {
+        void* node = lift_field<void*>(self, 0x40);
+        if (node != nullptr && lift_field<int32_t>(node, 0x58) <= val) {
+            fn_006E3990(node, static_cast<uint32_t>(val), arg2);
+        }
+    }
+
+    return 0;
+}
+} // namespace lift_006E3990
