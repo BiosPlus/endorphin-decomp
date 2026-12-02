@@ -9649,3 +9649,179 @@ void fn_0047C9A0(void* self, uint32_t key) {
                  static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
 }
 } // namespace lift_0047C9A0
+
+// [0x00474640]
+namespace lift_00474640 {
+void __thiscall ext_004BF650(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void __cdecl ext_006A5C5C(void* p);
+uint32_t __thiscall ext_0067B280(void* self, uint8_t manualReset);
+void __thiscall ext_0046F810(void* self);
+void* __thiscall ext_0059C7F0(void* self);
+void* __thiscall ext_006609B0(void* self, uint32_t arg1);
+void* __thiscall ext_00482EB0(void* self, uint32_t arg1);
+
+extern void* mem_00AD89B8;
+extern int mem_0093BCB8;
+extern int mem_0093BCC0;
+extern int mem_0093BCC8;
+extern int mem_0093BCD0;
+extern int mem_0093BCD8;
+extern int mem_0093BCE0;
+
+// @name Unknown::ctor_00474640
+// @class Unknown
+// @summary Constructor: publishes self to mem_00AD89B8, creates six 8-byte vtable-tagged holder objects at +0x270..+0x284 (linked back to self), sets up two Win32 events at +0x148/+0x14C, starts the worker thread, then allocates and replaces owned objects at +0xCC/+0xD0/+0x34 and links +0xF8. SEH frame omitted; exception path not modeled.
+// @field Unknown +0x30 uint32_t field_0x30
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x38 uint32_t field_0x38
+// @field Unknown +0xCC void* field_0xCC
+// @field Unknown +0xD0 void* field_0xD0
+// @field Unknown +0xD4 uint8_t field_0xD4
+// @field Unknown +0xF8 void* field_0xF8
+// @field Unknown +0x108 uint32_t field_0x108
+// @field Unknown +0x138 uint32_t field_0x138
+// @field Unknown +0x13C uint32_t field_0x13C
+// @field Unknown +0x140 void* field_0x140
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14C uint32_t field_0x14C
+// @field Unknown +0x150 uint8_t field_0x150
+// @field Unknown +0x151 uint8_t field_0x151
+// @field Unknown +0x152 uint8_t field_0x152
+// @field Unknown +0x153 uint8_t field_0x153
+// @field Unknown +0x158 uint32_t field_0x158
+// @field Unknown +0x15C uint32_t field_0x15C
+// @field Unknown +0x160 uint8_t field_0x160
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x178 uint32_t field_0x178
+// @field Unknown +0x17C uint8_t field_0x17C
+// @field Unknown +0x1CC void* field_0x1CC
+// @field Unknown +0x270 void* field_0x270
+// @field Unknown +0x274 void* field_0x274
+// @field Unknown +0x278 void* field_0x278
+// @field Unknown +0x27C void* field_0x27C
+// @field Unknown +0x280 void* field_0x280
+// @field Unknown +0x284 void* field_0x284
+// @field Unknown +0x288 uint32_t field_0x288
+// @field Unknown +0x28C float field_0x28C
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x291 uint8_t field_0x291
+// @field Unknown +0x292 uint8_t field_0x292
+// @field Unknown +0x293 uint8_t field_0x293
+// @field Unknown +0x294 uint8_t field_0x294
+// @field Unknown +0x295 uint8_t field_0x295
+void __thiscall fn_00474640(void* self) {
+    auto* b = static_cast<uint8_t*>(self);
+    auto slot = [b](uint32_t off) -> void*& { return *reinterpret_cast<void**>(b + off); };
+    auto u32 = [b](uint32_t off) -> uint32_t& { return *reinterpret_cast<uint32_t*>(b + off); };
+    auto u8 = [b](uint32_t off) -> uint8_t& { return *(b + off); };
+    auto addr = [](void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); };
+
+    // Allocates an 8-byte object tagged with vtbl (or null on failure), frees the old
+    // holder at off when it changes, and stores the new one.
+    auto replaceSmallObj = [&](uint32_t off, void* vtbl) {
+        void* nw = nullptr;
+        if (auto* p = static_cast<uint8_t*>(ext_006A5C62(8))) {
+            *reinterpret_cast<void**>(p + 4) = nullptr;
+            *reinterpret_cast<void**>(p) = vtbl;
+            nw = p;
+        }
+        void* old = slot(off);
+        if (nw != old) ext_006A5C5C(old);
+        slot(off) = nw;
+    };
+
+    // Virtual call through vtable slot at byteOff, with one argument (deleting-dtor style).
+    auto callVirtual = [](void* obj, uint32_t byteOff, uint32_t arg) {
+        void** vtbl = *static_cast<void***>(obj);
+        auto fn = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl[byteOff / 4]);
+        fn(obj, arg);
+    };
+
+    ext_004BF650(self);
+    mem_00AD89B8 = self;
+    slot(0xF8) = nullptr;
+
+    replaceSmallObj(0x274, &mem_0093BCB8);
+    replaceSmallObj(0x278, &mem_0093BCC0);
+    replaceSmallObj(0x27C, &mem_0093BCC8);
+    replaceSmallObj(0x270, &mem_0093BCD0);
+    replaceSmallObj(0x280, &mem_0093BCD8);
+    replaceSmallObj(0x284, &mem_0093BCE0);
+
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(slot(0x274)) + 4) = self;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(slot(0x278)) + 4) = self;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(slot(0x27C)) + 4) = self;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(slot(0x270)) + 4) = self;
+    *reinterpret_cast<void**>(static_cast<uint8_t*>(slot(0x284)) + 4) = self;
+
+    u32(0x28C) = 0;
+    *reinterpret_cast<float*>(b + 0x28C) = 1.0f;
+
+    u32(0x30) = 0;
+    u32(0x38) = 0;
+    u32(0x108) = 0;
+    u32(0x174) = 0;
+    u32(0x178) = 0;
+    u32(0x15C) = 0;
+    u32(0x158) = 0;
+    u8(0x290) = 0;
+    u8(0x291) = 0;
+    u8(0x292) = 0;
+    u8(0x293) = 0;
+    u8(0x17C) = 0;
+    u8(0x153) = 0;
+    u8(0x295) = 1;
+    u32(0x288) = 0;
+    u8(0x294) = 1;
+    u8(0x150) = 0;
+    u8(0x151) = 0;
+    u8(0x152) = 0;
+
+    // Two Win32 events created from the embedded container at +0x160 (manualReset 0 and 1).
+    *reinterpret_cast<void**>(b + 0x140) = self;
+    u32(0x138) = 0x004744F0u;
+    u32(0x13C) = 0;
+    uint8_t* ev = b + 0x160;
+    u32(0x148) = ext_0067B280(ev, 0);
+    u32(0x14C) = ext_0067B280(ev, 1);
+
+    ext_0046F810(self);
+
+    // Owned object at +0xCC: allocate 0x30C bytes and construct; replace old (deleting dtor).
+    void* ccNew = nullptr;
+    if (auto* p = static_cast<uint8_t*>(ext_006A5C62(0x30C))) {
+        ccNew = ext_0059C7F0(p);
+    }
+    void* ccOld = slot(0xCC);
+    if (ccNew != ccOld && ccOld) callVirtual(ccOld, 0x00, 1);
+    slot(0xCC) = ccNew;
+
+    // Owned object at +0xD0: allocate 0xC bytes, construct with the +0xCC object as argument.
+    void* d0New = nullptr;
+    if (auto* p = static_cast<uint8_t*>(ext_006A5C62(0x0C))) {
+        d0New = ext_006609B0(p, addr(slot(0xCC)));
+    }
+    void* d0Old = slot(0xD0);
+    if (d0New != d0Old && d0Old) callVirtual(d0Old, 0x10, 1);
+    slot(0xD0) = d0New;
+
+    // Link +0xF8 and the +0xCC object's back-pointer at +0xF8 + 0xD4.
+    uint8_t* cc8 = static_cast<uint8_t*>(slot(0xCC));
+    slot(0xF8) = cc8 + 0xFC;
+    *reinterpret_cast<void**>(cc8 + 0xF8) = b + 0xD4;
+    uint8_t* link = static_cast<uint8_t*>(slot(0xF8)) + 0xCC;
+    *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(slot(0x280)) + 4) = link;
+
+    // Owned object at +0x34: allocate 0x60C bytes and construct with self as argument.
+    void* r2New = nullptr;
+    if (auto* p = static_cast<uint8_t*>(ext_006A5C62(0x60C))) {
+        r2New = ext_00482EB0(p, addr(self));
+    }
+    void* r2Old = slot(0x34);
+    if (r2New != r2Old && r2Old) callVirtual(r2Old, 0xFC, 1);
+    slot(0x34) = r2New;
+
+    *reinterpret_cast<void**>(b + 0x1CC) = self;
+}
+} // namespace lift_00474640
