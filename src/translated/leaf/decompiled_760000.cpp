@@ -4906,3 +4906,408 @@ void* __thiscall fn_00767610(void* self, void* srcObj, Vec32 arg1, Vec32 arg2, V
     return outObj;
 }
 } // namespace lift_00767610
+
+// [0x007649B0]
+namespace lift_007649B0 {
+// @name ObjExporter::exportNode_007649B0
+// @class ObjExporter
+// @summary Exports a scene node's mesh geometry (vertices, UVs, normals, materials, and faces) to an OBJ file stream and optionally recurses into children.
+// @field ObjExporter +0xac FILE* fileStream
+// @field ObjExporter +0x14d uint8_t applySkinning
+// @field ObjExporter +0x14e uint8_t forceExport
+// @field ObjExporter +0x14f uint8_t exportDefaultMaterial
+// @field ObjExporter +0x150 uint32_t vertexOffset
+// @field ObjExporter +0x154 uint32_t texCoordOffset
+// @field ObjExporter +0x158 void* defaultMaterial
+// @field ObjExporter +0x15c uint32_t materialCount
+// @field ObjExporter +0x16c void** materialTable
+// @field ObjExporter +0x174 void* materialCache
+
+extern uint8_t __fastcall ext_006C2ED0(void* self);
+extern void* __fastcall ext_006C3030(void* self);
+extern int32_t __fastcall ext_006D7A90(void* self);
+extern int32_t __fastcall ext_006D8550(void* self);
+extern int32_t __thiscall ext_006FD980(void* self, int32_t arg1);
+extern int32_t __thiscall ext_006FD480(void* self, int32_t arg1);
+extern int32_t __fastcall ext_006D81F0(void* self);
+extern int32_t __cdecl ext_006D86C0(void* self);
+extern int32_t __cdecl ext_006D8980(void* self);
+extern int32_t __cdecl ext_006D86F0(void* self);
+extern int32_t __fastcall ext_006D8680(void* self);
+extern int32_t __fastcall ext_006D8940(void* self);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern int32_t __fastcall ext_006D7AA0(void* self);
+extern int32_t __fastcall ext_006D8520(void* self);
+extern void* __thiscall ext_006C3640(void* self, void* out, uint32_t index, uint8_t force);
+extern void* __thiscall ext_006C3710(void* self, void* out, uint32_t index, uint8_t force);
+extern void* __thiscall ext_006C3C60(void* self, void* out, uint32_t index, uint8_t force);
+extern void* __thiscall ext_00715EB0(void* self, const void* translation, const void* eulerDegrees, const void* scale);
+extern void* __thiscall ext_00717920(void* self, void* out);
+extern void* __thiscall ext_00717AD0(const void* self, void* out);
+extern void __cdecl ext_006D80A0(void);
+extern void* __thiscall ext_006BADC0(void* self, void* out);
+extern const char* __fastcall ext_006E7460(void* self);
+extern void __fastcall ext_006B9D70(void* self);
+extern int32_t __fastcall ext_0070CF00(void* self);
+extern int32_t __fastcall ext_006CD320(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern void* __thiscall ext_006D2590(void* self, void* ret, const void* a);
+extern void __thiscall ext_007873F0(void* self, const void* src);
+extern void __stdcall ext_00766040(void* self, void* node, void* obj, void* dst);
+extern void __thiscall ext_00773E10(void* self, void* mat, void* obj, void* dst);
+extern void* __thiscall ext_006D2630(void* self, void* out, const void* other);
+extern void __fastcall ext_006D2160(void* self);
+extern void* __thiscall ext_006D2390(void* self, const void* arg1);
+extern void* __thiscall ext_007177C0(void* self, void* dst, const void* in);
+extern void* __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void* __thiscall ext_006FD600(void* self, int32_t idx, int32_t sub);
+extern uint32_t __fastcall ext_00702400(const void* self);
+extern int32_t __thiscall ext_006D8210(void* self, int32_t index);
+extern int32_t __thiscall ext_006D8240(void* self, int32_t index, int32_t sub);
+extern int32_t __thiscall ext_006D8280(void* self, int32_t idx, int32_t sub);
+extern void* __thiscall ext_00783840(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+extern int32_t __thiscall ext_006D89D0(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4);
+extern void* __thiscall ext_0074F820(void* self, void* obj, uint32_t index);
+extern void __thiscall ext_006D29A0(void* self);
+extern void* __thiscall ext_006FDD40(void* self, int32_t idx, int32_t sub);
+extern uint8_t __thiscall ext_006BA3D0(void* self, const char* needle, const char* replacement, uint32_t offset);
+extern void* __thiscall ext_006E62C0(void* self, const char* s);
+extern int32_t __thiscall ext_007648F0(void* self, void* a, void* b);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern const char* __fastcall ext_006E6340(void* self);
+extern void* __thiscall ext_00764190(void* self, const char* s, void* a2, void* a3);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern bool __thiscall ext_00765AE0(void* self, const char* name, void* material, void* texture);
+extern void __thiscall ext_006DE460(void* self);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, uint32_t index, uint8_t flag);
+
+    extern uint32_t mem_0092525C;
+
+template <typename... Args>
+static inline int call_fprintf(void* stream, const char* fmt, Args... args) {
+    using FprintfFn = int(__cdecl*)(void*, const char*, ...);
+    return reinterpret_cast<FprintfFn>(mem_0092525C)(stream, fmt, args...);
+}
+
+static void emitMaterialRef(void* self, void* matObj, void* texObj, bool replaceSlash) {
+    uint8_t strBuf[0x5C];
+    ext_006BADC0(matObj, strBuf);
+    if (replaceSlash) {
+        ext_006BA3D0(strBuf, (const char*)0x00AA9490, (const char*)0x00AAE738, 0);
+    }
+    const char* nameStr = ext_006E7460(strBuf);
+    uint8_t matNameObj[0x60];
+    ext_006E62C0(matNameObj + 4, nameStr);
+
+    int32_t idx = ext_007648F0(self, matObj, texObj);
+    void* entry = nullptr;
+    if (idx < 0) {
+        void* cache = lift_field<void*>(self, 0x174);
+        using CacheFn = void(__thiscall*)(void*, void*);
+        void** vtbl = lift_field<void**>(self, 0x174);
+        reinterpret_cast<CacheFn>(vtbl[2])(&lift_field<void*>(self, 0x174), matNameObj);
+        void* mem = ext_006A5C62(0x54);
+        if (mem != nullptr) {
+            const char* s = ext_006E6340(matNameObj + 4);
+            entry = ext_00764190(mem, s, matObj, texObj);
+        }
+        int32_t matCount = lift_field<int32_t>(self, 0x15c);
+        ext_006D2170(&lift_field<int32_t>(self, 0x15c), matCount, &entry);
+        const char* entryName = ext_006E7460(reinterpret_cast<uint8_t*>(entry) + 8);
+        ext_00765AE0(self, entryName, lift_field<void*>(entry, 0), lift_field<void*>(entry, 4));
+    } else {
+        void** table = lift_field<void**>(self, 0x16c);
+        entry = table[idx];
+    }
+
+    const char* finalName = ext_006E7460(reinterpret_cast<uint8_t*>(entry) + 8);
+    call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBC4, finalName);
+    ext_006DE460(matNameObj);
+    ext_006B9D70(strBuf);
+}
+
+extern void __thiscall fn_007649B0(void* self, void* node, uint8_t recursive) {
+    if (ext_006C2ED0(node) == 1 || lift_field<uint8_t>(self, 0x14e) == 1) {
+        void* mesh = ext_006C3030(node);
+        if (mesh != nullptr) {
+            using VFunc0 = int32_t(__thiscall*)(void*);
+            void** vtbl = lift_field<void**>(mesh, 0);
+            if (reinterpret_cast<VFunc0>(vtbl[0])(mesh) == 4) {
+                int32_t numVerts = ext_006D7A90(mesh);
+                int32_t numTexCoords = ext_006D8550(mesh);
+                int32_t numMatSlots = ext_006FD980(mesh, 0);
+                int32_t numTexSlots = ext_006FD480(mesh, 0);
+                int32_t numGroups = ext_006D81F0(mesh);
+                int32_t matMode = ext_006D86C0(mesh);
+                int32_t texMode = ext_006D8980(mesh);
+                int32_t uvIndexMode = ext_006D86F0(mesh);
+
+                uint8_t hasAnySlot = 0;
+                uint8_t allSlotsMode4 = 1;
+                void* curMatObj = nullptr;
+                void* curTexObj = nullptr;
+
+                uint8_t* vertPtr = reinterpret_cast<uint8_t*>(ext_006D8680(mesh));
+                uint8_t* groupPtr = reinterpret_cast<uint8_t*>(ext_006D8940(mesh));
+                uint8_t* posBase = reinterpret_cast<uint8_t*>(ext_006DEEC0(mesh));
+                uint8_t* normBase = reinterpret_cast<uint8_t*>(ext_006D7AA0(mesh));
+                uint8_t* uvBase = reinterpret_cast<uint8_t*>(ext_006D8520(mesh));
+
+                uint32_t baseVertOffset = lift_field<uint32_t>(self, 0x150);
+                uint32_t baseTexOffset = lift_field<uint32_t>(self, 0x154);
+
+                uint8_t transVec[0x20];
+                uint8_t eulerVec[0x20];
+                uint8_t scaleVec[0x20];
+                uint8_t mat44[0x80];
+                uint8_t matInv[0x80];
+                uint8_t matTrans[0x80];
+
+                ext_006C3640(node, transVec, 0, 0);
+                ext_006C3710(node, eulerVec, 0, 0);
+                ext_006C3C60(node, scaleVec, 0, 0);
+                ext_00715EB0(mat44, transVec, eulerVec, scaleVec);
+                ext_00717920(mat44, matInv);
+                ext_00717AD0(matInv, matTrans);
+                ext_006D80A0();
+
+                uint8_t nameBuf[0x5C];
+                ext_006BADC0(node, nameBuf);
+                const char* nodeName = ext_006E7460(nameBuf);
+                call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBFC, nodeName);
+                ext_006B9D70(nameBuf);
+
+                if ((ext_0070CF00(mesh) != 0 || ext_006CD320(mesh) != 0) && lift_field<uint8_t>(self, 0x14d) == 1) {
+                    uint8_t arr[0x28];
+                    ext_006D2130(arr, 0x10, 0x20);
+                    *reinterpret_cast<void**>(arr + 0x14) = arr + 0x10;
+                    ext_006D2300(arr, static_cast<uint32_t>(numVerts));
+
+                    uint8_t* arrData = *reinterpret_cast<uint8_t**>(arr + 0x10);
+                    for (int32_t i = 0; i < numVerts; ++i) {
+                        uint8_t tmp[0x20];
+                        void* res = ext_006D2590(posBase + i * 0x20, tmp, normBase + i * 0x20);
+                        ext_007873F0(arrData + i * 0x20, res);
+                        ext_006D80A0();
+                    }
+                    if (ext_0070CF00(mesh) != 0) {
+                        ext_00766040(self, node, mesh, posBase);
+                        ext_00766040(self, node, mesh, arrData);
+                    }
+                    if (ext_006CD320(mesh) != 0) {
+                        ext_00773E10(self, mat44, mesh, posBase);
+                        ext_00773E10(self, mat44, mesh, arrData);
+                    }
+                    for (int32_t i = 0; i < numVerts; ++i) {
+                        uint8_t tmp[0x20];
+                        void* res = ext_006D2630(arrData + i * 0x20, tmp, posBase + i * 0x20);
+                        ext_007873F0(normBase + i * 0x20, res);
+                        ext_006D80A0();
+                    }
+                    ext_006D2160(arr);
+                }
+
+                for (int32_t i = 0; i < numVerts; ++i) {
+                    uint8_t vIn[0x20];
+                    uint8_t vOut[0x20];
+                    ext_006D2390(vIn, posBase + i * 0x20);
+                    ext_007177C0(mat44, vOut, vIn);
+                    double* d2 = reinterpret_cast<double*>(ext_006D23F0(vOut, 2));
+                    double* d1 = reinterpret_cast<double*>(ext_006D23F0(vOut, 1));
+                    double* d0 = reinterpret_cast<double*>(ext_006D23F0(vOut, 0));
+                    call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBEC, *d0, *d1, *d2);
+                    lift_field<uint32_t>(self, 0x150)++;
+                    ext_006D80A0();
+                    ext_006D80A0();
+                }
+
+                uint8_t uvSwap = 0;
+                if (uvBase != nullptr) {
+                    if (numTexSlots == 0) {
+                        for (int32_t i = 0; i < numTexCoords; ++i) {
+                            double* u1 = reinterpret_cast<double*>(ext_006D23F0(uvBase + i * 0x10, 1));
+                            double* u0 = reinterpret_cast<double*>(ext_006D23F0(uvBase + i * 0x10, 0));
+                            call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBE0, *u0, *u1);
+                            lift_field<uint32_t>(self, 0x154)++;
+                        }
+                    } else if (texMode == 4) {
+                        void* texObj = ext_006FD600(mesh, numTexSlots - 1, 0);
+                        uint8_t flip = static_cast<uint8_t>(ext_00702400(texObj));
+                        for (int32_t i = 0; i < numTexCoords; ++i) {
+                            if (flip != 0) {
+                                double* u0 = reinterpret_cast<double*>(ext_006D23F0(uvBase + i * 0x10, 0));
+                                double* u1 = reinterpret_cast<double*>(ext_006D23F0(uvBase + i * 0x10, 1));
+                                call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBE0, *u0, *u1);
+                            } else {
+                                double* u1 = reinterpret_cast<double*>(ext_006D23F0(uvBase + i * 0x10, 1));
+                                double* u0 = reinterpret_cast<double*>(ext_006D23F0(uvBase + i * 0x10, 0));
+                                call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBE0, *u0, *u1);
+                            }
+                            lift_field<uint32_t>(self, 0x154)++;
+                        }
+                    } else if (texMode == 3) {
+                        uint8_t arr[0x28];
+                        ext_006D2130(arr, 0x10, 0x10);
+                        *reinterpret_cast<void**>(arr + 0x14) = arr + 0x10;
+                        for (int32_t i = 0; i < numGroups; ++i) {
+                            void* texObj = ext_006FD600(mesh, reinterpret_cast<int32_t*>(groupPtr)[i], 0);
+                            uvSwap = static_cast<uint8_t>(ext_00702400(texObj));
+                            int32_t cnt = ext_006D8210(mesh, i);
+                            for (int32_t j = 0; j < cnt; ++j) {
+                                int32_t idx = 0;
+                                if (uvIndexMode == 1) {
+                                    idx = ext_006D8240(mesh, i, j);
+                                } else if (uvIndexMode == 2) {
+                                    idx = ext_006D8280(mesh, i, j);
+                                }
+                                uint32_t elem[4];
+                                if (uvSwap != 0) {
+                                    uint32_t* p0 = reinterpret_cast<uint32_t*>(ext_006D23F0(uvBase + idx * 0x10, 0));
+                                    uint32_t* p1 = reinterpret_cast<uint32_t*>(ext_006D23F0(uvBase + idx * 0x10, 1));
+                                    ext_00783840(elem, p1[0], p1[1], p0[0], p0[1]);
+                                } else {
+                                    uint32_t* p1 = reinterpret_cast<uint32_t*>(ext_006D23F0(uvBase + idx * 0x10, 1));
+                                    uint32_t* p0 = reinterpret_cast<uint32_t*>(ext_006D23F0(uvBase + idx * 0x10, 0));
+                                    ext_00783840(elem, p0[0], p0[1], p1[0], p1[1]);
+                                }
+                                ext_006D89D0(arr + 0x10, elem[0], elem[1], elem[2], elem[3]);
+                            }
+                        }
+                        int32_t arrCnt = *reinterpret_cast<int32_t*>(arr);
+                        uvSwap = 1;
+                        for (int32_t k = 0; k < arrCnt; ++k) {
+                            uint8_t tmpA[0x20];
+                            uint8_t tmpB[0x20];
+                            void* a = ext_0074F820(arr, tmpA, static_cast<uint32_t>(k));
+                            void* b = ext_0074F820(arr, tmpB, static_cast<uint32_t>(k));
+                            double* u1 = reinterpret_cast<double*>(ext_006D23F0(a, 1));
+                            double* u0 = reinterpret_cast<double*>(ext_006D23F0(b, 0));
+                            call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBE0, *u0, *u1);
+                            ext_006D80A0();
+                            ext_006D80A0();
+                            lift_field<uint32_t>(self, 0x154)++;
+                        }
+                        ext_006D2160(arr);
+                    }
+                }
+
+                if (normBase != nullptr) {
+                    for (int32_t i = 0; i < numVerts; ++i) {
+                        uint8_t nIn[0x20];
+                        uint8_t nOut[0x20];
+                        ext_006D2390(nIn, normBase + i * 0x20);
+                        ext_007177C0(matTrans, nOut, nIn);
+                        ext_006D29A0(nOut);
+                        double* d2 = reinterpret_cast<double*>(ext_006D23F0(nOut, 2));
+                        double* d1 = reinterpret_cast<double*>(ext_006D23F0(nOut, 1));
+                        double* d0 = reinterpret_cast<double*>(ext_006D23F0(nOut, 0));
+                        call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBD0, *d0, *d1, *d2);
+                        ext_006D80A0();
+                        ext_006D80A0();
+                    }
+                }
+
+                if (numMatSlots > 0 || numTexSlots > 0) {
+                    hasAnySlot = 1;
+                }
+                if ((numMatSlots > 0 && matMode != 4) || (numTexSlots > 0 && texMode != 4)) {
+                    allSlotsMode4 = 0;
+                }
+
+                if (hasAnySlot != 0 && allSlotsMode4 != 0) {
+                    if (numTexSlots > 0) {
+                        curTexObj = ext_006FD600(mesh, numTexSlots - 1, 0);
+                    }
+                    void* matObj = (numMatSlots > 0)
+                        ? ext_006FDD40(mesh, numMatSlots - 1, 0)
+                        : lift_field<void*>(self, 0x158);
+                    curMatObj = matObj;
+                    emitMaterialRef(self, matObj, curTexObj, true);
+                } else if (lift_field<uint8_t>(self, 0x14f) != 0 && hasAnySlot == 0) {
+                    void* matObj = lift_field<void*>(self, 0x158);
+                    curMatObj = matObj;
+                    emitMaterialRef(self, matObj, nullptr, false);
+                }
+
+                uint32_t texIdxCounter = baseTexOffset;
+                for (int32_t i = 0; i < numGroups; ++i) {
+                    int32_t cnt = ext_006D8210(mesh, i);
+                    if (allSlotsMode4 == 0) {
+                        void* nextMat = nullptr;
+                        void* nextTex = nullptr;
+                        if (numMatSlots <= 0) {
+                            nextMat = lift_field<void*>(self, 0x158);
+                        } else if (matMode == 4) {
+                            nextMat = ext_006FDD40(mesh, numMatSlots - 1, 0);
+                        } else if (matMode == 3) {
+                            int32_t matIdx = reinterpret_cast<int32_t*>(vertPtr)[i];
+                            nextMat = ext_006FDD40(mesh, matIdx, 0);
+                        } else if (matMode == 1) {
+                            int32_t matIdx = ext_006D8240(mesh, i, 0);
+                            nextMat = ext_006FDD40(mesh, matIdx, 0);
+                        }
+                        if (numTexSlots > 0) {
+                            if (texMode == 4) {
+                                nextTex = ext_006FD600(mesh, numTexSlots - 1, 0);
+                            } else if (texMode == 3) {
+                                int32_t texIdx = reinterpret_cast<int32_t*>(groupPtr)[i];
+                                nextTex = ext_006FD600(mesh, texIdx, 0);
+                            }
+                        }
+                        if (nextMat != curMatObj || nextTex != curTexObj) {
+                            curMatObj = nextMat;
+                            curTexObj = nextTex;
+                            if (nextMat != nullptr) {
+                                emitMaterialRef(self, nextMat, nextTex, true);
+                            }
+                        }
+                    }
+
+                    call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAE6F4);
+                    for (int32_t j = 0; j < cnt; ++j) {
+                        int32_t vIdx = ext_006D8240(mesh, i, j) + static_cast<int32_t>(baseVertOffset);
+                        call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AA8790, vIdx);
+                        if (numMatSlots != 0 || uvBase != nullptr) {
+                            call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AA9444);
+                            if (curMatObj != nullptr) {
+                                uint32_t tIdx = 0;
+                                if (uvIndexMode == 1) {
+                                    tIdx = static_cast<uint32_t>(ext_006D8240(mesh, i, j)) + baseTexOffset;
+                                } else if (uvIndexMode == 2) {
+                                    tIdx = static_cast<uint32_t>(ext_006D8280(mesh, i, j)) + baseTexOffset;
+                                }
+                                if (uvSwap != 0) {
+                                    tIdx = texIdxCounter;
+                                }
+                                texIdxCounter++;
+                                call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AA86A4, tIdx);
+                            }
+                            if (normBase != nullptr) {
+                                int32_t nIdx = ext_006D8240(mesh, i, j) + static_cast<int32_t>(baseVertOffset);
+                                call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAEBC0, nIdx);
+                            }
+                        }
+                    }
+                    call_fprintf(lift_field<std::FILE*>(self, 0xac), (const char*)0x00AAD034);
+                }
+
+                ext_006D80A0();
+                ext_006D80A0();
+                ext_006D80A0();
+                ext_006D80A0();
+                ext_006D80A0();
+            }
+        }
+    }
+
+    if (recursive != 0) {
+        int32_t nChildren = ext_006C2860(node, 0);
+        for (int32_t i = 0; i < nChildren; ++i) {
+            void* child = ext_006C28D0(node, static_cast<uint32_t>(i), 1);
+            fn_007649B0(self, child, recursive);
+        }
+    }
+}
+} // namespace lift_007649B0
