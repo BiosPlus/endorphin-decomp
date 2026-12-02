@@ -12553,3 +12553,273 @@ void fn_0055EAD0(void* self, void* arg1, void* arg2) {
     ext_006C2F10(arg2, 1);
 }
 } // namespace lift_0055EAD0
+
+// [0x0055FAF0]
+namespace lift_0055FAF0 {
+// @name Unknown::exportNode_0055FAF0
+// @class Unknown
+// @summary Exports a node, its child/geometry data, and transform keys to the target scene/object.
+// @field Unknown +0x05c uint8_t[1] field_0x5c
+// @field Unknown +0x16c uint8_t[1] field_0x16c
+// @field Unknown +0x1ba uint8_t field_0x1ba
+// @field Unknown +0x1dc void* field_0x1dc
+// @field Unknown +0x420 void* field_0x420
+// @field Unknown +0x46c void* field_0x46c
+// @field Unknown +0x478 int32_t field_0x478
+
+
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924FD0;
+extern uint32_t mem_00924FD8;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_009250FC;
+extern uint32_t mem_00925134;
+
+void __cdecl ext_00560240(void);
+uint8_t __stdcall ext_00553960(void* obj);
+void* __thiscall ext_006D3560(void* self, const char* name);
+void __thiscall ext_006C2E60(void* self, uint32_t flag);
+uint8_t __thiscall ext_006C27E0(void* self, void* other);
+void __thiscall ext_0055E2D0(void* self, void* arg1, void* arg2);
+float* __thiscall ext_00554DC0(void* self, float* out, float x, float y, float z);
+int32_t __thiscall ext_006D36C0(void* self);
+void __thiscall ext_006D9170(void* self, uint32_t value);
+void* __thiscall ext_006C2F50(void* self, void* newChild);
+void __thiscall ext_0055EAD0(void* self, void* vec, void* target);
+void __thiscall ext_0055E9D0(void* self, void* vec, void* target, int32_t rows, int32_t cols, int32_t mode);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_00673C20(void* self);
+int32_t __cdecl ext_00594000(void);
+void __thiscall ext_00586D00(void* self);
+float* __thiscall ext_00553230(void* self, float* out, float x, float y, float z);
+void __thiscall ext_006D2370(void* self);
+uint32_t __thiscall ext_006D23F0(uint32_t self, uint32_t index);
+void* __thiscall ext_006D2390(void* self, uint32_t arg1);
+void __thiscall ext_006C3490(void* self, uint32_t index, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9);
+void __thiscall ext_006C3520(void* self, uint32_t index, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9);
+void __thiscall ext_006C3420(void* self, uint8_t value);
+void __cdecl ext_006D80A0(void);
+
+namespace {
+
+struct ListIter {
+    void* head;
+    void* cur;
+};
+
+struct Vec3Array {
+    float* begin;
+    float* end;
+    float* cap;
+};
+
+using GetNameFn = void* (__thiscall*)(void* self);
+using VCallVoidPtr2Fn = void* (__thiscall*)(void* self, void* a, void* b);
+using VCallVoidPtr1Fn = void* (__thiscall*)(void* self, void* a);
+using VCallVoidPtr3Fn = void* (__thiscall*)(void* self, void* a, void* b, void* c);
+using VCall1Fn = void (__thiscall*)(void* self, void* a);
+using VCallMeshFn = void (__thiscall*)(void* self, void* vec, int32_t rows, int32_t cols);
+
+static const char* getStdStringCStr(void* stdStrObj) {
+    // MSVCP80 std::string SSO layout: size at +0x14, cap at +0x18; buffer at +0x04 if cap < 16 else *(char**)(+0x04)
+    uint32_t cap = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(stdStrObj) + 0x18);
+    if (cap >= 16) {
+        return *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(stdStrObj) + 0x04);
+    }
+    return reinterpret_cast<const char*>(reinterpret_cast<uint8_t*>(stdStrObj) + 0x04);
+}
+
+static void storeVec3ToBlock(void* blk, float* v) {
+    ext_006D2370(blk);
+    uint32_t base = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(blk)) + 4;
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 0))) = static_cast<double>(v[0]);
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 1))) = static_cast<double>(v[1]);
+    *reinterpret_cast<double*>(static_cast<uintptr_t>(ext_006D23F0(base, 2))) = static_cast<double>(v[2]);
+}
+
+} // namespace
+
+extern uint8_t __thiscall fn_0055FAF0(void* self, void* arg1, void* arg2, uint8_t arg3, uint8_t arg4) {
+    (void)mem_00924ECC;
+    (void)mem_00924FD0;
+    (void)mem_00924FD8;
+    (void)mem_00924FE0;
+    (void)mem_00924FF0;
+    (void)mem_00924FF4;
+    (void)mem_009250FC;
+    (void)mem_00925134;
+    if (false) {
+        ext_00560240();
+    }
+
+    if (ext_00553960(arg1) != 0) {
+        return 0;
+    }
+
+    auto* selfBytes = static_cast<uint8_t*>(self);
+    auto* arg1Bytes = static_cast<uint8_t*>(arg1);
+
+    void** arg1Vt = *reinterpret_cast<void***>(arg1);
+    void* nameObj = reinterpret_cast<GetNameFn>(arg1Vt[0x24 / 4])(arg1);
+    const char* baseName = getStdStringCStr(nameObj);
+
+    char nameBuf[512];
+    std::strncpy(nameBuf, baseName ? baseName : "", sizeof(nameBuf) - 1);
+    nameBuf[sizeof(nameBuf) - 1] = '\0';
+
+    if (lift_field<uint8_t>(self, 0x1ba) != 0 && arg4 != 0) {
+        void* sub = lift_field<void*>(arg1, 0x18c);
+        void* sub4 = static_cast<uint8_t*>(sub) + 4;
+        void** subVt = *reinterpret_cast<void***>(sub4);
+        void* subNameObj = reinterpret_cast<GetNameFn>(subVt[0x24 / 4])(sub4);
+        const char* subName = getStdStringCStr(subNameObj);
+        if (subName) {
+            std::strncat(nameBuf, subName, sizeof(nameBuf) - std::strlen(nameBuf) - 1);
+        }
+    }
+
+    void* field46c = lift_field<void*>(self, 0x46c);
+    void* node = ext_006D3560(field46c, nameBuf);
+
+    if (arg4 == 0) {
+        ext_006C2E60(node, 0);
+        void* obj22c = lift_field<void*>(arg1, 0x22c);
+        if (obj22c != nullptr) {
+            void** objVt = *reinterpret_cast<void***>(obj22c);
+            void* n2Obj = reinterpret_cast<GetNameFn>(objVt[0x24 / 4])(obj22c);
+            reinterpret_cast<VCall1Fn>(objVt[0x5c / 4])(obj22c, n2Obj);
+
+            void* n2Obj2 = reinterpret_cast<GetNameFn>(objVt[0x24 / 4])(obj22c);
+            void* node2 = ext_006D3560(field46c, getStdStringCStr(n2Obj2));
+            ext_006C27E0(node, node2);
+
+            void* obj4 = static_cast<uint8_t*>(obj22c) + 4;
+            void** obj4Vt = *reinterpret_cast<void***>(obj4);
+            void* pose = reinterpret_cast<VCallVoidPtr2Fn>(obj4Vt[0x0c / 4])(obj4, lift_field<void*>(self, 0x420), node2);
+            ext_0055E2D0(self, pose, node2);
+
+            void* listHead = lift_field<void*>(obj22c, 0x160);
+            ListIter iter;
+            iter.head = static_cast<uint8_t*>(obj22c) + 0x15c;
+            iter.cur = *reinterpret_cast<void**>(listHead);
+
+            while (iter.cur != listHead) {
+                void* item = lift_field<void*>(iter.cur, 0x28);
+                void* target = lift_field<void*>(item, 0x15c);
+                if (target == nullptr) {
+                    target = static_cast<uint8_t*>(lift_field<void*>(obj22c, 0x158)) + 0x24;
+                }
+
+                void* itemNameObj = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(item))[0x24 / 4])(item);
+                void* objNameObj = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(obj22c))[0x24 / 4])(obj22c);
+                char itemBuf[512];
+                std::snprintf(itemBuf, sizeof(itemBuf), "%s_%s",
+                              getStdStringCStr(objNameObj) ? getStdStringCStr(objNameObj) : "",
+                              getStdStringCStr(itemNameObj) ? getStdStringCStr(itemNameObj) : "");
+
+                void* itemNode = ext_006D3560(field46c, itemBuf);
+                ext_006C27E0(node2, itemNode);
+
+                Vec3Array vec{nullptr, nullptr, nullptr};
+                void* targetC = lift_field<void*>(target, 0x0c);
+                void** targetVt = *reinterpret_cast<void***>(targetC);
+                reinterpret_cast<VCallMeshFn>(targetVt[0x40 / 4])(targetC, &vec, 0x1d, 0x1e);
+
+                for (float* p = vec.begin; p < vec.end; p += 3) {
+                    float tmp[3];
+                    float* scaled = ext_00554DC0(selfBytes + 0x16c, tmp, p[0], p[1], p[2]);
+                    p[0] = scaled[0];
+                    p[1] = scaled[1];
+                    p[2] = scaled[2];
+                }
+
+                int32_t mode = lift_field<int32_t>(target, 0x08);
+                switch (mode) {
+                    case 1:
+                        ext_0055EAD0(self, &vec, itemNode);
+                        break;
+                    case 2:
+                        ext_0055E9D0(self, &vec, itemNode, 0x1d, 0x1e, 1);
+                        break;
+                    case 3:
+                    case 4:
+                        ext_0055E9D0(self, &vec, itemNode, 0x1d, 0x1e, 4);
+                        break;
+                    default:
+                        break;
+                }
+
+                void* item4 = static_cast<uint8_t*>(item) + 4;
+                void** item4Vt = *reinterpret_cast<void***>(item4);
+                void* itemPose = reinterpret_cast<VCallVoidPtr2Fn>(item4Vt[0x08 / 4])(item4, lift_field<void*>(self, 0x420), itemNode);
+                ext_0055E2D0(self, itemPose, itemNode);
+
+                if (vec.begin != nullptr) {
+                    ext_006A5C5C(vec.begin);
+                }
+
+                ext_00673C20(&iter);
+                listHead = lift_field<void*>(obj22c, 0x160);
+            }
+        }
+    } else {
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006D36C0(field46c)));
+        ext_006D9170(child, arg3 != 0 ? 0u : 2u);
+        ext_006C2F50(node, child);
+    }
+
+    float mat[16] = {
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f
+    };
+
+    void* arg1_4 = arg1Bytes + 4;
+    void** arg1_4Vt = *reinterpret_cast<void***>(arg1_4);
+    void* matSrc = nullptr;
+    if (arg3 != 0) {
+        ext_00586D00(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000())));
+        uint8_t tmpBuf[64];
+        matSrc = reinterpret_cast<VCallVoidPtr3Fn>(arg1_4Vt[0x10 / 4])(arg1_4, tmpBuf, lift_field<void*>(self, 0x1dc), lift_field<void*>(self, 0x420));
+    } else {
+        matSrc = reinterpret_cast<VCallVoidPtr1Fn>(arg1_4Vt[0x0c / 4])(arg1_4, lift_field<void*>(self, 0x420));
+    }
+    std::memcpy(mat, matSrc, sizeof(mat));
+
+    if (lift_field<int32_t>(self, 0x478) == 1) {
+        float tmp1[3];
+        float* v1 = ext_00553230(selfBytes + 0x5c, tmp1,
+                                 lift_field<float>(arg1, 0x210),
+                                 lift_field<float>(arg1, 0x214),
+                                 lift_field<float>(arg1, 0x218));
+        uint8_t blk1[0x40];
+        storeVec3ToBlock(blk1, v1);
+        uint32_t stackArg1[8];
+        ext_006D2390(stackArg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(blk1)));
+        ext_006C3490(node, 0, stackArg1[0], stackArg1[1], stackArg1[2], stackArg1[3], stackArg1[4], stackArg1[5], stackArg1[6], stackArg1[7]);
+
+        float tmp2[3];
+        float* v2 = ext_00553230(selfBytes + 0x5c, tmp2,
+                                 lift_field<float>(arg1, 0x21c),
+                                 lift_field<float>(arg1, 0x220),
+                                 lift_field<float>(arg1, 0x224));
+        uint8_t blk2[0x40];
+        storeVec3ToBlock(blk2, v2);
+        uint32_t stackArg2[8];
+        ext_006D2390(stackArg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(blk2)));
+        ext_006C3520(node, 0, stackArg2[0], stackArg2[1], stackArg2[2], stackArg2[3], stackArg2[4], stackArg2[5], stackArg2[6], stackArg2[7]);
+
+        ext_006C3420(node, 1);
+        ext_006D80A0();
+        ext_006D80A0();
+    }
+
+    ext_0055E2D0(self, mat, node);
+    ext_006C27E0(arg2, node);
+
+    return 1;
+}
+} // namespace lift_0055FAF0
