@@ -9953,3 +9953,46 @@ extern void __cdecl fn_00869530(uint32_t* state, const uint8_t* block) {
     ext_008692F0(reinterpret_cast<uint8_t*>(x), 0, 0x40);
 }
 } // namespace lift_00869530
+
+// [0x008693B0] sub_008693B0 (176 bytes)
+namespace lift_008693B0 {
+// Known callee 0x00869310: CopyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst; no-op when count is zero.)
+extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count);
+// Known callee 0x00869530: md5Transform (MD5 compression of one 64-byte block into the 128-bit state.)
+extern void ext_00869530(uint32_t* state, const uint8_t* block);
+
+// @name MD5Context::update_008693B0
+// @class MD5Context
+// @summary Feeds `len` bytes into an MD5 context: updates the 64-bit bit count, fills and transforms the pending 64-byte block, then buffers the remainder.
+// @field MD5Context +0x10 uint32_t bitCountLo
+// @field MD5Context +0x14 uint32_t bitCountHi
+// @field MD5Context +0x18 uint8_t buffer[64]
+void fn_008693B0(void* self, const uint8_t* data, uint32_t len) {
+    uint32_t& bitCountLo = lift_field<uint32_t>(self, 0x10);
+    uint32_t& bitCountHi = lift_field<uint32_t>(self, 0x14);
+    uint8_t* buffer = &lift_field<uint8_t>(self, 0x18);
+    uint32_t* state = static_cast<uint32_t*>(self);
+
+    uint32_t index = (bitCountLo >> 3) & 0x3f;
+    uint32_t bits = len << 3;
+    uint32_t newLo = bitCountLo + bits;
+    bitCountLo = newLo;
+    if (newLo < bits) {
+        ++bitCountHi;
+    }
+    bitCountHi += len >> 29;
+
+    uint32_t fill = 64 - index;
+    uint32_t off = 0;
+    if (len >= fill) {
+        ext_00869310(buffer + index, data, fill);
+        ext_00869530(state, buffer);
+        for (off = fill; off + 64 <= len; off += 64) {
+            ext_00869530(state, data + off);
+        }
+        index = 0;
+    }
+
+    ext_00869310(buffer + index, data + off, len - off);
+}
+} // namespace lift_008693B0
