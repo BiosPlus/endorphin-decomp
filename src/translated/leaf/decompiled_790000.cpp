@@ -7698,3 +7698,60 @@ void __thiscall sub_00792A80(void* self) {
     ext_00792470(self);
 }
 } // namespace lift_00792A80
+
+// [0x0079AE50] sub_0079AE50 (239 bytes)
+namespace lift_0079AE50 {
+extern int32_t ext_007B1920(const char* mode, uint32_t a2);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
+extern void* ext_0079AC80(int32_t ifd, const char* name, const char* mode);
+extern uintptr_t mem_009241FC;
+extern uintptr_t mem_00924190;
+
+// @name OpenFileByModeFlags_0079AE50
+// @summary Parses a mode string, opens the file via CreateFileW (UTF-8 path), and wraps the handle in a TIFF handle; returns null on bad mode or open failure.
+void* fn_0079AE50(const char* filename, const char* mode) {
+    using MultiByteToWideCharFn = int(__stdcall*)(uint32_t, uint32_t, const char*, int, wchar_t*, int);
+    using CreateFileWFn = uint32_t(__stdcall*)(const wchar_t*, uint32_t, uint32_t, void*, uint32_t, uint32_t, void*);
+
+    const uint32_t kErrTag = 0x0099748Cu;   // format/context tag passed to Parse and error hook
+    const uint32_t kHookSlot = 0x00AAFC30u; // hook context passed to error dispatch
+
+    const int32_t flags = ext_007B1920(mode, kErrTag);
+
+    uint32_t disposition;
+    if (flags > 0x102) {
+        if (flags == 0x202 || flags == 0x302) {
+            disposition = 2;
+        } else {
+            return nullptr;
+        }
+    } else if (flags == 0x102) {
+        disposition = 4;
+    } else if (flags == 0) {
+        disposition = 3;
+    } else if (flags == 2) {
+        disposition = 4;
+    } else {
+        return nullptr;
+    }
+
+    wchar_t wpath[0x400];
+    reinterpret_cast<MultiByteToWideCharFn>(mem_009241FC)(
+        0xFDE9u, 0u, filename, -1, wpath, 0x400);
+
+    // Non-zero flags -> read/write access and normal attributes; zero -> read-only.
+    const bool nonzero = (flags != 0);
+    const uint32_t attributes = nonzero ? 0x80u : 0x01u;
+    const uint32_t access = nonzero ? 0xC0000000u : 0x80000000u;
+
+    const uint32_t handle = reinterpret_cast<CreateFileWFn>(mem_00924190)(
+        wpath, access, 1u, nullptr, disposition, attributes, nullptr);
+
+    if (handle == 0xFFFFFFFFu) {
+        ext_0079B140(kErrTag, kHookSlot, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(filename)));
+        return nullptr;
+    }
+
+    return ext_0079AC80(static_cast<int32_t>(handle), filename, mode);
+}
+} // namespace lift_0079AE50
