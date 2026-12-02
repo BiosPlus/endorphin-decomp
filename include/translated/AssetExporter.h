@@ -10,6 +10,7 @@ namespace lifted_layout {
 struct AssetExporter_Fields {
     // +0x4   void*                    handlerManager  (evidence: 0x0075AFE0, 0x0077D4D0)
     // +0xAC  void*                    archiveWriter  (evidence: 0x0075AFE0, 0x0077D4D0) // CONFLICT: multiple definitions at +0xAC
-    // +0xAC  void*                    field_0xAC  (evidence: 0x0075A890) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    field_0xAC  (evidence: 0x0075A890, 0x0077D240) // CONFLICT: multiple definitions at +0xAC
+    // +0xB4  void*                    field_0xB4  (evidence: 0x0077D240)
 };
 } // namespace lifted_layout
