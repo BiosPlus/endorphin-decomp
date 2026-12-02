@@ -12243,3 +12243,114 @@ void fn_0050F100(void* self) {
     }
 }
 } // namespace lift_0050F100
+
+// [0x005030C0]
+namespace lift_005030C0 {
+// @name Unknown::resetAndRebuild_005030C0
+// @class Unknown
+// @summary Logs reset, deletes temporary directory, reseeds RNG, rebuilds entry lists, and refreshes active sub-entries.
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x18 void* field_0x18
+// @field Unknown +0x44 uint8_t field_0x44
+// @field Unknown +0x48 void* field_0x48
+// @field Unknown +0x8C uint8_t field_0x8C
+// @field Unknown +0xA8 uint8_t field_0xA8
+
+extern void* __cdecl ext_00435D00(void* os, const void* str);
+extern void* __cdecl ext_00663880(void* out, const void* path);
+extern void __cdecl ext_00663CD0(void* pathStr);
+extern uint32_t __cdecl ext_006953F0(void);
+extern void* __cdecl ext_006955D0(void);
+extern void __thiscall ext_00695390(void* self, uint32_t seed, uint8_t flag);
+extern void __thiscall ext_0050EEA0(void* self, uint32_t flag);
+extern void __thiscall ext_00502650(void* self);
+extern void* __thiscall ext_006609B0(void* self, void* arg1);
+extern void __thiscall ext_004B5250(void* self, uint32_t arg0);
+extern void __thiscall ext_004B62E0(void* self, const void* arg0);
+extern void* __thiscall ext_00492210(void* self);
+extern void __thiscall ext_006601E0(void* self);
+
+extern void* mem_00924E90;
+extern void* mem_00924FA0;
+extern void* mem_00924E98;
+extern void* mem_00924ECC;
+extern void* mem_00924FF4;
+extern void* mem_00924FE4;
+extern void* mem_00924E94;
+
+extern const char mem_0094EF6C[];
+extern const char mem_0094EF64[];
+extern const char mem_0094EF58[];
+extern const char mem_0094EF48[];
+extern const char mem_0094EF38[];
+extern const char mem_0094EF08[];
+
+void __thiscall fn_005030C0(void* self) {
+    using OStreamManip = void* (__thiscall*)(void*, void*);
+    using StrConcatCStr = void* (__cdecl*)(void*, const void*, const char*);
+    using StrCtorCStr = void* (__thiscall*)(void*, const char*);
+    using StrDtor = void (__thiscall*)(void*);
+
+    void* os = ext_00435D00(mem_00924FA0, mem_0094EF6C);
+    (*reinterpret_cast<OStreamManip*>(&mem_00924E98))(os, mem_00924E90);
+
+    alignas(8) uint8_t tempStr[0x1C];
+    void* concatRes = (*reinterpret_cast<StrConcatCStr*>(&mem_00924ECC))(
+        tempStr, static_cast<uint8_t*>(self) + 0x8C, mem_0094EF64);
+
+    alignas(8) uint8_t dirStr[0x1C];
+    ext_00663880(dirStr, concatRes);
+    ext_00663CD0(dirStr);
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tempStr);
+
+    uint8_t* f14 = lift_field<uint8_t*>(self, 0x14);
+    uint32_t seed = lift_field<uint32_t>(f14, 0x14);
+    if (seed == 0) {
+        seed = ext_006953F0();
+    }
+    lift_field<uint32_t>(f14, 0x18) = seed;
+    void* rng = ext_006955D0();
+    ext_00695390(rng, seed, 1);
+
+    f14 = lift_field<uint8_t*>(self, 0x14);
+    uint8_t* f48 = lift_field<uint8_t*>(self, 0x48);
+    lift_field<void*>(f48, 0x08) = f14 + 0x0C;
+    lift_field<void*>(f48, 0x0C) = f14 + 0xA4;
+
+    uint8_t flagA8 = lift_field<uint8_t>(self, 0xA8);
+    ext_0050EEA0(static_cast<uint8_t*>(self) + 0x44, flagA8);
+
+    if (lift_field<uint8_t>(self, 0xA8) == 0) {
+        ext_00502650(self);
+    }
+
+    if (lift_field<void*>(self, 0x18) != nullptr) {
+        alignas(8) uint8_t guard[0x18];
+        ext_006609B0(guard, static_cast<uint8_t*>(self) + 0x10);
+
+        try {
+            uint8_t* f18 = lift_field<uint8_t*>(self, 0x18);
+            void* edi = lift_field<void*>(f18, 0x60);
+            ext_004B5250(edi, 0);
+
+            const char* const labels[3] = {mem_0094EF58, mem_0094EF48, mem_0094EF38};
+            for (int i = 0; i < 3; ++i) {
+                (*reinterpret_cast<StrCtorCStr*>(&mem_00924FE4))(tempStr, labels[i]);
+                ext_004B62E0(edi, tempStr);
+                (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(tempStr);
+            }
+
+            ext_00492210(lift_field<void*>(self, 0x18));
+        } catch (const uint8_t* ex) {
+            using OStreamStr = void* (__cdecl*)(void*, const void*);
+            void* errOs = ext_00435D00(mem_00924FA0, mem_0094EF08);
+            errOs = (*reinterpret_cast<OStreamStr*>(&mem_00924E94))(errOs, ex + 0x0C);
+            (*reinterpret_cast<OStreamManip*>(&mem_00924E98))(errOs, mem_00924E90);
+        }
+        ext_006601E0(guard);
+    }
+
+    lift_field<uint8_t>(self, 0xA8) = 0;
+}
+} // namespace lift_005030C0
