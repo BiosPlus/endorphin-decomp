@@ -8960,3 +8960,299 @@ uint8_t __thiscall fn_00697340(void* self, uint32_t arg1, uint32_t arg2, uint8_t
     return 1;
 }
 } // namespace lift_00697340
+
+// [0x0069CBD0]
+namespace lift_0069CBD0 {
+// @name Unknown::deserializeFromBase64
+// @class Unknown
+// @summary Decodes a base64-encoded binary stream and populates child objects, string table, lookup entries, and pairs.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x10 void* field_0x10
+// @field Unknown +0x40 uint8_t[16] field_0x40
+// @field Unknown +0x60 uint8_t[16] field_0x60
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8C
+
+
+struct RefPair {
+    uint32_t id;
+    void* obj;
+};
+
+struct VecHeader {
+    uint32_t pad0;
+    uint32_t begin;
+    uint32_t end;
+};
+
+struct StdString28 {
+    uint8_t data[28];
+};
+
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_00A1AAEC;
+extern uint32_t mem_0098FB90;
+
+extern void* __thiscall ext_006A0670(void* self);
+extern void __thiscall ext_00698E60(void* self, const void* str);
+extern int32_t __thiscall ext_00698A90(void* self, uint32_t* cursor);
+extern void __thiscall ext_004ED7D0(void* self, uint32_t count, RefPair val);
+extern void* __thiscall ext_00698AD0(void* self, void* sret, uint32_t* offset_ptr);
+extern void* __cdecl ext_00660A50();
+extern void __thiscall ext_00672020(void* self);
+extern void* __thiscall ext_006A2C30(void* self, const void* arg1, void* arg2);
+extern void __stdcall ext_006A6DD2(void* ex, uint32_t throwInfo);
+extern void __thiscall ext_004DA180(void* self, uint32_t n, StdString28 val);
+extern void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
+extern uint8_t __thiscall ext_00698A70(void* self, uint32_t* cursor);
+extern uint32_t __cdecl ext_00686E60(void* arg0);
+extern RefPair* __cdecl ext_0048FC00(RefPair* first, RefPair* last, RefPair* dest);
+extern void __thiscall ext_006722F0(void* self, void* a1, void* a2);
+extern void* __thiscall ext_006609B0(void* self, void* arg1);
+extern void* __thiscall ext_00660D50(void* self, void* out, void* a1, uint32_t a2, uint32_t a3);
+extern void __thiscall ext_006601E0(void* self);
+extern void __fastcall ext_0065F440(void* self);
+extern void __thiscall ext_005148F0(void* self, uint32_t newCap);
+extern void __thiscall ext_00412690(void* self, uint32_t arg1);
+extern void __thiscall ext_00436F30(void* self);
+
+static inline void call_invalid_param() {
+    auto fn = reinterpret_cast<void(__cdecl*)()>(mem_00925134);
+    fn();
+}
+
+static inline void str_ctor(void* s) {
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8);
+    fn(s);
+}
+
+static inline void str_assign(void* dst, const void* src) {
+    auto fn = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FDC);
+    fn(dst, src);
+}
+
+static inline void str_dtor(void* s) {
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
+    fn(s);
+}
+
+static inline void release_ref_pair(RefPair* p) {
+    if (p->obj) {
+        auto vtbl = *reinterpret_cast<uint32_t**>(p->obj);
+        auto fn = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[0x78 / 4]);
+        fn(p->obj, p);
+    }
+}
+
+static inline void copy_ref_pair(RefPair* dst, RefPair* src) {
+    if (dst == src) return;
+    release_ref_pair(dst);
+    dst->obj = src->obj;
+    if (src->obj) {
+        auto vtbl = *reinterpret_cast<uint32_t**>(src->obj);
+        auto fn = reinterpret_cast<uint32_t*(__thiscall*)(void*, uint32_t*, void*)>(vtbl[0x70 / 4]);
+        uint32_t tmp_id = 0;
+        dst->id = *fn(src->obj, &tmp_id, src);
+    } else {
+        dst->id = 0;
+    }
+}
+
+static inline void throw_parse_error(const void* msg, void* self) {
+    uint8_t ex_buf[64];
+    ext_006A2C30(ex_buf, msg, self);
+    ext_006A6DD2(ex_buf, mem_00A1AAEC);
+}
+
+uint8_t __thiscall fn_0069CBD0(void* self, const void* str) {
+    uint8_t vec[16];
+    ext_006A0670(vec);
+    ext_00698E60(vec, str);
+
+    auto* vec_hdr = reinterpret_cast<VecHeader*>(vec);
+    int32_t vec_size = vec_hdr->begin ? static_cast<int32_t>(vec_hdr->end - vec_hdr->begin) : 0;
+
+    uint32_t cursor = 0;
+    int32_t count1 = ext_00698A90(vec, &cursor);
+    void* vec60 = static_cast<uint8_t*>(self) + 0x60;
+    RefPair default_pair{0, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B599BC))};
+    ext_004ED7D0(vec60, static_cast<uint32_t>(count1), default_pair);
+
+    StdString28 s;
+    str_ctor(&s);
+
+    for (int32_t i = 0; i < count1 && i < vec_size; ++i) {
+        StdString28 tmp;
+        void* tmp_ptr = ext_00698AD0(vec, &tmp, &cursor);
+        str_assign(&s, tmp_ptr);
+        str_dtor(&tmp);
+
+        uint32_t idx = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        auto* v60_hdr = reinterpret_cast<VecHeader*>(vec60);
+        if (!v60_hdr->begin || idx >= static_cast<uint32_t>(static_cast<int32_t>(v60_hdr->end - v60_hdr->begin) >> 3)) {
+            call_invalid_param();
+        }
+        auto* elem = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v60_hdr->begin)) + idx;
+
+        void* resolver = ext_00660A50();
+        auto r_vtbl = *reinterpret_cast<uint32_t**>(resolver);
+        auto r_vfunc5 = reinterpret_cast<RefPair*(__thiscall*)(void*, RefPair*, void*, uint32_t, uint32_t)>(r_vtbl[0x14 / 4]);
+        RefPair out_pair{0, nullptr};
+        RefPair* res = r_vfunc5(
+            resolver,
+            &out_pair,
+            &s,
+            lift_field<uint32_t>(self, 0x88),
+            lift_field<uint32_t>(self, 0x8C));
+
+        copy_ref_pair(elem, res);
+        release_ref_pair(&out_pair);
+
+        if (!elem->obj || elem->obj == reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B599BC))) {
+            throw_parse_error(&s, self);
+        }
+        ext_00672020(elem);
+    }
+
+    int32_t count2 = ext_00698A90(vec, &cursor);
+    void* vec40 = static_cast<uint8_t*>(self) + 0x40;
+    StdString28 empty_str;
+    str_ctor(&empty_str);
+    ext_004DA180(vec40, static_cast<uint32_t>(count2), empty_str);
+
+    for (int32_t k = count2; k > 0; --k) {
+        uint32_t idx = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        StdString28 tmp;
+        void* tmp_ptr = ext_00698AD0(vec, &tmp, &cursor);
+        auto* v40_hdr = reinterpret_cast<VecHeader*>(vec40);
+        if (!v40_hdr->begin || idx >= static_cast<uint32_t>(static_cast<int32_t>(v40_hdr->end - v40_hdr->begin) / 28)) {
+            call_invalid_param();
+        }
+        auto* dst_str = reinterpret_cast<StdString28*>(static_cast<uintptr_t>(v40_hdr->begin)) + idx;
+        str_assign(dst_str, tmp_ptr);
+        str_dtor(&tmp);
+    }
+
+    int32_t count3 = ext_00698A90(vec, &cursor);
+    void* vec10 = lift_field<void*>(self, 0x10);
+    ext_004B69A0(vec10, static_cast<uint32_t>(count3), 0);
+    for (int32_t m = 0; m < count3; ++m) {
+        uint8_t b = ext_00698A70(vec, &cursor);
+        uint32_t entry = ext_00686E60(reinterpret_cast<void*>(static_cast<uintptr_t>(b)));
+        auto* v10_hdr = reinterpret_cast<VecHeader*>(vec10);
+        if (!v10_hdr->begin || static_cast<uint32_t>(m) >= static_cast<uint32_t>(static_cast<int32_t>(v10_hdr->end - v10_hdr->begin) >> 2)) {
+            call_invalid_param();
+        }
+        reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(v10_hdr->begin))[m] = entry;
+    }
+
+    int32_t count4 = ext_00698A90(vec, &cursor);
+    void* vec08 = lift_field<void*>(self, 0x08);
+    auto* v08_hdr = reinterpret_cast<VecHeader*>(vec08);
+    if (v08_hdr->begin > v08_hdr->end) {
+        call_invalid_param();
+    }
+    if (v08_hdr->begin != v08_hdr->end) {
+        auto* first = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v08_hdr->begin));
+        auto* last = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v08_hdr->end));
+        ext_0048FC00(last, last, first);
+        for (RefPair* p = first; p != last; ++p) {
+            release_ref_pair(p);
+        }
+        v08_hdr->end = v08_hdr->begin;
+    }
+    ext_004ED7D0(vec08, static_cast<uint32_t>(count4), default_pair);
+
+    int32_t count5 = ext_00698A90(vec, &cursor);
+    for (int32_t n = count5; n > 0; --n) {
+        uint32_t src_idx = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        uint32_t dst_idx = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        auto* v60_hdr = reinterpret_cast<VecHeader*>(vec60);
+        if (!v60_hdr->begin || src_idx >= static_cast<uint32_t>(static_cast<int32_t>(v60_hdr->end - v60_hdr->begin) >> 3)) {
+            call_invalid_param();
+        }
+        auto* src = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v60_hdr->begin)) + src_idx;
+        if (!v08_hdr->begin || dst_idx >= static_cast<uint32_t>(static_cast<int32_t>(v08_hdr->end - v08_hdr->begin) >> 3)) {
+            call_invalid_param();
+        }
+        auto* dst = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v08_hdr->begin)) + dst_idx;
+        copy_ref_pair(dst, src);
+    }
+
+    for (int32_t b_idx = 0; b_idx < count4; ++b_idx) {
+        if (!v08_hdr->begin || static_cast<uint32_t>(b_idx) >= static_cast<uint32_t>(static_cast<int32_t>(v08_hdr->end - v08_hdr->begin) >> 3)) {
+            call_invalid_param();
+        }
+        auto* item = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v08_hdr->begin)) + b_idx;
+        if (!item->obj || item->obj == reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B599BC))) {
+            ext_006722F0(item, vec, &cursor);
+        } else {
+            RefPair tmp_pair = default_pair;
+            ext_006722F0(&tmp_pair, vec, &cursor);
+            auto vtbl = *reinterpret_cast<uint32_t**>(tmp_pair.obj);
+            auto fn88 = reinterpret_cast<void(__thiscall*)(void*, RefPair*, RefPair*)>(vtbl[0x88 / 4]);
+            fn88(tmp_pair.obj, &tmp_pair, item);
+            copy_ref_pair(item, &tmp_pair);
+            release_ref_pair(&tmp_pair);
+        }
+    }
+
+    int32_t count6 = ext_00698A90(vec, &cursor);
+    for (int32_t p = 0; p < count6; ++p) {
+        uint32_t str_idx = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        uint32_t obj_idx = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        if (!v08_hdr->begin || obj_idx >= static_cast<uint32_t>(static_cast<int32_t>(v08_hdr->end - v08_hdr->begin) >> 3)) {
+            call_invalid_param();
+        }
+        auto* elem = reinterpret_cast<RefPair*>(static_cast<uintptr_t>(v08_hdr->begin)) + obj_idx;
+        uint32_t u32_idx = elem->id;
+
+        auto* v10_hdr = reinterpret_cast<VecHeader*>(vec10);
+        if (!v10_hdr->begin || u32_idx >= static_cast<uint32_t>(static_cast<int32_t>(v10_hdr->end - v10_hdr->begin) >> 2)) {
+            call_invalid_param();
+        }
+        uint32_t u32_val = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(v10_hdr->begin))[u32_idx];
+
+        uint32_t temp_obj[2] = {mem_0098FB90, u32_val};
+        uint8_t resolver_scope[16];
+        ext_006609B0(resolver_scope, temp_obj);
+
+        auto* v40_hdr = reinterpret_cast<VecHeader*>(vec40);
+        if (!v40_hdr->begin || str_idx >= static_cast<uint32_t>(static_cast<int32_t>(v40_hdr->end - v40_hdr->begin) / 28)) {
+            call_invalid_param();
+        }
+        auto* name_str = reinterpret_cast<StdString28*>(static_cast<uintptr_t>(v40_hdr->begin)) + str_idx;
+
+        RefPair out_pair{0, nullptr};
+        RefPair* res = static_cast<RefPair*>(ext_00660D50(resolver_scope, &out_pair, name_str, 0, 0));
+        copy_ref_pair(elem, res);
+        release_ref_pair(&out_pair);
+
+        if (!elem->obj || elem->obj == reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B599BC))) {
+            throw_parse_error(name_str, self);
+        }
+        elem->id = u32_idx;
+        ext_006601E0(resolver_scope);
+        ext_0065F440(temp_obj);
+    }
+
+    int32_t count7 = ext_00698A90(vec, &cursor);
+    void* vec04 = lift_field<void*>(self, 0x04);
+    ext_005148F0(vec04, static_cast<uint32_t>(count7));
+    for (int32_t q = 0; q < count7 && q < vec_size; ++q) {
+        uint32_t pair[2];
+        pair[0] = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        pair[1] = static_cast<uint32_t>(ext_00698A90(vec, &cursor));
+        ext_00412690(vec04, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair)));
+    }
+
+    str_dtor(&s);
+    ext_00436F30(vec);
+    return 1;
+}
+} // namespace lift_0069CBD0
