@@ -5467,3 +5467,136 @@ int32_t __cdecl fn_007E7A20(void* pair, void* result) {
     return lift_field<int32_t>(result, 0x1c);
 }
 } // namespace lift_007E7A20
+
+// [0x007EEDB0] sub_007EEDB0 (799 bytes)
+namespace lift_007EEDB0 {
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern float ext_007C6F30(void* self);
+extern uint32_t ext_007C7000(uint32_t self);
+extern uint32_t ext_007CA8D0(uint32_t arg0);
+extern float ext_007CB970(void* self);
+extern float ext_007CAFC0(void* self);
+extern void ext_007E48D0(float* self, const float* a, const float* b);
+extern uint8_t ext_007EE320(
+    float* out0,
+    float* outNormal,
+    float* outDist,
+    float** outEndPtr,
+    float c,
+    uint32_t g1Plus10,
+    float ta,
+    float tb,
+    float* mtx,
+    float p0A0);
+
+extern double mem_009453D8;
+extern double mem_0099D158;
+extern uint32_t mem_0094CE80;
+extern double mem_0092A280;
+
+// @name Unknown::intersectBoxCylinderContacts_007EEDB0
+// @class Unknown
+// @summary Runs box-cylinder SAT intersection, classifies the contact normal, and appends transformed 40-byte contact records to the output buffer.
+// @field Unknown +0x00 uint32_t field_0x00
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x08 int32_t field_0x08
+// @field Unknown +0x0c int32_t field_0x0c
+// @field Unknown +0x10 float field_0x10
+// @field Unknown +0x14 float field_0x14
+// @field Unknown +0x18 float field_0x18
+// @field Unknown +0x1c int32_t field_0x1c
+extern uint8_t fn_007EEDB0(void* self, void* dst)
+{
+    auto P = [](uint32_t v) -> void* { return reinterpret_cast<void*>(static_cast<uintptr_t>(v)); };
+
+    const uint32_t p0 = lift_field<uint32_t>(self, 0x00);
+    const uint32_t p4 = lift_field<uint32_t>(self, 0x04);
+
+    const float* a = static_cast<const float*>(P(ext_007C6F70(p0)));
+    const float* b = static_cast<const float*>(P(ext_007C6F70(p4)));
+
+    const double d1 = static_cast<double>(ext_007C6F30(P(p4)));
+    const float r2 = ext_007C6F30(P(p0));
+    const float c = static_cast<float>(static_cast<double>(r2) + d1);
+
+    const uint32_t g1 = ext_007C7000(p0);
+    const uint32_t g2 = ext_007C7000(p4);
+    const uint32_t p0Head = lift_field<uint32_t>(P(p0), 0x00);
+
+    lift_field<int32_t>(dst, 0x0c) = 0;
+    lift_field<int32_t>(dst, 0x1c) = 0;
+
+    const uint32_t g1Plus10 = ext_007CA8D0(g1);
+    const float ta = ext_007CB970(P(g2));
+    const float tb = ext_007CAFC0(P(g2));
+
+    float mtx[16];
+    ext_007E48D0(mtx, a, b);
+
+    float pts[128 * 3];
+    float* outEndPtr = pts;
+    float outNormal[3] = {};
+    float out0[3] = {};
+    float outDist = 0.0f;
+    const float p0A0 = lift_field<float>(P(p0Head), 0xa0);
+
+    if (!ext_007EE320(out0, outNormal, &outDist, &outEndPtr, c, g1Plus10, ta, tb, mtx, p0A0)) {
+        return 0;
+    }
+
+    const double eps = mem_009453D8;
+    const uint32_t f0 = (static_cast<double>(outNormal[0]) > eps) ? 1u : 0u;
+    const uint32_t f1 = (static_cast<double>(outNormal[1]) > eps) ? 1u : 0u;
+    const uint32_t f2 = (static_cast<double>(outNormal[2]) > eps) ? 1u : 0u;
+    const uint32_t flagsBase = static_cast<uint16_t>(f0 + f1 + f2);
+
+    const float dot = mtx[8] * outNormal[0] + mtx[9] * outNormal[1] + mtx[10] * outNormal[2];
+    const float dotSq = dot * dot;
+
+    uint32_t flagType = 3;
+    if (static_cast<double>(dotSq) > mem_0099D158) {
+        flagType = 2;
+    } else if (dotSq < std::bit_cast<float>(mem_0094CE80)) {
+        flagType = 1;
+    }
+
+    const float dstNx = a[4] * outNormal[1] + a[0] * outNormal[0] + a[8] * outNormal[2];
+    const float dstNy = a[5] * outNormal[1] + a[1] * outNormal[0] + a[9] * outNormal[2];
+    const float dstNz = a[6] * outNormal[1] + a[2] * outNormal[0] + a[10] * outNormal[2];
+
+    lift_field<float>(dst, 0x10) = dstNx;
+    lift_field<float>(dst, 0x14) = dstNy;
+    lift_field<float>(dst, 0x18) = dstNz;
+
+    uint8_t* rec = static_cast<uint8_t*>(P(lift_field<uint32_t>(dst, 0x04)));
+    lift_field<int32_t>(dst, 0x0c) = 0;
+
+    if (outEndPtr != pts) {
+        const double thresh = static_cast<double>(ta) * mem_0092A280;
+        const int32_t cap = lift_field<int32_t>(dst, 0x08);
+        for (const float* p = pts; p != outEndPtr; p += 3) {
+            if (lift_field<int32_t>(dst, 0x0c) >= cap) {
+                break;
+            }
+            const float proj = (p[1] * outNormal[1] + p[0] * outNormal[0] + p[2] * outNormal[2]) - outDist;
+            if (thresh > static_cast<double>(proj)) {
+                const uint16_t flags = static_cast<uint16_t>((flagType << 2) | flagsBase);
+                lift_field<float>(rec, 0x00) = a[0] * p[0] + a[4] * p[1] + a[8] * p[2] + a[12];
+                lift_field<float>(rec, 0x04) = a[5] * p[1] + a[1] * p[0] + a[9] * p[2] + a[13];
+                lift_field<float>(rec, 0x08) = a[6] * p[1] + a[2] * p[0] + a[10] * p[2] + a[14];
+                lift_field<float>(rec, 0x0c) = lift_field<float>(dst, 0x10);
+                lift_field<float>(rec, 0x10) = lift_field<float>(dst, 0x14);
+                lift_field<float>(rec, 0x14) = lift_field<float>(dst, 0x18);
+                lift_field<float>(rec, 0x18) = proj;
+                lift_field<uint16_t>(rec, 0x1c) = flags;
+                lift_field<int32_t>(dst, 0x0c) += 1;
+                rec += 0x28;
+            }
+        }
+    }
+
+    const uint8_t ok = (lift_field<int32_t>(dst, 0x0c) > 0) ? 1 : 0;
+    lift_field<int32_t>(dst, 0x1c) = ok;
+    return ok;
+}
+} // namespace lift_007EEDB0
