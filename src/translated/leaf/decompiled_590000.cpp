@@ -8422,3 +8422,56 @@ void __thiscall fn_0059B800(void* self) {
     }
 }
 } // namespace lift_0059B800
+
+// [0x00596FC0]
+namespace lift_00596FC0 {
+// @name Unknown::drainPendingRangeAndTeardown_00596FC0
+// @class Unknown
+// @summary Forwards to the sub-object at +0xF8, then walks the pending pointer range backwards calling resetAndTeardown_005A1640 on each entry with this + 0x168.
+// @field Unknown +0xf8 void* subobject_f8
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x23c uint32_t pending_begin
+// @field Unknown +0x240 uint32_t pending_end
+
+
+extern void __thiscall ext_00642600(void* self);
+extern void __thiscall ext_005A1640(void* self, uint32_t arg0);
+
+extern void (*mem_00925134)(void);
+
+void __thiscall fn_00596FC0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    void* sub = lift_field<void*>(self, 0xf8);
+    ext_00642600(sub);
+
+    uint32_t esi = lift_field<uint32_t>(self, 0x240);
+    if (lift_field<uint32_t>(self, 0x23c) > esi) {
+        mem_00925134();
+    }
+
+    uint32_t arg0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x168));
+    for (;;) {
+        uint32_t begin = lift_field<uint32_t>(self, 0x23c);
+        if (begin > lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        if (esi == begin) {
+            break;
+        }
+        if (esi <= begin) {
+            mem_00925134();
+        }
+        uint32_t slot = esi - 4;
+        if (slot >= lift_field<uint32_t>(self, 0x240)) {
+            mem_00925134();
+        }
+        void* elem = *reinterpret_cast<void**>(static_cast<uintptr_t>(slot));
+        ext_005A1640(elem, arg0);
+        if (esi <= lift_field<uint32_t>(self, 0x23c)) {
+            mem_00925134();
+        }
+        esi = slot;
+    }
+}
+} // namespace lift_00596FC0
