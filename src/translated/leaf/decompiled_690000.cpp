@@ -9529,3 +9529,271 @@ void __thiscall fn_00699720(void* self, uint32_t arg1, void* arg2) {
     }
 }
 } // namespace lift_00699720
+
+// [0x0069DDB0]
+namespace lift_0069DDB0 {
+// @name parseParameterList_0069DDB0
+// @summary Parses a comma-separated parameter list (with optional type, name, and default value) into a target collection.
+// @field Target +0x1C uint8_t[] field_0x1C (parameter vector/set)
+
+
+bool ext_0069B5A0(char** cursor, const char* literal);
+int ext_0069B100(int8_t c);
+int32_t ext_006A6DE0(double val);
+void __thiscall ext_006720C0(void* out, int32_t val);
+void* __thiscall ext_0041CF50(void* self, void* other);
+void __thiscall ext_00672080(void* out, float val);
+bool __thiscall ext_0069C400(void* self, char** cursor);
+void* ext_00681020(void* out, void* arg1, uint32_t arg2, uint32_t arg3);
+uint32_t ext_00671100(uint32_t index);
+bool __thiscall ext_0069ABD0(void* self, const void* name, const void* src, uint8_t flag);
+void* ext_00671F30(uint32_t* out);
+void* __thiscall ext_006A2B20(void* self, uint32_t arg1, void* arg2);
+[[noreturn]] void ext_006A6DD2(void* exc, void* throwInfo);
+
+extern uint32_t mem_00B599BC;
+extern uint32_t mem_00A1A86C;
+extern uint32_t mem_00924EA8;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925018;
+extern uint32_t mem_009251F0;
+extern uint32_t mem_0092531C;
+extern uint32_t mem_00925320;
+
+static void releasePair(uint32_t* pair) {
+    if (pair[1] != 0) {
+        auto* obj = reinterpret_cast<void*>(pair[1]);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(obj);
+        auto fn = reinterpret_cast<void(__thiscall*)(void*, uint32_t*)>(vtbl[0x78 / 4]);
+        fn(obj, pair);
+    }
+}
+
+static void assignPair(uint32_t* dst, uint32_t* src) {
+    if (dst == src) return;
+    releasePair(dst);
+    dst[1] = src[1];
+    if (src[1] != 0) {
+        auto* obj = reinterpret_cast<void*>(src[1]);
+        auto vtbl = *reinterpret_cast<uintptr_t**>(obj);
+        auto fn = reinterpret_cast<uint32_t*(__thiscall*)(void*, uint32_t*, uint32_t*)>(vtbl[0x70 / 4]);
+        uint32_t tmp = 0;
+        uint32_t* res = fn(obj, &tmp, src);
+        dst[0] = *res;
+    } else {
+        dst[0] = 0;
+    }
+}
+
+[[noreturn]] static void throwParseError(uint32_t code, void* self) {
+    uint8_t exc[64];
+    ext_006A2B20(exc, code, self);
+    ext_006A6DD2(exc, &mem_00A1A86C);
+}
+
+void __thiscall fn_0069DDB0(void* self, char** cursor, uint8_t* outObj) {
+    (void)mem_00924EA8;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_00925018;
+    (void)mem_009251F0;
+    (void)mem_0092531C;
+    (void)mem_00925320;
+    std::string name;
+    std::string exprStr;
+    uint32_t type = 7;
+    uint32_t state = 0;
+    uint32_t pair[2] = {0, mem_00B599BC};
+
+    while (**cursor != '\0') {
+        while (std::isspace(static_cast<unsigned char>(**cursor))) {
+            (*cursor)++;
+        }
+        if (**cursor == '\0') {
+            break;
+        }
+
+        if (state == 0) {
+            char ch = **cursor;
+            if (ch >= 'B' && ch <= 'V') {
+                if (ext_0069B5A0(cursor, reinterpret_cast<const char*>(0x0098BEB4))) {
+                    type = 2;
+                    state = 1;
+                } else if (ext_0069B5A0(cursor, reinterpret_cast<const char*>(0x0098BEBC))) {
+                    type = 1;
+                    state = 1;
+                } else if (ext_0069B5A0(cursor, reinterpret_cast<const char*>(0x0098BEC0))) {
+                    type = 0;
+                    state = 1;
+                } else if (ext_0069B5A0(cursor, reinterpret_cast<const char*>(0x0098BEAC))) {
+                    type = 3;
+                    state = 1;
+                } else if (ext_0069B5A0(cursor, reinterpret_cast<const char*>(0x0096E578))) {
+                    type = 4;
+                    state = 1;
+                }
+            }
+        }
+
+        while (std::isspace(static_cast<unsigned char>(**cursor))) {
+            (*cursor)++;
+        }
+
+        if (state == 0 || state == 1) {
+            char* start = *cursor;
+            if (!ext_0069B100(static_cast<int8_t>(*start))) {
+                throwParseError(7, self);
+            }
+            do {
+                (*cursor)++;
+            } while (ext_0069B100(static_cast<int8_t>(**cursor)));
+            name.assign(start, *cursor);
+            state = 2;
+        }
+
+        while (std::isspace(static_cast<unsigned char>(**cursor))) {
+            (*cursor)++;
+        }
+
+        if (state == 2) {
+            char ch = **cursor;
+            if (ch == '=') {
+                (*cursor)++;
+                state = 3;
+            } else if (ch == ',') {
+                (*cursor)++;
+                state = 5;
+            } else if (ch == ')') {
+                (*cursor)++;
+                state = 6;
+            } else {
+                throwParseError(7, self);
+            }
+        }
+
+        while (std::isspace(static_cast<unsigned char>(**cursor))) {
+            (*cursor)++;
+        }
+
+        if (state == 3) {
+            char* start = *cursor;
+            char ch = *start;
+            if (ch == '"') {
+                (*cursor)++;
+                while (**cursor != '\0' && **cursor != '"') {
+                    (*cursor)++;
+                }
+                if (**cursor != '"') {
+                    throwParseError(0x11, self);
+                }
+                (*cursor)++;
+                exprStr.assign(start, *cursor);
+                uint32_t tmpPair[2] = {0, 0};
+                void* res = ext_00681020(tmpPair, &exprStr, 0, 0);
+                assignPair(pair, static_cast<uint32_t*>(res));
+                releasePair(tmpPair);
+                state = 4;
+            } else if (ch == 'V') {
+                if (!ext_0069B5A0(cursor, reinterpret_cast<const char*>(0x0096E578))) {
+                    throwParseError(7, self);
+                }
+                if (!ext_0069C400(self, cursor)) {
+                    throwParseError(7, self);
+                }
+                (*cursor)++;
+                exprStr.assign(start, *cursor);
+                uint32_t tmpPair[2] = {0, 0};
+                void* res = ext_00681020(tmpPair, &exprStr, 0, 0);
+                ext_0041CF50(pair, res);
+                releasePair(tmpPair);
+                state = 4;
+            } else if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '.') {
+                char buf[42];
+                int len = 0;
+                do {
+                    buf[len++] = **cursor;
+                    (*cursor)++;
+                } while ((std::isdigit(static_cast<unsigned char>(**cursor)) || **cursor == '.') && len < 0x28);
+                buf[len] = '\0';
+                double val = std::atof(buf);
+                int32_t ival = ext_006A6DE0(val);
+                if (val == static_cast<double>(ival)) {
+                    uint32_t tmpPair[2] = {0, 0};
+                    ext_006720C0(&tmpPair[1], ival);
+                    ext_0041CF50(pair, tmpPair);
+                    releasePair(tmpPair);
+                } else {
+                    float fval = static_cast<float>(val);
+                    uint32_t tmpPair[2] = {0, 0};
+                    ext_00672080(&tmpPair[1], fval);
+                    ext_0041CF50(pair, tmpPair);
+                    releasePair(tmpPair);
+                }
+                state = 4;
+            } else {
+                throwParseError(7, self);
+            }
+        }
+
+        while (std::isspace(static_cast<unsigned char>(**cursor))) {
+            (*cursor)++;
+        }
+
+        if (state == 4) {
+            char ch = **cursor;
+            if (ch == ')') {
+                state = 6;
+                (*cursor)++;
+            } else if (ch == ',') {
+                state = 5;
+                (*cursor)++;
+            } else {
+                throwParseError(7, self);
+            }
+        }
+
+        while (std::isspace(static_cast<unsigned char>(**cursor))) {
+            (*cursor)++;
+        }
+
+        if (state == 5 || state == 6) {
+            uint8_t* vec = outObj + 0x1C;
+            uint32_t begin = *reinterpret_cast<uint32_t*>(vec + 0x04);
+            uint32_t end = *reinterpret_cast<uint32_t*>(vec + 0x08);
+            uint32_t index = (begin != 0) ? static_cast<int32_t>(end - begin) / 0x2C : 0;
+
+            uint32_t entry[4];
+            entry[0] = index;
+            entry[1] = ext_00671100(type);
+            if (self != nullptr) {
+                auto vtbl = *reinterpret_cast<uintptr_t**>(self);
+                auto fn = reinterpret_cast<uint32_t*(__thiscall*)(void*, uint32_t*, uint32_t*)>(vtbl[0x70 / 4]);
+                uint32_t tmp = 0;
+                uint32_t* res = fn(self, &tmp, pair);
+                entry[2] = *res;
+            } else {
+                entry[2] = 0;
+            }
+            entry[3] = pair[1];
+
+            ext_0069ABD0(vec, &name, entry, 1);
+            releasePair(&entry[2]);
+            name.clear();
+            type = 7;
+
+            uint32_t tmpPair[2] = {0, 0};
+            uint32_t* res = static_cast<uint32_t*>(ext_00671F30(tmpPair));
+            assignPair(pair, res);
+            releasePair(tmpPair);
+
+            if (state == 6) {
+                break;
+            }
+            state = 0;
+        }
+    }
+
+    releasePair(pair);
+}
+} // namespace lift_0069DDB0

@@ -29,7 +29,8 @@ struct Target_Fields {
     // +0x14  uint32_t                 field_0x14  (evidence: 0x00706A70) // CONFLICT: multiple definitions at +0x14
     // +0x14  void*                    field_0x14  (evidence: 0x004E27A0) // CONFLICT: multiple definitions at +0x14
     // +0x18  double                   double_0x18  (evidence: 0x0068A200)
-    // +0x1C  uint8_t                  subTable1  (evidence: 0x007094E0, 0x00709630)
+    // +0x1C  uint8_t                  subTable1  (evidence: 0x007094E0, 0x00709630) // CONFLICT: multiple definitions at +0x1C
+    // +0x1C  uint8_t[] field_0x1C (parameter vector/set)  (evidence: 0x0069DDB0) // CONFLICT: multiple definitions at +0x1C
     // +0x20  void*                    field_0x20  (evidence: 0x004E27A0) // CONFLICT: multiple definitions at +0x20
     // +0x20  uint8_t                  vector_0x20  (evidence: 0x0068A200) // CONFLICT: multiple definitions at +0x20
     // +0x24  float                    field_0x24  (evidence: 0x004E27A0, 0x00568620)
