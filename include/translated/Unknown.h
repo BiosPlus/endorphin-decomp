@@ -6105,10 +6105,10 @@ struct Unknown_Fields {
     // +0x45C void*                    field_0x45C  (evidence: 0x00558920) // CONFLICT: multiple definitions at +0x45C
     // +0x45C VectorHeader             field_0x45c  (evidence: 0x00558420) // CONFLICT: multiple definitions at +0x45C
     // +0x45C uint8_t*                 field_0x45c  (evidence: 0x004D4230) // CONFLICT: multiple definitions at +0x45C
-    // +0x460 uint32_t                 field_0x460  (evidence: 0x00536F10, 0x00558C10) // CONFLICT: multiple definitions at +0x460
+    // +0x460 uint32_t                 field_0x460  (evidence: 0x00536F10, 0x005584C0, 0x00558C10) // CONFLICT: multiple definitions at +0x460
     // +0x460 uint8_t* field_0x460 (address only: this+0x460 is passed on, not dereferenced here)  (evidence: 0x00532DD0) // CONFLICT: multiple definitions at +0x460
     // +0x464 uint8_t flag_0x464 (set to 1)  (evidence: 0x00532DD0) // CONFLICT: multiple definitions at +0x464
-    // +0x464 uint32_t                 field_0x464  (evidence: 0x00406DC0, 0x00558C10) // CONFLICT: multiple definitions at +0x464
+    // +0x464 uint32_t                 field_0x464  (evidence: 0x00406DC0, 0x005584C0, 0x00558C10) // CONFLICT: multiple definitions at +0x464
     // +0x468 uint32_t                 field_0x468  (evidence: 0x00558C10)
     // +0x46C float                    field_0x46C  (evidence: 0x00583DD0) // CONFLICT: multiple definitions at +0x46C
     // +0x46C std::string              field_0x46C  (evidence: 0x005702F0) // CONFLICT: multiple definitions at +0x46C

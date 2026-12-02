@@ -12025,3 +12025,71 @@ void fn_00554530(void* self, void* node) {
     }
 }
 } // namespace lift_00554530
+
+// [0x005584C0] sub_005584C0 (234 bytes)
+namespace lift_005584C0 {
+// Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
+extern uint32_t ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+// Known callee 0x006629B0: fileExistsFromString (Returns 1 if _stat64i32(c_str(*self), buf) succeeds (returns 0), else 0.)
+extern int ext_006629B0(void* self);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
+extern void* ext_006A5C62(uint32_t size);
+// Known callee 0x005A9110: Unknown::ctor_005A9110 (Constructor: installs vtables on self and its +0x4 sub-object, ... then runs the reset hooks and returns self.)
+extern void* ext_005A9110(void* self);
+// Known callee 0x00495F90: populateStringListFromMatchingElement (Clears the output string vector, appends a default/sentinel string based on arg1, and if arg1 matches a dynamically-castable element in arg2, appends the vtable+0x24 strings of its matching sub-elements.)
+extern void ext_00495F90(void* out_vec, const void* target_name, void* container);
+
+// IAT slots: MSVCR80!_invalid_parameter_noinfo and MSVCP80!std::string::empty (thiscall).
+extern void* mem_00925134;
+extern void* mem_00924FEC;
+
+// @name Unknown::loadEntryFromFile_005584C0
+// @class Unknown
+// @summary Resets the string list at this+0x45c from a range copy, and if the path argument is non-empty and exists, builds a 0x65c-byte helper object, loads it from the path, populates the list from the target name, then destroys the helper; returns this+0x45c.
+// @field Unknown +0x460 uint32_t field_0x460
+// @field Unknown +0x464 uint32_t field_0x464
+void* fn_005584C0(void* self, void* targetName, void* path) {
+    using VoidFn = void (*)();
+    using EmptyFn = uint8_t (__thiscall*)(void* self);
+    using VCall1Fn = void (__thiscall*)(void* self, void* arg);
+    using VDelFn = void (__thiscall*)(void* self, int flags);
+
+    auto addr = [](const void* p) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p)); };
+
+    auto invalidParam = *reinterpret_cast<VoidFn*>(&mem_00925134);
+    uint8_t* vec = static_cast<uint8_t*>(self) + 0x45c;
+
+    uint32_t end = lift_field<uint32_t>(vec, 0x8);
+    if (lift_field<uint32_t>(vec, 0x4) > end) {
+        invalidParam();
+    }
+    uint32_t begin = lift_field<uint32_t>(vec, 0x4);
+    if (begin > lift_field<uint32_t>(vec, 0x8)) {
+        invalidParam();
+    }
+
+    uint32_t result = 0;
+    ext_00406510(vec, addr(&result), addr(vec), begin, addr(vec), end);
+    result = 0;
+
+    bool isEmpty = (*reinterpret_cast<EmptyFn*>(&mem_00924FEC))(path) != 0;
+
+    void* obj = nullptr;
+    if (!isEmpty && ext_006629B0(path) != 0) {
+        void* mem = ext_006A5C62(0x65c);
+        obj = (mem != nullptr) ? ext_005A9110(mem) : nullptr;
+
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<VCall1Fn>(vtbl[7])(obj, path);
+    }
+
+    ext_00495F90(vec, targetName, obj);
+
+    if (obj != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(obj);
+        reinterpret_cast<VDelFn>(vtbl[0])(obj, 1);
+    }
+
+    return vec;
+}
+} // namespace lift_005584C0
