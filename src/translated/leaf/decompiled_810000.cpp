@@ -1203,3 +1203,34 @@ int32_t fn_008107D0(void* scanner, const char* fmt, uint8_t* specs) {
     return assigned_count;
 }
 } // namespace lift_008107D0
+
+// [0x00810550]
+namespace lift_00810550 {
+extern uint32_t ext_008596E0(uint32_t size);
+extern int32_t ext_0080DD00(int32_t mode, uint32_t fmt_arg, uint32_t params_arg, uint32_t va_arg_ptr, uint32_t args_ptr);
+extern int32_t ext_0080ECA0(uint32_t a, uint32_t b, uint32_t c);
+extern uint32_t ext_00859730(void* hMem);
+
+// @name ParseFormatAndDispatch
+// @summary Allocates a 0x5A00 buffer, parses the format via TrioParseFormat, dispatches through ext_0080ECA0 (a non-zero override at +0x1c of *a1 replaces the result), frees the buffer and returns the status.
+// @field Unknown +0x1c uint32_t field_0x1c
+uint32_t fn_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+    uint32_t mem = ext_008596E0(0x5A00);
+    if (mem == 0) {
+        return (uint32_t)-1;
+    }
+
+    int32_t r = ext_0080DD00(1, a2, mem, a3, a4);
+    if (r >= 0) {
+        uint32_t p = *(uint32_t*)(uintptr_t)a1;
+        r = ext_0080ECA0(p, a2, mem);
+        uint32_t override_val = *(uint32_t*)(uintptr_t)(p + 0x1c);
+        if (override_val != 0) {
+            r = (int32_t)override_val;
+        }
+    }
+
+    ext_00859730((void*)(uintptr_t)mem);
+    return (uint32_t)r;
+}
+} // namespace lift_00810550
