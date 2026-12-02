@@ -188,7 +188,7 @@ struct Unknown_Fields {
     // +0x0   void** vtable (read via vtable dispatch on both self and other)  (evidence: 0x00711DE0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void** outList (array of visited object pointers, length outCount)  (evidence: 0x007DA920) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 owner  (evidence: 0x0066BA00) // CONFLICT: multiple definitions at +0x0
-    // +0x0   void*                    owner  (evidence: 0x0050F7B0, 0x006BD460) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    owner  (evidence: 0x0050F7B0, 0x006BD460, 0x00728DF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t field_0x00 (pointer to grid owner)  (evidence: 0x007F63D0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    ownerRef  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint8_t p_flag (p is the first stack argument; offsets below are relative to p)  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x0
@@ -5163,6 +5163,7 @@ struct Unknown_Fields {
     // +0x1C4 uint32_t                 flags  (evidence: 0x007D6980) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 int32_t                  maskLoB  (evidence: 0x008044A0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 int32_t                  pendingMask  (evidence: 0x008048B0) // CONFLICT: multiple definitions at +0x1C4
+    // +0x1C4 DynamicArray<12B>        polygons  (evidence: 0x00728DF0) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 uint8_t[1]               statusReporter  (evidence: 0x006D4930) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 std::uint32_t            subobj_0x1C4_vfptr  (evidence: 0x00417990) // CONFLICT: multiple definitions at +0x1C4
     // +0x1C4 BYTE field_0x1c4 (embedded sub-object base; passed as this to ext_006D2250, real type unknown)  (evidence: 0x006D7E60) // CONFLICT: multiple definitions at +0x1C4
@@ -5290,6 +5291,7 @@ struct Unknown_Fields {
     // +0x1DC void*                    field_0x1dc  (evidence: 0x0055FAF0) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC char                     field_0x1dc[]  (evidence: 0x0045B530) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC void*                    helper_0x1DC  (evidence: 0x0041BBF0) // CONFLICT: multiple definitions at +0x1DC
+    // +0x1DC DynamicArray<4B>         indices  (evidence: 0x00728DF0) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC int32_t                  minute  (evidence: 0x00724850) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC uint8_t field_0x1DC (array of 0x12 elements, stride 0x4c; each element assigned a C string)  (evidence: 0x007AA710) // CONFLICT: multiple definitions at +0x1DC
     // +0x1DC uint32_t                 subobj4_vtable  (evidence: 0x00447680) // CONFLICT: multiple definitions at +0x1DC

@@ -10302,3 +10302,103 @@ extern uint8_t __cdecl fn_0072C1D0(TiffPathArg arg0, void* outObj, uint8_t delet
     return ok;
 }
 } // namespace lift_0072C1D0
+
+// [0x00728DF0]
+namespace lift_00728DF0 {
+// @name Unknown::triangulateAndCopyMesh_00728DF0
+// @class Unknown
+// @summary Copies mesh data from src into a newly appended mesh object, triangulating polygons with more than 3 vertices.
+// @field Unknown +0x00 void* owner
+// @field Unknown +0x1C4 DynamicArray<12B> polygons
+// @field Unknown +0x1DC DynamicArray<4B> indices
+
+
+void* __thiscall ext_006D36F0(void* self);
+void* __thiscall ext_006D82F0(void* self, void* src);
+void __thiscall ext_006D2250(void* self);
+int32_t __thiscall ext_006D81F0(void* self);
+int32_t __thiscall ext_006D8200(void* self);
+int32_t __thiscall ext_006D8210(void* self, int32_t index);
+int32_t ext_006D86C0();
+int32_t __thiscall ext_006D8680(void* self);
+int32_t ext_006D8980();
+int32_t __thiscall ext_006D8940(void* self);
+void __cdecl ext_0078D1F0(int32_t* outIndices, int32_t vertexCount);
+void __thiscall ext_006D7ED0(void* self, int32_t arg1, int32_t arg2, int32_t arg3);
+int32_t ext_006D86F0();
+int32_t __thiscall ext_006D8280(void* self, int32_t idx, int32_t sub);
+void __thiscall ext_006D80B0(void* self, int32_t arg1, int32_t arg2);
+void __cdecl ext_006D80A0();
+
+void* __thiscall fn_00728DF0(void* self, void* src) {
+    void* owner = lift_field<void*>(self, 0x00);
+    void* mesh = ext_006D36F0(owner);
+
+    ext_006D82F0(mesh, src);
+    ext_006D2250(static_cast<char*>(mesh) + 0x1C4);
+    ext_006D2250(static_cast<char*>(mesh) + 0x1DC);
+
+    int32_t polyCount = ext_006D81F0(src);
+    int32_t* srcIndices = reinterpret_cast<int32_t*>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(ext_006D8200(src))));
+
+    int32_t vertOffset = 0;
+    for (int32_t i = 0; i < polyCount; ++i) {
+        int32_t vertCount = ext_006D8210(src, i);
+        int32_t val1 = 0;
+        int32_t val2 = 0;
+
+        if (ext_006D86C0() == 3) {
+            int32_t* arr1 = reinterpret_cast<int32_t*>(
+                static_cast<uintptr_t>(static_cast<uint32_t>(ext_006D8680(src))));
+            val1 = arr1[i];
+        }
+        if (ext_006D8980() == 3) {
+            int32_t* arr2 = reinterpret_cast<int32_t*>(
+                static_cast<uintptr_t>(static_cast<uint32_t>(ext_006D8940(src))));
+            val2 = arr2[i];
+        }
+
+        if (vertCount > 3) {
+            int32_t triIndices[512];
+            ext_0078D1F0(triIndices, vertCount);
+            int32_t triCount = vertCount - 2;
+            int32_t* p = triIndices;
+            for (int32_t t = 0; t < triCount; ++t) {
+                ext_006D7ED0(mesh, val1, val2, -1);
+                if (ext_006D86F0() == 2) {
+                    for (int32_t k = 0; k < 3; ++k) {
+                        int32_t idx = *p++;
+                        int32_t subVal = ext_006D8280(src, i, idx);
+                        ext_006D80B0(mesh, srcIndices[vertOffset + idx], subVal);
+                    }
+                } else {
+                    for (int32_t k = 0; k < 3; ++k) {
+                        int32_t idx = *p++;
+                        ext_006D80B0(mesh, srcIndices[vertOffset + idx], -1);
+                    }
+                }
+                ext_006D80A0();
+            }
+            vertOffset += vertCount;
+        } else {
+            ext_006D7ED0(mesh, val1, val2, -1);
+            if (ext_006D86F0() == 2) {
+                for (int32_t k = 0; k < 3; ++k) {
+                    int32_t v = srcIndices[vertOffset++];
+                    int32_t subVal = ext_006D8280(src, i, k);
+                    ext_006D80B0(mesh, v, subVal);
+                }
+            } else {
+                for (int32_t k = 0; k < 3; ++k) {
+                    int32_t v = srcIndices[vertOffset++];
+                    ext_006D80B0(mesh, v, -1);
+                }
+            }
+            ext_006D80A0();
+        }
+    }
+
+    return mesh;
+}
+} // namespace lift_00728DF0
