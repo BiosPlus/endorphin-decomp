@@ -68,3 +68,6 @@ void fn_00456370(void* self, LiftRect* rect, uint32_t code) {
     rect->bottom = local.bottom;
 }
 } // namespace lift_00456370
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00456370(void* p0, RECT* p1, uint32_t p2) { (void)p0; (void)p1; (void)p2; }

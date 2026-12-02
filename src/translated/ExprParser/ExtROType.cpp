@@ -323,3 +323,19 @@ void fn_0066BB20(void* self, void* arg) {
     fn(obj, self, arg);
 }
 } // namespace lift_0066BB20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0066BA30(void* p0) { ::fn_0066BA30(p0); }
+uint32_t ext_0066AFA0(void* p0) { return ::fn_0066AFA0(p0); }
+uintptr_t ext_0066AF40(void* p0) { return ::fn_0066AF40(p0); }
+uint32_t ext_0066AF60(void* p0) { return ::fn_0066AF60(p0); }
+uint32_t ext_0066AF80(void* p0) { return ::fn_0066AF80(p0); }
+uint32_t ext_0066B9E0(void* p0) { return ::fn_0066B9E0(p0); }
+void ext_0066BB50(void* p0) { ::fn_0066BB50(p0); }
+void* ext_0066CDF0(void* p0, void* p1) { return ::fn_0066CDF0(p0, p1); }
+void ext_0066BA40(void* p0, void* p1) { ::fn_0066BA40(p0, p1); }
+void ext_0066BAC0(void* p0, void* p1) { ::fn_0066BAC0(p0, p1); }
+uint32_t ext_0066AFC0(void* p0) { return lift_0066AFC0::fn_0066AFC0(p0); }
+uint32_t ext_0066AFE0(void* p0) { return lift_0066AFE0::fn_0066AFE0(p0); }
+void* ext_0066B000(void* p0, void* p1) { return lift_0066B000::fn_0066B000(p0, p1); }
+void ext_0066BB20(void* p0, void* p1) { lift_0066BB20::fn_0066BB20(p0, p1); }

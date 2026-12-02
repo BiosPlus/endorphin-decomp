@@ -29,3 +29,7 @@ void fn_004B01E0(void* self, uint32_t arg) {
     reinterpret_cast<void (*)(void*, uint32_t, uint32_t)>(&ext_00466BA0)(self, 0u, arg);
 }
 } // namespace lift_004B01E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00466C20(void* p0) { lift_00466C20::fn_00466C20(p0); }
+void ext_004B01E0(void* p0, uint32_t p1) { lift_004B01E0::fn_004B01E0(p0, p1); }

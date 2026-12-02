@@ -114,3 +114,9 @@ void fn_0053E0C0(void* self, void* arg1, void* arg2, uint32_t arg3) {
     ext_00538D10(static_cast<uint8_t*>(self) + 0x3C, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint64_t>(p3))), 0.0f, 0.0f, 0.0f, 0.0f);
 }
 } // namespace lift_0053E0C0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053C1F0(void* p0) { ::fn_0053C1F0(p0); }
+void ext_0052F420(void* p0, const float* p1) { ::fn_0052F420(p0, p1); }
+void* ext_0052FE50(void* p0, uint32_t p1) { return lift_0052FE50::fn_0052FE50(p0, p1); }
+void ext_0053E0C0(void* p0, void* p1, void* p2, uint32_t p3) { lift_0053E0C0::fn_0053E0C0(p0, p1, p2, p3); }

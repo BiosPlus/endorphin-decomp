@@ -52,3 +52,7 @@ void* fn_006248E0(void* self, const void* key) {
     return nullptr;
 }
 } // namespace lift_006248E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0065F450(void* p0, void* p1, uint32_t p2) { return lift_0065F450::fn_0065F450(p0, p1, p2); }
+void* ext_006248E0(void* p0, const void* p1) { return lift_006248E0::fn_006248E0(p0, p1); }

@@ -87,3 +87,8 @@ void __thiscall HasConstantTMPtr_vfunc_12(void* self, void* target) {
     fn(target, tm_offset);
 }
 } // namespace lift_00532200
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_005321E0(void* p0, void* p1) { return lift_005321E0::fn_005321E0(p0, p1); }
+float* ext_0053A6A0(void* p0, float* p1) { return lift_0053A6A0::fn_0053A6A0(p0, p1); }
+void ext_005321B0(void* p0) { lift_005321B0::fn_005321B0(p0); }

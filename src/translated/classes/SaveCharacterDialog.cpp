@@ -67,3 +67,7 @@ void fn_0040D640(void* self) {
     ext_006A5FDA(base + 0x1B0, static_cast<int32_t>(result ? 1 : 0));
 }
 } // namespace lift_0040D640
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_0040E100(void* p0) { return lift_0040E100::fn_0040E100(p0); }
+void ext_0040D640(void* p0) { lift_0040D640::fn_0040D640(p0); }

@@ -135,3 +135,8 @@ void fn_0053DB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_str2);
 }
 } // namespace lift_0053DB40
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053BD10(void* p0) { ::fn_0053BD10(p0); }
+void ext_0053BD50(void* p0, uint32_t p1) { lift_0053BD50::fn_0053BD50(p0, p1); }
+void ext_0053DB40(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_0053DB40::fn_0053DB40(p0, p1, p2, p3); }

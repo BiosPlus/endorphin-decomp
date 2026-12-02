@@ -30,3 +30,6 @@ uint32_t fn_006A1380(void* self, void* arg2) {
     // return left->slot7(self, result)  (callee's eax is passed through)
     return reinterpret_cast<ApplySlot7Fn>(leftVtbl[7])(left, self, result);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006A1380(void* p0, void* p1) { return ::fn_006A1380(p0, p1); }

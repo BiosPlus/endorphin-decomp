@@ -469,3 +469,13 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
     return 1;
 }
 } // namespace lift_00870C90
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uintptr_t ext_00870930(void* p0, uintptr_t p1) { return lift_00870930::fn_00870930(p0, p1); }
+void* ext_00870870(void* p0) { return lift_00870870::fn_00870870(p0); }
+std::string* ext_008704D0(void* p0, std::string* p1) { return lift_008704D0::fn_008704D0(p0, p1); }
+void ext_00870650(void* p0, void* p1) { lift_00870650::fn_00870650(p0, p1); }
+void* ext_00870B70(void* p0) { return lift_00870B70::fn_00870B70(p0); }
+uint8_t ext_00870C20(void* p0, void* p1) { return lift_00870C20::fn_00870C20(p0, p1); }
+void* ext_00870460(void* p0, void* p1) { return lift_00870460::fn_00870460(p0, p1); }
+uint8_t ext_00870C90(void* p0, void* p1, void* p2) { return lift_00870C90::fn_00870C90(p0, p1, p2); }

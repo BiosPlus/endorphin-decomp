@@ -398,3 +398,15 @@ void __thiscall fn_004CD4A0(void* self, void* arg) {
     dtor(&str);
 }
 } // namespace lift_004CD4A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004CA380(void* p0, void* p1) { ::fn_004CA380(p0, p1); }
+void ext_004CCFB0(void* p0, void* p1) { ::fn_004CCFB0(p0, p1); }
+void ext_004CD090(void* p0) { lift_004CD090::fn_004CD090(p0); }
+void* ext_004CA310(void* p0, void* p1, uint32_t p2) { return lift_004CA310::fn_004CA310(p0, p1, p2); }
+void* ext_004CD020(void* p0) { return lift_004CD020::fn_004CD020(p0); }
+void ext_004CD190(void* p0, void* p1) { lift_004CD190::fn_004CD190(p0, p1); }
+void ext_004CE390(void* p0) { lift_004CE390::fn_004CE390(p0); }
+void ext_004CD0D0(void* p0) { lift_004CD0D0::fn_004CD0D0(p0); }
+void* ext_004CA6A0(void* p0, void* p1) { return lift_004CA6A0::fn_004CA6A0(p0, p1); }
+void ext_004CD4A0(void* p0, void* p1) { lift_004CD4A0::fn_004CD4A0(p0, p1); }

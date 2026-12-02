@@ -112,3 +112,11 @@ std::string* fn_0066ADE0(std::string* out, const float* value) {
     return ext_0046C390(out, v);
 }
 } // namespace lift_0066ADE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0066B0B0(uint32_t p0, uint32_t p1) { return ::fn_0066B0B0(p0, p1); }
+void* ext_0066AD40(void* p0, const float* p1) { return ::fn_0066AD40(p0, p1); }
+void ext_0066AD80(void* p0) { ::fn_0066AD80(p0); }
+void* ext_0066CE30(void* p0, int32_t p1) { return ::fn_0066CE30(p0, p1); }
+void ext_0066EDE0(void* p0, void* p1, uint32_t p2, uint32_t p3) { lift_0066EDE0::fn_0066EDE0(p0, p1, p2, p3); }
+std::string* ext_0066ADE0(std::string* p0, const float* p1) { return lift_0066ADE0::fn_0066ADE0(p0, p1); }

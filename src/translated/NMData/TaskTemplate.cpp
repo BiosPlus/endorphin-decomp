@@ -49,3 +49,7 @@ extern void* __thiscall fn_0050D0D0(void* self, uint32_t flags) {
     return self;
 }
 } // namespace lift_0050D0D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0050AA00(void* p0, void* p1, void* p2) { return lift_0050AA00::fn_0050AA00(p0, p1, p2); }
+void* ext_0050D0D0(void* p0, uint32_t p1) { return lift_0050D0D0::fn_0050D0D0(p0, p1); }

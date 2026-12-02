@@ -146,3 +146,7 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
 
     reinterpret_cast<ifstream_dtor_fn>(static_cast<uintptr_t>(mem_009250CC))(ifs);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005731A0(void* p0, void* p1) { return ::fn_005731A0(p0, p1); }
+void ext_005746E0(uint32_t p0, uint32_t p1) { ::fn_005746E0(p0, p1); }

@@ -20,3 +20,6 @@ DWORD fn_006B0C10(void* self) {
     return value;
 }
 } // namespace lift_006B0C10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD ext_006B0C10(void* p0) { return lift_006B0C10::fn_006B0C10(p0); }

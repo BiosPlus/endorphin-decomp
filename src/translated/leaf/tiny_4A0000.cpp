@@ -200,3 +200,17 @@ void fn_004A5880(void* self) {
     reinterpret_cast<void (*)(void*)>(vfn)(sub);
 }
 } // namespace lift_004A5880
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004AA580(void* p0) { ::fn_004AA580(p0); }
+int32_t ext_004A2490() { return ::fn_004A2490(); }
+void ext_004A5850(void* p0) { ::fn_004A5850(p0); }
+void ext_004A96A0(void* p0) { ::fn_004A96A0(p0); }
+void ext_004AD960(void* p0) { ::fn_004AD960(p0); }
+void ext_004AEC70(void* p0) { ::fn_004AEC70(p0); }
+void ext_004AEC80(void* p0) { ::fn_004AEC80(p0); }
+void ext_004AF860(void* p0) { ::fn_004AF860(p0); }
+void ext_004A24A0(uint32_t p0) { lift_004A24A0::fn_004A24A0(p0); }
+void ext_004A57F0(void* p0, int p1, DWORD p2) { lift_004A57F0::fn_004A57F0(p0, p1, p2); }
+int ext_004AECC0(void* p0) { return lift_004AECC0::fn_004AECC0(p0); }
+void ext_004A5880(void* p0) { lift_004A5880::fn_004A5880(p0); }

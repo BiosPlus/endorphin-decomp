@@ -160,3 +160,15 @@ void sub_00519CE0(void* ecx) {
     dtor(self);
 }
 } // namespace lift_00519CE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00511290(void* p0, int p1, float p2) { ::fn_00511290(p0, p1, p2); }
+void ext_005112A0(void* p0, int p1, float p2) { ::fn_005112A0(p0, p1, p2); }
+void ext_00515820(void* p0) { ::fn_00515820(p0); }
+void ext_00517DE0(void* p0) { ::fn_00517DE0(p0); }
+void ext_0051DDD0(void* p0) { ::fn_0051DDD0(p0); }
+int ext_00515840(void* p0) { return lift_00515840::fn_00515840(p0); }
+void ext_0051DDB0(void* p0) { lift_0051DDB0::fn_0051DDB0(p0); }
+void ext_005184B0(void* p0, uint32_t p1, uint32_t p2) { lift_005184B0::fn_005184B0(p0, p1, p2); }
+void ext_005184D0(void* p0, int32_t* p1) { lift_005184D0::fn_005184D0(p0, p1); }
+uint32_t ext_00515830(void* p0) { return lift_00515830::fn_00515830(p0); }

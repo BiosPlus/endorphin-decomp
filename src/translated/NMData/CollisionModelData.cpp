@@ -780,3 +780,25 @@ extern void* __thiscall fn_005C4390(void* self, void* arg) {
     return obj;
 }
 } // namespace lift_005C4390
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005C2FB0(void* p0, const float* p1) { ::fn_005C2FB0(p0, p1); }
+void ext_005C3840(void* p0, float* p1) { ::fn_005C3840(p0, p1); }
+void* ext_005CC420(void* p0) { return ::fn_005CC420(p0); }
+void* ext_005C3E20(void* p0, void* p1, uint32_t p2) { return ::fn_005C3E20(p0, p1, p2); }
+void ext_005C3AB0(void* p0, const float* p1) { ::fn_005C3AB0(p0, p1); }
+void ext_005C3B40(void* p0, const float* p1) { ::fn_005C3B40(p0, p1); }
+int32_t ext_005C2F70(void* p0) { return lift_005C2F70::fn_005C2F70(p0); }
+void ext_005C37A0(void* p0, const void* p1) { lift_005C37A0::fn_005C37A0(p0, p1); }
+void ext_005C38B0(void* p0, uint32_t p1) { lift_005C38B0::fn_005C38B0(p0, p1); }
+void* ext_005C3180(void* p0) { return lift_005C3180::fn_005C3180(p0); }
+void ext_005C37E0(void* p0, void* p1, const float* p2) { lift_005C37E0::fn_005C37E0(p0, p1, p2); }
+void ext_005C4020(void* p0) { lift_005C4020::fn_005C4020(p0); }
+uint32_t ext_005CCCF0(void* p0, uint32_t p1, uint32_t p2) { return lift_005CCCF0::fn_005CCCF0(p0, p1, p2); }
+bool ext_005C31D0(void* p0, void* p1) { return lift_005C31D0::fn_005C31D0(p0, p1); }
+bool ext_005CCE20(void* p0, void* p1, uint32_t p2) { return lift_005CCE20::fn_005CCE20(p0, p1, p2); }
+void* ext_005CC490(void* p0, void* p1) { return lift_005CC490::fn_005CC490(p0, p1); }
+void ext_005C87C0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_005C87C0::fn_005C87C0(p0, p1, p2, p3); }
+void* ext_005C84C0(void* p0, void* p1) { return lift_005C84C0::fn_005C84C0(p0, p1); }
+void ext_005C4100(void* p0, void* p1) { lift_005C4100::fn_005C4100(p0, p1); }
+void* ext_005C4390(void* p0, void* p1) { return lift_005C4390::fn_005C4390(p0, p1); }

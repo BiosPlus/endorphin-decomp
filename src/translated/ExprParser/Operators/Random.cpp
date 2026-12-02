@@ -55,3 +55,6 @@ float __thiscall fn_006A1730(void* self, void* lhs, void* rhs) {
     // Tail: lhs.child->vfn7(lhs, offset); returns the callee's float result.
     return reinterpret_cast<VFnApply>(vslot(lhsChild, 7))(lhsChild, lhs, offset);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_006A1730(void* p0, void* p1, void* p2) { return ::fn_006A1730(p0, p1, p2); }

@@ -35,3 +35,6 @@ void* __thiscall fn_004BAAF0(void* self, void* out, uint32_t key) {
     return out;
 }
 } // namespace lift_004BAAF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004BAAF0(void* p0, void* p1, uint32_t p2) { return lift_004BAAF0::fn_004BAAF0(p0, p1, p2); }

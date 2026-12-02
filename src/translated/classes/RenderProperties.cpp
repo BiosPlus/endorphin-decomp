@@ -430,3 +430,8 @@ void* __thiscall fn_0054CD50(void* self, void* a1) {
     return obj;
 }
 } // namespace lift_0054CD50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+std::string ext_0054C910(const void* p0) { return lift_0054C910::fn_0054C910(p0); }
+void ext_0054DAE0(uint8_t* p0, uint8_t* p1) { lift_0054DAE0::fn_0054DAE0(p0, p1); }
+void* ext_0054CD50(void* p0, void* p1) { return lift_0054CD50::fn_0054CD50(p0, p1); }

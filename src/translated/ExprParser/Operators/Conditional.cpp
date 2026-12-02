@@ -111,3 +111,7 @@ void fn_006A2310(void* self, uint32_t /*stack arg1: never read by the original*/
     }
 }
 } // namespace lift_006A2310
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006A1500(void* p0, void* p1, void* p2) { return lift_006A1500::fn_006A1500(p0, p1, p2); }
+void ext_006A2310(void* p0, uint32_t p1, void* p2) { lift_006A2310::fn_006A2310(p0, p1, p2); }

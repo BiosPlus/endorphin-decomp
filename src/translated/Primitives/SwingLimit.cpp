@@ -138,3 +138,6 @@ void fn_0053E650(void* self) {
     (void)two_pi;
 }
 } // namespace lift_0053E650
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053E650(void* p0) { lift_0053E650::fn_0053E650(p0); }

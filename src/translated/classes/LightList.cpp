@@ -127,3 +127,6 @@ void __thiscall fn_0054F850(uint8_t* self, uint8_t* src) {
     }
 }
 } // namespace lift_0054F850
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054F850(uint8_t* p0, uint8_t* p1) { lift_0054F850::fn_0054F850(p0, p1); }

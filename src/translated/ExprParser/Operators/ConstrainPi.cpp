@@ -32,3 +32,6 @@ void fn_006A1910(void* self) {
 
     reinterpret_cast<void (__thiscall*)(void*, void*, float)>(vtbl[0x1c / 4])(sub, self, x);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1910(void* p0) { ::fn_006A1910(p0); }

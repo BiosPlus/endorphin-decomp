@@ -146,3 +146,6 @@ void __thiscall fn_0054E420(uint8_t* self, uint8_t* xml_node) {
     }
 }
 } // namespace lift_0054E420
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054E420(uint8_t* p0, uint8_t* p1) { lift_0054E420::fn_0054E420(p0, p1); }

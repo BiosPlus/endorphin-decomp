@@ -145,3 +145,18 @@ void fn_004FD800(void* self) {
     *target = 0;
 }
 } // namespace lift_004FD800
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004F1210(void* p0, int p1, unsigned int p2) { return ::fn_004F1210(p0, p1, p2); }
+void ext_004F4E00(void* p0, int p1, float p2) { ::fn_004F4E00(p0, p1, p2); }
+void ext_004F4E10(void* p0, int p1, float p2) { ::fn_004F4E10(p0, p1, p2); }
+void ext_004F4E20(void* p0, int p1, float p2) { ::fn_004F4E20(p0, p1, p2); }
+void ext_004F9820(void* p0) { ::fn_004F9820(p0); }
+void ext_004FDA90(void* p0) { ::fn_004FDA90(p0); }
+void ext_004FDD60(void* p0) { ::fn_004FDD60(p0); }
+void ext_004FFF60(void* p0) { ::fn_004FFF60(p0); }
+void ext_004FDC80(void* p0, float p1) { lift_004FDC80::fn_004FDC80(p0, p1); }
+void ext_004F4D20(void* p0, DWORD p1, DWORD p2) { lift_004F4D20::fn_004F4D20(p0, p1, p2); }
+void ext_004F9800(void* p0, DWORD p1, DWORD p2) { lift_004F9800::fn_004F9800(p0, p1, p2); }
+void ext_004F9950(void* p0, float* p1) { lift_004F9950::fn_004F9950(p0, p1); }
+void ext_004FD800(void* p0) { lift_004FD800::fn_004FD800(p0); }

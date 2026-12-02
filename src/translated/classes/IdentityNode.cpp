@@ -347,3 +347,13 @@ void __thiscall fn_00589E30(uint8_t* self, uint8_t* container) {
     ext_00589D40(self, reinterpret_cast<void*>(static_cast<uintptr_t>(child_arg)));
 }
 } // namespace lift_00589E30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0059CC60(uint32_t p0) { lift_0059CC60::fn_0059CC60(p0); }
+void* ext_00620EF0(void* p0) { return lift_00620EF0::fn_00620EF0(p0); }
+void* ext_00593D90(void* p0) { return lift_00593D90::fn_00593D90(p0); }
+void* ext_00593E20(void* p0) { return lift_00593E20::fn_00593E20(p0); }
+void* ext_0059CBD0(void* p0) { return lift_0059CBD0::fn_0059CBD0(p0); }
+void ext_00587880(void* p0) { lift_00587880::fn_00587880(p0); }
+void* ext_00586C70(void* p0, void* p1) { return lift_00586C70::fn_00586C70(p0, p1); }
+void ext_00589E30(uint8_t* p0, uint8_t* p1) { lift_00589E30::fn_00589E30(p0, p1); }

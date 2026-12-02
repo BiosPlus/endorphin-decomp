@@ -217,3 +217,10 @@ extern void __thiscall fn_0050DAC0(void* self, void* arg) {
     dtor(tmp);
 }
 } // namespace lift_0050DAC0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0050D8B0(void* p0) { ::fn_0050D8B0(p0); }
+void* ext_0050B710(void* p0, void* p1) { return lift_0050B710::fn_0050B710(p0, p1); }
+void* ext_0050AC30(void* p0, void* p1, void* p2) { return lift_0050AC30::fn_0050AC30(p0, p1, p2); }
+void ext_0050D820(void* p0, void* p1, uint32_t p2) { lift_0050D820::fn_0050D820(p0, p1, p2); }
+void ext_0050DAC0(void* p0, void* p1) { lift_0050DAC0::fn_0050DAC0(p0, p1); }

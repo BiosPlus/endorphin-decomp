@@ -23,3 +23,6 @@ void* fn_004614E0(void* self) {
     return &mem_00A307D4;
 }
 } // namespace lift_004614E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004614E0(void* p0) { return lift_004614E0::fn_004614E0(p0); }

@@ -80,3 +80,6 @@ int __thiscall fn_0045B150(void* self) {
     return 1;
 }
 } // namespace lift_0045B150
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_0045B150(void* p0) { return lift_0045B150::fn_0045B150(p0); }

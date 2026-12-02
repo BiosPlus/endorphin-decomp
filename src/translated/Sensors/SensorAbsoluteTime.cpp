@@ -28,3 +28,6 @@ void* __thiscall fn_006204A0(void* self, uint8_t flags) {
 
     return self;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006204A0(void* p0, uint8_t p1) { return ::fn_006204A0(p0, p1); }

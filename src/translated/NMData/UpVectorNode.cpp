@@ -18,3 +18,6 @@ void fn_00587E80(void* self, uint32_t arg) {
     const uint32_t result = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), reinterpret_cast<const char*>(static_cast<uintptr_t>(global_value)), 0);
     ext_0058F650(self, reinterpret_cast<void*>(static_cast<uintptr_t>(result)));
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00587E80(void* p0, uint32_t p1) { ::fn_00587E80(p0, p1); }

@@ -71,3 +71,6 @@ void* sub_007F6830(void* node, void* newNode) {
     return node;
 }
 } // namespace lift_007F6830
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_007FC2B0(const float* p0, const float* p1) { return lift_007FC2B0::fn_007FC2B0(p0, p1); }

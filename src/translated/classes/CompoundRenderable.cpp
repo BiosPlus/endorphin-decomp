@@ -253,3 +253,12 @@ uint8_t fn_00537D80(void* self, uint32_t /*arg0 unused*/, uint32_t arg1) {
     return lift_field<uint8_t>(self, lifted_layout::CompoundRenderable_Fields::kOffset_child);
 }
 } // namespace lift_00537D80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00537D60(void* p0) { lift_00537D60::fn_00537D60(p0); }
+void ext_00537C70(void* p0, void* p1) { lift_00537C70::fn_00537C70(p0, p1); }
+void ext_00537D00(void* p0, uint32_t p1, uint32_t p2) { lift_00537D00::fn_00537D00(p0, p1, p2); }
+void ext_00537D30(void* p0, uint32_t p1, uint32_t p2) { lift_00537D30::fn_00537D30(p0, p1, p2); }
+int32_t ext_00537BB0(void* p0) { return lift_00537BB0::fn_00537BB0(p0); }
+void ext_00537CC0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_00537CC0::fn_00537CC0(p0, p1, p2, p3); }
+uint8_t ext_00537D80(void* p0, uint32_t p1, uint32_t p2) { return lift_00537D80::fn_00537D80(p0, p1, p2); }

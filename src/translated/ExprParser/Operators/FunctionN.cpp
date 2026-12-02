@@ -151,3 +151,6 @@ void fn_006A2420(void* outVec, void* self) {
     }
 }
 } // namespace lift_006A2420
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A2420(void* p0, void* p1) { lift_006A2420::fn_006A2420(p0, p1); }

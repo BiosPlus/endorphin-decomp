@@ -163,3 +163,8 @@ void __thiscall fn_006B3BB0(void* self, uint32_t arg0) {
     reinterpret_cast<FnDtor>(mem_009242F4)(&arg0);
 }
 } // namespace lift_006B3BB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006B3C40(void* p0, void* p1, int32_t p2, int32_t p3, int32_t p4, int32_t p5, uint32_t p6, uint32_t p7) { lift_006B3C40::fn_006B3C40(p0, p1, p2, p3, p4, p5, p6, p7); }
+void* ext_006B3B30(void* p0, void* p1) { return lift_006B3B30::fn_006B3B30(p0, p1); }
+void ext_006B3BB0(void* p0, uint32_t p1) { lift_006B3BB0::fn_006B3BB0(p0, p1); }

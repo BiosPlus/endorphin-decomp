@@ -256,3 +256,10 @@ void fn_00612A20(void* self, void* arg) {
     vcall<void>(iface, 0x0Cu, mem_00B40640);
 }
 } // namespace lift_00612A20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00611830(void* p0, void* p1, uint32_t p2) { return ::fn_00611830(p0, p1, p2); }
+void* ext_0061F990(void* p0, DWORD p1) { return lift_0061F990::fn_0061F990(p0, p1); }
+void* ext_0061EAB0(void* p0) { return lift_0061EAB0::fn_0061EAB0(p0); }
+void* ext_0061D4A0(void* p0, void* p1) { return lift_0061D4A0::fn_0061D4A0(p0, p1); }
+void ext_00612A20(void* p0, void* p1) { lift_00612A20::fn_00612A20(p0, p1); }

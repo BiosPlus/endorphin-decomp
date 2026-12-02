@@ -47,3 +47,9 @@ void fn_00516B10(void* proxy, void* unused) {
     void* target = *static_cast<void**>(proxy);
     ext_00516890(target);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00516B20(void* p0, void* p1) { ::fn_00516B20(p0, p1); }
+void ext_0050E0A0(void* p0) { ::fn_0050E0A0(p0); }
+void ext_0050F190(void* p0, void* p1) { ::fn_0050F190(p0, p1); }
+void ext_00516B10(void* p0, void* p1) { ::fn_00516B10(p0, p1); }

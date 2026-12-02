@@ -16,3 +16,6 @@ void* fn_006A07D0(void* token, void* ctx) {
     vtbl = *reinterpret_cast<void***>(child);
     return reinterpret_cast<void* (*)(void*, void*, uint32_t)>(vtbl[0x24 / 4])(child, token, static_cast<uint32_t>(r));
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006A07D0(void* p0, void* p1) { return ::fn_006A07D0(p0, p1); }

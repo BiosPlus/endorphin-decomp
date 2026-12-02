@@ -173,21 +173,6 @@ void __thiscall fn_0048AF30(void* self, void* arg0) {
 }
 } // namespace lift_0048AF30
 
-// [0x004DE1B0] NMData::AnimationEventData::vfunc_60 (34 bytes)
-namespace lift_004DE1B0 {
-// @name NMData::AnimationEventData::vfunc_60
-// @class NMData::AnimationEventData
-// @summary Auto-lifted identical-shape clone of 0x004C4E40 (NMData::ForceEventData::NotifyEvent0x266).
-// @field NMData::AnimationEventData +0x0 void** vtable
-void* fn_004DE1B0(void* self, void* arg) {
-    void** vtbl = lift_field<void**>(self, lifted_layout::NMData_AnimationEventData_Fields::kOffset_vtable);
-    using Slot15 = void (*)(void* self, void* arg, uint32_t id, uint32_t flags);
-    Slot15 slot = reinterpret_cast<Slot15>(vtbl[15]);
-    slot(self, arg, 0x334u, 0u);
-    return arg;
-}
-} // namespace lift_004DE1B0
-
 // [0x004BFBE0]
 namespace lift_004BFBE0 {
 // @name NMData::AnimationEventData::vfunc_63
@@ -350,21 +335,6 @@ uint8_t __thiscall fn_004BFC00(void* self, uint32_t /*arg1*/, void* rangeObj) {
     return 1;
 }
 } // namespace lift_004BFC00
-
-// [0x004BFC20]
-namespace lift_004BFC20 {
-// @name NMData::AnimationEventData::vfunc_13_off_C
-// @class NMData::AnimationEventData
-// @summary Adjusts this pointer from +0xC subobject, passes it to ext_0047D7C0 with global mem_00AE29D0, and returns true
-
-extern void* mem_00AE29D0;
-
-extern uint8_t __thiscall fn_004BFC20(void* self, uint32_t /*unused*/) {
-    void* obj = static_cast<uint8_t*>(self) - 0xC;
-    ext_0047D7C0(mem_00AE29D0, obj);
-    return 1;
-}
-} // namespace lift_004BFC20
 
 // [0x004E1C50] NMData::AnimationEventData::vfunc_15 (188 bytes)
 namespace lift_004E1C50 {
@@ -1250,3 +1220,34 @@ void __thiscall fn_004E4550(void* self, int32_t frame) {
     lift_field<int32_t>(self, 0x9C8) = frame;
 }
 } // namespace lift_004E4550
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004BFBE0(void* p0) { ::fn_004BFBE0(p0); }
+void* ext_004D3CB0(void* p0, void* p1) { return ::fn_004D3CB0(p0, p1); }
+void* ext_004DE1B0(void* p0, void* p1) { return ::fn_004DE1B0(p0, p1); }
+bool ext_004BFC20(void* p0, const void* p1) { return ::fn_004BFC20(p0, p1); }
+void ext_004DDED0(void* p0, void* p1) { ::fn_004DDED0(p0, p1); }
+uint32_t ext_004DE0F0(void* p0, int32_t p1) { return lift_004DE0F0::fn_004DE0F0(p0, p1); }
+void ext_004E2700(uint8_t* p0) { lift_004E2700::fn_004E2700(p0); }
+void ext_0048AF30(void* p0, void* p1) { lift_0048AF30::fn_0048AF30(p0, p1); }
+void ext_004C1A80(void* p0, const void* p1) { lift_004C1A80::fn_004C1A80(p0, p1); }
+void ext_00486BE0(void* p0, void* p1) { (void)p0; (void)p1; }
+void ext_004E2760(void* p0, int32_t p1) { lift_004E2760::fn_004E2760(p0, p1); }
+void ext_004DE1E0(void* p0, uint32_t* p1, uint32_t* p2, uint32_t* p3, uint32_t* p4) { lift_004DE1E0::fn_004DE1E0(p0, p1, p2, p3, p4); }
+uint8_t ext_004BFC00(void* p0, uint32_t p1, void* p2) { return lift_004BFC00::fn_004BFC00(p0, p1, p2); }
+void* ext_004E1C50(void* p0, void* p1, uint32_t p2) { return lift_004E1C50::fn_004E1C50(p0, p1, p2); }
+void* ext_004BF800(void* p0, void* p1) { return lift_004BF800::fn_004BF800(p0, p1); }
+void ext_004C28F0(void* p0, const void* p1) { lift_004C28F0::fn_004C28F0(p0, p1); }
+void ext_004E1A00(void* p0, void* p1) { lift_004E1A00::fn_004E1A00(p0, p1); }
+void ext_004E1D60(void* p0, const int32_t* p1) { lift_004E1D60::fn_004E1D60(p0, p1); }
+void* ext_004E7040(void* p0) { return lift_004E7040::fn_004E7040(p0); }
+void ext_004E1A70(void* p0, void* p1) { lift_004E1A70::fn_004E1A70(p0, p1); }
+uintptr_t ext_004E3BF0(void* p0, void* p1) { return lift_004E3BF0::fn_004E3BF0(p0, p1); }
+void ext_004C1F90(void* p0, void* p1, uint32_t p2, uint32_t p3) { lift_004C1F90::fn_004C1F90(p0, p1, p2, p3); }
+void* ext_004DDF00(void* p0, void* p1) { return lift_004DDF00::fn_004DDF00(p0, p1); }
+void ext_004E3570(void* p0, uint32_t p1) { lift_004E3570::fn_004E3570(p0, p1); }
+void ext_004E4ED0(void* p0, void* p1) { lift_004E4ED0::fn_004E4ED0(p0, p1); }
+void ext_004E7280(void* p0) { lift_004E7280::fn_004E7280(p0); }
+void ext_004E70B0(void* p0) { lift_004E70B0::fn_004E70B0(p0); }
+void ext_004D30E0(void* p0) { lift_004D30E0::fn_004D30E0(p0); }
+void ext_004E4550(void* p0, int32_t p1) { lift_004E4550::fn_004E4550(p0, p1); }

@@ -512,3 +512,17 @@ void __thiscall ManagedDisplayList_RenderableList_vfunc_22(void* this_ptr, uint3
     reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_009253F0)(displayList);
 }
 } // namespace lift_00533E30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00533E90(void* p0, uint32_t p1) { return lift_00533E90::fn_00533E90(p0, p1); }
+void* ext_00533ED0(void* p0, uint32_t p1) { return lift_00533ED0::fn_00533ED0(p0, p1); }
+uint32_t ext_0054C090(void* p0) { return lift_0054C090::fn_0054C090(p0); }
+uint32_t ext_0054C030(void* p0) { return lift_0054C030::fn_0054C030(p0); }
+void ext_0054C490(void* p0) { lift_0054C490::fn_0054C490(p0); }
+void ext_0054C1F0(void* p0, void* p1) { lift_0054C1F0::fn_0054C1F0(p0, p1); }
+void ext_0054C3A0(void* p0, void* p1, void* p2, void* p3) { lift_0054C3A0::fn_0054C3A0(p0, p1, p2, p3); }
+int ext_0054C0F0(void* p0, int p1) { return lift_0054C0F0::fn_0054C0F0(p0, p1); }
+void ext_0054C2B0(void* p0, void* p1) { lift_0054C2B0::fn_0054C2B0(p0, p1); }
+void ext_0054C420(void* p0, uint32_t p1, uint32_t p2) { lift_0054C420::fn_0054C420(p0, p1, p2); }
+void ext_0054C330(void* p0, uint32_t p1, uint32_t p2) { lift_0054C330::fn_0054C330(p0, p1, p2); }
+uint8_t ext_0054C4E0(void* p0, uint32_t p1, uint32_t p2) { return lift_0054C4E0::fn_0054C4E0(p0, p1, p2); }

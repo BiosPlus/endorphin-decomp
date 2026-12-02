@@ -41,3 +41,6 @@ extern "C" float __stdcall fn_006A17D0(void* arg) {
     using Vfn7 = float(__thiscall*)(void* self, void* arg, float a);
     return reinterpret_cast<Vfn7>(vt2[7])(child, arg, a);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_006A17D0(void* p0) { return ::fn_006A17D0(p0); }

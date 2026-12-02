@@ -325,3 +325,11 @@ void __thiscall fn_006863A0(void* self, void* xmlNode) {
     ext_006722B0(base + 0x40, xmlNode);
 }
 } // namespace lift_006863A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00682C20(void* p0, uint32_t p1) { return ::fn_00682C20(p0, p1); }
+uint32_t ext_00682CE0(void* p0, uint32_t p1, uint32_t p2, uint32_t* p3) { return ::fn_00682CE0(p0, p1, p2, p3); }
+void* ext_00682C70(void* p0, void* p1, uint32_t p2) { return lift_00682C70::fn_00682C70(p0, p1, p2); }
+DWORD ext_00685F80(void* p0, DWORD* p1, DWORD p2) { return lift_00685F80::fn_00685F80(p0, p1, p2); }
+void* ext_00682A00(void* p0, void* p1) { return lift_00682A00::fn_00682A00(p0, p1); }
+void ext_006863A0(void* p0, void* p1) { lift_006863A0::fn_006863A0(p0, p1); }

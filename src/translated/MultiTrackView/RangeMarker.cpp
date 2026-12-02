@@ -64,3 +64,6 @@ int32_t* fn_00441D40(void* self, int32_t* out, void* obj, int32_t* range) {
     return out;
 }
 } // namespace lift_00441D40
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int32_t* ext_00441D40(void* p0, int32_t* p1, void* p2, int32_t* p3) { return lift_00441D40::fn_00441D40(p0, p1, p2, p3); }

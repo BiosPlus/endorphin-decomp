@@ -81,3 +81,6 @@ void __thiscall fn_006A2100(void* self, uint8_t* arg1, uint8_t* arg2) {
     }
 }
 } // namespace lift_006A2100
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A2100(void* p0, uint8_t* p1, uint8_t* p2) { lift_006A2100::fn_006A2100(p0, p1, p2); }

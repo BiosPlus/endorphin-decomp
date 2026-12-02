@@ -10708,3 +10708,270 @@ void fn_0070C8B0() {
     mem_00B5ED38 = -v;
 }
 } // namespace lift_0070C860
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0070A1D0(void* p0, int p1, unsigned int p2) { return ::fn_0070A1D0(p0, p1, p2); }
+bool ext_00707980(void* p0) { return lift_00707980::fn_00707980(p0); }
+bool ext_00707970(void* p0) { return lift_00707970::fn_00707970(p0); }
+int32_t ext_007008F0(void* p0) { return lift_007008F0::fn_007008F0(p0); }
+float ext_007009E0(void* p0) { return lift_007009E0::fn_007009E0(p0); }
+float ext_00700A00(void* p0) { return lift_00700A00::fn_00700A00(p0); }
+float ext_00700A20(void* p0) { return lift_00700A20::fn_00700A20(p0); }
+int ext_00702640(void* p0) { return lift_00702640::fn_00702640(p0); }
+void ext_00702620(void* p0, DWORD p1) { lift_00702620::fn_00702620(p0, p1); }
+int32_t ext_00705190(void* p0) { return lift_00705190::fn_00705190(p0); }
+void ext_00705D70(void* p0, void* p1) { (void)p0; (void)p1; }
+int32_t ext_00706EF0(void* p0) { return lift_00706EF0::fn_00706EF0(p0); }
+void* ext_0070E390(void* p0, void* p1) { return lift_0070E390::fn_0070E390(p0, p1); }
+float ext_0070BFD0(void* p0) { return lift_0070BFD0::fn_0070BFD0(p0); }
+float ext_0070BE80(void* p0) { return lift_0070BE80::fn_0070BE80(p0); }
+void* ext_0070ED50(void* p0, void* p1) { return lift_0070ED50::fn_0070ED50(p0, p1); }
+void* ext_0070ED70(void* p0, void* p1) { return lift_0070ED70::fn_0070ED70(p0, p1); }
+void* ext_0070ED90(void* p0, void* p1) { return lift_0070ED90::fn_0070ED90(p0, p1); }
+void* ext_0070EDB0(void* p0, void* p1) { return lift_0070EDB0::fn_0070EDB0(p0, p1); }
+void* ext_0070EDD0(void* p0, void* p1) { return lift_0070EDD0::fn_0070EDD0(p0, p1); }
+void* ext_0070EDF0(void* p0, void* p1) { return lift_0070EDF0::fn_0070EDF0(p0, p1); }
+void* ext_0070EE10(void* p0, void* p1) { return lift_0070EE10::fn_0070EE10(p0, p1); }
+void* ext_0070EE30(void* p0, void* p1) { return lift_0070EE30::fn_0070EE30(p0, p1); }
+void* ext_0070EE50(void* p0, void* p1) { return lift_0070EE50::fn_0070EE50(p0, p1); }
+void* ext_0070EE70(void* p0, void* p1) { return lift_0070EE70::fn_0070EE70(p0, p1); }
+void* ext_0070EE90(void* p0, void* p1) { return lift_0070EE90::fn_0070EE90(p0, p1); }
+void* ext_0070EEB0(void* p0, void* p1) { return lift_0070EEB0::fn_0070EEB0(p0, p1); }
+DWORD ext_0070EC70(void* p0, DWORD p1) { return lift_0070EC70::fn_0070EC70(p0, p1); }
+DWORD ext_0070EC90(void* p0, DWORD p1) { return lift_0070EC90::fn_0070EC90(p0, p1); }
+DWORD ext_0070EC30(void* p0, int p1, DWORD p2) { return lift_0070EC30::fn_0070EC30(p0, p1, p2); }
+void* ext_0070E3B0(void* p0, void* p1) { return lift_0070E3B0::fn_0070E3B0(p0, p1); }
+DWORD ext_0070EC50(void* p0, DWORD p1) { return lift_0070EC50::fn_0070EC50(p0, p1); }
+DWORD ext_0070ECB0(void* p0, DWORD p1) { return lift_0070ECB0::fn_0070ECB0(p0, p1); }
+DWORD ext_0070ECD0(void* p0, DWORD p1) { return lift_0070ECD0::fn_0070ECD0(p0, p1); }
+DWORD ext_0070ECF0(void* p0, DWORD p1) { return lift_0070ECF0::fn_0070ECF0(p0, p1); }
+void ext_0070ED10(void* p0, DWORD p1) { lift_0070ED10::fn_0070ED10(p0, p1); }
+DWORD ext_00703B60(void* p0, int p1, DWORD p2) { return lift_00703B60::fn_00703B60(p0, p1, p2); }
+DWORD ext_00703B80(void* p0, int p1, DWORD p2) { return lift_00703B80::fn_00703B80(p0, p1, p2); }
+DWORD ext_00703BB0(void* p0, int p1, DWORD p2) { return lift_00703BB0::fn_00703BB0(p0, p1, p2); }
+DWORD ext_0070BB60(void* p0, int p1, DWORD p2) { return lift_0070BB60::fn_0070BB60(p0, p1, p2); }
+DWORD ext_0070ED30(void* p0, int p1, DWORD p2) { return lift_0070ED30::fn_0070ED30(p0, p1, p2); }
+uint32_t ext_00706CD0(void* p0, uint32_t p1) { return lift_00706CD0::fn_00706CD0(p0, p1); }
+uint32_t ext_007027C0(void* p0) { return lift_007027C0::fn_007027C0(p0); }
+void* ext_0070EBC0(void* p0, void* p1) { return lift_0070EBC0::fn_0070EBC0(p0, p1); }
+void ext_0070AC00(void* p0, void* p1) { lift_0070AC00::fn_0070AC00(p0, p1); }
+void ext_0070AB80(void* p0, void* p1) { lift_0070AB80::fn_0070AB80(p0, p1); }
+void ext_007057F0(void* p0, uint8_t p1) { lift_007057F0::fn_007057F0(p0, p1); }
+void ext_0070ACC0(void* p0, DWORD p1, DWORD p2, DWORD p3, DWORD p4, DWORD p5, DWORD p6, DWORD p7, DWORD p8) { lift_0070ACC0::fn_0070ACC0(p0, p1, p2, p3, p4, p5, p6, p7, p8); }
+void* ext_007094A0(void* p0) { return lift_007094A0::fn_007094A0(p0); }
+void ext_007051F0(void* p0, DWORD* p1, DWORD p2, DWORD p3, DWORD p4) { lift_007051F0::fn_007051F0(p0, p1, p2, p3, p4); }
+bool ext_00707F50(uint8_t* p0, uint32_t p1, uint32_t p2) { return lift_00707F50::fn_00707F50(p0, p1, p2); }
+void ext_00701190() { lift_00701190::fn_00701190(); }
+void ext_00701AC0(void* p0, void* p1) { lift_00701AC0::fn_00701AC0(p0, p1); }
+void ext_00701B50(void* p0, void* p1) { lift_00701B50::fn_00701B50(p0, p1); }
+void ext_00703CF0() { lift_00703CF0::fn_00703CF0(); }
+void ext_00708CC0(void* p0, uint32_t p1) { lift_00708CC0::fn_00708CC0(p0, p1); }
+double* ext_00702AA0(void* p0, double* p1) { return lift_00702AA0::fn_00702AA0(p0, p1); }
+double* ext_00700990(void* p0, double* p1) { return lift_00700990::fn_00700990(p0, p1); }
+double* ext_0070BBD0(void* p0, double* p1) { return lift_0070BBD0::fn_0070BBD0(p0, p1); }
+double* ext_0070BC70(void* p0, double* p1) { return lift_0070BC70::fn_0070BC70(p0, p1); }
+double* ext_00702A50(void* p0, double* p1) { return lift_00702A50::fn_00702A50(p0, p1); }
+double* ext_0070BD10(void* p0, double* p1) { return lift_0070BD10::fn_0070BD10(p0, p1); }
+double* ext_0070BDB0(void* p0, double* p1) { return lift_0070BDB0::fn_0070BDB0(p0, p1); }
+DWORD ext_00704B30(DWORD p0) { return lift_00704B30::fn_00704B30(p0); }
+void* ext_00706DD0() { return lift_00706DD0::fn_00706DD0(); }
+BOOL ext_00709AB0(void* p0, void* p1) { return lift_00709AB0::fn_00709AB0(p0, p1); }
+void* ext_00708D10(void* p0, int32_t p1) { return lift_00708D10::fn_00708D10(p0, p1); }
+void ext_00708FF0(void* p0, void* p1) { lift_00708FF0::fn_00708FF0(p0, p1); }
+void ext_00709100(void* p0, void* p1, uint8_t p2) { lift_00709100::fn_00709100(p0, p1, p2); }
+void ext_00700840(void* p0) { lift_00700840::fn_00700840(p0); }
+double* ext_00702A00(void* p0, double* p1) { return lift_00702A00::fn_00702A00(p0, p1); }
+int32_t ext_00706AF0(void* p0) { return lift_00706AF0::fn_00706AF0(p0); }
+void* ext_0070EA90(void* p0, void* p1) { return lift_0070EA90::fn_0070EA90(p0, p1); }
+void* ext_0070EBF0(void* p0, void* p1) { return lift_0070EBF0::fn_0070EBF0(p0, p1); }
+void ext_00705760(void* p0) { lift_00705760::fn_00705760(p0); }
+void ext_00707FB0(void* p0) { lift_00707FB0::fn_00707FB0(p0); }
+double ext_0070BF00(void* p0) { return lift_0070BF00::fn_0070BF00(p0); }
+double ext_00702EE0(void* p0) { return lift_00702EE0::fn_00702EE0(p0); }
+void* ext_0070C060(void* p0, void* p1) { return lift_0070C060::fn_0070C060(p0, p1); }
+void* ext_0070C2D0(void* p0, void* p1) { return lift_0070C2D0::fn_0070C2D0(p0, p1); }
+void* ext_0070C200(void* p0, void* p1) { return lift_0070C200::fn_0070C200(p0, p1); }
+void* ext_0070C130(void* p0, void* p1) { return lift_0070C130::fn_0070C130(p0, p1); }
+double ext_00702E60(void* p0) { return lift_00702E60::fn_00702E60(p0); }
+double ext_00702C60(void* p0) { return lift_00702C60::fn_00702C60(p0); }
+double ext_00702D60(void* p0) { return lift_00702D60::fn_00702D60(p0); }
+double ext_00702BE0(void* p0) { return lift_00702BE0::fn_00702BE0(p0); }
+uint32_t ext_00702B40(void* p0) { return lift_00702B40::fn_00702B40(p0); }
+void ext_00700EC0(void* p0, void* p1) { lift_00700EC0::fn_00700EC0(p0, p1); }
+void ext_00700F50(void* p0, void* p1) { lift_00700F50::fn_00700F50(p0, p1); }
+int32_t ext_00704D60(void* p0, int32_t p1) { return lift_00704D60::fn_00704D60(p0, p1); }
+uint32_t ext_00707990(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_00707990::fn_00707990(p0, p1, p2, p3, p4, p5, p6); }
+void ext_0070F2E0(void* p0, int32_t p1, int32_t p2, int32_t p3) { lift_0070F2E0::fn_0070F2E0(p0, p1, p2, p3); }
+uint32_t ext_00707A10(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_00707A10::fn_00707A10(p0, p1, p2, p3, p4, p5, p6); }
+int32_t ext_00701DF0(void* p0, int32_t p1) { return lift_00701DF0::fn_00701DF0(p0, p1); }
+int32_t ext_00704B00(void* p0, int32_t p1) { return lift_00704B00::fn_00704B00(p0, p1); }
+int32_t ext_0070AF30(void* p0, int32_t p1) { return lift_0070AF30::fn_0070AF30(p0, p1); }
+bool ext_007008D0(void* p0, const char* p1) { return lift_007008D0::fn_007008D0(p0, p1); }
+void* ext_00705170(void* p0, const char* p1) { return lift_00705170::fn_00705170(p0, p1); }
+void ext_007051B0(void* p0) { lift_007051B0::fn_007051B0(p0); }
+void* ext_0070EAB0(void* p0, const char* p1) { return lift_0070EAB0::fn_0070EAB0(p0, p1); }
+void* ext_0070EB00(void* p0, void* p1) { return lift_0070EB00::fn_0070EB00(p0, p1); }
+void* ext_00700FA0(void* p0) { return lift_00700FA0::fn_00700FA0(p0); }
+void* ext_0070B0C0(void* p0) { return lift_0070B0C0::fn_0070B0C0(p0); }
+void* ext_00704FF0(void* p0) { return lift_00704FF0::fn_00704FF0(p0); }
+void* ext_00705790(void* p0, DWORD p1, DWORD p2) { return lift_00705790::fn_00705790(p0, p1, p2); }
+DWORD ext_0070CE90(void* p0, int32_t p1) { return lift_0070CE90::fn_0070CE90(p0, p1); }
+DWORD ext_0070CF10(void* p0, int32_t p1) { return lift_0070CF10::fn_0070CF10(p0, p1); }
+int32_t ext_0070CF50(void* p0, int32_t p1) { return lift_0070CF50::fn_0070CF50(p0, p1); }
+void* ext_00704BF0() { return lift_00704BF0::fn_00704BF0(); }
+void* ext_00709F10(void* p0, void* p1) { return lift_00709F10::fn_00709F10(p0, p1); }
+void ext_0070EB40(void* p0, void* p1) { lift_0070EB40::fn_0070EB40(p0, p1); }
+void ext_00709F90(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_00709F90::fn_00709F90(p0, p1, p2, p3, p4); }
+uint8_t ext_0070C350(void* p0, const uint32_t* p1) { return lift_0070C350::fn_0070C350(p0, p1); }
+uint8_t ext_0070C380(void* p0, const uint32_t* p1) { return lift_0070C380::fn_0070C380(p0, p1); }
+void ext_0070C010(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { lift_0070C010::fn_0070C010(p0, p1, p2, p3, p4, p5, p6, p7); }
+void ext_0070C0E0(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { lift_0070C0E0::fn_0070C0E0(p0, p1, p2, p3, p4, p5, p6, p7); }
+void ext_0070C1B0(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { lift_0070C1B0::fn_0070C1B0(p0, p1, p2, p3, p4, p5, p6, p7); }
+void ext_0070C280(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { lift_0070C280::fn_0070C280(p0, p1, p2, p3, p4, p5, p6, p7); }
+void* ext_00700FD0(void* p0) { return lift_00700FD0::fn_00700FD0(p0); }
+void* ext_00705020(void* p0) { return lift_00705020::fn_00705020(p0); }
+void* ext_0070BC20(void* p0, const double* p1) { return lift_0070BC20::fn_0070BC20(p0, p1); }
+void* ext_0070BB80(void* p0, const double* p1) { return lift_0070BB80::fn_0070BB80(p0, p1); }
+void* ext_0070BD60(void* p0, const double* p1) { return lift_0070BD60::fn_0070BD60(p0, p1); }
+void ext_00701230(void* p0) { lift_00701230::fn_00701230(p0); }
+void* ext_0070FB00(void* p0, uint32_t p1) { return lift_0070FB00::fn_0070FB00(p0, p1); }
+void* ext_0070F240(void* p0, void* p1) { return lift_0070F240::fn_0070F240(p0, p1); }
+void* ext_0070F270(void* p0, void* p1) { return lift_0070F270::fn_0070F270(p0, p1); }
+void* ext_0070F2A0(void* p0, void* p1) { return lift_0070F2A0::fn_0070F2A0(p0, p1); }
+void ext_0070D8A0(void* p0, DWORD p1) { lift_0070D8A0::fn_0070D8A0(p0, p1); }
+void ext_00700B60(void* p0, double p1) { lift_00700B60::fn_00700B60(p0, p1); }
+void ext_00700AC0(void* p0, double p1) { lift_00700AC0::fn_00700AC0(p0, p1); }
+void ext_00700B10(void* p0, double p1) { lift_00700B10::fn_00700B10(p0, p1); }
+void ext_0070DC80(void* p0, DWORD p1) { lift_0070DC80::fn_0070DC80(p0, p1); }
+void ext_0070DCC0(void* p0, DWORD p1) { lift_0070DCC0::fn_0070DCC0(p0, p1); }
+void ext_007027F0(void* p0, const double* p1) { lift_007027F0::fn_007027F0(p0, p1); }
+void ext_007028A0(void* p0, const double* p1) { lift_007028A0::fn_007028A0(p0, p1); }
+void ext_00702950(void* p0, const double* p1) { lift_00702950::fn_00702950(p0, p1); }
+void ext_0070EED0(void* p0, void* p1) { lift_0070EED0::fn_0070EED0(p0, p1); }
+void ext_0070EFA0(void* p0, void* p1) { lift_0070EFA0::fn_0070EFA0(p0, p1); }
+void ext_0070F070(void* p0, void* p1) { lift_0070F070::fn_0070F070(p0, p1); }
+void ext_00702B60(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_00702B60::fn_00702B60(p0, p1, p2, p3, p4); }
+uint32_t ext_0070FBA0(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_0070FBA0::fn_0070FBA0(p0, p1, p2, p3, p4, p5, p6); }
+uint32_t ext_0070FE80(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_0070FE80::fn_0070FE80(p0, p1, p2, p3, p4, p5, p6); }
+bool ext_00702360(void* p0, const char* p1) { return lift_00702360::fn_00702360(p0, p1); }
+bool ext_007023A0(void* p0, const char* p1) { return lift_007023A0::fn_007023A0(p0, p1); }
+void ext_0070BE00(void* p0, double p1) { lift_0070BE00::fn_0070BE00(p0, p1); }
+void* ext_00701D60(void* p0, void* p1, int32_t p2, void* p3, void* p4, void* p5, void* p6, void* p7) { return lift_00701D60::fn_00701D60(p0, p1, p2, p3, p4, p5, p6, p7); }
+void* ext_0070AEA0(void* p0, void* p1, int32_t p2, void* p3, void* p4, void* p5, void* p6, void* p7) { return lift_0070AEA0::fn_0070AEA0(p0, p1, p2, p3, p4, p5, p6, p7); }
+void ext_0070BF50(void* p0, double p1) { lift_0070BF50::fn_0070BF50(p0, p1); }
+void ext_00702220(void* p0, const uint8_t* p1) { lift_00702220::fn_00702220(p0, p1); }
+void ext_007022C0(void* p0, const uint8_t* p1) { lift_007022C0::fn_007022C0(p0, p1); }
+void* ext_0070A030(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_0070A030::fn_0070A030(p0, p1, p2, p3, p4, p5, p6); }
+void* ext_0070FBF0(void* p0, uint32_t p1) { return lift_0070FBF0::fn_0070FBF0(p0, p1); }
+void ext_00702CE0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { lift_00702CE0::fn_00702CE0(p0, p1, p2, p3, p4, p5, p6); }
+void ext_00702DE0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4) { lift_00702DE0::fn_00702DE0(p0, p1, p2, p3, p4); }
+DWORD ext_00701F70(DWORD p0) { return lift_00701F70::fn_00701F70(p0); }
+BOOLEAN ext_00707460(void* p0, int p1, void* p2, uint32_t p3, void* p4, uint32_t p5) { return lift_00707460::fn_00707460(p0, p1, p2, p3, p4, p5); }
+void ext_0070DD00(void* p0) { lift_0070DD00::fn_0070DD00(p0); }
+void ext_00704D00(void* p0) { lift_00704D00::fn_00704D00(p0); }
+void* ext_0070DAA0(void* p0, int32_t p1) { return lift_0070DAA0::fn_0070DAA0(p0, p1); }
+void ext_0070B040(void* p0) { lift_0070B040::fn_0070B040(p0); }
+void ext_00709D70(void* p0, void* p1, void* p2, int p3, int p4, int p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; }
+void ext_00706E30(void* p0, const char* p1) { lift_00706E30::fn_00706E30(p0, p1); }
+void ext_00702130(void* p0) { lift_00702130::fn_00702130(p0); }
+bool ext_0070D7E0(void* p0, void* p1, int32_t p2) { return lift_0070D7E0::fn_0070D7E0(p0, p1, p2); }
+void ext_0070D7A0(void* p0, void* p1) { lift_0070D7A0::fn_0070D7A0(p0, p1); }
+void ext_00706D00(void* p0, const char* p1) { lift_00706D00::fn_00706D00(p0, p1); }
+void ext_0070D400(void* p0) { lift_0070D400::fn_0070D400(p0); }
+void ext_0070D2A0(void* p0) { lift_0070D2A0::fn_0070D2A0(p0); }
+void ext_00709250(void* p0, void* p1) { lift_00709250::fn_00709250(p0, p1); }
+void ext_00702AF0(void* p0, double p1) { lift_00702AF0::fn_00702AF0(p0, p1); }
+void* ext_0070BCC0(void* p0, const double* p1) { return lift_0070BCC0::fn_0070BCC0(p0, p1); }
+void ext_0070BEA0(void* p0, double p1) { lift_0070BEA0::fn_0070BEA0(p0, p1); }
+void ext_00700A40(void* p0, const double* p1) { lift_00700A40::fn_00700A40(p0, p1); }
+int32_t ext_00708B00(void* p0, void* p1) { return lift_00708B00::fn_00708B00(p0, p1); }
+int32_t ext_00708B60(void* p0, int32_t p1) { return lift_00708B00::fn_00708B60(p0, p1); }
+bool ext_00704DB0(void* p0, const char* p1) { return lift_00704DB0::fn_00704DB0(p0, p1); }
+void ext_00709140(void* p0, void* p1) { lift_00709140::fn_00709140(p0, p1); }
+bool ext_00704EC0(void* p0, const char* p1) { return lift_00704EC0::fn_00704EC0(p0, p1); }
+void ext_00700650(void* p0, const char* p1) { lift_00700650::fn_00700650(p0, p1); }
+void ext_00701D00(void* p0, uint32_t p1, const char* p2) { lift_00701D00::fn_00701D00(p0, p1, p2); }
+void ext_0070E2F0(void* p0, void* p1) { lift_0070E2F0::fn_0070E2F0(p0, p1); }
+void ext_0070D350(void* p0, void* p1) { lift_0070D350::fn_0070D350(p0, p1); }
+void* ext_0070CBF0(void* p0, uint32_t p1) { return lift_0070CBF0::fn_0070CBF0(p0, p1); }
+bool ext_00705830(void* p0, uint32_t p1) { return lift_00705830::fn_00705830(p0, p1); }
+void* ext_0070DB50(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
+bool ext_00709350(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4) { return lift_00709350::fn_00709350(p0, p1, p2, p3, p4); }
+void ext_007057B0(void* p0) { lift_007057B0::fn_007057B0(p0); }
+void* ext_007052F0(void* p0) { return lift_007052F0::fn_007052F0(p0); }
+void ext_0070CD30(void* p0) { lift_0070CD30::fn_0070CD30(p0); }
+void ext_0070E710(void* p0) { lift_0070E710::fn_0070E710(p0); }
+void ext_007039C0(void* p0) { lift_007039C0::fn_007039C0(p0); }
+void* ext_0070A100(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_0070A100::fn_0070A100(p0, p1, p2, p3, p4, p5, p6); }
+void* ext_00709E30(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_00709E30::fn_00709E30(p0, p1, p2, p3, p4, p5, p6); }
+void* ext_0070CFD0(void* p0, void* p1, int32_t p2) { return lift_0070CFD0::fn_0070CFD0(p0, p1, p2); }
+int32_t ext_0070CF90(void* p0, void* p1, int32_t p2) { return lift_0070CF90::fn_0070CF90(p0, p1, p2); }
+void* ext_0070FC30(void* p0, uint32_t p1) { return lift_0070FC30::fn_0070FC30(p0, p1); }
+uint32_t ext_00706A70(void* p0, uint32_t p1, uint32_t p2) { return lift_00706A70::fn_00706A70(p0, p1, p2); }
+bool ext_007097C0(void* p0) { return lift_007097C0::fn_007097C0(p0); }
+void ext_00706FE0(void* p0, uint32_t p1) { lift_00706FE0::fn_00706FE0(p0, p1); }
+uint8_t ext_007072A0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4) { return lift_007072A0::fn_007072A0(p0, p1, p2, p3, p4); }
+void* ext_00709040(void* p0, void* p1) { return lift_00709040::fn_00709040(p0, p1); }
+void* ext_007070D0(void* p0, void* p1, void* p2) { return lift_007070D0::fn_007070D0(p0, p1, p2); }
+uint8_t ext_00705960(const char* p0, void* p1, void* p2, void* p3, void* p4) { return lift_00705960::fn_00705960(p0, p1, p2, p3, p4); }
+void ext_0070E870(void* p0) { lift_0070E870::fn_0070E870(p0); }
+void ext_00706250(void* p0, const char* p1) { lift_00706250::fn_00706250(p0, p1); }
+void* ext_0070E570(void* p0) { return lift_0070E570::fn_0070E570(p0); }
+void* ext_00705B60(void* p0, void* p1, const char* p2, const char* p3, const char* p4) { return lift_00705B60::fn_00705B60(p0, p1, p2, p3, p4); }
+void ext_00706010(void* p0, int32_t p1, const char* p2) { lift_00706010::fn_00706010(p0, p1, p2); }
+void* ext_0070F350(void* p0, void* p1) { return lift_0070F350::fn_0070F350(p0, p1); }
+void ext_0070E410(void* p0, void* p1) { lift_0070E410::fn_0070E410(p0, p1); }
+void* ext_00708DB0(void* p0, void* p1, const char* p2) { return lift_00708DB0::fn_00708DB0(p0, p1, p2); }
+void ext_00705620(void* p0, void* p1) { lift_00705620::fn_00705620(p0, p1); }
+void* ext_00705D90(void* p0, const char* p1, const char* p2) { return lift_00705D90::fn_00705D90(p0, p1, p2); }
+void* ext_00706B10(void* p0, void* p1) { return lift_00706B10::fn_00706B10(p0, p1); }
+void* ext_00706F10(void* p0, void* p1, uint8_t p2) { return lift_00706F10::fn_00706F10(p0, p1, p2); }
+void ext_00706380(void* p0) { lift_00706380::fn_00706380(p0); }
+void* ext_00709BF0(void* p0, const char* p1) { return lift_00709BF0::fn_00709BF0(p0, p1); }
+void* ext_00700210(void* p0) { return lift_00700210::fn_00700210(p0); }
+void* ext_007006E0(void* p0, uint32_t p1) { return lift_007006E0::fn_007006E0(p0, p1); }
+bool ext_00707500(void* p0, int32_t p1, void* p2, int32_t p3) { return lift_00707500::fn_00707500(p0, p1, p2, p3); }
+uint8_t ext_00707A90(void* p0, uint32_t p1, uint32_t p2, void* p3, uint32_t p4, void* p5, uint32_t p6, uint32_t p7) { return lift_00707A90::fn_00707A90(p0, p1, p2, p3, p4, p5, p6, p7); }
+uint8_t ext_007048B0(void* p0, uint32_t p1, uint32_t p2, void* p3, uint32_t p4, void* p5, uint32_t p6, uint32_t p7) { return lift_007048B0::fn_007048B0(p0, p1, p2, p3, p4, p5, p6, p7); }
+void* ext_0070A620(void* p0, uint32_t p1) { return lift_0070A620::fn_0070A620(p0, p1); }
+uint8_t ext_0070C3B0(void* p0, void* p1) { return lift_0070C3B0::fn_0070C3B0(p0, p1); }
+void ext_0070F140(void* p0, void* p1) { lift_0070F140::fn_0070F140(p0, p1); }
+void* ext_00701480(void* p0, uint32_t p1) { return lift_00701480::fn_00701480(p0, p1); }
+void* ext_0070F570(void* p0, void* p1) { return lift_0070F570::fn_0070F570(p0, p1); }
+void ext_00706500(void* p0, const char* p1) { lift_00706500::fn_00706500(p0, p1); }
+void* ext_00703FE0(void* p0, uint32_t p1) { return lift_00703FE0::fn_00703FE0(p0, p1); }
+void ext_007055F0(void* p0, DWORD p1, DWORD p2) { lift_007055F0::fn_007055F0(p0, p1, p2); }
+void ext_00709630(void* p0, void* p1, void* p2) { lift_00709630::fn_00709630(p0, p1, p2); }
+void ext_007055D0(void* p0, DWORD p1, DWORD p2) { lift_007055D0::fn_007055D0(p0, p1, p2); }
+uint32_t ext_00708C60(void* p0, uint32_t p1) { return lift_00708C60::fn_00708C60(p0, p1); }
+void ext_007073D0(void* p0) { lift_007073D0::fn_007073D0(p0); }
+void ext_007094E0(void* p0, void* p1, void* p2) { lift_007094E0::fn_007094E0(p0, p1, p2); }
+uint8_t ext_007098D0(void* p0, void* p1, uint32_t p2, void* p3, void* p4, void* p5) { return lift_007098D0::fn_007098D0(p0, p1, p2, p3, p4, p5); }
+void ext_007056E0(void* p0) { lift_007056E0::fn_007056E0(p0); }
+void ext_00705450(void* p0) { lift_00705450::fn_00705450(p0); }
+bool ext_00703300(void* p0, void* p1) { return lift_00703300::fn_00703300(p0, p1); }
+void ext_007005B0(void* p0) { lift_007005B0::fn_007005B0(p0); }
+void ext_00701C10(void* p0) { lift_00701C10::fn_00701C10(p0); }
+void ext_0070ADF0(void* p0) { lift_0070ADF0::fn_0070ADF0(p0); }
+void ext_00704780(void* p0) { lift_00704780::fn_00704780(p0); }
+void ext_0070A1F0(void* p0) { lift_0070A1F0::fn_0070A1F0(p0); }
+void* ext_00708080(void* p0, const char* p1, int32_t p2, uint32_t p3, uint8_t p4, uint32_t p5, uint32_t p6) { return lift_00708080::fn_00708080(p0, p1, p2, p3, p4, p5, p6); }
+void* ext_00704C40(void* p0, uint32_t p1, const char* p2) { return lift_00704C40::fn_00704C40(p0, p1, p2); }
+void* ext_0070AF60(void* p0, uint32_t p1, uint32_t p2) { return lift_0070AF60::fn_0070AF60(p0, p1, p2); }
+void* ext_00702010(void* p0, uint32_t p1, const char* p2) { return lift_00702010::fn_00702010(p0, p1, p2); }
+void* ext_0070FEC0(void* p0, const char* p1, int32_t p2, const char* p3) { return lift_0070FEC0::fn_0070FEC0(p0, p1, p2, p3); }
+void ext_0070D430(void* p0, void* p1, int32_t p2) { lift_0070D430::fn_0070D430(p0, p1, p2); }
+void* ext_0070E3D0(void* p0, void* p1) { return lift_0070E3D0::fn_0070E3D0(p0, p1); }
+void ext_007050F0(void* p0, void* p1) { lift_007050F0::fn_007050F0(p0, p1); }
+void ext_0070E490(void* p0, void* p1) { lift_0070E490::fn_0070E490(p0, p1); }
+void ext_00702F90(void* p0) { lift_00702F90::fn_00702F90(p0); }
+void ext_0070B0F0(void* p0, void* p1, void* p2) { lift_0070B0F0::fn_0070B0F0(p0, p1, p2); }
+void ext_00700BB0(void* p0, void* p1) { lift_00700BB0::fn_00700BB0(p0, p1); }
+uint8_t ext_0070D470(void* p0, void* p1, int32_t p2) { return lift_0070D470::fn_0070D470(p0, p1, p2); }
+void ext_0070E160(void* p0, int32_t p1, void* p2) { lift_0070E160::fn_0070E160(p0, p1, p2); }
+int32_t ext_0070D0B0(void* p0, void* p1, const char* p2) { return lift_0070D0B0::fn_0070D0B0(p0, p1, p2); }
+void ext_0070D8E0(void* p0, void* p1, int32_t p2) { lift_0070D8E0::fn_0070D8E0(p0, p1, p2); }
+void ext_0070DDB0(void* p0, void* p1, int32_t p2) { lift_0070DDB0::fn_0070DDB0(p0, p1, p2); }
+void ext_0070C860(void* p0) { lift_0070C860::fn_0070C860(p0); }
+void ext_0070C880() { lift_0070C860::fn_0070C880(); }
+void ext_0070C8B0() { lift_0070C860::fn_0070C8B0(); }

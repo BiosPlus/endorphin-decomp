@@ -43,3 +43,6 @@ void fn_00538D40(void* self, uint32_t stack_arg) {
     mem_00925404(); // glPopMatrix
 }
 } // namespace lift_00538D40
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00538D40(void* p0, uint32_t p1) { lift_00538D40::fn_00538D40(p0, p1); }

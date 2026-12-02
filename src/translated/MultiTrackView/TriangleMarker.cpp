@@ -99,3 +99,6 @@ int32_t* fn_004413E0(void* self, int32_t* out, void* dc, const int32_t* src) {
     return out;
 }
 } // namespace lift_004413E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int32_t* ext_004413E0(void* p0, int32_t* p1, void* p2, const int32_t* p3) { return lift_004413E0::fn_004413E0(p0, p1, p2, p3); }

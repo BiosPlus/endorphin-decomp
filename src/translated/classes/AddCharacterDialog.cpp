@@ -155,3 +155,10 @@ extern void __fastcall fn_0040EF10(void* self) {
     (static_cast<void>(&runFlag), ext_0040BF20());
 }
 } // namespace lift_0040EF10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0040E7E0(void* p0) { lift_0040E7E0::fn_0040E7E0(p0); }
+int ext_0040DFE0(void* p0) { return lift_0040DFE0::fn_0040DFE0(p0); }
+intptr_t ext_0040CC60(void* p0, void* p1) { return lift_0040CC60::fn_0040CC60(p0, p1); }
+void ext_0040D070(void* p0) { lift_0040D070::fn_0040D070(p0); }
+void ext_0040EF10(void* p0) { lift_0040EF10::fn_0040EF10(p0); }

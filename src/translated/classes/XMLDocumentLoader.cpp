@@ -91,3 +91,7 @@ bool fn_00682020(void* self, const char* name, uint32_t /*unused*/, uint32_t len
     return true;
 }
 } // namespace lift_00682020
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00682100(void* p0, uint32_t p1, uint32_t p2) { lift_00682100::fn_00682100(p0, p1, p2); }
+bool ext_00682020(void* p0, const char* p1, uint32_t p2, uint32_t p3) { return lift_00682020::fn_00682020(p0, p1, p2, p3); }

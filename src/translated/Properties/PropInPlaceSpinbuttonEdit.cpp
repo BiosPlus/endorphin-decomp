@@ -151,3 +151,9 @@ extern void __stdcall fn_00448FE0(uint8_t* self, int arg)
     self[0x9c] = 1;
 }
 } // namespace lift_00448FE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00448920(void* p0, uint32_t* p1) { lift_00448920::fn_00448920(p0, p1); }
+void ext_00448B70(void* p0, uint32_t p1) { lift_00448B70::fn_00448B70(p0, p1); }
+void ext_00448F30(uint8_t* p0, int p1) { lift_00448F30::fn_00448F30(p0, p1); }
+void ext_00448FE0(uint8_t* p0, int p1) { lift_00448FE0::fn_00448FE0(p0, p1); }

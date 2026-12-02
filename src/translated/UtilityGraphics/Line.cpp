@@ -21,3 +21,6 @@ void __thiscall fn_00538E40(void* this_ptr, uint32_t /*unused*/) {
     mem_00925488();
 }
 } // namespace lift_00538E40
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00538E40(void* p0, uint32_t p1) { lift_00538E40::fn_00538E40(p0, p1); }

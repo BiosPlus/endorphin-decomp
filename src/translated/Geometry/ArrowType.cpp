@@ -17,3 +17,6 @@ uint32_t __stdcall fn_005B4470(uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     }
     return arg1;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_005B4470(uint32_t p0, uint32_t p1, uint32_t p2) { return ::fn_005B4470(p0, p1, p2); }

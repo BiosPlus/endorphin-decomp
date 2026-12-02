@@ -65,3 +65,8 @@ void __thiscall fn_006409B0(void* self, void* ctx) {
     mem_00924EC0(lift_field<void*>(ctx, 0x08), ';');
 }
 } // namespace lift_006409B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0063E270(void* p0, uint32_t p1) { return lift_0063E270::fn_0063E270(p0, p1); }
+void* ext_0063E390(void* p0, void* p1) { return lift_0063E390::fn_0063E390(p0, p1); }
+void ext_006409B0(void* p0, void* p1) { lift_006409B0::fn_006409B0(p0, p1); }

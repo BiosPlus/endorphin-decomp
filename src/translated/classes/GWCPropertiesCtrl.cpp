@@ -477,3 +477,11 @@ void __thiscall fn_006AAE10(void* self) {
     ((VfuncFn)vtable[0x148 / 4])(self);
 }
 } // namespace lift_006AAE10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A7A60(void* p0) { lift_006A7A60::fn_006A7A60(p0); }
+void ext_006A83E0(void* p0) { lift_006A83E0::fn_006A83E0(p0); }
+void ext_006AC160(void* p0, uint32_t p1, uint8_t p2) { lift_006AC160::fn_006AC160(p0, p1, p2); }
+int ext_006AC020(void* p0, void* p1) { return lift_006AC020::fn_006AC020(p0, p1); }
+void ext_006AACE0(void* p0) { lift_006AACE0::fn_006AACE0(p0); }
+void ext_006AAE10(void* p0) { lift_006AAE10::fn_006AAE10(p0); }

@@ -37,3 +37,6 @@ extern uint16_t fn_007EFEE0(void) {
     return 0u; // xor ax, ax
 }
 } // namespace lift_007EFEE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint16_t ext_007EFEE0() { return lift_007EFEE0::fn_007EFEE0(); }

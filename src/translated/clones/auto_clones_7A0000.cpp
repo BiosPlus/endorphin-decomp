@@ -171,3 +171,15 @@ void fn_007AC1C0(void* self) {
     ext_007AC300(self);
 }
 } // namespace lift_007AC1C0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007AE070() { lift_007AE070::fn_007AE070(); }
+void ext_007AE0B0() { lift_007AE0B0::fn_007AE0B0(); }
+void ext_007ABEE0() { lift_007ABEE0::fn_007ABEE0(); }
+void ext_007AC160() { lift_007AC160::fn_007AC160(); }
+void ext_007AC570() { lift_007AC570::fn_007AC570(); }
+void ext_007ADF50() { lift_007ADF50::fn_007ADF50(); }
+void ext_007ADFC0() { lift_007ADFC0::fn_007ADFC0(); }
+void ext_007AE0F0() {  lift_007AE0F0::fn_007AE0F0(); }
+void ext_007ABF40(void* p0) { lift_007ABF40::fn_007ABF40(p0); }
+void ext_007AC1C0(void* p0) { lift_007AC1C0::fn_007AC1C0(p0); }

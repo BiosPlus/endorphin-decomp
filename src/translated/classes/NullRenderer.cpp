@@ -43,3 +43,7 @@ void* __stdcall fn_0052EE20(void* owner) {
     return self;
 }
 } // namespace lift_0052EE20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0053F570(void* p0) { return lift_0053F570::fn_0053F570(p0); }
+void* ext_0052EE20(void* p0) { return lift_0052EE20::fn_0052EE20(p0); }

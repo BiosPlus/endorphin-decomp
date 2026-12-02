@@ -48,3 +48,6 @@ uint32_t __thiscall fn_0042F5A0(uint32_t self) {
     return 1;
 }
 } // namespace lift_0042F5A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0042F5A0(uint32_t p0) { return lift_0042F5A0::fn_0042F5A0(p0); }

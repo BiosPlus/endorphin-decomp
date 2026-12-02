@@ -17,3 +17,6 @@ float fn_006272B0(void* self) {
     // NaN compares false and returns the value unchanged, as in the original.
     return (value < 0.0f) ? -value : value;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_006272B0(void* p0) { return ::fn_006272B0(p0); }

@@ -210,3 +210,9 @@ void __thiscall fn_0041C190(void* this_ptr, int32_t control_id) {
     ((void(__thiscall*)(void*))(uintptr_t)mem_009242F4)(cstr_buf);
 }
 } // namespace lift_0041C190
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0041BBB0(void* p0) { lift_0041BBB0::fn_0041BBB0(p0); }
+int32_t ext_0041C3A0(void* p0) { return lift_0041C3A0::fn_0041C3A0(p0); }
+void ext_0041BFB0(void* p0, int32_t p1) { lift_0041BFB0::fn_0041BFB0(p0, p1); }
+void ext_0041C190(void* p0, int32_t p1) { lift_0041C190::fn_0041C190(p0, p1); }

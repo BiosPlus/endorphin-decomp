@@ -268,3 +268,10 @@ void __thiscall Effector_vfunc_31(void* self, float* outVec, void* arg1) {
     outVec[0] = static_cast<float>(static_cast<double>(t + t) - mem_0092A270);
 }
 } // namespace lift_00603830
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006033B0(void* p0, float p1) { lift_006033B0::fn_006033B0(p0, p1); }
+void ext_00603370(void* p0, float p1) { lift_00603370::fn_00603370(p0, p1); }
+void ext_00603020(void* p0, void* p1) { lift_00603020::fn_00603020(p0, p1); }
+uint32_t ext_00603720(void* p0) { return lift_00603720::fn_00603720(p0); }
+void ext_006032F0(void* p0, uint32_t p1) { lift_006032F0::fn_006032F0(p0, p1); }

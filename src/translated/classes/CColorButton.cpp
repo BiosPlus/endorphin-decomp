@@ -101,3 +101,6 @@ void __thiscall fn_0040FAE0(void* self, void* lpDrawItemStruct)
     ((CStringDtor_t)(uintptr_t)mem_009242F4)(&strStorage);
 }
 } // namespace lift_0040FAE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0040FAE0(void* p0, void* p1) { lift_0040FAE0::fn_0040FAE0(p0, p1); }

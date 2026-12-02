@@ -119,3 +119,14 @@ extern "C" void* __fastcall fn_006A0340(void* self, int edx_unused, unsigned int
     }
     return self;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00485E20(void* p0, int p1, unsigned int p2) { return ::fn_00485E20(p0, p1, p2); }
+void* ext_00486660(void* p0, int p1, unsigned int p2) { return ::fn_00486660(p0, p1, p2); }
+void* ext_0048E790(void* p0, int p1, unsigned int p2) { return ::fn_0048E790(p0, p1, p2); }
+void* ext_0048F0D0(void* p0, int p1, unsigned int p2) { return ::fn_0048F0D0(p0, p1, p2); }
+void* ext_0048F600(void* p0, int p1, unsigned int p2) { return ::fn_0048F600(p0, p1, p2); }
+void* ext_0048FAA0(void* p0, int p1, unsigned int p2) { return ::fn_0048FAA0(p0, p1, p2); }
+void* ext_004FE080(void* p0, int p1, unsigned int p2) { return ::fn_004FE080(p0, p1, p2); }
+void* ext_005AD0C0(void* p0, int p1, unsigned int p2) { return ::fn_005AD0C0(p0, p1, p2); }
+void* ext_006A0340(void* p0, int p1, unsigned int p2) { return ::fn_006A0340(p0, p1, p2); }

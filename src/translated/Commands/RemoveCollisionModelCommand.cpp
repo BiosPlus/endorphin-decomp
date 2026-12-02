@@ -97,3 +97,7 @@ void RemoveCollisionModelCommand_vfunc_2(void* self)
     }
 }
 } // namespace lift_005ACCF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005AC750(void* p0, void* p1) { return lift_005AC750::fn_005AC750(p0, p1); }
+void ext_005ACC90(void* p0) { lift_005ACC90::fn_005ACC90(p0); }

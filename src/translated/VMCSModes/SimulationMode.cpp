@@ -308,3 +308,10 @@ void fn_004F28E0(void* self, uint32_t arg0) {
     lift_field<uint8_t>(obj, 0x153) = 0;
 }
 } // namespace lift_004F28E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uintptr_t ext_004F2DB0(void* p0) { return lift_004F2DB0::fn_004F2DB0(p0); }
+void ext_004F2C60(void* p0) { lift_004F2C60::fn_004F2C60(p0); }
+void ext_004F2A80(void* p0, uint32_t p1) { lift_004F2A80::fn_004F2A80(p0, p1); }
+void ext_004F2B80(void* p0) { lift_004F2B80::fn_004F2B80(p0); }
+void ext_004F28E0(void* p0, uint32_t p1) { lift_004F28E0::fn_004F28E0(p0, p1); }

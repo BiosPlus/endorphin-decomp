@@ -30,3 +30,6 @@ void fn_005FF200(void* self) {
     std::memcpy(base + 0x78, &v[2], sizeof(float));
 }
 } // namespace lift_005FF200
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005FF200(void* p0) { lift_005FF200::fn_005FF200(p0); }

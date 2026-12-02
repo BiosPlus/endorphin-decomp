@@ -235,35 +235,6 @@ void* fn_0061FDB0(void* self, DWORD arg2) {
 }
 } // namespace lift_0061FDB0
 
-// [0x00611B80] NMData::PrimaryTwistAndSwingConstraint::vfunc_69 (98 bytes)
-namespace lift_00611B80 {
-// Data/import references from the original asm (differentially tested against endorphin.exe).
-extern uint32_t mem_00A9F294;      // .data: 32-bit pointer to C string used for mode == 0
-extern uint32_t mem_00A9EF94;      // .data: 32-bit pointer to C string used for mode == 1
-extern const char mem_00928B5D[]; // .rdata: C string used for all other modes
-extern uint32_t mem_00924FE4;      // import thunk: MSVCP80 basic_string<char>::basic_string(const char*)
-
-// @name NMData::PrimaryTwistAndSwingConstraint::vfunc_69
-// @class NMData::PrimaryTwistAndSwingConstraint
-// @summary Selects a C-string constant by mode (0, 1, or other), constructs the std::string at out from it via the MSVCP80 ctor, and returns out. The this pointer (ecx) is unused.
-void* __stdcall fn_00611B80(void* out, uint32_t mode) {
-    using StringCtorFromCStr = void(__thiscall*)(void* self, const char* s);
-
-    const char* s;
-    if (mode == 0) {
-        s = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F294));
-    } else if (mode == 1) {
-        s = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF94));
-    } else {
-        s = mem_00928B5D;
-    }
-
-    auto ctor = reinterpret_cast<StringCtorFromCStr>(static_cast<uintptr_t>(mem_00924FE4));
-    ctor(out, s);
-    return out;
-}
-} // namespace lift_00611B80
-
 // [0x00612C00] NMData::PrimaryTwistAndSwingConstraint::vfunc_68 (151 bytes)
 namespace lift_00612C00 {
 extern int mem_00B40640;
@@ -631,3 +602,18 @@ extern void __thiscall fn_0061FA00(void* self, void* arg0) {
     read_bool_prop(arg0, mem_00A9F778, base + 0x32A);
 }
 } // namespace lift_0061FA00
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00611B80(void* p0, uint32_t p1) { return ::fn_00611B80(p0, p1); }
+void* ext_0061DB80(void* p0) { return ::fn_0061DB80(p0); }
+void ext_00612E80(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { ::fn_00612E80(p0, p1, p2, p3); }
+void* ext_0061DBF0(void* p0, void* p1, void* p2, uint32_t p3) { return lift_0061DBF0::fn_0061DBF0(p0, p1, p2, p3); }
+void ext_00611E00(void* p0, uint32_t p1) { lift_00611E00::fn_00611E00(p0, p1); }
+void* ext_00611BF0(void* p0, void* p1, uint32_t p2) { return lift_00611BF0::fn_00611BF0(p0, p1, p2); }
+void* ext_0061FDB0(void* p0, DWORD p1) { return lift_0061FDB0::fn_0061FDB0(p0, p1); }
+float* ext_00612C00(void* p0, float* p1) { return lift_00612C00::fn_00612C00(p0, p1); }
+void ext_00612B60(void* p0, const float* p1) { lift_00612B60::fn_00612B60(p0, p1); }
+void ext_00611CE0(void* p0) { lift_00611CE0::fn_00611CE0(p0); }
+void ext_00612D70(void* p0) { lift_00612D70::fn_00612D70(p0); }
+void* ext_0061D9F0(void* p0, void* p1) { return lift_0061D9F0::fn_0061D9F0(p0, p1); }
+void ext_0061FA00(void* p0, void* p1) { lift_0061FA00::fn_0061FA00(p0, p1); }

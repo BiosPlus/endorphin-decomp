@@ -97,3 +97,11 @@ DWORD fn_00810440(void* self) {
     return (flags >> 10) & 1;
 }
 } // namespace lift_00810440
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00810240(void* p0) { return lift_00810240::fn_00810240(p0); }
+uint32_t ext_008103A0(uint8_t* p0) { return lift_008103A0::fn_008103A0(p0); }
+int ext_008102B0(void* p0) { return lift_008102B0::fn_008102B0(p0); }
+uint32_t ext_00810300(void* p0) { return lift_00810300::fn_00810300(p0); }
+uint32_t ext_008103F0(uint8_t* p0) { return lift_008103F0::fn_008103F0(p0); }
+DWORD ext_00810440(void* p0) { return lift_00810440::fn_00810440(p0); }

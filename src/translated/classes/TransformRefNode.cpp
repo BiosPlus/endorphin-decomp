@@ -229,3 +229,10 @@ void __thiscall fn_00626510(void* self, void* outStr) {
     (*reinterpret_cast<DtorFn*>(&mem_00924FF4))(tmp);
 }
 } // namespace lift_00626510
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006264A0(void* p0) { return lift_006264A0::fn_006264A0(p0); }
+void* ext_00626650(void* p0) { return lift_00626650::fn_00626650(p0); }
+void* ext_006266E0(void* p0) { return lift_006266E0::fn_006266E0(p0); }
+void* ext_006265C0(void* p0) { return lift_006265C0::fn_006265C0(p0); }
+void ext_00626510(void* p0, void* p1) { lift_00626510::fn_00626510(p0, p1); }

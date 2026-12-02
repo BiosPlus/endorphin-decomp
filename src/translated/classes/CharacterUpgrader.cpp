@@ -128,3 +128,6 @@ fail_no_tmp:
     return (static_cast<void>(arg2), ext_00678500(self, elem));
 }
 } // namespace lift_005AA450
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005AA450(void* p0, void* p1, void* p2) { return lift_005AA450::fn_005AA450(p0, p1, p2); }

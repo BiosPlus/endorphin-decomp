@@ -78,3 +78,7 @@ extern void __thiscall fn_00640D60(void* self, void* node) {
     ext_00640930(node);
 }
 } // namespace lift_00640D60
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0063E6A0(void* p0, uint32_t p1) { return lift_0063E6A0::fn_0063E6A0(p0, p1); }
+void ext_00640D60(void* p0, void* p1) { lift_00640D60::fn_00640D60(p0, p1); }

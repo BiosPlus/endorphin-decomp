@@ -86,3 +86,8 @@ unsigned int fn_00494C70(void* self, unsigned int arg) {
     return reinterpret_cast<Fn>(vt[0x54 / 4])(target, arg);
 }
 } // namespace lift_00494C70
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004947E0(void* p0, uint8_t p1) { return lift_004947E0::fn_004947E0(p0, p1); }
+void* ext_0055D680(void* p0, uint8_t p1) { return lift_0055D680::fn_0055D680(p0, p1); }
+unsigned int ext_00494C70(void* p0, unsigned int p1) { return lift_00494C70::fn_00494C70(p0, p1); }

@@ -34,3 +34,6 @@ void fn_006A0860(void* self, void* other) {
     void (**sink_vt)() = *reinterpret_cast<void (***)()>(sink_obj);
     reinterpret_cast<void (*)(void*, void*, uint32_t)>(sink_vt[9])(sink_obj, self, slot);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A0860(void* p0, void* p1) { ::fn_006A0860(p0, p1); }

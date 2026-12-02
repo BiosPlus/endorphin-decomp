@@ -287,3 +287,10 @@ void* fn_005AA6C0(void* self, void* arg0) {
     return edi;
 }
 } // namespace lift_005AA6C0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005ABB70(void* p0) { return ::fn_005ABB70(p0); }
+void* ext_005AA900(void* p0, void* p1, uint32_t p2) { return lift_005AA900::fn_005AA900(p0, p1, p2); }
+void* ext_005ABC10(void* p0, void* p1) { return lift_005ABC10::fn_005ABC10(p0, p1); }
+void ext_005AAB90(void* p0, void* p1) { lift_005AAB90::fn_005AAB90(p0, p1); }
+void* ext_005AA6C0(void* p0, void* p1) { return lift_005AA6C0::fn_005AA6C0(p0, p1); }

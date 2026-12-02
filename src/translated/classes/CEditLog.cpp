@@ -141,3 +141,8 @@ extern int __thiscall fn_00415CA0(void* self, uint32_t a1, uint32_t a2, uint32_t
     return ext_00458F00(self, a1, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), a3, a4);
 }
 } // namespace lift_00415CA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+LRESULT ext_004157D0(void* p0, HWND p1) { return lift_004157D0::fn_004157D0(p0, p1); }
+void ext_00415650(void* p0, const uint16_t* p1, uint8_t p2) { lift_00415650::fn_00415650(p0, p1, p2); }
+int ext_00415CA0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t* p4) { return lift_00415CA0::fn_00415CA0(p0, p1, p2, p3, p4); }

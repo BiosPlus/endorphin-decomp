@@ -197,3 +197,8 @@ void fn_00640FA0(void* self, void* writer) {
     append_char('>');
 }
 } // namespace lift_00640FA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_0063E3C0(void* p0, int p1) { return lift_0063E3C0::fn_0063E3C0(p0, p1); }
+void* ext_0063EEF0(void* p0, void* p1) { return lift_0063EEF0::fn_0063EEF0(p0, p1); }
+void ext_00640FA0(void* p0, void* p1) { lift_00640FA0::fn_00640FA0(p0, p1); }

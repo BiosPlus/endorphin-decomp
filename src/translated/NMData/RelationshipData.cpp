@@ -108,3 +108,6 @@ void* __thiscall fn_005EB5A0(void* self, void* arg0) {
     return arg0;
 }
 } // namespace lift_005EB5A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005EB5A0(void* p0, void* p1) { return lift_005EB5A0::fn_005EB5A0(p0, p1); }

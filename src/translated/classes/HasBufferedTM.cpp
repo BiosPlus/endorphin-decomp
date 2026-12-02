@@ -111,3 +111,7 @@ void* fn_0065D220(void* self) {
     return &mem_00B58EE8;
 }
 } // namespace lift_0065D220
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0065D190(void* p0) { return lift_0065D190::fn_0065D190(p0); }
+void* ext_0065D220(void* p0) { return lift_0065D220::fn_0065D220(p0); }

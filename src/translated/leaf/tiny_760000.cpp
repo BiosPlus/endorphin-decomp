@@ -33,13 +33,7 @@ extern "C" void* __fastcall fn_00766710(void* self, int edx_unused, unsigned int
     return self;
 }
 
-// [0x007641C0] sub_007641C0 (16 bytes)
-namespace lift_007641C0 {
-
-// @name FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
-// @class FbxImporter
-// @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.
-extern void __fastcall fn_007641C0(void* self) {
-    ext_006B9D70(static_cast<char*>(self) + 0x8);
-}
-} // namespace lift_007641C0
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007641C0(void* p0) { ::fn_007641C0(p0); }
+void* ext_007642B0(void* p0, int p1, unsigned int p2) { return ::fn_007642B0(p0, p1, p2); }
+void* ext_00766710(void* p0, int p1, unsigned int p2) { return ::fn_00766710(p0, p1, p2); }

@@ -29,3 +29,6 @@ extern void* __thiscall fn_006B1840(void* self, uint32_t arg1, uint32_t arg2, ui
     return obj;
 }
 } // namespace lift_006B1840
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006B1840(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { return lift_006B1840::fn_006B1840(p0, p1, p2, p3); }

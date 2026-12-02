@@ -76,3 +76,8 @@ uint8_t __thiscall fn_00442C10(void* self, uint32_t /*unused*/) {
     return 1;
 }
 } // namespace lift_00442C10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint8_t ext_004435D0(void* p0, uintptr_t p1, uintptr_t p2, uintptr_t p3) { return lift_004435D0::fn_004435D0(p0, p1, p2, p3); }
+void ext_00442BF0(void* p0) { lift_00442BF0::fn_00442BF0(p0); }
+uint8_t ext_00442C10(void* p0, uint32_t p1) { return lift_00442C10::fn_00442C10(p0, p1); }

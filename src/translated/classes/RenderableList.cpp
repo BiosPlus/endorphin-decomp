@@ -59,3 +59,6 @@ void __thiscall fn_0054C160(void* self, uint32_t arg1) {
     }
 }
 } // namespace lift_0054C160
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054C160(void* p0, uint32_t p1) { lift_0054C160::fn_0054C160(p0, p1); }

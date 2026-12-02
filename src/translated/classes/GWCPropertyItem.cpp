@@ -92,3 +92,6 @@ uint32_t fn_006AD600(void* self, void* obj, uint32_t a2, uint32_t a3,
     return callVirtual(obj, 0x30, out3);
 }
 } // namespace lift_006AD600
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006AD600(void* p0, void* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_006AD600::fn_006AD600(p0, p1, p2, p3, p4, p5, p6); }

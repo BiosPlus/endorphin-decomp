@@ -43,3 +43,6 @@ void __stdcall fn_006A1B10(void* arg0) {
     iat_fn<DtorFn>(mem_00924FF4)(text);
 }
 } // namespace lift_006A1B10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1B10(void* p0) { lift_006A1B10::fn_006A1B10(p0); }

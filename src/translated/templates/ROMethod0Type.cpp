@@ -14,3 +14,6 @@ void* fn_00486F00(void* self, uint32_t unused) {
     ext_006720C0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     return self;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00486F00(void* p0, uint32_t p1) { return ::fn_00486F00(p0, p1); }

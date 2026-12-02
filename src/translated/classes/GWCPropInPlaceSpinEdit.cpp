@@ -43,3 +43,6 @@ extern void __thiscall fn_006B6720(void* self, void* pMsg) {
     ext_006A60D0(target);
 }
 } // namespace lift_006B6720
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006B6720(void* p0, void* p1) { lift_006B6720::fn_006B6720(p0, p1); }

@@ -68,3 +68,7 @@ float* HasRelativeTMPtr_vfunc_3(void* self, float* out) {
     return out;
 }
 } // namespace lift_0053A7C0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00532240(void* p0) { lift_00532240::fn_00532240(p0); }
+void* ext_0053A770(void* p0, float* p1) { return lift_0053A770::fn_0053A770(p0, p1); }

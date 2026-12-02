@@ -198,3 +198,9 @@ void fn_00670540(void* self, void* out) {
     reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
 }
 } // namespace lift_00670540
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00670330(void* p0, void* p1) { lift_00670330::fn_00670330(p0, p1); }
+void ext_006703E0(void* p0, void* p1) { lift_006703E0::fn_006703E0(p0, p1); }
+void ext_00670490(void* p0, void* p1) { lift_00670490::fn_00670490(p0, p1); }
+void ext_00670540(void* p0, void* p1) { lift_00670540::fn_00670540(p0, p1); }

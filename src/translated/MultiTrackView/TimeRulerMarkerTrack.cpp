@@ -244,3 +244,6 @@ void fn_00459F20(void* self, void* p1, void* p2) {
     ext_0043B4D0(obj);
 }
 } // namespace lift_00459F20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00459F20(void* p0, void* p1, void* p2) { lift_00459F20::fn_00459F20(p0, p1, p2); }

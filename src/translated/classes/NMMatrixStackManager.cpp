@@ -297,3 +297,12 @@ void __thiscall fn_0054EA80(void* self, void* mat) {
     glLoadMatrixf_fn(reinterpret_cast<const float*>(static_cast<uintptr_t>(top3)));
 }
 } // namespace lift_0054EA80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054EA30(void* p0) { lift_0054EA30::fn_0054EA30(p0); }
+void ext_0054ECF0(void* p0) { lift_0054ECF0::fn_0054ECF0(p0); }
+void ext_0054EB50(void* p0, const float* p1) { lift_0054EB50::fn_0054EB50(p0, p1); }
+void ext_0054EC30(void* p0) { lift_0054EC30::fn_0054EC30(p0); }
+void ext_0054EBB0(void* p0, const float* p1) { lift_0054EBB0::fn_0054EBB0(p0, p1); }
+void ext_0054EEF0(void* p0) { lift_0054EEF0::fn_0054EEF0(p0); }
+void ext_0054EA80(void* p0, void* p1) { lift_0054EA80::fn_0054EA80(p0, p1); }

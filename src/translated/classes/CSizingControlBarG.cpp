@@ -54,3 +54,6 @@ void fn_00454DB0(void* self) {
     }
 }
 } // namespace lift_00454DB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00454DB0(void* p0) { lift_00454DB0::fn_00454DB0(p0); }

@@ -82,3 +82,7 @@ extern int fn_006B7CA0(void* self) {
     return 1;
 }
 } // namespace lift_006B7CA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006B7D60(void* p0) { lift_006B7D60::fn_006B7D60(p0); }
+int ext_006B7CA0(void* p0) { return lift_006B7CA0::fn_006B7CA0(p0); }

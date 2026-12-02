@@ -13,3 +13,6 @@ bool __thiscall fn_00473C40(void* self) {
     ext_00472C90(target);
     return true;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_00473C40(void* p0) { return ::fn_00473C40(p0); }

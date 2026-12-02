@@ -330,3 +330,12 @@ void fn_0077F800(void) {
     mem_00B60818 = src[0]; mem_00B6081C = src[1];
 }
 } // namespace lift_0077F800
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007747B0() { lift_007747B0::fn_007747B0(); }
+void ext_0077F760() { lift_0077F760::fn_0077F760(); }
+void ext_007747F0() { lift_007747F0::fn_007747F0(); }
+void ext_0077F720() { lift_0077F720::fn_0077F720(); }
+void ext_0077F6D0() { lift_0077F6D0::fn_0077F6D0(); }
+void ext_00774890() { lift_00774890::fn_00774890(); }
+void ext_0077F800() { lift_0077F800::fn_0077F800(); }

@@ -57,3 +57,6 @@ void fn_00539340(void* self, DWORD mode) {
     (*reinterpret_cast<GlNoArgFn*>(&mem_00925404))();
 }
 } // namespace lift_00539340
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00539340(void* p0, DWORD p1) { lift_00539340::fn_00539340(p0, p1); }

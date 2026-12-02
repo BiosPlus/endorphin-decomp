@@ -38,3 +38,6 @@ void __thiscall fn_0068BA70(uint8_t* self, uint8_t* xml_node) {
     }
 }
 } // namespace lift_0068BA70
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0068BA70(uint8_t* p0, uint8_t* p1) { lift_0068BA70::fn_0068BA70(p0, p1); }

@@ -31,3 +31,7 @@ uint32_t fn_0051DE10(void* self) {
     using Slot11 = uint32_t (*)(void*);
     return reinterpret_cast<Slot11>(vtbl[11])(obj);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00520420(void* p0, int p1, unsigned int p2) { return ::fn_00520420(p0, p1, p2); }
+uint32_t ext_0051DE10(void* p0) { return ::fn_0051DE10(p0); }

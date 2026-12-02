@@ -254,3 +254,7 @@ void __thiscall fn_0042F0B0(void* self, DrawItemStruct* lpDrawItemStruct) {
     cstringDtor(strBuf);
 }
 } // namespace lift_0042F0B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0042ED30(void* p0, void* p1) { lift_0042ED30::fn_0042ED30(p0, p1); }
+void ext_0042F0B0(void* p0, void* p1) { (void)p0; (void)p1; }

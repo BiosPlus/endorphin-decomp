@@ -1003,3 +1003,23 @@ void __thiscall fn_004AD340(void* self) {
     (void)&mem_00925134;
 }
 } // namespace lift_004AD340
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004A9B70(void* p0, void* p1) { ::fn_004A9B70(p0, p1); }
+void* ext_004AC9F0(void* p0) { return ::fn_004AC9F0(p0); }
+void ext_00486C20(void* p0, uint8_t p1) { ::fn_00486C20(p0, p1); }
+void ext_004A9C60(void* p0, uint32_t p1) { ::fn_004A9C60(p0, p1); }
+void ext_004A9C90(void* p0, const int32_t* p1) { ::fn_004A9C90(p0, p1); }
+void ext_004A9A70(void* p0, void* p1, void* p2) { lift_004A9A70::fn_004A9A70(p0, p1, p2); }
+void* ext_004A9BA0(void* p0, void* p1, uint32_t p2) { return lift_004A9BA0::fn_004A9BA0(p0, p1, p2); }
+void ext_004C8440(void* p0, void* p1) { lift_004C8440::fn_004C8440(p0, p1); }
+void ext_004A9AC0(uint32_t* p0, uint32_t* p1, uint32_t* p2, uint32_t* p3) { lift_004A9AC0::fn_004A9AC0(p0, p1, p2, p3); }
+void ext_004ABF60(void* p0) { lift_004ABF60::fn_004ABF60(p0); }
+void ext_004ABE70(void* p0, uint8_t p1) { lift_004ABE70::fn_004ABE70(p0, p1); }
+uintptr_t ext_004AA020(void* p0, void* p1) { return lift_004AA020::fn_004AA020(p0, p1); }
+DWORD* ext_004ABDF0(void* p0, DWORD* p1, DWORD p2) { return lift_004ABDF0::fn_004ABDF0(p0, p1, p2); }
+void ext_004ACCD0(void* p0, uint32_t p1) { lift_004ACCD0::fn_004ACCD0(p0, p1); }
+void ext_004AB9D0(void* p0, void* p1) { lift_004AB9D0::fn_004AB9D0(p0, p1); }
+void ext_004ABAE0(void* p0, int32_t p1) { lift_004ABAE0::fn_004ABAE0(p0, p1); }
+void ext_004AD080(void* p0, void* p1) { lift_004AD080::fn_004AD080(p0, p1); }
+void ext_004AD340(void* p0) { lift_004AD340::fn_004AD340(p0); }

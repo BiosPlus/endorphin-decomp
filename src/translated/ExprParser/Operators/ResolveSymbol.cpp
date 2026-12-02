@@ -56,3 +56,6 @@ void fn_006A0D80(void* self) {
     dtor(strA);
 }
 } // namespace lift_006A0D80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A0D80(void* p0) { lift_006A0D80::fn_006A0D80(p0); }

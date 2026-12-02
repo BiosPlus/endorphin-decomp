@@ -22,3 +22,6 @@ void __thiscall fn_006A19D0(void* self, void* ctx) {
     using StoreFn = void(__thiscall*)(void*, void*, float);
     reinterpret_cast<StoreFn>(vt2[7])(target, ctx, res);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A19D0(void* p0, void* p1) { ::fn_006A19D0(p0, p1); }

@@ -31,3 +31,6 @@ void fn_00640EE0(void* self, void* arg) {
     }
 }
 } // namespace lift_00640EE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00640EE0(void* p0, void* p1) { lift_00640EE0::fn_00640EE0(p0, p1); }

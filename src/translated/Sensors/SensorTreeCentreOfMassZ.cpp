@@ -12,3 +12,6 @@ float fn_00629A90(void* self) {
     ext_006298B0(self);
     return lift_field<float>(self, 0x6C);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_00629A90(void* p0) { return ::fn_00629A90(p0); }

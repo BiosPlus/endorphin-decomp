@@ -279,3 +279,10 @@ void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
     lift_field<uint8_t>(self, 0xE4) = (hit == -1) ? 1 : 0;
 }
 } // namespace lift_005402E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053F6C0(void* p0, uint32_t p1, uint32_t p2) { lift_0053F6C0::fn_0053F6C0(p0, p1, p2); }
+void* ext_0053F900(void* p0, void* p1) { return lift_0053F900::fn_0053F900(p0, p1); }
+void ext_0053FB80(uint8_t* p0, uint8_t* p1) { lift_0053FB80::fn_0053FB80(p0, p1); }
+int32_t ext_005403C0(void* p0, const POINT* p1, int32_t p2) { return lift_005403C0::fn_005403C0(p0, p1, p2); }
+void ext_005402E0(void* p0, const int32_t* p1, void* p2) { lift_005402E0::fn_005402E0(p0, p1, p2); }

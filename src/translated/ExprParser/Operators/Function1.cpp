@@ -34,3 +34,6 @@ void __stdcall fn_006A15B0(void* arg1, uint32_t arg2) {
     }
 }
 } // namespace lift_006A15B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A15B0(void* p0, uint32_t p1) { lift_006A15B0::fn_006A15B0(p0, p1); }

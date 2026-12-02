@@ -32,3 +32,6 @@ void __thiscall fn_00640A10(void* self, void* arg) {
     mem_00924EC0(out, ';');
 }
 } // namespace lift_00640A10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00640A10(void* p0, void* p1) { lift_00640A10::fn_00640A10(p0, p1); }

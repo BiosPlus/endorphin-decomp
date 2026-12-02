@@ -47,3 +47,7 @@ void __thiscall fn_00468670(void* this_) {
     ext_00480130(target);
 }
 } // namespace lift_00468670
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00468690(void* p0) { return lift_00468690::fn_00468690(p0); }
+void ext_00468670(void* p0) { lift_00468670::fn_00468670(p0); }

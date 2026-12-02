@@ -285,3 +285,7 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
     ext_006A619C(mem_dc);
 }
 } // namespace lift_004226E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+LRESULT ext_00422BC0(void* p0, UINT p1, WPARAM p2, LPARAM p3, LRESULT* p4) { return lift_00422BC0::fn_00422BC0(p0, p1, p2, p3, p4); }
+void ext_004226E0(uint8_t* p0, uint8_t* p1) { lift_004226E0::fn_004226E0(p0, p1); }

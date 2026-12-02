@@ -512,3 +512,17 @@ void __thiscall fn_00630810(void* self) {
     lift_field<float>(self, 0x178) = lift_field<float>(self, 0x17C) + lift_field<float>(self, 0x178);
 }
 } // namespace lift_00630810
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00630C90(uint32_t p0, uint32_t p1) { return ::fn_00630C90(p0, p1); }
+uint32_t ext_006310F0(uint32_t p0) { return lift_006310F0::fn_006310F0(p0); }
+void* ext_00630D00(void* p0) { return lift_00630D00::fn_00630D00(p0); }
+void ext_00630D40(void* p0, void* p1) { lift_00630D40::fn_00630D40(p0, p1); }
+void ext_006309E0(void* p0, float p1) { lift_006309E0::fn_006309E0(p0, p1); }
+void ext_00630A70(void* p0, float p1) { lift_00630A70::fn_00630A70(p0, p1); }
+void ext_00630B20(void* p0, float p1) { lift_00630B20::fn_00630B20(p0, p1); }
+void ext_00630EA0(void* p0, const void* p1) { lift_00630EA0::fn_00630EA0(p0, p1); }
+void ext_00630BD0(void* p0, float p1) { lift_00630BD0::fn_00630BD0(p0, p1); }
+void ext_00630F80(void* p0, float p1) { lift_00630F80::fn_00630F80(p0, p1); }
+void ext_00630F60(uint32_t p0, uint32_t p1) { lift_00630F60::fn_00630F60(p0, p1); }
+void ext_00630810(void* p0) { lift_00630810::fn_00630810(p0); }

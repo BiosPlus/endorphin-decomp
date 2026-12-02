@@ -491,3 +491,14 @@ void __thiscall fn_00547EB0(void* self, const float* target) {
     reinterpret_cast<VFunc17>(vtable[0x44 / 4])(self);
 }
 } // namespace lift_00547EB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00548390(void* p0, void* p1) { lift_00548390::fn_00548390(p0, p1); }
+void* ext_00548A20(void* p0, void* p1) { return lift_00548A20::fn_00548A20(p0, p1); }
+void ext_005490E0(void* p0) { lift_005490E0::fn_005490E0(p0); }
+bool ext_00549600(void* p0, uint32_t p1, uint32_t p2, const float* p3, float* p4, float p5) { return lift_00549600::fn_00549600(p0, p1, p2, p3, p4, p5); }
+void ext_00549370(void* p0, void* p1, const float* p2, float* p3) { lift_00549370::fn_00549370(p0, p1, p2, p3); }
+void ext_00549310(void* p0, void* p1, const float* p2, float* p3) { lift_00549310::fn_00549310(p0, p1, p2, p3); }
+void ext_005497B0(void* p0, uint32_t p1, float p2, const float* p3, float* p4) { lift_005497B0::fn_005497B0(p0, p1, p2, p3, p4); }
+bool ext_005493F0(void* p0, void* p1, const float* p2, const float* p3, float* p4, float p5) { return lift_005493F0::fn_005493F0(p0, p1, p2, p3, p4, p5); }
+void ext_00547EB0(void* p0, const float* p1) { lift_00547EB0::fn_00547EB0(p0, p1); }

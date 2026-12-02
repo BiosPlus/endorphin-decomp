@@ -53,3 +53,7 @@ void fn_0086D600(void* self) {
     std::memcpy(base + 0x104C, &hi, sizeof(hi));
 }
 } // namespace lift_0086D600
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0086B200(void* p0) { lift_0086B200::fn_0086B200(p0); }
+void ext_0086D600(void* p0) { lift_0086D600::fn_0086D600(p0); }

@@ -45,3 +45,6 @@ void fn_0054BF50(void* self, int32_t a1, int32_t a2) {
     mem_00925404();
 }
 } // namespace lift_0054BF50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054BF50(void* p0, int32_t p1, int32_t p2) { lift_0054BF50::fn_0054BF50(p0, p1, p2); }

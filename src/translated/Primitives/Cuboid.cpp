@@ -66,3 +66,6 @@ void __thiscall fn_0053B4F0(void* self, int32_t /*unused*/) {
     glEndFn();
 }
 } // namespace lift_0053B4F0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053B4F0(void* p0, int32_t p1) { lift_0053B4F0::fn_0053B4F0(p0, p1); }

@@ -71,3 +71,8 @@ void fn_004AFE30(void* self) {
                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub34)));
 }
 } // namespace lift_004AFE30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004AFDE0(void* p0, void* p1) { return lift_004AFDE0::fn_004AFDE0(p0, p1); }
+void ext_004AFE10(void* p0) { lift_004AFE10::fn_004AFE10(p0); }
+void ext_004AFE30(void* p0) { lift_004AFE30::fn_004AFE30(p0); }

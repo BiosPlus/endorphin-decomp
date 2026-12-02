@@ -46,3 +46,6 @@ void __thiscall fn_0047AF80(uint8_t* self, uint32_t arg1) {
     ext_00678D70(self, arg1);
 }
 } // namespace lift_0047AF80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0047AF80(uint8_t* p0, uint32_t p1) { lift_0047AF80::fn_0047AF80(p0, p1); }

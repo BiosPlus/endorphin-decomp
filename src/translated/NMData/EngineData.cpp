@@ -40,3 +40,6 @@ DWORD fn_004BA3B0(void* self, DWORD a1, DWORD a2) {
     return a1;
 }
 } // namespace lift_004BA3B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD ext_004BA3B0(void* p0, DWORD p1, DWORD p2) { return lift_004BA3B0::fn_004BA3B0(p0, p1, p2); }

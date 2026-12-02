@@ -38,3 +38,6 @@ void* __stdcall fn_006B19D0(uint32_t arg1, uint32_t selector, uint32_t arg3) {
     return self;
 }
 } // namespace lift_006B19D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006B19D0(uint32_t p0, uint32_t p1, uint32_t p2) { return lift_006B19D0::fn_006B19D0(p0, p1, p2); }

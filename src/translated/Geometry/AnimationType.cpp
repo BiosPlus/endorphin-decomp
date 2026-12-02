@@ -93,3 +93,10 @@ DWORD fn_005B10D0(DWORD a0, DWORD a1, DWORD a2) {
     (static_cast<void>(0), static_cast<void>(0), ext_00671F30(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a0))));
     return a0;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005B4860() { return ::fn_005B4860(); }
+void* ext_005B4920(void* p0) { return ::fn_005B4920(p0); }
+void* ext_005B5320(void* p0) { return ::fn_005B5320(p0); }
+void* ext_005B48C0(void* p0) { return ::fn_005B48C0(p0); }
+DWORD ext_005B10D0(DWORD p0, DWORD p1, DWORD p2) { return ::fn_005B10D0(p0, p1, p2); }

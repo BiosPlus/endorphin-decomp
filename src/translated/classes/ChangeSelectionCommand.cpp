@@ -35,3 +35,6 @@ void* fn_004E9820(void* self, uint32_t flags) {
     return self;
 }
 } // namespace lift_004E9820
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004E9820(void* p0, uint32_t p1) { return lift_004E9820::fn_004E9820(p0, p1); }

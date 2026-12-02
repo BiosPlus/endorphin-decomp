@@ -288,3 +288,7 @@ void fn_0043C160(void* self, void* dc, int32_t* rect) {
     ext_00493D90(color_vec);
 }
 } // namespace lift_0043C160
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0043BD40(void* p0, void* p1, const uint32_t* p2) { lift_0043BD40::fn_0043BD40(p0, p1, p2); }
+void ext_0043C160(void* p0, void* p1, int32_t* p2) { lift_0043C160::fn_0043C160(p0, p1, p2); }

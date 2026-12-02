@@ -58,3 +58,9 @@ double fn_00552250(void* self) {
     }
     return lift_field<double>(self, 0xF8);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005521D0(void* p0, double p1) { ::fn_005521D0(p0, p1); }
+void* ext_00551D80(void* p0, int p1, unsigned int p2) { return ::fn_00551D80(p0, p1, p2); }
+void ext_00551C10(void* p0, uint32_t p1) { ::fn_00551C10(p0, p1); }
+double ext_00552250(void* p0) { return ::fn_00552250(p0); }

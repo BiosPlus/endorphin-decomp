@@ -215,3 +215,9 @@ void __fastcall fn_00659890(void* self, void* /*edx*/) {
     ext_007C9B60(static_cast<int32_t>(f4), x, y, z);
 }
 } // namespace lift_00659890
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006595F0(void* p0) { lift_006595F0::fn_006595F0(p0); }
+void ext_00659770(void* p0, void* p1, void* p2) { lift_00659770::fn_00659770(p0, p1, p2); }
+float ext_006596B0(void* p0, uint32_t p1) { return lift_006596B0::fn_006596B0(p0, p1); }
+void ext_00659890(void* p0, void* p1) { lift_00659890::fn_00659890(p0, p1); }

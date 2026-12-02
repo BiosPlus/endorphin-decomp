@@ -59,3 +59,7 @@ DWORD* fn_0061F130(void* self, DWORD* dst, DWORD sel) {
     return dst;
 }
 } // namespace lift_0061F130
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006120D0(void* p0, uint32_t p1) { return lift_006120D0::fn_006120D0(p0, p1); }
+DWORD* ext_0061F130(void* p0, DWORD* p1, DWORD p2) { return lift_0061F130::fn_0061F130(p0, p1, p2); }

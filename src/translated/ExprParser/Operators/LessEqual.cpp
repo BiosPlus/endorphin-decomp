@@ -31,3 +31,6 @@ extern "C" void __stdcall fn_006A0940(void* arg1, void* arg2) {
     void* target = lift_field<void*>(arg1, 0x04);
     reinterpret_cast<BoolArgMethod>(vtable_slot(target, 9))(target, arg1, less_or_equal ? 1u : 0u);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A0940(void* p0, void* p1) { ::fn_006A0940(p0, p1); }

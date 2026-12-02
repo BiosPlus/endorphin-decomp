@@ -198,3 +198,8 @@ void fn_004337A0(void* self, uint32_t /*unused stdcall arg*/) {
     (static_cast<void>(0xFFFFFFFFu), ext_006A5FF2(&local10));
 }
 } // namespace lift_004337A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00435FA0(uint32_t p0) { lift_00435FA0::fn_00435FA0(p0); }
+uint32_t ext_004330B0(void* p0, void* p1) { return lift_004330B0::fn_004330B0(p0, p1); }
+void ext_004337A0(void* p0, uint32_t p1) { lift_004337A0::fn_004337A0(p0, p1); }

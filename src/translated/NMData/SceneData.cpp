@@ -860,3 +860,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback) = nullptr;
 }
 } // namespace lift_0047DD50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+std::string ext_0047DB90(const void* p0) { return lift_0047DB90::fn_0047DB90(p0); }
+void* ext_00478D50(void* p0, void* p1) { return lift_00478D50::fn_00478D50(p0, p1); }
+void ext_0047DD50(void* p0, void* p1) { lift_0047DD50::fn_0047DD50(p0, p1); }

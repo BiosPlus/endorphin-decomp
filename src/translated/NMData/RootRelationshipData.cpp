@@ -180,3 +180,11 @@ void* fn_005E18B0(void* self) {
     return mem_00B45C30;
 }
 } // namespace lift_005E18B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005EBEA0(void* p0) { return ::fn_005EBEA0(p0); }
+void ext_005EEBC0(void* p0) { lift_005EEBC0::fn_005EEBC0(p0); }
+void ext_005F2F50(void* p0, void* p1) { lift_005F2F50::fn_005F2F50(p0, p1); }
+void* ext_005E4AC0(void* p0, void* p1) { return lift_005E4AC0::fn_005E4AC0(p0, p1); }
+uint8_t ext_005EE250(void* p0, uint32_t p1, uint32_t p2) { return lift_005EE250::fn_005EE250(p0, p1, p2); }
+void* ext_005E18B0(void* p0) { return lift_005E18B0::fn_005E18B0(p0); }

@@ -30,3 +30,6 @@ uint8_t fn_00677870(void* self, void* arg0_lo, void* arg0_hi) {
     return 1;
 }
 } // namespace lift_00677870
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint8_t ext_00677870(void* p0, void* p1, void* p2) { return lift_00677870::fn_00677870(p0, p1, p2); }

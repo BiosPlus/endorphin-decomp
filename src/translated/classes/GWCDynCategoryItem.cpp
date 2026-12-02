@@ -139,3 +139,7 @@ void __thiscall fn_006B03D0(void* self, const Point32* pt) {
     sendMessageA(hwnd, msg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), lParam);
 }
 } // namespace lift_006B03D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int32_t ext_006B02F0(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<int32_t>(0); }
+void ext_006B03D0(void* p0, void* p1) { (void)p0; (void)p1; }

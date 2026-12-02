@@ -113,3 +113,7 @@ uint8_t __thiscall fn_0046C190(void* this_ptr) {
     return 1;
 }
 } // namespace lift_0046C190
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD* ext_0046F6C0(void* p0, DWORD* p1, DWORD p2) { return lift_0046F6C0::fn_0046F6C0(p0, p1, p2); }
+uint8_t ext_0046C190(void* p0) { return lift_0046C190::fn_0046C190(p0); }

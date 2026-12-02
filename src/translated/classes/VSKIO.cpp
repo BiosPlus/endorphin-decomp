@@ -86,3 +86,8 @@ void __thiscall fn_00576340(void* self, const std::string* path) {
     ext_00574CF0(helper);
 }
 } // namespace lift_00576340
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005749C0(void* p0, void* p1) { return lift_005749C0::fn_005749C0(p0, p1); }
+void ext_005762C0(void* p0, int p1, void* p2) { lift_005762C0::fn_005762C0(p0, p1, p2); }
+void ext_00576340(void* p0, const std::string* p1) { lift_00576340::fn_00576340(p0, p1); }

@@ -405,3 +405,10 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
     mfc_cstr_dtor(arg_cstr);
 }
 } // namespace lift_006AE700
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006B3D40(void* p0, void* p1, int32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { lift_006B3D40::fn_006B3D40(p0, p1, p2, p3, p4, p5, p6, p7); }
+void* ext_006B4140(void* p0, void* p1) { return lift_006B4140::fn_006B4140(p0, p1); }
+uint8_t* ext_006B41F0(void* p0, uint8_t* p1, void* p2, uint32_t p3, const uint8_t* p4) { return lift_006B41F0::fn_006B41F0(p0, p1, p2, p3, p4); }
+void ext_006B4310(void* p0, void* p1, uint8_t p2) { lift_006B4310::fn_006B4310(p0, p1, p2); }
+void ext_006AE700(void* p0, void* p1) { lift_006AE700::fn_006AE700(p0, p1); }

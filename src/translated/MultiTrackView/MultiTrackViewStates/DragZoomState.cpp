@@ -79,3 +79,7 @@ UCHAR fn_00443460(void* self, DWORD flags, INT arg2, INT arg3) {
     return 1;
 }
 } // namespace lift_00443460
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+BOOL ext_00443440(void* p0) { return lift_00443440::fn_00443440(p0); }
+UCHAR ext_00443460(void* p0, DWORD p1, INT p2, INT p3) { return lift_00443460::fn_00443460(p0, p1, p2, p3); }

@@ -17,3 +17,6 @@ void fn_00467F00(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p) {
     }
 }
 } // namespace lift_00467F00
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00467F00(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_00467F00::fn_00467F00(p0, p1, p2, p3); }

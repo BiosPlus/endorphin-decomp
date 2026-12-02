@@ -124,3 +124,7 @@ extern void* __thiscall fn_00585A80(void* self, void* out_mat, uint32_t arg1, ui
     return out_mat;
 }
 } // namespace lift_00585A80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00584A80(void* p0, uint32_t p1) { lift_00584A80::fn_00584A80(p0, p1); }
+void* ext_00585A80(void* p0, void* p1, uint32_t p2, uint32_t p3) { return lift_00585A80::fn_00585A80(p0, p1, p2, p3); }

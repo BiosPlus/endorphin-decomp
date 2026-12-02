@@ -181,3 +181,12 @@ void __cdecl sub_007BAE30(const uint16_t* src, uint16_t* dst) {
     *dst = *src;
 }
 } // namespace lift_007BAE30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_007B2290(void* p0, int p1, unsigned int p2) { return ::fn_007B2290(p0, p1, p2); }
+void ext_007B1E90() { lift_007B1E90::fn_007B1E90(); }
+void ext_007B1EB0() { lift_007B1EB0::fn_007B1EB0(); }
+void ext_007B1F70() { lift_007B1F70::fn_007B1F70(); }
+void ext_007B1F90() { lift_007B1F90::fn_007B1F90(); }
+void ext_007B2080() { lift_007B2080::fn_007B2080(); }
+DWORD ext_007B1F40(DWORD p0, DWORD p1, DWORD p2) { return lift_007B1F40::fn_007B1F40(p0, p1, p2); }

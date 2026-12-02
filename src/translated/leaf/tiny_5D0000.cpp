@@ -162,3 +162,15 @@ void fn_005D14A0(void* self) {
     lift_field<void*>(self, 0x04) = nullptr;
 }
 } // namespace lift_005D14A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005DC420(void* p0) { ::fn_005DC420(p0); }
+void ext_005DC960(void* p0) { ::fn_005DC960(p0); }
+void* ext_005DA190(void* p0) { return lift_005DA190::fn_005DA190(p0); }
+void ext_005DA130(void* p0, uint32_t p1) { lift_005DA130::fn_005DA130(p0, p1); }
+void ext_005DA150(void* p0, int p1, float p2) { lift_005DA150::fn_005DA150(p0, p1, p2); }
+void ext_005DA170(void* p0, int32_t p1) { lift_005DA170::fn_005DA170(p0, p1); }
+void* ext_005D1480(void* p0, DWORD p1) { return lift_005D1480::fn_005D1480(p0, p1); }
+DWORD ext_005D07F0(void* p0) { return lift_005D07F0::fn_005D07F0(p0); }
+DWORD ext_005D0810(void* p0) { return lift_005D0810::fn_005D0810(p0); }
+void ext_005D14A0(void* p0) { lift_005D14A0::fn_005D14A0(p0); }

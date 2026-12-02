@@ -36,3 +36,6 @@ uint32_t __thiscall fn_004675E0(void* self, uint32_t arg1, uint32_t* arg2) {
     return ext_006A6AFC(self, arg1, arg2);
 }
 } // namespace lift_004675E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_004675E0(void* p0, uint32_t p1, uint32_t* p2) { return lift_004675E0::fn_004675E0(p0, p1, p2); }

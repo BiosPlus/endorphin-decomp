@@ -84,3 +84,9 @@ BOOL __thiscall fn_00443300(void* self, uint32_t a1, int32_t a2, int32_t a3) {
     return TRUE;
 }
 } // namespace lift_00443300
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_00442BA0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { return ::fn_00442BA0(p0, p1, p2, p3); }
+BOOL ext_00442CC0(void* p0) { return ::fn_00442CC0(p0); }
+void ext_004432D0(void* p0) { ::fn_004432D0(p0); }
+BOOL ext_00443300(void* p0, uint32_t p1, int32_t p2, int32_t p3) { return lift_00443300::fn_00443300(p0, p1, p2, p3); }

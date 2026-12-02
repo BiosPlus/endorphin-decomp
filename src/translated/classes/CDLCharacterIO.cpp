@@ -95,3 +95,7 @@ void fn_00571B90(void* self, const std::string* filename) {
     ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_00571B90
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00570350(void* p0, void* p1) { return ::fn_00570350(p0, p1); }
+void ext_00571B90(void* p0, const std::string* p1) { lift_00571B90::fn_00571B90(p0, p1); }

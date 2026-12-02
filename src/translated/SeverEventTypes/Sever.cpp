@@ -32,3 +32,6 @@ void __thiscall fn_004C78A0(void* self) {
         lift_field<uint8_t>(obj, 0x17A) = 1;
     }
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004C78A0(void* p0) { ::fn_004C78A0(p0); }

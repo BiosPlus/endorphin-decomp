@@ -43,3 +43,6 @@ int32_t fn_00864AF0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
     return 0;
 }
 } // namespace lift_00864AF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int32_t ext_00864AF0(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { return lift_00864AF0::fn_00864AF0(p0, p1, p2, p3, p4, p5, p6, p7); }

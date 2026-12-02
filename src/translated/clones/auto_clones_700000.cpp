@@ -585,3 +585,16 @@ void fn_0070FE20(void* self) {
     (void)&mem_00B5EEB8;
 }
 } // namespace lift_0070FE20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00704BE0() { lift_00704BE0::fn_00704BE0(); }
+void* ext_00702F60(void* p0, void* p1) { return lift_00702F60::fn_00702F60(p0, p1); }
+void ext_0070A330(void* p0) { lift_0070A330::fn_0070A330(p0); }
+void ext_0070F810(void* p0) { lift_0070F810::fn_0070F810(p0); }
+void ext_0070C970() { lift_0070C970::fn_0070C970(); }
+void ext_0070F780() { lift_0070F780::fn_0070F780(); }
+void ext_00703D90(void* p0) { lift_00703D90::fn_00703D90(p0); }
+void ext_0070A3D0() { lift_0070A3D0::fn_0070A3D0(); }
+void ext_0070CA10(void* p0) { lift_0070CA10::fn_0070CA10(p0); }
+void ext_0070F8B0() { lift_0070F8B0::fn_0070F8B0(); }
+void ext_0070FE20(void* p0) { lift_0070FE20::fn_0070FE20(p0); }

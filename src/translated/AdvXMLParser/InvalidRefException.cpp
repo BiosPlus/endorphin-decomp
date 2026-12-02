@@ -21,3 +21,6 @@ extern void* __thiscall fn_0063EAD0(void* self, uint32_t flags) {
     return self;
 }
 } // namespace lift_0063EAD0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0063EAD0(void* p0, uint32_t p1) { return lift_0063EAD0::fn_0063EAD0(p0, p1); }

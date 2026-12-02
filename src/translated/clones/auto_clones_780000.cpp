@@ -414,3 +414,17 @@ void* fn_00780270() {
     return ext_00780030(reinterpret_cast<void*>(&mem_00B608A0), static_cast<int32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const char*>(&mem_000000B1))));
 }
 } // namespace lift_00780270
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00780260() { lift_00780260::fn_00780260(); }
+void ext_00783100(void* p0) { lift_00783100::fn_00783100(p0); }
+void ext_00784430() { lift_00784430::fn_00784430(); }
+void ext_00785FF0() { lift_00785FF0::fn_00785FF0(); }
+void ext_00787560() { lift_00787560::fn_00787560(); }
+void ext_007844A0(void* p0) { lift_007844A0::fn_007844A0(p0); }
+void ext_00787520() { lift_00787520::fn_00787520(); }
+void ext_0078D2C0() { lift_0078D2C0::fn_0078D2C0(); }
+void ext_007874D0() { lift_007874D0::fn_007874D0(); }
+void ext_00786090() { lift_00786090::fn_00786090(); }
+void ext_00787600() { lift_00787600::fn_00787600(); }
+void* ext_00780270() { return lift_00780270::fn_00780270(); }

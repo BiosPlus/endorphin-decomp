@@ -49,3 +49,7 @@ uint32_t __thiscall fn_004EBD50(void* self, void* arg0) {
     return result;
 }
 } // namespace lift_004EBD50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004EBE10(void* p0, uint32_t p1) { ::fn_004EBE10(p0, p1); }
+uint32_t ext_004EBD50(void* p0, void* p1) { return lift_004EBD50::fn_004EBD50(p0, p1); }

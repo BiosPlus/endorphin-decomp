@@ -32,3 +32,6 @@ uint32_t __thiscall fn_006B8AB0(void* self, uint32_t pMsg) {
     return static_cast<uint32_t>(ext_006A5DA0(reinterpret_cast<void*>(static_cast<uintptr_t>(pMsg)), static_cast<void*>(nullptr)));
 }
 } // namespace lift_006B8AB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006B8AB0(void* p0, uint32_t p1) { return lift_006B8AB0::fn_006B8AB0(p0, p1); }

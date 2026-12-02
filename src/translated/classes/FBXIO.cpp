@@ -506,3 +506,11 @@ extern void __fastcall fn_00562C50(void* self, void* /*edx*/, void* arg0) {
     ext_006D2160(vecObj);
 }
 } // namespace lift_00562C50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00560300(void* p0, void* p1) { return ::fn_00560300(p0, p1); }
+void ext_00562F80(void* p0, const void* p1) { ::fn_00562F80(p0, p1); }
+void* ext_0055DE50(void* p0, void* p1) { return lift_0055DE50::fn_0055DE50(p0, p1); }
+void ext_00562A30(void* p0, void* p1) { lift_00562A30::fn_00562A30(p0, p1); }
+int ext_005607E0(void* p0, void* p1, float p2) { return lift_005607E0::fn_005607E0(p0, p1, p2); }
+void ext_00562C50(void* p0, void* p1, void* p2) { lift_00562C50::fn_00562C50(p0, p1, p2); }

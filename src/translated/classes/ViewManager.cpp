@@ -87,3 +87,8 @@ void* fn_004B08D0(void* self, void* parent) {
     return parent;
 }
 } // namespace lift_004B08D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+std::string ext_004B0850(const void* p0) { return lift_004B0850::fn_004B0850(p0); }
+void ext_004B0C40(void* p0, void* p1) { lift_004B0C40::fn_004B0C40(p0, p1); }
+void* ext_004B08D0(void* p0, void* p1) { return lift_004B08D0::fn_004B08D0(p0, p1); }

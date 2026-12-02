@@ -55,3 +55,6 @@ BOOL CMemDC_vfunc_30(CMemDC* self, void* arg1, void* arg2, LPARAM arg3,
     return fn(hDC, hBrush, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
 }
 } // namespace lift_0041B7F0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+SIZE* ext_0041B740(void* p0, SIZE* p1, int p2, int p3, LPCSTR p4, int p5, int p6, const INT* p7, int p8) { return lift_0041B740::fn_0041B740(p0, p1, p2, p3, p4, p5, p6, p7, p8); }

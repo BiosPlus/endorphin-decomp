@@ -83,3 +83,8 @@ void* __thiscall ExprParser_IntType_vfunc_18(void* /*this*/, uint32_t /*arg0 (po
     return va_ptr(0x00B59658);
 }
 } // namespace lift_0066CF10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0066AE60(void* p0, const void* p1) { return ::fn_0066AE60(p0, p1); }
+int32_t ext_0066EE20(void* p0, void* p1, void* p2, uint32_t p3, uint32_t p4) { return lift_0066EE20::fn_0066EE20(p0, p1, p2, p3, p4); }
+void* ext_0066AE10(void* p0, const int32_t* p1) { return lift_0066AE10::fn_0066AE10(p0, p1); }

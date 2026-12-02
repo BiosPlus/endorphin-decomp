@@ -59,3 +59,6 @@ void fn_005393B0(void* self) {
     plane_import_slot<EndFn>(&mem_0092552C)();                    // glPopAttrib
 }
 } // namespace lift_005393B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005393B0(void* p0) { lift_005393B0::fn_005393B0(p0); }

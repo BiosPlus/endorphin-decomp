@@ -111,3 +111,7 @@ void fn_0053C520(void* self) {
     }
 }
 } // namespace lift_0053C520
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053E1C0(void* p0, void* p1, uint32_t p2, uint32_t p3) { lift_0053E1C0::fn_0053E1C0(p0, p1, p2, p3); }
+void ext_0053C520(void* p0) { lift_0053C520::fn_0053C520(p0); }

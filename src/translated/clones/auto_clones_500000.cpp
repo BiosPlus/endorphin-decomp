@@ -65,3 +65,6 @@ extern void* __thiscall fn_0050C520(void* self, void* src) {
     return self;
 }
 } // namespace lift_0050C520
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0050C520(void* p0, void* p1) { return lift_0050C520::fn_0050C520(p0, p1); }

@@ -65,3 +65,6 @@ uint32_t fn_00806940(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     return ext_00806AB0(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1)), a4 + ecx2, ebp2, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a6)));
 }
 } // namespace lift_00806940
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00806940(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6) { return lift_00806940::fn_00806940(p0, p1, p2, p3, p4, p5, p6); }

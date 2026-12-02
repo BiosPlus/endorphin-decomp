@@ -105,3 +105,11 @@ uint32_t fn_00610AD0(void* self, uint32_t arg) {
     return target(self, 2u, arg);                 // push edx; push 2; call eax
 }
 } // namespace lift_00610AD0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00610A80(void* p0) { return lift_00610A80::fn_00610A80(p0); }
+uint32_t ext_00610A90(void* p0) { return lift_00610A90::fn_00610A90(p0); }
+uint32_t ext_00610AA0(void* p0) { return lift_00610AA0::fn_00610AA0(p0); }
+uint32_t ext_00610A60(void* p0, uint32_t p1) { return lift_00610A60::fn_00610A60(p0, p1); }
+uint32_t ext_00610AB0(void* p0, uint32_t p1) { return lift_00610AB0::fn_00610AB0(p0, p1); }
+uint32_t ext_00610AD0(void* p0, uint32_t p1) { return lift_00610AD0::fn_00610AD0(p0, p1); }

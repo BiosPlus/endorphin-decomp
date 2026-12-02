@@ -44,3 +44,7 @@ void fn_006BE9E0() {
     mem_00B5D4BC = src[1];
 }
 } // namespace lift_006BE9E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006B98D0() { lift_006B98D0::fn_006B98D0(); }
+void ext_006BE9E0() { lift_006BE9E0::fn_006BE9E0(); }

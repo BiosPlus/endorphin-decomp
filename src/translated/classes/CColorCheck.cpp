@@ -64,3 +64,7 @@ extern void fn_0040FEE0(void* self, void* drawItem) {
     lift_field<uint32_t>(self, 0x58) = static_cast<uint32_t>(rect[0]);
 }
 } // namespace lift_0040FEE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0040FDA0(void* p0) { lift_0040FDA0::fn_0040FDA0(p0); }
+void ext_0040FEE0(void* p0, void* p1) { lift_0040FEE0::fn_0040FEE0(p0, p1); }

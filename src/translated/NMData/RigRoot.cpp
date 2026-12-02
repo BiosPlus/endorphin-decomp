@@ -50,3 +50,7 @@ void* fn_005ABE20(void* self) {
     return result;
 }
 } // namespace lift_005ABE20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005AAA40(void* p0, void* p1) { return ::fn_005AAA40(p0, p1); }
+void* ext_005ABE20(void* p0) { return lift_005ABE20::fn_005ABE20(p0); }

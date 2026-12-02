@@ -23,3 +23,6 @@ void* fn_005B5C30(void* self, void* a1, uint32_t a2) {
     return a1;
 }
 } // namespace lift_005B5C30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005B5C30(void* p0, void* p1, uint32_t p2) { return lift_005B5C30::fn_005B5C30(p0, p1, p2); }

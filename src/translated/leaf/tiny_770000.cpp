@@ -141,3 +141,15 @@ extern int32_t __cdecl fn_0077FE40(void) {
     return 0xB1;
 }
 } // namespace lift_0077FE40
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00771BF0(void* p0, int p1, unsigned int p2) { return ::fn_00771BF0(p0, p1, p2); }
+void ext_00772040(void* p0) { (void)p0; ::fn_00772040(); }
+void* ext_007720D0(void* p0, int p1, unsigned int p2) { return ::fn_007720D0(p0, p1, p2); }
+void* ext_00774B10(void* p0, int p1, unsigned int p2) { return ::fn_00774B10(p0, p1, p2); }
+void* ext_0077FA00(void* p0, int p1, unsigned int p2) { return ::fn_0077FA00(p0, p1, p2); }
+void ext_0077FA20(void* p0) { ::fn_0077FA20(p0); }
+void* ext_0077FAB0(void* p0) { return lift_0077FAB0::fn_0077FAB0(p0); }
+double ext_0077FAE0(void* p0, int32_t p1) { return lift_0077FAE0::fn_0077FAE0(p0, p1); }
+DWORD ext_00774EC0(void* p0, DWORD p1, DWORD p2) { return lift_00774EC0::fn_00774EC0(p0, p1, p2); }
+int32_t ext_0077FE40() { return lift_0077FE40::fn_0077FE40(); }

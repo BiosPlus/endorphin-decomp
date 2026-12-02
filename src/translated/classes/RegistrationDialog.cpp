@@ -114,3 +114,8 @@ void fn_004498A0(void* self) {
     (void)&mem_0093A0C8;
 }
 } // namespace lift_004498A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004499B0(void* p0) { lift_004499B0::fn_004499B0(p0); }
+void* ext_00449A00(void* p0) { return lift_00449A00::fn_00449A00(p0); }
+void ext_004498A0(void* p0) { lift_004498A0::fn_004498A0(p0); }

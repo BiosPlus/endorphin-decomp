@@ -302,3 +302,10 @@ void __thiscall fn_005314D0(void* self, void* selection) {
     }
 }
 } // namespace lift_005314D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00530400(void* p0, void* p1) { lift_00530400::fn_00530400(p0, p1); }
+void* ext_005307A0(void* p0, void* p1) { return lift_005307A0::fn_005307A0(p0, p1); }
+void ext_005304B0(void* p0) { lift_005304B0::fn_005304B0(p0); }
+void ext_005315F0(void* p0, void* p1) { lift_005315F0::fn_005315F0(p0, p1); }
+void ext_005314D0(void* p0, void* p1) { lift_005314D0::fn_005314D0(p0, p1); }

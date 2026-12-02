@@ -73,3 +73,7 @@ uint32_t fn_00672CA0(void* self, uint32_t unused_arg1, uint32_t arg2) {
     return arg2;
 }
 } // namespace lift_00672CA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00672EC0(void* p0, const void* p1) { lift_00672EC0::fn_00672EC0(p0, p1); }
+uint32_t ext_00672CA0(void* p0, uint32_t p1, uint32_t p2) { return lift_00672CA0::fn_00672CA0(p0, p1, p2); }

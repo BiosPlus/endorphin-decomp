@@ -85,3 +85,6 @@ int __thiscall fn_0044FE30(void* self, void* a1, void* p, void* a3) {
     return 0;
 }
 } // namespace lift_0044FE30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_0044FE30(void* p0, void* p1, void* p2, void* p3) { return lift_0044FE30::fn_0044FE30(p0, p1, p2, p3); }

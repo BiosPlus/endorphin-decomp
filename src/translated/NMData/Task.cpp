@@ -65,3 +65,8 @@ uint32_t* fn_0050AA70(void* self, uint32_t* out, uint32_t key) {
     return out;
 }
 } // namespace lift_0050AA70
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0050AAB0(void* p0, void* p1, void* p2) { return lift_0050AAB0::fn_0050AAB0(p0, p1, p2); }
+void* ext_0050C770(void* p0, uint32_t p1) { return lift_0050C770::fn_0050C770(p0, p1); }
+uint32_t* ext_0050AA70(void* p0, uint32_t* p1, uint32_t p2) { return lift_0050AA70::fn_0050AA70(p0, p1, p2); }

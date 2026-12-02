@@ -180,3 +180,12 @@ float __stdcall fn_005B12B0(float* a1, void* a2, const float* a3) {
     return static_cast<float>(std::sqrt(static_cast<double>(sumsq)));
 }
 } // namespace lift_005B12B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_005B1030(uint32_t p0, uint32_t p1) { return ::fn_005B1030(p0, p1); }
+float ext_005B1680(void* p0, const float* p1) { return ::fn_005B1680(p0, p1); }
+void ext_005B4B10(void* p0, uint32_t p1, void* p2, uint32_t p3, uint32_t p4) { ::fn_005B4B10(p0, p1, p2, p3, p4); }
+float ext_005B19C0(void* p0) { return ::fn_005B19C0(p0); }
+void* ext_005B4190(void* p0, uint32_t p1, uint32_t p2) { return lift_005B4190::fn_005B4190(p0, p1, p2); }
+void ext_005B1160(void* p0) { lift_005B1160::fn_005B1160(p0); }
+float ext_005B12B0(float* p0, void* p1, const float* p2) { return lift_005B12B0::fn_005B12B0(p0, p1, p2); }

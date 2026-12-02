@@ -24,3 +24,7 @@ void fn_007B1F60(void) {
     ext_007B1F80();
 }
 } // namespace lift_007B1F60
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007B1E80() { lift_007B1E80::fn_007B1E80(); }
+void ext_007B1F60() {  lift_007B1F60::fn_007B1F60(); }

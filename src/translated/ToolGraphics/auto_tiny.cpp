@@ -54,3 +54,9 @@ extern "C" void* __fastcall fn_0054B760(void* self, int edx_unused, unsigned int
     }
     return self;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0054A3B0(void* p0, int p1, unsigned int p2) { return ::fn_0054A3B0(p0, p1, p2); }
+void* ext_0054A8D0(void* p0, int p1, unsigned int p2) { return ::fn_0054A8D0(p0, p1, p2); }
+void* ext_0054B010(void* p0, int p1, unsigned int p2) { return ::fn_0054B010(p0, p1, p2); }
+void* ext_0054B760(void* p0, int p1, unsigned int p2) { return ::fn_0054B760(p0, p1, p2); }

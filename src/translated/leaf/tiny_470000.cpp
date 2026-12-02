@@ -107,3 +107,9 @@ void InitIdentityFloats(float* self)
     store(0x28, 1.0f);
 }
 } // namespace lift_0047FFF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004773B0(void* p0, uint8_t p1, const void* p2) { lift_004773B0::fn_004773B0(p0, p1, p2); }
+void* ext_00476B80(void* p0) { return lift_00476B80::fn_00476B80(p0); }
+void ext_00477500(float* p0, float* p1, const float* p2) { lift_00477500::fn_00477500(p0, p1, p2); }
+int32_t ext_00476BA0(void* p0) { return lift_00476BA0::fn_00476BA0(p0); }

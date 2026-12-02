@@ -97,3 +97,6 @@ uint32_t fn_00458CA0(void* self, uint32_t msg, uint32_t wParam, uint32_t lParam,
     return blk.result;
 }
 } // namespace lift_00458CA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00458CA0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t* p4) { return lift_00458CA0::fn_00458CA0(p0, p1, p2, p3, p4); }

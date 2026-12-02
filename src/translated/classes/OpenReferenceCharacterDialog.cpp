@@ -33,3 +33,6 @@ uint32_t fn_0040E170(void* self) {
     return result;
 }
 } // namespace lift_0040E170
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0040E170(void* p0) { return lift_0040E170::fn_0040E170(p0); }

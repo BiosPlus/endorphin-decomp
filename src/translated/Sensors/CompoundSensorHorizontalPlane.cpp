@@ -96,3 +96,6 @@ void fn_0062F360(void* self) {
     lift_field<double>(self, 0x70) =
         -double(w.x) * k - double(a.x) * l - double(b.x) * n;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0062F360(void* p0) { ::fn_0062F360(p0); }

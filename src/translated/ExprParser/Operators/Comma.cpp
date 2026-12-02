@@ -23,3 +23,6 @@ void fn_006A1DF0(void* self, void* arg) {
     }
     end -= 4;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1DF0(void* p0, void* p1) { ::fn_006A1DF0(p0, p1); }

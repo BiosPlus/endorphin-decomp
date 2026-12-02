@@ -19,3 +19,6 @@ extern void __fastcall fn_005528D0(void* self) {
     ext_005528A0(self);
 }
 } // namespace lift_005528D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005528D0(void* p0) { lift_005528D0::fn_005528D0(p0); }

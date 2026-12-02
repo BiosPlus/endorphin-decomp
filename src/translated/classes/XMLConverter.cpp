@@ -17,3 +17,6 @@ void* __stdcall fn_00678500(void* self, void* target) {
     return ext_006404E0(target, name);
 }
 } // namespace lift_00678500
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00678500(void* p0, void* p1) { return lift_00678500::fn_00678500(p0, p1); }

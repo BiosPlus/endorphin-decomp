@@ -99,3 +99,8 @@ uint32_t __thiscall fn_00466D00(void* self, uint32_t arg) {
     return static_cast<uint32_t>(ext_00466A30(self, reinterpret_cast<const char*>(static_cast<uintptr_t>(arg))));
 }
 } // namespace lift_00466D00
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_004673A0(void* p0) { return lift_004673A0::fn_004673A0(p0); }
+BOOL ext_004666E0(void* p0, const char* p1) { return lift_004666E0::fn_004666E0(p0, p1); }
+uint32_t ext_00466D00(void* p0, uint32_t p1) { return lift_00466D00::fn_00466D00(p0, p1); }

@@ -380,3 +380,9 @@ void __thiscall fn_004161B0(void* self, void* lpDrawItemStruct) {
     reinterpret_cast<CStringDtor_t>(mem_009242F4)(cstrBuf);
 }
 } // namespace lift_004161B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD ext_00416010(void* p0, int p1) { return lift_00416010::fn_00416010(p0, p1); }
+void ext_00416680(void* p0, uint8_t* p1) { lift_00416680::fn_00416680(p0, p1); }
+void ext_00416520(void* p0, void* p1) { lift_00416520::fn_00416520(p0, p1); }
+void ext_004161B0(void* p0, void* p1) { lift_004161B0::fn_004161B0(p0, p1); }

@@ -82,3 +82,7 @@ void fn_00544AE0(void* self) {
     target(&lift_field<void*>(self, lifted_layout::ReshapeTool_Fields::kOffset_ext_00544F30));
 }
 } // namespace lift_00544AE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00544A10(void* p0) { return lift_00544A10::fn_00544A10(p0); }
+void ext_00544AE0(void* p0) { lift_00544AE0::fn_00544AE0(p0); }

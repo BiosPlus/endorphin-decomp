@@ -77,3 +77,8 @@ void* __fastcall fn_005EC2D0(void* ecx, void* arg1) {
     return arg1;
 }
 } // namespace lift_005EC2D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+std::string* ext_00584F50(std::string* p0) { return lift_00584F50::fn_00584F50(p0); }
+void ext_005E2470(void* p0) { lift_005E2470::fn_005E2470(p0); }
+void* ext_005EC2D0(void* p0, void* p1) { return lift_005EC2D0::fn_005EC2D0(p0, p1); }

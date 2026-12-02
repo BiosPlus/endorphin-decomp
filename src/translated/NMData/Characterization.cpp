@@ -44,3 +44,7 @@ extern void* __thiscall fn_005ABEA0(uint8_t* self_off_C) {
     return obj;
 }
 } // namespace lift_005ABEA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005AAA70(void* p0, void* p1) { return ::fn_005AAA70(p0, p1); }
+void* ext_005ABEA0(uint8_t* p0) { return lift_005ABEA0::fn_005ABEA0(p0); }

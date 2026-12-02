@@ -37,3 +37,7 @@ void __thiscall fn_00627480(void* self) {
     lift_field<float>(self, 0x58) = lift_field<float>(self, 0x94);
     lift_field<float>(self, 0x5C) = lift_field<float>(self, 0x98);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_006274B0(void* p0) { return ::fn_006274B0(p0); }
+void ext_00627480(void* p0) { ::fn_00627480(p0); }

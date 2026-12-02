@@ -46,3 +46,7 @@ __stdcall float fn_00528540(uint32_t /*unused_arg0*/, void* table, uint32_t inde
     return lift_field<float>(reinterpret_cast<void*>(static_cast<uintptr_t>(index)), 0x04);
 }
 } // namespace lift_00528540
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00528570(void* p0, void* p1, uint32_t p2, uint32_t p3) { return lift_00528570::fn_00528570(p0, p1, p2, p3); }
+float ext_00528540(uint32_t p0, void* p1, uint32_t p2, uint32_t p3) { return lift_00528540::fn_00528540(p0, p1, p2, p3); }

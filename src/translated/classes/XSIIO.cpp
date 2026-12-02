@@ -129,3 +129,10 @@ void fn_005663A0(void* self, void* str) {
     ext_007C570C(lift_field<void*>(self, lifted_layout::XSIIO_Fields::kOffset_scene));
 }
 } // namespace lift_005663A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00563600(void* p0, void* p1) { return lift_00563600::fn_00563600(p0, p1); }
+void ext_00565D90(void* p0, const void* p1) { lift_00565D90::fn_00565D90(p0, p1); }
+void ext_00566D80(void* p0, const void* p1) { lift_00566D80::fn_00566D80(p0, p1); }
+void ext_00566720(void* p0, const void* p1) { lift_00566720::fn_00566720(p0, p1); }
+void ext_005663A0(void* p0, void* p1) { lift_005663A0::fn_005663A0(p0, p1); }

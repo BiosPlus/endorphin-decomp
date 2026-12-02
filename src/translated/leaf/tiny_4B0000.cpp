@@ -48,3 +48,10 @@ extern void* __fastcall fn_004BF680(void* self) {
     return self;
 }
 } // namespace lift_004BF680
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004B01B0(void* p0) { ::fn_004B01B0(p0); }
+void ext_004B0840(void* p0) { ::fn_004B0840(p0); }
+void ext_004B0EC0(void* p0, int p1, float p2) { ::fn_004B0EC0(p0, p1, p2); }
+void ext_004BBF50(void* p0) { ::fn_004BBF50(p0); }
+void* ext_004BF680(void* p0) { return lift_004BF680::fn_004BF680(p0); }

@@ -57,3 +57,7 @@ int32_t __fastcall fn_004554E0(void* self, void* edx, int32_t arg) {
     return 0;
 }
 } // namespace lift_004554E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004552A0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_004552A0::fn_004552A0(p0, p1, p2, p3); }
+int32_t ext_004554E0(void* p0, void* p1, int32_t p2) { return lift_004554E0::fn_004554E0(p0, p1, p2); }

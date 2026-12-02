@@ -81,3 +81,6 @@ void fn_00545850(void* self) {
     reinterpret_cast<void(__stdcall*)()>(mem_00925404)();                 // glPopMatrix
 }
 } // namespace lift_00545850
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00545850(void* p0) { lift_00545850::fn_00545850(p0); }

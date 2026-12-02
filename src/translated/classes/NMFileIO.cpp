@@ -108,3 +108,7 @@ void fn_00558D70(void* self, void* arg) {
     }
 }
 } // namespace lift_00558D70
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00553720(void* p0, void* p1) { return ::fn_00553720(p0, p1); }
+void ext_00558D70(void* p0, void* p1) { lift_00558D70::fn_00558D70(p0, p1); }

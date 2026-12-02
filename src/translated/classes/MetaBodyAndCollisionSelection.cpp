@@ -33,3 +33,6 @@ extern void fn_004EC7A0(void* self, uint32_t* out1, uint32_t* out2, uint32_t* ou
     *out4 = 6;
 }
 } // namespace lift_004EC7A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004EC7A0(void* p0, uint32_t* p1, uint32_t* p2, uint32_t* p3, uint32_t* p4) { lift_004EC7A0::fn_004EC7A0(p0, p1, p2, p3, p4); }

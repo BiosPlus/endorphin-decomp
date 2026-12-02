@@ -102,3 +102,7 @@ double __thiscall fn_00517E10(void* self, int32_t arg1, double arg2) {
     return lift_field<double>(self, 0x28);
 }
 } // namespace lift_00517E10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00517DF0(void* p0, float p1) { lift_00517DF0::fn_00517DF0(p0, p1); }
+double ext_00517E10(void* p0, int32_t p1, double p2) { return lift_00517E10::fn_00517E10(p0, p1, p2); }

@@ -37,3 +37,7 @@ uint32_t __stdcall fn_005B1090(uint32_t first, uint32_t second) {
     return ((static_cast<void>(second), ext_006484E0(reinterpret_cast<void*>(static_cast<uintptr_t>(first)))), static_cast<uint32_t>(0));
 }
 } // namespace lift_005B1090
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005B4270(void* p0, uint32_t p1, uint32_t p2) { return lift_005B4270::fn_005B4270(p0, p1, p2); }
+uint32_t ext_005B1090(uint32_t p0, uint32_t p1) { return lift_005B1090::fn_005B1090(p0, p1); }

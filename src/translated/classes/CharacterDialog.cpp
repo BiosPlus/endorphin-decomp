@@ -97,3 +97,7 @@ void __thiscall sub_0040E2F0(void* self) {
     ext_006A5FB0(self);
 }
 } // namespace lift_0040E2F0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_0040DA50(void* p0) { return lift_0040DA50::fn_0040DA50(p0); }
+void ext_0040CAA0(void* p0) { lift_0040CAA0::fn_0040CAA0(p0); }

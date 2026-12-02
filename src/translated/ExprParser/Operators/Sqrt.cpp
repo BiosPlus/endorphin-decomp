@@ -30,3 +30,6 @@ uint32_t fn_006A1C10(void* self) {
     auto apply = reinterpret_cast<ApplyFn>(vtable[0x1c / sizeof(void*)]);
     return apply(operand, self, root);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006A1C10(void* p0) { return ::fn_006A1C10(p0); }

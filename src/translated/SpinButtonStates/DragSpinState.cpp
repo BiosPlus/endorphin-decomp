@@ -120,3 +120,8 @@ void fn_00458990(void* self, uint32_t /*stackArg0*/, uint32_t /*stackArg1*/) {
         0);
 }
 } // namespace lift_00458990
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00458810(void* p0) { return lift_00458810::fn_00458810(p0); }
+void ext_004585B0(void* p0, void* p1, uint32_t p2) { lift_004585B0::fn_004585B0(p0, p1, p2); }
+void ext_00458990(void* p0, uint32_t p1, uint32_t p2) { lift_00458990::fn_00458990(p0, p1, p2); }

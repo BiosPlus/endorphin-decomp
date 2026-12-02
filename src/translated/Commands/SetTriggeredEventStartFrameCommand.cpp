@@ -180,3 +180,8 @@ uint32_t fn_0048F380(void* self) {
     return reinterpret_cast<VFnRet>(lift_field<uintptr_t>(vt3, 0x4))(sub2);
 }
 } // namespace lift_0048F380
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0048E920(void* p0, void* p1) { return lift_0048E920::fn_0048E920(p0, p1); }
+void ext_0048EC40(void* p0) { lift_0048EC40::fn_0048EC40(p0); }
+uint32_t ext_0048F380(void* p0) { return lift_0048F380::fn_0048F380(p0); }

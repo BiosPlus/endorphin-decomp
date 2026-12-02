@@ -125,3 +125,7 @@ uintptr_t TargetSelectionProxy_vfunc_2(void* self) {
     return first;
 }
 } // namespace lift_004F0620
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004EF4A0(uint32_t p0, uint32_t p1) { lift_004EF4A0::fn_004EF4A0(p0, p1); }
+uint32_t ext_004EF460(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4) { return lift_004EF460::fn_004EF460(p0, p1, p2, p3, p4); }

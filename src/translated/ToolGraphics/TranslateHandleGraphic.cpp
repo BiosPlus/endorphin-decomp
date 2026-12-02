@@ -223,3 +223,6 @@ void __thiscall fn_0054A8F0(void* self, uint32_t mode, uint32_t arg2) {
     mem_0092552C();
 }
 } // namespace lift_0054A8F0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054A8F0(void* p0, uint32_t p1, uint32_t p2) { lift_0054A8F0::fn_0054A8F0(p0, p1, p2); }

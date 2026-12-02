@@ -195,3 +195,8 @@ void __thiscall fn_00593910(void* self, void* arg0) {
     lift_field<uint32_t>(self, 0xEC) = static_cast<uint32_t>(ext_00593710(str_val.data));
 }
 } // namespace lift_00593910
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00593630(void* p0) { lift_00593630::fn_00593630(p0); }
+void ext_00593AE0(void* p0, void* p1) { lift_00593AE0::fn_00593AE0(p0, p1); }
+void ext_00593910(void* p0, void* p1) { lift_00593910::fn_00593910(p0, p1); }

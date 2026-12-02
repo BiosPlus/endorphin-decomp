@@ -30,3 +30,6 @@ float __stdcall fn_006A1540(void* num, void* den) {
     void** applyVtbl = *reinterpret_cast<void***>(applyChild);
     return reinterpret_cast<VFnApply>(applyVtbl[7])(applyChild, num, value);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_006A1540(void* p0, void* p1) { return ::fn_006A1540(p0, p1); }

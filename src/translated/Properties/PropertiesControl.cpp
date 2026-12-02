@@ -38,3 +38,7 @@ extern uint8_t __thiscall fn_0041DAA0(void* self, uint32_t targetId) {
     return (static_cast<void>(item), ext_0041D090(delegate));
 }
 } // namespace lift_0041DAA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0041D010(void* p0, uint32_t p1, uint32_t p2) { lift_0041D010::fn_0041D010(p0, p1, p2); }
+uint8_t ext_0041DAA0(void* p0, uint32_t p1) { return lift_0041DAA0::fn_0041DAA0(p0, p1); }

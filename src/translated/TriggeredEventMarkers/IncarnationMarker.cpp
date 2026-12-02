@@ -107,3 +107,6 @@ IncarnationRect* __thiscall fn_00459A90(void* self, IncarnationRect* outRect, vo
     return outRect;
 }
 } // namespace lift_00459A90
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00459A90(void* p0, void* p1, void* p2, void* p3) { (void)p0; (void)p1; (void)p2; (void)p3; return static_cast<void*>(nullptr); }

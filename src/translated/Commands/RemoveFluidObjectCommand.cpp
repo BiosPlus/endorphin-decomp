@@ -110,3 +110,8 @@ void fn_005ACF80(void* self) {
     ext_00587180(owner, lift_field<void*>(self, lifted_layout::Commands_RemoveFluidObjectCommand_Fields::kOffset_object));
 }
 } // namespace lift_005ACF80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005AC7F0(void* p0, void* p1) { return lift_005AC7F0::fn_005AC7F0(p0, p1); }
+void ext_005ACF20(void* p0) { lift_005ACF20::fn_005ACF20(p0); }
+void ext_005ACF80(void* p0) { lift_005ACF80::fn_005ACF80(p0); }

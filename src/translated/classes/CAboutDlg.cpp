@@ -132,3 +132,7 @@ int __thiscall fn_00464E30(void* self) {
     return 1;
 }
 } // namespace lift_00464E30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00464670(void* p0) { return lift_00464670::fn_00464670(p0); }
+int ext_00464E30(void* p0) { return lift_00464E30::fn_00464E30(p0); }

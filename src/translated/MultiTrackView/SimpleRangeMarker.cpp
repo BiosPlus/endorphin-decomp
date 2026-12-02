@@ -38,3 +38,6 @@ void* __thiscall fn_00442860(void* self, void* arg1, void* arg2, void* arg3) {
     return arg1;
 }
 } // namespace lift_00442860
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00442860(void* p0, void* p1, void* p2, void* p3) { return lift_00442860::fn_00442860(p0, p1, p2, p3); }

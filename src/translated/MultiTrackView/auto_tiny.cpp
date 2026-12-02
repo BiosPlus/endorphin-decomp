@@ -343,3 +343,29 @@ extern unsigned char fn_00443500(DragSelectState_lift* self) {
     return 1;
 }
 } // namespace lift_00443500
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00460300(void* p0) { ::fn_00460300(p0); }
+void ext_004591A0(void* p0) { ::fn_004591A0(p0); }
+void* ext_00411660(void* p0, int p1, unsigned int p2) { return ::fn_00411660(p0, p1, p2); }
+void* ext_004136E0(void* p0, int p1, unsigned int p2) { return ::fn_004136E0(p0, p1, p2); }
+void* ext_0043BEE0(void* p0, int p1, unsigned int p2) { return ::fn_0043BEE0(p0, p1, p2); }
+void* ext_0043CC40(void* p0, int p1, unsigned int p2) { return ::fn_0043CC40(p0, p1, p2); }
+void* ext_0043F2A0(void* p0, int p1, unsigned int p2) { return ::fn_0043F2A0(p0, p1, p2); }
+void* ext_00441000(void* p0, int p1, unsigned int p2) { return ::fn_00441000(p0, p1, p2); }
+void* ext_004413C0(void* p0, int p1, unsigned int p2) { return ::fn_004413C0(p0, p1, p2); }
+void* ext_004416C0(void* p0, int p1, unsigned int p2) { return ::fn_004416C0(p0, p1, p2); }
+void* ext_00441A40(void* p0, int p1, unsigned int p2) { return ::fn_00441A40(p0, p1, p2); }
+void* ext_00441D20(void* p0, int p1, unsigned int p2) { return ::fn_00441D20(p0, p1, p2); }
+void ext_00442C00(void* p0) { ::fn_00442C00(p0); }
+void* ext_00443370(void* p0, int p1, unsigned int p2) { return ::fn_00443370(p0, p1, p2); }
+void* ext_00459900(void* p0, int p1, unsigned int p2) { return ::fn_00459900(p0, p1, p2); }
+void* ext_00459F00(void* p0, int p1, unsigned int p2) { return ::fn_00459F00(p0, p1, p2); }
+void ext_0045F600(void* p0) { ::fn_0045F600(p0); }
+void ext_004602E0(void* p0) { ::fn_004602E0(p0); }
+void ext_004602F0(void* p0) { ::fn_004602F0(p0); }
+void ext_0043EA80(void* p0) { ::fn_0043EA80(p0); }
+bool ext_00442CD0(void* p0) { return ::fn_00442CD0(p0); }
+void ext_004554C0(void* p0) { ::fn_004554C0(p0); }
+void* ext_00460450(void* p0, int p1, unsigned int p2) { return lift_00460450::fn_00460450(p0, p1, p2); }
+unsigned char ext_00443500(void* p0) { (void)p0; return static_cast<unsigned char>(0); }

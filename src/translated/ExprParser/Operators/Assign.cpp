@@ -34,3 +34,6 @@ void __stdcall fn_0067F630(void* self_out, void* other) {
     }
 }
 } // namespace lift_0067F630
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0067F630(void* p0, void* p1) { lift_0067F630::fn_0067F630(p0, p1); }

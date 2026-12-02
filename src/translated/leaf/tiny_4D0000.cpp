@@ -72,3 +72,10 @@ extern DWORD __fastcall fn_004D0AF0(void* self) {
     return 0x00AE5C68u + 28u * index;
 }
 } // namespace lift_004D0AF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004D0AE0(void* p0, int p1, float p2) { ::fn_004D0AE0(p0, p1, p2); }
+void ext_004DDE80(void* p0, int p1, float p2) { ::fn_004DDE80(p0, p1, p2); }
+void ext_004DDE90(void* p0, int p1, float p2) { ::fn_004DDE90(p0, p1, p2); }
+void* ext_004D0B60(uint32_t p0) { return lift_004D0B60::fn_004D0B60(p0); }
+DWORD ext_004D0AF0(void* p0) { return lift_004D0AF0::fn_004D0AF0(p0); }

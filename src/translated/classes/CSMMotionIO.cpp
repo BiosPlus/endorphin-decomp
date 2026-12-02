@@ -290,3 +290,8 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
     ext_006A5C5C(*(void**)(map_obj + 8));
 }
 } // namespace lift_00572CC0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00571DF0(void* p0, void* p1) { return ::fn_00571DF0(p0, p1); }
+void ext_005722F0(void* p0, const void* p1) { lift_005722F0::fn_005722F0(p0, p1); }
+void ext_00572CC0(void* p0, void* p1) { lift_00572CC0::fn_00572CC0(p0, p1); }

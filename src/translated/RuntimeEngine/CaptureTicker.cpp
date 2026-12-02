@@ -18,3 +18,6 @@ bool fn_00473C30(void* self) {
     ext_00472D80(ticker->field_0x04);
     return true;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_00473C30(void* p0) { return ::fn_00473C30(p0); }

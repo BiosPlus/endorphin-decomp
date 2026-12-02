@@ -81,3 +81,8 @@ void fn_00455AB0(void* self) {
     lift_field<uint8_t>(self, lifted_layout::SceneNotesEditor_Fields::kOffset_enabledFlag) = 0x01;
 }
 } // namespace lift_00455AB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00455B90(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_00455B90::fn_00455B90(p0, p1, p2, p3); }
+uint32_t ext_004558B0(void* p0, uint32_t p1, void* p2, uint32_t p3) { return lift_004558B0::fn_004558B0(p0, p1, p2, p3); }
+void ext_00455AB0(void* p0) { lift_00455AB0::fn_00455AB0(p0); }

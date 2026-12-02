@@ -45,3 +45,6 @@ jobs:
           find include/translated -name '*.h' -print0 | \
             xargs -0 -P "$(nproc)" -I {} sh -c 'g++ -std=c++20 -fsyntax-only -Wall -Werror -Iinclude/translated -include "$1" -x c++ /dev/null || { echo "HEADER FAIL: $1" >&2; exit 1; }' _ {}
           echo "All include/translated/*.h headers passed syntax check."
+
+      - name: Multi-TU link smoke test (AdvXMLParser + Geometry + BVHIO)
+        run: ./tests/link_smoke_test.sh

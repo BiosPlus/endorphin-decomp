@@ -125,3 +125,8 @@ uint32_t fn_0044E520(void* self, uint32_t unusedArg1, void* obj, uint32_t unused
     return lift_field<uint32_t>(reinterpret_cast<void*>(slotAddr), 4);
 }
 } // namespace lift_0044E520
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_00453F50(uint32_t p0, uint32_t p1) { return lift_00453F50::fn_00453F50(p0, p1); }
+void ext_00451390(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { lift_00451390::fn_00451390(p0, p1, p2, p3); }
+uint32_t ext_0044E520(void* p0, uint32_t p1, void* p2, uint32_t p3) { return lift_0044E520::fn_0044E520(p0, p1, p2, p3); }

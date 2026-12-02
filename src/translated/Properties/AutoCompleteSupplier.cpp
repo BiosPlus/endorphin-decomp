@@ -164,3 +164,8 @@ void fn_0041E210(uint32_t a1, uint32_t a2, void* target, const char* delim) {
     ext_006737B0(obj);
 }
 } // namespace lift_0041E210
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0041CC30(uint32_t p0, uint32_t p1) { return lift_0041CC30::fn_0041CC30(p0, p1); }
+uint32_t ext_0041CBF0(uint32_t p0, uint32_t p1) { return lift_0041CBF0::fn_0041CBF0(p0, p1); }
+void ext_0041E210(uint32_t p0, uint32_t p1, void* p2, const char* p3) { lift_0041E210::fn_0041E210(p0, p1, p2, p3); }

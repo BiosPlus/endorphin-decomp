@@ -452,3 +452,8 @@ void __thiscall fn_006ADE80(
     }
 }
 } // namespace lift_006ADE80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006AD980(void* p0, void* p1, uint8_t p2) { lift_006AD980::fn_006AD980(p0, p1, p2); }
+void* ext_006AE360(void* p0, void* p1) { return lift_006AE360::fn_006AE360(p0, p1); }
+void ext_006ADE80(void* p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7) { lift_006ADE80::fn_006ADE80(p0, p1, p2, p3, p4, p5, p6, p7); }

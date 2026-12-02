@@ -20,3 +20,6 @@ void fn_004EE010(void* self, void* a1) {
     ext_004EDC90(static_cast<char*>(self) - 0x18);
 }
 } // namespace lift_004EE010
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004EE010(void* p0, void* p1) { lift_004EE010::fn_004EE010(p0, p1); }

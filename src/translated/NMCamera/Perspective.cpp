@@ -336,3 +336,12 @@ void __thiscall sub_005525A0(uintptr_t this_ptr, int32_t x, int32_t y, uintptr_t
     out[3] = res[3];
 }
 } // namespace lift_005525A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005522B0(void* p0, const int32_t* p1, const float* p2, float* p3) { ::fn_005522B0(p0, p1, p2, p3); }
+void ext_00552340(void* p0, const float* p1, int32_t* p2) { ::fn_00552340(p0, p1, p2); }
+void ext_00552270(void* p0) { lift_00552270::fn_00552270(p0); }
+float ext_005526A0(void* p0, const float* p1) { return lift_005526A0::fn_005526A0(p0, p1); }
+void ext_00552490(void* p0, const float* p1) { lift_00552490::fn_00552490(p0, p1); }
+void ext_005523E0(uint8_t* p0, void* p1) { lift_005523E0::fn_005523E0(p0, p1); }
+void ext_005521E0(void* p0, void* p1) { lift_005521E0::fn_005521E0(p0, p1); }

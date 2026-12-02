@@ -26,3 +26,6 @@ void fn_005B35D0(void* self, int deleteFlag) {
         ext_006A5C5C(self);
     }
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005B35D0(void* p0, int p1) { ::fn_005B35D0(p0, p1); }

@@ -129,3 +129,8 @@ void fn_005AC5C0(void* self) {
     reinterpret_cast<VFnSelf>(vslot(target, 0x8C))(target);
 }
 } // namespace lift_005AC5C0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005AC640(void* p0, void* p1) { return lift_005AC640::fn_005AC640(p0, p1); }
+void ext_005AC560(void* p0) { lift_005AC560::fn_005AC560(p0); }
+void ext_005AC5C0(void* p0) { lift_005AC5C0::fn_005AC5C0(p0); }

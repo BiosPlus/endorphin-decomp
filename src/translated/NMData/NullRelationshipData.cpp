@@ -346,3 +346,10 @@ extern void* __thiscall fn_005F17B0(uint8_t* self_off_c)
     return esi;
 }
 } // namespace lift_005F17B0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0055DE20(void* p0) { return lift_0055DE20::fn_0055DE20(p0); }
+void ext_005E1830(void* p0) { lift_005E1830::fn_005E1830(p0); }
+void* ext_005EBE00(void* p0, void* p1) { return lift_005EBE00::fn_005EBE00(p0, p1); }
+void ext_005F2970(uint8_t* p0, uint8_t* p1) { lift_005F2970::fn_005F2970(p0, p1); }
+void* ext_005F17B0(uint8_t* p0) { return lift_005F17B0::fn_005F17B0(p0); }

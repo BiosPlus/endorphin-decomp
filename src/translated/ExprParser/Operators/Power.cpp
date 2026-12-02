@@ -49,3 +49,6 @@ void fn_006A12C0(void* self, void* rhs) {
     lift_field<DWORD>(self, 0) = pair0;
 }
 } // namespace lift_006A12C0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A12C0(void* p0, void* p1) { lift_006A12C0::fn_006A12C0(p0, p1); }

@@ -73,3 +73,6 @@ void __thiscall fn_00539DF0(void* this_ptr, uint32_t render_pass) {
     }
 }
 } // namespace lift_00539DF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00539DF0(void* p0, uint32_t p1) { lift_00539DF0::fn_00539DF0(p0, p1); }

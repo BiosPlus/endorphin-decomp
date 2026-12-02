@@ -22,3 +22,6 @@ void fn_006A1C90(void* self) {
     float r = static_cast<float>(std::tanh(static_cast<double>(v)));
     reinterpret_cast<ApplyFn>(vtbl[7])(operand, self, r);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1C90(void* p0) { ::fn_006A1C90(p0); }

@@ -117,3 +117,6 @@ uint8_t __thiscall fn_0067CFF0(void* self, const char* path, const void* parse_e
     }
 }
 } // namespace lift_0067CFF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint8_t ext_0067CFF0(void* p0, const char* p1, const void* p2) { return lift_0067CFF0::fn_0067CFF0(p0, p1, p2); }

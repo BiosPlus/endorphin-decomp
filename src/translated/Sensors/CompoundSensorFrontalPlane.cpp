@@ -105,3 +105,6 @@ void __thiscall fn_0062EEC0(void* self) {
     const double Y1 = Q1 * d2 - Q2 * d1;
     lift_field<double>(self, 0x70) = -d0 * X1 - P0 * Y1 - Q0 * (d1 * P2 - d2 * P1);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0062EEC0(void* p0) { ::fn_0062EEC0(p0); }

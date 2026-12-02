@@ -43,3 +43,6 @@ void __thiscall fn_00538780(void* self, uint32_t /*param_1*/) {
     mem_00925488();
 }
 } // namespace lift_00538780
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00538780(void* p0, uint32_t p1) { lift_00538780::fn_00538780(p0, p1); }

@@ -67,3 +67,8 @@ u32 fn_005B42D0(u32 self, u32 selector, u32 arg) {
     return self;
 }
 } // namespace lift_005B42D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_005B10B0(uint32_t p0, uint32_t p1) { return ::fn_005B10B0(p0, p1); }
+float ext_005B1A70(float p0) { return lift_005B1A70::fn_005B1A70(p0); }
+void* ext_005B42D0(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }

@@ -168,3 +168,10 @@ float fn_005B1540(float* out, void* a, float* b) {
     return std::sqrt(sum);
 }
 } // namespace lift_005B1540
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_005B1070(uint32_t p0, uint32_t p1) { return ::fn_005B1070(p0, p1); }
+float ext_005B17B0(void* p0, const float* p1) { return ::fn_005B17B0(p0, p1); }
+float ext_005B1A30(void* p0) { return lift_005B1A30::fn_005B1A30(p0); }
+void ext_005B4E40(void* p0, void* p1, int32_t p2, int32_t p3) { lift_005B4E40::fn_005B4E40(p0, p1, p2, p3); }
+float ext_005B1540(float* p0, void* p1, float* p2) { return lift_005B1540::fn_005B1540(p0, p1, p2); }

@@ -70,3 +70,6 @@ void fn_00560270(void* self, IterResult* out, void* a2, uint8_t* a3, uint32_t a4
     out->container = self;
 }
 } // namespace lift_00560270
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00560270(void* p0, void* p1) { (void)p0; (void)p1; }

@@ -48,3 +48,7 @@ void fn_006870A0(void* self, const void* arg) {
     (static_cast<void>(tmp), ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x28));
 }
 } // namespace lift_006870A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00687100(void* p0, void* p1) { lift_00687100::fn_00687100(p0, p1); }
+void ext_006870A0(void* p0, const void* p1) { lift_006870A0::fn_006870A0(p0, p1); }

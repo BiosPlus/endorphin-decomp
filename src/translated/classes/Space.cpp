@@ -54,3 +54,6 @@ void fn_0065BC70(void* self, uint32_t name) {
     ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0x0C))), reinterpret_cast<float*>(&item));
 }
 } // namespace lift_0065BC70
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0065BC70(void* p0, uint32_t p1) { lift_0065BC70::fn_0065BC70(p0, p1); }

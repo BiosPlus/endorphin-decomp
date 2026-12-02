@@ -46,3 +46,6 @@ extern int __thiscall fn_00404150(void* self, int32_t count, void* out) {
     return static_cast<int>(end - begin) - 1;
 }
 } // namespace lift_00404150
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_00404150(void* p0, int32_t p1, void* p2) { return lift_00404150::fn_00404150(p0, p1, p2); }

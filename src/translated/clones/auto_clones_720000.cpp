@@ -316,3 +316,13 @@ void fn_0072B850(void) {
     ext_0072B870();
 }
 } // namespace lift_0072B850
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0072B810() { lift_0072B810::fn_0072B810(); }
+void ext_0072B460() { lift_0072B460::fn_0072B460(); }
+void ext_0072D2A0() { lift_0072D2A0::fn_0072D2A0(); }
+void ext_0072D210() { lift_0072D210::fn_0072D210(); }
+void* ext_0072B820() { return lift_0072B820::fn_0072B820(); }
+void ext_0072B500() { lift_0072B500::fn_0072B500(); }
+void ext_0072D340() { lift_0072D340::fn_0072D340(); }
+void ext_0072B850() { lift_0072B850::fn_0072B850(); }

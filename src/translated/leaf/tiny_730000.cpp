@@ -8,3 +8,6 @@
 extern "C" void __stdcall fn_00732CB0(int a1) {
     return;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00732CB0(int p0) { ::fn_00732CB0(p0); }

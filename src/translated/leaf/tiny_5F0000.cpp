@@ -95,3 +95,11 @@ extern DWORD __fastcall fn_005F5280(void* self) {
     return 0xB46F80u + 28u * index;
 }
 } // namespace lift_005F5280
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005F35C0(void* p0) { ::fn_005F35C0(p0); }
+void* ext_005FCB30(void* p0) { return ::fn_005FCB30(p0); }
+void ext_005F5110(void* p0, int p1, float p2) { ::fn_005F5110(p0, p1, p2); }
+void ext_005F5190(void* p0) { lift_005F5190::fn_005F5190(p0); }
+int ext_005F5140(void* p0) { return lift_005F5140::fn_005F5140(p0); }
+DWORD ext_005F5280(void* p0) { return lift_005F5280::fn_005F5280(p0); }

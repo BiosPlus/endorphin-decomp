@@ -135,3 +135,7 @@ void fn_00692DD0(void* self, void* xmlNode) {
     }
 }
 } // namespace lift_00692DD0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00692A80(void* p0, void* p1) { return lift_00692A80::fn_00692A80(p0, p1); }
+void ext_00692DD0(void* p0, void* p1) { lift_00692DD0::fn_00692DD0(p0, p1); }

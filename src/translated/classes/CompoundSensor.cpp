@@ -53,3 +53,7 @@ float __thiscall fn_005FF150(void* self, uint32_t arg0)
     return result;
 }
 } // namespace lift_005FF150
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_005FF100(void* p0) { return lift_005FF100::fn_005FF100(p0); }
+float ext_005FF150(void* p0, uint32_t p1) { return lift_005FF150::fn_005FF150(p0, p1); }

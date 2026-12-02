@@ -82,3 +82,8 @@ void* fn_006A0560(void* self, void* out) {
     return out;
 }
 } // namespace lift_006A0560
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A0460(void* p0) { lift_006A0460::fn_006A0460(p0); }
+void ext_006A04E0(void* p0) { lift_006A04E0::fn_006A04E0(p0); }
+void* ext_006A0560(void* p0, void* p1) { return lift_006A0560::fn_006A0560(p0, p1); }

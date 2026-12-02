@@ -28,3 +28,6 @@ void fn_0047B120(void* self, void* arg) {
     (static_cast<void>(arg), ext_00479C80(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), b, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp))));
 }
 } // namespace lift_0047B120
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0047B120(void* p0, void* p1) { lift_0047B120::fn_0047B120(p0, p1); }

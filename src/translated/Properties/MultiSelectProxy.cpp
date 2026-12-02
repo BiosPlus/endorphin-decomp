@@ -128,3 +128,8 @@ uint32_t __thiscall fn_004EF2D0(void* self, uint32_t a1, uint32_t a2, uint32_t a
     return ((static_cast<void>(field_5c), ext_00675DD0(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), reinterpret_cast<void*>(static_cast<uintptr_t>(a3)))), static_cast<uint32_t>(0));
 }
 } // namespace lift_004EF2D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004EFC40(void* p0, void* p1, void* p2) { lift_004EFC40::fn_004EFC40(p0, p1, p2); }
+void ext_004F27A0(void* p0, uint32_t p1) { lift_004F27A0::fn_004F27A0(p0, p1); }
+uint32_t ext_004EF2D0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { return lift_004EF2D0::fn_004EF2D0(p0, p1, p2, p3); }

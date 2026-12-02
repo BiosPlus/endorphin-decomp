@@ -14,3 +14,6 @@ void* fn_005A7260(void* self, void* target, uint32_t /*arg2, unused*/) {
     (static_cast<void>(0), ext_006720E0(target, static_cast<uint8_t*>(self) + 4));
     return target;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005A7260(void* p0, void* p1, uint32_t p2) { return ::fn_005A7260(p0, p1, p2); }

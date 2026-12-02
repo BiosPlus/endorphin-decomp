@@ -439,3 +439,15 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
     return result;
 }
 } // namespace lift_0067D320
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_005171B0(uint32_t p0, uint32_t p1, uint32_t p2) { return lift_005171B0::fn_005171B0(p0, p1, p2); }
+std::string ext_00507E80(const void* p0) { return lift_00507E80::fn_00507E80(p0); }
+void ext_00516E60(void* p0) { lift_00516E60::fn_00516E60(p0); }
+void ext_00516E10(void* p0, void* p1, uint32_t p2) { lift_00516E10::fn_00516E10(p0, p1, p2); }
+void* ext_005173B0(void* p0, void* p1) { return lift_005173B0::fn_005173B0(p0, p1); }
+void ext_00517D00(void* p0, void* p1) { lift_00517D00::fn_00517D00(p0, p1); }
+void ext_00507ED0(void* p0, void* p1) { lift_00507ED0::fn_00507ED0(p0, p1); }
+void ext_00507F10(void* p0, void* p1) { lift_00507F10::fn_00507F10(p0, p1); }
+void ext_0067CF70(void* p0, void* p1, uint32_t p2) { lift_0067CF70::fn_0067CF70(p0, p1, p2); }
+uint8_t ext_0067D320(void* p0, const char* p1, uint32_t p2) { return lift_0067D320::fn_0067D320(p0, p1, p2); }

@@ -20,3 +20,6 @@ void fn_006A1700(void* self) {
     const float v = lift_vcall<float, 1>(child, self);
     lift_vcall<void, 7>(child, self, -v);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1700(void* p0) { ::fn_006A1700(p0); }

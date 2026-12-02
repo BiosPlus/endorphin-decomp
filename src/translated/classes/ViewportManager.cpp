@@ -206,3 +206,7 @@ void __thiscall fn_00541F30(void* self, void* xmlNode) {
     (void)ext_00541580;
 }
 } // namespace lift_00541F30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+std::string ext_005431B0(const void* p0) { return lift_005431B0::fn_005431B0(p0); }
+void ext_00541F30(void* p0, void* p1) { lift_00541F30::fn_00541F30(p0, p1); }

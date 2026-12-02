@@ -86,3 +86,6 @@ extern void __thiscall fn_0065BFC0(uint8_t* self, uint32_t node) {
     ext_0067B930(self + 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(grav_vec)));
 }
 } // namespace lift_0065BFC0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0065BFC0(uint8_t* p0, uint32_t p1) { lift_0065BFC0::fn_0065BFC0(p0, p1); }

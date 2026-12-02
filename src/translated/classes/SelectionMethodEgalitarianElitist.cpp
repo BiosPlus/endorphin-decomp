@@ -88,3 +88,6 @@ extern void __thiscall fn_00518150(void* self, double scale) {
     ext_0050E350(as_ptr(owner), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(as_ptr(vec_at(srcVec, 0)))));
 }
 } // namespace lift_00518150
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00518150(void* p0, double p1) { lift_00518150::fn_00518150(p0, p1); }

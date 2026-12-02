@@ -21,3 +21,6 @@ void fn_006A09C0(void* self, void* ctx) {
     auto apply = reinterpret_cast<void (*)(void*, void*, uint32_t)>(vtbl[0x24 / sizeof(void*)]);
     apply(left, self, negated);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A09C0(void* p0, void* p1) { ::fn_006A09C0(p0, p1); }

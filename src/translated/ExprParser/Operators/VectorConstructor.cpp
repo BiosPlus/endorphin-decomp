@@ -34,3 +34,6 @@ void fn_006A0A50(void* arg1, void* arg2, void* arg3) {
 
     reinterpret_cast<VectorSinkFn>(vtable_slot(sub1, 11))(sub1, arg1, out);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A0A50(void* p0, void* p1, void* p2) { ::fn_006A0A50(p0, p1, p2); }

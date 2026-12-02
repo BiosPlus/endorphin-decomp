@@ -278,3 +278,8 @@ uint32_t __stdcall fn_007D9C00(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a
     return (ext_007D96C0(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(a3)), a4, a5, reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(a6)), a7, a8, a9, static_cast<int32_t>(a10), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), a11), static_cast<uint32_t>(0));
 }
 } // namespace lift_007D9C00
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007F20B0(float*** p0, float*** p1, float** p2, uint32_t p3, uint32_t p4, const float* p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9, uint32_t p10, const float* p11, uint32_t p12, uint32_t p13, const int32_t* p14, const int32_t* p15, const int32_t* p16, int32_t p17, uint32_t p18, uint32_t p19, uint32_t p20) { lift_007F20B0::fn_007F20B0(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20); }
+void ext_007F1D50(uint32_t* p0, uint32_t* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9, uint32_t p10, uint32_t p11, uint32_t p12, uint32_t p13, uint32_t p14, uint32_t p15, uint32_t p16, uint32_t p17, int32_t* p18, uint32_t p19, uint32_t p20, int32_t p21, float p22, float p23, float p24) { lift_007F1D50::fn_007F1D50(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24); }
+uint32_t ext_007D9C00(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9, uint32_t p10) { return lift_007D9C00::fn_007D9C00(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10); }

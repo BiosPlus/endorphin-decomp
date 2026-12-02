@@ -68,3 +68,7 @@ void* fn_0052FC70(void* self, unsigned int flags) {
     return self;
 }
 } // namespace lift_0052FC70
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053BF90(void* p0) { lift_0053BF90::fn_0053BF90(p0); }
+void* ext_0052FC70(void* p0, unsigned int p1) { return lift_0052FC70::fn_0052FC70(p0, p1); }

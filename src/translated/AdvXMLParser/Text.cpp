@@ -55,3 +55,7 @@ void fn_00641DF0(void* self, void* arg) {
     (*reinterpret_cast<StrDtorFn*>(&mem_00924FF4))(temp);
 }
 } // namespace lift_00641DF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_0063E180(void* p0, uint32_t p1) { return lift_0063E180::fn_0063E180(p0, p1); }
+void ext_00641DF0(void* p0, void* p1) { lift_00641DF0::fn_00641DF0(p0, p1); }

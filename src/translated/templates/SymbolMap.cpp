@@ -46,3 +46,7 @@ void* fn_005A2720(void* self, const void* key) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(map))));
 }
 } // namespace lift_005A2720
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005A62B0(void* p0, void* p1) { lift_005A62B0::fn_005A62B0(p0, p1); }
+void* ext_005A2720(void* p0, const void* p1) { return lift_005A2720::fn_005A2720(p0, p1); }

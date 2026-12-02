@@ -28,3 +28,7 @@ extern "C" void* __fastcall fn_00459D20(void* self, int edx_unused, unsigned int
     }
     return self;
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00459A70(void* p0, int p1, unsigned int p2) { return ::fn_00459A70(p0, p1, p2); }
+void* ext_00459D20(void* p0, int p1, unsigned int p2) { return ::fn_00459D20(p0, p1, p2); }

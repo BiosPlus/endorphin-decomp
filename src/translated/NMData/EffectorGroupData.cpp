@@ -403,3 +403,13 @@ void fn_0060D780(void* self, void* a1, void* a2, void* a3) {
     lift_field<void*>(self, 0x40) = obj;
 }
 } // namespace lift_0060D780
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0060D3A0(void* p0, void* p1, void* p2, void* p3) { lift_0060D3A0::fn_0060D3A0(p0, p1, p2, p3); }
+void* ext_0060DB20(void* p0, uint32_t p1) { return lift_0060DB20::fn_0060DB20(p0, p1); }
+std::string ext_0060D4D0(const void* p0) { return lift_0060D4D0::fn_0060D4D0(p0); }
+void ext_0060D5A0(void* p0) { lift_0060D5A0::fn_0060D5A0(p0); }
+void* ext_0060DA60() { return lift_0060DA60::fn_0060DA60(); }
+void ext_0060D5F0(void* p0, void* p1) { lift_0060D5F0::fn_0060D5F0(p0, p1); }
+void ext_0060D280(void* p0, void* p1) { lift_0060D280::fn_0060D280(p0, p1); }
+void ext_0060D780(void* p0, void* p1, void* p2, void* p3) { lift_0060D780::fn_0060D780(p0, p1, p2, p3); }

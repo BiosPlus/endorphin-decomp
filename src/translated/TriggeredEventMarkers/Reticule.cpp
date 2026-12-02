@@ -130,3 +130,6 @@ void* __thiscall fn_0045A570(void* self, void* arg0, void* arg1, const int32_t* 
     return arg0;
 }
 } // namespace lift_0045A570
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0045A570(void* p0, void* p1, void* p2, const int32_t* p3) { return lift_0045A570::fn_0045A570(p0, p1, p2, p3); }

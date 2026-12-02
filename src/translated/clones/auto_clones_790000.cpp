@@ -341,3 +341,15 @@ void fn_0079B960() {
     mem_00B60FBC = 0x0u;
 }
 } // namespace lift_0079B960
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0079B8F0(void* p0) { lift_0079B8F0::fn_0079B8F0(p0); }
+void ext_0079BBD0(void* p0) { lift_0079BBD0::fn_0079BBD0(p0); }
+void ext_0079BC10() { lift_0079BC10::fn_0079BC10(); }
+void ext_0079F1D0(void* p0) { lift_0079F1D0::fn_0079F1D0(p0); }
+bool ext_0079BA10(int p0) { return lift_0079BA10::fn_0079BA10(p0); }
+void ext_0079BB80() { lift_0079BB80::fn_0079BB80(); }
+void* ext_0079B9C0(void* p0) { return lift_0079B9C0::fn_0079B9C0(p0); }
+void ext_0079BCB0() { lift_0079BCB0::fn_0079BCB0(); }
+void ext_0079F290(void* p0) { lift_0079F290::fn_0079F290(p0); }
+void ext_0079B960() { lift_0079B960::fn_0079B960(); }

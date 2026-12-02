@@ -32,3 +32,6 @@ extern uint32_t __stdcall fn_006A1630(uintptr_t arg1, uintptr_t arg2, uintptr_t 
     return 0;
 }
 } // namespace lift_006A1630
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006A1630(uintptr_t p0, uintptr_t p1, uintptr_t p2) { return lift_006A1630::fn_006A1630(p0, p1, p2); }

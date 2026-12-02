@@ -96,3 +96,7 @@ void* __thiscall fn_0052A940(void* self, void* arg) {
     return arg;
 }
 } // namespace lift_0052A940
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+std::string ext_0052ED00(const void* p0) { return lift_0052ED00::fn_0052ED00(p0); }
+void* ext_0052A940(void* p0, void* p1) { return lift_0052A940::fn_0052A940(p0, p1); }

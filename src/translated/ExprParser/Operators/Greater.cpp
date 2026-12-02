@@ -42,3 +42,6 @@ void fn_006A0800(void* self, void* ctx) {
     void* left_again = child_at_4(self);
     reinterpret_cast<StoreBoolFn>(vtable_of(left_again)[9])(left_again, self, result);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A0800(void* p0, void* p1) { ::fn_006A0800(p0, p1); }

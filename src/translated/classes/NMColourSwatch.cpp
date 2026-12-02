@@ -80,3 +80,6 @@ BOOL fn_0044A570(void* self) {
     return 1;
 }
 } // namespace lift_0044A570
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+BOOL ext_0044A570(void* p0) { return lift_0044A570::fn_0044A570(p0); }

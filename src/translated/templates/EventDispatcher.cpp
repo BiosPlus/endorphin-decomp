@@ -233,3 +233,9 @@ void fn_0046AE30(uint8_t* self, uint32_t arg) {
     ext_006A5C5C(head);
 }
 } // namespace lift_0046AE30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0046A400(uint8_t* p0) { lift_0046A400::fn_0046A400(p0); }
+void ext_0043A3F0(uint8_t* p0, uint32_t p1) { lift_0043A3F0::fn_0043A3F0(p0, p1); }
+void ext_0046AD60(uint8_t* p0, uint32_t p1) { lift_0046AD60::fn_0046AD60(p0, p1); }
+void ext_0046AE30(uint8_t* p0, uint32_t p1) { lift_0046AE30::fn_0046AE30(p0, p1); }

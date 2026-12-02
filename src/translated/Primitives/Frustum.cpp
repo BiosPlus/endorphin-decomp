@@ -48,3 +48,7 @@ void fn_0053BC40(void* self) {
     ext_0063E02A(quadric, static_cast<double>(*baseRadius), static_cast<double>(*topRadius), static_cast<double>(*height), static_cast<int32_t>(slices), static_cast<int32_t>(stacks));
 }
 } // namespace lift_0053BC40
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053DB00(void* p0, uint32_t p1, void* p2, uint32_t p3) { ::fn_0053DB00(p0, p1, p2, p3); }
+void ext_0053BC40(void* p0) { lift_0053BC40::fn_0053BC40(p0); }

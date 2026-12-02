@@ -242,3 +242,8 @@ void* __thiscall fn_004C1DE0(void* self, void* xmlNode) {
     return xmlNode;
 }
 } // namespace lift_004C1DE0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004BFBA0(void* p0, void* p1) { lift_004BFBA0::fn_004BFBA0(p0, p1); }
+void ext_004C24C0(void* p0, void* p1) { lift_004C24C0::fn_004C24C0(p0, p1); }
+void* ext_004C1DE0(void* p0, void* p1) { return lift_004C1DE0::fn_004C1DE0(p0, p1); }

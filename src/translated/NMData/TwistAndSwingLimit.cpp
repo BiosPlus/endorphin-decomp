@@ -25,3 +25,6 @@ uint32_t* __thiscall fn_0061F310(void* self, uint32_t* out, uint32_t id) {
     return out;
 }
 } // namespace lift_0061F310
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t* ext_0061F310(void* p0, uint32_t* p1, uint32_t p2) { return lift_0061F310::fn_0061F310(p0, p1, p2); }

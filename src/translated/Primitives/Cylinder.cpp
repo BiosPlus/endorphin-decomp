@@ -98,3 +98,7 @@ void __thiscall fn_0053DAA0(void* self, uint32_t a1, void* a2, uint32_t a3) {
     lift_field<uint8_t>(self, 0x45) = static_cast<uint8_t>(ch);
 }
 } // namespace lift_0053DAA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053BA60(void* p0, uint32_t p1) { lift_0053BA60::fn_0053BA60(p0, p1); }
+void ext_0053DAA0(void* p0, uint32_t p1, void* p2, uint32_t p3) { lift_0053DAA0::fn_0053DAA0(p0, p1, p2, p3); }

@@ -182,3 +182,8 @@ void fn_0060E890(void* self, uint32_t arg) {
     ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x178)), reinterpret_cast<float*>(&local));
 }
 } // namespace lift_0060E890
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0060E540(uint8_t* p0) { lift_0060E540::fn_0060E540(p0); }
+void* ext_0060E590(void* p0, void* p1) { return lift_0060E590::fn_0060E590(p0, p1); }
+void ext_0060E890(void* p0, uint32_t p1) { lift_0060E890::fn_0060E890(p0, p1); }

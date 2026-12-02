@@ -94,3 +94,10 @@ void ObjectWithChild_setValueAndNotifyChild(uint8_t* self, int32_t value)
     }
 }
 } // namespace lift_005AA830
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005AA2A0(void* p0) { ::fn_005AA2A0(p0); }
+void ext_005AA350(void* p0) { ::fn_005AA350(p0); }
+DWORD ext_005AA9E0(void* p0) { return lift_005AA9E0::fn_005AA9E0(p0); }
+void* ext_005AC840(void* p0) { return lift_005AC840::fn_005AC840(p0); }
+void* ext_005AC820(void* p0) { return lift_005AC820::fn_005AC820(p0); }

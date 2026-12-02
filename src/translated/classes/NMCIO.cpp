@@ -104,3 +104,7 @@ void __thiscall fn_0056D860(void* self, void* arg) {
     strDtor(strA);
 }
 } // namespace lift_0056D860
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0056D920(void* p0, int p1, void* p2) { lift_0056D920::fn_0056D920(p0, p1, p2); }
+void ext_0056D860(void* p0, void* p1) { lift_0056D860::fn_0056D860(p0, p1); }

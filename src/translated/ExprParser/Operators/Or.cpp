@@ -33,3 +33,6 @@ uint32_t fn_006A0A00(void* self, void* arg2) {
     // return left->slot9(self, result)  (eax of the callee is returned as-is)
     return reinterpret_cast<Slot9Fn>(leftVtbl[9])(left, self, result);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_006A0A00(void* p0, void* p1) { return ::fn_006A0A00(p0, p1); }

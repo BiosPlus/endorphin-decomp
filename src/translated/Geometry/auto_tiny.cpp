@@ -108,3 +108,14 @@ void fn_005B1850(void* self, DWORD arg0, DWORD arg1) {
 float fn_005B1910(uint32_t index, const float* values) {
     return static_cast<float>(static_cast<double>(values[index]) * mem_00993828);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int* ext_005B1110(void* p0) { return ::fn_005B1110(p0); }
+float ext_005B1900(void* p0, const float* p1) { return ::fn_005B1900(p0, p1); }
+float ext_005B10F0(void* p0) { return ::fn_005B10F0(p0); }
+void* ext_005B1980(void* p0, const void* p1) { return ::fn_005B1980(p0, p1); }
+void* ext_005B35B0(void* p0, int p1, unsigned int p2) { return ::fn_005B35B0(p0, p1, p2); }
+void* ext_005B5760(void* p0, int p1, unsigned int p2) { return ::fn_005B5760(p0, p1, p2); }
+float ext_005B1120(int32_t p0, const float* p1) { return ::fn_005B1120(p0, p1); }
+void ext_005B1850(void* p0, DWORD p1, DWORD p2) { ::fn_005B1850(p0, p1, p2); }
+float ext_005B1910(uint32_t p0, const float* p1) { return ::fn_005B1910(p0, p1); }

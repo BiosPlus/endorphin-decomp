@@ -296,3 +296,28 @@ void fn_0053A5D0(void* self) {
     lift_field<uint32_t>(self, 0x34) = ext_glGenLists(1);
 }
 } // namespace lift_0053A5D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD ext_0053B790(const void* p0) { return ::fn_0053B790(p0); }
+void ext_0053C970(void* p0, const float* p1) { ::fn_0053C970(p0, p1); }
+void* ext_0052F670(void* p0, int p1, unsigned int p2) { return ::fn_0052F670(p0, p1, p2); }
+void* ext_0052F9A0(void* p0, int p1, unsigned int p2) { return ::fn_0052F9A0(p0, p1, p2); }
+void* ext_0052FBF0(void* p0, int p1, unsigned int p2) { return ::fn_0052FBF0(p0, p1, p2); }
+void* ext_00530050(void* p0, int p1, unsigned int p2) { return ::fn_00530050(p0, p1, p2); }
+void* ext_0053C8B0(void* p0, int p1, unsigned int p2) { return ::fn_0053C8B0(p0, p1, p2); }
+void* ext_0053CA40(void* p0, int p1, unsigned int p2) { return ::fn_0053CA40(p0, p1, p2); }
+void* ext_0053CA60(void* p0, int p1, unsigned int p2) { return ::fn_0053CA60(p0, p1, p2); }
+void* ext_0053CA80(void* p0, int p1, unsigned int p2) { return ::fn_0053CA80(p0, p1, p2); }
+void* ext_0053CB40(void* p0, int p1, unsigned int p2) { return ::fn_0053CB40(p0, p1, p2); }
+void* ext_0053D0B0(void* p0, int p1, unsigned int p2) { return ::fn_0053D0B0(p0, p1, p2); }
+void* ext_0053D970(void* p0, int p1, unsigned int p2) { return ::fn_0053D970(p0, p1, p2); }
+uint32_t ext_0052F5F0(void* p0) { return ::fn_0052F5F0(p0); }
+void ext_0052EFA0(void* p0, uint32_t p1, uint32_t p2) { ::fn_0052EFA0(p0, p1, p2); }
+void ext_0052F3A0(void* p0, DWORD p1, DWORD p2, DWORD p3) { ::fn_0052F3A0(p0, p1, p2, p3); }
+void ext_0052FB60(void* p0, float* p1) { ::fn_0052FB60(p0, p1); }
+void ext_0052FA20(const void* p0, float* p1) { ::fn_0052FA20(p0, p1); }
+float* ext_0053C980(void* p0, float* p1) { return ::fn_0053C980(p0, p1); }
+uint8_t ext_0053A8C0(void* p0, uint32_t p1) { return ::fn_0053A8C0(p0, p1); }
+void ext_0052EF80(void* p0, uint32_t p1) { ::fn_0052EF80(p0, p1); }
+void* ext_0053D260(void* p0, int p1, unsigned int p2) { return lift_0053D260::fn_0053D260(p0, p1, p2); }
+void ext_0053A5D0(void* p0) { lift_0053A5D0::fn_0053A5D0(p0); }

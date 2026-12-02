@@ -31,3 +31,6 @@ uintptr_t fn_0046FAB0(void* self) {
     return reinterpret_cast<ThisCallFn>(target)(adjusted_this);
 }
 } // namespace lift_0046FAB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uintptr_t ext_0046FAB0(void* p0) { return lift_0046FAB0::fn_0046FAB0(p0); }

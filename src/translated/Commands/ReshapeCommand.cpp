@@ -65,3 +65,8 @@ void __fastcall fn_00486000(void* self) {
     (static_cast<void>(p90), ext_00484CA0(self, p70, p50, p70));
 }
 } // namespace lift_00486000
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00480250(void* p0, void* p1) { return lift_00480250::fn_00480250(p0, p1); }
+void ext_00486020(void* p0) { lift_00486020::fn_00486020(p0); }
+void ext_00486000(void* p0) { lift_00486000::fn_00486000(p0); }

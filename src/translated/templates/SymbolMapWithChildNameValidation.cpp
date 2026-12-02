@@ -47,3 +47,7 @@ void* fn_005A2750(void* self, void* out, void* key) {
     return out;
 }
 } // namespace lift_005A2750
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005A27B0(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
+void* ext_005A2750(void* p0, void* p1, void* p2) { return lift_005A2750::fn_005A2750(p0, p1, p2); }

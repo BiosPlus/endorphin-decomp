@@ -12,3 +12,6 @@ float fn_00629A70(void* self) {
     ext_006298B0(self);
     return *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x64);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_00629A70(void* p0) { return ::fn_00629A70(p0); }

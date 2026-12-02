@@ -39,3 +39,6 @@ bool fn_0067B330(void* self) {
     return true;
 }
 } // namespace lift_0067B330
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_0067B330(void* p0) { return lift_0067B330::fn_0067B330(p0); }

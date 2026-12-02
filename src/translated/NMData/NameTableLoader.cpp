@@ -14,3 +14,6 @@ void fn_0049CCC0(void* self, void* arg) {
     void* f08 = lift_field<void*>(self, 0x08);
     ext_004EBC80(f04, arg, f08);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0049CCC0(void* p0, void* p1) { ::fn_0049CCC0(p0, p1); }

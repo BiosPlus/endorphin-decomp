@@ -271,3 +271,17 @@ uint32_t fn_0085F740(uint32_t self) {
     return (self & 0xFFFFFF00u) | b;
 }
 } // namespace lift_0085F740
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0085DA80() { ::fn_0085DA80(); }
+void ext_0085DE10() {  ::fn_0085DE10(); }
+void ext_0085E210() { ::fn_0085E210(); }
+void ext_0085F730() { ::fn_0085F730(); }
+void ext_00857490(uint32_t p0) { lift_00857490::fn_00857490(p0); }
+void ext_008574B0(uint32_t p0) { lift_008574B0::fn_008574B0(p0); }
+int32_t ext_008573D0(int32_t p0) { return lift_008573D0::fn_008573D0(p0); }
+int ext_0085DA60(void* p0) { return lift_0085DA60::fn_0085DA60(p0); }
+void ext_00852427(void* p0) { lift_00852427::fn_00852427(p0); }
+uint32_t ext_008596E0(uint32_t p0) { return lift_008596E0::fn_008596E0(p0); }
+uint32_t ext_00859730(void* p0) { return lift_00859730::fn_00859730(p0); }
+uint32_t ext_0085F740(uint32_t p0) { return lift_0085F740::fn_0085F740(p0); }

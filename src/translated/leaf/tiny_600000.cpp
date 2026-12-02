@@ -156,3 +156,15 @@ void sub_0060BCD0(void* ecx) {
     *reinterpret_cast<float*>(self + 0x08) = mem_009518E0;
 }
 } // namespace lift_0060BCD0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00603680(void* p0) { ::fn_00603680(p0); }
+void* ext_00603670(void* p0) { return ::fn_00603670(p0); }
+void* ext_006036A0(void* p0) { return ::fn_006036A0(p0); }
+void ext_00603690(void* p0) { ::fn_00603690(p0); }
+void* ext_006036B0(void* p0) { return ::fn_006036B0(p0); }
+void* ext_006036C0(void* p0) { return ::fn_006036C0(p0); }
+void ext_00602EF0(void* p0) { ::fn_00602EF0(p0); }
+void ext_0060BCC0(void* p0) { ::fn_0060BCC0(p0); }
+void* ext_00602F00(void* p0) { return lift_00602F00::fn_00602F00(p0); }
+void* ext_00602F20(void* p0) { return lift_00602F20::fn_00602F20(p0); }

@@ -133,3 +133,6 @@ void __thiscall fn_0053E2E0(void* self) {
     mem_00925438(0x0BA1); // glDisable(GL_NORMALIZE)
 }
 } // namespace lift_0053E2E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053E2E0(void* p0) { lift_0053E2E0::fn_0053E2E0(p0); }

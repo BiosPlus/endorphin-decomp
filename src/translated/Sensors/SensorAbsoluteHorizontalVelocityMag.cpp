@@ -23,3 +23,6 @@ float fn_00627300(void* self) {
     return r;
 }
 } // namespace lift_00627300
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+float ext_00627300(void* p0) { return lift_00627300::fn_00627300(p0); }

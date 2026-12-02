@@ -72,3 +72,7 @@ void fn_0053D9E0(void* self, int arg) {
     vcall1(lift_field<void*>(self, lifted_layout::Primitives_Sensor2_Fields::kOffset_owned_obj), 0x58 / 4, arg);
 }
 } // namespace lift_0053D9E0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053CA10(void* p0) { ::fn_0053CA10(p0); }
+void ext_0053D9E0(void* p0, int p1) { lift_0053D9E0::fn_0053D9E0(p0, p1); }

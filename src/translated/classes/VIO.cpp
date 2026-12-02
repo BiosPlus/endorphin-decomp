@@ -321,3 +321,8 @@ void __thiscall fn_0057A040(void* self, const std::string& filename) {
     ofs.close();
 }
 } // namespace lift_0057A040
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00574D00(void* p0, void* p1) { return lift_00574D00::fn_00574D00(p0, p1); }
+void ext_0057B680(void* p0, const std::string* p1) { lift_0057B680::fn_0057B680(p0, p1); }
+void ext_0057A040(void* p0, const std::string& p1) { lift_0057A040::fn_0057A040(p0, p1); }

@@ -80,3 +80,9 @@ void fn_0080AC30() {
     mem_00B73C84 = 0;
 }
 } // namespace lift_0080AC30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0080EFC0() { return ::fn_0080EFC0(); }
+int32_t ext_00803980(int32_t** p0, const int32_t* p1) { return lift_00803980::fn_00803980(p0, p1); }
+DWORD ext_0080A690(DWORD p0) { return lift_0080A690::fn_0080A690(p0); }
+void ext_0080AC30() { lift_0080AC30::fn_0080AC30(); }

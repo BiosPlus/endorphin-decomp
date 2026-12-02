@@ -66,3 +66,6 @@ void __thiscall fn_00539510(void* this_ptr, uint32_t /*unused*/) {
     reinterpret_cast<glPopMatrix_t>(static_cast<uintptr_t>(mem_00925404))();
 }
 } // namespace lift_00539510
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00539510(void* p0, uint32_t p1) { lift_00539510::fn_00539510(p0, p1); }

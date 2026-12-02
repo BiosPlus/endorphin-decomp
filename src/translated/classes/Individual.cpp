@@ -89,3 +89,7 @@ void __thiscall fn_00517C80(void* self, void* arg0) {
     }
 }
 } // namespace lift_00517C80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00517140(void* p0, void* p1) { return lift_00517140::fn_00517140(p0, p1); }
+void ext_00517C80(void* p0, void* p1) { lift_00517C80::fn_00517C80(p0, p1); }

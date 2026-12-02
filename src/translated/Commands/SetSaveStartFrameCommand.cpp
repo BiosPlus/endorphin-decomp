@@ -57,3 +57,8 @@ void* __thiscall fn_0048E630(void* self, void* out) {
     return out;
 }
 } // namespace lift_0048E630
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0048E0B0(void* p0) { lift_0048E0B0::fn_0048E0B0(p0); }
+void ext_0048E0C0(void* p0) { lift_0048E0C0::fn_0048E0C0(p0); }
+void* ext_0048E630(void* p0, void* p1) { return lift_0048E630::fn_0048E630(p0, p1); }

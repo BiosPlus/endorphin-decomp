@@ -665,3 +665,22 @@ void __stdcall fn_0050B7F0(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_0050B7F0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00681B00(void* p0, uint32_t p1, uint32_t p2) { return lift_00681B00::fn_00681B00(p0, p1, p2); }
+void ext_0049EDF0(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_0049EDF0::fn_0049EDF0(p0, p1, p2, p3); }
+uint32_t ext_0049F4E0(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_0049F4E0::fn_0049F4E0(p0, p1, p2, p3, p4, p5); }
+void ext_004B52F0(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_004B52F0::fn_004B52F0(p0, p1, p2, p3); }
+uint32_t ext_004B5670(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_004B5670::fn_004B5670(p0, p1, p2, p3, p4, p5); }
+void ext_0050B780(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_0050B780::fn_0050B780(p0, p1, p2, p3); }
+void ext_0050B8C0(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_0050B8C0::fn_0050B8C0(p0, p1, p2, p3); }
+uint32_t ext_0050CA80(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_0050CA80::fn_0050CA80(p0, p1, p2, p3, p4, p5); }
+uint32_t ext_0050CAE0(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_0050CAE0::fn_0050CAE0(p0, p1, p2, p3, p4, p5); }
+void ext_00517820(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_00517820::fn_00517820(p0, p1, p2, p3); }
+uint32_t ext_00517A70(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_00517A70::fn_00517A70(p0, p1, p2, p3, p4, p5); }
+void ext_00527DD0(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_00527DD0::fn_00527DD0(p0, p1, p2, p3); }
+uint32_t ext_005280A0(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_005280A0::fn_005280A0(p0, p1, p2, p3, p4, p5); }
+void ext_0060AF60(void* p0, uint32_t p1, uint32_t p2, void* p3) { lift_0060AF60::fn_0060AF60(p0, p1, p2, p3); }
+uint32_t ext_0060B1E0(uint32_t p0, void* p1, uint32_t p2, void* p3, uint32_t p4, void* p5) { return lift_0060B1E0::fn_0060B1E0(p0, p1, p2, p3, p4, p5); }
+void ext_004B4D90(void* p0, void* p1) { lift_004B4D90::fn_004B4D90(p0, p1); }
+void ext_0050B7F0(void* p0, void* p1) { lift_0050B7F0::fn_0050B7F0(p0, p1); }

@@ -41,3 +41,6 @@ void fn_0053DD90(void* self, void* a, void* b, uint32_t c) {
     (static_cast<void>(0u), ext_00538550(static_cast<uint8_t*>(self) + 0x3c, v, static_cast<uint8_t>(as_u32(a)), static_cast<uint8_t>(0u)));
 }
 } // namespace lift_0053DD90
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053DD90(void* p0, void* p1, void* p2, uint32_t p3) { lift_0053DD90::fn_0053DD90(p0, p1, p2, p3); }

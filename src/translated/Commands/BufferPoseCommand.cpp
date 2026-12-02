@@ -79,3 +79,8 @@ extern void __fastcall fn_0048DF50(void* self, void* /*edx*/) {
     reinterpret_cast<void(__thiscall*)(void*)>(vt[2])(f10);
 }
 } // namespace lift_0048DF50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0048DF90(void* p0, void* p1) { return lift_0048DF90::fn_0048DF90(p0, p1); }
+void ext_0048DF10(void* p0, void* p1) { lift_0048DF10::fn_0048DF10(p0, p1); }
+void ext_0048DF50(void* p0, void* p1) { lift_0048DF50::fn_0048DF50(p0, p1); }

@@ -60,3 +60,6 @@ void __thiscall fn_005388A0(void* this_, uint32_t /*unused*/) {
     glEnd();
 }
 } // namespace lift_005388A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_005388A0(void* p0, uint32_t p1) { lift_005388A0::fn_005388A0(p0, p1); }

@@ -25,3 +25,6 @@ uint32_t __thiscall fn_00569FD0(void* self) {
     return 1;
 }
 } // namespace lift_00569FD0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+uint32_t ext_00569FD0(void* p0) { return lift_00569FD0::fn_00569FD0(p0); }

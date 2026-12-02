@@ -145,3 +145,7 @@ bool fn_00443750(void* self, uint32_t flags, int32_t a, int32_t b) {
     return true;
 }
 } // namespace lift_00443750
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_00443520(void* p0, void* p1) { return lift_00443520::fn_00443520(p0, p1); }
+bool ext_00443750(void* p0, uint32_t p1, int32_t p2, int32_t p3) { return lift_00443750::fn_00443750(p0, p1, p2, p3); }

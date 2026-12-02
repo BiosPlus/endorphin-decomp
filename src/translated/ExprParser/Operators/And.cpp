@@ -31,3 +31,6 @@ void __stdcall fn_006A1440(void* a1, void* a2) {
     void* selfVtbl = lift_field<void*>(self, 0x00);
     reinterpret_cast<ApplyFn>(lift_field<void*>(selfVtbl, 0x24))(self, a1, result);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1440(void* p0, void* p1) { ::fn_006A1440(p0, p1); }

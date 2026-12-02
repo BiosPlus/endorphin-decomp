@@ -169,3 +169,8 @@ void __thiscall fn_004EE080(void* self, void* arg1) {
     ext_004AC4B0(sortFirst, sortLast, static_cast<int32_t>(sortLast - sortFirst), local20);
 }
 } // namespace lift_004EE080
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004EC700(void* p0, uint32_t* p1, uint32_t* p2, uint32_t* p3, uint32_t* p4) { lift_004EC700::fn_004EC700(p0, p1, p2, p3, p4); }
+void ext_004EE600(void* p0, void* p1) { lift_004EE600::fn_004EE600(p0, p1); }
+void ext_004EE080(void* p0, void* p1) { lift_004EE080::fn_004EE080(p0, p1); }

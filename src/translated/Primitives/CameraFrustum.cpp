@@ -83,3 +83,7 @@ void fn_0053C250(void* self, int mode) {
     mem_00925404();
 }
 } // namespace lift_0053C250
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053E170(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { ::fn_0053E170(p0, p1, p2, p3); }
+void ext_0053C250(void* p0, int p1) { lift_0053C250::fn_0053C250(p0, p1); }

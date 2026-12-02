@@ -70,3 +70,7 @@ void __stdcall fn_005AAB10(void* self) {
     str_dtor(tmp);
 }
 } // namespace lift_005AAB10
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005ABFB0(void* p0) { return lift_005ABFB0::fn_005ABFB0(p0); }
+void ext_005AAB10(void* p0) { lift_005AAB10::fn_005AAB10(p0); }

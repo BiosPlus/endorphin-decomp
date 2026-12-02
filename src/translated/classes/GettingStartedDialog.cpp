@@ -59,3 +59,7 @@ uint32_t fn_0041B2A0(void* self) {
     return dispatch(self);
 }
 } // namespace lift_0041B2A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0041B3C0(void* p0) { lift_0041B3C0::fn_0041B3C0(p0); }
+uint32_t ext_0041B2A0(void* p0) { return lift_0041B2A0::fn_0041B2A0(p0); }

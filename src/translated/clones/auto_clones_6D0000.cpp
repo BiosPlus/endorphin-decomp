@@ -67,3 +67,8 @@ uint8_t __thiscall fn_006DCBB0(void* self, uint32_t a, uint32_t b, uint32_t c) {
     return result;
 }
 } // namespace lift_006DCBB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006D2C80() { lift_006D2C80::fn_006D2C80(); }
+void ext_006D7DB0(void* p0) { lift_006D7DB0::fn_006D7DB0(p0); }
+uint8_t ext_006DCBB0(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { return lift_006DCBB0::fn_006DCBB0(p0, p1, p2, p3); }

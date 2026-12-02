@@ -45,3 +45,7 @@ void fn_00461630(void* self, void* arg) {
     ext_006A5F44(arg, 1, &lift_field<uint8_t>(self, 0x11c));
 }
 } // namespace lift_00461630
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00419770(void* p0) { return lift_00419770::fn_00419770(p0); }
+void ext_00461630(void* p0, void* p1) { lift_00461630::fn_00461630(p0, p1); }

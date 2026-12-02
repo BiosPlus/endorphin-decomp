@@ -113,3 +113,6 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
     reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_009242F4))(str);
 }
 } // namespace lift_006B9670
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006B9670(void* p0, void* p1) { lift_006B9670::fn_006B9670(p0, p1); }

@@ -95,3 +95,6 @@ int32_t __thiscall fn_00462560(void* self) {
     return 1;
 }
 } // namespace lift_00462560
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int32_t ext_00462560(void* p0) { return lift_00462560::fn_00462560(p0); }

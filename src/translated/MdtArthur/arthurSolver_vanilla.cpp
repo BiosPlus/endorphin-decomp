@@ -333,3 +333,7 @@ void __stdcall fn_007F2AC0(
     }
 }
 } // namespace lift_007F2AC0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007F3870(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, const float* p7, int32_t p8, uint32_t p9, const float* p10, uint32_t p11, uint32_t p12, float p13, float p14, float p15, float p16, int32_t p17) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; (void)p6; (void)p7; (void)p8; (void)p9; (void)p10; (void)p11; (void)p12; (void)p13; (void)p14; (void)p15; (void)p16; (void)p17; }
+void ext_007F2AC0(float* p0, int p1, uint32_t p2, float* p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9, uint32_t p10, uint32_t p11, uint32_t p12, int* p13, uint32_t p14, uint32_t p15, uint32_t p16, uint32_t p17, uint32_t p18, uint32_t p19, uint32_t p20, uint32_t p21, int* p22, uint32_t p23, uint32_t p24, uint32_t p25, uint32_t p26, uint32_t p27, uint32_t p28, uint32_t p29, uint32_t p30, int p31, uint32_t p32, uint32_t p33, float* p34, uint32_t p35, uint32_t p36, float* p37, uint32_t p38, uint32_t p39, float* p40, uint32_t p41, uint32_t p42, float* p43, uint32_t p44, uint32_t p45, float* p46, uint32_t p47, uint32_t p48, float p49, float p50) { lift_007F2AC0::fn_007F2AC0(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30, p31, p32, p33, p34, p35, p36, p37, p38, p39, p40, p41, p42, p43, p44, p45, p46, p47, p48, p49, p50); }

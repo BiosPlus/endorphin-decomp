@@ -26,3 +26,6 @@ void* __thiscall fn_00401DB0(void* self, uint8_t flags) {
     return self;
 }
 } // namespace lift_00401DB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00401DB0(void* p0, uint8_t p1) { return lift_00401DB0::fn_00401DB0(p0, p1); }

@@ -25,3 +25,7 @@ void* fn_005CCB60(void* self) {
     void* owner = static_cast<unsigned char*>(self) - 0xC;
     return ext_005CCA70(mem, owner);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005C3010(void* p0, void* p1, void* p2) { return ::fn_005C3010(p0, p1, p2); }
+void* ext_005CCB60(void* p0) { return ::fn_005CCB60(p0); }

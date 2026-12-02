@@ -103,3 +103,9 @@ void fn_0053BDD0(void* self, DWORD arg) {
     glPopAttrib();
 }
 } // namespace lift_0053BDD0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0052F6F0(void* p0, const float* p1) { ::fn_0052F6F0(p0, p1); }
+void ext_0052FF70(void* p0, unsigned int p1) { lift_0052FF70::fn_0052FF70(p0, p1); }
+void ext_0053D320(void* p0, void* p1, uint8_t* p2, uint32_t p3) { lift_0053D320::fn_0053D320(p0, p1, p2, p3); }
+void ext_0053BDD0(void* p0, DWORD p1) { lift_0053BDD0::fn_0053BDD0(p0, p1); }

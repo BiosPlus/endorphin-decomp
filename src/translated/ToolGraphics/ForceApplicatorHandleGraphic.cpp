@@ -101,3 +101,6 @@ void __thiscall fn_0054A160(void* self, uint32_t /*arg1*/, uint32_t /*arg2*/) {
     (*reinterpret_cast<glPopName_t*>(mem_00925524))();
 }
 } // namespace lift_0054A160
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0054A160(void* p0, uint32_t p1, uint32_t p2) { lift_0054A160::fn_0054A160(p0, p1, p2); }

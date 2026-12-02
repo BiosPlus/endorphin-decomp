@@ -285,3 +285,21 @@ uint32_t fn_00486AF0(void* self) {
     return target(subobject);
 }
 } // namespace lift_00486AF0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_004805E0(void* p0) { ::fn_004805E0(p0); }
+void ext_004806C0(void* p0) { ::fn_004806C0(p0); }
+void ext_00486C10(void* p0, int p1, float p2) { ::fn_00486C10(p0, p1, p2); }
+void ext_00488260(void* p0) { ::fn_00488260(p0); }
+int ext_0048FB60(void* p0) { return ::fn_0048FB60(p0); }
+void ext_0048ABF0(void* p0) { lift_0048ABF0::fn_0048ABF0(p0); }
+void ext_004800A0(void* p0, uint8_t p1) { lift_004800A0::fn_004800A0(p0, p1); }
+void* ext_00481BB0(void* p0, uint32_t p1) { return lift_00481BB0::fn_00481BB0(p0, p1); }
+int ext_00486980(void* p0, int p1) { (void)p0; (void)p1; return static_cast<int>(0); }
+void* ext_00486D60(void* p0) { return lift_00486D60::fn_00486D60(p0); }
+void* ext_00489880(void* p0) { return lift_00489880::fn_00489880(p0); }
+void* ext_00486D40(void* p0) { return lift_00486D40::fn_00486D40(p0); }
+void ext_00486AD0(void* p0, uint32_t p1, uint8_t p2) { lift_00486AD0::fn_00486AD0(p0, p1, p2); }
+void* ext_00486C90(void* p0) { return lift_00486C90::fn_00486C90(p0); }
+uint8_t ext_0048FB00(void* p0) { return lift_0048FB00::fn_0048FB00(p0); }
+uint32_t ext_00486AF0(void* p0) { return lift_00486AF0::fn_00486AF0(p0); }

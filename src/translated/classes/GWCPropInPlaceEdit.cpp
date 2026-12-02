@@ -51,3 +51,6 @@ extern int __thiscall fn_006B0D30(void* self, void* pMsg) {
     return static_cast<int>(ext_006A5DA0(self, pMsg));
 }
 } // namespace lift_006B0D30
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int ext_006B0D30(void* p0, void* p1) { return lift_006B0D30::fn_006B0D30(p0, p1); }

@@ -171,3 +171,6 @@ void __thiscall fn_0067A390(void* self, void* arg1) {
     ext_0048AE00(f4, l4, count);
 }
 } // namespace lift_0067A390
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0067A390(void* p0, void* p1) { lift_0067A390::fn_0067A390(p0, p1); }

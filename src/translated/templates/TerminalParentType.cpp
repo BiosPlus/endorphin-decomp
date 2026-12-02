@@ -73,3 +73,10 @@ void* __stdcall fn_004FDF50(void* arg1, void** arg2, void* arg3) {
     return arg1;
 }
 } // namespace lift_004FDF50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD* ext_004B6530(DWORD* p0, DWORD p1, DWORD p2) { return lift_004B6530::fn_004B6530(p0, p1, p2); }
+void* ext_00511930(void* p0, void** p1, DWORD p2) { return lift_00511930::fn_00511930(p0, p1, p2); }
+DWORD* ext_004BBBF0(DWORD* p0, DWORD p1, DWORD p2) { return lift_004BBBF0::fn_004BBBF0(p0, p1, p2); }
+DWORD* ext_004C5560(DWORD* p0, DWORD p1, DWORD p2) { return lift_004C5560::fn_004C5560(p0, p1, p2); }
+void* ext_004FDF50(void* p0, void** p1, void* p2) { return lift_004FDF50::fn_004FDF50(p0, p1, p2); }

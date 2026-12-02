@@ -92,3 +92,8 @@ void __thiscall fn_005CE7A0(void* self) {
     ext_005866C0(p, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g) + 0x258u)), t);
 }
 } // namespace lift_005CE7A0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_005CE760(void* p0, void* p1, int32_t p2) { return lift_005CE760::fn_005CE760(p0, p1, p2); }
+uint32_t* ext_005CF8D0(void* p0, uint32_t* p1, uint32_t p2) { return lift_005CF8D0::fn_005CF8D0(p0, p1, p2); }
+void ext_005CE7A0(void* p0) { lift_005CE7A0::fn_005CE7A0(p0); }

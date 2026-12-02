@@ -481,3 +481,15 @@ void* fn_00668D80(void* self, const void* key) {
     return static_cast<char*>(node) + 0x28;
 }
 } // namespace lift_00668D80
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0042E7B0(void* p0, const void* p1) { return lift_0042E7B0::fn_0042E7B0(p0, p1); }
+void* ext_0048BC10(void* p0, const void* p1) { return lift_0048BC10::fn_0048BC10(p0, p1); }
+void* ext_004A74B0(void* p0, const void* p1) { return lift_004A74B0::fn_004A74B0(p0, p1); }
+void* ext_004EC3F0(void* p0, const void* p1) { return lift_004EC3F0::fn_004EC3F0(p0, p1); }
+void* ext_0052EC10(void* p0, const void* p1) { return lift_0052EC10::fn_0052EC10(p0, p1); }
+void* ext_0059B070(void* p0, const void* p1) { return lift_0059B070::fn_0059B070(p0, p1); }
+void* ext_0059B1E0(void* p0, const void* p1) { return lift_0059B1E0::fn_0059B1E0(p0, p1); }
+void* ext_0059B350(void* p0, const void* p1) { return lift_0059B350::fn_0059B350(p0, p1); }
+void* ext_00667F10(void* p0, const void* p1) { return lift_00667F10::fn_00667F10(p0, p1); }
+void* ext_00668D80(void* p0, const void* p1) { return lift_00668D80::fn_00668D80(p0, p1); }

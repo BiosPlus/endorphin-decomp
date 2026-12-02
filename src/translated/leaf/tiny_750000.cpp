@@ -70,3 +70,10 @@ void __thiscall sub_00756ED0(void* this_ptr, uint32_t a1, uint32_t a2) {
     lift_field<uint32_t>(this_ptr, 0x04) = a2;
 }
 } // namespace lift_00756ED0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00754F80(void* p0, int p1, unsigned int p2) { return ::fn_00754F80(p0, p1, p2); }
+void ext_00755000(void* p0) { ::fn_00755000(p0); }
+void ext_00755010(void* p0) { ::fn_00755010(p0); }
+void* ext_00755590(void* p0, int p1, unsigned int p2) { return ::fn_00755590(p0, p1, p2); }
+uint32_t ext_007558B0(void* p0) { return lift_007558B0::fn_007558B0(p0); }

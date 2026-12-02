@@ -26,3 +26,6 @@ DWORD fn_006A08E0(void* self, void* ctx) {
 
     return reinterpret_cast<BoolApplyFn>(lift_vslot(lhs, 9))(lhs, self, static_cast<DWORD>(isLess));
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD ext_006A08E0(void* p0, void* p1) { return ::fn_006A08E0(p0, p1); }

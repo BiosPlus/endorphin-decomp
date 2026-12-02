@@ -78,3 +78,6 @@ void __stdcall fn_006A1EA0(void* range, void* arg) {
     }
 }
 } // namespace lift_006A1EA0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_006A1EA0(void* p0, void* p1) { lift_006A1EA0::fn_006A1EA0(p0, p1); }

@@ -315,3 +315,6 @@ void __stdcall fn_007F15D0(
     }
 }
 } // namespace lift_007F15D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_007F15D0(uint32_t* p0, uint32_t* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9, uint32_t p10, uint32_t p11, uint32_t p12, uint32_t p13, uint32_t p14, uint32_t p15, uint32_t p16, uint32_t p17, uint32_t p18, uint32_t p19, uint32_t p20, int32_t p21, uint32_t p22, float p23, float p24) { lift_007F15D0::fn_007F15D0(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24); }

@@ -103,3 +103,6 @@ void __thiscall fn_00539940(void* self) {
     glDisableClientState(0x8074);
 }
 } // namespace lift_00539940
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_00539940(void* p0) { lift_00539940::fn_00539940(p0); }

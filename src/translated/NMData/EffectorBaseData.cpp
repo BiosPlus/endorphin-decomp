@@ -148,3 +148,10 @@ std::string fn_0060BC20(void* self) {
     return result + std::string(mem_0093BF0C);
 }
 } // namespace lift_0060BC20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_0060C040(void* p0, void* p1, uint32_t p2) { return lift_0060C040::fn_0060C040(p0, p1, p2); }
+void ext_0060BB50(void* p0) { lift_0060BB50::fn_0060BB50(p0); }
+void ext_0060BA80(uint8_t* p0, uint8_t* p1) { lift_0060BA80::fn_0060BA80(p0, p1); }
+void ext_0060C530(void* p0, void* p1, uint32_t p2, uint32_t p3) { lift_0060C530::fn_0060C530(p0, p1, p2, p3); }
+std::string ext_0060BC20(void* p0) { return lift_0060BC20::fn_0060BC20(p0); }

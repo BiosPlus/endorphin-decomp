@@ -72,3 +72,6 @@ void fn_0044A470(void* self, void* lpDrawItemStruct) {
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_009242F4))(strText);
 }
 } // namespace lift_0044A470
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0044A470(void* p0, void* p1) { lift_0044A470::fn_0044A470(p0, p1); }

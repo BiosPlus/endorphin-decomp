@@ -104,3 +104,6 @@ DWORD fn_006B1C50(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) 
     return (static_cast<void>(a1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(a4), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_006B1C50
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+DWORD ext_006B1C50(void* p0, DWORD p1, DWORD p2, DWORD p3, DWORD p4, DWORD p5) { return lift_006B1C50::fn_006B1C50(p0, p1, p2, p3, p4, p5); }

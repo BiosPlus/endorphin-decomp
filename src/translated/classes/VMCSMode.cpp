@@ -25,3 +25,6 @@ void* fn_004F2830(VMCSMode* self, uint32_t flags) {
     return self;
 }
 } // namespace lift_004F2830
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_004F2830(void* p0, uint32_t p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }

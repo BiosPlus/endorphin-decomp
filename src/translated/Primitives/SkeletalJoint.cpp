@@ -103,3 +103,7 @@ void fn_0053D0D0(void* self, uint32_t arg1) {
     reinterpret_cast<PFN_v>(mem_0092552C)();            // glPopAttrib()
 }
 } // namespace lift_0053D0D0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0053DE20(void* p0, void* p1, void* p2, void* p3) { lift_0053DE20::fn_0053DE20(p0, p1, p2, p3); }
+void ext_0053D0D0(void* p0, uint32_t p1) { lift_0053D0D0::fn_0053D0D0(p0, p1); }

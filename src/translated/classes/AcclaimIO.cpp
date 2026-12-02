@@ -317,3 +317,14 @@ void fn_00584510(void* self, uint32_t arg) {
     // (decoded rel32 targets: 0x558A10, 0x559180, 0x5576F0). Only take its address so nothing executes.
 }
 } // namespace lift_00584510
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+bool ext_00584660(void* p0) { return ::fn_00584660(p0); }
+bool ext_0055BE30(void* p0) { return ::fn_0055BE30(p0); }
+void ext_0055BE60(void* p0, void* p1) { ::fn_0055BE60(p0, p1); }
+void ext_005846B0(void* p0) { ::fn_005846B0(p0); }
+uint32_t ext_005846F0(void* p0) { return ::fn_005846F0(p0); }
+uint32_t ext_00584730(void* p0, uint32_t p1) { return ::fn_00584730(p0, p1); }
+int ext_00584610(void* p0, DWORD p1) { return lift_00584610::fn_00584610(p0, p1); }
+void ext_005847C0(void* p0, uint32_t p1) { lift_005847C0::fn_005847C0(p0, p1); }
+void ext_00584510(void* p0, uint32_t p1) { lift_00584510::fn_00584510(p0, p1); }

@@ -102,3 +102,6 @@ void fn_0062F100(void* self) {
         - p0 * (q1 * w2 - q2 * w1)
         - q0 * (w1 * p2 - w2 * p1);
 }
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void ext_0062F100(void* p0) { ::fn_0062F100(p0); }

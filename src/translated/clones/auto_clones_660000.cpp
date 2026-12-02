@@ -53,3 +53,6 @@ void* fn_00667BB0(void* self, void* node, void* src) {
     return result;
 }
 } // namespace lift_00667BB0
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+void* ext_00667BB0(void* p0, void* p1, void* p2) { return lift_00667BB0::fn_00667BB0(p0, p1, p2); }

@@ -32,3 +32,6 @@ extern int32_t __thiscall fn_006B4F20(void* self, void* pMsg) {
     return ext_006A5DA0(self, pMsg);
 }
 } // namespace lift_006B4F20
+
+// === Linkable C++20 entrypoints (Milestone 2) ===
+int32_t ext_006B4F20(void* p0, void* p1) { return lift_006B4F20::fn_006B4F20(p0, p1); }
