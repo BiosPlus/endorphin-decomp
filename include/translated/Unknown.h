@@ -1892,6 +1892,7 @@ struct Unknown_Fields {
     // +0x24  uint32_t                 itemsBegin  (evidence: 0x004EF7E0) // CONFLICT: multiple definitions at +0x24
     // +0x24  void**                   items_begin  (evidence: 0x004F2040) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    keyLookup  (evidence: 0x00428130) // CONFLICT: multiple definitions at +0x24
+    // +0x24  KeyMappingManager        keyMapping  (evidence: 0x0042C840) // CONFLICT: multiple definitions at +0x24
     // +0x24  void*                    lookup  (evidence: 0x0042E250) // CONFLICT: multiple definitions at +0x24
     // +0x24  float                    m21  (evidence: 0x00480010) // CONFLICT: multiple definitions at +0x24
     // +0x24  std::string              name  (evidence: 0x0063E460) // CONFLICT: multiple definitions at +0x24

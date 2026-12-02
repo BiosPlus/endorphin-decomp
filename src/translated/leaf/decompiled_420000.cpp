@@ -8741,3 +8741,249 @@ void __cdecl fn_00426130(void) {
     (void)ext_006A5E60;
 }
 } // namespace lift_00426130
+
+// [0x0042C840]
+namespace lift_0042C840 {
+// Known callee 0x00429150: Unknown::Ctor_00429150 (Constructor-style init: stores the first argument at +0x00, zeroes +0x08/+0x0C/+0x10, and default-constructs a std::string at +0x14 via the MSVCP80 import; returns this.)
+extern void* ext_00429150(void* self, uint32_t arg);
+// Known callee 0x0042C600: KeyMappingManager::insertUniqueBinding (Inserts a binding keyed by name into the map at +0x04; throws if the name already exists, otherwise returns the result iterator's +0x04 pointer + 0x28.)
+extern void* ext_0042C600(void* self, const void* name, const void* value);
+// Known callee 0x00428A60: Vector_Tidy_0x24 (Destroys elements (each 0x24 bytes with a std::string at +0x8), frees buffer, and resets vector pointers.)
+extern void ext_00428A60(void* self);
+// Known callee 0x00429250: Vector36::insertKeyedOrThrow_00429250 (Builds a 36-byte keyed record from (key dword, two flag bytes, std::string) and inserts it sorted; if not inserted and flag is set, builds an exception message and throws.)
+extern bool ext_00429250(void* self, const void* arg1, const void* arg2, uint8_t flag);
+// Known callee 0x00420600: StaticInitOnce_00420600 (One-time guarded initializer: on first call sets bit 0 of mem_00ACCBE0, calls ext_00662610(&mem_00ACCBC4, &mem_00A2F228) and ext_006A6C87(&mem_00914C40); always returns &mem_00ACCBC4. The SEH frame is modeled as a local record (handler = ext_00877D2E); it is not linked into fs:[0] since that is runtime exception plumbing and not portable C++.)
+extern uint32_t ext_00420600(const void* p);
+// Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (Builds msg = arg1 + lit2 + arg2 + lit1 from two .rdata literals, constructs the exception-style object at self from msg via fn_00403560, sets the vtable to 0x0092E2E0, copy-constructs the std::string at +0x28 from arg2. Returns self.)
+extern void* ext_0041FF30(void* self, const void* arg1, const void* arg2);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2(void* exc, const void* throwInfo);
+
+// MSVCP80 std::basic_string<char> IAT slots (ctor from const char*, copy ctor, copy assign, dtor).
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FF4;
+
+// Keyed-insert dword keys (consecutive dwords, passed by address).
+extern uint32_t mem_00ACD9D8;
+extern uint32_t mem_00ACD9DC;
+extern uint32_t mem_00ACD9E0;
+extern uint32_t mem_00ACD9E4;
+extern uint32_t mem_00ACD9E8;
+extern uint32_t mem_00ACD9EC;
+extern uint32_t mem_00ACD9F0;
+extern uint32_t mem_00ACD9F4;
+extern uint32_t mem_00ACD9F8;
+extern uint32_t mem_00ACD9FC;
+extern uint32_t mem_00ACDA00;
+extern uint32_t mem_00ACDA04;
+extern uint32_t mem_00ACDA08;
+extern uint32_t mem_00ACDA0C;
+extern uint32_t mem_00ACDA10;
+extern uint32_t mem_00ACDA14;
+extern uint32_t mem_00ACDA18;
+extern uint32_t mem_00ACDA1C;
+extern uint32_t mem_00ACDA20;
+extern uint32_t mem_00ACDA24;
+extern uint32_t mem_00ACDA28;
+extern uint32_t mem_00ACDA2C;
+extern uint32_t mem_00ACDA30;
+extern uint32_t mem_00ACDA34;
+extern uint32_t mem_00ACDA38;
+extern uint32_t mem_00ACDA3C;
+extern uint32_t mem_00ACDA40;
+extern uint32_t mem_00ACDA44;
+extern uint32_t mem_00ACDA48;
+extern uint32_t mem_00ACDA4C;
+extern uint32_t mem_00ACDA50;
+extern uint32_t mem_00ACDA54;
+extern uint32_t mem_00ACDA58;
+extern uint32_t mem_00ACDA5C;
+extern uint32_t mem_00ACDA60;
+extern uint32_t mem_00ACDA64;
+extern uint32_t mem_00ACDA68;
+extern uint32_t mem_00ACDA6C;
+extern uint32_t mem_00ACDA70;
+extern uint32_t mem_00ACDA74;
+extern uint32_t mem_00ACDA78;
+extern uint32_t mem_00ACDA7C;
+extern uint32_t mem_00ACDA80;
+extern uint32_t mem_00ACDA84;
+extern uint32_t mem_00ACDA88;
+extern uint32_t mem_00ACDA8C;
+extern uint32_t mem_00ACDA90;
+extern uint32_t mem_00ACDA94;
+extern uint32_t mem_00ACDA98;
+extern uint32_t mem_00ACDA9C;
+extern uint32_t mem_00ACDAA0;
+extern uint32_t mem_00ACDAA4;
+extern uint32_t mem_00ACDAA8;
+extern uint32_t mem_00ACDAAC;
+// std::string key used for the uniqueness lookup and the throw message.
+extern uint32_t mem_00ACDAB0;
+extern uint32_t mem_00ACCBC4;
+
+namespace {
+using StringCStrCtorFn = void(__thiscall*)(void* self, const char* cstr);
+using StringCopyCtorFn = void(__thiscall*)(void* self, const void* src);
+using StringDtorFn = void(__thiscall*)(void* self);
+using VirtualFn0 = void*(__thiscall*)(void* self, const void* name);
+
+// MSVC std::string object is 0x1C bytes.
+constexpr size_t kStringObjSize = 0x1C;
+
+// Scratch record passed to ext_00429250: flags at +0..+2, std::string at +4.
+struct KeyedRecord {
+    uint8_t flag0;
+    uint8_t flag1;
+    uint8_t flag2;
+    uint8_t pad;
+    uint8_t str[kStringObjSize];
+};
+
+// Object built by ext_00429150 and tidied by ext_00428A60 (vector-style storage with a string at +0x14).
+struct InsertScratch {
+    uint32_t arg;
+    uint32_t pad4;
+    uint32_t vecBegin;
+    uint32_t vecEnd;
+    uint32_t vecCap;
+    uint8_t str[kStringObjSize];
+};
+
+struct KeyedInsert {
+    const void* key;
+    uint32_t literalVA;
+    uint8_t flag0;
+    uint8_t flag1;
+    uint8_t flag2;
+};
+
+inline void StrFromLiteral(void* obj, uint32_t literalVA) {
+    auto fn = reinterpret_cast<StringCStrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    fn(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(literalVA)));
+}
+
+inline void StrCopy(void* obj, const void* src) {
+    auto fn = reinterpret_cast<StringCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0));
+    fn(obj, src);
+}
+
+inline void StrDtor(void* obj) {
+    auto fn = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    fn(obj);
+}
+
+// Insert order and per-entry record flags match the original straight-line call sequence.
+const KeyedInsert kKeyedInserts[] = {
+    {&mem_00ACD9D8, 0x0092F1B0u, 1, 0, 0},
+    {&mem_00ACD9DC, 0x0092F1ACu, 1, 0, 0},
+    {&mem_00ACD9E0, 0x0092F19Cu, 1, 0, 0},
+    {&mem_00ACD9E4, 0x0092F1C4u, 0, 0, 0},
+    {&mem_00ACD9E8, 0x0092F1D4u, 1, 0, 0},
+    {&mem_00ACD9EC, 0x0092F1B8u, 1, 1, 0},
+    {&mem_00ACD9F0, 0x0092F1B0u, 0, 0, 0},
+    {&mem_00ACD9F4, 0x0092F1B4u, 0, 0, 0},
+    {&mem_00ACD9F8, 0x0092F180u, 0, 0, 0},
+    {&mem_00ACD9FC, 0x0092F190u, 0, 0, 0},
+    {&mem_00ACDA00, 0x0092F1CCu, 0, 0, 0},
+    {&mem_00ACDA04, 0x0092F19Cu, 1, 1, 0},
+    {&mem_00ACDA08, 0x0092F1DCu, 0, 0, 0},
+    {&mem_00ACDA0C, 0x0092F298u, 1, 0, 0},
+    {&mem_00ACDA10, 0x0092F1A8u, 0, 0, 0},
+    {&mem_00ACDA14, 0x0092F1D0u, 0, 0, 0},
+    {&mem_00ACDA18, 0x0092F1B8u, 0, 0, 0},
+    {&mem_00ACDA1C, 0x0092F198u, 0, 0, 0},
+    {&mem_00ACDA20, 0x0092F17Cu, 0, 0, 0},
+    {&mem_00ACDA24, 0x0092F178u, 0, 0, 0},
+    {&mem_00ACDA28, 0x0092F174u, 0, 0, 0},
+    {&mem_00ACDA2C, 0x0092F170u, 0, 0, 0},
+    {&mem_00ACDA30, 0x0092F2A4u, 0, 0, 0},
+    {&mem_00ACDA34, 0x0092F29Cu, 0, 0, 0},
+    {&mem_00ACDA38, 0x0092F1D0u, 1, 0, 0},
+    {&mem_00ACDA3C, 0x0092F1A0u, 1, 0, 0},
+    {&mem_00ACDA40, 0x0092F1D0u, 1, 1, 0},
+    {&mem_00ACDA44, 0x0092F188u, 1, 0, 0},
+    {&mem_00ACDA48, 0x0092F1DCu, 1, 0, 0},
+    {&mem_00ACDA4C, 0x0092F190u, 1, 0, 0},
+    {&mem_00ACDA50, 0x0092F2ACu, 0, 0, 0},
+    {&mem_00ACDA54, 0x0092F180u, 1, 0, 0},
+    {&mem_00ACDA58, 0x0092F184u, 1, 0, 0},
+    {&mem_00ACDA5C, 0x0092F188u, 0, 0, 0},
+    {&mem_00ACDA60, 0x0092F1A0u, 0, 0, 0},
+    {&mem_00ACDA64, 0x0092F1A4u, 0, 0, 0},
+    {&mem_00ACDA68, 0x0092F18Cu, 0, 0, 0},
+    {&mem_00ACDA6C, 0x0092F1D4u, 0, 0, 0},
+    {&mem_00ACDA70, 0x0092F1E4u, 0, 0, 0},
+    {&mem_00ACDA74, 0x0092F19Cu, 0, 0, 0},
+    {&mem_00ACDA78, 0x0092F2E4u, 0, 0, 1},
+    {&mem_00ACDA7C, 0x0092F2D4u, 0, 0, 1},
+    {&mem_00ACDA80, 0x0092F2E4u, 1, 0, 1},
+    {&mem_00ACDA84, 0x0092F2D4u, 1, 0, 1},
+    {&mem_00ACDA88, 0x0092E8CCu, 1, 0, 0},
+    {&mem_00ACDA8C, 0x0092E8CCu, 0, 0, 0},
+    {&mem_00ACDA90, 0x0092E8CCu, 0, 0, 1},
+    {&mem_00ACDA94, 0x0092F2E4u, 1, 0, 0},
+    {&mem_00ACDA98, 0x0092F2D4u, 1, 0, 0},
+    {&mem_00ACDA9C, 0x0092F2D4u, 0, 0, 0},
+    {&mem_00ACDAA0, 0x0092F2E4u, 0, 0, 0},
+    {&mem_00ACDAA4, 0x0092F1B8u, 1, 0, 0},
+    {&mem_00ACDAA8, 0x0092F1E0u, 0, 0, 0},
+    {&mem_00ACDAAC, 0x0092F214u, 0, 0, 0},
+};
+} // namespace
+
+// @name Unknown::registerKeyedBindingTable_0042C840
+// @class Unknown
+// @summary Registers the named binding in the KeyMappingManager at +0x24, then inserts 54 keyed string records (literal labels from rdata) into the node it returns; throws a decorated exception if the lookup yields null.
+// @field Unknown +0x24 KeyMappingManager keyMapping
+
+void fn_0042C840(void* self) {
+    InsertScratch scratch{};
+    uint8_t* mgr = static_cast<uint8_t*>(self) + 0x24;
+
+    ext_00429150(&scratch, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mgr)));
+    ext_0042C600(mgr, &mem_00ACDAB0, &scratch);
+    StrDtor(scratch.str);
+    ext_00428A60(&scratch);
+
+    // First vtable slot-0 lookup; result's +0x14 string is assigned from the name key.
+    {
+        void** vtbl = *reinterpret_cast<void***>(mgr);
+        auto fn = reinterpret_cast<VirtualFn0>(vtbl[0]);
+        uint8_t* node = static_cast<uint8_t*>(fn(mgr, &mem_00ACDAB0));
+        auto assign = reinterpret_cast<void(__thiscall*)(void*, const void*)>(static_cast<uintptr_t>(mem_00924FDC));
+        assign(node + 0x14, &mem_00ACDAB0);
+    }
+
+    // Second lookup must yield a node, else the uniqueness check throws.
+    void** vtbl = *reinterpret_cast<void***>(mgr);
+    auto fn = reinterpret_cast<VirtualFn0>(vtbl[0]);
+    uint8_t* found = static_cast<uint8_t*>(fn(mgr, &mem_00ACDAB0));
+    if (found == nullptr) {
+        uint8_t exc[0x44];
+        uint32_t guard = ext_00420600(&mem_00ACDAB0);
+        ext_0041FF30(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(guard)), &mem_00ACDAB0);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+        return;
+    }
+
+    void* table = found + 4;
+    for (const KeyedInsert& ins : kKeyedInserts) {
+        uint8_t literal[kStringObjSize];
+        StrFromLiteral(literal, ins.literalVA);
+
+        KeyedRecord rec{};
+        rec.flag0 = ins.flag0;
+        rec.flag1 = ins.flag1;
+        rec.flag2 = ins.flag2;
+        StrCopy(rec.str, literal);
+
+        ext_00429250(table, ins.key, &rec, 1);
+
+        StrDtor(rec.str);
+        StrDtor(literal);
+    }
+}
+} // namespace lift_0042C840
