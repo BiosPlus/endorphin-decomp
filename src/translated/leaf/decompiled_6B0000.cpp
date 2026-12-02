@@ -10511,3 +10511,187 @@ extern void* __thiscall fn_006BBCC0(void* self, void* arg0) {
     return esi;
 }
 } // namespace lift_006BBCC0
+
+// [0x006BC0F0] sub_006BC0F0 (640 bytes)
+namespace lift_006BC0F0 {
+// Callee externs (signatures mirror the asm call sites: ecx = this, stack = args).
+extern void* __thiscall ext_006BC370(void* self);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+extern void* __thiscall ext_006C2830(void* self, void* other);
+extern int32_t __thiscall ext_006DC550(void* self);
+extern uint8_t __thiscall ext_006DC560(void* self, int32_t index);
+extern void __thiscall ext_006BAC80(void* self, const char* arg1);
+extern void __thiscall ext_006C2E60(void* self, uint32_t flag);
+extern void __fastcall ext_006C2F10(void* self, int edx_unused, int32_t value);
+extern uint32_t __thiscall ext_006C3030(void* self);
+extern uint32_t __thiscall ext_006E9B00(void* self, int32_t value);
+extern uint32_t __thiscall ext_006BC380(void* self);
+extern void __thiscall ext_006D2250(void* self);
+extern uint32_t __thiscall ext_006BC390(void* self);
+extern uint32_t __fastcall ext_006BC3A0(void* self, void* edx_unused, int32_t type);
+extern uint8_t __stdcall ext_006BC3D0(void* obj);
+extern void __thiscall ext_006E84E0(void* self);
+extern void __thiscall ext_006E7780(void* self);
+extern void __thiscall ext_006BB730(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_006BE890(void* self);
+extern void __cdecl ext_006A5C5C(void* obj);
+
+extern uint8_t mem_00AA873C[];
+extern uint8_t mem_00B5D2C0[];
+
+// Pointer-sized value from a 32-bit slot holding an object address.
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+static inline uint8_t* at(void* base, ptrdiff_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+static inline void* load_ptr(void* base, ptrdiff_t off) {
+    return *reinterpret_cast<void**>(at(base, off));
+}
+
+static inline void store_ptr(void* base, ptrdiff_t off, void* v) {
+    *reinterpret_cast<void**>(at(base, off)) = v;
+}
+
+static inline int32_t load_i32(void* base, ptrdiff_t off) {
+    return *reinterpret_cast<int32_t*>(at(base, off));
+}
+
+// Resolves vtable slot `off` (byte offset) of the object at obj.
+static inline void* vslot(void* obj, ptrdiff_t off) {
+    void** vt = *reinterpret_cast<void***>(obj);
+    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vt) + off);
+}
+
+static inline void vcall0(void* obj, ptrdiff_t off) {
+    reinterpret_cast<void (*)(void*)>(vslot(obj, off))(obj);
+}
+
+static inline void vcall_i(void* obj, ptrdiff_t off, int32_t a) {
+    reinterpret_cast<void (*)(void*, int32_t)>(vslot(obj, off))(obj, a);
+}
+
+static inline void vcall_p(void* obj, ptrdiff_t off, void* a) {
+    reinterpret_cast<void (*)(void*, void*)>(vslot(obj, off))(obj, a);
+}
+
+static inline void vcall_pi(void* obj, ptrdiff_t off, void* a, int32_t b) {
+    reinterpret_cast<void (*)(void*, void*, int32_t)>(vslot(obj, off))(obj, a, b);
+}
+
+// Notifies every element of the counted pointer list whose header (count at
+// +sub, element array at +sub+0x10) lives inside self, then frees the array.
+static void notify_and_reset_list(void* self, ptrdiff_t sub) {
+    int32_t n = load_i32(self, sub);
+    for (int32_t i = 0; i < n; ++i) {
+        void** arr = reinterpret_cast<void**>(load_ptr(at(self, sub), 0x10));
+        vcall0(arr[i], 0x04);
+        arr = reinterpret_cast<void**>(load_ptr(at(self, sub), 0x10));
+        void* elem = arr[i];
+        if (elem != nullptr) {
+            vcall_i(elem, 0x14, 1);
+        }
+    }
+    ext_006D2250(at(self, sub));
+}
+
+// @name Unknown::teardownAndResetChildren_006BC0F0
+// @class Unknown
+// @summary Detaches every child from the object's child list and from its node, drains and frees the owned sub-lists (+0x0C, +0x24, +0x3C, +0x54), notifies and resets render/viewport/state sub-objects, and finally destroys the owned entries at +0xC4.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C int32_t field_0x0c
+// @field Unknown +0x1C void* field_0x1c
+// @field Unknown +0x24 int32_t field_0x24
+// @field Unknown +0x34 void* field_0x34
+// @field Unknown +0x3C int32_t field_0x3c
+// @field Unknown +0x4C void* field_0x4c
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x6C void* field_0x6c
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xC4 int32_t field_0xc4
+// @field Unknown +0xD4 void* field_0xd4
+// @field Unknown +0xDC void* field_0xdc
+void fn_006BC0F0(void* self) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    // Phase 1: while the child count is non-zero, detach the last child.
+    while (ext_006C2860(ext_006BC370(self), 0) != 0) {
+        int32_t idx = ext_006C2860(ext_006BC370(self), 0) - 1;
+        void* node = ext_006C28D0(ext_006BC370(self), idx);
+        ext_006C2830(ext_006BC370(self), node);
+        vcall_pi(load_ptr(self, 0x00), 0x74, node, 1);
+    }
+
+    // Phase 2: remove trailing entries from the list behind +0xB8 until one remains.
+    if (ext_006DC550(ext_006BC370(self)) > 1) {
+        do {
+            int32_t n = ext_006DC550(ext_006BC370(self)) - 1;
+            ext_006DC560(ext_006BC370(self), n);
+        } while (ext_006DC550(ext_006BC370(self)) > 1);
+    }
+
+    // Phase 3: notify the child at +0x08 (name, flag, int setters).
+    ext_006BAC80(load_ptr(self, 0x08), reinterpret_cast<const char*>(mem_00AA873C));
+    ext_006C2E60(load_ptr(self, 0x08), 0);
+    ext_006C2F10(load_ptr(self, 0x08), 0, 1);
+    ext_006E9B00(as_ptr(ext_006C3030(load_ptr(self, 0x08))), 0);
+
+    // Phase 4: same trailing-entry removal, via the +0x08 getter.
+    if (ext_006DC550(as_ptr(ext_006BC380(self))) > 1) {
+        do {
+            int32_t n = ext_006DC550(as_ptr(ext_006BC380(self))) - 1;
+            ext_006DC560(as_ptr(ext_006BC380(self)), n);
+        } while (ext_006DC550(as_ptr(ext_006BC380(self))) > 1);
+    }
+
+    // Phase 5: release the pending object at +0xDC.
+    void* pending = load_ptr(self, 0xDC);
+    if (pending != nullptr) {
+        vcall_p(load_ptr(self, 0x00), 0xA4, pending);
+        store_ptr(self, 0xDC, nullptr);
+    }
+
+    // Phase 6: drain the owned sub-lists and reset the buffers.
+    notify_and_reset_list(self, 0x0C);
+    notify_and_reset_list(self, 0x24);
+    notify_and_reset_list(self, 0x3C);
+    ext_006D2250(esi + 0x54);
+
+    // Phase 7: repeatedly detach and release entries while the flag call holds.
+    if (ext_006BC390(self) != 0) {
+        do {
+            uint32_t t = ext_006BC3A0(self, nullptr, 0);
+            ext_006BC3D0(as_ptr(t));
+            vcall_p(load_ptr(self, 0x00), 0x98, as_ptr(t));
+        } while (ext_006BC390(self) != 0);
+    }
+
+    // Phase 8: reset the render/viewport/state sub-objects and the name string.
+    ext_006E84E0(load_ptr(self, 0x6C));
+    ext_006E7780(load_ptr(self, 0x70));
+    ext_006BB730(load_ptr(self, 0x74));
+    ext_006B9EC0(at(self, 0x78), reinterpret_cast<const char*>(mem_00B5D2C0));
+
+    // Phase 9: destroy the owned entries at +0xD4 (count at +0xC4), then reset the list.
+    uint8_t* sub = esi + 0xC4;
+    int32_t n = load_i32(self, 0xC4);
+    while (n != 0) {
+        --n;
+        void** arr = reinterpret_cast<void**>(load_ptr(sub, 0x10));
+        void* obj = arr[n];
+        if (obj != nullptr) {
+            ext_006BE890(obj);
+            ext_006A5C5C(obj);
+        }
+    }
+    ext_006D2250(sub);
+}
+} // namespace lift_006BC0F0
