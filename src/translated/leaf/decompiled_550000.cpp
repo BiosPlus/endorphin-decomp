@@ -13063,3 +13063,26 @@ extern void __fastcall fn_00557B20(
     ext_004DADE0(rig_event);
 }
 } // namespace lift_00557B20
+
+// [0x0055E1A0] sub_0055E1A0 (121 bytes)
+namespace lift_0055E1A0 {
+void* __thiscall ext_006C9370(void* self);
+void* __thiscall ext_006C9390(void* self);
+void* __thiscall ext_006C93B0(void* self);
+void* __thiscall ext_006C93D0(void* self);
+void* __thiscall ext_006C93F0(void* self);
+void* __thiscall ext_006C9410(void* self);
+void __thiscall ext_006CA3A0(void* self, int arg0, int arg1);
+
+// @name initializeSixSubObjects
+// @summary Initializes six sub-objects retrieved from obj by calling ext_006CA3A0(0, val1) on the first three and ext_006CA3A0(0, val2) on the last three.
+
+void __stdcall fn_0055E1A0(void* obj, int val1, int val2) {
+    ext_006CA3A0(ext_006C9370(obj), 0, val1);
+    ext_006CA3A0(ext_006C9390(obj), 0, val1);
+    ext_006CA3A0(ext_006C93B0(obj), 0, val1);
+    ext_006CA3A0(ext_006C93D0(obj), 0, val2);
+    ext_006CA3A0(ext_006C93F0(obj), 0, val2);
+    ext_006CA3A0(ext_006C9410(obj), 0, val2);
+}
+} // namespace lift_0055E1A0
