@@ -7572,3 +7572,39 @@ uint32_t fn_00858060(uint8_t* rec, uint8_t** out) {
     return counter;
 }
 } // namespace lift_00858060
+
+// [0x00857350] sub_00857350 (119 bytes)
+namespace lift_00857350 {
+extern uint8_t ext_00818AE9();
+extern uint8_t ext_0083B5FC(uint32_t arg);
+// Known callee 0x00869380: MD5Context::init (Resets an MD5 context: zeroes the 64-bit bit count and loads the four standard MD5 initial state words.)
+extern void ext_00869380(void* self);
+// Known callee 0x008693B0: MD5Context::update_008693B0 (Feeds `len` bytes into an MD5 context: updates the 64-bit bit count, fills and transforms the pending 64-byte block, then buffers the remainder.)
+extern void ext_008693B0(void* self, const uint8_t* data, uint32_t len);
+// Known callee 0x00869460: MD5Context::final_00869460 (Finalizes an MD5 context: encodes the bit count, pads to 56 mod 64, appends the count, writes the 16-byte digest, and zeroes the 88-byte context.)
+extern void ext_00869460(uint8_t* digest, void* ctx);
+
+// @name MaskAndDigestBuffer_00857350
+// @class Unknown
+// @summary XOR-scrambles a 16-byte buffer at +0x04 with two external byte streams (walking forward and backward), then MD5-hashes it into the 16-byte digest at +0x18 and sets the length field at +0x14 to 16.
+// @field Unknown +0x04 uint8_t field_0x04
+// @field Unknown +0x13 uint8_t field_0x13
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint8_t field_0x18
+void fn_00857350(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t ctx[88];
+
+    for (uint32_t k = 0; k < 16; ++k) {
+        uint8_t r1 = ext_00818AE9();
+        base[4 + k] ^= r1;
+        uint8_t r2 = ext_0083B5FC(0u);
+        base[0x13 - k] ^= r2;
+    }
+
+    ext_00869380(ctx);
+    ext_008693B0(ctx, base + 4, 16u);
+    ext_00869460(base + 0x18, ctx);
+    lift_field<uint32_t>(self, 0x14) = 0x10u;
+}
+} // namespace lift_00857350
