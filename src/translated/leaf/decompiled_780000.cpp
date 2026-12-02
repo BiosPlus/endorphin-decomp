@@ -9428,3 +9428,42 @@ void* fn_007801D0(void* self) {
     return self;
 }
 } // namespace lift_007801D0
+
+// [0x00786300]
+namespace lift_00786300 {
+// @name sub_00786300
+// @summary Validates node type and three optional child flags before delegating to sub_007865F0, or logs an error on failure.
+// @field Unknown +0x20 uint8_t[] field_0x20
+// @field Node +0x54 int32_t field_0x54
+
+
+extern void* __fastcall ext_006DE7C0(void* self, char* path);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern uint8_t __thiscall ext_007865F0(void* self, void* node);
+
+extern uint8_t __thiscall fn_00786300(void* self, void* node, uint32_t /*unused*/) {
+    if (lift_field<int32_t>(node, 0x54) == 2) {
+        bool ok = true;
+
+        if (void* n1 = ext_006DE7C0(node, reinterpret_cast<char*>(0x00AA8CA8))) {
+            ok = (ext_006DEEC0(n1) != 0);
+        }
+
+        if (void* n2 = ext_006DE7C0(node, reinterpret_cast<char*>(0x00AA8CA4))) {
+            ok = ok && (ext_006DEEC0(n2) != 0);
+        }
+
+        if (void* n3 = ext_006DE7C0(node, reinterpret_cast<char*>(0x00AA8CA0))) {
+            ok = ok && (ext_006DEEC0(n3) != 0);
+        }
+
+        if (ok) {
+            return ext_007865F0(self, node);
+        }
+    }
+
+    ext_006E7410(reinterpret_cast<uint8_t*>(self) + 0x20, 2, 0x00AAF4A0);
+    return 0;
+}
+} // namespace lift_00786300

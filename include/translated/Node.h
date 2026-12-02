@@ -192,6 +192,7 @@ struct Node_Fields {
     // +0x50  void*                    field_0x50  (evidence: 0x00705450) // CONFLICT: multiple definitions at +0x50
     // +0x51  uint8_t                  isNil  (evidence: 0x005ED330)
     // +0x54  float                    field_0x54  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x54
+    // +0x54  int32_t                  field_0x54  (evidence: 0x00786300) // CONFLICT: multiple definitions at +0x54
     // +0x54  uint8_t*                 field_0x54  (evidence: 0x0065B6A0) // CONFLICT: multiple definitions at +0x54
     // +0x54  void*                    field_0x54  (evidence: 0x00705450) // CONFLICT: multiple definitions at +0x54
     // +0x54  void**                   field_0x54  (evidence: 0x00525E80) // CONFLICT: multiple definitions at +0x54
