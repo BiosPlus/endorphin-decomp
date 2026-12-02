@@ -8284,3 +8284,170 @@ extern uint16_t __cdecl fn_00858B90(
     return 0;
 }
 } // namespace lift_00858B90
+
+// [0x00858D40]
+namespace lift_00858D40 {
+// @name verifyLicenseOrPacketSignature
+// @summary Verifies a packet or license signature using RC4-SHA1 MAC, RSA PKCS#1, or GF(2^158) ECDSA depending on mode and header flags.
+
+    uint32_t __cdecl ext_00858850(const uint8_t* key, uint32_t unused, uint8_t* ctx);
+    void __cdecl ext_008536D0(uint8_t* ctx, const uint8_t* data, uint32_t len);
+    void __cdecl ext_00853840(uint8_t* digest, uint8_t* ctx);
+    void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+    void __cdecl ext_00853680(uint8_t* ctx);
+    int __cdecl ext_0086CA70(const uint8_t* msg, int msg_len, const void* curve, const void* pub_key, const void* sig);
+    void* __cdecl ext_0081CEBA(uint32_t size);
+    uint32_t __cdecl ext_008576F0(uint8_t* out, uint32_t* out_len, const uint8_t* in, uint32_t in_len, const uint8_t* pub_key);
+    int __cdecl ext_00869330(const uint8_t* s1, const uint8_t* s2, uint32_t n);
+    void __cdecl ext_0084D8E8(void* ptr);
+
+static inline uint32_t read_be32(const uint8_t* p) {
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+}
+
+extern uint16_t __cdecl sub_00858D40(const uint8_t* keys, const uint8_t* header, const uint8_t* data, uint32_t len, uint32_t mode) {
+    if (!keys || !header || !data) {
+        return 0xC9;
+    }
+
+    uint8_t digest[20] = {};
+    uint8_t ctx[0x15C] = {};
+    uint8_t sha_ctx[0x5C] = {};
+    uint16_t result = 0;
+
+    uint32_t m = mode & 0xFF;
+    if (m == 1) {
+        uint32_t key0 = *(const uint32_t*)(keys + 0x00);
+        if (!key0) {
+            result = 0xCC;
+            goto cleanup;
+        }
+        uint16_t r = (uint16_t)ext_00858850((const uint8_t*)(uintptr_t)key0, (uint32_t)(uintptr_t)header, ctx);
+        if (r != 0) {
+            result = r;
+            goto cleanup;
+        }
+        ext_008536D0(ctx, data, len - 4);
+        ext_00853840(digest, ctx);
+
+        uint32_t tag = 0;
+        for (int i = 0; i < 16; ++i) {
+            uint32_t bits = ctx[0x5C + digest[i]] & 3;
+            tag |= (bits << (i * 2));
+        }
+        uint8_t* tag_bytes = (uint8_t*)&tag;
+        for (int i = 0; i < 4; ++i) {
+            tag_bytes[i] ^= digest[16 + i];
+        }
+        ext_008692F0(ctx, 0x15C, 0);
+
+        uint32_t expected = *(const uint32_t*)(data + len - 4);
+        result = (tag == expected) ? 0 : 0xCB;
+    } else if (m == 0) {
+        uint8_t h_type = header[6] >> 6;
+        if (h_type == 0) {
+            uint32_t key0 = *(const uint32_t*)(keys + 0x00);
+            if (!key0) {
+                result = 0xCC;
+                goto cleanup;
+            }
+            uint16_t r = (uint16_t)ext_00858850((const uint8_t*)(uintptr_t)key0, (uint32_t)(uintptr_t)header, ctx);
+            if (r != 0) {
+                result = r;
+                goto cleanup;
+            }
+            ext_008536D0(ctx, data, 0x12);
+            ext_00853840(digest, ctx);
+
+            uint32_t tag = 0;
+            for (int i = 0; i < 16; ++i) {
+                uint32_t bits = (ctx[0x5C + digest[i]] >> 3) & 3;
+                tag |= (bits << (i * 2));
+            }
+            uint8_t* tag_bytes = (uint8_t*)&tag;
+            for (int i = 0; i < 4; ++i) {
+                tag_bytes[3 - i] ^= digest[16 + i];
+            }
+            ext_008692F0(ctx, 0x15C, 0);
+
+            uint32_t expected = *(const uint32_t*)(data + len - 4);
+            result = (tag == expected) ? 0 : 0xCB;
+        } else if (h_type == 1) {
+            uint8_t sub = data[5] & 7;
+            if (sub == 0) {
+                uint32_t key0 = *(const uint32_t*)(keys + 0x00);
+                if (!key0) {
+                    result = 0xCC;
+                    goto cleanup;
+                }
+                uint16_t r = (uint16_t)ext_00858850((const uint8_t*)(uintptr_t)key0, (uint32_t)(uintptr_t)header, ctx);
+                if (r != 0) {
+                    result = r;
+                    goto cleanup;
+                }
+                ext_008536D0(ctx, data, len - 4);
+                ext_00853840(digest, ctx);
+
+                uint32_t tag = 0;
+                for (int i = 0; i < 16; ++i) {
+                    uint32_t bits = (ctx[0x5C + digest[i]] >> 3) & 3;
+                    tag |= (bits << (i * 2));
+                }
+                uint8_t* tag_bytes = (uint8_t*)&tag;
+                for (int i = 0; i < 4; ++i) {
+                    tag_bytes[3 - i] ^= digest[16 + i];
+                }
+                ext_008692F0(ctx, 0x15C, 0);
+
+                uint32_t expected = *(const uint32_t*)(data + len - 4);
+                result = (tag == expected) ? 0 : 0xCB;
+            } else if (sub == 1) {
+                uint32_t key1 = *(const uint32_t*)(keys + 0x04);
+                if (!key1) {
+                    result = 0xCC;
+                    goto cleanup;
+                }
+                if (len < 0x4C) {
+                    result = 0xC9;
+                    goto cleanup;
+                }
+                uint8_t* dec_buf = (uint8_t*)ext_0081CEBA(0x40);
+                uint32_t dec_len = 0x40;
+                ext_008576F0(dec_buf, &dec_len, data + len - 0x40, 0x40, (const uint8_t*)(uintptr_t)key1);
+                ext_00853680(sha_ctx);
+                ext_008536D0(sha_ctx, header + 2, 4);
+                ext_008536D0(sha_ctx, data, len - 0x40);
+                ext_00853840(digest, sha_ctx);
+                int cmp = ext_00869330(digest, dec_buf, 0x14);
+                ext_008692F0(dec_buf, 0x4F, 0x40);
+                result = (cmp == 0) ? 0 : 0xCB;
+                if (dec_buf) {
+                    ext_0084D8E8(dec_buf);
+                }
+            } else if (sub == 2) {
+                uint32_t key2 = *(const uint32_t*)(keys + 0x08);
+                if (!key2) {
+                    result = 0xCC;
+                    goto cleanup;
+                }
+                uint32_t sig[10];
+                const uint8_t* sig_in = data + len - 0x28;
+                for (int i = 0; i < 5; ++i) {
+                    sig[i] = read_be32(sig_in + i * 4);
+                    sig[5 + i] = read_be32(sig_in + 20 + i * 4);
+                }
+                ext_00853680(sha_ctx);
+                ext_008536D0(sha_ctx, header + 2, 4);
+                ext_008536D0(sha_ctx, data, len - 0x28);
+                ext_00853840(digest, sha_ctx);
+                int ok = ext_0086CA70(digest, 0x14, (const void*)(uintptr_t)0xAB8CB0, (const void*)(uintptr_t)key2, sig);
+                result = (ok == 1) ? 0 : 0xCB;
+            }
+        }
+    }
+
+cleanup:
+    ext_008692F0(digest, 0, 0x14);
+    return result;
+}
+} // namespace lift_00858D40
