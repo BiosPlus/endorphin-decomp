@@ -8404,3 +8404,159 @@ void* __stdcall fn_00710B20(void* arg1, void* arg2, int32_t arg3, uint8_t arg4, 
     return node;
 }
 } // namespace lift_00710B20
+
+// [0x00718620]
+namespace lift_00718620 {
+extern void* __thiscall ext_007052F0(void* self);
+extern void* __thiscall ext_007111D0(void* self);
+extern void __thiscall ext_00701D00(void* self, uint32_t arg1, uint32_t name);
+extern int32_t __thiscall ext_00708B00(void* self, void* item);
+extern int32_t __cdecl ext_00712A20(void);
+extern int32_t __cdecl ext_006D7E50(void);
+extern int32_t __cdecl ext_00712A60(void);
+extern int32_t __cdecl ext_0071DE50(void);
+extern void __thiscall ext_00711DA0(void* self, uint32_t value);
+extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4);
+extern void* __fastcall ext_0071E680(void* self);
+extern void __thiscall ext_00711140(void* self, uint32_t fn);
+
+namespace {
+// kind: 0 = byte flag (vt 0x9935E0), 1 = two dwords (vt 0x9934B0),
+//       2 = one dword (vt 0x994D90), 3 = range/params block (vt 0x993B20)
+// type: 0 = const 0, 2 = ext_00712A20, 4 = ext_006D7E50, 0xE = ext_00712A60, 1 = ext_0071DE50
+struct Slot { uint32_t off, kind, type, name, p3, p4, hook; };
+const Slot kSlots[] = {
+    {0x0e0,0,2,0xaac840,0x6d9460,0x6d9450,0},
+    {0x168,0,2,0xaac818,0x6c8d30,0x6c8c70,0},
+    {0x1f0,0,2,0xaac800,0x6c88b0,0x6c8df0,0},
+    {0x278,1,4,0xaac7f4,0x6c8a30,0x6c8970,0},
+    {0x300,2,0,0xaac7e4,0x6c8bb0,0x6c8af0,0x71a580},
+    {0x388,2,0,0xaac7d4,0x6c8d20,0x6c8c60,0x71a5e0},
+    {0x410,2,0,0xaac7c4,0x6c88a0,0x6c8de0,0x71a610},
+    {0x498,1,4,0xaac7bc,0x6c8a20,0x6c8960,0},
+    {0x520,1,4,0xaac7b4,0x6c8ba0,0x6c8ae0,0},
+    {0x5a8,1,4,0xaac7a0,0x6c8d10,0x6c8c50,0},
+    {0x630,0,2,0xaac790,0x6c8890,0x6c8dd0,0},
+    {0x6b8,3,0xE,0xaac784,0x6c8a10,0x6c8950,0},
+    {0x758,0,2,0xaac778,0x6c8b90,0x6c8ad0,0},
+    {0x7e0,0,2,0xaac76c,0x6c8d00,0x6c8c40,0},
+    {0x868,0,2,0xaac758,0x6c8880,0x6c8dc0,0},
+    {0x8f0,0,2,0xaac74c,0x6c8a00,0x6c8940,0},
+    {0x978,0,2,0xaac73c,0x6c8b80,0x6c8ac0,0},
+    {0xa00,1,4,0xaac730,0x6c8cf0,0x6c8c30,0},
+    {0xa88,1,4,0xaac724,0x6c8870,0x6c8db0,0},
+    {0xb10,1,4,0xaac718,0x6c89f0,0x6c8930,0},
+    {0xb98,1,4,0xaac70c,0x6c8b70,0x6c8ab0,0},
+    {0xc20,1,4,0xaac6fc,0x6c8ce0,0x6c8c20,0},
+    {0xca8,1,4,0xaac6e8,0x6c8860,0x6c8da0,0},
+    {0xd30,2,0,0xaac6d8,0x6c89e0,0x6c8920,0x71a6b0},
+    {0xdb8,0,2,0xaac6cc,0x6c8b60,0x6c8aa0,0},
+    {0xe40,0,2,0xaac6b4,0x6c8cd0,0x6c8c10,0},
+    {0xec8,2,0,0xaac698,0x6c8850,0x6c8d90,0x71a760},
+    {0xf50,1,4,0xaac684,0x6c89d0,0x6c8910,0},
+    {0xfd8,2,0,0xaac66c,0x6c8b50,0x6c8a90,0x71a790},
+    {0x1060,0,2,0xaac658,0x6c8cc0,0x6c8c00,0},
+    {0x10e8,0,2,0xaac64c,0x6c8840,0x6c8d80,0},
+    {0x1170,0,2,0xaac634,0x6c89c0,0x6c8900,0},
+    {0x11f8,0,2,0xaac628,0x6c8b40,0x6c8a80,0},
+    {0x1280,0,2,0xaac620,0x6c8cb0,0x6c8bf0,0},
+    {0x1308,0,2,0xaac618,0x6c8830,0x6c8d70,0},
+    {0x1390,0,2,0xaac60c,0x6c89b0,0x6c88f0,0},
+    {0x1418,2,0,0xaac5fc,0x6c8b30,0x6c8a70,0x71a7c0},
+    {0x14a0,1,4,0xaac5e4,0x6c8ca0,0x6c8be0,0},
+    {0x1528,0,2,0xaac5cc,0x6c8820,0x6c8d60,0},
+    {0x15b0,0,2,0xaac5bc,0x6c89a0,0x6c88e0,0},
+    {0x1638,2,0,0xaac5a4,0x6c8b20,0x6c8a60,0x71a7f0},
+    {0x16c0,1,4,0xaac590,0x6c8c90,0x6c8bd0,0},
+    {0x1748,0,2,0xaac57c,0x6c8810,0x6c8d50,0},
+    {0x17d0,2,0,0xaac530,0x6c8990,0x6c88d0,0x71a820},
+    {0x1858,0,2,0xaac51c,0x6c8b10,0x6c8a50,0},
+    {0x18e0,0,2,0xaac50c,0x6c8c80,0x6c8bc0,0},
+    {0x1968,2,0,0xaac500,0x6c8800,0x6c8d40,0x71a850},
+    {0x19f0,1,4,0xaac4f4,0x6c8980,0x6c88c0,0},
+    {0x1a78,1,4,0xaac4e4,0x6c8b00,0x6c8a40,0},
+    {0x1b00,0,2,0xaac4d4,0x6f8540,0x6f8390,0},
+    {0x1b88,1,4,0xaac4bc,0x6f7b60,0x6f86f0,0},
+    {0x1c10,0,2,0xaac4a4,0x6f7ea0,0x6f7d00,0},
+    {0x1c98,2,1,0xaac490,0x6f81e0,0x6f8040,0},
+};
+} // namespace
+
+// @name ParamContainer::ParamContainer_00718620
+// @class ParamContainer
+// @summary Constructor: builds base container, constructs 53 embedded parameter sub-objects, registers named entries, then inserts and configures each sub-object (type, names, callbacks).
+// @field ParamContainer +0x00 uint32_t vtable
+// @field ParamContainer +0xE0 uint8_t field_0xE0 (first of 53 embedded 0x88-byte param sub-objects, through +0x1C98)
+void* __thiscall fn_00718620(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+    ext_007052F0(self);
+
+    for (const Slot& e : kSlots) {
+        uint8_t* p = s + e.off;
+        ext_007111D0(p);
+        switch (e.kind) {
+        case 0:
+            p[0x80] = 0;
+            lift_field<uint32_t>(p, 0) = 0x9935e0;
+            break;
+        case 1:
+            lift_field<uint32_t>(p, 0x80) = 0;
+            lift_field<uint32_t>(p, 0x84) = 0;
+            lift_field<uint32_t>(p, 0) = 0x9934b0;
+            break;
+        case 2:
+            lift_field<uint32_t>(p, 0x80) = 0;
+            lift_field<uint32_t>(p, 0) = 0x994d90;
+            break;
+        default:
+            lift_field<uint32_t>(p, 0x90) = 0;
+            lift_field<uint32_t>(p, 0x88) = 0;
+            lift_field<uint32_t>(p, 0x80) = 0;
+            lift_field<uint32_t>(p, 0x98) = 0;
+            lift_field<uint32_t>(p, 0x94) = 0;
+            lift_field<uint32_t>(p, 0x8c) = 0;
+            lift_field<uint32_t>(p, 0x84) = 0;
+            lift_field<uint32_t>(p, 0x9c) = 0x3ff00000;
+            lift_field<uint32_t>(p, 0) = 0x993b20;
+            break;
+        }
+    }
+
+    lift_field<uint32_t>(s, 0) = 0x996334;
+    ext_00701D00(self, 0xaa8d5c, 0xaa8d5c);
+    ext_00701D00(self, 0xaa8d10, 0xaa8d10);
+    ext_00701D00(self, 0xaa8d1c, 0xaa8d10);
+    ext_00701D00(self, 0xaa8d2c, 0xaa8d10);
+    ext_00701D00(self, 0xaa8d3c, 0xaa94a4);
+    ext_00701D00(self, 0xaa8d4c, 0xaa94a4);
+    ext_00701D00(self, 0xaa8d70, 0xaa8cec);
+    ext_00701D00(self, 0xaa8d64, 0xaa94a4);
+
+    for (const Slot& e : kSlots) {
+        uint8_t* p = s + e.off;
+        ext_00708B00(self, p);
+        uint32_t t = 0;
+        switch (e.type) {
+        case 2: t = (uint32_t)ext_00712A20(); break;
+        case 4: t = (uint32_t)ext_006D7E50(); break;
+        case 0xE: t = (uint32_t)ext_00712A60(); break;
+        case 1: t = (uint32_t)ext_0071DE50(); break;
+        default: break;
+        }
+        ext_00711DA0(p, t);
+        ext_00711D40(p, e.name, self, e.p3, e.p4);
+        if (e.hook) {
+            ext_00711DA0(p, 6);
+            ext_00711140(ext_0071E680(p), e.hook);
+        }
+        if (e.off == 0xe0) {
+            ext_00701D00(self, 0xaac828, 0xaa94a4);
+        } else if (e.off == 0x1748) {
+            ext_00701D00(self, 0xaac568, 0xaa94a4);
+            ext_00701D00(self, 0xaac558, 0xaa94a4);
+            ext_00701D00(self, 0xaac548, 0xaa94a4);
+        }
+    }
+    return self;
+}
+} // namespace lift_00718620
