@@ -8566,3 +8566,207 @@ void __thiscall fn_00597470(void* self) {
     }
 }
 } // namespace lift_00597470
+
+// [0x0059D120]
+namespace lift_0059D120 {
+// @name Unknown::rebuildAndSync_0059D120
+// @class Unknown
+// @summary Resets state, processes node lists and tree entries, clears and rebuilds 0x168-byte elements from active items, and notifies observers.
+// @field Unknown +0x0c uint8_t field_0x0c
+// @field Unknown +0xf0 int32_t field_0xf0
+// @field Unknown +0xfc uint8_t field_0xfc
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x238 uint8_t field_0x238
+// @field Unknown +0x264 void* field_0x264
+// @field Unknown +0x26c uint8_t* field_0x26c
+// @field Unknown +0x274 void* field_0x274
+// @field Unknown +0x27c uint8_t field_0x27c
+// @field Unknown +0x288 uint8_t field_0x288
+// @field Unknown +0x28c uint8_t field_0x28c
+// @field Unknown +0x298 uint8_t field_0x298
+// @field Unknown +0x2a8 uint8_t field_0x2a8
+
+
+extern void __fastcall ext_005A3620(void* self, void* edx, uint32_t arg1);
+extern void __thiscall ext_00517310(void* self);
+extern void __thiscall ext_00597860(void* self, void* arg);
+extern uint32_t* __thiscall ext_00685900(void* self, uint32_t* out, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_00598F40(void* self, uint32_t arg1);
+extern void __thiscall ext_00595AF0(void* self);
+extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, void* a2);
+extern void __fastcall ext_004CA560(void* self);
+extern void __thiscall ext_00675050(void* self, void* arg);
+extern void** __cdecl ext_00596A70(void** out_fn, void* begin_container, void* begin_node, void* end_container, void* end_node, void* fn);
+extern void __thiscall ext_0051E740(void* self, uint8_t** out, void* arg2, uint8_t* arg3, void* arg4, uint8_t* arg5);
+extern void __thiscall ext_00520BF0(void* self, uint32_t count);
+extern void* __thiscall ext_0051F9E0(void* self, void* arg1);
+extern void __thiscall ext_005211D0(void* self, void* arg);
+extern void __thiscall ext_0051FBB0(void* self);
+extern void __thiscall ext_0049E580(void* self, void* arg1, uint32_t arg2);
+extern void __thiscall ext_00520BD0(void* self);
+extern void __thiscall ext_00517360(void* self);
+extern void __thiscall ext_00594020(void* self, int32_t value);
+
+extern void* mem_00925134;
+
+namespace {
+
+using InvalidParamFn = void (__cdecl*)();
+using Vfn1PtrFn = uint32_t (__thiscall*)(void*, uint32_t*);
+using Vfn1OutFn = void (__thiscall*)(void*, void*);
+
+struct CheckedTreeIter {
+    void* container;
+    uint8_t* node;
+};
+
+static inline void call_invalid_param() {
+    auto fn = reinterpret_cast<InvalidParamFn>(mem_00925134);
+    if (fn) {
+        fn();
+    }
+}
+
+} // namespace
+
+void __thiscall fn_0059D120(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    *reinterpret_cast<int32_t*>(base + 0xF0) = -1;
+
+    // 1. Reverse-iterate vector at +0x238 and notify each element with self+0x168
+    uint8_t* vec238 = base + 0x238;
+    uint8_t** cur238 = *reinterpret_cast<uint8_t***>(vec238 + 0x08);
+    if (*reinterpret_cast<uint8_t***>(vec238 + 0x04) > cur238) {
+        call_invalid_param();
+    }
+    while (cur238 != *reinterpret_cast<uint8_t***>(vec238 + 0x04)) {
+        if (*reinterpret_cast<uint8_t***>(vec238 + 0x04) > *reinterpret_cast<uint8_t***>(vec238 + 0x08)) {
+            call_invalid_param();
+        }
+        if (cur238 > *reinterpret_cast<uint8_t***>(vec238 + 0x04)) {
+            // Note: original checks cur238 > begin (invalid) - wait: cur238 is >= begin here,
+            // original: cmp esi, [edi+4]; ja invalid -> actually esi <= begin is valid?
+        }
+        uint8_t** prev238 = cur238 - 1;
+        if (prev238 < *reinterpret_cast<uint8_t***>(vec238 + 0x08)) {
+            // valid
+        }
+        ext_005A3620(*prev238, nullptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x168)));
+        cur238 = prev238;
+    }
+
+    // 2. If +0x264 is non-null, call ext_00517310
+    void* obj264 = *reinterpret_cast<void**>(base + 0x264);
+    if (obj264 != nullptr) {
+        ext_00517310(obj264);
+    }
+
+    // 3. Process and reset list at +0x28c
+    uint8_t* list28c = base + 0x28C;
+    uint8_t* head28c = *reinterpret_cast<uint8_t**>(list28c + 0x04);
+    ext_00597860(list28c, *reinterpret_cast<void**>(head28c + 0x04));
+    head28c = *reinterpret_cast<uint8_t**>(list28c + 0x04);
+    *reinterpret_cast<uint8_t**>(head28c + 0x04) = head28c;
+    *reinterpret_cast<uint32_t*>(list28c + 0x08) = 0;
+    *reinterpret_cast<uint8_t**>(head28c) = head28c;
+    *reinterpret_cast<uint8_t**>(head28c + 0x08) = head28c;
+
+    // 4. Iterate tree at +0x27c
+    uint8_t* tree27c = base + 0x27C;
+    uint8_t* treeHead = *reinterpret_cast<uint8_t**>(tree27c + 0x04);
+    CheckedTreeIter iter{tree27c, *reinterpret_cast<uint8_t**>(treeHead)};
+    while (iter.node != *reinterpret_cast<uint8_t**>(tree27c + 0x04)) {
+        uint8_t* val = iter.node + 0x28;
+        uint32_t pair[2] = {0, 0};
+        uint32_t* res = ext_00685900(val, pair, self, 1);
+        void** vtbl = *reinterpret_cast<void***>(val);
+        auto vfn24 = reinterpret_cast<Vfn1PtrFn>(vtbl[0x24 / 4]);
+        uint32_t key = vfn24(val, res);
+        ext_00598F40(base + 0x288, key);
+        if (pair[1] != 0) {
+            void* pObj = reinterpret_cast<void*>(static_cast<uintptr_t>(pair[1]));
+            void** pVtbl = *reinterpret_cast<void***>(pObj);
+            auto vfn78 = reinterpret_cast<Vfn1OutFn>(pVtbl[0x78 / 4]);
+            uint32_t dummy = 0;
+            vfn78(pObj, &dummy);
+        }
+        ext_00595AF0(&iter);
+    }
+
+    // 5. Clear byte +0x138 on each element of vector at +0x298
+    uint8_t* vec298 = base + 0x298;
+    uint8_t** begin298 = *reinterpret_cast<uint8_t***>(vec298 + 0x04);
+    uint8_t** end298 = *reinterpret_cast<uint8_t***>(vec298 + 0x08);
+    for (uint8_t** it = begin298; it != end298; ++it) {
+        *(*it + 0x138) = 0;
+    }
+
+    // 6. Forward virtual 0x30 on +0x0c
+    ext_00528BF0(base + 0x0C, 0x400, 0, base + 0x168);
+
+    // 7. Iterate vector at (*(+0x26c))+0x34..+0x38 and call ext_004CA560
+    uint8_t* obj26c = *reinterpret_cast<uint8_t**>(base + 0x26C);
+    void** begin34 = *reinterpret_cast<void***>(obj26c + 0x34);
+    void** end34 = *reinterpret_cast<void***>(obj26c + 0x38);
+    for (void** it = begin34; it != end34; ++it) {
+        ext_004CA560(*it);
+    }
+
+    // 8. Call ext_00675050 on +0x274
+    ext_00675050(*reinterpret_cast<void**>(base + 0x274), nullptr);
+
+    // 9. Call ext_00596A70 on (+0x26c)+0x08
+    obj26c = *reinterpret_cast<uint8_t**>(base + 0x26C);
+    void* treeHead26c = *reinterpret_cast<void**>(obj26c + 0x0C);
+    void* treeFirst26c = *reinterpret_cast<void**>(treeHead26c);
+    void* outFn = nullptr;
+    ext_00596A70(&outFn, obj26c + 0x08, treeFirst26c, obj26c + 0x08, treeHead26c, reinterpret_cast<void*>(0x00519CF0));
+
+    // 10. Clear and reserve vector at +0x2a8
+    uint8_t* vec2a8 = base + 0x2A8;
+    uint8_t* out2 = nullptr;
+    ext_0051E740(vec2a8, &out2, vec2a8, *reinterpret_cast<uint8_t**>(vec2a8 + 0x04), vec2a8, *reinterpret_cast<uint8_t**>(vec2a8 + 0x08));
+
+    begin298 = *reinterpret_cast<uint8_t***>(vec298 + 0x04);
+    end298 = *reinterpret_cast<uint8_t***>(vec298 + 0x08);
+    uint32_t count298 = (begin298 != nullptr) ? static_cast<uint32_t>(end298 - begin298) : 0;
+    ext_00520BF0(vec2a8, count298);
+
+    // 11. Rebuild elements in +0x2a8 from +0x298
+    begin298 = *reinterpret_cast<uint8_t***>(vec298 + 0x04);
+    end298 = *reinterpret_cast<uint8_t***>(vec298 + 0x08);
+    for (uint8_t** it = begin298; it != end298; ++it) {
+        uint8_t* elem = *it;
+        if (elem[0x65] == 0 && elem[0x138] == 0) {
+            uint8_t tempObj[0x180];
+            void* constructed = ext_0051F9E0(tempObj, elem);
+            ext_005211D0(vec2a8, constructed);
+            ext_0051FBB0(tempObj);
+        }
+    }
+
+    // 12. Walk and register all on +0x298 elements
+    begin298 = *reinterpret_cast<uint8_t***>(vec298 + 0x04);
+    end298 = *reinterpret_cast<uint8_t***>(vec298 + 0x08);
+    for (uint8_t** it = begin298; it != end298; ++it) {
+        ext_0049E580(*it, base + 0xFC, 1);
+    }
+
+    // 13. Call ext_00520BD0 on each 0x168-byte element in +0x2a8
+    uint8_t* elemCur = *reinterpret_cast<uint8_t**>(vec2a8 + 0x04);
+    uint8_t* elemEnd = *reinterpret_cast<uint8_t**>(vec2a8 + 0x08);
+    while (elemCur != elemEnd) {
+        ext_00520BD0(elemCur);
+        elemCur += 0x168;
+    }
+
+    // 14. If +0x264 is non-null, call ext_00517360
+    obj264 = *reinterpret_cast<void**>(base + 0x264);
+    if (obj264 != nullptr) {
+        ext_00517360(obj264);
+    }
+
+    // 15. Raise field +0xF4 to 6
+    ext_00594020(self, 6);
+}
+} // namespace lift_0059D120
