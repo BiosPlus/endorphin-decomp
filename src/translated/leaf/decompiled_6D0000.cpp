@@ -10799,3 +10799,21 @@ extern void __thiscall fn_006DECF0(void* self, int32_t value) {
     ext_006E5750(obj, 0x10);
 }
 } // namespace lift_006DECF0
+
+// [0x006DDC90] sub_006DDC90 (192 bytes)
+namespace lift_006DDC90 {
+extern uint32_t mem_00AAC0D0;
+extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __thiscall ext_006DDF00(void* self, void* arg0, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+
+// @name allocAndInitObject_006DDC90
+// @summary Allocates a 0xA0-byte object via ext_006A5C62 and initializes it via ext_006DDF00, passing nullptr or arg0 as the second argument depending on whether arg1 matches mem_00AAC0D0.
+void* fn_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    void* obj = ext_006A5C62(0xA0);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    void* second = (arg1 == mem_00AAC0D0) ? nullptr : arg0;
+    return ext_006DDF00(obj, arg0, second, arg1, arg2, arg3);
+}
+} // namespace lift_006DDC90
