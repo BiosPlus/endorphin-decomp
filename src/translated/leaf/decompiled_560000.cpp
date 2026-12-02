@@ -9049,3 +9049,39 @@ void __thiscall fn_00565B60(void* self, void* target, void* model) {
     }
 }
 } // namespace lift_00565B60
+
+// [0x00563460] sub_00563460 (101 bytes)
+namespace lift_00563460 {
+// @name ikRootDispatchJointsSimple
+// @summary If sub_00563220(arg1) succeeds, gets the IK root from arg1 and calls sub_00565F00 on each joint in the list, then on the effector.
+// (no direct field accesses: `this` is only forwarded to callees)
+
+extern uint8_t ext_00563220(void* self, uint32_t arg);
+extern void ext_00565F00(void* self, uint32_t model);
+extern uint32_t ext_007C5622(void* self);
+extern int32_t ext_007C563A(void* self);
+extern uint32_t ext_007C5640(void* self);
+extern uint32_t ext_007C5646(void* self);
+
+void fn_00563460(void* self, uint32_t arg1) {
+    if (ext_00563220(self, arg1) == 0) {
+        return;
+    }
+
+    uint32_t root = ext_007C5622(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
+    void* rootPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(root));
+
+    uint32_t joints = ext_007C5646(rootPtr);
+    uint32_t effector = ext_007C5640(rootPtr);
+    int32_t count = ext_007C563A(rootPtr);
+
+    if (count > 0) {
+        const uint32_t* list = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(joints));
+        for (int32_t i = 0; i < count; ++i) {
+            ext_00565F00(self, list[i]);
+        }
+    }
+
+    ext_00565F00(self, effector);
+}
+} // namespace lift_00563460
