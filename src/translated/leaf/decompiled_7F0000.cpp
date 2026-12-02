@@ -7735,3 +7735,209 @@ void __cdecl sub_007F6210(uint32_t mesh, float* out_transform, float* out_inerti
     out_inertia[6] = xz;
 }
 } // namespace lift_007F6210
+
+// [0x007F88F0]
+namespace lift_007F88F0 {
+// @name testSweptObbObbIntersection
+// @summary Swept OBB-vs-OBB Separating Axis Theorem (SAT) intersection test over [0, dt] returning earliest contact time
+
+static inline bool testAxis(float ad0, float ad1, float r, float dt, float* outT) {
+    if (ad0 > r) {
+        if (ad1 > r) {
+            return false;
+        }
+        float t = ((r - ad0) * dt) / (ad1 - ad0);
+        if (t > *outT) {
+            *outT = t;
+        }
+    } else if (ad0 < -r) {
+        if (ad1 < -r) {
+            return false;
+        }
+        float t = ((ad0 + r) * (-dt)) / (ad1 - ad0);
+        if (t > *outT) {
+            *outT = t;
+        }
+    }
+    return true;
+}
+
+extern uint32_t sub_007F88F0(
+    const float* extentsA,
+    const float* matA,
+    const float* velA,
+    const float* extentsB,
+    const float* matB,
+    const float* velB,
+    float dt,
+    float* outT)
+{
+    const float vx = velB[0] - velA[0];
+    const float vy = velB[1] - velA[1];
+    const float vz = velB[2] - velA[2];
+
+    const float d0x = matB[12] - matA[12];
+    const float d0y = matB[13] - matA[13];
+    const float d0z = matB[14] - matA[14];
+
+    const float d1x = d0x + vx * dt;
+    const float d1y = d0y + vy * dt;
+    const float d1z = d0z + vz * dt;
+
+    *outT = 0.0f;
+
+    float C[3][3];
+    float AbsC[3][3];
+    float AD0[3];
+    float AD1[3];
+
+    // Axis A0
+    C[0][0] = matB[0] * matA[0] + matB[1] * matA[1] + matB[2] * matA[2];
+    C[0][1] = matB[4] * matA[0] + matB[5] * matA[1] + matB[6] * matA[2];
+    C[0][2] = matB[8] * matA[0] + matB[9] * matA[1] + matB[10] * matA[2];
+    AD0[0] = d0x * matA[0] + d0y * matA[1] + d0z * matA[2];
+    AD1[0] = d1x * matA[0] + d1y * matA[1] + d1z * matA[2];
+    AbsC[0][0] = std::fabs(C[0][0]);
+    AbsC[0][1] = std::fabs(C[0][1]);
+    AbsC[0][2] = std::fabs(C[0][2]);
+    {
+        float r = extentsA[0] + extentsB[0] * AbsC[0][0] + extentsB[1] * AbsC[0][1] + extentsB[2] * AbsC[0][2];
+        if (!testAxis(AD0[0], AD1[0], r, dt, outT)) return 0;
+    }
+
+    // Axis A1
+    C[1][0] = matB[0] * matA[4] + matB[1] * matA[5] + matB[2] * matA[6];
+    C[1][1] = matB[4] * matA[4] + matB[5] * matA[5] + matB[6] * matA[6];
+    C[1][2] = matB[8] * matA[4] + matB[9] * matA[5] + matB[10] * matA[6];
+    AD0[1] = d0x * matA[4] + d0y * matA[5] + d0z * matA[6];
+    AD1[1] = d1x * matA[4] + d1y * matA[5] + d1z * matA[6];
+    AbsC[1][0] = std::fabs(C[1][0]);
+    AbsC[1][1] = std::fabs(C[1][1]);
+    AbsC[1][2] = std::fabs(C[1][2]);
+    {
+        float r = extentsA[1] + extentsB[0] * AbsC[1][0] + extentsB[1] * AbsC[1][1] + extentsB[2] * AbsC[1][2];
+        if (!testAxis(AD0[1], AD1[1], r, dt, outT)) return 0;
+    }
+
+    // Axis A2
+    C[2][0] = matB[0] * matA[8] + matB[1] * matA[9] + matB[2] * matA[10];
+    C[2][1] = matB[4] * matA[8] + matB[5] * matA[9] + matB[6] * matA[10];
+    C[2][2] = matB[8] * matA[8] + matB[9] * matA[9] + matB[10] * matA[10];
+    AD0[2] = d0x * matA[8] + d0y * matA[9] + d0z * matA[10];
+    AD1[2] = d1x * matA[8] + d1y * matA[9] + d1z * matA[10];
+    AbsC[2][0] = std::fabs(C[2][0]);
+    AbsC[2][1] = std::fabs(C[2][1]);
+    AbsC[2][2] = std::fabs(C[2][2]);
+    {
+        float r = extentsA[2] + extentsB[0] * AbsC[2][0] + extentsB[1] * AbsC[2][1] + extentsB[2] * AbsC[2][2];
+        if (!testAxis(AD0[2], AD1[2], r, dt, outT)) return 0;
+    }
+
+    // Axis B0
+    {
+        float bd0 = d0x * matB[0] + d0y * matB[1] + d0z * matB[2];
+        float bd1 = d1x * matB[0] + d1y * matB[1] + d1z * matB[2];
+        float r = extentsB[0] + extentsA[0] * AbsC[0][0] + extentsA[1] * AbsC[1][0] + extentsA[2] * AbsC[2][0];
+        if (!testAxis(bd0, bd1, r, dt, outT)) return 0;
+    }
+
+    // Axis B1
+    {
+        float bd0 = d0x * matB[4] + d0y * matB[5] + d0z * matB[6];
+        float bd1 = d1x * matB[4] + d1y * matB[5] + d1z * matB[6];
+        float r = extentsB[1] + extentsA[0] * AbsC[0][1] + extentsA[1] * AbsC[1][1] + extentsA[2] * AbsC[2][1];
+        if (!testAxis(bd0, bd1, r, dt, outT)) return 0;
+    }
+
+    // Axis B2
+    {
+        float bd0 = d0x * matB[8] + d0y * matB[9] + d0z * matB[10];
+        float bd1 = d1x * matB[8] + d1y * matB[9] + d1z * matB[10];
+        float r = extentsB[2] + extentsA[0] * AbsC[0][2] + extentsA[1] * AbsC[1][2] + extentsA[2] * AbsC[2][2];
+        if (!testAxis(bd0, bd1, r, dt, outT)) return 0;
+    }
+
+    // Axis A0 x B0
+    {
+        float ad0 = AD0[2] * C[1][0] - AD0[1] * C[2][0];
+        float ad1 = AD1[2] * C[1][0] - AD1[1] * C[2][0];
+        float r0 = extentsA[1] * AbsC[2][0] + extentsA[2] * AbsC[1][0];
+        float r1 = extentsB[1] * AbsC[0][2] + extentsB[2] * AbsC[0][1];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A0 x B1
+    {
+        float ad0 = AD0[2] * C[1][1] - AD0[1] * C[2][1];
+        float ad1 = AD1[2] * C[1][1] - AD1[1] * C[2][1];
+        float r0 = extentsA[1] * AbsC[2][1] + extentsA[2] * AbsC[1][1];
+        float r1 = extentsB[0] * AbsC[0][2] + extentsB[2] * AbsC[0][0];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A0 x B2
+    {
+        float ad0 = AD0[2] * C[1][2] - AD0[1] * C[2][2];
+        float ad1 = AD1[2] * C[1][2] - AD1[1] * C[2][2];
+        float r0 = extentsA[1] * AbsC[2][2] + extentsA[2] * AbsC[1][2];
+        float r1 = extentsB[0] * AbsC[0][1] + extentsB[1] * AbsC[0][0];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A1 x B0
+    {
+        float ad0 = AD0[0] * C[2][0] - AD0[2] * C[0][0];
+        float ad1 = AD1[0] * C[2][0] - AD1[2] * C[0][0];
+        float r0 = extentsA[0] * AbsC[2][0] + extentsA[2] * AbsC[0][0];
+        float r1 = extentsB[1] * AbsC[1][2] + extentsB[2] * AbsC[1][1];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A1 x B1
+    {
+        float ad0 = AD0[0] * C[2][1] - AD0[2] * C[0][1];
+        float ad1 = AD1[0] * C[2][1] - AD1[2] * C[0][1];
+        float r0 = extentsA[0] * AbsC[2][1] + extentsA[2] * AbsC[0][1];
+        float r1 = extentsB[0] * AbsC[1][2] + extentsB[2] * AbsC[1][0];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A1 x B2
+    {
+        float ad0 = AD0[0] * C[2][2] - AD0[2] * C[0][2];
+        float ad1 = AD1[0] * C[2][2] - AD1[2] * C[0][2];
+        float r0 = extentsA[0] * AbsC[2][2] + extentsA[2] * AbsC[0][2];
+        float r1 = extentsB[0] * AbsC[1][1] + extentsB[1] * AbsC[1][0];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A2 x B0
+    {
+        float ad0 = AD0[1] * C[0][0] - AD0[0] * C[1][0];
+        float ad1 = AD1[1] * C[0][0] - AD1[0] * C[1][0];
+        float r0 = extentsA[0] * AbsC[1][0] + extentsA[1] * AbsC[0][0];
+        float r1 = extentsB[1] * AbsC[2][2] + extentsB[2] * AbsC[2][1];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A2 x B1
+    {
+        float ad0 = AD0[1] * C[0][1] - AD0[0] * C[1][1];
+        float ad1 = AD1[1] * C[0][1] - AD1[0] * C[1][1];
+        float r0 = extentsA[0] * AbsC[1][1] + extentsA[1] * AbsC[0][1];
+        float r1 = extentsB[0] * AbsC[2][2] + extentsB[2] * AbsC[2][0];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    // Axis A2 x B2
+    {
+        float ad0 = AD0[1] * C[0][2] - AD0[0] * C[1][2];
+        float ad1 = AD1[1] * C[0][2] - AD1[0] * C[1][2];
+        float r0 = extentsA[0] * AbsC[1][2] + extentsA[1] * AbsC[0][2];
+        float r1 = extentsB[0] * AbsC[2][1] + extentsB[1] * AbsC[2][0];
+        if (!testAxis(ad0, ad1, r0 + r1, dt, outT)) return 0;
+    }
+
+    return 1;
+}
+} // namespace lift_007F88F0
