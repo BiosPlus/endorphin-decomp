@@ -7361,3 +7361,60 @@ void __thiscall fn_006E6260(void* self, uint32_t value) {
     ext_006E5750(target2, 0x10);
 }
 } // namespace lift_006E6260
+
+// [0x006E41C0]
+namespace lift_006E41C0 {
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __thiscall ext_006CFD30(
+    void* self,
+    int32_t src,
+    uint32_t arg1,
+    uint32_t arg2,
+    uint32_t arg3,
+    uint32_t arg4,
+    float arg5,
+    float arg6,
+    uint32_t arg7,
+    uint32_t arg8);
+
+// @name Unknown::copyFourItems_006E41C0
+// @class Unknown
+// @summary Copies or processes 4 indexed sub-objects from arg0 to self via vtable+0x18, ext_006DEEC0, and ext_006CFD30.
+extern void __thiscall fn_006E41C0(
+    void* self,
+    void* arg0,
+    uint32_t arg1,
+    uint32_t arg2,
+    uint32_t arg3,
+    uint32_t arg4,
+    double arg5,
+    double arg6,
+    uint32_t arg7,
+    uint32_t arg8)
+{
+    using GetItemFn = void* (__thiscall*)(void*, int32_t);
+    auto** selfVtbl = *reinterpret_cast<void***>(self);
+    auto** otherVtbl = *reinterpret_cast<void***>(arg0);
+    auto selfGetItem = reinterpret_cast<GetItemFn>(selfVtbl[6]);
+    auto otherGetItem = reinterpret_cast<GetItemFn>(otherVtbl[6]);
+
+    float f5 = static_cast<float>(arg5);
+    float f6 = static_cast<float>(arg6);
+
+    for (int32_t i = 0; i < 4; ++i) {
+        int32_t src = ext_006DEEC0(otherGetItem(arg0, i));
+        int32_t dst = ext_006DEEC0(selfGetItem(self, i));
+        ext_006CFD30(
+            reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(dst))),
+            src,
+            arg1,
+            arg2,
+            arg3,
+            arg4,
+            f5,
+            f6,
+            arg7,
+            arg8);
+    }
+}
+} // namespace lift_006E41C0
