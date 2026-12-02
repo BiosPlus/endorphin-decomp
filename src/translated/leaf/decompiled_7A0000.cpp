@@ -8693,3 +8693,55 @@ void fn_007A12F0(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_007A12F0
+
+// [0x007AA300]
+namespace lift_007AA300 {
+// @name Chunk3DS::allocAndInitRoot
+// @class Chunk3DS
+// @summary Allocates a 3DS root chunk block, sets its chunk tag based on mode (1=0x4D4D, 2=0xC23D, 3=0x3DAA), stores it in slot, and initializes chunks for mode 2.
+
+
+void ext_007AA510(uint32_t idx);
+void ext_007B2C20(void** slot);
+void ext_007B9620(void* slot, uint32_t mode);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+void fn_007AA300(void** slot, uint32_t mode) {
+    void* block = nullptr;
+
+    if (slot == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B2C20(&block);
+
+    if (mem_00B61218 != 0) {
+        ext_007AA510(0xe);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    switch (mode) {
+    case 1:
+        *reinterpret_cast<uint32_t*>(block) = 0x4D4D;
+        break;
+    case 2:
+        *reinterpret_cast<uint32_t*>(block) = 0xC23D;
+        break;
+    case 3:
+        *reinterpret_cast<uint32_t*>(block) = 0x3DAA;
+        break;
+    default:
+        break;
+    }
+
+    *slot = block;
+    ext_007B9620(slot, 2);
+}
+} // namespace lift_007AA300
