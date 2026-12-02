@@ -7504,3 +7504,170 @@ uint8_t fn_00749050(void* self, void* owner, uint32_t n, const uint8_t* recs, co
     return 1;
 }
 } // namespace lift_00749050
+
+// [0x00748890] sub_00748890 (368 bytes)
+namespace lift_00748890 {
+extern void* __thiscall ext_006B9D10(void* ecx);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006DC6A0(void* self, const char* name);
+extern void __thiscall ext_00748A00(void* self, void* dst, uint32_t a, uint32_t b, uint32_t c);
+extern void __thiscall ext_0074A670(void* self, void* dst, uint32_t a, uint32_t b, uint32_t c);
+extern void __thiscall ext_0074A9E0(void* self, void* dst, uint32_t a, uint32_t b, uint32_t c);
+extern void __thiscall ext_006B9D70(void* self);
+
+namespace {
+
+using VtableFn28 = void(__thiscall*)(void* self, const char* name);
+
+inline void call_vtable_28(void* obj, const char* name) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<VtableFn28>(vtbl[0x28 / sizeof(void*)])(obj, name);
+}
+
+inline const char* get_local_cstr(void* local_str) {
+    return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(local_str))));
+}
+
+}  // namespace
+
+// @name Unknown::dispatchChannelRecords_00748890
+// @class Unknown
+// @summary Iterates over channel/source arrays, registers a named entry on each target, and dispatches vec3/scalar record sets; returns true.
+// @field Unknown +0x288 uint32_t count_0x288
+// @field Unknown +0x29C void** field_0x29C
+// @field Unknown +0x2E4 void** field_0x2E4
+// @field Unknown +0x2FC void** field_0x2FC
+bool __thiscall fn_00748890(void* self) {
+    uint8_t local_str[64]{};
+    ext_006B9D10(local_str);
+    ext_006B9EC0(local_str, reinterpret_cast<const char*>(0x00AAE5DC));
+
+    uint32_t count = lift_field<uint32_t>(self, 0x288);
+    for (uint32_t i = 0; i < count; ++i) {
+        void* item_2e4 = lift_field<void**>(self, 0x2E4)[i];
+        void* item_29c = lift_field<void**>(self, 0x29C)[i];
+
+        ext_006DC6A0(item_2e4, get_local_cstr(local_str));
+
+        item_2e4 = lift_field<void**>(self, 0x2E4)[i];
+        call_vtable_28(item_2e4, get_local_cstr(local_str));
+
+        ext_00748A00(
+            self,
+            lift_field<void**>(self, 0x2E4)[i],
+            lift_field<uint32_t>(item_29c, 0x28),
+            lift_field<uint32_t>(item_29c, 0x30),
+            lift_field<uint32_t>(item_29c, 0x34));
+
+        ext_0074A670(
+            self,
+            lift_field<void**>(self, 0x2E4)[i],
+            lift_field<uint32_t>(item_29c, 0x38),
+            lift_field<uint32_t>(item_29c, 0x40),
+            lift_field<uint32_t>(item_29c, 0x44));
+
+        ext_0074A9E0(
+            self,
+            lift_field<void**>(self, 0x2E4)[i],
+            lift_field<uint32_t>(item_29c, 0x48),
+            lift_field<uint32_t>(item_29c, 0x50),
+            lift_field<uint32_t>(item_29c, 0x54));
+
+        void* item_2fc = lift_field<void**>(self, 0x2FC)[i];
+        ext_006DC6A0(item_2fc, get_local_cstr(local_str));
+
+        item_2fc = lift_field<void**>(self, 0x2FC)[i];
+        call_vtable_28(item_2fc, get_local_cstr(local_str));
+
+        ext_00748A00(
+            self,
+            lift_field<void**>(self, 0x2FC)[i],
+            lift_field<uint32_t>(item_29c, 0x70),
+            lift_field<uint32_t>(item_29c, 0x78),
+            lift_field<uint32_t>(item_29c, 0x7C));
+    }
+
+    ext_006B9D70(local_str);
+    return true;
+}
+} // namespace lift_00748890
+
+// [0x00748590]
+namespace lift_00748590 {
+// @name Unknown::SyncItemsAndChannels_00748590
+// @class Unknown
+// @summary Initializes a local string, iterates over items to find/create and configure them, processes vec3 records, forwards scaled values, and returns true.
+// @field Unknown +0x180 void** field_0x180
+// @field Unknown +0x1B0 void** field_0x1b0
+// @field Unknown +0x1B8 uint32_t field_0x1b8
+// @field Unknown +0x1CC uint8_t** field_0x1cc
+
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __thiscall ext_006DC6A0(void* self, const char* name);
+extern void __thiscall ext_00748A00(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern bool __thiscall ext_00749EB0(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern uint32_t __thiscall ext_006C31E0(void* self);
+extern void __thiscall ext_00700AC0(void* self, double value);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern double mem_009334D8;
+
+extern uint8_t __thiscall fn_00748590(void* self) {
+    uint8_t local_str[64];
+    ext_006B9D10(local_str);
+    ext_006B9EC0(local_str, (const char*)0x00AAE5DC);
+
+    uint32_t count = lift_field<uint32_t>(self, 0x1B8);
+    for (uint32_t i = 0; i < count; ++i) {
+        void** arr_1b0 = lift_field<void**>(self, 0x1B0);
+        uint8_t** arr_1cc = lift_field<uint8_t**>(self, 0x1CC);
+
+        void* item = arr_1b0[i];
+        uint8_t* entry = arr_1cc[i];
+
+        int32_t name_ptr = ext_006E7460(local_str);
+        ext_006DC6A0(item, (const char*)(uintptr_t)name_ptr);
+
+        arr_1b0 = lift_field<void**>(self, 0x1B0);
+        item = arr_1b0[i];
+        int32_t name_ptr2 = ext_006E7460(local_str);
+        void** vtable = *(void***)item;
+        ((void(__thiscall*)(void*, int32_t))vtable[0x28 / 4])(item, name_ptr2);
+
+        arr_1b0 = lift_field<void**>(self, 0x1B0);
+        ext_00748A00(
+            self,
+            arr_1b0[i],
+            *(uint32_t*)(entry + 0x28),
+            *(uint32_t*)(entry + 0x30),
+            *(uint32_t*)(entry + 0x34)
+        );
+
+        arr_1b0 = lift_field<void**>(self, 0x1B0);
+        ext_00749EB0(
+            self,
+            arr_1b0[i],
+            *(uint32_t*)(entry + 0x38),
+            *(uint32_t*)(entry + 0x40),
+            *(uint32_t*)(entry + 0x44)
+        );
+
+        uint8_t** arr_180 = lift_field<uint8_t**>(self, 0x180);
+        float fval = *(float*)(arr_180[i] + 0x24);
+        double dval = (double)fval * mem_009334D8;
+
+        arr_1b0 = lift_field<void**>(self, 0x1B0);
+        uint32_t child = ext_006C31E0(arr_1b0[i]);
+        ext_00700AC0((void*)(uintptr_t)child, dval);
+
+        count = lift_field<uint32_t>(self, 0x1B8);
+    }
+
+    ext_006B9D70(local_str);
+    return 1;
+}
+} // namespace lift_00748590
