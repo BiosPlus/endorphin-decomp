@@ -7600,3 +7600,32 @@ void sub_007A9760(void* self, const char* name, uint32_t* out) {
     *out = result;
 }
 } // namespace lift_007A9760
+
+// [0x007A34F0]
+namespace lift_007A34F0 {
+// @name Get3dsMaterialCount
+// @summary Parses 3DS materials for the given database and returns the material count.
+// @field Database3ds +0x0C void* materialsArray
+
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A95F0(void* self);
+extern uint8_t mem_00B61219;
+
+uint32_t fn_007A34F0(void* db) {
+    if (db == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+
+    ext_007A95F0(db);
+    void* materials = lift_field<void*>(db, 0x0C);
+    if (materials == nullptr) {
+        return 0;
+    }
+
+    return lift_field<uint32_t>(materials, 0x00);
+}
+} // namespace lift_007A34F0
