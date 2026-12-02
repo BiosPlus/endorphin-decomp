@@ -128292,74 +128292,6 @@ void* fn_005BAAC0(void* self, void* arg2) {
 } // namespace lift_0046D3F0
 } // namespace lift_005BAAC0
 
-// [0x005BAB60] ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::vfunc_44 (159 bytes)
-namespace lift_005BAB60 {
-// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::vfunc_44
-// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>
-// @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
-namespace lift_0046D3F0 {
-// Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_005B6C20(void* self);
-// Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_00672110(void* self, void* value);
-// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other);
-// Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self);
-// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info);
-// Throw info for the null-source exception path (0x009DEC1C).
-extern char mem_009DEC1C;
-
-// 32-bit pointer load (target is 32-bit x86; pointers and vtable slots are 4 bytes).
-inline void* load_ptr(const void* base, ptrdiff_t offset) {
-    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, offset)));
-}
-
-// Reads the vtable slot at byte offset `slot_off` of object `obj`.
-inline void* vtable_slot(void* obj, ptrdiff_t slot_off) {
-    void* vtable = load_ptr(obj, 0x00);
-    return load_ptr(vtable, slot_off);
-}
-
-using ThiscallVoid1 = void(__thiscall*)(void* self, void* arg);
-using ThiscallPtr2 = void*(__thiscall*)(void* self, void* a, void* b);
-
-// @name ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43
-// @class ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>
-// @summary Wrapper: resolves the source value from self->field_0x00 into a temporary, assigns it into self, releases the temporary, then forwards (self, arg2) to self->field_0x04's vfunc at slot 0x AC; throws DerivedException if the source is null.
-// @field ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0> +0x00 void* field_0x00
-// @field ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0> +0x04 void* field_0x04
-// Note: the wrapper takes its object as the first stack argument (ecx is unused); ret 8.
-void* fn_005BAB60(void* self, void* arg2) {
-    void* src = load_ptr(self, 0x00);
-    if (src == nullptr) {
-        // Null source: throw DerivedException.
-        alignas(8) unsigned char exc[16] = {};
-        ext_0046C3C0(exc);
-        ext_006A6DD2(exc, &mem_009DEC1C);
-        std::abort();
-    }
-
-    // Build temporary {field_0x00, field_0x04} from the source value.
-    alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_005B6C20(src);
-    ext_00672110(tmp, value);
-
-    // Assign into self, then release the temporary's field_0x04 if present.
-    ext_0041CF50(self, tmp);
-    void* release_obj = load_ptr(tmp, 0x04);
-    if (release_obj != nullptr) {
-        reinterpret_cast<ThiscallVoid1>(vtable_slot(release_obj, 0x78))(release_obj, tmp);
-    }
-
-    // Forward to self->field_0x04's vfunc at slot 0xAC with (self, arg2).
-    void* child = load_ptr(self, 0x04);
-    return reinterpret_cast<ThiscallPtr2>(vtable_slot(child, 0xB0))(child, self, arg2);
-}
-} // namespace lift_0046D3F0
-} // namespace lift_005BAB60
-
 // [0x005BAC00] ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::vfunc_45 (159 bytes)
 namespace lift_005BAC00 {
 // @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::vfunc_45
@@ -156226,63 +156158,6 @@ void fn_005FEC60(void* self, void* out) {
 }
 } // namespace lift_0046C930
 } // namespace lift_005FEC60
-
-// [0x005FED10] ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>::vfunc_44 (170 bytes)
-namespace lift_005FED10 {
-// @name ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>::vfunc_44
-// @class ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>
-// @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
-namespace lift_0046C930 {
-// Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_006036A0(void* self);
-// Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value);
-// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other);
-// Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self);
-// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info);
-// Throw info RDATA for the DerivedException throw
-extern int mem_009DEC1C;
-
-// @name ExprParser::ReadMethodType<ImageExporter>::vfunc_46
-// @class ExprParser::ReadMethodType<ImageExporter, float, {public: float __thiscall ImageExporter::getFrameRate(void) const, 0}, 0>
-// @summary Reads a float from this->field_0x00 and, via a temp, assigns it into this, then dispatches this->field_0x04->vfunc_46(this, out); throws if field_0x00 is null.
-// @field ExprParser::ReadMethodType<ImageExporter> +0x00 void* field_0x00
-// @field ExprParser::ReadMethodType<ImageExporter> +0x04 void* field_0x04
-void fn_005FED10(void* self, void* out) {
-    void* src = lift_field<void*>(self, 0x00);
-    if (src == nullptr) {
-        // Original: construct DerivedException in a local and raise it via CxxThrowException.
-        alignas(8) uint8_t exc[16] = {};
-        ext_0046C3C0(exc);
-        ext_006A6DD2(exc, reinterpret_cast<const void*>(&mem_009DEC1C));
-        return;
-    }
-
-    float value = ext_006036A0(src);
-
-    alignas(8) uint8_t temp[8] = {};
-    ext_00672080(temp, value);
-    ext_0041CF50(self, temp);
-
-    // Release the temp's field_0x04 (vtable slot 0x78) if it is set.
-    void* temp_obj = lift_field<void*>(temp, 0x04);
-    if (temp_obj != nullptr) {
-        void* vtbl = lift_field<void*>(temp_obj, 0x00);
-        void* release_fn = lift_field<void*>(vtbl, 0x78);
-        reinterpret_cast<void (*)(void*, void*)>(release_fn)(temp_obj, temp);
-    }
-
-    // self->field_0x04->vfunc_46(self, out)  (vtable slot 0xB8)
-    void* obj = lift_field<void*>(self, 0x04);
-    void* vtbl = lift_field<void*>(obj, 0x00);
-    void* dispatch_fn = lift_field<void*>(vtbl, 0xB0);
-    reinterpret_cast<void (*)(void*, void*, void*)>(dispatch_fn)(obj, self, out);
-}
-} // namespace lift_0046C930
-} // namespace lift_005FED10
 
 // [0x005FEDC0] ExprParser::ReadMethodType<Sensor, float, &[thunk]: __thiscall Sensor::`vcall'{80, {flat}}, 1>::vfunc_45 (170 bytes)
 namespace lift_005FEDC0 {
@@ -186436,112 +186311,6 @@ float fn_00695C30(void* self, void* extra) {
 } // namespace lift_00695830
 } // namespace lift_00695C30
 
-// [0x005FCC90] ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>::vfunc_42 (158 bytes)
-namespace lift_005FCC90 {
-// Callees (raw entry points; called through typed casts below)
-extern void ext_00672110();
-// Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0();
-// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
-
-// RTTI/ThrowInfo address for the exception raised on a null target (VA 0x009DEC1C).
-static constexpr uintptr_t kThrowInfoVA_005FCC90 = 0x009DEC1C;
-
-// Virtual slots used by the original (byte offset / 4 = slot index).
-using VSlotNoArgs  = void* (*)(void* self);                          // slot 14 (+0x38)
-using VSlotMatch   = bool  (*)(void* self, void** slot, void* arg2); // slot 42 (+0xA8)
-using VSlotRelease = void  (*)(void* self, void** scratch);          // slot 30 (+0x78)
-
-// @name ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, Sensor::getMutableVector3, 1>::vfunc_42
-// @class ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>
-// @summary Dereferences the holder's target, obtains a value from its slot-14 virtual, wraps it via sub_00672110, asks the target's slot-42 virtual to match it against arg2, releases the wrapper, and returns the bool result; throws if the target is null.
-// @field ExprParser::ValuePtrType +0x00 void* target
-bool fn_005FCC90(void** holder, void* arg2) {
-    void* obj = holder[0];
-    if (obj == nullptr) {
-        // Original builds a local exception object (sub_0046C3C0), then throws via the CRT thunk.
-        alignas(8) unsigned char exc[0x28] = {};
-        reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(exc);
-        reinterpret_cast<void (*)(void*, const void*)>(ext_006A6DD2)(exc, reinterpret_cast<const void*>(kThrowInfoVA_005FCC90));
-        return false;
-    }
-
-    void* value = reinterpret_cast<VSlotNoArgs>((*static_cast<void***>(obj))[14])(obj);
-
-    void* wrapper = nullptr;
-    reinterpret_cast<void (*)(void*, void*)>(ext_00672110)(&wrapper, value);
-
-    bool result = false;
-    if (wrapper != nullptr) {
-        void* wrapped = wrapper;
-        result = reinterpret_cast<VSlotMatch>((*static_cast<void***>(wrapped))[42])(wrapped, &wrapper, arg2);
-        void* scratch = nullptr;
-        reinterpret_cast<VSlotRelease>((*static_cast<void***>(wrapped))[30])(wrapped, &scratch);
-    }
-    return result;
-}
-} // namespace lift_005FCC90
-
-    // [0x005FCDE0] Both arguments are stack arguments (ret 8); holder is at [esp+4] on entry.
-namespace lift_005FCDE0 {
-// Known callee 0x00672110: sub_00672110 (52B). Constructs a 0x08-byte temporary from a value.
-extern void ext_00672110(void* tmp, void* value);
-// Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy of field_0x04/field_0x00).
-extern void* ext_0041CF50(void* self, void* other);
-// Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception object with fixed message).
-extern void ext_0046C3C0();
-// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2();
-
-// @name ExprParser::ReadMethodType<Sensor,...>::vfunc_44 (ValuePtrType forward-through-source)
-// @class ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>
-// @summary Takes the source pointer in holder->field_0x00, reads a value through its vtable slot 0x38, assigns it into holder via a temporary, releases the temporary, then forwards the call to holder->field_0x04's vtable slot 0xB0; throws if the source pointer is null.
-// @field ExprParser::ValuePtrType +0x00 void* field_0x00
-// @field ExprParser::ValuePtrType +0x04 void* field_0x04
-void* fn_005FCDE0(void* holder, void* arg2) {
-
-void* const src = *static_cast<void**>(holder);
-    if (src == nullptr) {
-        // Null source: build a CRT exception object and throw through the thunk.
-        ext_0046C3C0();
-        ext_006A6DD2();
-        return nullptr;
-    }
-
-    // Vtable slot 0x38 on src (index 14): value = src->getValue().
-    void** const srcVt = *static_cast<void***>(src);
-    using GetValueFn = void* (*)(void*);
-    const auto getValue = reinterpret_cast<GetValueFn>(srcVt[14]);
-    void* const value = getValue(src);
-
-    // Temporary object built from the value (lea ecx,[esp+8] after push eax).
-    struct Tmp {
-        void* field_0x00;
-        void* field_0x04;
-    } tmp{};
-    ext_00672110(&tmp, value);
-
-    // holder <- tmp (guarded self-assignment copy).
-    ext_0041CF50(holder, &tmp);
-
-    // Release tmp.field_0x04 via its vtable slot 0x78 (index 30), arg = &tmp.
-    if (tmp.field_0x04 != nullptr) {
-        void** const relVt = *static_cast<void***>(tmp.field_0x04);
-        using ReleaseFn = void (*)(void*, void*);
-        const auto release = reinterpret_cast<ReleaseFn>(relVt[30]);
-        release(tmp.field_0x04, &tmp);
-    }
-
-    // Forward: holder->field_0x04->vtable slot 0xB0 (index 44)(holder, arg2).
-    void* const obj = lift_field<void*>(holder, 0x04);
-    void** const objVt = *static_cast<void***>(obj);
-    using ForwardFn = void* (*)(void*, void*, void*);
-    const auto forward = reinterpret_cast<ForwardFn>(objVt[44]);
-    return forward(obj, holder, arg2);
-}
-} // namespace lift_005FCDE0
-
 // [0x005FCF40]
 namespace lift_005FCF40 {
 // Known callee 0x00672110 (sub_00672110): constructs a temporary from a value (thiscall, one stack arg).
@@ -187953,3 +187722,44 @@ void fn_0066FFC0(void* self) {
     reinterpret_cast<void (*)(void*, void*)>(notify)(sub, self);
 }
 } // namespace lift_0066FFC0
+
+// [0x005FCC90] ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>::vfunc_42 (158 bytes)
+namespace lift_005FCC90 {
+extern void ext_00672110(void* tmp, void* value);
+extern void* ext_0046C3C0(void* self);
+extern void ext_006A6DD2(void* object, void* throwInfo);
+extern int mem_009DEC1C;
+
+static inline void* vslot(void* self, int slot) {
+    return static_cast<void**>(*static_cast<void**>(self))[slot];
+}
+
+// @name ExprParser::ReadMethodType::vfunc_42 (Sensor::getMutableVector3)
+// @class ExprParser::ReadMethodType<Sensor, NM::Vector3 const &, &private: class NM::Vector3 const & __thiscall Sensor::getMutableVector3(void) const, 1>
+// @summary Calls vslot +0x38 on the holder object, wraps the result in a temp via ext_00672110, forwards to vslot +0xA8 with the out pointer, then releases the temp via vslot +0x78; throws if the holder is null.
+bool fn_005FCC90(void* pp, void* out) {
+    void* obj = *static_cast<void**>(pp);
+    if (obj == nullptr) {
+        alignas(8) unsigned char exc[16] = {};
+        ext_0046C3C0(exc);
+        ext_006A6DD2(exc, &mem_009DEC1C);
+        return false;
+    }
+
+    using ValueFn = void* (*)(void*);
+    void* value = reinterpret_cast<ValueFn>(vslot(obj, 14))(obj);
+
+    void* tmp[2] = {};
+    ext_00672110(tmp, value);
+    void* obj2 = tmp[1];
+
+    using ForwardFn = bool (*)(void*, void*, void*);
+    bool result = reinterpret_cast<ForwardFn>(vslot(obj2, 42))(obj2, tmp, out);
+
+    if (obj2 != nullptr) {
+        using ReleaseFn = void (*)(void*, void*);
+        reinterpret_cast<ReleaseFn>(vslot(obj2, 30))(obj2, tmp);
+    }
+    return result;
+}
+} // namespace lift_005FCC90
