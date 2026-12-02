@@ -842,7 +842,7 @@ struct Unknown_Fields {
     // +0x8   void*                    out_end  (evidence: 0x006664B0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    ownedB  (evidence: 0x0050EDF0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    ownedObjectA  (evidence: 0x007892B0) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    owner  (evidence: 0x007DE040, 0x007DFB60) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    owner  (evidence: 0x004FB710, 0x007DE040, 0x007DFB60) // CONFLICT: multiple definitions at +0x8
     // +0x8   uintptr_t                ownerA  (evidence: 0x007D5F50) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    p_link_a  (evidence: 0x005C1310) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    parent  (evidence: 0x005942D0, 0x006FA870) // CONFLICT: multiple definitions at +0x8

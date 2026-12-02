@@ -4695,3 +4695,230 @@ void* __cdecl sub_004F2B30(void* frame_ebp) {
     return mem_004F2B1D;
 }
 } // namespace lift_004F2B30
+
+// [0x004FB710] sub_004FB710 (874 bytes)
+namespace lift_004FB710 {
+// MSVC std::string (28 bytes); std::vector entries share this size.
+struct MsvcString28 {
+    alignas(8) uint8_t bytes[0x1c];
+};
+
+// Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
+extern int32_t ext_00594000(void);
+extern void ext_00469040(void* self, void* obj, void* v);
+extern void ext_00666120(void* self);
+extern void ext_00559180(void* self, uint32_t flag);
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new forwarder, cdecl, size in arg).
+extern void* ext_006A5C62(size_t size);
+// Known callee 0x005A9110: Unknown::ctor_005A9110 (constructor, returns self.)
+extern void* ext_005A9110(void* self);
+// Known callee 0x00472420: Unknown::initOrResetStage_00472420
+extern void ext_00472420(void* self);
+// Known callee 0x005A0FF0: sub_005A0FF0 (looks up key, returns pointer.)
+extern void* ext_005A0FF0(void* self, void* key, uint32_t flag);
+// Known callee 0x005A7570: sub_005A7570 (copies state from src.)
+extern void ext_005A7570(void* self, void* src);
+// Known callee 0x005A1070: sub_005A1070 (initializes subobject and node tree.)
+extern void ext_005A1070(void* self, uint32_t arg0);
+// Known callee 0x00584A10: getStringFieldOrFallback_00584A10 (returns pointer into this.)
+extern void* ext_00584A10(void* self);
+// Known callee 0x0059B4B0: Node::addChildWithId (adds child item.)
+extern void ext_0059B4B0(void* self, void* item);
+extern void ext_0059A8D0(void* self, void* arg);
+// Known callee 0x0059DBA0: SetTargetAndAssignIndexedString
+extern void ext_0059DBA0(void* self, void* arg1);
+// Known callee 0x005B0CA0: initNodeWithMapsAndMatrix (constructor, returns self.)
+extern void* ext_005B0CA0(void* self);
+// Known callee 0x00479990: StringMapTree::insertKeyOrThrow_00479990
+extern void* ext_00479990(void* self, MsvcString28 key);
+// Known callee 0x004FB660: ThrowIfNullLookup
+extern void* ext_004FB660(void* self, MsvcString28 name);
+extern void ext_005B0780(void* self);
+// Known callee 0x00468660: sub_00468660 (identical-shape clone of AVIIO::vfunc_23.)
+extern void* ext_00468660(void* self);
+// Known callee 0x0059B5A0: Unknown::mergeRangeEntries_0059B5A0
+extern void ext_0059B5A0(void* self);
+// Known callee 0x004796D0: sub_004796D0
+extern void* ext_004796D0(void* self, MsvcString28 key);
+
+extern void* mem_00925134; // MSVCR80!_invalid_parameter_noinfo (IAT slot)
+extern void* mem_00924FEC; // MSVCP80 basic_string::empty (IAT slot)
+extern void* mem_00924FDC; // MSVCP80 basic_string::operator= (IAT slot)
+extern void* mem_00924FE0; // MSVCP80 basic_string copy ctor (IAT slot)
+
+namespace lift_004FB710 {
+using ThisNoArgPtr = void* (*)(void*);
+using ThisNoArgVoid = void (*)(void*);
+using ThisNoArgByte = uint8_t (*)(void*);
+using ThisPtrArgPtr = void* (*)(void*, void*);
+using ThisPtrArgVoid = void (*)(void*, void*);
+using ThisDeleting = void (*)(void*, int32_t);
+using StrCopyFn = void* (*)(void*, const void*);
+using StrEmptyFn = uint8_t (*)(void*);
+using InvalidParamFn = void (*)(void);
+
+inline void* as_ptr(int32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+inline void* at(void* p, ptrdiff_t off) {
+    return static_cast<uint8_t*>(p) + off;
+}
+
+// Virtual slot at byte offset `off` of the object's vtable.
+inline void* vslot(void* obj, ptrdiff_t off) {
+    return lift_field<void*>(lift_field<void*>(obj, 0), off);
+}
+
+template <typename FP>
+inline FP vfn(void* obj, ptrdiff_t off) {
+    return reinterpret_cast<FP>(vslot(obj, off));
+}
+
+// (end - begin) / 28 for a vector of 28-byte std::string entries.
+inline bool entry_range_empty(void* begin, void* end) {
+    if (begin == nullptr) return true;
+    ptrdiff_t bytes = static_cast<uint8_t*>(end) - static_cast<uint8_t*>(begin);
+    return (bytes / 28) == 0;
+}
+
+inline void invalid_parameter() {
+    (*reinterpret_cast<InvalidParamFn*>(&mem_00925134))();
+}
+
+inline void str_copy_construct(MsvcString28* dst, const void* src) {
+    (*reinterpret_cast<StrCopyFn*>(&mem_00924FE0))(dst, src);
+}
+
+inline void str_assign(void* dst, const void* src) {
+    (*reinterpret_cast<StrCopyFn*>(&mem_00924FDC))(dst, src);
+}
+
+inline uint8_t str_empty(void* self) {
+    return (*reinterpret_cast<StrEmptyFn*>(&mem_00924FEC))(self);
+}
+} // namespace lift_004FB710
+
+// @name Unknown::buildEntryTable_004FB710
+// @class Unknown
+// @summary Builds two sub-objects from a context object, copies string entries from a vector into them, registers nodes, and returns the secondary sub-object (or null).
+// @field Unknown +0x08 void* owner
+void* fn_004FB710(void* self, void* vec, void* ctx) {
+    using namespace lift_004FB710;
+
+    void* owner = lift_field<void*>(self, 0x08);
+
+    void* s = as_ptr(ext_00594000());
+    void* spill10 = s;
+    void* spill14 = lift_field<void*>(s, 0x26c);
+    ext_00469040(owner, spill10, spill14);
+    ext_00666120(lift_field<void*>(owner, 0x38));
+    {
+        void* x = lift_field<void*>(owner, 0x14);
+        void* y = lift_field<void*>(x, 0x34);
+        vfn<ThisNoArgVoid>(y, 0)(y);
+    }
+
+    ext_00559180(ctx, 0);
+    lift_field<void*>(ctx, 0x420) = at(s, 0x168);
+
+    void* spill34 = nullptr;
+    void* p1 = ext_006A5C62(0x65c);
+    void* obj1 = (p1 != nullptr) ? ext_005A9110(p1) : nullptr;
+    lift_field<void*>(ctx, 0x414) = obj1;
+    spill34 = obj1;
+
+    void* result = nullptr;
+
+    if (vfn<ThisNoArgByte>(ctx, 0xe4)(ctx) & 1) {
+        ext_00472420(lift_field<void*>(owner, 0x14));
+
+        // Entry vector (arg1): [+4]=begin, [+8]=end, 28-byte entries.
+        if (entry_range_empty(lift_field<void*>(vec, 4), lift_field<void*>(vec, 8))) {
+            invalid_parameter();
+        }
+        vfn<ThisPtrArgVoid>(ctx, 0x28)(ctx, lift_field<void*>(vec, 4));
+
+        bool skipToTail;
+        if (!vfn<ThisNoArgByte>(ctx, 0xbc)(ctx)) {
+            skipToTail = true;
+        } else if (str_empty(at(ctx, 0xac))) {
+            skipToTail = true;
+        } else if (vfn<ThisNoArgByte>(ctx, 0xc0)(ctx)) {
+            skipToTail = (*static_cast<uint8_t*>(at(ctx, 0x71)) == 0);
+        } else {
+            skipToTail = false;
+        }
+
+        void* obj2 = nullptr;
+        if (!skipToTail) {
+            void* p2 = ext_006A5C62(0x65c);
+            obj2 = (p2 != nullptr) ? ext_005A9110(p2) : nullptr;
+
+            uint32_t flag = (*static_cast<uint8_t*>(at(ctx, 0x71)) == 0) ? 1u : 0u;
+            void* r_a = ext_005A0FF0(obj1, at(ctx, 0xac), flag);
+            ext_005A7570(obj2, r_a);
+            ext_005A1070(obj2, 2);
+            ext_005A1070(obj1, 2);
+
+            void* A = at(obj2, 4);
+            void* B = at(obj1, 4);
+            void* vA = lift_field<void*>(obj2, 4);
+            void* slot = at(vA, 0x5c);
+            void* r1 = vfn<ThisNoArgPtr>(B, 0x24)(B);
+            void* fp = lift_field<void*>(slot, 0);
+            reinterpret_cast<ThisPtrArgVoid>(fp)(A, r1);
+            void* r2 = ext_00584A10(B);
+            vfn<ThisPtrArgVoid>(A, 0x60)(A, r2);
+        } else {
+            spill34 = nullptr;
+            obj2 = obj1;
+        }
+
+        // Tail (shared by both paths).
+        if (entry_range_empty(lift_field<void*>(vec, 4), lift_field<void*>(vec, 8))) {
+            invalid_parameter();
+        }
+        void* begin = lift_field<void*>(vec, 4);
+        str_assign(at(obj2, 0x490), begin);
+
+        ext_0059B4B0(spill10, obj2);
+        void* sub = at(obj2, 4);
+        void* r3 = vfn<ThisPtrArgPtr>(sub, 0x24)(sub, sub);
+        ext_0059A8D0(spill14, r3);
+        ext_0059DBA0(obj2, spill10);
+        void* r4 = vfn<ThisPtrArgPtr>(sub, 0x24)(sub, obj2);
+        MsvcString28 tmp1;
+        str_copy_construct(&tmp1, r4);
+        ext_004796D0(at(spill34, 0x18), tmp1);
+
+        void* p3 = ext_006A5C62(0x84);
+        void* spill30 = p3;
+        void* r5 = (p3 != nullptr) ? ext_005B0CA0(p3) : nullptr;
+        void* r6 = vfn<ThisPtrArgPtr>(sub, 0x24)(sub, r5);
+        MsvcString28 tmp2;
+        str_copy_construct(&tmp2, r6);
+        ext_00479990(at(spill34, 0x524), tmp2);
+        lift_field<void*>(ctx, 0x418) = obj2;
+
+        void* r7 = vfn<ThisNoArgPtr>(sub, 0x24)(sub);
+        MsvcString28 tmp3;
+        str_copy_construct(&tmp3, r7);
+        void* r8 = ext_004FB660(spill30, tmp3);
+        ext_005B0780(r8);
+        vfn<ThisNoArgVoid>(self, 0xac)(self);
+
+        result = obj2;
+    }
+
+    // Common tail.
+    void* r9 = ext_00468660(owner);
+    vfn<ThisNoArgVoid>(r9, 0x64)(r9);
+    ext_0059B5A0(as_ptr(ext_00594000()));
+    if (spill34 != nullptr) {
+        vfn<ThisDeleting>(spill34, 0)(spill34, 1);
+    }
+
+    return result;
+}
+} // namespace lift_004FB710
