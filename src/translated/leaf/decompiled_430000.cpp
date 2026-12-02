@@ -15095,3 +15095,273 @@ void __thiscall fn_00436800(void* self) {
     ext_0040BF20();
 }
 } // namespace lift_00436800
+
+// [0x0043AC70]
+namespace lift_0043AC70 {
+// @name Unknown::ctor_0043AC70
+// @class Unknown
+// @summary Constructs the main document/workspace object, initializing embedded subobjects, key-mapping manager, and UI/timeline/scene managers.
+// @field Unknown +0x00 uint32_t vptr_0
+// @field Unknown +0xd4 uint32_t vptr_d4
+// @field Unknown +0xd8 uint32_t field_0xd8
+// @field Unknown +0xdc void* field_0xdc
+// @field Unknown +0xe0 void* field_0xe0
+// @field Unknown +0xe4 void* keyMappingManager
+// @field Unknown +0xe8 uint8_t field_0xe8[12]
+// @field Unknown +0xf4 uint8_t field_0xf4
+// @field Unknown +0xf5 uint8_t field_0xf5
+// @field Unknown +0xf6 uint8_t field_0xf6
+// @field Unknown +0xf8 uint32_t field_0xf8
+// @field Unknown +0xfc uint32_t field_0xfc
+// @field Unknown +0x100 uint32_t field_0x100
+// @field Unknown +0x104 void* field_0x104
+// @field Unknown +0x108 void* userTimeLine
+// @field Unknown +0x10c void* field_0x10c
+// @field Unknown +0x110 uint32_t field_0x110
+// @field Unknown +0x114 void* field_0x114
+// @field Unknown +0x118 uint32_t field_0x118
+// @field Unknown +0x11c void* field_0x11c
+// @field Unknown +0x120 void* field_0x120
+// @field Unknown +0x124 void* field_0x124
+// @field Unknown +0x128 uint8_t field_0x128[28]
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x14c void* field_0x14c
+// @field Unknown +0x150 void* field_0x150
+// @field Unknown +0x154 void* field_0x154
+// @field Unknown +0x158 void* field_0x158
+// @field Unknown +0x15c void* field_0x15c
+// @field Unknown +0x168 uint32_t field_0x168
+// @field Unknown +0x170 uint32_t field_0x170
+// @field Unknown +0x174 uint32_t field_0x174
+// @field Unknown +0x178 uint32_t field_0x178
+// @field Unknown +0x180 uint32_t field_0x180
+// @field Unknown +0x184 uint32_t field_0x184
+// @field Unknown +0x188 uint32_t field_0x188
+// @field Unknown +0x18c uint8_t field_0x18c[28]
+// @field Unknown +0x1a8 uint32_t field_0x1a8
+// @field Unknown +0x1ac uint32_t field_0x1ac
+// @field Unknown +0x1b0 uint32_t field_0x1b0
+// @field Unknown +0x1b4 uint32_t field_0x1b4
+
+
+struct LiftStr0043AC70 {
+    uint32_t words[7];
+};
+
+extern void __thiscall ext_006A65F2(void* self);
+extern void* __thiscall ext_006658D0(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __cdecl ext_006A5C5C(void* ptr);
+extern void* __thiscall ext_0042E860(void* self);
+extern void* __cdecl ext_006690D0();
+extern void* __thiscall ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);
+extern void __cdecl ext_006A5E60(const char* a, uint32_t b, uint32_t c);
+extern void __thiscall ext_0042E770(void* self);
+extern bool __thiscall ext_00428130(void* self, const void* name);
+extern void* __thiscall ext_00408BE0(void* self);
+extern void* __thiscall ext_00409320(void* self);
+extern void* __thiscall ext_00413DF0(void* self);
+extern void* __thiscall ext_00447290(void* self);
+extern void* __thiscall ext_0041E070(void* self);
+extern void __thiscall ext_0041DE30(void* self);
+extern void* __thiscall ext_0041D890(void* self, uint32_t a1);
+extern void* __thiscall ext_0045FFC0(void* self);
+extern void* __thiscall ext_0043CB90(void* self, void* a1);
+extern void __thiscall ext_0041A920(void* self, uint32_t valuePtr);
+extern void* __thiscall ext_00425DA0(void* self);
+extern void __thiscall ext_00493D90(void* self);
+extern void* __thiscall ext_0044D190(void* self, uint32_t a1);
+extern void* __thiscall ext_00454420(void* self, void* arg);
+extern void* __thiscall ext_004555A0(void* self, uint32_t a1);
+extern void* __thiscall ext_00455480(void* self, void* arg);
+extern void* __cdecl ext_0043AB10();
+extern void __cdecl ext_0043AB70(LiftStr0043AC70 name, uint32_t flag);
+
+extern void* mem_009242FC;
+extern void* mem_00924FE8;
+extern void* mem_00924FE4;
+extern void* mem_00924FF0;
+extern void* mem_00924FF4;
+extern void* mem_00924FE0;
+extern void* mem_00ACDB40;
+extern uint8_t mem_00AD89B1;
+
+namespace {
+
+inline void delete_vslot0(void* obj) {
+    using fn_t = void(__thiscall*)(void*, uint32_t);
+    auto vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<fn_t>(vtbl[0])(obj, 1);
+}
+
+inline void delete_vslot1(void* obj) {
+    using fn_t = void(__thiscall*)(void*, uint32_t);
+    auto vtbl = *reinterpret_cast<void***>(obj);
+    reinterpret_cast<fn_t>(vtbl[1])(obj, 1);
+}
+
+template <typename Ctor>
+inline void replace_vslot1(void* self, uint32_t offset, uint32_t size, Ctor ctor) {
+    void* raw = ext_006A5C62(size);
+    void* obj = raw ? ctor(raw) : nullptr;
+    void* old = lift_field<void*>(self, offset);
+    if (obj != old && old != nullptr) {
+        delete_vslot1(old);
+    }
+    lift_field<void*>(self, offset) = obj;
+}
+
+} // namespace
+
+void* __thiscall fn_0043AC70(void* self) {
+    using mfc_ctor_t = void(__thiscall*)(void*);
+    using str_default_t = void(__thiscall*)(void*);
+    using str_cstr_ctor_t = void(__thiscall*)(void*, const char*);
+    using str_cstr_t = const char*(__thiscall*)(const void*);
+    using str_dtor_t = void(__thiscall*)(void*);
+
+    ext_006A65F2(self);
+    lift_field<uint32_t>(self, 0xD4) = 0x92F88C;
+    lift_field<uint32_t>(self, 0x00) = 0x92FB84;
+    lift_field<uint32_t>(self, 0xD4) = 0x92FB7C;
+
+    lift_field<uint32_t>(self, 0xD8) = 0;
+    lift_field<void*>(self, 0xDC) = nullptr;
+    lift_field<void*>(self, 0xE0) = nullptr;
+    lift_field<void*>(self, 0xE4) = nullptr;
+
+    void* f_e8 = static_cast<uint8_t*>(self) + 0xE8;
+    lift_field<void*>(f_e8, 0x04) = ext_006658D0(f_e8);
+    lift_field<uint32_t>(f_e8, 0x08) = 0;
+
+    lift_field<uint8_t>(self, 0xF4) = 0;
+    lift_field<uint8_t>(self, 0xF5) = 0;
+    lift_field<uint8_t>(self, 0xF6) = 0;
+    for (uint32_t off = 0xF8; off <= 0x114; off += 4) {
+        lift_field<uint32_t>(self, off) = 0;
+    }
+
+    reinterpret_cast<mfc_ctor_t>(mem_009242FC)(static_cast<uint8_t*>(self) + 0x118);
+    lift_field<void*>(self, 0x11C) = nullptr;
+    lift_field<void*>(self, 0x120) = nullptr;
+    lift_field<void*>(self, 0x124) = nullptr;
+
+    reinterpret_cast<str_default_t>(mem_00924FE8)(static_cast<uint8_t*>(self) + 0x128);
+    for (uint32_t off = 0x144; off <= 0x15C; off += 4) {
+        lift_field<uint32_t>(self, off) = 0;
+    }
+    lift_field<uint32_t>(self, 0x170) = 0;
+    lift_field<uint32_t>(self, 0x174) = 0;
+    lift_field<uint32_t>(self, 0x178) = 0;
+    lift_field<uint32_t>(self, 0x168) = 0x92FD04;
+    lift_field<uint32_t>(self, 0x180) = 0;
+    lift_field<uint32_t>(self, 0x184) = 0;
+    lift_field<uint32_t>(self, 0x188) = 0;
+
+    reinterpret_cast<str_cstr_ctor_t>(mem_00924FE4)(
+        static_cast<uint8_t*>(self) + 0x18C, reinterpret_cast<const char*>(0x928B5D));
+    lift_field<uint32_t>(self, 0x1A8) = 0x92BD7C;
+    lift_field<uint32_t>(self, 0x1AC) = 0;
+    lift_field<uint32_t>(self, 0x1B0) = 0x92BD7C;
+    lift_field<uint32_t>(self, 0x1B4) = 0;
+
+    mem_00ACDB40 = self;
+
+    void* raw_km = ext_006A5C62(0x54);
+    void* km = raw_km ? ext_0042E860(raw_km) : nullptr;
+    void* old_km = lift_field<void*>(self, 0xE4);
+    if (km != old_km && old_km != nullptr) {
+        delete_vslot0(old_km);
+    }
+    lift_field<void*>(self, 0xE4) = km;
+
+    LiftStr0043AC70 s1{}, s2{}, s3{};
+    reinterpret_cast<str_cstr_ctor_t>(mem_00924FE4)(&s1, reinterpret_cast<const char*>(0x92E3A0));
+    reinterpret_cast<str_cstr_ctor_t>(mem_00924FE4)(&s2, reinterpret_cast<const char*>(0x92E390));
+    void* km_cur = lift_field<void*>(self, 0xE4);
+    void* obj_static = ext_006690D0();
+    void* path_str = ext_00669AD0(obj_static, &s3, &s2, &s1);
+    const char* path_cstr = reinterpret_cast<str_cstr_t>(mem_00924FF0)(path_str);
+    using km_load_t = void(__thiscall*)(void*, const char*, uint32_t);
+    auto km_vtbl = *reinterpret_cast<void***>(km_cur);
+    reinterpret_cast<km_load_t>(km_vtbl[8])(km_cur, path_cstr, 0);
+    reinterpret_cast<str_dtor_t>(mem_00924FF4)(&s3);
+    reinterpret_cast<str_dtor_t>(mem_00924FF4)(&s2);
+    reinterpret_cast<str_dtor_t>(mem_00924FF4)(&s1);
+
+    if (false) {
+        // Unreachable SEH catch block from 0x0043AEBC..0x0043AF32; retained for reference parity
+        LiftStr0043AC70 c1{}, c2{};
+        reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0)(&c1, reinterpret_cast<const void*>(0xACE0DC));
+        reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0)(&c2, reinterpret_cast<const void*>(0x0));
+        ext_006A5E60(reinterpret_cast<str_cstr_t>(mem_00924FF0)(&c1), 0, 0);
+        void* km_c = lift_field<void*>(self, 0xE4);
+        ext_0042E770(km_c);
+        ext_00428130(km_c, reinterpret_cast<const void*>(0xACDAB0));
+        reinterpret_cast<str_dtor_t>(mem_00924FF4)(&c2);
+        reinterpret_cast<str_dtor_t>(mem_00924FF4)(&c1);
+    }
+
+    replace_vslot1(self, 0xDC, 0x4D8, [](void* p) { return ext_00408BE0(p); });
+    replace_vslot1(self, 0xE0, 0x1C0, [](void* p) { return ext_00409320(p); });
+    replace_vslot1(self, 0x104, 0x1BC, [](void* p) { return ext_00413DF0(p); });
+    replace_vslot1(self, 0x114, 0x1BC, [](void* p) { return ext_00447290(p); });
+
+    void* raw_120 = ext_006A5C62(0x44);
+    void* obj_120 = raw_120 ? ext_0041E070(raw_120) : nullptr;
+    void* old_120 = lift_field<void*>(self, 0x120);
+    if (obj_120 != old_120 && old_120 != nullptr) {
+        ext_0041DE30(old_120);
+        ext_006A5C5C(old_120);
+    }
+    lift_field<void*>(self, 0x120) = obj_120;
+
+    replace_vslot1(self, 0x11C, 0x148, [self](void* p) {
+        return ext_0041D890(p, lift_field<uint32_t>(self, 0x120));
+    });
+    replace_vslot1(self, 0x108, 0x2E8, [](void* p) { return ext_0045FFC0(p); });
+    replace_vslot1(self, 0x10C, 0x148, [self](void* p) {
+        return ext_0043CB90(p, lift_field<void*>(self, 0x108));
+    });
+
+    void* dc_ptr = lift_field<void*>(self, 0xDC);
+    uint32_t vec_val = dc_ptr ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(dc_ptr) + 0xB0)) : 0;
+    void* tl = lift_field<void*>(self, 0x108);
+    ext_0041A920(static_cast<uint8_t*>(tl) + 0x54, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec_val)));
+
+    mem_00AD89B1 = 1;
+
+    void* raw_14c = ext_006A5C62(0x4);
+    void* obj_14c = raw_14c ? ext_00425DA0(raw_14c) : nullptr;
+    void* old_14c = lift_field<void*>(self, 0x14C);
+    if (obj_14c != old_14c && old_14c != nullptr) {
+        ext_00493D90(old_14c);
+        ext_006A5C5C(old_14c);
+    }
+    lift_field<void*>(self, 0x14C) = obj_14c;
+
+    void* old_124 = lift_field<void*>(self, 0x124);
+    if (old_124 != nullptr) {
+        delete_vslot1(old_124);
+    }
+    lift_field<void*>(self, 0x124) = nullptr;
+
+    replace_vslot1(self, 0x154, 0xD7C, [](void* p) { return ext_0044D190(p, 0); });
+    replace_vslot1(self, 0x150, 0x154, [self](void* p) {
+        return ext_00454420(p, lift_field<void*>(self, 0x154));
+    });
+    replace_vslot1(self, 0x15C, 0x16C, [](void* p) { return ext_004555A0(p, 0); });
+    replace_vslot1(self, 0x158, 0x148, [self](void* p) {
+        return ext_00455480(p, lift_field<void*>(self, 0x15C));
+    });
+
+    ext_0043AB10();
+
+    LiftStr0043AC70 reg_str{};
+    reinterpret_cast<str_cstr_ctor_t>(mem_00924FE4)(&reg_str, reinterpret_cast<const char*>(0x92EE24));
+    ext_0043AB70(reg_str, 0);
+
+    return self;
+}
+} // namespace lift_0043AC70
