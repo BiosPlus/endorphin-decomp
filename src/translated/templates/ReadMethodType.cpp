@@ -187763,3 +187763,55 @@ bool fn_005FCC90(void* pp, void* out) {
     return result;
 }
 } // namespace lift_005FCC90
+
+// [0x005BAB60] ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::vfunc_44 (159 bytes)
+namespace lift_005BAB60 {
+// @name ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>::vfunc_44
+// @class ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1>
+// @summary Resolves the source value from self->field_0x00 into a temporary, assigns it into self, releases the temporary, then forwards (self, arg2) to self->field_0x04's vfunc at slot 0xB0; throws DerivedException if the source is null.
+// @field ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1> +0x00 void* field_0x00
+// @field ExprParser::ReadMethodType<NMData::MetaBodyData, NM::Vector3 const &, {public: class NM::Vector3 const & __thiscall NMData::MetaBodyData::getForce(void) const, 0}, 1> +0x04 void* field_0x04
+
+
+extern void* ext_005B6BC0(void* self);
+extern void* ext_00672110(void* self, void* value);
+extern void* ext_0041CF50(void* self, void* other);
+extern void* ext_0046C3C0(void* self);
+extern void ext_006A6DD2(void* object, const void* throw_info);
+extern char mem_009DEC1C;
+
+inline void* load_ptr(const void* base, ptrdiff_t offset) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, offset)));
+}
+
+inline void* vtable_slot(void* obj, ptrdiff_t slot_off) {
+    void* vtable = load_ptr(obj, 0x00);
+    return load_ptr(vtable, slot_off);
+}
+
+using ThiscallVoid1 = void(__thiscall*)(void* self, void* arg);
+using ThiscallPtr2 = void*(__thiscall*)(void* self, void* a, void* b);
+
+void* fn_005BAB60(void* self, void* arg2) {
+    void* src = load_ptr(self, 0x00);
+    if (src == nullptr) {
+        alignas(8) unsigned char exc[16] = {};
+        ext_0046C3C0(exc);
+        ext_006A6DD2(exc, &mem_009DEC1C);
+        std::abort();
+    }
+
+    alignas(8) unsigned char tmp[8] = {};
+    void* value = ext_005B6BC0(src);
+    ext_00672110(tmp, value);
+
+    ext_0041CF50(self, tmp);
+    void* release_obj = load_ptr(tmp, 0x04);
+    if (release_obj != nullptr) {
+        reinterpret_cast<ThiscallVoid1>(vtable_slot(release_obj, 0x78))(release_obj, tmp);
+    }
+
+    void* target = load_ptr(self, 0x04);
+    return reinterpret_cast<ThiscallPtr2>(vtable_slot(target, 0xB0))(target, self, arg2);
+}
+} // namespace lift_005BAB60
