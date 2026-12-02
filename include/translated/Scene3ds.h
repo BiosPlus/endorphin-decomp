@@ -15,7 +15,18 @@ struct Scene3ds_Fields {
     // +0x8   uint32_t                 objectList  (evidence: 0x007A67C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objects  (evidence: 0x007A94F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objectsArray  (evidence: 0x007A5F80, 0x007A9360) // CONFLICT: multiple definitions at +0x8
+    // +0xB   char[]                   name  (evidence: 0x007A1C80)
     // +0xC   void*                    materials  (evidence: 0x007A9760)
     // +0x10  void*                    nodes  (evidence: 0x007A9BE0)
+    // +0x22  uint16_t                 field_0x22  (evidence: 0x007A1C80)
+    // +0x24  uint16_t                 field_0x24  (evidence: 0x007A1C80)
+    // +0x28  uint32_t                 countA  (evidence: 0x007A1C80)
+    // +0x2C  uint16_t                 flagA  (evidence: 0x007A1C80)
+    // +0x30  void*                    recordsA1  (evidence: 0x007A1C80)
+    // +0x34  void*                    recordsA2  (evidence: 0x007A1C80)
+    // +0x38  uint32_t                 countB  (evidence: 0x007A1C80)
+    // +0x3C  uint16_t                 flagB  (evidence: 0x007A1C80)
+    // +0x40  void*                    recordsB1  (evidence: 0x007A1C80)
+    // +0x44  void*                    recordsB2  (evidence: 0x007A1C80)
 };
 } // namespace lifted_layout

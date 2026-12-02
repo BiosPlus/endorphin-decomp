@@ -7629,3 +7629,96 @@ uint32_t fn_007A34F0(void* db) {
     return lift_field<uint32_t>(materials, 0x00);
 }
 } // namespace lift_007A34F0
+
+// [0x007A1C80]
+namespace lift_007A1C80 {
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9BD0(void* a1);
+extern void ext_007B2B10(void* self, void* out);
+extern uint32_t ext_007B29C0(void* arg1, void* arg2, uint32_t arg3, void* arg4);
+extern void* ext_007B2570(uint32_t value, void* list);
+extern void ext_007B2530(void* list);
+extern void ext_007B24C0(const void* name, uint16_t field4, uint16_t field6, const void* childName, void* list);
+extern void ext_007B25C0(uint32_t count, uint32_t flag, const void* recordsA, const void* recordsB, void* list);
+extern void ext_007B2690(uint32_t count, uint32_t flag, const void* recordsA, const void* recordsB, void* list);
+extern void ext_007B2E50(void* list, void* node);
+
+// @name Scene3ds::addKeyframerObject
+// @class Scene3ds
+// @summary Validates a 3DS scene and object descriptor, allocates keyframer 0xB005/0xB030/0xB010 chunks and optional record tables, and links any existing 0xB005 node.
+// @field Scene3ds +0x0b char[] name
+// @field Scene3ds +0x22 uint16_t field_0x22
+// @field Scene3ds +0x24 uint16_t field_0x24
+// @field Scene3ds +0x28 uint32_t countA
+// @field Scene3ds +0x2c uint16_t flagA
+// @field Scene3ds +0x30 void* recordsA1
+// @field Scene3ds +0x34 void* recordsA2
+// @field Scene3ds +0x38 uint32_t countB
+// @field Scene3ds +0x3c uint16_t flagB
+// @field Scene3ds +0x40 void* recordsB1
+// @field Scene3ds +0x44 void* recordsB2
+void __cdecl fn_007A1C80(void* arg1, uint8_t* arg2) {
+    void* local_node = nullptr;
+
+    if (!arg1 || !arg2) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void** p_root = reinterpret_cast<void**>(arg1);
+    if (*p_root == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    uint32_t tag = *reinterpret_cast<uint32_t*>(*p_root);
+    if (tag != 0x4D4D && tag != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A9BD0(arg1);
+    ext_007B2B10(*p_root, &arg1);
+    ext_007B29C0(arg1, arg2, 0xB005, &local_node);
+
+    void* node = ext_007B2570(0xB005, arg1);
+    ext_007B2530(node);
+    ext_007B24C0(
+        arg2,
+        lift_field<uint16_t>(arg2, 0x22),
+        lift_field<uint16_t>(arg2, 0x24),
+        arg2 + 0x0B,
+        node);
+    ext_007A9BD0(arg1);
+
+    uint32_t countA = lift_field<uint32_t>(arg2, 0x28);
+    if (countA != 0) {
+        void* recordsA1 = lift_field<void*>(arg2, 0x30);
+        void* recordsA2 = lift_field<void*>(arg2, 0x34);
+        if (recordsA1 != nullptr && recordsA2 != nullptr) {
+            ext_007B25C0(countA, lift_field<uint16_t>(arg2, 0x2C), recordsA1, recordsA2, node);
+        }
+    }
+
+    uint32_t countB = lift_field<uint32_t>(arg2, 0x38);
+    if (countB != 0) {
+        void* recordsB1 = lift_field<void*>(arg2, 0x40);
+        void* recordsB2 = lift_field<void*>(arg2, 0x44);
+        if (recordsB1 != nullptr && recordsB2 != nullptr) {
+            ext_007B2690(countB, lift_field<uint16_t>(arg2, 0x3C), recordsB1, recordsB2, node);
+        }
+    }
+
+    if (local_node != nullptr) {
+        ext_007B2E50(node, local_node);
+    }
+}
+} // namespace lift_007A1C80
