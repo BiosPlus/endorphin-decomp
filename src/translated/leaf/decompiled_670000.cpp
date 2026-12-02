@@ -11767,3 +11767,61 @@ void* fn_00673830(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     return self;
 }
 } // namespace lift_00673830
+
+// [0x006745F0] sub_006745F0 (224 bytes)
+namespace lift_006745F0 {
+extern void* ext_00660A50();
+extern void* __thiscall ext_0041CF50(void* self, void* other);
+extern void __thiscall ext_00680C10(void* self, void* a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+
+extern uintptr_t mem_00B599BC;
+extern uintptr_t mem_00924E90;
+extern uintptr_t mem_00924FA0;
+extern uintptr_t mem_00924E94;
+extern uintptr_t mem_00924E98;
+
+// @name sub_006745F0
+// @summary Resolves a symbol if unset or matching the fallback sentinel, updates field_0x94, and invokes ext_00680C10; on exception, logs to std::cout and clears field_0xa4.
+// @field Unknown +0x1c uint8_t field_0x1c
+// @field Unknown +0x38 uint8_t field_0x38
+// @field Unknown +0x94 uint8_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0xa4 uint8_t field_0xa4
+void __thiscall fn_006745F0(void* self, uint32_t arg0) {
+    alignas(4) uint8_t tmp20[0x1c];
+
+    try {
+        uint32_t val98 = lift_field<uint32_t>(self, 0x98);
+        if (val98 == 0 || val98 == static_cast<uint32_t>(mem_00B599BC)) {
+            void* resolver = ext_00660A50();
+            void* vtbl = lift_field<void*>(resolver, 0);
+            auto slot14 = reinterpret_cast<void* (__thiscall*)(void*, void*, void*, uint32_t, uint32_t)>(
+                lift_field<void*>(vtbl, 0x14));
+            void* res = slot14(resolver, tmp20, self, arg0, 0);
+
+            ext_0041CF50(reinterpret_cast<uint8_t*>(self) + 0x94, res);
+
+            void* sub = lift_field<void*>(tmp20, 4);
+            if (sub != nullptr) {
+                void* sub_vtbl = lift_field<void*>(sub, 0);
+                auto slot78 = reinterpret_cast<void (__thiscall*)(void*, void*)>(
+                    lift_field<void*>(sub_vtbl, 0x78));
+                slot78(sub, tmp20);
+            }
+        }
+
+        ext_00680C10(
+            reinterpret_cast<uint8_t*>(self) + 0x38,
+            reinterpret_cast<uint8_t*>(self) + 0x1c,
+            arg0, 0, 0, 0, 1);
+        lift_field<uint8_t>(self, 0xa4) = 1;
+    } catch (...) {
+        lift_field<uint8_t>(self, 0xa4) = 0;
+        uint32_t ctx = lift_field<uint32_t>(tmp20, 8);
+        auto opStr = reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(mem_00924E94);
+        auto opEnd = reinterpret_cast<uint32_t (__thiscall*)(uint32_t, uint32_t)>(mem_00924E98);
+        uint32_t s = opStr(static_cast<uint32_t>(mem_00924FA0), ctx + 0x0c);
+        (void)opEnd(s, static_cast<uint32_t>(mem_00924E90));
+    }
+}
+} // namespace lift_006745F0
