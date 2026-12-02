@@ -94,7 +94,7 @@ void __thiscall fn_0056E630(void* self, const std::string* filename) {
     if (frames - 1 >= 0) {
         int32_t t = 0;
         do {
-            t = (ext_0055D0F0(base + 0x42c), static_cast<int32_t>(0));
+            t = static_cast<int32_t>(ext_0055D0F0(base + 0x42c));
 
             uintptr_t cursor = lift_field<uint32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x470);
             uintptr_t end = lift_field<uint32_t>(base, lifted_layout::BVHIO_Fields::kOffset_field_0x474);

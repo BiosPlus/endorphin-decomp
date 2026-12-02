@@ -8818,7 +8818,7 @@ void* ext_0055CD80(void*, const void*); // TransformNode::TransformNode
 void* ext_0055CF10(void*, const void*); // AllocInitAndInsert_0055CF10
 void ext_0055CF90(void*, void*, void*); // TreeBuilder::buildHierarchy
 uint32_t ext_0055D040(void*, uint32_t, uint32_t); // insertUniqueOrThrow_0055D040
-void ext_0055D0F0(void*); // cloneRootTransformMap
+uint32_t ext_0055D0F0(void*); // cloneRootTransformMap
 void* ext_0055D280(void*); // AVIIO::call_AllocAndInitRecord
 void ext_0055D2B0(); // thunk_ReleaseOwnedNode
 void ext_0055D2C0(void*, uint32_t); // buildTreeFromNodeList_0055D2C0

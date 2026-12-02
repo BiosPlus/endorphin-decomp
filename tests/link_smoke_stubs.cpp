@@ -12,7 +12,7 @@
 alignas(16) uint8_t mem_00924FDC[64] = {};
 alignas(16) uint8_t mem_00924FF4[64] = {};
 alignas(16) uint8_t mem_00925134[64] = {};
-alignas(16) uint8_t mem_009576E8[64] = {};
+double mem_009576E8 = 3.14159265358979323846; // pi
 alignas(16) uint8_t mem_0095F7D8[64] = {};
 extern "C" { double mem_0095FFC0 = 4.188790321; } // (4/3) * pi
 alignas(16) uint8_t mem_00993828[64] = {};
@@ -171,8 +171,10 @@ void ext_00547080(const float* p0, float* p1, const float* p2) { (void)p0; (void
 void* ext_00553720(void* p0, void* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
 void ext_00553760(void* p0) { (void)p0; }
 void ext_005557A0(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; }
-void ext_005576F0(void* p0) { (void)p0; }
-void ext_0055D0F0(void* p0) { (void)p0; }
+static int g_bvh_finalize_calls = 0;
+void ext_005576F0(void* p0) { (void)p0; ++g_bvh_finalize_calls; }
+static uint32_t g_bvh_frame_counter = 0;
+uint32_t ext_0055D0F0(void* p0) { (void)p0; return ++g_bvh_frame_counter; }
 void ext_0055D2C0(void* p0, uint32_t p1) { (void)p0; (void)p1; }
 void ext_0055D600(void* p0) { (void)p0; }
 void ext_0056DCA0(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; }
@@ -227,7 +229,8 @@ void ext_006484A0(void* p0) { (void)p0; }
 void ext_006484B0(void* p0) { (void)p0; }
 void ext_006484C0(void* p0) { (void)p0; }
 void* ext_006484E0(void* p0) { (void)p0; return nullptr; }
-void ext_00661A10(void* p0, float p1) { (void)p0; (void)p1; }
+static float g_timeline_fps = 0.0f;
+void ext_00661A10(void* p0, float p1) { (void)p0; g_timeline_fps = p1; }
 float ext_00661A40(void* p0) { (void)p0; return 0.0f; }
 bool ext_00661E80(void* p0) { (void)p0; return false; }
 void ext_00661F70(void* p0, int32_t p1) { (void)p0; (void)p1; }
@@ -373,6 +376,39 @@ int main() {
         CHECK(caught, "BVHIO::vfunc_13 did not throw expected LiftedException(0x009F8908)");
     }
 
-    std::printf("Multi-TU link + behavioral test PASSED (23 TUs, 84 entrypoints, 7/7 runtime assertions).\n");
+    // 8. Geometry::CuboidType::vfunc_5 (projected face area on {2,3,4} along {1,1,1} == 26.0f)
+    {
+        float dims[4] = { 2.0f, 3.0f, 4.0f, 0.0f };
+        float dir[3] = { 1.0f, 1.0f, 1.0f };
+        alignas(8) uint8_t cuboid[0x30] = {};
+        lift_field<const float*>(cuboid, 0x10) = dims;
+        float proj = ext_005B1680(cuboid, dir);
+        CHECK(std::fabs(proj - 26.0f) < 1e-4f, "CuboidType::vfunc_5 projected area mismatch");
+    }
+
+    // 9. Geometry::CylinderType::vfunc_5 (projected area on r=2, h=5 along {1,0,1} == 20 + 4*pi)
+    {
+        float dims[4] = { 2.0f, 5.0f, 0.0f, 0.0f };
+        float dir[3] = { 1.0f, 0.0f, 1.0f };
+        alignas(8) uint8_t cyl[0x30] = {};
+        lift_field<const float*>(cyl, 0x10) = dims;
+        float proj = ext_005B1740(nullptr, cyl, dir);
+        CHECK(std::fabs(proj - 32.56637f) < 1e-3f, "CylinderType::vfunc_5 projected area mismatch");
+    }
+
+    // 10. BVHIO::vfunc_11 end-to-end fixture parse (tests/fixtures/sample.bvh: Frames=2, Time=0.04 -> fps=25)
+    {
+        alignas(8) uint8_t bvh[0x500] = {};
+        std::string path = "tests/fixtures/sample.bvh";
+        g_bvh_frame_counter = 0;
+        g_bvh_finalize_calls = 0;
+        g_timeline_fps = 0.0f;
+        ext_0056E630(bvh, &path);
+        CHECK(g_bvh_frame_counter == 2, "BVHIO::vfunc_11 expected 2 parsed frames from sample.bvh");
+        CHECK(std::fabs(g_timeline_fps - 25.0f) < 1e-3f, "BVHIO::vfunc_11 expected fps == 25.0f (1/0.04)");
+        CHECK(g_bvh_finalize_calls == 1, "BVHIO::vfunc_11 did not finalize via ext_005576F0");
+    }
+
+    std::printf("Multi-TU link + behavioral test PASSED (23 TUs, 84 entrypoints, 10/10 runtime assertions).\n");
     return 0;
 }
