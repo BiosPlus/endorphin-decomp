@@ -6376,3 +6376,63 @@ extern bool __thiscall fn_00736CB0(void* self, void* target) {
     return true;
 }
 } // namespace lift_00736CB0
+
+// [0x00734770]
+namespace lift_00734770 {
+extern uint8_t mem_00B5D2C0;
+extern uint8_t mem_00AAD728;
+extern uint8_t mem_00AA8704;
+extern uint8_t mem_00AAD720;
+
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006F8A70(void* self);
+extern uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern void* __cdecl ext_006D57D0(void* out, const char* prefix, const char* src);
+extern uint32_t __thiscall ext_00736C90(void* self, uint32_t key);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern uint8_t __thiscall ext_006F8E50(void* self, int32_t idx, const void* src);
+
+// @name resolveAndSetSlot_00734770
+// @summary Resolves two keys from this+0xAC, looks up an entry in this+0xB8, and sets slot idx on arg1.
+// @field Unknown +0xAC void* field_0xAC
+extern void __thiscall fn_00734770(void* self, void* arg1, int32_t arg2) {
+    uint8_t local_04[0x4c];
+    uint8_t local_50[0x50];
+
+    ext_006B9D10(local_04);
+    ext_006F8A70(local_50);
+
+    uint8_t* obj_ac = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC);
+    uint32_t key1 = ext_00726AA0(obj_ac + 4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD728)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0)));
+    ext_006B9EC0(local_04, reinterpret_cast<const char*>(static_cast<uintptr_t>(key1)));
+
+    if (!ext_006B9950(local_04)) {
+        int32_t s1 = ext_006E7460(local_04);
+        uint8_t local_a0[0x48];
+        ext_006D57D0(local_a0, reinterpret_cast<const char*>(&mem_00AA8704), reinterpret_cast<const char*>(static_cast<uintptr_t>(s1)));
+        int32_t s2 = ext_006E7460(local_a0);
+        uint32_t found = ext_00736C90(self, static_cast<uint32_t>(s2));
+        *reinterpret_cast<uint32_t*>(local_50) = found;
+        ext_006B9D70(local_a0);
+    }
+
+    obj_ac = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self) + 0xAC);
+    uint32_t key2 = ext_00726AA0(obj_ac + 4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD720)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0)));
+    ext_006B9EC0(local_04, reinterpret_cast<const char*>(static_cast<uintptr_t>(key2)));
+
+    if (!ext_006B9950(local_04)) {
+        ext_006B9E60(local_50 + 4, local_04);
+    }
+
+    if (*reinterpret_cast<uint32_t*>(local_50) != 0 || !ext_006B9950(local_50 + 4)) {
+        ext_006F8E50(arg1, arg2, local_50);
+    }
+
+    ext_006B9D70(local_50 + 4);
+    ext_006B9D70(local_04);
+}
+} // namespace lift_00734770
