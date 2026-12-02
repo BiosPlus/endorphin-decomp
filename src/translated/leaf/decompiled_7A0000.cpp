@@ -6398,3 +6398,102 @@ void fn_007A95F0(void* self) {
     }
 }
 } // namespace lift_007A95F0
+
+// [0x007A9360]
+namespace lift_007A9360 {
+// @name Scene3ds::LoadObjects
+// @class Scene3ds
+// @summary Counts and loads 0x4000 (object) chunks under the 0x3D3D mesh chunk into the scene's object array.
+// @field Scene3ds +0x00 uint32_t rootChunk
+// @field Scene3ds +0x04 uint8_t dirtyFlag
+// @field Scene3ds +0x08 void* objectsArray
+
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern uint32_t mem_00998071;
+
+void ext_007AA510(uint32_t idx);
+void ext_007B3120(void* self);
+void ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out);
+void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out);
+void ext_007B3060(void* out, uint32_t count);
+void ext_007B3CF0(uint32_t chunk);
+uint32_t ext_007B2480(uint32_t src);
+
+void fn_007A9360(void* self) {
+    uint32_t node_3d3d = 0;
+    uint32_t node_4000 = 0;
+    uint32_t count = 0;
+
+    if (!self) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (lift_field<uint8_t>(self, 0x04) == 0) {
+        return;
+    }
+
+    lift_field<uint8_t>(self, 0x04) = static_cast<uint8_t>(mem_00998071);
+    void* arr_ptr = static_cast<uint8_t*>(self) + 0x08;
+    ext_007B3120(arr_ptr);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    uint32_t root = lift_field<uint32_t>(self, 0x00);
+    ext_007B2D80(root, 0x3D3D, &node_3d3d);
+    if (node_3d3d != 0) {
+        ext_007B2D80(node_3d3d, 0x4000, &node_4000);
+        while (node_4000 != 0) {
+            if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+                return;
+            }
+            count++;
+            uint32_t next = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node_4000)), 0x10);
+            ext_007B2DF0(next, 0x4000, &node_4000);
+        }
+    }
+
+    ext_007B3060(arr_ptr, count);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    if (node_3d3d == 0) {
+        return;
+    }
+
+    ext_007B2D80(node_3d3d, 0x4000, &node_4000);
+    if (node_4000 == 0) {
+        return;
+    }
+
+    uint32_t byte_off = 0;
+    do {
+        ext_007B3CF0(node_4000);
+        if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+            return;
+        }
+
+        uint32_t hdr = lift_field<uint32_t>(arr_ptr, 0x00);
+        uint32_t entries = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(hdr)), 0x04);
+        uint32_t payload = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node_4000)), 0x0C);
+        lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(entries + byte_off)), 0x04) = node_4000;
+
+        uint32_t name_ptr = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(payload)), 0x00);
+        uint32_t dup = ext_007B2480(name_ptr);
+
+        hdr = lift_field<uint32_t>(arr_ptr, 0x00);
+        entries = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(hdr)), 0x04);
+        lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(entries + byte_off)), 0x00) = dup;
+
+        uint32_t next = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node_4000)), 0x10);
+        ext_007B2DF0(next, 0x4000, &node_4000);
+        byte_off += 8;
+    } while (node_4000 != 0);
+}
+} // namespace lift_007A9360
