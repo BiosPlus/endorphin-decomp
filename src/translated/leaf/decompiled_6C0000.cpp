@@ -7012,3 +7012,22 @@ float __thiscall sub_006CE020(void* self, uint32_t arg0, uint32_t arg1, uint32_t
     return lift_field<float>(self, 0x50);
 }
 } // namespace lift_006CE020
+
+// [0x006C9170]
+namespace lift_006C9170 {
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+extern uint32_t __cdecl ext_006DDC90(uint32_t arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+
+// @name Unknown::ctor_006C9170
+// @class Unknown
+// @summary Constructs base/sub-objects at +0x00 and +0x50 and initializes field +0x4C.
+// @field Unknown +0x4C uint32_t field_0x4C
+// @field Unknown +0x50 uint8_t field_0x50
+void* __thiscall fn_006C9170(void* self, const char* s) {
+    ext_006B9D80(self, s);
+    ext_006E73B0(&lift_field<uint8_t>(self, 0x50), 0x00AA8CCCu, 1u);
+    lift_field<uint32_t>(self, 0x4C) = ext_006DDC90(0x00AA8CE0u, 0u, 0u, 0u);
+    return self;
+}
+} // namespace lift_006C9170
