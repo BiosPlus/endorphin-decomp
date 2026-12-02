@@ -9665,3 +9665,248 @@ void fn_007A2BE0(void** arg1, void* arg2) {
     }
 }
 } // namespace lift_007A2BE0
+
+// [0x007A2620]
+namespace lift_007A2620 {
+// @name parse3dsKeyframerNode
+// @summary Parses a 3DS keyframer node chunk (0xB002) into a 0xA8-byte keyframe object structure.
+
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2F70(void* src, void** dst_slot);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern void* ext_007B3CF0(void* node);
+extern uint32_t ext_007B2B60(void* root, void* out_buf);
+extern void ext_007B2CD0(void** chunkPtr);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern uint32_t mem_00997B90;
+extern uint32_t mem_00997B94;
+extern uint32_t mem_00997B98;
+extern void* (*mem_00925208)(size_t);
+extern void (*mem_009251D8)(void*);
+
+static void copy_track_header(uint8_t* dst_base, uint32_t offset_ptr, uint32_t offset_hdr,
+                              void* hdr_ptr, void* data_ptr, bool has_second_u32) {
+    *reinterpret_cast<void**>(dst_base + offset_ptr) = hdr_ptr;
+    if (hdr_ptr != nullptr) {
+        auto* d = reinterpret_cast<uint8_t*>(data_ptr);
+        *reinterpret_cast<uint32_t*>(dst_base + offset_hdr + 4) = *reinterpret_cast<uint32_t*>(d + 0x10);
+        if (has_second_u32) {
+            *reinterpret_cast<uint32_t*>(dst_base + offset_hdr + 8) = *reinterpret_cast<uint32_t*>(d + 0x14);
+        }
+        *reinterpret_cast<uint16_t*>(dst_base + offset_hdr) = *reinterpret_cast<uint16_t*>(d);
+        mem_009251D8(data_ptr);
+    } else {
+        *reinterpret_cast<uint32_t*>(dst_base + offset_hdr + 4) = 0;
+        if (has_second_u32) {
+            *reinterpret_cast<uint32_t*>(dst_base + offset_hdr + 8) = 0;
+        }
+        *reinterpret_cast<uint16_t*>(dst_base + offset_hdr) = 0;
+    }
+}
+
+void fn_007A2620(void* chunk, void** out_obj) {
+    if (chunk == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+    if (*reinterpret_cast<uint32_t*>(chunk) != 0xB002) {
+        ext_007AA510(8);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007B2F70(chunk, &chunk);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    void* node_b010 = nullptr;
+    void* node_b011 = nullptr;
+    void* node_b013 = nullptr;
+    void* node_b014 = nullptr;
+    void* node_b015 = nullptr;
+    void* node_b020 = nullptr;
+    void* node_b021 = nullptr;
+    void* node_b022 = nullptr;
+    void* node_b026 = nullptr;
+    void* node_b029 = nullptr;
+
+    ext_007B2D80(chunk, 0xB010, &node_b010);
+    ext_007B2D80(chunk, 0xB011, &node_b011);
+    ext_007B2D80(chunk, 0xB013, &node_b013);
+    ext_007B2D80(chunk, 0xB014, &node_b014);
+    ext_007B2D80(chunk, 0xB015, &node_b015);
+    ext_007B2D80(chunk, 0xB020, &node_b020);
+    ext_007B2D80(chunk, 0xB021, &node_b021);
+    ext_007B2D80(chunk, 0xB022, &node_b022);
+    ext_007B2D80(chunk, 0xB026, &node_b026);
+    ext_007B2D80(chunk, 0xB029, &node_b029);
+
+    ext_007B3CF0(node_b010);
+    void* data_b010 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node_b010) + 0x0C);
+
+    void* data_b011 = nullptr;
+    if (node_b011 != nullptr) {
+        ext_007B3CF0(node_b011);
+        auto* n = reinterpret_cast<uint8_t*>(node_b011);
+        data_b011 = *reinterpret_cast<void**>(n + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* data_b013 = nullptr;
+    if (node_b013 != nullptr) {
+        ext_007B3CF0(node_b013);
+        auto* n = reinterpret_cast<uint8_t*>(node_b013);
+        data_b013 = *reinterpret_cast<void**>(n + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* data_b014 = nullptr;
+    if (node_b014 != nullptr) {
+        ext_007B3CF0(node_b014);
+        auto* n = reinterpret_cast<uint8_t*>(node_b014);
+        data_b014 = *reinterpret_cast<void**>(n + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* data_b015 = nullptr;
+    if (node_b015 != nullptr) {
+        data_b015 = ext_007B3CF0(node_b015);
+        *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node_b015) + 0x0C) = nullptr;
+    }
+
+    void* hdr_b020 = nullptr;
+    void* data_b020 = nullptr;
+    if (node_b020 != nullptr) {
+        ext_007B3CF0(node_b020);
+        auto* n = reinterpret_cast<uint8_t*>(node_b020);
+        hdr_b020 = *reinterpret_cast<void**>(n + 0x0C);
+        data_b020 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(hdr_b020) + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* hdr_b021 = nullptr;
+    void* data_b021 = nullptr;
+    if (node_b021 != nullptr) {
+        ext_007B3CF0(node_b021);
+        auto* n = reinterpret_cast<uint8_t*>(node_b021);
+        hdr_b021 = *reinterpret_cast<void**>(n + 0x0C);
+        data_b021 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(hdr_b021) + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* hdr_b022 = nullptr;
+    void* data_b022 = nullptr;
+    if (node_b022 != nullptr) {
+        ext_007B3CF0(node_b022);
+        auto* n = reinterpret_cast<uint8_t*>(node_b022);
+        hdr_b022 = *reinterpret_cast<void**>(n + 0x0C);
+        data_b022 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(hdr_b022) + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* hdr_b026 = nullptr;
+    void* data_b026 = nullptr;
+    if (node_b026 != nullptr) {
+        ext_007B3CF0(node_b026);
+        auto* n = reinterpret_cast<uint8_t*>(node_b026);
+        hdr_b026 = *reinterpret_cast<void**>(n + 0x0C);
+        data_b026 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(hdr_b026) + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    void* hdr_b029 = nullptr;
+    void* data_b029 = nullptr;
+    if (node_b029 != nullptr) {
+        ext_007B3CF0(node_b029);
+        auto* n = reinterpret_cast<uint8_t*>(node_b029);
+        hdr_b029 = *reinterpret_cast<void**>(n + 0x0C);
+        data_b029 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(hdr_b029) + 0x0C);
+        *reinterpret_cast<void**>(n + 0x0C) = nullptr;
+    }
+
+    if (*out_obj == nullptr) {
+        *out_obj = mem_00925208(0xA8);
+        if (*out_obj == nullptr) {
+            ext_007AA510(1);
+            if (mem_00B61219 == 0) {
+                return;
+            }
+        }
+    }
+
+    auto* obj = reinterpret_cast<uint8_t*>(*out_obj);
+    auto* b010_bytes = reinterpret_cast<uint8_t*>(data_b010);
+    std::strcpy(reinterpret_cast<char*>(obj), *reinterpret_cast<const char**>(b010_bytes));
+    *reinterpret_cast<uint16_t*>(obj + 0x22) = *reinterpret_cast<uint16_t*>(b010_bytes + 4);
+    *reinterpret_cast<uint16_t*>(obj + 0x24) = *reinterpret_cast<uint16_t*>(b010_bytes + 6);
+
+    ext_007B2B60(node_b010, obj + 0x0B);
+
+    if (data_b011 != nullptr) {
+        const char* str_ptr = *reinterpret_cast<const char**>(data_b011);
+        std::strcpy(reinterpret_cast<char*>(obj + 0x34), str_ptr);
+        mem_009251D8(const_cast<char*>(str_ptr));
+        mem_009251D8(data_b011);
+    } else {
+        obj[0x34] = 0;
+    }
+
+    if (data_b013 != nullptr) {
+        auto* src = reinterpret_cast<uint32_t*>(data_b013);
+        auto* dst = reinterpret_cast<uint32_t*>(obj + 0x28);
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        mem_009251D8(data_b013);
+    } else {
+        auto* dst = reinterpret_cast<uint32_t*>(obj + 0x28);
+        dst[0] = mem_00997B90;
+        dst[1] = mem_00997B94;
+        dst[2] = mem_00997B98;
+    }
+
+    if (data_b014 != nullptr) {
+        auto* src = reinterpret_cast<uint32_t*>(data_b014);
+        auto* dst0 = reinterpret_cast<uint32_t*>(obj + 0x40);
+        auto* dst1 = reinterpret_cast<uint32_t*>(obj + 0x4C);
+        dst0[0] = src[0];
+        dst0[1] = src[1];
+        dst0[2] = src[2];
+        dst1[0] = src[3];
+        dst1[1] = src[4];
+        dst1[2] = src[5];
+        mem_009251D8(data_b014);
+    } else {
+        auto* dst0 = reinterpret_cast<uint32_t*>(obj + 0x40);
+        auto* dst1 = reinterpret_cast<uint32_t*>(obj + 0x4C);
+        dst0[0] = mem_00997B90;
+        dst0[1] = mem_00997B94;
+        dst0[2] = mem_00997B98;
+        dst1[0] = mem_00997B90;
+        dst1[1] = mem_00997B94;
+        dst1[2] = mem_00997B98;
+    }
+
+    if (data_b015 != nullptr) {
+        *reinterpret_cast<uint32_t*>(obj + 0xA4) = *reinterpret_cast<uint32_t*>(data_b015);
+        mem_009251D8(data_b015);
+    } else {
+        *reinterpret_cast<uint32_t*>(obj + 0xA4) = 0;
+    }
+
+    copy_track_header(obj, 0x58, 0x5C, hdr_b020, data_b020, true);
+    copy_track_header(obj, 0x68, 0x6C, hdr_b021, data_b021, true);
+    copy_track_header(obj, 0x78, 0x7C, hdr_b022, data_b022, true);
+    copy_track_header(obj, 0x88, 0x8C, hdr_b026, data_b026, true);
+    copy_track_header(obj, 0x98, 0x9C, hdr_b029, data_b029, false);
+
+    ext_007B2CD0(&chunk);
+}
+} // namespace lift_007A2620
