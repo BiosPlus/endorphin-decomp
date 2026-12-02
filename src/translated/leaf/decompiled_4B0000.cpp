@@ -7772,3 +7772,18 @@ void fn_004B62E0(void* self, const void* arg0) {
     on_added(sub, node, 0);
 }
 } // namespace lift_004B62E0
+
+// [0x004B7030]
+namespace lift_004B7030 {
+extern float mem_00A3849C;
+extern float mem_00A384A0;
+extern float mem_00A384A4;
+
+// @name writeDefaultVec3
+// @summary Writes three default float values from global data into the output vec3.
+void __stdcall writeDefaultVec3(float* dst) {
+    dst[0] = mem_00A3849C;
+    dst[1] = mem_00A384A0;
+    dst[2] = mem_00A384A4;
+}
+} // namespace lift_004B7030
