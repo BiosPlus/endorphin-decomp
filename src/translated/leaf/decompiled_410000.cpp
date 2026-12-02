@@ -9603,3 +9603,114 @@ void fn_0041DBC0(void* self, uint32_t arg1, uint32_t arg2) {
     ext_0041D7B0(self);
 }
 } // namespace lift_0041DBC0
+
+// [0x00418A60]
+namespace lift_00418A60 {
+// Known callee 0x006A6238: thunk_MFC80_ord_2899 (IAT jump thunk; MFC80!ord_2899 is __thiscall, GetLBText-style: index -> CString).
+extern void __thiscall ext_006A6238(void* self, int32_t index, void* str);
+// Known callee 0x005584C0: Unknown::loadEntryFromFile_005584C0 (__thiscall; returns this+0x45c string list).
+extern void* __thiscall ext_005584C0(void* self, void* target_name, void* path);
+
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_009242F0; // MFC80!ord_304 (CString ctor from LPCSTR)
+extern uint32_t mem_00924300; // MFC80!ord_876 (CString -> LPCSTR)
+extern uint32_t mem_00924FE4; // MSVCP80!basic_string ctor(const char*)
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
+extern uint32_t mem_00924FC4; // MSVCP80!operator==(const basic_string&, const basic_string&)
+extern uint32_t mem_00924FF4; // MSVCP80!basic_string dtor
+extern uint32_t mem_009242F4; // MFC80!ord_578 (CString dtor)
+
+// @name populateComboFromEntryList
+// @summary Repopulates combo +0x7d4 from the list returned by loadEntryFromFile(+0x74) for the text of the selected item in combo +0x780 (via +0x760); selects the entry equal to +0x78+0xf4, defaulting to index 0.
+// @field Self +0x74 void* field_0x74
+// @field Self +0x78 void* field_0x78
+// @field Self +0x760 uint8_t field_0x760
+// @field Self +0x780 uint32_t field_0x780
+// @field Self +0x7d4 uint32_t field_0x7d4
+// @field Self +0xac uint8_t field_0xac
+void __thiscall fn_00418A60(void* self) {
+    using SendMessageFn = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using CStringCtorFn = void(__thiscall*)(void* self, const char* s);
+    using CStringToPtrFn = const char*(__thiscall*)(void* self);
+    using CStringDtorFn = void(__thiscall*)(void* self);
+    using StdStrCtorFn = void(__thiscall*)(void* self, const char* s);
+    using StdStrCStrFn = const char*(__thiscall*)(void* self);
+    using StdStrDtorFn = void(__thiscall*)(void* self);
+    using StdStrEqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+    using InvalidParamFn = void(__cdecl*)();
+
+    auto send_msg = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    auto cstr_ctor = reinterpret_cast<CStringCtorFn>(static_cast<uintptr_t>(mem_009242F0));
+    auto cstr_to_ptr = reinterpret_cast<CStringToPtrFn>(static_cast<uintptr_t>(mem_00924300));
+    auto std_str_ctor = reinterpret_cast<StdStrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
+    auto std_str_cstr = reinterpret_cast<StdStrCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto std_str_eq = reinterpret_cast<StdStrEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+    auto std_str_dtor = reinterpret_cast<StdStrDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+    auto cstr_dtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    // Selected index of combo +0x780 (CB_GETCURSEL).
+    const int32_t cur_sel = send_msg(lift_field<uint32_t>(self, 0x780), 0x147, 0, 0);
+
+    // Text of the selected item into a CString.
+    uint32_t cstr_buf = 0;
+    cstr_ctor(&cstr_buf, "");
+    ext_006A6238(static_cast<uint8_t*>(self) + 0x760, cur_sel, &cstr_buf);
+    const char* raw_str = cstr_to_ptr(&cstr_buf);
+
+    uint8_t std_str_buf[0x1c];
+    std_str_ctor(std_str_buf, raw_str);
+
+    // Load the entry list; returned pointer is the string vector (begin at +4, end at +8).
+    void* entries = ext_005584C0(lift_field<void*>(self, 0x74), std_str_buf, static_cast<uint8_t*>(self) + 0xac);
+
+    // Reset combo +0x7d4 (CB_RESETCONTENT).
+    send_msg(lift_field<uint32_t>(self, 0x7d4), 0x14b, 0, 0);
+
+    auto require_before_end = [&](uint32_t cur) {
+        if (cur >= lift_field<uint32_t>(entries, 0x8)) {
+            invalid_param();
+        }
+    };
+
+    uint32_t sel_index = 0;
+    uint32_t i = 0;
+    uint32_t cur = lift_field<uint32_t>(entries, 0x4);
+    if (cur > lift_field<uint32_t>(entries, 0x8)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        const uint32_t end = lift_field<uint32_t>(entries, 0x8);
+        if (lift_field<uint32_t>(entries, 0x4) > end) {
+            invalid_param();
+        }
+        if (cur == end) {
+            break;
+        }
+        require_before_end(cur);
+
+        auto* elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cur));
+        const char* item = std_str_cstr(elem);
+        send_msg(lift_field<uint32_t>(self, 0x7d4), 0x143, 0,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));  // CB_ADDSTRING
+
+        uint8_t* sel_str = static_cast<uint8_t*>(lift_field<void*>(self, 0x78)) + 0xf4;
+        require_before_end(cur);
+        if (std_str_eq(elem, sel_str)) {
+            sel_index = i;
+        }
+        require_before_end(cur);
+
+        cur += 0x1c;
+        ++i;
+    }
+
+    // Select the matching entry (CB_SETCURSEL), default index 0.
+    send_msg(lift_field<uint32_t>(self, 0x7d4), 0x14e, sel_index, 0);
+
+    std_str_dtor(std_str_buf);
+    cstr_dtor(&cstr_buf);
+}
+} // namespace lift_00418A60
