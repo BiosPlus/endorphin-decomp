@@ -10664,3 +10664,93 @@ extern void __cdecl fn_00722040(void* arg0, uint64_t arg1, uint64_t arg2) {
     }
 }
 } // namespace lift_00722040
+
+// [0x007290D0]
+namespace lift_007290D0 {
+extern int32_t __thiscall ext_0072A720(void* self, void* arg);
+extern void* __cdecl ext_00792600(uint32_t mode1, uint32_t mode2);
+extern int32_t __thiscall ext_006DEEC0(void* self);
+extern void __thiscall ext_006D7970(void* self, uint32_t n);
+extern void __thiscall ext_006D7990(void* self, uint32_t arg);
+extern int32_t __thiscall ext_006D7AA0(void* self);
+extern void __thiscall ext_007299C0(void* self, void* arg);
+extern void __thiscall ext_00729A00(void* self, void* arg);
+extern int32_t __thiscall ext_006D7A90(void* self);
+extern void* __thiscall ext_0078D260(void* self, int32_t count1, int32_t count2);
+extern void __thiscall ext_0072A750(void* self, void* arg1, void* arg2, void* arg3, int32_t arg4, int32_t arg5);
+extern void __thiscall ext_0072A850(void* self, void* arg1, void* arg2, void* arg3);
+extern void __thiscall ext_00729A60(void* self, void* arg1, void* arg2, int32_t arg3, int32_t arg4, int32_t arg5);
+extern void __thiscall ext_006DE130(void* self, int32_t unused_stack_arg);
+extern void __thiscall ext_0078D2D0(void* self);
+
+// @name Unknown::buildSubdividedGridMesh_007290D0
+// @class Unknown
+// @summary Rebuilds child objects from arg, configures a 0x250-byte grid generator, populates and normalizes links, generates grid mesh UVs, and returns the rebuilt object.
+// @field Unknown +0x1a8 uint32_t field_0x1a8
+// @field Unknown +0x1ac uint32_t field_0x1ac
+// @field Unknown +0x1b0 int32_t field_0x1b0
+// @field Unknown +0x1b4 int32_t field_0x1b4
+// @field Unknown +0x1b8 uint32_t field_0x1b8
+// @field Unknown +0x1bc uint32_t field_0x1bc
+// @field Unknown +0x1c0 uint8_t field_0x1c0
+// @field Unknown +0x1c1 uint8_t field_0x1c1
+void* __thiscall sub_007290D0(void* self, void* arg) {
+    using VfnBool = void(__thiscall*)(void*, int32_t);
+    using VfnU32 = void(__thiscall*)(void*, uint32_t);
+    using VfnI32 = void(__thiscall*)(void*, int32_t);
+    using VfnPtr = void(__thiscall*)(void*, void*);
+    using VfnI32x3 = void(__thiscall*)(void*, int32_t, int32_t, int32_t);
+    using VfnGetI32 = int32_t(__thiscall*)(void*);
+
+    void* rebuilt = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0072A720(self, arg)));
+    void* gridObj = ext_00792600(lift_field<uint32_t>(arg, 0x1a8), lift_field<uint32_t>(arg, 0x1ac));
+    void** vtable = *reinterpret_cast<void***>(gridObj);
+
+    reinterpret_cast<VfnBool>(vtable[0x08 / sizeof(void*)])(
+        gridObj, lift_field<uint8_t>(arg, 0x1c0) != 0 ? 1 : 0);
+    reinterpret_cast<VfnBool>(vtable[0x0c / sizeof(void*)])(
+        gridObj, lift_field<uint8_t>(arg, 0x1c1) != 0 ? 1 : 0);
+    reinterpret_cast<VfnU32>(vtable[0x10 / sizeof(void*)])(
+        gridObj, lift_field<uint32_t>(arg, 0x1b8));
+    reinterpret_cast<VfnU32>(vtable[0x14 / sizeof(void*)])(
+        gridObj, lift_field<uint32_t>(arg, 0x1bc));
+
+    int32_t argVal = ext_006DEEC0(arg);
+    reinterpret_cast<VfnI32x3>(vtable[0x40 / sizeof(void*)])(
+        gridObj, argVal, lift_field<int32_t>(arg, 0x1b0), lift_field<int32_t>(arg, 0x1b4));
+
+    int32_t dim1 = reinterpret_cast<VfnGetI32>(vtable[0x30 / sizeof(void*)])(gridObj);
+    int32_t dim2 = reinterpret_cast<VfnGetI32>(vtable[0x2c / sizeof(void*)])(gridObj);
+    ext_006D7970(rebuilt, static_cast<uint32_t>(dim1 * dim2));
+    ext_006D7990(rebuilt, 0);
+
+    int32_t rebuiltVal = ext_006DEEC0(rebuilt);
+    reinterpret_cast<VfnI32>(vtable[0x28 / sizeof(void*)])(gridObj, rebuiltVal);
+
+    int32_t nestedVal = ext_006D7AA0(rebuilt);
+    reinterpret_cast<VfnI32>(vtable[0x34 / sizeof(void*)])(gridObj, nestedVal);
+
+    ext_007299C0(self, rebuilt);
+    ext_00729A00(self, rebuilt);
+
+    int32_t count2 = ext_006D7A90(rebuilt);
+    int32_t count1 = ext_006D7A90(arg);
+    uint8_t localBuf[0x38];
+    ext_0078D260(localBuf + 8, count1, count2);
+
+    reinterpret_cast<VfnPtr>(vtable[0x04 / sizeof(void*)])(gridObj, localBuf);
+
+    ext_0072A750(self, arg, rebuilt, gridObj,
+                 lift_field<int32_t>(arg, 0x1b0), lift_field<int32_t>(arg, 0x1b4));
+    ext_0072A850(self, arg, rebuilt, localBuf);
+
+    int32_t uDim = reinterpret_cast<VfnGetI32>(vtable[0x30 / sizeof(void*)])(gridObj);
+    int32_t vDim = reinterpret_cast<VfnGetI32>(vtable[0x2c / sizeof(void*)])(gridObj);
+    ext_00729A60(self, rebuilt, gridObj, vDim, uDim, 0);
+
+    ext_006DE130(gridObj, 0);
+    ext_0078D2D0(localBuf);
+
+    return rebuilt;
+}
+} // namespace lift_007290D0
