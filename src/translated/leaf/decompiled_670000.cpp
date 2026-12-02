@@ -11825,3 +11825,54 @@ void __thiscall fn_006745F0(void* self, uint32_t arg0) {
     }
 }
 } // namespace lift_006745F0
+
+// [0x00672AD0]
+namespace lift_00672AD0 {
+// @name insertionSortByName
+// @summary Insertion-sorts a range of object pointers by their virtual +0x24 string name using std::rotate.
+
+
+extern void __cdecl ext_00609850(void** first, void** middle, void** last, int32_t a4, int32_t a5);
+extern bool (__cdecl *mem_00924EF4)(const void* lhs, const void* rhs);
+
+namespace {
+inline const void* getObjectName(void* obj) {
+    void** vtable = *reinterpret_cast<void***>(obj);
+    typedef const void* (__thiscall *GetNameFn)(void*);
+    GetNameFn fn = reinterpret_cast<GetNameFn>(vtable[0x24 / sizeof(void*)]);
+    return fn(obj);
+}
+} // namespace
+
+void __cdecl fn_00672AD0(void** begin, void** end) {
+    if (begin == end) {
+        return;
+    }
+    void** edi = begin + 1;
+    if (edi == end) {
+        return;
+    }
+    void** next = edi + 1;
+    do {
+        if (mem_00924EF4(getObjectName(*edi), getObjectName(*begin))) {
+            if (begin != edi && edi != next) {
+                ext_00609850(begin, edi, next, 0, 0);
+            }
+        } else {
+            void** pos = edi;
+            void** it = edi - 1;
+            if (mem_00924EF4(getObjectName(*edi), getObjectName(*it))) {
+                do {
+                    pos = it;
+                    --it;
+                } while (mem_00924EF4(getObjectName(*edi), getObjectName(*it)));
+                if (pos != edi && edi != next) {
+                    ext_00609850(pos, edi, next, 0, 0);
+                }
+            }
+        }
+        ++edi;
+        ++next;
+    } while (edi != end);
+}
+} // namespace lift_00672AD0
