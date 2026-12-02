@@ -10394,3 +10394,120 @@ void __thiscall fn_006B94E0(void* self, uint32_t nChar, uint32_t nRepCnt, uint32
     }
 }
 } // namespace lift_006B94E0
+
+// [0x006BBCC0]
+namespace lift_006BBCC0 {
+// @name Unknown::ctor_006BBCC0
+// @class Unknown
+// @summary Constructs an object: stores the stack argument at +0x00, initializes five InitClampedMin1 and one InitAndReturnSelf/initWithArgs sub-object, creates and attaches child objects into +0x04..+0x74, zeroes +0xDC, and returns this.
+// @field Unknown +0x00 void* field_0x00
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x08 void* field_0x08
+// @field Unknown +0x0C uint8_t field_0x0c
+// @field Unknown +0x20 void* field_0x20
+// @field Unknown +0x24 uint8_t field_0x24
+// @field Unknown +0x38 void* field_0x38
+// @field Unknown +0x3C uint8_t field_0x3c
+// @field Unknown +0x50 void* field_0x50
+// @field Unknown +0x54 uint8_t field_0x54
+// @field Unknown +0x68 void* field_0x68
+// @field Unknown +0x6C void* field_0x6c
+// @field Unknown +0x70 void* field_0x70
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 uint8_t field_0x78
+// @field Unknown +0xC4 uint8_t field_0xc4
+// @field Unknown +0xD8 void* field_0xd8
+// @field Unknown +0xDC uint32_t field_0xdc
+// @field Unknown +0xE0 uint8_t field_0xe0
+
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006E8A40(void* self, void* arg1);
+extern void* __thiscall ext_006D3560(void* self, void* arg1);
+extern void __thiscall ext_006C2E60(void* self, uint32_t flag);
+extern void __fastcall ext_006C2F10(void* self, int edx_unused, int32_t value);
+extern void* __thiscall ext_006D3C30(void* self);
+extern void* __thiscall ext_006C2F50(void* self, void* newChild);
+extern void* __thiscall ext_006E8390(void* self);
+extern void* __thiscall ext_006E7490(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_006BB620(void* self);
+
+extern uint8_t mem_00AA872C[];
+extern uint8_t mem_00AA873C[];
+
+extern void* __thiscall fn_006BBCC0(void* self, void* arg0) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+
+    *reinterpret_cast<void**>(esi + 0x00) = arg0;
+
+    uint8_t* sub = esi + 0x0C;
+    ext_006D2130(sub, 0x10, 4);
+    *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+
+    sub = esi + 0x24;
+    ext_006D2130(sub, 0x10, 4);
+    *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+
+    sub = esi + 0x3C;
+    ext_006D2130(sub, 0x10, 4);
+    *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+
+    sub = esi + 0x54;
+    ext_006D2130(sub, 0x10, 4);
+    *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+
+    ext_006B9D10(esi + 0x78);
+
+    sub = esi + 0xC4;
+    ext_006D2130(sub, 0x10, 4);
+    *reinterpret_cast<void**>(sub + 0x14) = sub + 0x10;
+
+    ext_006E73B0(esi + 0xE0,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA872C)),
+                 1);
+
+    void* raw0 = ext_006A5C62(0xEC);
+    void* obj0 = nullptr;
+    if (raw0 != nullptr) {
+        obj0 = ext_006E8A40(raw0, arg0);
+    }
+    *reinterpret_cast<void**>(esi + 0x04) = obj0;
+
+    void* obj1 = ext_006D3560(arg0, static_cast<void*>(mem_00AA873C));
+    *reinterpret_cast<void**>(esi + 0x08) = obj1;
+
+    ext_006C2E60(obj1, 0);
+
+    ext_006C2F10(*reinterpret_cast<void**>(esi + 0x08), 0, 1);
+
+    void* child = ext_006D3C30(arg0);
+    ext_006C2F50(*reinterpret_cast<void**>(esi + 0x08), child);
+
+    void* raw1 = ext_006A5C62(4);
+    void* obj2 = nullptr;
+    if (raw1 != nullptr) {
+        obj2 = ext_006E8390(raw1);
+    }
+    *reinterpret_cast<void**>(esi + 0x6C) = obj2;
+
+    void* raw2 = ext_006A5C62(4);
+    void* obj3 = nullptr;
+    if (raw2 != nullptr) {
+        obj3 = ext_006E7490(raw2, arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
+    }
+    *reinterpret_cast<void**>(esi + 0x70) = obj3;
+
+    void* raw3 = ext_006A5C62(4);
+    void* obj4 = nullptr;
+    if (raw3 != nullptr) {
+        obj4 = ext_006BB620(raw3);
+    }
+    *reinterpret_cast<void**>(esi + 0x74) = obj4;
+
+    *reinterpret_cast<uint32_t*>(esi + 0xDC) = 0;
+
+    return esi;
+}
+} // namespace lift_006BBCC0
