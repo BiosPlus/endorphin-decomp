@@ -9437,3 +9437,25 @@ void fn_007A0DF0(void* root, void* root2, void** outMeshPtr) {
     }
 }
 } // namespace lift_007A0DF0
+
+// [0x007A6E8C]
+namespace lift_007A6E8C {
+// @name Scene3ds::WriteLightChunkChecked
+// @class Scene3ds
+// @summary Validates both scene/light pointers (reporting error 2 if null) before delegating to Scene3ds::WriteLightChunk.
+
+
+extern uint8_t mem_00B61219[];
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A6F00(uint32_t scene, uint32_t light);
+
+void fn_007A6E8C(uint32_t scene, uint32_t light) {
+    if (scene == 0 || light == 0) {
+        ext_007AA510(2);
+        if (mem_00B61219[0] == 0) {
+            return;
+        }
+    }
+    ext_007A6F00(scene, light);
+}
+} // namespace lift_007A6E8C
