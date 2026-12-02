@@ -10555,3 +10555,30 @@ uint32_t sub_006DF170(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     return ext_006DF190(a1, a2, a3, a4, 1);
 }
 } // namespace lift_006DF170
+
+// [0x006D3E90]
+namespace lift_006D3E90 {
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006C1BE0(void* self, void* arg0, uint32_t arg1);
+extern void* __thiscall ext_0071DD50(void* self, uint32_t arg1);
+extern void* __thiscall ext_007153B0(void* self, uint32_t arg1);
+extern void* __thiscall ext_0071A880(void* self, uint32_t arg1);
+
+// @name Unknown::allocAndConstruct_006D3E90
+// @class Unknown
+// @summary Allocates 0x548 bytes via MFC operator new and constructs an object with ext_006C1BE0, returning nullptr on allocation failure.
+void* __thiscall fn_006D3E90(void* self, uint32_t arg1) {
+    void* obj = ext_006A5C62(0x548u);
+    if (obj == nullptr) {
+        return nullptr;
+    }
+    return ext_006C1BE0(obj, self, arg1);
+
+    // Unreachable merged tails at 0x006D3F00, 0x006D3F60, and 0x006D3FC0 in the disassembly.
+    if (false) {
+        (void)ext_0071DD50(nullptr, 0);
+        (void)ext_007153B0(nullptr, 0);
+        (void)ext_0071A880(nullptr, 0);
+    }
+}
+} // namespace lift_006D3E90
