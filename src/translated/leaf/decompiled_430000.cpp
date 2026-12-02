@@ -15243,3 +15243,33 @@ void __thiscall sub_00430F70(void* self) {
     }
 }
 } // namespace lift_00430F70
+
+// [0x00430780] sub_00430780 (56 bytes)
+namespace lift_00430780 {
+extern uint32_t __thiscall ext_0044B5B0(void* self);
+
+namespace {
+
+inline void* ptr_at(const void* base, ptrdiff_t off) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(base, off)));
+}
+
+}  // namespace
+
+// @name NotifyEnabledAndLevel4_00430780
+// @summary Notifies the arg object with 1, and if self+0x100 is set, notifies again with (nested==4).
+// @field Unknown +0x100 void* field_0x100
+void __thiscall fn_00430780(void* self, void* arg) {
+    void* argVtable = ptr_at(arg, 0);
+    auto notifyFlag = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(ptr_at(argVtable, 0));
+    notifyFlag(arg, 1u);
+
+    void* nested = ptr_at(self, 0x100);
+    if (nested != nullptr) {
+        uint32_t level = ext_0044B5B0(nested);
+        void* objVtable = ptr_at(arg, 0);
+        auto notifyLevel = reinterpret_cast<void (__thiscall*)(void*, uint32_t)>(ptr_at(objVtable, 4));
+        notifyLevel(arg, level == 4u ? 1u : 0u);
+    }
+}
+} // namespace lift_00430780

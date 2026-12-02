@@ -2748,7 +2748,7 @@ struct Unknown_Fields {
     // +0x100 HBRUSH                   field_0x100  (evidence: 0x00456E40) // CONFLICT: multiple definitions at +0x100
     // +0x100 uint32_t                 field_0x100  (evidence: 0x00430550, 0x00436B20, 0x00465EA0, 0x005430B0, 0x006A95E0) // CONFLICT: multiple definitions at +0x100
     // +0x100 uint8_t                  field_0x100  (evidence: 0x0049F8D0, 0x004A6C70, 0x006C1350, 0x006C1580, 0x006C25E0, 0x006D6C20, 0x0074B860, 0x007642D0) // CONFLICT: multiple definitions at +0x100
-    // +0x100 void*                    field_0x100  (evidence: 0x004305A0, 0x004305F0, 0x00430660, 0x004306C0, 0x00430720, 0x004307C0, 0x00430CE0, 0x004314E0, 0x00435380, 0x004354A0, 0x004355C0, 0x004356E0, 0x00435800, 0x00435A40, 0x00436BE0, 0x00439D90) // CONFLICT: multiple definitions at +0x100
+    // +0x100 void*                    field_0x100  (evidence: 0x004305A0, 0x004305F0, 0x00430660, 0x004306C0, 0x00430720, 0x00430780, 0x004307C0, 0x00430CE0, 0x004314E0, 0x00435380, 0x004354A0, 0x004355C0, 0x004356E0, 0x00435800, 0x00435A40, 0x00436BE0, 0x00439D90) // CONFLICT: multiple definitions at +0x100
     // +0x100 void**                   field_0x100  (evidence: 0x0072CE00) // CONFLICT: multiple definitions at +0x100
     // +0x100 uint32_t                 hMem100  (evidence: 0x00799150) // CONFLICT: multiple definitions at +0x100
     // +0x100 uint32_t                 itemArray  (evidence: 0x0072DC80) // CONFLICT: multiple definitions at +0x100
