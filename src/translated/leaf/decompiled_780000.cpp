@@ -9388,3 +9388,43 @@ void* fn_007802A0() {
     return mem_00B608A0;
 }
 } // namespace lift_007802A0
+
+// [0x007801D0] sub_007801D0 (127 bytes)
+namespace lift_007801D0 {
+// Known callee 0x007802A0: InitParameterTable (Initializes the global parameter descriptor table once if not already initialized and returns its base pointer.)
+extern void* ext_007802A0();
+// Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; cdecl, one size argument, returns the allocated block.)
+extern void* ext_006A5C62(uint32_t size);
+
+// @name ParameterCache::populate
+// @class ParameterCache
+// @summary Resets the cache, allocates one 16-byte record per ParameterTable entry, and copies three 32-bit fields from each entry into its record.
+// @field ParameterCache +0x00 int32_t state
+// @field ParameterCache +0x04 uint8_t* records
+// @field ParameterTable +0x00 int32_t count
+// @field ParameterTable +0x04 uint8_t* entries
+void* fn_007801D0(void* self) {
+    lift_field<int32_t>(self, 0x00) = -1;
+
+    uint8_t* table = static_cast<uint8_t*>(ext_007802A0());
+    int32_t count = lift_field<int32_t>(table, 0x00);
+
+    uint8_t* records = static_cast<uint8_t*>(
+        ext_006A5C62(static_cast<uint32_t>(count) << 4));
+    lift_field<uint8_t*>(self, 0x04) = records;
+
+    if (count > 0) {
+        uint8_t* entries = lift_field<uint8_t*>(table, 0x04);
+        for (int32_t i = 0; i < count; ++i) {
+            ptrdiff_t entryOff = static_cast<ptrdiff_t>(i) * 0x130;
+            uint8_t* rec = records + static_cast<ptrdiff_t>(i) * 16;
+            // Field at +4 of each record is intentionally left untouched (never written by the original).
+            lift_field<uint32_t>(rec, 0x00) = lift_field<uint32_t>(entries, entryOff + 0x124);
+            lift_field<uint32_t>(rec, 0x08) = lift_field<uint32_t>(entries, entryOff + 0x128);
+            lift_field<uint32_t>(rec, 0x0C) = lift_field<uint32_t>(entries, entryOff + 0x12C);
+        }
+    }
+
+    return self;
+}
+} // namespace lift_007801D0
