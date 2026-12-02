@@ -14471,3 +14471,41 @@ void fn_007B8B20(void* rootPtr) {
     ext_007B8BB0();
 }
 } // namespace lift_007B8B20
+
+// [0x007BD740] sub_007BD740 (85 bytes)
+namespace lift_007BD740 {
+static inline uint32_t& guest_u32(uint32_t addr) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(addr));
+}
+
+static inline uint32_t& field_u32(void* base, uintptr_t off) {
+    return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(base) + off);
+}
+
+extern uint32_t ext_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
+
+// @name ZIPSetupEncode
+// @class UnknownObject
+// @summary Initializes ZIP encoding on the sub-object at self+0x1CC; on failure dispatches an error to the optional hook and returns 0, otherwise sets bit 0 of +0x6C and returns 1.
+// @field UnknownObject +0x00 uint32_t field_0x00
+// @field UnknownObject +0x1CC uint32_t field_0x1CC
+// @field SubObject +0x30 uint32_t field_0x30
+// @field SubObject +0x48 uint32_t field_0x48
+// @field SubObject +0x68 uint32_t field_0x68
+// @field SubObject +0x6C uint32_t field_0x6C
+uint32_t fn_007BD740(void* self) {
+    uint32_t sub = field_u32(self, 0x1CC);
+    uint32_t level = guest_u32(sub + 0x68);
+
+    if (ext_007C1750(sub + 0x30, level, 0x00AB224Cu, 0x38u) != 0) {
+        uint32_t msg = guest_u32(sub + 0x48);
+        uint32_t ctx = field_u32(self, 0x00);
+        ext_0079B140(0x00999B9Cu, 0x00AB2244u, ctx, msg);
+        return 0;
+    }
+
+    guest_u32(sub + 0x6C) |= 1u;
+    return 1;
+}
+} // namespace lift_007BD740

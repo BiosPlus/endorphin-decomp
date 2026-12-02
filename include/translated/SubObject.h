@@ -27,12 +27,13 @@ struct SubObject_Fields {
     // +0x28  pointer                  field_0x28  (evidence: 0x00648900)
     // +0x2C  int32_t                  field_0x2c  (evidence: 0x006722B0, 0x00672490, 0x00673B60) // CONFLICT: multiple definitions at +0x2C
     // +0x2C  void*                    field_0x2c  (evidence: 0x0058A9E0) // CONFLICT: multiple definitions at +0x2C
-    // +0x30  uint32_t                 field_0x30  (evidence: 0x007BD5E0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  uint32_t                 field_0x30  (evidence: 0x007BD5E0, 0x007BD740) // CONFLICT: multiple definitions at +0x30
     // +0x30  void*                    owner  (evidence: 0x005B68F0) // CONFLICT: multiple definitions at +0x30
-    // +0x48  uint32_t                 field_0x48  (evidence: 0x007BD5E0)
+    // +0x48  uint32_t                 field_0x48  (evidence: 0x007BD5E0, 0x007BD740)
     // +0x54  char                     field_0x54  (evidence: 0x0079D8B0)
-    // +0x68  DWORD                    field_0x68  (evidence: 0x00687230, 0x00687250)
-    // +0x6C  uint32_t                 field_0x6C  (evidence: 0x007BD5E0)
+    // +0x68  DWORD                    field_0x68  (evidence: 0x00687230, 0x00687250) // CONFLICT: multiple definitions at +0x68
+    // +0x68  uint32_t                 field_0x68  (evidence: 0x007BD740) // CONFLICT: multiple definitions at +0x68
+    // +0x6C  uint32_t                 field_0x6C  (evidence: 0x007BD5E0, 0x007BD740)
     // +0x70  float                    scale  (evidence: 0x005B68F0)
     // +0xA0  char                     field_0xA0  (evidence: 0x0079D8B0) // CONFLICT: multiple definitions at +0xA0
     // +0xA0  uint32_t                 field_0xA0  (evidence: 0x00548200) // CONFLICT: multiple definitions at +0xA0
