@@ -9049,3 +9049,38 @@ void __thiscall sub_004A5810(void* self, uint8_t flag) {
     }
 }
 } // namespace lift_004A5810
+
+// [0x004AFE50] sub_004AFE50 (90 bytes)
+namespace lift_004AFE50 {
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
+extern void ext_006A5C5C(void* p);
+// Known callee 0x00665810: Command::initVtable (Stores address of mem_00987A04 into field at offset +0x0.)
+extern void __fastcall ext_00665810(void* self);
+
+// @name Command::releaseBuffersAndInitVtable
+// @class Command
+// @summary Releases non-null handles at +0x58, +0x38, and +0x18 via ext_006A5C5C, zeroes those fields and their adjacent pairs, then tail-calls Command::initVtable (ext_00665810).
+// @field Command +0x18 uint32_t field_0x18
+// @field Command +0x1c uint32_t field_0x1c
+// @field Command +0x20 uint32_t field_0x20
+// @field Command +0x38 uint32_t field_0x38
+// @field Command +0x3c uint32_t field_0x3c
+// @field Command +0x40 uint32_t field_0x40
+// @field Command +0x58 uint32_t field_0x58
+// @field Command +0x5c uint32_t field_0x5c
+// @field Command +0x60 uint32_t field_0x60
+extern void __fastcall fn_004AFE50(void* self) {
+    constexpr uint32_t kOffsets[] = {0x58, 0x38, 0x18};
+    for (uint32_t offset : kOffsets) {
+        void* p = lift_field<void*>(self, offset);
+        if (p != nullptr) {
+            ext_006A5C5C(p);
+        }
+        lift_field<uint32_t>(self, offset) = 0;
+        lift_field<uint32_t>(self, offset + 4) = 0;
+        lift_field<uint32_t>(self, offset + 8) = 0;
+    }
+
+    ext_00665810(self);
+}
+} // namespace lift_004AFE50

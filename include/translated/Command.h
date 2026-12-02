@@ -13,5 +13,14 @@ struct Command_Fields {
     // +0x4   uint32_t                 field_0x04  (evidence: 0x006657F0)
     // +0x8   uint32_t                 field_0x08  (evidence: 0x006657F0)
     // +0xC   uint32_t                 field_0x0C  (evidence: 0x006657F0)
+    // +0x18  uint32_t                 field_0x18  (evidence: 0x004AFE50)
+    // +0x1C  uint32_t                 field_0x1c  (evidence: 0x004AFE50)
+    // +0x20  uint32_t                 field_0x20  (evidence: 0x004AFE50)
+    // +0x38  uint32_t                 field_0x38  (evidence: 0x004AFE50)
+    // +0x3C  uint32_t                 field_0x3c  (evidence: 0x004AFE50)
+    // +0x40  uint32_t                 field_0x40  (evidence: 0x004AFE50)
+    // +0x58  uint32_t                 field_0x58  (evidence: 0x004AFE50)
+    // +0x5C  uint32_t                 field_0x5c  (evidence: 0x004AFE50)
+    // +0x60  uint32_t                 field_0x60  (evidence: 0x004AFE50)
 };
 } // namespace lifted_layout
