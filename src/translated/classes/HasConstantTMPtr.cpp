@@ -56,26 +56,6 @@ float* fn_0053A6A0(void* self, float* out) {
 }
 } // namespace lift_0053A6A0
 
-// [0x00532200]
-namespace lift_00532200 {
-extern void __fastcall ext_004F9950(void* self, int edx_unused, float* out);
-
-// @name HasConstantTMPtr::vfunc_12
-// @class HasConstantTMPtr
-// @summary Tail-calls vfunc 7 of the passed object with (field_0x04 + 0x30).
-// @field HasConstantTMPtr +0x04 const char* field_0x04
-extern void* __fastcall fn_00532200(void* self, int edx_unused, void*** obj) {
-    (void)edx_unused;
-    const char* p = *(const char**)((char*)self + 0x4);
-    typedef void* (__fastcall *Fn)(void*, int, const char*);
-    Fn fn = (Fn)(*obj)[0x1c / 4];
-    if (fn == (Fn)&ext_004F9950) {
-        return (void*)0; // never taken in practice; keeps reference to ext_004F9950
-    }
-    return fn((void*)obj, 0, p + 0x30);
-}
-} // namespace lift_00532200
-
 // [0x005321B0]
 namespace lift_005321B0 {
 extern void (__stdcall *mem_009253D0)(float, float, float);
@@ -92,3 +72,19 @@ extern void __fastcall fn_005321B0(void* self) {
     mem_009253D0(x, y, z);
 }
 } // namespace lift_005321B0
+
+// [0x00532200]
+namespace lift_00532200 {
+// @name HasConstantTMPtr::vfunc_12
+// @class HasConstantTMPtr
+// @summary Tail-calls vfunc_7 on the argument object with tm + 0x30
+// @field HasConstantTMPtr +0x04 void* tm
+void __thiscall HasConstantTMPtr_vfunc_12(void* self, void* target) {
+    void* tm = lift_field<void*>(self, 0x04);
+    void* tm_offset = static_cast<uint8_t*>(tm) + 0x30;
+    void** vtable = lift_field<void**>(target, 0x00);
+    using VFunc7 = void(__thiscall*)(void*, void*);
+    auto fn = reinterpret_cast<VFunc7>(vtable[7]);
+    fn(target, tm_offset);
+}
+} // namespace lift_00532200
