@@ -10373,3 +10373,147 @@ extern int32_t __cdecl fn_007C19A0(void* strm) {
     return 0;
 }
 } // namespace lift_007C19A0
+
+// [0x007C1780]
+namespace lift_007C1780 {
+// @name deflateInit2_
+// @summary Initializes the internal stream state for zlib deflate compression.
+// @field z_stream +0x18 uint32_t msg
+// @field z_stream +0x1c void* state
+// @field z_stream +0x20 void* zalloc
+// @field z_stream +0x24 void* zfree
+// @field z_stream +0x28 void* opaque
+// @field deflate_state +0x00 void* strm
+// @field deflate_state +0x04 int32_t status
+// @field deflate_state +0x08 void* pending_buf
+// @field deflate_state +0x0c uint32_t pending_buf_size
+// @field deflate_state +0x18 int32_t wrap
+// @field deflate_state +0x1d uint8_t method
+// @field deflate_state +0x24 uint32_t w_size
+// @field deflate_state +0x28 int32_t w_bits
+// @field deflate_state +0x2c uint32_t w_mask
+// @field deflate_state +0x30 void* window
+// @field deflate_state +0x38 void* prev
+// @field deflate_state +0x3c void* head
+// @field deflate_state +0x44 uint32_t hash_size
+// @field deflate_state +0x48 int32_t hash_bits
+// @field deflate_state +0x4c uint32_t hash_mask
+// @field deflate_state +0x50 uint32_t hash_shift
+// @field deflate_state +0x7c int32_t level
+// @field deflate_state +0x80 int32_t strategy
+// @field deflate_state +0x1690 void* l_buf
+// @field deflate_state +0x1694 uint32_t lit_bufsize
+// @field deflate_state +0x169c void* d_buf
+
+
+extern void* __cdecl ext_007C2E50(void* opaque, uint32_t items, uint32_t size);
+extern void __cdecl ext_007C2E70(void* opaque, void* address);
+extern int32_t __cdecl ext_007C19A0(void* strm);
+extern int32_t __cdecl ext_007C2010(void* strm);
+extern const uint32_t mem_0099A5D0;
+
+using zalloc_fn = void*(__cdecl*)(void* opaque, uint32_t items, uint32_t size);
+
+extern int32_t __cdecl fn_007C1780(
+    void* strm,
+    int32_t level,
+    int32_t method,
+    int32_t windowBits,
+    int32_t memLevel,
+    int32_t strategy,
+    const char* version,
+    int32_t stream_size) {
+    if (version == nullptr || version[0] != '1' || stream_size != 0x38) {
+        return -6;
+    }
+    if (strm == nullptr) {
+        return -2;
+    }
+
+    lift_field<uint32_t>(strm, 0x18) = 0;
+    if (lift_field<void*>(strm, 0x20) == nullptr) {
+        lift_field<void*>(strm, 0x20) = reinterpret_cast<void*>(&ext_007C2E50);
+        lift_field<void*>(strm, 0x28) = nullptr;
+    }
+    if (lift_field<void*>(strm, 0x24) == nullptr) {
+        lift_field<void*>(strm, 0x24) = reinterpret_cast<void*>(&ext_007C2E70);
+    }
+
+    if (level == -1) {
+        level = 6;
+    }
+
+    int32_t wrap = 1;
+    if (windowBits < 0) {
+        wrap = 0;
+        windowBits = -windowBits;
+    } else if (windowBits > 15) {
+        wrap = 2;
+        windowBits -= 16;
+    }
+
+    if (memLevel < 1 || memLevel > 9 || method != 8 ||
+        windowBits < 8 || windowBits > 15 ||
+        level < 0 || level > 9 ||
+        strategy < 0 || strategy > 3) {
+        return -2;
+    }
+
+    if (windowBits == 8) {
+        windowBits = 9;
+    }
+
+    auto alloc = reinterpret_cast<zalloc_fn>(lift_field<void*>(strm, 0x20));
+    void* opaque = lift_field<void*>(strm, 0x28);
+
+    void* s = alloc(opaque, 1, 0x16b8);
+    if (s == nullptr) {
+        return -4;
+    }
+
+    lift_field<void*>(strm, 0x1c) = s;
+    lift_field<void*>(s, 0x00) = strm;
+    lift_field<int32_t>(s, 0x18) = wrap;
+    lift_field<int32_t>(s, 0x28) = windowBits;
+
+    uint32_t w_size = 1u << static_cast<uint32_t>(windowBits);
+    lift_field<uint32_t>(s, 0x24) = w_size;
+    lift_field<uint32_t>(s, 0x2c) = w_size - 1u;
+
+    int32_t hash_bits = memLevel + 7;
+    lift_field<int32_t>(s, 0x48) = hash_bits;
+    uint32_t hash_size = 1u << static_cast<uint32_t>(hash_bits);
+    lift_field<uint32_t>(s, 0x44) = hash_size;
+    lift_field<uint32_t>(s, 0x4c) = hash_size - 1u;
+    lift_field<uint32_t>(s, 0x50) = static_cast<uint32_t>(hash_bits + 2) / 3u;
+
+    void* window = alloc(lift_field<void*>(strm, 0x28), w_size, 2);
+    lift_field<void*>(s, 0x30) = window;
+    void* prev = alloc(lift_field<void*>(strm, 0x28), w_size, 2);
+    lift_field<void*>(s, 0x38) = prev;
+    void* head = alloc(lift_field<void*>(strm, 0x28), hash_size, 2);
+    lift_field<void*>(s, 0x3c) = head;
+
+    uint32_t lit_bufsize = 1u << static_cast<uint32_t>(memLevel + 6);
+    lift_field<uint32_t>(s, 0x1694) = lit_bufsize;
+    void* overlay = alloc(lift_field<void*>(strm, 0x28), lit_bufsize, 4);
+    lift_field<void*>(s, 0x08) = overlay;
+    lift_field<uint32_t>(s, 0x0c) = lit_bufsize * 4u;
+
+    if (window == nullptr || prev == nullptr || head == nullptr || overlay == nullptr) {
+        lift_field<int32_t>(s, 0x04) = 0x29a;
+        lift_field<uint32_t>(strm, 0x18) = mem_0099A5D0;
+        ext_007C2010(strm);
+        return -4;
+    }
+
+    auto* overlay_bytes = static_cast<uint8_t*>(overlay);
+    lift_field<uint8_t>(s, 0x1d) = 8;
+    lift_field<void*>(s, 0x169c) = overlay_bytes + (lit_bufsize >> 1) * 2u;
+    lift_field<void*>(s, 0x1690) = overlay_bytes + lit_bufsize * 3u;
+    lift_field<int32_t>(s, 0x80) = strategy;
+    lift_field<int32_t>(s, 0x7c) = level;
+
+    return ext_007C19A0(strm);
+}
+} // namespace lift_007C1780

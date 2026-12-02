@@ -8,21 +8,29 @@
 // Recovered field layout for deflate_state:
 namespace lifted_layout {
 struct deflate_state_Fields {
-    // +0x0   void*                    strm  (evidence: 0x007C1B00)
-    // +0x4   int32_t                  status  (evidence: 0x007C19A0, 0x007C1B00)
+    // +0x0   void*                    strm  (evidence: 0x007C1780, 0x007C1B00)
+    // +0x4   int32_t                  status  (evidence: 0x007C1780, 0x007C19A0, 0x007C1B00)
     // +0x8   uint8_t*                 pending_buf  (evidence: 0x007C1B00) // CONFLICT: multiple definitions at +0x8
-    // +0x8   void*                    pending_buf  (evidence: 0x007C19A0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    pending_buf  (evidence: 0x007C1780, 0x007C19A0) // CONFLICT: multiple definitions at +0x8
+    // +0xC   uint32_t                 pending_buf_size  (evidence: 0x007C1780)
     // +0x10  void*                    pending_out  (evidence: 0x007C19A0)
     // +0x14  uint32_t                 pending  (evidence: 0x007C19A0, 0x007C1B00)
-    // +0x18  int32_t                  wrap  (evidence: 0x007C19A0, 0x007C1B00)
+    // +0x18  int32_t                  wrap  (evidence: 0x007C1780, 0x007C19A0, 0x007C1B00)
+    // +0x1D  uint8_t                  method  (evidence: 0x007C1780)
     // +0x20  int32_t                  last_flush  (evidence: 0x007C19A0, 0x007C1B00)
-    // +0x24  uint32_t                 w_size  (evidence: 0x007C27C0)
-    // +0x28  int32_t                  w_bits  (evidence: 0x007C1B00)
-    // +0x2C  uint32_t                 w_mask  (evidence: 0x007C27C0)
-    // +0x30  uint8_t*                 window  (evidence: 0x007C27C0)
-    // +0x38  uint16_t*                prev  (evidence: 0x007C27C0)
-    // +0x3C  uint16_t*                head  (evidence: 0x007C1B00)
-    // +0x44  uint32_t                 hash_size  (evidence: 0x007C1B00)
+    // +0x24  uint32_t                 w_size  (evidence: 0x007C1780, 0x007C27C0)
+    // +0x28  int32_t                  w_bits  (evidence: 0x007C1780, 0x007C1B00)
+    // +0x2C  uint32_t                 w_mask  (evidence: 0x007C1780, 0x007C27C0)
+    // +0x30  uint8_t*                 window  (evidence: 0x007C27C0) // CONFLICT: multiple definitions at +0x30
+    // +0x30  void*                    window  (evidence: 0x007C1780) // CONFLICT: multiple definitions at +0x30
+    // +0x38  uint16_t*                prev  (evidence: 0x007C27C0) // CONFLICT: multiple definitions at +0x38
+    // +0x38  void*                    prev  (evidence: 0x007C1780) // CONFLICT: multiple definitions at +0x38
+    // +0x3C  uint16_t*                head  (evidence: 0x007C1B00) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    head  (evidence: 0x007C1780) // CONFLICT: multiple definitions at +0x3C
+    // +0x44  uint32_t                 hash_size  (evidence: 0x007C1780, 0x007C1B00)
+    // +0x48  int32_t                  hash_bits  (evidence: 0x007C1780)
+    // +0x4C  uint32_t                 hash_mask  (evidence: 0x007C1780)
+    // +0x50  uint32_t                 hash_shift  (evidence: 0x007C1780)
     // +0x64  int32_t                  dict  (evidence: 0x007C1B00) // CONFLICT: multiple definitions at +0x64
     // +0x64  uint32_t                 strstart  (evidence: 0x007C27C0) // CONFLICT: multiple definitions at +0x64
     // +0x68  uint32_t                 match_start  (evidence: 0x007C27C0)
@@ -30,10 +38,13 @@ struct deflate_state_Fields {
     // +0x70  uint32_t                 prev_length  (evidence: 0x007C27C0)
     // +0x74  uint32_t                 max_chain_length  (evidence: 0x007C1A30, 0x007C27C0)
     // +0x78  uint32_t                 nice_match  (evidence: 0x007C1A30)
-    // +0x7C  int32_t                  level  (evidence: 0x007C1A30, 0x007C1B00)
-    // +0x80  int32_t                  strategy  (evidence: 0x007C1A30, 0x007C1B00)
+    // +0x7C  int32_t                  level  (evidence: 0x007C1780, 0x007C1A30, 0x007C1B00)
+    // +0x80  int32_t                  strategy  (evidence: 0x007C1780, 0x007C1A30, 0x007C1B00)
     // +0x84  uint32_t                 good_match  (evidence: 0x007C1A30, 0x007C27C0)
     // +0x88  uint32_t                 max_lazy_match  (evidence: 0x007C1A30) // CONFLICT: multiple definitions at +0x88
     // +0x88  uint32_t                 nice_match  (evidence: 0x007C27C0) // CONFLICT: multiple definitions at +0x88
+    // +0x1690 void*                    l_buf  (evidence: 0x007C1780)
+    // +0x1694 uint32_t                 lit_bufsize  (evidence: 0x007C1780)
+    // +0x169C void*                    d_buf  (evidence: 0x007C1780)
 };
 } // namespace lifted_layout
