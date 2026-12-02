@@ -14459,3 +14459,20 @@ uint32_t fn_007BD740(void* self) {
     return 1;
 }
 } // namespace lift_007BD740
+
+// [0x007B7084]
+namespace lift_007B7084 {
+// @name addToPtrAndAcc
+// @summary Performs a sequence of byte and dword additions between eax and *ebx.
+uint32_t sub_007B7084(uint32_t eax, uint32_t* ebx) {
+    uint8_t* pb = reinterpret_cast<uint8_t*>(ebx);
+    *pb += static_cast<uint8_t>(eax);
+    *pb += static_cast<uint8_t>(eax);
+    eax += *ebx;
+    *ebx += eax;
+    uint8_t al = static_cast<uint8_t>(eax) + *pb;
+    eax = (eax & ~0xFFu) | al;
+    *ebx += eax;
+    return eax;
+}
+} // namespace lift_007B7084
