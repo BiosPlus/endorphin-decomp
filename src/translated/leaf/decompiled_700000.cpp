@@ -10839,3 +10839,232 @@ void __fastcall fn_0070A1F0(void* self) {
     }
 }
 } // namespace lift_0070A1F0
+
+// [0x00708080]
+namespace lift_00708080 {
+extern bool __thiscall ext_007057D0(const void* self, uint32_t arg);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern uint32_t __thiscall ext_00708000(void* self, const char* name);
+extern void* __thiscall ext_006B9DA0(void* self, int value);
+extern void* __cdecl ext_006BA040(void* out, void* a, uint32_t fill);
+extern void* __cdecl ext_006B9F80(void* out, void* a, void* b);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_007111D0(void* self);
+extern void __thiscall ext_00711D40(void* self, uint32_t a1, void* a2, uint32_t a3, uint32_t a4);
+extern void __thiscall ext_00711F00(void* self, const char* name, uint8_t makeUnique);
+extern int32_t __cdecl ext_006D7E50(uint32_t);
+extern void __thiscall ext_00711DA0(void* self, uint32_t value);
+extern void* __fastcall ext_0071E680(void* self);
+extern void __thiscall ext_00710F80(void* target, uint32_t mask, uint32_t flag);
+extern void __thiscall ext_00711DC0(void* self, uint32_t value);
+extern int32_t __cdecl ext_0071DE50(uint32_t);
+extern uint8_t __thiscall ext_00711AA0(void* self, double v1, double v2);
+extern int32_t __cdecl ext_00712A20(uint32_t);
+extern int32_t __cdecl ext_0071AA10(uint32_t);
+extern int32_t __cdecl ext_00712A40(uint32_t);
+extern void* __thiscall ext_006E0900(void* self);
+extern int32_t __cdecl ext_00712A60(uint32_t);
+extern void __thiscall ext_00708AE0(void* self);
+extern int32_t __cdecl ext_00712A50(uint32_t);
+extern void* __thiscall ext_00709E30(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void* __thiscall ext_0070A030(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern void* __thiscall ext_0070A100(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+typedef void (__thiscall *AddChildFn)(void* self, void* child);
+
+// Common post-construction setup shared by the simple node kinds.
+static void setupNode(void* self, void* obj, int32_t name, int32_t type, uint32_t arg3, uint32_t arg5)
+{
+    ext_00711D40(obj, (uint32_t)name, self, 0, 0);
+    ext_00711F00(obj, (const char*)(uintptr_t)name, 0);
+    ext_00711DA0(obj, (uint32_t)type);
+    ext_00710F80(ext_0071E680(obj), 0x40, arg5);
+    ext_00710F80(ext_0071E680(obj), 1, 1);
+    ext_00711DC0(obj, arg3);
+    AddChildFn fn = *(AddChildFn*)(*(uint8_t**)self + 0xE0);
+    fn(self, obj);
+}
+
+// @name Unknown::createChildNode_00708080
+// @class Unknown
+// @summary Builds a unique child name (name + space + index), allocates a node of the requested kind, initializes it, registers it via vtable+0xE0, and returns it.
+// @field Unknown +0x00 void* vtable
+// @field Unknown +0x78 uint32_t field_0x78
+// @field Unknown +0x80 uint32_t field_0x80
+// @field Unknown +0x84 uint32_t field_0x84
+// @field Unknown +0x88 uint32_t field_0x88
+// @field Unknown +0x8C uint32_t field_0x8C
+// @field Unknown +0x90 uint32_t field_0x90
+// @field Unknown +0x94 uint32_t field_0x94
+// @field Unknown +0x98 uint32_t field_0x98
+// @field Unknown +0x9C uint32_t field_0x9C
+extern void* __thiscall fn_00708080(void* self, const char* name, int32_t kind,
+                                        uint32_t arg3, uint8_t arg4, uint32_t arg5, uint32_t arg6)
+{
+    if (ext_007057D0(self, 0x20) && (uint8_t)arg5 == 1)
+        return nullptr;
+
+    alignas(8) uint8_t str[0x4C];
+    ext_006B9D80(str, name);
+    int idx = 0;
+    while (ext_00708000(self, (const char*)(uintptr_t)ext_006E7460(str)) != 0) {
+        alignas(8) uint8_t numStr[0x4C], nameStr[0x4C], fillStr[0x4C], catStr[0x4C];
+        void* num = ext_006B9DA0(numStr, idx);
+        void* s2 = ext_006B9D80(nameStr, name);
+        void* f = ext_006BA040(fillStr, s2, 0x20);
+        void* c = ext_006B9F80(catStr, f, num);
+        ext_006B9E60(str, c);
+        ext_006B9D70(catStr);
+        ext_006B9D70(fillStr);
+        ext_006B9D70(nameStr);
+        ext_006B9D70(numStr);
+        ++idx;
+    }
+
+    void* result = nullptr;
+    void* obj;
+    int32_t nm;
+    bool doRange = true;
+    switch (kind) {
+    case 4:
+        obj = ext_006A5C62(0x88);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0) = 0x009934B0;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_006D7E50(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 6:
+        obj = ext_006A5C62(0x88);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0) = 0x00994D90;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_0071DE50(0), arg3, arg5);
+        }
+        result = obj;
+        ext_00711DA0(obj, 6);
+        break;
+    case 1:
+        obj = ext_006A5C62(0x88);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0) = 0x00994D90;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_0071DE50(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 16:
+        obj = ext_006A5C62(0x88);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0) = 0x009935E0;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_00712A20(0), arg3, arg5);
+        }
+        result = obj;
+        ext_00711DA0(obj, 0x10);
+        break;
+    case 2:
+        obj = ext_006A5C62(0x88);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0) = 0x009935E0;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_00712A20(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 7:
+        obj = ext_006A5C62(0x88);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0x80) = 0;
+            lift_field<uint32_t>(obj, 0x84) = 0;
+            lift_field<uint32_t>(obj, 0) = 0x00995670;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_0071AA10(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 13:
+        obj = ext_006A5C62(0xA0);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            lift_field<uint32_t>(obj, 0x90) = 0;
+            lift_field<uint32_t>(obj, 0x88) = 0;
+            lift_field<uint32_t>(obj, 0x80) = 0;
+            lift_field<uint32_t>(obj, 0x98) = 0;
+            lift_field<uint32_t>(obj, 0x94) = 0;
+            lift_field<uint32_t>(obj, 0x8C) = 0;
+            lift_field<uint32_t>(obj, 0x84) = 0;
+            lift_field<uint32_t>(obj, 0x9C) = 0x3FF00000;
+            lift_field<uint32_t>(obj, 0) = 0x00993548;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_00712A40(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 14:
+        obj = ext_006A5C62(0xA0);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            ext_006E0900((uint8_t*)obj + 0x80);
+            lift_field<uint32_t>(obj, 0) = 0x00993B20;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_00712A60(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 15:
+        obj = ext_006A5C62(0xA0);
+        if (obj) {
+            nm = ext_006E7460(str);
+            ext_007111D0(obj);
+            ext_00708AE0((uint8_t*)obj + 0x80);
+            lift_field<uint32_t>(obj, 0) = 0x0099586C;
+            lift_field<uint32_t>(obj, 0x78) = 0;
+            setupNode(self, obj, nm, ext_00712A50(0), arg3, arg5);
+        }
+        result = obj;
+        break;
+    case 8:
+        obj = ext_006A5C62(0xD0);
+        result = obj ? ext_00709E30(obj, self, (uint32_t)ext_006E7460(str), arg3, arg5, 0, 0) : nullptr;
+        break;
+    case 17:
+        obj = ext_006A5C62(0x88);
+        result = obj ? ext_0070A030(obj, self, (uint32_t)ext_006E7460(str), arg3, arg5, arg6, 0) : nullptr;
+        break;
+    case 9:
+        obj = ext_006A5C62(0x88);
+        result = obj ? ext_0070A100(obj, self, (uint32_t)ext_006E7460(str), arg3, arg5, 0, 0) : nullptr;
+        break;
+    default:
+        result = nullptr;
+        doRange = false;
+        break;
+    }
+
+    if (doRange && result)
+        ext_00711AA0(result, 0.0, 100.0);
+    if (arg4)
+        ext_00710F80(ext_0071E680(result), 2, 1);
+    ext_006B9D70(str);
+    return result;
+}
+} // namespace lift_00708080
