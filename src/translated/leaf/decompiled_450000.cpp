@@ -8993,3 +8993,34 @@ void Unknown_sendMessage147AndRefresh(void* self) {
     ext_00453680(self);
 }
 } // namespace lift_00453B90
+
+// [0x0045D1D0]
+namespace lift_0045D1D0 {
+// @name sub_0045D1D0
+// @summary Iterates two child pointers on target object and invokes ext_0045CC30 when their vtable+0x78 predicate returns true
+// @field Target +0x179 uint8_t field_0x179
+// @field Target +0x17C void* field_0x17c[2]
+
+extern void __thiscall ext_0045CC30(void* self, void* arg1, uint32_t arg2, uint32_t arg3);
+
+void __thiscall sub_0045D1D0(void* self, void* target, uint32_t arg2) {
+    if (!target) {
+        return;
+    }
+    if (lift_field<uint8_t>(target, 0x179) != 0) {
+        return;
+    }
+
+    for (int32_t i = 1; i >= 0; --i) {
+        void* item = lift_field<void*>(target, 0x17C + i * 4);
+        if (item) {
+            using PredFn = uint8_t(__thiscall*)(void*);
+            void** vtable = *reinterpret_cast<void***>(item);
+            auto pred = reinterpret_cast<PredFn>(vtable[0x78 / 4]);
+            if (pred(item) != 0) {
+                ext_0045CC30(self, item, arg2, 0xFFFF0001u);
+            }
+        }
+    }
+}
+} // namespace lift_0045D1D0

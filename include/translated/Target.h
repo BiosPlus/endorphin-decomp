@@ -59,6 +59,8 @@ struct Target_Fields {
     // +0x164 uint8_t                  field_0x164  (evidence: 0x004E27A0) // CONFLICT: multiple definitions at +0x164
     // +0x168 uint8_t[12]              field_0x168  (evidence: 0x0056C010) // CONFLICT: multiple definitions at +0x168
     // +0x168 void*                    field_0x168  (evidence: 0x007F0990) // CONFLICT: multiple definitions at +0x168
+    // +0x179 uint8_t                  field_0x179  (evidence: 0x0045D1D0)
+    // +0x17C void*                    field_0x17c[2]  (evidence: 0x0045D1D0)
     // +0x190 void*                    parentOrNameObj  (evidence: 0x00556020)
     // +0x194 float                    field_0x194  (evidence: 0x004E27A0)
     // +0x198 float                    field_0x198  (evidence: 0x004E27A0)
