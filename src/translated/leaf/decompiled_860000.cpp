@@ -2415,92 +2415,6 @@ int32_t __cdecl fn_008683F0(void* obj, uint16_t w, int32_t p3, [[maybe_unused]] 
 }
 } // namespace lift_008683F0
 
-// [0x0086B2A0]
-namespace lift_0086B2A0 {
-// @name bitMaskWeightSearch_0086B2A0
-// @summary Walks the 0xFFFF0000 mask with halving weights (16,8,4,2,1), accumulating weights for bits that match the argument; returns the summed weight.
-
-// Globals touched by the table-init routine at 0x0086B2E0 (fixed image addresses).
-extern uint8_t mem_00BC7110[];
-extern uint8_t mem_00BC7390[];
-extern uint8_t mem_00BC760A[];
-extern uint8_t mem_00BC760C[];
-extern uint8_t mem_00BC7746[];
-extern uint8_t mem_00BC724E[];
-extern uint8_t mem_00BC7884[];
-
-uint16_t fn_0086B2A0(uint32_t edi) {
-    uint16_t cx = 0x10;
-    uint32_t ebx = 0xFFFF0000u;
-    uint16_t si = 0;
-    do {
-        uint32_t mask = ebx & edi;
-        if (mask != 0) {
-            si = static_cast<uint16_t>(si + cx);
-            edi = mask;
-        }
-        // cx = cx / 2 (signed, truncating toward zero)
-        cx = static_cast<uint16_t>(static_cast<int16_t>(cx) / 2);
-        ebx ^= ebx >> (cx & 31);
-    } while (cx != 0);
-    return si;
-}
-
-// [0x0086B2E0]
-// Table-init routine that follows the search function in the same 303-byte image range.
-// Calls fn_0086B2A0(157) and stores its result to mem_00BC7884.
-void fn_0086B2E0() {
-    // Fill arr1[0..316] with -1.
-    int16_t k = 0;
-    do {
-        lift_field<int16_t>(mem_00BC7110, 2 * k) = -1;
-        ++k;
-    } while (k < 0x13d);
-
-    // Loop: arr1[1] = si; si++ while si < 317. (dx stays 1.) Ends with si == 317.
-    uint16_t si = 0;
-    do {
-        lift_field<uint16_t>(mem_00BC7110, 2 * 1) = si;
-        ++si;
-    } while (si < 0x13d);
-
-    lift_field<uint16_t>(mem_00BC7390, 0) = 0x9e;
-
-    // Loop A: for d in [1, 316]: A[d+1] = (A[d] + 1) % 158, where A[d] lives at 0xBC738E + 2*d.
-    int16_t d = 1;
-    do {
-        int16_t i = d;
-        ++d;
-        int32_t v = static_cast<int32_t>(lift_field<int16_t>(mem_00BC7390, 2 * i - 2)) + 1;
-        int32_t rem = v % 158;
-        lift_field<uint16_t>(mem_00BC7390, 2 * i) = static_cast<uint16_t>(rem);
-    } while (d < 0x13d);
-
-    // si was clobbered to 0x9e inside loop A (mov esi, 0x9e).
-    si = 0x9e;
-    lift_field<uint16_t>(mem_00BC760A, 0) = 0xFFFF;
-    lift_field<uint16_t>(mem_00BC760C, 0) = si;
-    lift_field<uint16_t>(mem_00BC7746, 0) = 1;
-
-    // Loop C: for dx in [2, 158]: read arr1[dx] -> si2; read word at 0xBC738C - 2*dx -> ax;
-    // C[si2] = ax; C[ax] = si2.
-    int16_t dx = 2;
-    do {
-        int16_t kk = dx;
-        ++dx;
-        uint16_t si2 = lift_field<uint16_t>(mem_00BC7110, 2 * kk);
-        uint16_t ax = lift_field<uint16_t>(mem_00BC7390, -4 - 2 * kk);
-        lift_field<uint16_t>(mem_00BC760A, 2 * static_cast<int16_t>(si2)) = ax;
-        lift_field<uint16_t>(mem_00BC760A, 2 * static_cast<int16_t>(ax)) = si2;
-    } while (static_cast<int16_t>(dx) <= 0x9e);
-
-    uint16_t ax = lift_field<uint16_t>(mem_00BC724E, 0);
-    lift_field<uint16_t>(mem_00BC760A, 2 * static_cast<int16_t>(ax)) = ax;
-    uint16_t r = fn_0086B2A0(0x9d);
-    lift_field<uint16_t>(mem_00BC7884, 0) = r;
-}
-} // namespace lift_0086B2A0
-
 // [0x00867230] sub_00867230 (304 bytes)
 namespace lift_00867230 {
 // Known callee 0x0085E030: strcpy_impl (Copies a null-terminated C string from src to dst and returns dst.)
@@ -8755,142 +8669,6 @@ int32_t fn_00862FA0(uint16_t arg1, uint16_t arg2, uint32_t arg3, uint32_t arg4) 
 }
 } // namespace lift_00862FA0
 
-// [0x0086F930] sub_0086F930 (816 bytes)
-namespace lift_0086F930 {
-// Known callee 0x0086F020: CopyDwordBlock20Reverse(src, dst): copies 20 DWORDs.
-extern void ext_0086F020(const DWORD* src, DWORD* dst);
-// Known callee 0x0086F8F0: shiftRight1_20(arr): right-shifts a 20-limb array by 1 bit.
-extern void ext_0086F8F0(DWORD* arr);
-// Known callee 0x0086F160: SubtractLimbArrays20(a, b, out): out = a - b.
-extern void ext_0086F160(const DWORD* a, const DWORD* b, DWORD* out);
-// Known callee 0x0086F0E0: NegateLimbs20(limbs): two's-complement negate in place.
-extern void ext_0086F0E0(DWORD* limbs);
-// Known callee 0x0086F000: ZeroDwordArray20(dst): zeroes 20 DWORDs.
-extern void ext_0086F000(DWORD* dst);
-// Known callee 0x0086F1A0: mulLimbArrays20(a, b, out): out = a * b (20-limb).
-extern void ext_0086F1A0(const DWORD* a, const DWORD* b, DWORD* out);
-// Known callee 0x0086F240: divModLimbArrays20(dividend, divisor, quotient, remainder).
-extern void ext_0086F240(const DWORD* dividend, const DWORD* divisor, DWORD* quotient, DWORD* remainder);
-
-// @name BinaryGcdLimbs20_0086F930
-// @summary Binary extended-GCD style loop over 20-limb (16-bit limbs in DWORD slots) numbers; writes the reduced result limb array to out. Copies a1/a2 into locals, strips common factors of 2, alternately subtracts and shifts, then shifts out by 16-bit limbs and halves via si.
-void fn_0086F930(const DWORD* a1, const DWORD* a2, DWORD* out) {
-    // Stack-frame mirror: W[k/4] is the dword at frame offset k (E-relative).
-    // Locals: C = [0x10,0x60), A = [0x60,0xB0), D = [0xB0,0x100).
-    DWORD W[0x118 / 4] = {};
-    DWORD* C = W + 0x04;
-    DWORD* A = W + 0x18;
-    DWORD* D = W + 0x2C;
-
-    ext_0086F020(a1, A);
-    ext_0086F020(a2, D);
-
-    int16_t si = 0;
-    int16_t di = 1;
-
-    // Phase 1: if A is even, strip factors of 2 from D and A.
-    if (!(A[19] & 1)) {
-        for (;;) {
-            if (D[19] & 1) break;
-            si = static_cast<int16_t>(si + 1);
-            ext_0086F8F0(A);
-            ext_0086F8F0(D);
-            if (A[19] & 1) break;
-        }
-        if (!(A[19] & 1)) {
-            di = 1;
-            ext_0086F020(A, C);
-            goto phase2;
-        }
-    }
-    di = static_cast<int16_t>(-1);
-    ext_0086F020(D, C);
-
-phase2:
-    {
-        DWORD orv = 0;
-        for (int i = 19; i >= 0; --i) orv |= C[i];
-
-        while (orv != 0) {
-            if (!(C[19] & 1)) {
-                do {
-                    ext_0086F8F0(C);
-                } while (!(C[19] & 1));
-            }
-            // X = (di > 0) ? A : D  ;  X = copy of C
-            DWORD* X = (di > 0) ? A : D;
-            ext_0086F020(C, X);
-            ext_0086F160(A, D, C);
-            di = 1;
-            if (C[0] & 0x8000) {
-                di = static_cast<int16_t>(-1);
-                ext_0086F0E0(C);
-            }
-            orv = 0;
-            for (int i = 19; i >= 0; --i) orv |= C[i];
-        }
-    }
-
-    // Finalize: out = copy of A, then shift right by 16-bit limbs while si > 16.
-    ext_0086F020(A, out);
-    while (static_cast<uint32_t>(static_cast<int32_t>(si)) > 16u) {
-        for (int k = 0; k < 19; ++k) out[k] = out[k + 1];
-        out[19] = 0;
-        si = static_cast<int16_t>(si - 16);
-    }
-
-    // Finally, shift left by si bits (with carry across limbs) when si > 0.
-    DWORD carry = 0;
-    if (si > 0) {
-        do {
-            for (int dx = 19; dx >= 0; --dx) {
-                DWORD t = (out[dx] * 2u) | carry;
-                carry = (t >> 16) & 1u;
-                out[dx] = t & 0xFFFFu;
-            }
-            si = static_cast<int16_t>(si - 1);
-        } while (si != 0);
-    }
-}
-
-// [0x0086FB20] second entry of the same 816-byte region (sub_0086FB20), 0x190-byte frame.
-// arg1 = [esp+4] of the original entry, arg2 = [esp+8], arg3 = [esp+0xC], arg4 = [esp+0x10].
-// Note: the original reads arg2 into ecx at entry; ordering of args here is the entry order.
-extern void fn_0086FB20(const DWORD* arg1, const DWORD* arg2, const DWORD* arg3, DWORD* arg4) {
-    // Stack-frame mirror: F_[k/4] is the dword at frame offset k.
-    // F_+0x00: copy of arg1; G = F+0x50: copy of arg2; R = F+0xA0: accumulator (starts at 1);
-    // P = F+0xF0: product; Q = F+0x140: quotient.
-    DWORD F_[0x190 / 4] = {};
-    DWORD* Fb = F_;
-    DWORD* G = F_ + 0x50 / 4;
-    DWORD* R = F_ + 0xA0 / 4;
-    DWORD* P = F_ + 0xF0 / 4;
-    DWORD* Q = F_ + 0x140 / 4;
-
-    ext_0086F020(arg2, G);
-    ext_0086F000(R);
-    R[19] = 1;
-    ext_0086F020(arg1, Fb);
-
-    DWORD orv = 0;
-    for (int i = 19; i >= 0; --i) orv |= G[i];
-
-    while (orv != 0) {
-        if (G[19] & 1) {
-            ext_0086F1A0(R, Fb, P);
-            ext_0086F240(P, arg3, Q, R);
-        }
-        ext_0086F8F0(G);
-        ext_0086F1A0(Fb, Fb, P);
-        ext_0086F240(P, arg3, Q, Fb);
-        orv = 0;
-        for (int i = 19; i >= 0; --i) orv |= G[i];
-    }
-
-    ext_0086F020(R, arg4);
-}
-} // namespace lift_0086F930
-
 // [0x00862980] sub_00862980 (878 bytes)
 namespace lift_00862980 {
 // Known callee 0x00860670: initNethaspNetwork (Initializes NetHASP configuration and UDP/IPX broadcast sockets, returning 1 if at least one transport is active.)
@@ -10761,3 +10539,71 @@ int32_t __cdecl fn_00865C80(uint8_t* ctx) {
     }
 }
 } // namespace lift_00865C80
+
+// [0x0086B2A0] sub_0086B2A0 (303 bytes)
+namespace lift_0086B2A0 {
+extern uint16_t ext_0086B2A0(uint32_t value);
+extern int mem_00BC7110;
+extern int mem_00BC7390;
+extern int mem_00BC760A;
+extern int mem_00BC760C;
+extern int mem_00BC7746;
+extern int mem_00BC724E;
+extern int mem_00BC7884;
+
+// @name floorLog2_u32
+// @summary Computes the 0-based index of the highest set bit (floor(log2)) of a 32-bit integer, returning 0 for 0.
+uint16_t fn_0086B2A0(uint32_t value) {
+    int16_t step = 0x10;
+    uint32_t mask = 0xFFFF0000u;
+    uint16_t result = 0;
+    uint32_t cur = value;
+    do {
+        uint32_t masked = mask & cur;
+        if (masked != 0) {
+            result = static_cast<uint16_t>(result + static_cast<uint16_t>(step));
+            cur = masked;
+        }
+        step = static_cast<int16_t>(step / 2);
+        mask ^= (mask >> static_cast<uint8_t>(step));
+    } while (step != 0);
+    return result;
+}
+
+// Trailing function at 0x0086B2E0 in the same disassembly range: initializes mod-317 lookup tables.
+static void fn_0086B2E0_initMod317Tables() {
+    auto* log2Table = reinterpret_cast<int16_t*>(&mem_00BC7110);
+    auto* mod158Table = reinterpret_cast<int16_t*>(&mem_00BC7390);
+    auto* pairTable = reinterpret_cast<int16_t*>(&mem_00BC760A);
+
+    for (int16_t i = 0; i < 0x13D; ++i) {
+        log2Table[i] = -1;
+    }
+
+    int16_t power = 1;
+    for (int16_t exp = 0; exp < 0x13D; ++exp) {
+        log2Table[power] = exp;
+        power = static_cast<int16_t>((static_cast<int32_t>(power) * 2) % 0x13D);
+    }
+
+    mod158Table[0] = 0x9E;
+    for (int16_t i = 1; i < 0x13D; ++i) {
+        mod158Table[i] = static_cast<int16_t>((static_cast<int32_t>(mod158Table[i - 1]) + 1) % 0x9E);
+    }
+
+    *reinterpret_cast<int16_t*>(&mem_00BC760A) = -1;
+    *reinterpret_cast<int16_t*>(&mem_00BC760C) = 0x9E;
+    *reinterpret_cast<int16_t*>(&mem_00BC7746) = 1;
+
+    for (int16_t d = 2; d <= 0x9E; ++d) {
+        int16_t a = log2Table[d];
+        int16_t b = log2Table[0x13E - d];
+        pairTable[a] = b;
+        pairTable[b] = a;
+    }
+
+    int16_t mid = *reinterpret_cast<int16_t*>(&mem_00BC724E);
+    pairTable[mid] = mid;
+    *reinterpret_cast<int16_t*>(&mem_00BC7884) = static_cast<int16_t>(ext_0086B2A0(0x9Du));
+}
+} // namespace lift_0086B2A0
