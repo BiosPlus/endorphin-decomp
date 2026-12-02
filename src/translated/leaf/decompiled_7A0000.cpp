@@ -7257,3 +7257,54 @@ void sub_007A94F0(void* self, const char* name, uint32_t* out) {
     *out = result;
 }
 } // namespace lift_007A94F0
+
+// [0x007A9880]
+namespace lift_007A9880 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A95F0(void* self);
+extern uint8_t mem_00B61219;
+extern uint8_t mem_00B61218;
+
+// @name get3dsMaterialChunkByIndex_007A9880
+// @summary Validates a 3DS chunk handle (0x3DAA, 0x4D4D, or 0xC23D), parses its materials, and returns the material chunk pointer at the given index.
+// @field Chunk3DS +0x00 uint32_t tag
+// @field Database3DS +0x0C uint32_t* materialsArray
+uint32_t fn_007A9880(uint32_t* p, uint32_t index) {
+    if (p == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+
+    if (*p == 0) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+
+    uint32_t* chunk = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(*p));
+    uint32_t tag = *chunk;
+    if (tag != 0x3DAA && tag != 0x4D4D && tag != 0xC23D) {
+        ext_007AA510(6);
+        if (mem_00B61219 == 0) {
+            return 0;
+        }
+    }
+
+    ext_007A95F0(p);
+
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return 0;
+    }
+
+    uint32_t* arr = lift_field<uint32_t*>(p, 0x0C);
+    if (index >= arr[0]) {
+        return 0;
+    }
+
+    uint8_t* data = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(arr[1]));
+    return *reinterpret_cast<uint32_t*>(data + 8 * index + 4);
+}
+} // namespace lift_007A9880
