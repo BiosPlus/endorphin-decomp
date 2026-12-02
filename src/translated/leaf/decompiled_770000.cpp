@@ -6536,3 +6536,169 @@ void __thiscall fn_00776810(void* self, void* arg1) {
     }
 }
 } // namespace lift_00776810
+
+// [0x0077D4D0]
+namespace lift_0077D4D0 {
+struct Arg76 {
+    uint8_t data[0x4c];
+};
+
+extern int32_t __fastcall ext_006E7460(void* self);
+void __thiscall ext_007275F0(void* self, const char* key);
+void __thiscall ext_007279A0(void* self, const char* s);
+void __thiscall ext_007283B0(void* self);
+void __thiscall ext_006B9D70(void* self);
+void __thiscall ext_0072BF40(void* self);
+extern void __fastcall ext_0072C050(void* self, int edx_unused, uint8_t value);
+void* __thiscall ext_006B9D20(void* self, void* obj);
+void __thiscall ext_0072C060(uint8_t* self, void* arg);
+bool __thiscall ext_0072C110(void* self, uint32_t arg1, void* path, uint32_t arg3);
+uint8_t ext_0072C870(Arg76 filename_obj, uint32_t compress, void* local_obj);
+const char* __thiscall ext_00726550(void* self, const char* path);
+void* __thiscall ext_006B9D80(void* self, const char* s);
+void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+void __thiscall ext_00704DB0(void* self, const char* name);
+void __thiscall ext_00704EC0(void* self, const char* name);
+void __thiscall ext_0079C4F0(void* self, void* propList);
+uint32_t __fastcall ext_00704DA0(void* ecx);
+void __thiscall ext_00727C80(void* self, int32_t val);
+void* __thiscall ext_0072CB00(void* self, void* arg);
+uint8_t __thiscall ext_007285D0(void* self, Arg76 arg1, Arg76 arg2);
+void __thiscall ext_006D2160(void* self);
+void __thiscall ext_0072BF70(void* self);
+
+extern const char mem_00AA8E24[];
+extern const char mem_00AABAA4[];
+extern const char mem_00AACD0C[];
+extern const char mem_00AAD8DC[];
+extern const char mem_00AAD8C8[];
+extern const char mem_00AAD8BC[];
+extern const char mem_00AAD8A8[];
+extern const char mem_00AAD8A0[];
+
+static inline void** vtblOf(void* obj) {
+    return *reinterpret_cast<void***>(obj);
+}
+
+// @name AssetExporter::exportAssetWithProperties_0077D4D0
+// @class AssetExporter
+// @summary Exports an asset object, its properties, and optionally its media file content to the archive stream.
+// @field AssetExporter +0x04 void* handlerManager
+// @field AssetExporter +0xAC void* archiveWriter
+uint8_t __thiscall fn_0077D4D0(void* self, void* assetObj, void* pathObj, uint8_t* outConverted, uint8_t includeContent) {
+    Arg76 strTmp;
+    using GetNameFn = void* (__thiscall*)(void*, void*);
+    void* nameObj = reinterpret_cast<GetNameFn>(vtblOf(assetObj)[0x18 / 4])(assetObj, &strTmp);
+    const char* nameStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(nameObj)));
+
+    uint8_t* writer = lift_field<uint8_t*>(self, 0xac) + 4;
+    ext_007275F0(writer, mem_00AA8E24);
+    ext_007279A0(writer, nameStr);
+    ext_007283B0(writer);
+    ext_006B9D70(&strTmp);
+
+    uint8_t local_1c[0x68];
+    ext_0072BF40(local_1c);
+    ext_0072C050(local_1c, 0, 1);
+
+    Arg76 tmp1;
+    ext_006B9D20(&tmp1, pathObj);
+    ext_0072C060(local_1c, &tmp1);
+
+    *outConverted = 0;
+    if (includeContent != 0 && local_1c[0x64] == 0) {
+        void* mgr = lift_field<void*>(self, 0x4);
+        int32_t count = lift_field<int32_t>(mgr, 0x16c);
+        void** handlers = lift_field<void**>(mgr, 0x17c);
+        for (int32_t i = 0; i < count; ++i) {
+            if (ext_0072C110(handlers[i], 0, pathObj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_1c)))) {
+                if (local_1c[0x65] != 0) {
+                    Arg76 tmp2;
+                    ext_006B9D20(&tmp2, pathObj);
+                    *outConverted = ext_0072C870(tmp2, 1, local_1c);
+                }
+                break;
+            }
+            if (local_1c[0x64] != 0) {
+                break;
+            }
+        }
+    }
+
+    const char* pathStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    const char* relPath = ext_00726550(lift_field<uint8_t*>(self, 0xac) + 4, pathStr);
+    Arg76 relPathObj;
+    ext_006B9D80(&relPathObj, relPath);
+
+    uint8_t propList[0x1c];
+    ext_006D2130(propList, 0x10, 4);
+    *reinterpret_cast<void**>(propList + 0x14) = propList + 0x10;
+
+    const char* pathStr2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    ext_00704DB0(assetObj, pathStr2);
+    const char* relPathStr2 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&relPathObj)));
+    ext_00704EC0(assetObj, relPathStr2);
+
+    using CollectPropsFn = void (__thiscall*)(void*, void*);
+    reinterpret_cast<CollectPropsFn>(vtblOf(assetObj)[0x10 / 4])(assetObj, propList);
+    ext_0079C4F0(lift_field<void*>(self, 0xac), propList);
+
+    uint32_t flagByte = ext_00704DA0(assetObj) & 0xff;
+    writer = lift_field<uint8_t*>(self, 0xac) + 4;
+    ext_007275F0(writer, mem_00AABAA4);
+    ext_00727C80(writer, static_cast<int32_t>(flagByte));
+    ext_007283B0(writer);
+
+    if (includeContent != 0) {
+        writer = lift_field<uint8_t*>(self, 0xac) + 4;
+        ext_007275F0(writer, mem_00AACD0C);
+        ext_00727C80(writer, 0x65);
+        ext_007283B0(writer);
+
+        writer = lift_field<uint8_t*>(self, 0xac) + 4;
+        uint8_t b44 = local_1c[0x14];
+        ext_007275F0(writer, mem_00AAD8DC);
+        ext_00727C80(writer, static_cast<int32_t>(b44));
+        ext_007283B0(writer);
+
+        Arg76 tmpName;
+        void* resolvedNameObj = ext_0072CB00(local_1c, &tmpName);
+        const char* resolvedNameStr = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(resolvedNameObj)));
+        writer = lift_field<uint8_t*>(self, 0xac) + 4;
+        ext_007275F0(writer, mem_00AAD8C8);
+        ext_007279A0(writer, resolvedNameStr);
+        ext_007283B0(writer);
+        ext_006B9D70(&tmpName);
+    }
+
+    const char* pathStr3 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(pathObj)));
+    writer = lift_field<uint8_t*>(self, 0xac) + 4;
+    ext_007275F0(writer, mem_00AAD8BC);
+    ext_007279A0(writer, pathStr3);
+    ext_007283B0(writer);
+
+    const char* relPathStr3 = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(&relPathObj)));
+    writer = lift_field<uint8_t*>(self, 0xac) + 4;
+    ext_007275F0(writer, mem_00AAD8A8);
+    ext_007279A0(writer, relPathStr3);
+    ext_007283B0(writer);
+
+    uint8_t result = 1;
+    if (includeContent != 0) {
+        writer = lift_field<uint8_t*>(self, 0xac) + 4;
+        ext_007275F0(writer, mem_00AAD8A0);
+        Arg76 a1;
+        Arg76 a2;
+        ext_006B9D20(&a1, &relPathObj);
+        ext_006B9D20(&a2, pathObj);
+        uint8_t ok = ext_007285D0(writer, a2, a1);
+        result = (ok != 0) ? 1 : 0;
+        ext_007283B0(lift_field<uint8_t*>(self, 0xac) + 4);
+    }
+
+    ext_006D2160(propList);
+    ext_006B9D70(&relPathObj);
+    ext_0072BF70(local_1c);
+    return result;
+}
+} // namespace lift_0077D4D0

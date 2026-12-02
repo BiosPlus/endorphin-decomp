@@ -8,7 +8,7 @@
 // Recovered field layout for AssetExporter:
 namespace lifted_layout {
 struct AssetExporter_Fields {
-    // +0x4   void*                    handlerManager  (evidence: 0x0075AFE0)
-    // +0xAC  void*                    archiveWriter  (evidence: 0x0075AFE0)
+    // +0x4   void*                    handlerManager  (evidence: 0x0075AFE0, 0x0077D4D0)
+    // +0xAC  void*                    archiveWriter  (evidence: 0x0075AFE0, 0x0077D4D0)
 };
 } // namespace lifted_layout
