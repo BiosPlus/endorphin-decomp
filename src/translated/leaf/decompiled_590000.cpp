@@ -8085,3 +8085,340 @@ void __thiscall fn_00597250(void* self) {
     ext_00642680(lift_field<void*>(self, 0xf8));
 }
 } // namespace lift_00597250
+
+// [0x0059B800]
+namespace lift_0059B800 {
+// @name sub_0059B800
+// @summary Loads scene resources, characters, evolution, world, and run state from the global resource map.
+// @field Unknown +0xE8 void* field_0xe8
+// @field Unknown +0x238 void* field_0x238
+// @field Unknown +0x23C void* field_0x23c
+// @field Unknown +0x240 void* field_0x240
+// @field Unknown +0x264 void* field_0x264
+// @field Unknown +0x268 void* field_0x268
+// @field Unknown +0x26C void* field_0x26c
+// @field Unknown +0x270 void* field_0x270
+// @field Unknown +0x298 void* field_0x298
+// @field Unknown +0x29C void* field_0x29c
+// @field Unknown +0x2A0 void* field_0x2a0
+// @field Unknown +0x2A4 void* field_0x2a4
+// @field Unknown +0x2B8 uint8_t field_0x2b8
+// @field Unknown +0x2CC void* field_0x2cc
+// @field Unknown +0x2D0 void* field_0x2d0
+// @field Unknown +0x2D4 void* field_0x2d4
+
+struct MsvcpString {
+    uint8_t data[0x1c];
+};
+
+struct TreeIter {
+    void* container;
+    void* node;
+};
+
+extern void* ext_006690D0();
+extern void* __thiscall ext_00668150(void* self, int32_t index, const void* key);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_004EC4A0(void* self);
+extern void __thiscall ext_0059A140(void* self, void* out, void* pos_container, void* pos_ptr, const void* value);
+extern void __thiscall ext_00669470(void* self, void* target);
+extern void __cdecl ext_0059A8D0(void* self, ...);
+extern void __thiscall ext_004EC300(void* self, const void* key);
+extern void __thiscall ext_004442E0(void* self);
+extern void* __thiscall ext_00501B40(void* self);
+extern void* __thiscall ext_00669A90(void* self, void* out, const void* a2, const void* a3);
+extern void* __cdecl ext_00404F00(void* out_str, int32_t value);
+extern uint32_t __thiscall ext_0048EF80(void* self, void* ret_iter, void* first_proxy, void* first_ptr, void* last_proxy, void* last_ptr);
+extern void __thiscall ext_0059B4B0(void* self, void* item);
+extern void __thiscall ext_00673C20(void* self);
+extern void __thiscall ext_005969C0(void* self, void* range, uint32_t extra);
+extern void __thiscall ext_0059DBA0(void* self, void* arg1);
+extern void* __thiscall ext_005DF5C0(void* self, MsvcpString key);
+extern void* __thiscall ext_005B0CA0(void* self);
+extern void* __thiscall ext_00479990(void* self, void* out_or_val, MsvcpString key);
+extern void* __thiscall ext_004774B0(void* self, const void* key);
+extern void* __thiscall ext_00517AD0(void* self);
+extern void* __thiscall ext_00669370(void* self, void* out, const void* basePath);
+
+extern uint32_t mem_00A9F2B8;
+extern uint32_t mem_00A9EEA0;
+extern uint32_t mem_00A9F414;
+extern uint32_t mem_00A9F23C;
+extern uint32_t mem_009849A0;
+extern uint32_t mem_00A9EFC0;
+extern uint32_t mem_00958BE8;
+extern uint32_t mem_0095DA7C;
+extern uint32_t mem_0095DA74;
+extern uint32_t mem_0095DA34;
+extern uint32_t mem_0095DA30;
+extern uint32_t mem_0095DA2C;
+extern uint32_t mem_00928B5D;
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00924FF0;
+extern uint32_t mem_00924FE0;
+extern uint32_t mem_00924FDC;
+extern uint32_t mem_00924FCC;
+extern uint32_t mem_00924ECC;
+extern uint32_t mem_00924EF4;
+extern uint32_t mem_00925134;
+extern uint32_t mem_009251EC;
+
+static inline void msvcp_str_ctor_cstr(void* dst, const char* s) {
+    ((void (__thiscall*)(void*, const char*))mem_00924FE4)(dst, s);
+}
+
+static inline void msvcp_str_ctor_copy(void* dst, const void* src) {
+    ((void (__thiscall*)(void*, const void*))mem_00924FE0)(dst, src);
+}
+
+static inline void msvcp_str_assign(void* dst, const void* src) {
+    ((void* (__thiscall*)(void*, const void*))mem_00924FDC)(dst, src);
+}
+
+static inline void msvcp_str_dtor(void* s) {
+    ((void (__thiscall*)(void*))mem_00924FF4)(s);
+}
+
+static inline const char* msvcp_str_cstr(const void* s) {
+    return ((const char* (__thiscall*)(const void*))mem_00924FF0)(s);
+}
+
+static inline void msvcp_str_concat_pchar_str(void* out, const char* lhs, const void* rhs) {
+    ((void* (__cdecl*)(void*, const char*, const void*))mem_00924FCC)(out, lhs, rhs);
+}
+
+static inline void msvcp_str_concat_str_pchar(void* out, const void* lhs, const char* rhs) {
+    ((void* (__cdecl*)(void*, const void*, const char*))mem_00924ECC)(out, lhs, rhs);
+}
+
+static inline bool msvcp_str_lt(const void* lhs, const void* rhs) {
+    return ((bool (__cdecl*)(const void*, const void*))mem_00924EF4)(lhs, rhs);
+}
+
+static inline void invalid_param() {
+    ((void (__cdecl*)())mem_00925134)();
+}
+
+static inline void memmove_s_call(void* dst, size_t dst_sz, const void* src, size_t count) {
+    ((int (__cdecl*)(void*, size_t, const void*, size_t))mem_009251EC)(dst, dst_sz, src, count);
+}
+
+void __thiscall fn_0059B800(void* self) {
+    void* globalObj = ext_006690D0();
+
+    MsvcpString keyStr;
+    msvcp_str_ctor_cstr(&keyStr, (const char*)(uintptr_t)mem_00A9F2B8);
+    uint8_t* charMapWrap = (uint8_t*)ext_00668150(globalObj, 0, &keyStr);
+    msvcp_str_dtor(&keyStr);
+
+    uint8_t* charMap = charMapWrap + 4;
+    lift_field<uint8_t>(self, 0x2b8) = 0;
+
+    TreeIter iter;
+    iter.container = charMap;
+    iter.node = *(void**)(*(void**)(charMap + 4));
+
+    while (true) {
+        void* head = *(void**)(charMap + 4);
+        if (iter.node == head) {
+            break;
+        }
+        uint8_t* item = (uint8_t*)iter.node + 0x28;
+        void* mem = ext_006A5C62(0x168);
+        void* newChar = mem ? ext_004EC4A0(mem) : nullptr;
+
+        uint8_t* vec = (uint8_t*)self + 0x298;
+        void* vecBegin = *(void**)(vec + 4);
+        void* vecEnd = *(void**)(vec + 8);
+        void* vecCap = *(void**)(vec + 0xc);
+        int32_t size = vecBegin ? ((int32_t)((uint8_t*)vecEnd - (uint8_t*)vecBegin) >> 2) : 0;
+        if (vecBegin && size < ((int32_t)((uint8_t*)vecCap - (uint8_t*)vecBegin) >> 2)) {
+            *(void**)vecEnd = newChar;
+            *(void**)(vec + 8) = (uint8_t*)vecEnd + 4;
+        } else {
+            if (vecBegin > vecEnd) {
+                invalid_param();
+            }
+            uint8_t tmpOut[0x10];
+            ext_0059A140(vec, tmpOut, vec, vecEnd, &newChar);
+        }
+
+        ext_00669470(item, newChar);
+        void* arg = newChar ? (uint8_t*)newChar + 0x10 : nullptr;
+        void** vtbl8 = *(void***)((uint8_t*)newChar + 8);
+        void* res = ((void* (__thiscall*)(void*, void*))vtbl8[1])((uint8_t*)newChar + 8, arg);
+        ext_0059A8D0(self, res);
+
+        MsvcpString char01Str;
+        msvcp_str_ctor_cstr(&char01Str, (const char*)&mem_00958BE8);
+        ext_004EC300(newChar, &char01Str);
+        msvcp_str_dtor(&char01Str);
+
+        lift_field<uint8_t>(self, 0x2b8) = 1;
+        ext_004442E0(&iter);
+    }
+
+    MsvcpString evoKey;
+    msvcp_str_ctor_cstr(&evoKey, (const char*)(uintptr_t)mem_00A9EEA0);
+    uint8_t* evoMapWrap = (uint8_t*)ext_00668150(globalObj, 0, &evoKey);
+    msvcp_str_dtor(&evoKey);
+
+    if (*(uint32_t*)(evoMapWrap + 0xc) != 0) {
+        void* mem = ext_006A5C62(0x148);
+        void* newEvo = mem ? ext_00501B40(mem) : nullptr;
+        void* oldEvo = lift_field<void*>(self, 0x270);
+        if (newEvo != oldEvo && oldEvo != nullptr) {
+            void** vtbl = *(void***)oldEvo;
+            ((void (__thiscall*)(void*, int))vtbl[0])(oldEvo, 1);
+        }
+        lift_field<void*>(self, 0x270) = newEvo;
+        void* head = *(void**)(evoMapWrap + 8);
+        void* first = *(void**)head;
+        if (first == head) {
+            invalid_param();
+        }
+        ext_00669470((uint8_t*)first + 0x28, newEvo);
+        void* evoPtr = lift_field<void*>(self, 0x270);
+        void* evoSub = evoPtr ? (uint8_t*)evoPtr + 8 : nullptr;
+        MsvcpString evoName;
+        msvcp_str_ctor_cstr(&evoName, (const char*)&mem_0095DA7C);
+        ext_0059A8D0(self, &evoName, evoSub);
+        msvcp_str_dtor(&evoName);
+    }
+
+    MsvcpString worldStr;
+    msvcp_str_ctor_cstr(&worldStr, (const char*)&mem_0095DA74);
+    MsvcpString worldKey;
+    msvcp_str_ctor_cstr(&worldKey, (const char*)(uintptr_t)mem_00A9F414);
+    MsvcpString resolvedWorld;
+    void* resWorldPtr = ext_00669A90(globalObj, &resolvedWorld, &worldKey, &worldStr);
+    void* subE8 = (uint8_t*)self + 0xe8;
+    void** vtblE8 = *(void***)subE8;
+    ((void (__thiscall*)(void*, const char*, int))vtblE8[8])(subE8, msvcp_str_cstr(resWorldPtr), 0);
+    msvcp_str_dtor(&resolvedWorld);
+    msvcp_str_dtor(&worldKey);
+    msvcp_str_dtor(&worldStr);
+
+    MsvcpString sceneKey;
+    msvcp_str_ctor_cstr(&sceneKey, (const char*)(uintptr_t)mem_00A9F23C);
+    uint8_t* sceneMapWrap = (uint8_t*)ext_00668150(globalObj, 0, &sceneKey);
+    msvcp_str_dtor(&sceneKey);
+
+    void* obj26c = lift_field<void*>(self, 0x26c);
+    if (*(uint32_t*)(sceneMapWrap + 0xc) != 0) {
+        void* head = *(void**)(sceneMapWrap + 8);
+        void* first = *(void**)head;
+        if (first == head) {
+            invalid_param();
+        }
+        ext_00669470((uint8_t*)first + 0x28, obj26c);
+    } else {
+        MsvcpString verStr;
+        ext_00404F00(&verStr, (int32_t)mem_009849A0);
+        MsvcpString prefixStr;
+        msvcp_str_concat_pchar_str(&prefixStr, (const char*)&mem_0095DA34, &verStr);
+        MsvcpString xmlStr;
+        msvcp_str_concat_str_pchar(&xmlStr, &prefixStr, (const char*)&mem_0095DA30);
+        void** vtbl26c = *(void***)obj26c;
+        ((void (__thiscall*)(void*, const char*, int, int))vtbl26c[2])(obj26c, msvcp_str_cstr(&xmlStr), 0, 0);
+        msvcp_str_dtor(&xmlStr);
+        msvcp_str_dtor(&prefixStr);
+        msvcp_str_dtor(&verStr);
+    }
+
+    uint8_t* vec238 = (uint8_t*)self + 0x238;
+    void* end238 = *(void**)(vec238 + 8);
+    void* begin238 = *(void**)(vec238 + 4);
+    if (begin238 != end238) {
+        int32_t count = (int32_t)((uint8_t*)end238 - (uint8_t*)end238) >> 2;
+        if (count > 0) {
+            memmove_s_call(begin238, (size_t)(count * 4), end238, (size_t)(count * 4));
+        }
+        *(void**)(vec238 + 8) = begin238;
+    }
+
+    uint8_t* vec2cc = (uint8_t*)self + 0x2cc;
+    uint8_t tmpIter[0x10];
+    ext_0048EF80(vec2cc, tmpIter, vec2cc, *(void**)(vec2cc + 4), vec2cc, *(void**)(vec2cc + 8));
+
+    ext_0059B4B0(self, lift_field<void*>(obj26c, 0x24));
+
+    uint8_t* tree18 = (uint8_t*)obj26c + 0x18;
+    TreeIter iter18;
+    iter18.container = tree18;
+    iter18.node = *(void**)(*(void**)(tree18 + 4));
+    while (iter18.node != *(void**)(tree18 + 4)) {
+        ext_0059B4B0(self, *(void**)((uint8_t*)iter18.node + 0x28));
+        ext_00673C20(&iter18);
+    }
+
+    ext_005969C0(lift_field<void*>(obj26c, 0x58), (uint8_t*)obj26c + 0x30, 1);
+
+    uint8_t* map524 = (uint8_t*)obj26c + 0x524;
+    void** cur = *(void***)(vec238 + 4);
+    void** end = *(void***)(vec238 + 8);
+    while (cur != end) {
+        void* elem = *cur;
+        void* arg = elem ? (uint8_t*)elem + 4 : nullptr;
+        void** vtbl4 = *(void***)((uint8_t*)elem + 4);
+        void* res1 = ((void* (__thiscall*)(void*, void*))vtbl4[9])((uint8_t*)elem + 4, arg);
+        ext_0059A8D0(self, res1);
+        ext_0059DBA0(elem, self);
+
+        void* namePtr = ((void* (__thiscall*)(void*))vtbl4[9])((uint8_t*)elem + 4);
+        MsvcpString keyCopy;
+        msvcp_str_ctor_copy(&keyCopy, namePtr);
+        if (!ext_005DF5C0(map524, keyCopy)) {
+            void* mem = ext_006A5C62(0x84);
+            void* newEntry = mem ? ext_005B0CA0(mem) : nullptr;
+            void* namePtr2 = ((void* (__thiscall*)(void*))vtbl4[9])((uint8_t*)elem + 4);
+            msvcp_str_assign((uint8_t*)newEntry + 0x64, namePtr2);
+            void* namePtr3 = ((void* (__thiscall*)(void*))vtbl4[9])((uint8_t*)elem + 4);
+            MsvcpString keyCopy2;
+            msvcp_str_ctor_copy(&keyCopy2, namePtr3);
+            ext_00479990(map524, newEntry, keyCopy2);
+        }
+        cur++;
+    }
+
+    MsvcpString runMapKey;
+    msvcp_str_ctor_cstr(&runMapKey, (const char*)(uintptr_t)mem_00A9EFC0);
+    uint8_t* runMapWrap = (uint8_t*)ext_00668150(globalObj, 0, &runMapKey);
+    msvcp_str_dtor(&runMapKey);
+
+    MsvcpString runStr;
+    msvcp_str_ctor_cstr(&runStr, (const char*)&mem_0095DA2C);
+    void* runItem = nullptr;
+    if (*(uint32_t*)(runMapWrap + 0xc) != 0) {
+        uint8_t* runMap = runMapWrap + 4;
+        void* node = ext_004774B0(runMap, &runStr);
+        if (node != *(void**)(runMap + 4) && !msvcp_str_lt(&runStr, (uint8_t*)node + 0xc)) {
+            runItem = (uint8_t*)node + 0x28;
+        }
+    }
+    msvcp_str_dtor(&runStr);
+
+    if (runItem != nullptr) {
+        void* mem = ext_006A5C62(0x20);
+        void* newRun = mem ? ext_00517AD0(mem) : nullptr;
+        void* oldRun = lift_field<void*>(self, 0x268);
+        if (newRun != oldRun && oldRun != nullptr) {
+            void** vtbl = *(void***)oldRun;
+            ((void (__thiscall*)(void*, int))vtbl[0])(oldRun, 1);
+        }
+        lift_field<void*>(self, 0x268) = newRun;
+
+        MsvcpString emptyStr;
+        msvcp_str_ctor_cstr(&emptyStr, (const char*)&mem_00928B5D);
+        MsvcpString resolvedRun;
+        void* resRunPtr = ext_00669370(runItem, &resolvedRun, &emptyStr);
+        void** vtblRun = *(void***)newRun;
+        ((void (__thiscall*)(void*, const char*, int))vtblRun[10])(newRun, msvcp_str_cstr(resRunPtr), 0);
+        msvcp_str_dtor(&resolvedRun);
+        msvcp_str_dtor(&emptyStr);
+
+        lift_field<void*>(self, 0x264) = lift_field<void*>(self, 0x268);
+    }
+}
+} // namespace lift_0059B800
