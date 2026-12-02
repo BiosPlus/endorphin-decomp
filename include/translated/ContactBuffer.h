@@ -8,7 +8,9 @@
 // Recovered field layout for ContactBuffer:
 namespace lifted_layout {
 struct ContactBuffer_Fields {
-    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007E1D70)
+    // +0x4   uint8_t*                 data  (evidence: 0x007E0110)
+    // +0xC   int32_t                  count  (evidence: 0x007E0110) // CONFLICT: multiple definitions at +0xC
+    // +0xC   uint32_t                 field_0x0c  (evidence: 0x007E1D70) // CONFLICT: multiple definitions at +0xC
     // +0x10  float[3]                 field_0x10  (evidence: 0x007E1D70)
     // +0x1C  uint32_t                 field_0x1c  (evidence: 0x007E1D70)
 };

@@ -5600,3 +5600,694 @@ extern uint8_t fn_007EEDB0(void* self, void* dst)
     return ok;
 }
 } // namespace lift_007EEDB0
+
+// [0x007E0110]
+namespace lift_007E0110 {
+// @name collideCapsuleTriangle
+// @summary Computes closest points and contact segments between a capsule and a triangle, appending contact entries to a buffer.
+// @field Triangle +0x00 const float* v0
+// @field Triangle +0x04 const float* v1
+// @field Triangle +0x08 const float* v2
+// @field Triangle +0x14 uint32_t field_0x14
+// @field Triangle +0x18 uint32_t flags
+// @field ContactBuffer +0x04 uint8_t* data
+// @field ContactBuffer +0x0c int32_t count
+
+extern int __cdecl ext_007F7240(
+    const float* p0, const float* dir0, float min0, float max0,
+    const float* p1, const float* dir1, float min1, float max1,
+    float* outT0, float* outT1, float* outDistSq);
+
+extern void ext_006A7250(void);
+extern float ext_007E46B0(float* vec);
+
+extern void __cdecl ext_007DFF50(
+    const float* pos, const float* dir, float radius,
+    uint32_t flagsLow, uint8_t flagsHigh,
+    const float* extrudeDir, float extrudeLen,
+    const float* matrix, void* buffer);
+
+extern const uint32_t mem_0099EC78; // -2.0f
+extern const uint32_t mem_0099D148; // 0x7F7FFFFF (FLT_MAX)
+extern const uint32_t mem_0099EC70; // 0x338637BE
+extern const uint32_t mem_0099EC68; // -2.0f
+extern const uint32_t mem_0092C180; // 0xE0000000
+extern const double   mem_0099EC60; // 0.0002500000118743628
+extern const double   mem_00993830; // -1.0
+extern const uint32_t mem_00933FD0; // 0
+extern const float    mem_0099EC5C; // 0.00025f
+extern const float    mem_0099EC58; // -0.00025f
+
+void __cdecl sub_007E0110(
+    const float* capsuleDir,
+    const float* capsulePos,
+    const void* triPtr,
+    float halfLen,
+    float capsuleRadius,
+    const float* matrix,
+    float threshold,
+    void* buffer)
+{
+    const float* v0 = lift_field<const float*>(triPtr, 0x00);
+    const float* v1 = lift_field<const float*>(triPtr, 0x04);
+    const float* v2 = lift_field<const float*>(triPtr, 0x08);
+    uint32_t triFlags = lift_field<uint32_t>(triPtr, 0x18);
+
+    float edges[3][3];
+    edges[0][0] = v1[0] - v0[0];
+    edges[0][1] = v1[1] - v0[1];
+    edges[0][2] = v1[2] - v0[2];
+
+    edges[1][0] = v2[0] - v1[0];
+    edges[1][1] = v2[1] - v1[1];
+    edges[1][2] = v2[2] - v1[2];
+
+    edges[2][0] = v0[0] - v2[0];
+    edges[2][1] = v0[1] - v2[1];
+    edges[2][2] = v0[2] - v2[2];
+
+    float triNormal[3];
+    triNormal[0] = edges[0][1] * edges[1][2] - edges[0][2] * edges[1][1];
+    triNormal[1] = edges[0][2] * edges[1][0] - edges[0][0] * edges[1][2];
+    triNormal[2] = edges[0][0] * edges[1][1] - edges[0][1] * edges[1][0];
+
+    double tn0 = (double)triNormal[0];
+    double tn1 = (double)triNormal[1];
+    double tn2 = (double)triNormal[2];
+    float triNormalLenSq = (float)(tn0 * tn0 + tn1 * tn1 + tn2 * tn2);
+
+    float edgeNormals[3][3];
+    for (int i = 0; i < 3; ++i) {
+        edgeNormals[i][0] = edges[i][1] * triNormal[2] - edges[i][2] * triNormal[1];
+        edgeNormals[i][1] = edges[i][2] * triNormal[0] - edges[i][0] * triNormal[2];
+        edgeNormals[i][2] = edges[i][0] * triNormal[1] - edges[i][1] * triNormal[0];
+    }
+
+    const float* verts[3] = { v0, v1, v2 };
+    float dEdge[3];
+    float pEdge[3];
+    for (int i = 0; i < 3; ++i) {
+        dEdge[i] = (edgeNormals[i][0] * capsulePos[0] + edgeNormals[i][1] * capsulePos[1] + edgeNormals[i][2] * capsulePos[2])
+                 - (edgeNormals[i][0] * verts[i][0] + edgeNormals[i][1] * verts[i][1] + edgeNormals[i][2] * verts[i][2]);
+        pEdge[i] = edgeNormals[i][0] * capsuleDir[0] + edgeNormals[i][1] * capsuleDir[1] + edgeNormals[i][2] * capsuleDir[2];
+    }
+
+    float dPlane = (triNormal[0] * capsulePos[0] + triNormal[1] * capsulePos[1] + triNormal[2] * capsulePos[2])
+                 - (triNormal[0] * v0[0] + triNormal[1] * v0[1] + triNormal[2] * v0[2]);
+    float pPlane = triNormal[0] * capsuleDir[0] + triNormal[1] * capsuleDir[1] + triNormal[2] * capsuleDir[2];
+
+    int backfaceFlag = ((triFlags & 0x2u) == 0 && dPlane < 0.0f) ? 1 : 0;
+
+    float bestVec[3] = { 0.0f, 0.0f, 0.0f };
+    int bestEdge = -1;
+    int bestType = 2;
+    float bestT = 0.0f;
+    float bestSignedDist = 0.0f;
+    float minDistSq = 0.0f;
+
+    float q0 = pEdge[0] * halfLen;
+    float q1 = pEdge[1] * halfLen;
+    float q2 = pEdge[2] * halfLen;
+
+    int insidePos = (dEdge[0] <= q0 && dEdge[1] <= q1 && dEdge[2] <= q2) ? 1 : 0;
+    int insideNeg = (dEdge[0] <= -q0 && dEdge[1] <= -q1 && dEdge[2] <= -q2) ? 1 : 0;
+    int bothInside = insidePos & insideNeg;
+    int anyInside = insidePos | insideNeg;
+
+    float closestPt[3] = { 0.0f, 0.0f, 0.0f };
+
+    if (anyInside == 0) {
+        minDistSq = *(const float*)&mem_0099D148;
+    } else {
+        if (bothInside != 0) {
+            float t0 = pPlane * halfLen;
+            double negTwo = (double)(*(const float*)&mem_0099EC78);
+            if ((double)(pPlane * pPlane) > (double)triNormalLenSq * negTwo) {
+                if ((dPlane + t0) * (dPlane - t0) <= 0.0f) {
+                    bestT = -halfLen;
+                    bestSignedDist = halfLen + halfLen;
+                }
+            } else {
+                float sum = dPlane + t0;
+                float diff = dPlane - t0;
+                if (sum * diff <= 0.0f) {
+                    bestT = -halfLen;
+                }
+            }
+        } else if (insidePos != 0) {
+            bestT = -halfLen;
+        }
+
+        float pt[3];
+        pt[0] = capsulePos[0] + bestT * capsuleDir[0];
+        pt[1] = capsulePos[1] + bestT * capsuleDir[1];
+        pt[2] = capsulePos[2] + bestT * capsuleDir[2];
+
+        float diffV0[3] = { pt[0] - v0[0], pt[1] - v0[1], pt[2] - v0[2] };
+        float dotTN = triNormal[0] * diffV0[0] + triNormal[1] * diffV0[1] + triNormal[2] * diffV0[2];
+        float invLenSq = 1.0f / triNormalLenSq;
+        float scale = invLenSq * dotTN;
+
+        closestPt[0] = pt[0] - triNormal[0] * scale;
+        closestPt[1] = pt[1] - triNormal[1] * scale;
+        closestPt[2] = pt[2] - triNormal[2] * scale;
+        minDistSq = scale * dotTN;
+    }
+
+    float pPlaneSq = pPlane * pPlane;
+    float eps = *(const float*)&mem_0099EC70;
+    int isParallel = 1;
+    if (pPlaneSq <= eps) {
+        if (dPlane * (triNormalLenSq * pPlaneSq) >= 0.0f) {
+            isParallel = 0;
+        }
+    }
+
+    if (bothInside == 0) {
+        for (int i = 0; i < 3; ++i) {
+            float t0 = 0.0f, t1 = 0.0f, segDistSq = 0.0f;
+            ext_007F7240(capsulePos, capsuleDir, -halfLen, halfLen, verts[i], edges[i], 0.0f, 1.0f, &t0, &t1, &segDistSq);
+
+            float pCap[3] = {
+                capsulePos[0] + t0 * capsuleDir[0],
+                capsulePos[1] + t0 * capsuleDir[1],
+                capsulePos[2] + t0 * capsuleDir[2]
+            };
+            float pTri[3] = {
+                verts[i][0] + t1 * edges[i][0],
+                verts[i][1] + t1 * edges[i][1],
+                verts[i][2] + t1 * edges[i][2]
+            };
+            float diff[3] = { pCap[0] - pTri[0], pCap[1] - pTri[1], pCap[2] - pTri[2] };
+            float dSq = diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2];
+
+            float f = dSq - minDistSq;
+            double negTwo = (double)(*(const float*)&mem_0099EC68);
+            int cmp = ((double)(f * f) > (double)dSq * negTwo * (double)minDistSq) ? 1 : 0;
+
+            bool takeNew = false;
+            if (f <= 0.0f) {
+                if (cmp == 0 || segDistSq < minDistSq) {
+                    takeNew = true;
+                }
+            } else if (cmp != 0 && segDistSq < minDistSq) {
+                takeNew = true;
+            }
+
+            if (takeNew) {
+                closestPt[0] = pTri[0];
+                closestPt[1] = pTri[1];
+                closestPt[2] = pTri[2];
+                bestVec[0] = diff[0];
+                bestVec[1] = diff[1];
+                bestVec[2] = diff[2];
+                minDistSq = minDistSq; // updated below
+                minDistSq = segDistSq;
+                bestT = t0;
+                bestEdge = i;
+                bestSignedDist = halfLen;
+                if (t0 >= 0.0f) {
+                    bestType = 0;
+                } else {
+                    bestType = 1;
+                }
+            }
+        }
+    }
+
+    if (bestEdge >= 0 && ((triFlags >> (bestEdge + 2)) & 1u) == 0) {
+        float dotV = bestVec[0] * bestVec[0] + bestVec[1] * bestVec[1] + bestVec[2] * bestVec[2];
+        float denom = dotV + triNormalLenSq;
+        float s = std::sqrt(dotV / denom);
+        bestVec[0] = triNormal[0] * s;
+        bestVec[1] = triNormal[1] * s;
+        bestVec[2] = triNormal[2] * s;
+    }
+
+    float vecLenSq = bestVec[0] * bestVec[0] + bestVec[1] * bestVec[1] + bestVec[2] * bestVec[2];
+    float dist = 0.0f;
+    if (vecLenSq > eps) {
+        float len = std::sqrt(vecLenSq);
+        float invLen = 1.0f / len;
+        dist = invLen * vecLenSq;
+        bestVec[0] *= invLen;
+        bestVec[1] *= invLen;
+        bestVec[2] *= invLen;
+    } else {
+        dist = 0.0f;
+        if (bestEdge < 0) {
+            if (backfaceFlag != 0) {
+                float invTriLen = 1.0f / std::sqrt(triNormalLenSq);
+                dist = -(invTriLen * std::fabs(pPlane) * (halfLen + halfLen));
+                ext_007E46B0(bestVec);
+            } else {
+                bestVec[0] = -bestVec[0];
+                bestVec[1] = -bestVec[1];
+                bestVec[2] = -bestVec[2];
+                ext_007E46B0(bestVec);
+            }
+        } else if (((triFlags >> (bestEdge + 2)) & 1u) != 0) {
+            bestVec[0] = edgeNormals[bestEdge][0];
+            bestVec[1] = edgeNormals[bestEdge][1];
+            bestVec[2] = edgeNormals[bestEdge][2];
+            ext_007E46B0(bestVec);
+        } else {
+            ext_007E46B0(bestVec);
+        }
+    }
+
+    float penetration = dist - capsuleRadius;
+    if (penetration < threshold) {
+        int initialCount = lift_field<int32_t>(buffer, 0x0c);
+
+        float extrudeDir[3];
+        extrudeDir[0] = matrix[0] * capsuleDir[0] + matrix[4] * capsuleDir[1] + matrix[8] * capsuleDir[2];
+        extrudeDir[1] = matrix[1] * capsuleDir[0] + matrix[5] * capsuleDir[1] + matrix[9] * capsuleDir[2];
+        extrudeDir[2] = matrix[2] * capsuleDir[0] + matrix[6] * capsuleDir[1] + matrix[10] * capsuleDir[2];
+
+        ext_007DFF50(closestPt, bestVec, penetration, bestType, 3, extrudeDir, 0.0f, matrix, buffer);
+
+        if (dist > 0.0f && bothInside != 0) {
+            float dotDir = capsuleDir[0] * bestVec[0] + capsuleDir[1] * bestVec[1] + capsuleDir[2] * bestVec[2];
+            if ((double)(dotDir * dotDir) > (double)(*(const float*)&mem_0099EC78)) {
+                float proj = (capsulePos[0] * bestVec[0] + capsulePos[1] * bestVec[1] + capsulePos[2] * bestVec[2])
+                           - (v0[0] * bestVec[0] + v0[1] * bestVec[1] + v0[2] * bestVec[2])
+                           - capsuleRadius;
+                float tOther = proj / dotDir;
+                if (dotDir > mem_0099EC5C) {
+                    if (tOther > halfLen) tOther = halfLen;
+                } else if (dotDir < mem_0099EC58) {
+                    if (tOther < -halfLen) tOther = -halfLen;
+                }
+                if (tOther != bestT) {
+                    float otherPt[3] = {
+                        capsulePos[0] + tOther * capsuleDir[0] - capsuleRadius * bestVec[0],
+                        capsulePos[1] + tOther * capsuleDir[1] - capsuleRadius * bestVec[1],
+                        capsulePos[2] + tOther * capsuleDir[2] - capsuleRadius * bestVec[2]
+                    };
+                    ext_007DFF50(otherPt, bestVec, penetration, 3, 2, extrudeDir, 0.0f, matrix, buffer);
+                }
+            }
+        }
+
+        int finalCount = lift_field<int32_t>(buffer, 0x0c);
+        uint8_t* data = lift_field<uint8_t*>(buffer, 0x04);
+        uint32_t tag = lift_field<uint32_t>(triPtr, 0x14);
+        for (int i = initialCount; i < finalCount; ++i) {
+            *(uint32_t*)(data + i * 0x28 + 0x24) = tag;
+        }
+    }
+}
+} // namespace lift_007E0110
+
+// [0x007E2B30]
+namespace lift_007E2B30 {
+// @name CapsuleVsCapsuleContact
+// @summary Computes closest contact point, normal, and penetration depth between two capsules and emits an oriented segment.
+// @field Capsule +0x10 float radius
+// @field Capsule +0x14 float halfLength
+
+extern uint32_t ext_007C6F70(uint32_t arg0);
+extern float ext_007C6F30(void* self);
+extern uint32_t ext_007C7000(uint32_t self);
+extern void ext_007DB640(const float* src, const float* m, float* out);
+extern int ext_007F7BF0(float* roots, float xMin, float xMax, int degree, const float* poly);
+extern float ext_007E46B0(void* vec);
+extern void ext_007DFF50(
+    const float* pos, const float* dir, float radius,
+    uint32_t flagsLow, uint8_t flagsHigh,
+    const float* extrudeDir, float extrudeLen,
+    const float* matrix, void* buffer);
+
+static constexpr float kEps25 = 0.00025f;
+static constexpr float kEpsSq = 1e-12f;
+static constexpr float kFltMax = 3.402823466e+38f;
+static constexpr float kNegFltMax = -3.402823466e+38f;
+
+uint32_t sub_007E2B30(uint32_t* pair, uint8_t* outBuf) {
+    uint32_t objA = pair[0];
+    uint32_t objB = pair[1];
+
+    const float* matA = reinterpret_cast<const float*>(ext_007C6F70(objA));
+    const float* matB = reinterpret_cast<const float*>(ext_007C6F70(objB));
+
+    float marginB = ext_007C6F30(reinterpret_cast<void*>(objB));
+    float marginA = ext_007C6F30(reinterpret_cast<void*>(objA));
+    float marginSum = marginA + marginB;
+
+    const uint8_t* capA = reinterpret_cast<const uint8_t*>(ext_007C7000(objA));
+    const uint8_t* capB = reinterpret_cast<const uint8_t*>(ext_007C7000(objB));
+
+    *reinterpret_cast<uint32_t*>(outBuf + 0x0c) = 0;
+    *reinterpret_cast<uint32_t*>(outBuf + 0x1c) = 0;
+
+    const float* dirAWorld = matA + 8; // +0x20
+    float dirRel[3];
+    dirRel[0] = matB[0] * dirAWorld[0] + matB[1] * dirAWorld[1] + matB[2] * dirAWorld[2];
+    dirRel[1] = matB[4] * dirAWorld[0] + matB[5] * dirAWorld[1] + matB[6] * dirAWorld[2];
+    dirRel[2] = matB[8] * dirAWorld[0] + matB[9] * dirAWorld[1] + matB[10] * dirAWorld[2];
+
+    float posRel[3];
+    ext_007DB640(matA + 12, matB, posRel);
+
+    float radA = *reinterpret_cast<const float*>(capA + 0x10);
+    float halfLenA = *reinterpret_cast<const float*>(capA + 0x14);
+    float radB = *reinterpret_cast<const float*>(capB + 0x10);
+    float halfLenB = *reinterpret_cast<const float*>(capB + 0x14);
+
+    uint32_t flags = 0;
+    int32_t signZ = (dirRel[2] < 0.0f) ? -1 : 1;
+
+    float tStart = -halfLenA;
+    float pStart[3] = {
+        posRel[0] + dirRel[0] * tStart,
+        posRel[1] + dirRel[1] * tStart,
+        posRel[2] + dirRel[2] * tStart
+    };
+
+    float absDz = std::fabs(dirRel[2]);
+    float tBounds[5];
+    if (absDz >= kEps25) {
+        float invDz = 1.0f / dirRel[2];
+        float bExt = static_cast<float>(signZ) * halfLenB;
+        tBounds[0] = (-bExt - posRel[2]) * invDz;
+        tBounds[1] = (bExt - posRel[2]) * invDz;
+    } else {
+        tBounds[0] = kNegFltMax;
+        tBounds[1] = kFltMax;
+    }
+
+    float clampedZ;
+    if (pStart[2] < -halfLenB) {
+        clampedZ = -halfLenB;
+    } else if (pStart[2] <= halfLenB) {
+        clampedZ = halfLenB;
+    } else {
+        clampedZ = 0.0f;
+        flags |= 1;
+    }
+
+    float xyLenSq = dirRel[0] * dirRel[0] + dirRel[1] * dirRel[1];
+    if (xyLenSq > kEpsSq) {
+        float dotXY = dirRel[0] * posRel[0] + dirRel[1] * posRel[1];
+        float crossZ = dirRel[0] * posRel[1] - dirRel[1] * posRel[0];
+        float disc = radB * radB * xyLenSq - crossZ * crossZ;
+        if (disc >= 0.0f) {
+            float s = std::sqrt(disc);
+            float inv = 1.0f / xyLenSq;
+            tBounds[2] = -(dotXY + s) * inv;
+            tBounds[3] = -(dotXY - s) * inv;
+        } else {
+            tBounds[2] = kFltMax;
+            tBounds[3] = kFltMax;
+        }
+    } else {
+        tBounds[2] = kFltMax;
+        tBounds[3] = kFltMax;
+    }
+
+    if (pStart[0] * pStart[0] + pStart[1] * pStart[1] <= radB * radB) {
+        flags |= 2;
+    }
+
+    int order[5] = {0, 1, 2, 3, 4};
+    if (tBounds[0] > tBounds[2]) {
+        std::swap(order[0], order[2]);
+    }
+    if (tBounds[1] > tBounds[3]) {
+        std::swap(order[1], order[3]);
+    }
+    if (tBounds[order[1]] > tBounds[order[2]]) {
+        std::swap(order[1], order[2]);
+    }
+    if (tBounds[order[2]] > tBounds[order[3]]) {
+        std::swap(order[2], order[3]);
+    }
+    tBounds[4] = kFltMax;
+
+    float vOut[3] = {0.0f, 0.0f, 0.0f};
+    float pContact[3] = {0.0f, 0.0f, 0.0f};
+    float extrudeLen = 0.0f;
+    float curT = tStart;
+    uint8_t flagsHigh = 0;
+
+    int idx = 0;
+    for (; idx < 4; ++idx) {
+        int bIdx = order[idx];
+        if (tBounds[bIdx] > tStart - kEps25) {
+            uint32_t bit = (bIdx & 2) ? 2u : 1u;
+            bool inRegion = (flags & bit) != 0;
+            bool isExit = (bIdx & 1) != 0;
+            if (inRegion == isExit) {
+                break;
+            }
+        }
+    }
+
+    if (idx >= 5) {
+        return *reinterpret_cast<uint32_t*>(outBuf + 0x1c);
+    }
+
+    int step = idx;
+    for (; step < 5; ++step) {
+        int bIdx = order[step];
+        if ((flags & 2) == 0) {
+            if ((flags & 1) == 0) {
+                if (absDz >= kEps25) {
+                    if (xyLenSq > kEpsSq) {
+                        float crossX = dirRel[0] * posRel[0] + dirRel[1] * posRel[1];
+                        float zOff = clampedZ - posRel[2];
+                        float dz = dirRel[2];
+                        float poly[5];
+                        poly[0] = crossX * crossX - radB * radB * (zOff * zOff);
+                        poly[1] = 2.0f * (xyLenSq * crossX - radB * radB * dz * zOff);
+                        poly[2] = xyLenSq * xyLenSq + 4.0f * dz * dz * xyLenSq - 2.0f * radB * radB * dz * dz;
+                        poly[3] = 2.0f * xyLenSq * dz;
+                        poly[4] = xyLenSq;
+                        float roots[6];
+                        float tMax = std::min(tBounds[bIdx], halfLenA);
+                        int nRoots = ext_007F7BF0(roots, curT, tMax + kEps25, 4, poly);
+                        roots[nRoots] = curT;
+                        roots[nRoots + 1] = tMax;
+                        nRoots += 2;
+
+                        float bestDistSq = kFltMax;
+                        int bestIdx = 0;
+                        for (int r = 0; r < nRoots; ++r) {
+                            float t = roots[r];
+                            float px = posRel[0] + dirRel[0] * t;
+                            float py = posRel[1] + dirRel[1] * t;
+                            float pz = posRel[2] + dirRel[2] * t;
+                            float rxy = std::sqrt(px * px + py * py) - radB;
+                            float dzb = pz - clampedZ;
+                            float dSq = rxy * rxy + dzb * dzb;
+                            if (dSq < bestDistSq) {
+                                bestDistSq = dSq;
+                                bestIdx = r;
+                            }
+                        }
+                        float bestT = std::clamp(roots[bestIdx], curT, halfLenA);
+                        curT = bestT;
+                        if (bestT < tBounds[bIdx] - kEps25) {
+                            float px = posRel[0] + dirRel[0] * bestT;
+                            float py = posRel[1] + dirRel[1] * bestT;
+                            float pz = posRel[2] + dirRel[2] * bestT;
+                            float n[3] = {px, py, 0.0f};
+                            ext_007E46B0(n);
+                            pContact[0] = n[0] * radB;
+                            pContact[1] = n[1] * radB;
+                            pContact[2] = clampedZ;
+                            vOut[0] = px - pContact[0];
+                            vOut[1] = py - pContact[1];
+                            vOut[2] = pz - clampedZ;
+                            flagsHigh = 1;
+                            break;
+                        }
+                    } else {
+                        float t = std::clamp(tBounds[bIdx], tStart, halfLenA);
+                        curT = t;
+                        if (t < tBounds[bIdx] - kEps25) {
+                            float px = posRel[0] + dirRel[0] * t;
+                            float py = posRel[1] + dirRel[1] * t;
+                            float pz = posRel[2] + dirRel[2] * t;
+                            float n[3] = {px, py, 0.0f};
+                            ext_007E46B0(n);
+                            pContact[0] = n[0] * radB;
+                            pContact[1] = n[1] * radB;
+                            pContact[2] = clampedZ;
+                            vOut[0] = px - pContact[0];
+                            vOut[1] = py - pContact[1];
+                            vOut[2] = pz - clampedZ;
+                            flagsHigh = 1;
+                            break;
+                        }
+                    }
+                } else {
+                    float t = -(dirRel[0] * posRel[0] + dirRel[1] * posRel[1] + dirRel[2] * posRel[2]);
+                    t = std::clamp(t, tStart, halfLenA);
+                    curT = t;
+                    if (t < tBounds[bIdx] - kEps25) {
+                        float px = posRel[0] + dirRel[0] * t;
+                        float py = posRel[1] + dirRel[1] * t;
+                        float n[3] = {px, py, 0.0f};
+                        ext_007E46B0(n);
+                        pContact[0] = n[0] * radB;
+                        pContact[1] = n[1] * radB;
+                        pContact[2] = clampedZ;
+                        vOut[0] = px - pContact[0];
+                        vOut[1] = py - pContact[1];
+                        vOut[2] = posRel[2] + dirRel[2] * t - clampedZ;
+                        flagsHigh = 1;
+                        break;
+                    }
+                }
+            } else {
+                float denom = 1.0f - dirRel[2] * dirRel[2];
+                if (denom > kEps25) {
+                    float dotAll = dirRel[0] * posRel[0] + dirRel[1] * posRel[1] + dirRel[2] * posRel[2];
+                    float t = (-dotAll) / denom;
+                    t = std::clamp(t, tStart, halfLenA);
+                    curT = t;
+                    if (t < tBounds[bIdx] - kEps25) {
+                        float px = posRel[0] + dirRel[0] * t;
+                        float py = posRel[1] + dirRel[1] * t;
+                        float n[3] = {px, py, 0.0f};
+                        ext_007E46B0(n);
+                        pContact[0] = n[0] * radB;
+                        pContact[1] = n[1] * radB;
+                        pContact[2] = posRel[2] + dirRel[2] * t;
+                        vOut[0] = px - pContact[0];
+                        vOut[1] = py - pContact[1];
+                        vOut[2] = 0.0f;
+                        flagsHigh = 3;
+                        break;
+                    }
+                } else {
+                    float px = posRel[0] + dirRel[0] * curT;
+                    float py = posRel[1] + dirRel[1] * curT;
+                    float pz = posRel[2] + dirRel[2] * curT;
+                    float n[3] = {px, py, 0.0f};
+                    ext_007E46B0(n);
+                    pContact[0] = n[0] * radB;
+                    pContact[1] = n[1] * radB;
+                    pContact[2] = pz;
+                    vOut[0] = px - pContact[0];
+                    vOut[1] = py - pContact[1];
+                    vOut[2] = 0.0f;
+                    extrudeLen = std::min(tBounds[bIdx], halfLenA) - curT;
+                    flagsHigh = 3;
+                    break;
+                }
+            }
+        } else {
+            if ((flags & 1) == 0) {
+                if (absDz >= kEps25) {
+                    if (clampedZ * dirRel[2] <= 0.0f) {
+                        if (tBounds[bIdx] > halfLenA) {
+                            curT = halfLenA;
+                        }
+                    }
+                    flagsHigh = 2;
+                    float px = posRel[0] + dirRel[0] * curT;
+                    float py = posRel[1] + dirRel[1] * curT;
+                    float pz = posRel[2] + dirRel[2] * curT;
+                    pContact[0] = px;
+                    pContact[1] = py;
+                    pContact[2] = clampedZ;
+                    vOut[0] = 0.0f;
+                    vOut[1] = 0.0f;
+                    vOut[2] = pz - clampedZ;
+                    break;
+                } else {
+                    float px = posRel[0] + dirRel[0] * curT;
+                    float py = posRel[1] + dirRel[1] * curT;
+                    float pz = posRel[2] + dirRel[2] * curT;
+                    vOut[0] = 0.0f;
+                    vOut[1] = 0.0f;
+                    vOut[2] = pz - clampedZ;
+                    pContact[0] = px;
+                    pContact[1] = py;
+                    pContact[2] = clampedZ;
+                    extrudeLen = std::min(tBounds[bIdx], halfLenA) - curT;
+                    flagsHigh = 2;
+                    break;
+                }
+            } else {
+                float px = posRel[0] + dirRel[0] * curT;
+                float py = posRel[1] + dirRel[1] * curT;
+                float pz = posRel[2] + dirRel[2] * curT;
+                pContact[0] = px;
+                pContact[1] = py;
+                pContact[2] = pz;
+                extrudeLen = std::min(tBounds[bIdx], halfLenA) - curT;
+                break;
+            }
+        }
+
+        uint32_t bit = 1u << (bIdx >> 1);
+        if ((~bIdx) & 1) {
+            flags |= bit;
+            if ((bIdx >> 1) == 0) {
+                clampedZ = 0.0f;
+            }
+        } else {
+            flags &= ~bit;
+            if ((bIdx >> 1) == 0) {
+                clampedZ = static_cast<float>(signZ) * halfLenB;
+            }
+        }
+    }
+
+    if (step >= 5) {
+        return *reinterpret_cast<uint32_t*>(outBuf + 0x1c);
+    }
+
+    float lenSq = vOut[0] * vOut[0] + vOut[1] * vOut[1] + vOut[2] * vOut[2];
+    float dist;
+    if (lenSq > kEpsSq) {
+        float invLen = 1.0f / std::sqrt(lenSq);
+        vOut[0] *= invLen;
+        vOut[1] *= invLen;
+        vOut[2] *= invLen;
+        dist = std::sqrt(lenSq) - radA;
+    } else {
+        float bestDist = std::fabs(posRel[2]) - (absDz * halfLenA + halfLenB);
+        float nBest[3] = {dirRel[1], -dirRel[0], 0.0f};
+        float bestLenSq = nBest[0] * nBest[0] + nBest[1] * nBest[1];
+        if (bestDist <= 0.0f) {
+            bestDist = bestDist;
+        }
+        float invL = 1.0f / std::sqrt(bestLenSq);
+        nBest[0] *= invL;
+        nBest[1] *= invL;
+        nBest[2] = 0.0f;
+        float proj = std::fabs(nBest[0] * posRel[0] + nBest[1] * posRel[1]);
+        float d2 = proj - radB;
+        if (d2 >= bestDist) {
+            bestDist = d2;
+            vOut[0] = nBest[0];
+            vOut[1] = nBest[1];
+            vOut[2] = nBest[2];
+            if (nBest[0] * posRel[0] + nBest[1] * posRel[1] < 0.0f) {
+                vOut[0] = -vOut[0];
+                vOut[1] = -vOut[1];
+                vOut[2] = -vOut[2];
+            }
+        } else {
+            vOut[0] = 0.0f;
+            vOut[1] = 0.0f;
+            vOut[2] = (bestDist >= 0.0f) ? 1.0f : -1.0f;
+        }
+        dist = bestDist - radA;
+    }
+
+    if (dist <= marginSum) {
+        *reinterpret_cast<float*>(outBuf + 0x10) = dist;
+        *reinterpret_cast<float*>(outBuf + 0x14) = dist;
+        *reinterpret_cast<float*>(outBuf + 0x18) = dist;
+        ext_007DFF50(pContact, vOut, radB, 3, flagsHigh, dirAWorld, extrudeLen, matB, outBuf);
+    }
+
+    return *reinterpret_cast<uint32_t*>(outBuf + 0x1c);
+}
+} // namespace lift_007E2B30

@@ -8,10 +8,15 @@
 // Recovered field layout for Triangle:
 namespace lifted_layout {
 struct Triangle_Fields {
-    // +0x0   void*                    v0  (evidence: 0x007E8150)
-    // +0x4   void*                    v1  (evidence: 0x007E8150)
-    // +0x8   void*                    v2  (evidence: 0x007E8150)
+    // +0x0   const float*             v0  (evidence: 0x007E0110) // CONFLICT: multiple definitions at +0x0
+    // +0x0   void*                    v0  (evidence: 0x007E8150) // CONFLICT: multiple definitions at +0x0
+    // +0x4   const float*             v1  (evidence: 0x007E0110) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    v1  (evidence: 0x007E8150) // CONFLICT: multiple definitions at +0x4
+    // +0x8   const float*             v2  (evidence: 0x007E0110) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    v2  (evidence: 0x007E8150) // CONFLICT: multiple definitions at +0x8
     // +0xC   float*                   normal  (evidence: 0x007E8150)
-    // +0x18  uint8_t                  flags  (evidence: 0x007E8150)
+    // +0x14  uint32_t                 field_0x14  (evidence: 0x007E0110)
+    // +0x18  uint32_t                 flags  (evidence: 0x007E0110) // CONFLICT: multiple definitions at +0x18
+    // +0x18  uint8_t                  flags  (evidence: 0x007E8150) // CONFLICT: multiple definitions at +0x18
 };
 } // namespace lifted_layout
