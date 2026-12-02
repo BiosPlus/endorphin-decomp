@@ -8,9 +8,12 @@
 // Recovered field layout for MD5:
 namespace lifted_layout {
 struct MD5_Fields {
-    // +0x0   uint32_t                 bitCountLo  (evidence: 0x006A4B50)
-    // +0x4   uint32_t                 bitCountHi  (evidence: 0x006A4B50)
-    // +0x8   uint32_t                 a  (evidence: 0x006A43D0)
+    // +0x0   uint32_t                 bitCountLo  (evidence: 0x006A4B50) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 count_lo  (evidence: 0x006A4C20) // CONFLICT: multiple definitions at +0x0
+    // +0x4   uint32_t                 bitCountHi  (evidence: 0x006A4B50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint32_t                 count_hi  (evidence: 0x006A4C20) // CONFLICT: multiple definitions at +0x4
+    // +0x8   uint32_t                 a  (evidence: 0x006A43D0) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint32_t                 state[4]  (evidence: 0x006A4C20) // CONFLICT: multiple definitions at +0x8
     // +0xC   uint32_t                 b  (evidence: 0x006A43D0)
     // +0x10  uint32_t                 c  (evidence: 0x006A43D0)
     // +0x14  uint32_t                 d  (evidence: 0x006A43D0)

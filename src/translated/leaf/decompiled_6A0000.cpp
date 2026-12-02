@@ -8043,3 +8043,48 @@ void fn_006A4B50(void* ctx, const uint8_t* data, int32_t len) {
     }
 }
 } // namespace lift_006A4B50
+
+// [0x006A4C20] sub_006A4C20 (168 bytes)
+namespace lift_006A4C20 {
+// Known callee 0x006A4B50: MD5::update (Appends len bytes to the MD5 context, buffering partial blocks at +0x18 and running transform on each full 64-byte block.)
+extern void ext_006A4B50(void* ctx, const uint8_t* data, int32_t len);
+
+// MD5 padding table (64 bytes) referenced by the original code at 0x00990890.
+extern const uint8_t mem_990890[64];
+
+// @name MD5::final
+// @class MD5
+// @summary Pads the MD5 context to 56 mod 64, appends the 64-bit bit count, and writes the 16-byte little-endian digest.
+// @field MD5 +0x00 uint32_t count_lo
+// @field MD5 +0x04 uint32_t count_hi
+// @field MD5 +0x08 uint32_t state[4]
+void fn_006A4C20(void* self, uint8_t* digest) {
+    auto* ctx = static_cast<uint8_t*>(self);
+
+    uint32_t count_lo;
+    uint32_t count_hi;
+    std::memcpy(&count_lo, ctx + 0x00, 4);
+    std::memcpy(&count_hi, ctx + 0x04, 4);
+
+    // Little-endian 64-bit bit count, 8 bytes.
+    uint8_t bits[8];
+    for (int i = 0; i < 4; ++i) {
+        bits[i]     = static_cast<uint8_t>(count_lo >> (8 * i));
+        bits[i + 4] = static_cast<uint8_t>(count_hi >> (8 * i));
+    }
+
+    // Padding length: pad so that the message length is 56 mod 64 (range 1..64).
+    uint32_t index = (count_lo >> 3) & 0x3Fu;
+    int32_t pad_len = static_cast<int32_t>(((55u - index) & 0x3Fu) + 1u);
+
+    ext_006A4B50(self, mem_990890, pad_len);
+    ext_006A4B50(self, bits, 8);
+
+    // Digest: state words emitted little-endian, byte i = byte (i & 3) of state[i >> 2].
+    uint32_t state[4];
+    std::memcpy(state, ctx + 0x08, sizeof(state));
+    for (int i = 0; i < 16; ++i) {
+        digest[i] = static_cast<uint8_t>(state[i >> 2] >> ((i & 3) * 8));
+    }
+}
+} // namespace lift_006A4C20
