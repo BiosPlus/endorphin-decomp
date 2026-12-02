@@ -8434,3 +8434,111 @@ int32_t fn_00864790(uint16_t a0, uint16_t a1, uint16_t a2, uint8_t a3,
     return static_cast<int32_t>(code);
 }
 } // namespace lift_00864790
+
+// [0x00864430]
+namespace lift_00864430 {
+extern uint8_t mem_00AB98B8[];
+extern uint32_t mem_00AB9864;
+extern uint32_t mem_00AB98EC;
+extern uint8_t mem_00AC05B4[];
+extern uint8_t mem_00BC6388[];
+extern uint8_t mem_00BC6389;
+extern uint8_t mem_00BC6396[];
+extern uint16_t mem_00BC6679;
+extern uint16_t mem_00BC667B;
+
+extern int32_t ext_00860670(void);
+extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t);
+extern int32_t ext_0085F7E0(void*, int32_t);
+extern int32_t ext_0085FF80(void*, void*, int32_t);
+extern int32_t ext_0085F750(void*, void*);
+extern void ext_0085E720(void*, int32_t, void*);
+extern void ext_0085F700(void*);
+extern void ext_0085D530(void*, void*, uint32_t);
+extern uint32_t ext_0085F740(void*);
+
+// @name sendNetworkRequestWithReplyStatus
+// @summary Validates a 16-bit length and flags, initializes transport, sends a request, waits for a matching 62- or 70-byte reply, copies the reply payload into the caller buffer when a flag is clear, and maps the reply status byte to mem_00AB98EC (0x81-0x92, 0x0A); returns 0x2B for status bytes 3 and 4, otherwise the status byte, or a negative error.
+int32_t fn_00864430(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg10,
+                    uint16_t arg14, uint16_t arg18, uint8_t* arg1c, uint32_t arg20) {
+    // Reject a zero or oversized (> 0x18) count.
+    if (arg18 == 0 || arg18 > 0x18) {
+        mem_00AB98EC = 0x17;
+        return 1;
+    }
+    // Without the arg20 flag, arg14 must not exceed 0xF7.
+    if (arg20 == 0 && arg14 > 0xf7) {
+        mem_00AB98EC = 0x17;
+        return 0x2b;
+    }
+
+    mem_00AB98EC = 0;
+    if (ext_00860670() == 0) {
+        return -270; // 0xFFFFFEF2
+    }
+
+    const uint8_t mode_byte = (arg20 == 0) ? static_cast<uint8_t>(0x34)
+                                           : static_cast<uint8_t>(0xf1);
+    ext_00860950(mode_byte,
+                 static_cast<uint16_t>(arg04),
+                 static_cast<uint16_t>(arg08),
+                 static_cast<uint16_t>(arg0c),
+                 static_cast<uint8_t>(arg10));
+    mem_00BC6679 = arg14;
+    mem_00BC667B = arg18;
+
+    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    if (err != 0) {
+        return err;
+    }
+
+    int32_t matched = 0;
+    uint8_t out_info[16]{};
+    while (matched == 0) {
+        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        if (len == 0) {
+            mem_00AB98EC = 0xf;
+            return -1;
+        }
+        if (len != 0x3e && len != 0x46) {
+            return -272; // 0xFFFFFEF0
+        }
+        if (ext_0085F750(out_info, mem_00AB98B8) != 0) {
+            matched = 1;
+        }
+    }
+
+    if (mem_00AB9864 != 0) {
+        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05B4);
+        if (mem_00AB9864 != 0) {
+            ext_0085F700(mem_00BC6388);
+        }
+    }
+
+    if (mem_00BC6389 == 0) {
+        const uint32_t count = static_cast<uint32_t>(arg18) * 2u;
+        ext_0085D530(arg1c, mem_00BC6396, count);
+    }
+
+    (void)ext_0085F740(mem_00BC6388);
+
+    const uint8_t reply_status = mem_00BC6389;
+    mem_00AB98EC = 0;
+
+    // Map reply status byte (1..18) to the stored status code.
+    // Mapping inferred from case-label order; the jump-table index bytes
+    // at 0x00864774 are not decodable, so verify with differential tests.
+    static constexpr uint8_t kStatusForReply[18] = {
+        0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89,
+        0x8a, 0x0a, 0x8c, 0x8d, 0x8e, 0x8f, 0x90, 0x91, 0x92,
+    };
+    if (reply_status >= 1 && reply_status <= 18) {
+        mem_00AB98EC = kStatusForReply[reply_status - 1];
+    }
+
+    if (reply_status == 3 || reply_status == 4) {
+        return 0x2b;
+    }
+    return static_cast<int32_t>(reply_status);
+}
+} // namespace lift_00864430
