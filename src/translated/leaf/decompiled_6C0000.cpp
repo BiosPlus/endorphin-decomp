@@ -8656,3 +8656,111 @@ double __fastcall fn_006CDB40(void* self, uint32_t /*unused*/, int64_t target, i
     return 0.0f;
 }
 } // namespace lift_006CDB40
+
+// [0x006CDDB0]
+namespace lift_006CDDB0 {
+// @name KeyframeTrack::EvaluateDerivative
+// @class KeyframeTrack
+// @summary Evaluates the first derivative (slope) of a keyframe track at a given 64-bit timestamp.
+// @field KeyframeTrack +0x24 int32_t keyCount
+
+
+extern double __fastcall ext_006CAEF0(void* self, uint32_t /*unused*/, int64_t target, int32_t* outIndex);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx);
+extern void* __thiscall ext_006CA060(void* self, int32_t idx);
+extern uint32_t __thiscall ext_006C9C30(void* key);
+extern uint32_t* __thiscall ext_006C9F00(void* key, uint32_t* out);
+extern void* __fastcall ext_006DBE10(void* self, uint32_t /*unused*/, void* arg);
+extern double __fastcall ext_006DADE0(void* self);
+extern float __fastcall ext_006C9E80(void* self);
+extern double __thiscall ext_006CB190(void* self, int32_t idx);
+
+    extern double (*mem_009251DC)(double); // MSVCR80!floor
+    extern double (*mem_0092520C)(double); // MSVCR80!ceil
+    extern double mem_00991558; // 0.3333333333333333
+    extern double mem_0092A270; // 1.0
+    extern double mem_00993840; // 3.0
+    extern float mem_00993838;  // 0.0f
+    extern double mem_0092A278; // 0.0
+
+extern double __thiscall fn_006CDDB0(void* self, int64_t target, int32_t* outIndex) {
+    float resultZero = 0.0f;
+    int32_t keyCount = lift_field<int32_t>(self, 0x24);
+    if (keyCount <= 1) {
+        return resultZero;
+    }
+
+    double tFrac = ext_006CAEF0(self, 0, target, outIndex);
+    double fl = mem_009251DC(tFrac);
+    double cl = mem_0092520C(tFrac);
+
+    if (static_cast<double>(keyCount - 1) < cl) {
+        return resultZero;
+    }
+
+    if (fl == cl) {
+        return ext_006CBF00(self, static_cast<int32_t>(cl));
+    }
+
+    if (fl < mem_0092A278) {
+        return resultZero;
+    }
+
+    int32_t idx0 = static_cast<int32_t>(fl);
+    void* k0 = ext_006CA060(self, idx0);
+    int32_t idx1 = static_cast<int32_t>(cl);
+    void* k1 = ext_006CA060(self, idx1);
+
+    uint32_t mode = ext_006C9C30(k0);
+    if (mode == 2) {
+        return mem_00993838;
+    }
+
+    if (mode == 4) {
+        float v1 = ext_006C9E80(k1);
+        float v0 = ext_006C9E80(k0);
+        double dv = static_cast<double>(v1 - v0);
+        uint32_t buf0[2];
+        uint32_t buf1[2];
+        uint32_t* t0 = ext_006C9F00(k0, buf0);
+        uint32_t* t1 = ext_006C9F00(k1, buf1);
+        void* dtPtr = ext_006DBE10(t1, 0, t0);
+        double dt = ext_006DADE0(dtPtr);
+        return dv / dt;
+    }
+
+    if (mode == 8) {
+        uint32_t buf0[2];
+        uint32_t buf1[2];
+        uint32_t* t0 = ext_006C9F00(k0, buf0);
+        uint32_t* t1 = ext_006C9F00(k1, buf1);
+        void* dtPtr = ext_006DBE10(t1, 0, t0);
+        float dt = static_cast<float>(ext_006DADE0(dtPtr));
+        float u = static_cast<float>(tFrac - fl);
+
+        float p[4];
+        p[0] = ext_006C9E80(k0);
+        p[3] = ext_006C9E80(k1);
+
+        double slope0 = ext_006CBF00(self, idx0);
+        p[1] = static_cast<float>(slope0 * dt * mem_00991558 + p[0]);
+
+        double slope1 = ext_006CB190(self, idx1);
+        p[2] = static_cast<float>(static_cast<double>(p[3]) - slope1 * dt * mem_00991558);
+
+        for (int32_t d = 1; d <= 3; ++d) {
+            for (int32_t i = 0; i <= 3 - d; ++i) {
+                if (d == 1) {
+                    p[i] = p[i + 1] - p[i];
+                } else {
+                    p[i] = static_cast<float>((mem_0092A270 - u) * p[i] + u * p[i + 1]);
+                }
+            }
+        }
+
+        return static_cast<double>(p[0]) * mem_00993840 / dt;
+    }
+
+    return resultZero;
+}
+} // namespace lift_006CDDB0
