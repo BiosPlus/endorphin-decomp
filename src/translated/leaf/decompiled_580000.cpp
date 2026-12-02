@@ -49,6 +49,7 @@ float fn_0058F600(float value) {
 }
 } // namespace lift_0058F590
 } // namespace lift_0058F600
+#include <istream>
 
 // [0x0058F620] sub_0058F620 (16 bytes)
 namespace lift_0058F620 {
@@ -7991,3 +7992,317 @@ void __thiscall fn_00583DD0(void* self, int32_t key) {
     strDtor(str);
 }
 } // namespace lift_00583DD0
+
+// [0x00580100]
+namespace lift_00580100 {
+// @name Unknown::parseSectionedStream
+// @class Unknown
+// @summary Parses a ':'-prefixed sectioned text stream into object fields, vectors, and sub-records.
+// @field Unknown +0x00 void* targetObj
+// @field Unknown +0x04 std::string currentToken
+
+extern bool ext_00696910(void* stream, char delim);
+extern bool ext_00696C30(std::istream& in, std::string& out, const std::string& sep);
+extern uint32_t ext_00573250(void* self);
+extern bool ext_006968D0(void* stream);
+extern int ext_006A6C87(void* fn);
+extern uint8_t ext_00696BD0(void* stream, void* str);
+extern uint32_t ext_00665570(void* self, void* sep, void* out_vec);
+extern void* ext_0041CCC0(void* self, uint32_t index);
+extern uint32_t ext_00401AC0(void* self);
+extern void ext_004026E0(void* this_ptr);
+extern bool ext_00696B70(void* is, void* str);
+extern void ext_0040ECB0(void* self, const void* value);
+extern void ext_0057FD60(void* self, void* val);
+extern void ext_0057FE10(void* self, const void* value);
+extern void* ext_0057D7F0(void* self);
+extern void ext_0057FEC0(void* self, void* val);
+extern void ext_00557280(void* self);
+extern void* ext_0057BB40(void* self);
+extern void ext_00689FF0(void* self, void* val);
+extern void ext_0046FAD0(void* self);
+extern void ext_00697070(void* self, void* src_str);
+extern void ext_00696DD0(void* self);
+extern bool ext_00696980(void* stream, void* term);
+extern void* ext_00403560(void* self, const void* src);
+extern void ext_006A6DD2(void* exc, void* ti);
+
+extern uint32_t mem_00B3D884;
+extern int mem_009250EC, mem_009250DC, mem_00924FC0, mem_009250D0;
+extern int mem_00925134, mem_00924E44, mem_00924FE4, mem_00924FF4;
+extern int mem_00924FE0, mem_00924FC4, mem_00924FF0, mem_009251F0;
+extern int mem_009250D8, mem_00924EC4, mem_009250F0, mem_00924FDC;
+extern int mem_00925234, mem_009250D4, mem_00924FEC, mem_00924FCC;
+extern int mem_00924ECC;
+
+namespace {
+
+struct StringVec {
+    uint32_t begin = 0;
+    uint32_t end = 0;
+    uint32_t cap = 0;
+};
+
+[[noreturn]] void throw_string_exc(const std::string& msg) {
+    uint8_t exc[44]{};
+    ext_00403560(exc, &msg);
+    ext_006A6DD2(exc, reinterpret_cast<void*>(0x009F8908));
+    std::abort();
+}
+
+bool tok_is(const std::string& tok, uintptr_t addr) {
+    return tok == reinterpret_cast<const char*>(addr);
+}
+
+void parse_scale_modifier(const std::string& tok, StringVec& vec, float* out_val) {
+    if (ext_00401AC0(&vec) < 2) {
+        return;
+    }
+    auto* elem = static_cast<std::string*>(ext_0041CCC0(&vec, 1));
+    float val = static_cast<float>(std::atof(elem->c_str()));
+    if (tok.find('*') != std::string::npos) {
+        *out_val = val;
+    } else if (tok.find('/') != std::string::npos) {
+        *out_val = 1.0f / val;
+    }
+}
+
+} // namespace
+
+bool __thiscall fn_00580100(void* self, std::istream* stream) {
+    (void)mem_009250EC; (void)mem_009250DC; (void)mem_00924FC0; (void)mem_009250D0;
+    (void)mem_00925134; (void)mem_00924E44; (void)mem_00924FE4; (void)mem_00924FF4;
+    (void)mem_00924FE0; (void)mem_00924FC4; (void)mem_00924FF0; (void)mem_009251F0;
+    (void)mem_009250D8; (void)mem_00924EC4; (void)mem_009250F0; (void)mem_00924FDC;
+    (void)mem_00925234; (void)mem_009250D4; (void)mem_00924FEC; (void)mem_00924FCC;
+    (void)mem_00924ECC;
+    if (!(mem_00B3D884 & 1)) {
+        mem_00B3D884 |= 1;
+        ext_006A6C87(reinterpret_cast<void*>(0x0091CD40));
+    }
+    ext_00696910(stream, ':');
+    auto* tok = reinterpret_cast<std::string*>(static_cast<uint8_t*>(self) + 0x04);
+    *stream >> *tok;
+    if (!*stream) {
+        return !tok->empty();
+    }
+
+    while (true) {
+        if (tok->empty() || (*tok)[0] != ':') {
+            break;
+        }
+
+        uint8_t* obj = lift_field<uint8_t*>(self, 0x00);
+
+        if (tok_is(*tok, 0x0095A04C) || tok_is(*tok, 0x00958BDC)) {
+            *stream >> *reinterpret_cast<float*>(obj);
+        } else if (tok_is(*tok, 0x00959BEC)) {
+            std::string sep(reinterpret_cast<const char*>(0x00959BFC));
+            if (!ext_00696C30(*stream, *reinterpret_cast<std::string*>(obj + 0x04), sep)) {
+                return false;
+            }
+        } else if (tok_is(*tok, 0x00958D0C)) {
+            std::string sep(reinterpret_cast<const char*>(0x0095A038));
+            if (!ext_00696C30(*stream, *reinterpret_cast<std::string*>(obj + 0x04), sep)) {
+                return false;
+            }
+        } else if (tok_is(*tok, 0x00959BA8) || tok_is(*tok, 0x0095A02C)) {
+            lift_field<int32_t>(obj, 0x48) = 0;
+            lift_field<float>(obj, 0x40) = 1.0f;
+            lift_field<uint8_t>(obj, 0x55) = 1;
+        } else if (tok_is(*tok, 0x00959B9C) || tok_is(*tok, 0x0095A020)) {
+            lift_field<int32_t>(obj, 0x48) = 1;
+            lift_field<float>(obj, 0x40) = 1.0f;
+            lift_field<uint8_t>(obj, 0x55) = 1;
+        } else if (tok_is(*tok, 0x0095A018) || tok_is(*tok, 0x0095A010)) {
+            lift_field<float>(obj, 0x44) = 1.0f;
+            lift_field<int32_t>(obj, 0x4C) = 0;
+            ext_00696B70(stream, tok);
+            if (tok_is(*tok, 0x00959FDC)) {
+                lift_field<int32_t>(obj, 0x4C) = 1;
+            } else if (tok_is(*tok, 0x00959FD4)) {
+                lift_field<int32_t>(obj, 0x4C) = 2;
+            }
+            lift_field<uint8_t>(obj, 0x54) = 1;
+        } else if (tok_is(*tok, 0x0095A008) || tok_is(*tok, 0x0095A000)) {
+            lift_field<int32_t>(obj, 0x4C) = 3;
+            ext_00696B70(stream, tok);
+            if (tok_is(*tok, 0x00959FE4)) {
+                lift_field<int32_t>(obj, 0x4C) = 4;
+            }
+            lift_field<uint8_t>(obj, 0x54) = 1;
+        } else if (tok_is(*tok, 0x00959BB4) || tok_is(*tok, 0x00958D04)) {
+            *stream >> *tok;
+            while (*stream) {
+                if (!tok->empty() && (*tok)[0] == ':') {
+                    (void)ext_00573250(tok);
+                    break;
+                }
+                if (tok_is(*tok, 0x00959FF8) || tok_is(*tok, 0x00958F48)) {
+                    lift_field<uint8_t>(obj, 0x56) = 1;
+                    lift_field<int32_t>(obj, 0x50) = 0;
+                    lift_field<float>(obj, 0x3C) = 1.0f;
+                    ext_00696BD0(stream, tok);
+                    StringVec vec{};
+                    std::string sep(reinterpret_cast<const char*>(0x00958F40));
+                    ext_00665570(tok, &sep, &vec);
+                    auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
+                    if (tok_is(*first, 0x00958CD0)) {
+                        lift_field<int32_t>(obj, 0x50) = 1;
+                    }
+                    parse_scale_modifier(*tok, vec, reinterpret_cast<float*>(obj + 0x3C));
+                    ext_004026E0(&vec);
+                } else if (tok_is(*tok, 0x00959FF0) || tok_is(*tok, 0x00958F38)) {
+                    lift_field<uint8_t>(obj, 0x54) = 1;
+                    lift_field<int32_t>(obj, 0x4C) = 3;
+                    lift_field<float>(obj, 0x44) = 1.0f;
+                    ext_00696BD0(stream, tok);
+                    StringVec vec{};
+                    std::string sep(reinterpret_cast<const char*>(0x00958F40));
+                    ext_00665570(tok, &sep, &vec);
+                    auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
+                    if (tok_is(*first, 0x0093F8FC)) {
+                        lift_field<int32_t>(obj, 0x4C) = 0;
+                    } else if (tok_is(*first, 0x00958CBC)) {
+                        lift_field<int32_t>(obj, 0x4C) = 1;
+                    } else if (tok_is(*first, 0x00958CC0)) {
+                        lift_field<int32_t>(obj, 0x4C) = 2;
+                    } else if (tok_is(*first, 0x00958CB4)) {
+                        lift_field<int32_t>(obj, 0x4C) = 4;
+                    } else if (tok_is(*first, 0x00958CB0)) {
+                        lift_field<int32_t>(obj, 0x4C) = 5;
+                    }
+                    parse_scale_modifier(*tok, vec, reinterpret_cast<float*>(obj + 0x44));
+                    ext_004026E0(&vec);
+                } else if (tok_is(*tok, 0x00959FE8) || tok_is(*tok, 0x00958F30)) {
+                    lift_field<uint8_t>(obj, 0x55) = 1;
+                    lift_field<int32_t>(obj, 0x48) = 0;
+                    lift_field<float>(obj, 0x40) = 1.0f;
+                    ext_00696BD0(stream, tok);
+                    StringVec vec{};
+                    std::string sep(reinterpret_cast<const char*>(0x00958F40));
+                    ext_00665570(tok, &sep, &vec);
+                    auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
+                    if (tok_is(*first, 0x00958CD8)) {
+                        lift_field<int32_t>(obj, 0x48) = 1;
+                    } else if (tok_is(*first, 0x00958CAC)) {
+                        lift_field<int32_t>(obj, 0x48) = 2;
+                    }
+                    parse_scale_modifier(*tok, vec, reinterpret_cast<float*>(obj + 0x40));
+                    ext_004026E0(&vec);
+                } else if (tok_is(*tok, 0x0092F148)) {
+                    ext_006968D0(stream);
+                }
+                *stream >> *tok;
+            }
+            continue;
+        }
+
+        if (tok_is(*tok, 0x00959FC0) || tok_is(*tok, 0x00959FAC) ||
+            tok_is(*tok, 0x00959F98) || tok_is(*tok, 0x00959F84)) {
+            *stream >> lift_field<int32_t>(obj, 0x5C);
+            lift_field<uint8_t>(obj, 0x68) = 1;
+        } else if (tok_is(*tok, 0x00959F74) || tok_is(*tok, 0x00959F64)) {
+            int32_t val = 0;
+            *stream >> val;
+            lift_field<int32_t>(obj, 0x6C) = val;
+            ext_00696DD0(obj + 0x6C);
+            lift_field<uint8_t>(obj, 0x81) = 1;
+        } else if (tok_is(*tok, 0x00959F58) || tok_is(*tok, 0x00959F4C)) {
+            *stream >> *tok;
+            ext_00697070(obj + 0x6C, tok);
+            lift_field<uint8_t>(obj, 0x80) = 1;
+        } else if (tok_is(*tok, 0x00959F3C) || tok_is(*tok, 0x00959F2C)) {
+            ext_00696BD0(stream, tok);
+            StringVec vec{};
+            std::string sep(reinterpret_cast<const char*>(0x00959E0C));
+            ext_00665570(tok, &sep, &vec);
+            auto* first = static_cast<std::string*>(ext_0041CCC0(&vec, 0));
+            lift_field<int32_t>(obj, 0x60) = std::atol(first->c_str());
+            lift_field<uint8_t>(obj, 0x69) = 1;
+            if (ext_00401AC0(&vec) > 1) {
+                auto* second = static_cast<std::string*>(ext_0041CCC0(&vec, 1));
+                lift_field<int32_t>(obj, 0x64) = std::atol(second->c_str());
+                lift_field<uint8_t>(obj, 0x6A) = 1;
+            }
+            ext_004026E0(&vec);
+        } else if (tok_is(*tok, 0x00959BD8) || tok_is(*tok, 0x00959F18)) {
+            lift_field<int32_t>(obj, 0xE0) = 0;
+        } else if (tok_is(*tok, 0x00959BBC) || tok_is(*tok, 0x00959EFC)) {
+            lift_field<int32_t>(obj, 0xE0) = 1;
+        } else if (tok_is(*tok, 0x00959EE8) || tok_is(*tok, 0x00959ED4)) {
+            *stream >> *tok;
+            std::string msg = std::string(reinterpret_cast<const char*>(0x00959CD8)) +
+                              *tok + reinterpret_cast<const char*>(0x00941F08);
+            throw_string_exc(msg);
+        } else if (tok_is(*tok, 0x00959EC4) || tok_is(*tok, 0x00959EB4)) {
+            *stream >> *tok;
+            if (tok_is(*tok, 0x009576C4)) {
+                struct {
+                    float f;
+                    StringVec vec;
+                } elem{};
+                *stream >> elem.f;
+                while (ext_00696B70(stream, tok)) {
+                    ext_0040ECB0(&elem.vec, tok);
+                }
+                ext_0057FD60(obj + 0x84, &elem);
+                ext_004026E0(&elem.vec);
+            } else if (tok_is(*tok, 0x00959E20)) {
+                struct {
+                    float f[3];
+                    StringVec vec;
+                } elem{};
+                *stream >> elem.f[0] >> elem.f[1] >> elem.f[2];
+                while (ext_00696B70(stream, tok)) {
+                    ext_0040ECB0(&elem.vec, tok);
+                }
+                ext_0057FE10(obj + 0x94, &elem);
+                ext_004026E0(&elem.vec);
+            } else if (tok_is(*tok, 0x00959E10)) {
+                uint8_t elem[56];
+                ext_0057D7F0(elem);
+                *stream >> lift_field<float>(elem, 0x00)
+                        >> lift_field<float>(elem, 0x04)
+                        >> lift_field<float>(elem, 0x08)
+                        >> lift_field<std::string>(elem, 0x0C);
+                while (ext_00696B70(stream, tok)) {
+                    ext_0040ECB0(elem + 0x28, tok);
+                }
+                ext_0057FEC0(obj + 0xA4, elem);
+                ext_00557280(elem);
+            } else {
+                uint8_t pair[56];
+                ext_0057BB40(pair);
+                lift_field<std::string>(pair, 0x00) = *tok;
+                ext_00696BD0(stream, pair + 0x1C);
+                ext_00689FF0(obj + 0xB4, pair);
+                ext_0046FAD0(pair);
+            }
+        } else if (tok_is(*tok, 0x00959EAC) || tok_is(*tok, 0x00959EA0) ||
+                   tok_is(*tok, 0x00959E98) || tok_is(*tok, 0x00959E8C)) {
+            *stream >> lift_field<std::string>(obj, 0xC4);
+        } else if (tok_is(*tok, 0x00959E74)) {
+            std::string term(reinterpret_cast<const char*>(0x00959DF8));
+            ext_00696980(stream, &term);
+            std::string msg(reinterpret_cast<const char*>(0x00959D58));
+            throw_string_exc(msg);
+        } else if (tok_is(*tok, 0x00959E5C)) {
+            std::string term(reinterpret_cast<const char*>(0x00959D44));
+            ext_00696980(stream, &term);
+            std::string msg(reinterpret_cast<const char*>(0x00959D58));
+            throw_string_exc(msg);
+        } else if (tok_is(*tok, 0x00959E54) || tok_is(*tok, 0x00958BF4)) {
+            *stream >> lift_field<std::string>(obj, 0x20);
+        }
+
+        ext_006968D0(stream);
+        *stream >> *tok;
+        if (!*stream) {
+            break;
+        }
+    }
+
+    return !tok->empty();
+}
+} // namespace lift_00580100
