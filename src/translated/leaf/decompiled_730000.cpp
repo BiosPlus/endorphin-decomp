@@ -5535,3 +5535,45 @@ extern uint8_t __fastcall fn_0073A120(void* self, int edx_unused, void* arg_unus
     return 1;
 }
 } // namespace lift_0073A120
+
+// [0x00738B90] sub_00738B90 (160 bytes)
+namespace lift_00738B90 {
+// Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+// Known callee 0x0079CD60: Unknown::loadOrDispatchProperties_0079CD60 (Loads or dispatches object properties from a +0x4 serialization subobject depending on flag +0xF88.)
+extern uint8_t __thiscall ext_0079CD60(void* self, void* list, void* factory);
+// Known callee 0x006DC9E0: Unknown::applyNodeCallbacks_006DC9E0 (Iterates over items from virtual method +0x10, maps each item's name, finds the matching node by path, and applies callbacks.)
+extern void __thiscall ext_006DC9E0(void* self);
+// Known callee 0x006C6350: SyncAndResetSimulationState (Synchronizes simulation state at +0xF0 with subobject at +0x4C8, resetting transform/state buffers when non-zero.)
+extern void __thiscall ext_006C6350(void* self);
+// Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::loadAndSyncProperties_00738B90
+// @class Unknown
+// @summary Builds a temporary clamped helper, fills it via owner's virtual slot +0x10, loads properties from this+0xAC using owner+0xF0, applies node callbacks and state sync on owner, then returns true.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t __thiscall fn_00738B90(void* self, void* owner) {
+    // Helper object (0x18 bytes on the 32-bit target; padded here so the
+    // pointer stored at +0x14 fits on a 64-bit host too).
+    alignas(8) uint8_t local_obj[0x20]{};
+    ext_006D2130(local_obj, 0x10, 4);
+    lift_field<void*>(local_obj, 0x14) = local_obj + 0x10;
+
+    // owner->vtable[+0x10](owner, &local_obj): virtual fill of the helper.
+    using SlotFn = void(__thiscall*)(void* obj, void* ctx);
+    void* vtbl = lift_field<void*>(owner, 0x00);
+    auto slot4 = reinterpret_cast<SlotFn>(lift_field<void*>(vtbl, 0x10));
+    slot4(owner, local_obj);
+
+    // Load properties: this->field_0xAC, helper, owner->+0xF0 (factory).
+    (void)ext_0079CD60(lift_field<void*>(self, 0xAC), local_obj, lift_field<void*>(owner, 0xF0));
+
+    ext_006DC9E0(owner);
+    ext_006C6350(owner);
+
+    // Destroy the helper object.
+    ext_006D2160(local_obj);
+    return 1;
+}
+} // namespace lift_00738B90
