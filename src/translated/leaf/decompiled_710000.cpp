@@ -8810,3 +8810,35 @@ void* __thiscall fn_00718100(void* self, void* other) {
     return self;
 }
 } // namespace lift_00718100
+
+// [0x0071B6F0] sub_0071B6F0 (128 bytes)
+namespace lift_0071B6F0 {
+extern void ext_0071B110();
+extern double mem_009520D8;
+extern double mem_00996628;
+
+// @name setFieldClamped0_05To20
+// @class Unknown
+// @summary Stores the double argument into obj(this->+0x0C)->+0x628 unless it already equals that value, clamping to [0.05, 20.0], then calls sub_0071B110.
+// @field Unknown +0x0C void* field_0x0C
+// @field Unknown +0x628 double field_0x628
+void fn_0071B6F0(void* self, double v) {
+    void* obj = lift_field<void*>(self, 0x0C);
+    double& stored = lift_field<double>(obj, 0x628);
+
+    // Equal (or unordered) -> nothing to do.
+    if (!(v < stored) && !(v > stored)) {
+        return;
+    }
+
+    if (!(v >= mem_009520D8)) {
+        stored = mem_009520D8;
+    } else if (v > mem_00996628) {
+        stored = mem_00996628;
+    } else {
+        stored = v;
+    }
+
+    ext_0071B110();
+}
+} // namespace lift_0071B6F0
