@@ -6268,3 +6268,348 @@ bool fn_00746020(void* self) {
     return true;
 }
 } // namespace lift_00746020
+
+// [0x00743CD0]
+namespace lift_00743CD0 {
+// @name Scene3dsImporter::create
+// @class Scene3dsImporter
+// @summary Allocates a 0x250-byte 3DS scene importer object and invokes its virtual initializer at slot 0x128.
+
+void* __cdecl ext_0079F230(void);
+void* __thiscall ext_006E7440(void* self, uint32_t index);
+uint32_t __thiscall ext_007AA910(const void* self, int32_t index);
+void __thiscall ext_007AAA20(void* self, const char* s);
+void __cdecl ext_007A9230(void** slot);
+void __cdecl ext_007AA190(void* arg1, void* arg2);
+void __cdecl ext_007A8B20(void** out_ptr);
+void __cdecl ext_007A8C00(void* root_ptr, void** out_ptr);
+uint32_t __cdecl ext_007A7390(void* scene);
+void __thiscall ext_006D2300(void* self, uint32_t n);
+void __cdecl ext_007A7400(void* self, uint32_t index, void** pOutMesh);
+uint32_t __cdecl ext_007A67C0(void* scene);
+void __cdecl ext_007A6850(void* self, uint32_t index, void** pOutLight);
+void __cdecl ext_007A6950(void* self, uint32_t index, void** pOutLight);
+uint32_t __cdecl ext_007A5F20(void* scene);
+void __cdecl ext_007A5F80(void* self, uint32_t index, void** outCamera);
+uint32_t __cdecl ext_007A34F0(void* db);
+void __cdecl ext_007A4BE0(void* p, uint32_t index, void* dst);
+uint32_t __cdecl ext_007A2560(void* self);
+void __cdecl ext_007A2580(void* p, uint32_t index, void* dst);
+void __cdecl ext_007A1DC0(void** out, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+uint32_t __cdecl ext_007A19A0(void* self);
+void __cdecl ext_007A19E0(void* db, uint32_t index, void** outMeshPtr);
+void __cdecl ext_007A1670(void** pObjPtr, uint32_t count1, uint32_t count2);
+void __cdecl ext_007A0D40(void* db, uint32_t index, void** outMeshBufferSet);
+void __cdecl ext_007A0470(void** out, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
+uint32_t __cdecl ext_0079FD60(void* self);
+void __cdecl ext_0079FDA0(void* db, uint32_t index, void** outMeshPtr);
+void __cdecl ext_0079F790(void** out, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+uint8_t __thiscall ext_0074AD50(void* self);
+
+extern uint32_t mem_00B61168;
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+extern double mem_0092A278;
+
+static bool aborted_3ds() {
+    return mem_00B61218 != 0 && mem_00B61219 == 0;
+}
+
+void* __stdcall fn_00743CD0(void* unused) {
+    (void)unused;
+    void* obj = ext_0079F230();
+    ((void(__thiscall*)(void*))(*(void***)obj)[0x128 / 4])(obj);
+    return obj;
+}
+
+uint8_t __thiscall fn_00743CF0(void* self, void* ctx, void* arg2) {
+    uint8_t* s = (uint8_t*)self;
+
+    if (ctx == nullptr ||
+        !((uint8_t(__thiscall*)(void*, uint32_t))(*(void***)ctx)[0x14 / 4])(ctx, mem_00B61168)) {
+        ext_006E7440(s + 0x08, 6);
+    } else {
+        lift_field<uint8_t>(s, 0xAC) = (ext_007AA910(ctx, 8) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xAD) = (ext_007AA910(ctx, 7) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xAE) = (ext_007AA910(ctx, 9) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xAF) = (ext_007AA910(ctx, 10) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB0) = (ext_007AA910(ctx, 11) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB1) = (ext_007AA910(ctx, 12) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB2) = (ext_007AA910(ctx, 15) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB3) = (ext_007AA910(ctx, 13) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB4) = (ext_007AA910(ctx, 16) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB5) = (ext_007AA910(ctx, 1) == 1) ? 1 : 0;
+        lift_field<uint8_t>(s, 0xB6) = (ext_007AA910(ctx, 14) == 1) ? 1 : 0;
+        ext_007AAA20(ctx, (const char*)0x00AAE5DC);
+    }
+
+    if (lift_field<uint8_t>(s, 0xB6) != 0) {
+        lift_field<uint32_t>(s, 0xC8) = 0x851EB852u;
+        lift_field<uint32_t>(s, 0xCC) = 0x400451EBu;
+    } else {
+        lift_field<uint32_t>(s, 0xC8) = 0;
+        lift_field<uint32_t>(s, 0xCC) = 0x3FF00000u;
+    }
+
+    void** scene_slot = (void**)(s + 0xBC);
+    ext_007A9230(scene_slot);
+    if (aborted_3ds()) return 0;
+
+    ext_007AA190(lift_field<void*>(s, 0xB8), *scene_slot);
+    if (aborted_3ds()) return 0;
+
+    void** settings_slot = (void**)(s + 0xC0);
+    ext_007A8B20(settings_slot);
+    if (aborted_3ds()) return 0;
+
+    ext_007A8C00(*scene_slot, settings_slot);
+    if (aborted_3ds()) return 0;
+
+    uint8_t* settings = (uint8_t*)(*settings_slot);
+    float master_scale = lift_field<float>(settings, 0x00);
+    if ((double)master_scale > mem_0092A278) {
+        lift_field<double>(s, 0xC8) *= (double)master_scale;
+    }
+    lift_field<uint32_t>(s, 0xD0) = lift_field<uint32_t>(settings, 0x18);
+    lift_field<uint32_t>(s, 0xD4) = lift_field<uint32_t>(settings, 0x1C);
+    lift_field<uint32_t>(s, 0xD8) = lift_field<uint32_t>(settings, 0x20);
+
+    // Meshes (0x4100)
+    uint32_t mesh_count = ext_007A7390(*scene_slot);
+    lift_field<uint32_t>(s, 0xDC) = mesh_count;
+    if (mesh_count > 0) {
+        ext_006D2300(s + 0xE0, mesh_count);
+        ext_006D2300(s + 0xF8, lift_field<uint32_t>(s, 0xDC));
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0xDC); ++i) {
+            lift_field<void**>(s, 0xF0)[i] = nullptr;
+            lift_field<void**>(s, 0x108)[i] = nullptr;
+        }
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0xDC); ++i) {
+            void* tmp = lift_field<void**>(s, 0xF0)[i];
+            ext_007A7400(lift_field<void*>(s, 0xBC), i, &tmp);
+            lift_field<void**>(s, 0xF0)[i] = tmp;
+            if (aborted_3ds()) return 0;
+        }
+    }
+
+    // Lights
+    if (lift_field<uint8_t>(s, 0xB0) != 0) {
+        uint32_t dlight_count = ext_007A67C0(lift_field<void*>(s, 0xBC));
+        lift_field<uint32_t>(s, 0x16C) = dlight_count;
+        if (dlight_count > 0) {
+            ext_006D2300(s + 0x170, dlight_count);
+            ext_006D2300(s + 0x188, lift_field<uint32_t>(s, 0x16C));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x16C); ++i) {
+                lift_field<void**>(s, 0x180)[i] = nullptr;
+                lift_field<void**>(s, 0x198)[i] = nullptr;
+            }
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x16C); ++i) {
+                void* tmp = lift_field<void**>(s, 0x180)[i];
+                ext_007A6850(lift_field<void*>(s, 0xBC), i, &tmp);
+                lift_field<void**>(s, 0x180)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        }
+
+        uint32_t slight_count = lift_field<uint32_t>(s, 0x1D4);
+        if (slight_count > 0) {
+            ext_006D2300(s + 0x1D8, slight_count);
+            ext_006D2300(s + 0x1F0, lift_field<uint32_t>(s, 0x1D4));
+            ext_006D2300(s + 0x208, lift_field<uint32_t>(s, 0x1D4));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x1D4); ++i) {
+                lift_field<void**>(s, 0x1E8)[i] = nullptr;
+                lift_field<void**>(s, 0x200)[i] = nullptr;
+                lift_field<void**>(s, 0x218)[i] = nullptr;
+            }
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x1D4); ++i) {
+                void* tmp = lift_field<void**>(s, 0x1E8)[i];
+                ext_007A6950(lift_field<void*>(s, 0xBC), i, &tmp);
+                lift_field<void**>(s, 0x1E8)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        }
+    }
+
+    // Cameras
+    if (lift_field<uint8_t>(s, 0xB1) != 0) {
+        uint32_t cam_count = ext_007A5F20(lift_field<void*>(s, 0xBC));
+        lift_field<uint32_t>(s, 0x26C) = cam_count;
+        if (cam_count > 0) {
+            ext_006D2300(s + 0x270, cam_count);
+            ext_006D2300(s + 0x2A4, lift_field<uint32_t>(s, 0x26C));
+            ext_006D2300(s + 0x2BC, lift_field<uint32_t>(s, 0x26C));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x26C); ++i) {
+                lift_field<void**>(s, 0x280)[i] = nullptr;
+                lift_field<void**>(s, 0x2B4)[i] = nullptr;
+                lift_field<void**>(s, 0x2CC)[i] = nullptr;
+            }
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x26C); ++i) {
+                void* tmp = lift_field<void**>(s, 0x280)[i];
+                ext_007A5F80(lift_field<void*>(s, 0xBC), i, &tmp);
+                lift_field<void**>(s, 0x280)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        }
+    }
+
+    // Materials
+    uint32_t mat_count = ext_007A34F0(lift_field<void*>(s, 0xBC));
+    lift_field<uint32_t>(s, 0x14C) = mat_count;
+    if (mat_count > 0) {
+        ext_006D2300(s + 0x150, mat_count);
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x14C); ++i) {
+            lift_field<void**>(s, 0x160)[i] = nullptr;
+        }
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x14C); ++i) {
+            void* tmp = lift_field<void**>(s, 0x160)[i];
+            ext_007A4BE0(lift_field<void*>(s, 0xBC), i, &tmp);
+            lift_field<void**>(s, 0x160)[i] = tmp;
+            if (aborted_3ds()) return 0;
+        }
+    }
+
+    // Keyframer nodes (0xB002)
+    uint32_t kf_count = ext_007A2560(lift_field<void*>(s, 0xBC));
+    lift_field<uint32_t>(s, 0x110) = kf_count;
+    if (kf_count > 0) {
+        ext_006D2300(s + 0x114, kf_count);
+        ext_006D2300(s + 0x12C, lift_field<uint32_t>(s, 0x110));
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x110); ++i) {
+            lift_field<void**>(s, 0x124)[i] = nullptr;
+            lift_field<void**>(s, 0x13C)[i] = nullptr;
+        }
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x110); ++i) {
+            void* tmp = lift_field<void**>(s, 0x124)[i];
+            ext_007A2580(lift_field<void*>(s, 0xBC), i, &tmp);
+            lift_field<void**>(s, 0x124)[i] = tmp;
+            if (aborted_3ds()) return 0;
+        }
+    } else if (lift_field<uint32_t>(s, 0xDC) > 0) {
+        uint32_t n = lift_field<uint32_t>(s, 0xDC);
+        lift_field<uint32_t>(s, 0x110) = n;
+        ext_006D2300(s + 0x114, n);
+        ext_006D2300(s + 0x12C, lift_field<uint32_t>(s, 0x110));
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x110); ++i) {
+            lift_field<void**>(s, 0x124)[i] = nullptr;
+            lift_field<void**>(s, 0x13C)[i] = nullptr;
+        }
+        for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x110); ++i) {
+            void* tmp = lift_field<void**>(s, 0x124)[i];
+            ext_007A1DC0(&tmp, 0, 0, 0, 0, 0);
+            const char* src_name = lift_field<const char**>(s, 0xF0)[i];
+            strcpy((char*)tmp, src_name);
+            lift_field<void**>(s, 0x124)[i] = tmp;
+            if (aborted_3ds()) return 0;
+        }
+    }
+
+    // Light keyframer nodes (0xB005) & Spotlight keyframer nodes (0xB006/0xB007)
+    if (lift_field<uint8_t>(s, 0xB0) != 0) {
+        uint32_t lkf_count = ext_007A19A0(lift_field<void*>(s, 0xBC));
+        lift_field<uint32_t>(s, 0x1B8) = lkf_count;
+        if (lkf_count > 0) {
+            ext_006D2300(s + 0x1BC, lkf_count);
+            ext_006D2300(s + 0x1A0, lift_field<uint32_t>(s, 0x16C));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x1B8); ++i) {
+                lift_field<void**>(s, 0x1CC)[i] = nullptr;
+                lift_field<void**>(s, 0x1B0)[i] = nullptr;
+                void* tmp = lift_field<void**>(s, 0x1CC)[i];
+                ext_007A19E0(lift_field<void*>(s, 0xBC), i, &tmp);
+                lift_field<void**>(s, 0x1CC)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        } else if (lift_field<uint32_t>(s, 0x16C) > 0) {
+            uint32_t n = lift_field<uint32_t>(s, 0x16C);
+            lift_field<uint32_t>(s, 0x1B8) = n;
+            ext_006D2300(s + 0x1BC, n);
+            ext_006D2300(s + 0x1A0, lift_field<uint32_t>(s, 0x16C));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x1B8); ++i) {
+                lift_field<void**>(s, 0x1CC)[i] = nullptr;
+                lift_field<void**>(s, 0x1B0)[i] = nullptr;
+                void* tmp = lift_field<void**>(s, 0x1CC)[i];
+                ext_007A1670(&tmp, 0, 0);
+                const char* src_name = lift_field<const char**>(s, 0x180)[i];
+                strcpy((char*)tmp, src_name);
+                lift_field<void**>(s, 0x1CC)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        }
+
+        uint32_t skf_count = lift_field<uint32_t>(s, 0x250);
+        if (skf_count > 0) {
+            ext_006D2300(s + 0x254, skf_count);
+            ext_006D2300(s + 0x220, lift_field<uint32_t>(s, 0x250));
+            ext_006D2300(s + 0x238, lift_field<uint32_t>(s, 0x250));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x250); ++i) {
+                lift_field<void**>(s, 0x264)[i] = nullptr;
+                lift_field<void**>(s, 0x230)[i] = nullptr;
+                lift_field<void**>(s, 0x248)[i] = nullptr;
+                void* tmp = lift_field<void**>(s, 0x264)[i];
+                ext_007A0D40(lift_field<void*>(s, 0xBC), i, &tmp);
+                lift_field<void**>(s, 0x264)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        } else if (lift_field<uint32_t>(s, 0x1D4) > 0) {
+            uint32_t n = lift_field<uint32_t>(s, 0x1D4);
+            lift_field<uint32_t>(s, 0x250) = n;
+            ext_006D2300(s + 0x254, n);
+            ext_006D2300(s + 0x220, lift_field<uint32_t>(s, 0x1D4));
+            ext_006D2300(s + 0x238, lift_field<uint32_t>(s, 0x1D4));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x250); ++i) {
+                lift_field<void**>(s, 0x264)[i] = nullptr;
+                lift_field<void**>(s, 0x230)[i] = nullptr;
+                lift_field<void**>(s, 0x248)[i] = nullptr;
+                void* tmp = lift_field<void**>(s, 0x264)[i];
+                ext_007A0470(&tmp, 0, 0, 0, 0, 0, 0);
+                const char* src_name = lift_field<const char**>(s, 0x1E8)[i];
+                strcpy((char*)tmp, src_name);
+                lift_field<void**>(s, 0x264)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        }
+    }
+
+    // Camera keyframer nodes (0xB003/0xB004)
+    if (lift_field<uint8_t>(s, 0xB1) != 0) {
+        uint32_t ckf_count = ext_0079FD60(lift_field<void*>(s, 0xBC));
+        lift_field<uint32_t>(s, 0x288) = ckf_count;
+        if (ckf_count > 0) {
+            ext_006D2300(s + 0x28C, ckf_count);
+            ext_006D2300(s + 0x2D4, lift_field<uint32_t>(s, 0x288));
+            ext_006D2300(s + 0x2EC, lift_field<uint32_t>(s, 0x288));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x288); ++i) {
+                lift_field<void**>(s, 0x29C)[i] = nullptr;
+                lift_field<void**>(s, 0x2E4)[i] = nullptr;
+                lift_field<void**>(s, 0x2FC)[i] = nullptr;
+                void* tmp = lift_field<void**>(s, 0x29C)[i];
+                ext_0079FDA0(lift_field<void*>(s, 0xBC), i, &tmp);
+                lift_field<void**>(s, 0x29C)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        } else if (lift_field<uint32_t>(s, 0x26C) > 0) {
+            uint32_t n = lift_field<uint32_t>(s, 0x26C);
+            lift_field<uint32_t>(s, 0x288) = n;
+            ext_006D2300(s + 0x28C, n);
+            ext_006D2300(s + 0x2D4, lift_field<uint32_t>(s, 0x288));
+            ext_006D2300(s + 0x2EC, lift_field<uint32_t>(s, 0x288));
+            for (uint32_t i = 0; i < lift_field<uint32_t>(s, 0x288); ++i) {
+                lift_field<void**>(s, 0x29C)[i] = nullptr;
+                lift_field<void**>(s, 0x2E4)[i] = nullptr;
+                lift_field<void**>(s, 0x2FC)[i] = nullptr;
+                void* tmp = lift_field<void**>(s, 0x29C)[i];
+                ext_0079F790(&tmp, 0, 0, 0, 0);
+                const char* src_name = lift_field<const char**>(s, 0x280)[i];
+                strcpy((char*)tmp, src_name);
+                lift_field<void**>(s, 0x29C)[i] = tmp;
+                if (aborted_3ds()) return 0;
+            }
+        }
+    }
+
+    uint8_t ok = ((uint8_t(__thiscall*)(void*, void*))(*(void***)s)[0x1C / 4])(s, arg2);
+    if (ok == 1) {
+        ext_0074AD50(s);
+    }
+    return ok;
+}
+} // namespace lift_00743CD0
