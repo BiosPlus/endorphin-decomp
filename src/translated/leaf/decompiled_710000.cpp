@@ -8683,3 +8683,51 @@ void* __thiscall fn_00711500(void* self, void* out) {
     }
 }
 } // namespace lift_00711500
+
+// [0x0071A880] sub_0071A880 (196 bytes)
+namespace lift_0071A880 {
+// @name Unknown::construct_0071A880
+// @class Unknown
+// @summary Constructor: initializes base object, five embedded sub-objects, vtable, heap-allocated ParamContainer at +0x0C, and resets default properties.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0x0C void* paramContainer
+// @field Unknown +0x10 uint8_t field_0x10
+// @field Unknown +0x30 uint8_t field_0x30
+// @field Unknown +0x50 uint8_t field_0x50
+// @field Unknown +0x9C uint8_t field_0x9C
+// @field Unknown +0xF0 uint8_t field_0xF0
+
+
+extern uint32_t __thiscall ext_0077F9E0(void* self, uint32_t arg1);
+extern void __thiscall ext_006D2370(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_0077FB40(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00718620(void* self);
+extern void __thiscall ext_0071AA20(void* self);
+extern int mem_00996604;
+
+void* __thiscall fn_0071A880(void* self, uint32_t arg1) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    ext_0077F9E0(self, arg1);
+    ext_006D2370(base + 0x10);
+    ext_006D2370(base + 0x30);
+    ext_006B9D10(base + 0x50);
+    ext_006B9D10(base + 0x9C);
+    ext_0077FB40(base + 0xF0);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00996604u;
+    (void)&mem_00996604;
+
+    void* payload = ext_006A5C62(0x1D20u);
+    void* paramContainer = nullptr;
+    if (payload != nullptr) {
+        paramContainer = ext_00718620(payload);
+    }
+    lift_field<void*>(self, 0x0C) = paramContainer;
+
+    ext_0071AA20(self);
+    return self;
+}
+} // namespace lift_0071A880
