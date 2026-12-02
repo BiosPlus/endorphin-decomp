@@ -7720,3 +7720,242 @@ bool __thiscall fn_0059A660(void* self, const std::string& key) {
     return true;
 }
 } // namespace lift_0059A660
+
+// [0x0059C7F0]
+namespace lift_0059C7F0 {
+void __thiscall ext_00620E70(void* self);
+void* __thiscall ext_0065F100(void* self);
+void* __thiscall ext_0059F5C0(void* self);
+void* __thiscall ext_00493D80(void* self);
+void* __cdecl ext_006A5C62(uint32_t size);
+void* __thiscall ext_006A0670(void* self);
+void* __thiscall ext_00595C10(void* self);
+void* __thiscall ext_00595C50(void* self);
+void* __thiscall ext_0047FC70(void* self);
+void __thiscall ext_00593F30(void* self, void* a, void* b);
+void ext_00593EB0(void);
+void __thiscall ext_00661980(void* self);
+void __thiscall ext_0059C7E0(void* self);
+extern int mem_00B40D08;
+extern int mem_00B40640;
+extern int mem_00B40644;
+extern int mem_00AEE8A8;
+extern int mem_00924FE4;
+extern int mem_00924FF4;
+
+// @name World::ctor_0059C7F0
+// @class World
+// @summary Constructor: installs vtables, zeroes member state, sets up three list heads with sentinel nodes, allocates and replaces owned objects at +0x26C/+0x2DC/+0x2F8 (releasing old ones via deleting dtor), builds a temporary std::string passed through World::vfunc_2, publishes self to mem_00B40D08, and returns self. SEH frame omitted; exception path not modeled.
+// @field World +0x00 uint32_t vtable
+// @field World +0x04 uint32_t vtable_0x04
+// @field World +0x08 uint32_t vtable_0x08
+// @field World +0x0C uint32_t vtable_0x0C
+// @field World +0xE8 uint32_t vtable_0xE8
+// @field World +0xEC uint32_t field_0xEC
+// @field World +0xF0 uint32_t field_0xF0
+// @field World +0xF4 uint32_t field_0xF4
+// @field World +0xFC uint8_t field_0xFC
+// @field World +0x23C uint32_t field_0x23C
+// @field World +0x240 uint32_t field_0x240
+// @field World +0x244 uint32_t field_0x244
+// @field World +0x248 uint32_t vtable_0x248
+// @field World +0x250 void* list_0x250_sentinel
+// @field World +0x254 uint32_t list_0x254_size
+// @field World +0x258 uint8_t field_0x258
+// @field World +0x25C void* field_0x25C
+// @field World +0x264 uint32_t field_0x264
+// @field World +0x268 uint32_t field_0x268
+// @field World +0x26C void* field_0x26C
+// @field World +0x270 uint32_t field_0x270
+// @field World +0x274 void* field_0x274
+// @field World +0x278 uint32_t vtable_0x278
+// @field World +0x280 void* list_0x280_sentinel
+// @field World +0x284 uint32_t list_0x284_size
+// @field World +0x288 uint32_t vtable_0x288
+// @field World +0x290 void* list_0x290_sentinel
+// @field World +0x294 uint32_t list_0x294_size
+// @field World +0x29C uint32_t field_0x29C
+// @field World +0x2A0 uint32_t field_0x2A0
+// @field World +0x2A4 uint32_t field_0x2A4
+// @field World +0x2AC uint32_t field_0x2AC
+// @field World +0x2B0 uint32_t field_0x2B0
+// @field World +0x2B4 uint32_t field_0x2B4
+// @field World +0x2C0 uint32_t field_0x2C0
+// @field World +0x2C4 uint32_t field_0x2C4
+// @field World +0x2C8 uint32_t field_0x2C8
+// @field World +0x2D0 uint32_t field_0x2D0
+// @field World +0x2D4 uint32_t field_0x2D4
+// @field World +0x2D8 uint32_t field_0x2D8
+// @field World +0x2DC void* field_0x2DC
+// @field World +0x2E0 float field_0x2E0
+// @field World +0x2E4 float field_0x2E4
+// @field World +0x2E8 float field_0x2E8
+// @field World +0x2EC uint32_t field_0x2EC
+// @field World +0x2F0 uint32_t field_0x2F0
+// @field World +0x2F4 uint32_t field_0x2F4
+// @field World +0x2F8 void* field_0x2F8
+// @field World +0x300 uint32_t field_0x300
+// @field World +0x304 uint32_t field_0x304
+// @field World +0x308 uint32_t field_0x308
+void* __thiscall fn_0059C7F0(void* self) {
+    using DeletingDtor = void(__thiscall*)(void*, uint32_t);
+    using StrCtor = void(__thiscall*)(void* str, const char* text);
+    using StrDtor = void(__thiscall*)(void* str);
+
+    auto* base = static_cast<uint8_t*>(self);
+
+    ext_00620E70(self);
+
+    // Vtable installation (the 0x928EFC store is immediately overwritten in the original).
+    lift_field<uint32_t>(self, 0xE8) = 0x00928EFCu;
+    lift_field<uint32_t>(self, 0x00) = 0x0095DBA4u;
+    lift_field<uint32_t>(self, 0x04) = 0x0095DB5Cu;
+    lift_field<uint32_t>(self, 0x08) = 0x0095DB1Cu;
+    lift_field<uint32_t>(self, 0x0C) = 0x0095DACCu;
+    lift_field<uint32_t>(self, 0xE8) = 0x0095DAA0u;
+    lift_field<uint32_t>(self, 0xEC) = 0;
+    lift_field<uint32_t>(self, 0xF0) = 0xFFFFFFFFu;
+
+    // Base sub-object constructed at this+0xFC (ecx = this+0xFC in the original).
+    ext_0065F100(base + 0xFC);
+
+    lift_field<uint32_t>(self, 0x23C) = 0;
+    lift_field<uint32_t>(self, 0x240) = 0;
+    lift_field<uint32_t>(self, 0x244) = 0;
+
+    // Initializes a list head: head+4 -> sentinel node, node self-linked, head+8 = size 0.
+    auto link_sentinel = [](uint8_t* head, void* node) {
+        *reinterpret_cast<void**>(head + 0x4) = node;
+        auto* n = static_cast<uint8_t*>(node);
+        *reinterpret_cast<void**>(n + 0x0) = node;
+        *reinterpret_cast<void**>(n + 0x4) = node;
+        *reinterpret_cast<void**>(n + 0x8) = node;
+        *reinterpret_cast<uint32_t*>(head + 0x8) = 0;
+    };
+
+    // Replace the object at `offset`: release the old one via its deleting dtor (vtable[0]).
+    auto replace_ptr = [&](size_t offset, void* next) {
+        void* old = lift_field<void*>(self, static_cast<ptrdiff_t>(offset));
+        if (next != old && old != nullptr) {
+            auto* vtable = *reinterpret_cast<uintptr_t**>(old);
+            reinterpret_cast<DeletingDtor>(vtable[0])(old, 1);
+        }
+        lift_field<void*>(self, static_cast<ptrdiff_t>(offset)) = next;
+    };
+
+    // List A at +0x24C.
+    uint8_t* head_24c = base + 0x24C;
+    lift_field<uint32_t>(self, 0x248) = 0x0095DA18u;
+    void* node_a = ext_0059F5C0(head_24c);
+    lift_field<uint8_t>(node_a, 0x2D) = 1;
+    link_sentinel(head_24c, node_a);
+
+    ext_00493D80(base + 0x258);
+
+    lift_field<uint32_t>(self, 0x264) = 0;
+    lift_field<uint32_t>(self, 0x268) = 0;
+    lift_field<uint32_t>(self, 0x26C) = 0;
+    lift_field<uint32_t>(self, 0x270) = 0;
+
+    // Allocation at +0x274: optional zeroed-fields helper on the new block.
+    void* alloc_10 = ext_006A5C62(0x10u);
+    void* obj_274 = alloc_10 ? ext_006A0670(alloc_10) : nullptr;
+    lift_field<void*>(self, 0x274) = obj_274;
+
+    // List B at +0x27C.
+    uint8_t* head_27c = base + 0x27C;
+    lift_field<uint32_t>(self, 0x278) = 0x0095DA20u;
+    void* node_b = ext_00595C10(head_27c);
+    lift_field<uint8_t>(node_b, 0xB9) = 1;
+    link_sentinel(head_27c, node_b);
+
+    // List C at +0x28C.
+    uint8_t* head_28c = base + 0x28C;
+    lift_field<uint32_t>(self, 0x288) = 0x0095DA28u;
+    void* node_c = ext_00595C50(head_28c);
+    lift_field<uint8_t>(node_c, 0x31) = 1;
+    link_sentinel(head_28c, node_c);
+
+    lift_field<uint32_t>(self, 0x29C) = 0;
+    lift_field<uint32_t>(self, 0x2A0) = 0;
+    lift_field<uint32_t>(self, 0x2A4) = 0;
+    lift_field<uint32_t>(self, 0x2AC) = 0;
+    lift_field<uint32_t>(self, 0x2B0) = 0;
+    lift_field<uint32_t>(self, 0x2B4) = 0;
+    lift_field<uint32_t>(self, 0x2C0) = 0;
+    lift_field<uint32_t>(self, 0x2C4) = 0;
+    lift_field<uint32_t>(self, 0x2C8) = 0;
+    lift_field<uint32_t>(self, 0x2D0) = 0;
+    lift_field<uint32_t>(self, 0x2D4) = 0;
+    lift_field<uint32_t>(self, 0x2D8) = 0;
+    lift_field<uint32_t>(self, 0x2DC) = 0;
+
+    // Float block at +0x2E0: three 1.0f values at +0x0/+0x4/+0x8, then zeroed dwords at +0xC/+0x10/+0x14.
+    lift_field<float>(self, 0x2E0) = 1.0f;
+    lift_field<float>(self, 0x2E4) = 1.0f;
+    lift_field<float>(self, 0x2E8) = 1.0f;
+    lift_field<uint32_t>(self, 0x2EC) = 0;
+    lift_field<uint32_t>(self, 0x2F0) = 0;
+    lift_field<uint32_t>(self, 0x2F4) = 0;
+
+    lift_field<uint32_t>(self, 0x2F8) = 0;
+    lift_field<uint32_t>(self, 0x300) = 0;
+    lift_field<uint32_t>(self, 0x304) = 0;
+    lift_field<uint32_t>(self, 0x308) = 0;
+
+    // Owned object at +0x2DC (0x24-byte block with vtable 0x0095DA04).
+    void* alloc_24 = ext_006A5C62(0x24u);
+    void* obj_2dc = nullptr;
+    if (alloc_24 != nullptr) {
+        lift_field<uint32_t>(alloc_24, 0x08) = 0;
+        lift_field<uint32_t>(alloc_24, 0x0C) = 0;
+        lift_field<uint32_t>(alloc_24, 0x10) = 0;
+        lift_field<uint32_t>(alloc_24, 0x00) = 0x0095DA04u;
+        lift_field<uint32_t>(alloc_24, 0x18) = 0;
+        lift_field<uint32_t>(alloc_24, 0x1C) = 0;
+        lift_field<uint32_t>(alloc_24, 0x20) = 0;
+        obj_2dc = alloc_24;
+    }
+    replace_ptr(0x2DC, obj_2dc);
+
+    // Publish globals.
+    *reinterpret_cast<uint32_t*>(&mem_00B40D08) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    lift_field<void*>(self, 0x25C) = base + 0xFC;
+    lift_field<uint32_t>(self, 0xF4) = 0;
+    *reinterpret_cast<uint32_t*>(&mem_00B40640) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x168));
+    *reinterpret_cast<uint32_t*>(&mem_00B40644) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x1C8));
+    *reinterpret_cast<uint32_t*>(&mem_00AEE8A8) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x1C8));
+
+    // Owned object at +0x26C (0x55C-byte block, constructed by Unknown::ctor_0047FC70).
+    void* alloc_55c = ext_006A5C62(0x55Cu);
+    void* obj_26c = alloc_55c ? ext_0047FC70(alloc_55c) : nullptr;
+    replace_ptr(0x26C, obj_26c);
+
+    // Temporary std::string from the literal at 0x0095DA88, passed through World::vfunc_2.
+    alignas(8) uint8_t str[0x1C] = {};
+    reinterpret_cast<StrCtor>(*reinterpret_cast<void**>(&mem_00924FE4))(
+        str, reinterpret_cast<const char*>(uintptr_t{0x0095DA88u}));
+
+    alignas(8) uint8_t pair[0x28] = {};
+    *reinterpret_cast<void**>(pair + 0x20) = pair;
+    ext_00593F30(self, pair, pair + 0x24);
+    ext_00593EB0();
+
+    reinterpret_cast<StrDtor>(*reinterpret_cast<void**>(&mem_00924FF4))(str);
+
+    // Owned object at +0x2F8 (8-byte block with vtable 0x0095D8BC, back-pointer to +0x2E0).
+    void* alloc_8 = ext_006A5C62(8u);
+    void* obj_2f8 = nullptr;
+    if (alloc_8 != nullptr) {
+        ext_00661980(alloc_8);
+        lift_field<uint32_t>(alloc_8, 0x00) = 0x0095D8BCu;
+        lift_field<void*>(alloc_8, 0x04) = base + 0x2E0;
+        obj_2f8 = alloc_8;
+    }
+    replace_ptr(0x2F8, obj_2f8);
+
+    ext_0059C7E0(self);
+
+    return self;
+}
+} // namespace lift_0059C7F0
