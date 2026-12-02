@@ -7746,3 +7746,83 @@ extern void* __thiscall fn_00771560(void* self, void* src) {
     return dst;
 }
 } // namespace lift_00771560
+
+// [0x00776550] sub_00776550 (160 bytes)
+namespace lift_00776550 {
+extern int32_t ext_006C2860(void* self, int32_t index);
+extern void* ext_006C28D0(void* self, int32_t index);
+extern int32_t ext_00778410(void* self, void* child, void* arg2, const char* name, int32_t flags);
+extern const double mem_009334D8;   // .rdata double 100.0
+extern const char mem_00AAD264[];   // .data "Model"
+
+// @name Unknown::notifyChildrenRecursive_00776550
+// @class Unknown
+// @summary Bumps the counter at self+0xBC, reports old*100/self+0xC0 through vtbl[2] of the object at self+0xB0, then for each child of obj calls ext_00778410 on it and recurses into it.
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xBC int32_t field_0xBC
+// @field Unknown +0xC0 int32_t field_0xC0
+BOOLEAN fn_00776550(void* self, void* obj, void* arg2) {
+    int32_t old_counter = lift_field<int32_t>(self, 0xBC);
+    lift_field<int32_t>(self, 0xBC) = old_counter + 1;
+
+    void* notifier = lift_field<void*>(self, 0xB0);
+    double scaled = static_cast<double>(old_counter) * mem_009334D8;
+    float ratio = static_cast<float>(scaled / static_cast<double>(lift_field<int32_t>(self, 0xC0)));
+
+    using NotifyFn = int32_t (*)(void* self, int32_t a0, int32_t a1, int32_t a2, float value);
+    void** vtable = *reinterpret_cast<void***>(notifier);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[2]);
+    (void)notify(notifier, 0, 0, 0, ratio);
+
+    int32_t i = 0;
+    int32_t count = ext_006C2860(obj, 0);
+    if (count > 0) {
+        do {
+            void* child = ext_006C28D0(obj, i);
+            (void)ext_00778410(self, child, arg2, mem_00AAD264, 0);
+            (void)fn_00776550(self, child, arg2);
+            ++i;
+            count = ext_006C2860(obj, 0);
+        } while (i < count);
+    }
+    return 1;
+}
+} // namespace lift_00776550
+
+// [0x007714C0]
+namespace lift_007714C0 {
+// @name PopulateChannelItems
+// @summary Initializes a local selector state and populates an array of 28-byte items and float values for each index.
+
+void __thiscall ext_006C9F60(void* self);
+void __thiscall ext_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+float __thiscall ext_006CD350(void* self, uint32_t lo, uint32_t hi, int32_t a3);
+
+uint8_t __stdcall fn_007714C0(void* items, float* out_floats, void* ctx, uint32_t count) {
+    uint8_t local_buf[48] = {};
+    ext_006C9F60(local_buf + 8);
+
+    if (count == 0) {
+        return 1;
+    }
+
+    uint8_t* item = static_cast<uint8_t*>(items);
+    for (uint32_t i = 0; i < count; ++i) {
+        ext_006DAB00(local_buf, 0, 0, 0, static_cast<int32_t>(i), 0, 0, 6);
+        uint32_t lo = *reinterpret_cast<uint32_t*>(local_buf);
+        uint32_t hi = *reinterpret_cast<uint32_t*>(local_buf + 4);
+        out_floats[i] = ext_006CD350(ctx, lo, hi, 0);
+
+        *reinterpret_cast<uint32_t*>(item + 0x00) = i;
+        *reinterpret_cast<uint16_t*>(item + 0x04) = 7;
+        *reinterpret_cast<uint32_t*>(item + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(item + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(item + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(item + 0x14) = 0;
+        *reinterpret_cast<uint32_t*>(item + 0x18) = 0;
+        item += 0x1C;
+    }
+
+    return 1;
+}
+} // namespace lift_007714C0
