@@ -7336,3 +7336,34 @@ extern void __thiscall fn_0075A0B0(void* self, void* arg0) {
     ext_007283B0(stream_of(self));
 }
 } // namespace lift_0075A0B0
+
+// [0x0075B3A0] sub_0075B3A0 (96 bytes)
+namespace lift_0075B3A0 {
+extern bool __thiscall ext_0075B400(void* self, void* arg);
+extern bool __thiscall ext_0075B430(void* self, void* arg);
+extern bool __thiscall ext_00778060(void* self, void* arg);
+extern bool __thiscall ext_00778160(void* self, void* arg);
+extern void __thiscall ext_0075B4B0(void* self, void* arg);
+extern void __thiscall ext_0075C4F0(void* self, void* arg);
+extern void __thiscall ext_0075C840(void* self, void* arg);
+extern void __thiscall ext_0075CFE0(void* self, void* arg);
+extern uint8_t __thiscall ext_0075D180(void* self, void* arg);
+
+// @name Unknown::serializeSection_0075B3A0
+// @class Unknown
+// @summary Forwards one stack argument to nine serialization/initialization helpers on the same object, then returns true.
+// @field Unknown +0x00 void* self (implicit this; no fields accessed directly)
+bool __thiscall fn_0075B3A0(void* self, void* arg)
+{
+    ext_0075B400(self, arg);
+    ext_0075B430(self, arg);
+    ext_00778060(self, arg);
+    ext_00778160(self, arg);
+    ext_0075B4B0(self, arg);
+    ext_0075C4F0(self, arg);
+    ext_0075C840(self, arg);
+    ext_0075CFE0(self, arg);
+    ext_0075D180(self, arg);
+    return true;
+}
+} // namespace lift_0075B3A0
