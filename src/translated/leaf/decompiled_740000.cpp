@@ -3967,3 +3967,114 @@ void* fn_0074E110(void* self, void* arg) {
     return obj;
 }
 } // namespace lift_0074E110
+
+// [0x0074D430] sub_0074D430 (448 bytes)
+namespace lift_0074D430 {
+// Known callee 0x006BC370: sub_006BC370 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_006E7460.)
+extern void* ext_006BC370(void* self);
+// Known callee 0x006E7460: sub_006E7460 (Getter returning int32_t field at offset +0x0.)
+extern int32_t ext_006E7460(void* self);
+// Known callee 0x006FE4B0: getFileBaseName (Copies a path, strips the directory part (and optionally the extension), and assigns the result to a string object.)
+extern void* ext_006FE4B0(void* out, const char* path, char keepExt);
+// Known callee 0x006BA220: Unknown::appendString_006BA220 (Appends a NUL-terminated string to the object; a NULL string triggers the ext_006B9920 path instead. Returns the object pointer.)
+extern void* ext_006BA220(void* self, const char* str);
+// Known callee 0x006D3560: sub_006D3560 (Formats a temporary object, looks up or creates an item via vtable+0x8, notifies field_0x1b4, and inserts into DynamicArray at +0x1c.)
+extern void* ext_006D3560(void* self, void* arg1);
+// Known callee 0x006C27E0: Node::connectViaVirtual_006C27E0 (Disconnects any existing active entry on other, then resolves both objects' nodes via virtual slot +0x0C and connects them via ext_006FB650.)
+extern uint8_t ext_006C27E0(void* self, void* other);
+// Known callee 0x006B9D70: sub_006B9D70 (Pure jump thunk forwarding to sub_006B9970.)
+extern void ext_006B9D70(void* self);
+// Known callee 0x00782EC0: Unknown::getPendingStringArrayEntry_00782EC0 (Validates index against the element count, runs the pending-sort step, copies the first dword of the indexed 8-byte element to *out (if out is non-null), and returns its second dword; returns 0 on out-of-range index.)
+extern uint32_t ext_00782EC0(void* self, int32_t index, uint32_t* out);
+// Known callee 0x006E62C0: Unknown::initAndAssignCString_006E62C0 (Initializes this and the sub-object at +0x4C, assigns the given C string via ext_006E6320, and returns this.)
+extern void* ext_006E62C0(void* self, const char* s);
+// Known callee 0x006E6340: sub_006E6340 (This-adjustor thunk: adjusts `this` by +0x4C and tail-calls sub_006E7460.)
+extern int32_t ext_006E6340(void* self);
+// Known callee 0x0074E110: Unknown::rebuildEntryGroups_0074E110 (Validates the EntryTable argument, then rebuilds per-entry sorted record groups, the owner's child containers, and the mode-dependent entries under the owner object, returning the owner or null.)
+extern void* ext_0074E110(void* self, void* arg);
+// Known callee 0x006C2F50: Unknown::SetChild0158 (Replaces the child pointer at +0x158, detaching the old child and attaching the new one, then updates state flags at +0x160 and +0x164.)
+extern void* ext_006C2F50(void* self, void* newChild);
+// Known callee 0x006C2F10: sub_006C2F10 (Setter storing int32_t argument into field at offset +0x15C.)
+extern void ext_006C2F10(void* self, int32_t value);
+// Known callee 0x006DE460: sub_006DE460 (Destroys subobject at +0x4c and base object via sub_006B9D70.)
+extern void ext_006DE460(void* self);
+// Known callee 0x0074F6B0: Unknown::destroyEntryTable_0074F6B0 (Walks the entry table at self+0x120 for count (self+0x124) indices, destroys each non-null entry (destroyEntries + MFC80 free), then clears the owned array.)
+extern void ext_0074F6B0(void* self);
+extern int mem_00AAE7A4;
+extern int mem_00B5D2C0;
+
+static inline void* as_ptr(int32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(v)));
+}
+
+// @name Unknown::rebuildEntryGroupsFromTable_0074D430
+// @class Unknown
+// @summary Builds a path-derived label when the flag at +0xfc is set, then rebuilds child groups for each entry in the table at +0x120, returning false on failure.
+// @field Unknown +0x04 void* owner
+// @field Unknown +0xfc uint8_t flagFC
+// @field Unknown +0xb0 uint8_t field_0xb0
+// @field Unknown +0x100 void* sub100
+// @field Unknown +0x11e uint8_t flag11e
+// @field Unknown +0x120 uint8_t field_0x120
+// @field Unknown +0x124 int32_t entryCount
+uint8_t fn_0074D430(void* self, void* arg) {
+    uint8_t* const s = static_cast<uint8_t*>(self);
+
+    // Common "other" node (was edi on the flagged path, [esp+0x14] otherwise).
+    void* other = ext_006BC370(arg);
+
+    if (lift_field<uint8_t>(self, 0xfc) != 0) {
+        int32_t v1 = ext_006E7460(s + 0xb0);
+        uint8_t strA[0x40];
+        ext_006FE4B0(strA, reinterpret_cast<const char*>(as_ptr(v1)), 0);
+        ext_006BA220(strA, reinterpret_cast<const char*>(&mem_00AAE7A4));
+        int32_t v2 = ext_006E7460(strA);
+        void* item = ext_006D3560(lift_field<void*>(self, 0x4), as_ptr(v2));
+        ext_006C27E0(other, item);
+        ext_006B9D70(strA);
+    }
+
+    const int32_t count = lift_field<int32_t>(self, 0x124);
+    uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B5D2C0));
+
+    for (int32_t i = 0; i < count; ++i) {
+        uint32_t second = ext_00782EC0(s + 0x120, i, &slot);
+
+        uint8_t tmp[0x90];
+        ext_006E62C0(tmp, reinterpret_cast<const char*>(as_ptr(static_cast<int32_t>(slot))));
+
+        // Virtual slot 2 of the object at +0x100, called with this = &field_0x100 and tmp as argument.
+        void** vt = *reinterpret_cast<void***>(s + 0x100);
+        reinterpret_cast<void (*)(void*, void*)>(vt[2])(s + 0x100, tmp);
+
+        int32_t v3 = ext_006E6340(tmp);
+        void* node = ext_006D3560(lift_field<void*>(self, 0x4), as_ptr(v3));
+
+        bool ok = (node != nullptr);
+        if (ok) {
+            void* r = ext_0074E110(self, reinterpret_cast<void*>(static_cast<uintptr_t>(second)));
+            if (r == nullptr) {
+                // Owner virtual slot 0x74 (index 29): notify with node and flag 1.
+                void* owner = lift_field<void*>(self, 0x4);
+                void** ovt = *reinterpret_cast<void***>(owner);
+                reinterpret_cast<void (*)(void*, void*, int32_t)>(ovt[0x74 / 4])(owner, node, 1);
+                ok = false;
+            } else {
+                ext_006C2F50(node, r);
+                if (lift_field<uint8_t>(self, 0x11e) != 0) {
+                    ext_006C2F10(node, 5);
+                }
+                ext_006C27E0(other, node);
+            }
+        }
+
+        ext_006DE460(tmp);
+        if (!ok) {
+            return 0;
+        }
+    }
+
+    ext_0074F6B0(self);
+    return 1;
+}
+} // namespace lift_0074D430
