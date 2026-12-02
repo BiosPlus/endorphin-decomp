@@ -9191,3 +9191,55 @@ int32_t fn_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3, uint8_t a4) {
     return static_cast<int32_t>(code);
 }
 } // namespace lift_00860FD0
+
+// [0x0086C020]
+namespace lift_0086C020 {
+// @name ec_gf2_sign_rs_0086C020
+// @summary Computes signature components r and s over GF(2^158) from the curve order and a nonce, writing each as five packed dwords.
+// @field EcGf2Curve +0x52 uint32_t[5] order
+// @field EcGf2Curve +0x66 uint32_t[5] field_0x66
+
+extern void ext_0086F000(uint32_t* dst);
+extern void ext_0086F050(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F8A0(uint32_t* out);
+extern void ext_0086F930(const uint32_t* a1, const uint32_t* a2, uint32_t* out);
+extern uint16_t ext_0086BF40(const uint8_t* obj);
+extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out);
+extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst);
+
+void __cdecl fn_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out) {
+    uint32_t k_dwords[5];
+    uint32_t acc[20];
+    uint32_t tmp[20];
+    uint32_t mod_limbs[20];
+    uint32_t zero_limbs[20];
+    uint32_t order_limbs[20];
+    uint32_t field_limbs[20];
+    uint32_t inv_limbs[20];
+
+    ext_0086F000(zero_limbs);
+    zero_limbs[19] = 2;
+
+    ext_0086F050(reinterpret_cast<const uint32_t*>(curve + 0x52), order_limbs);
+    ext_0086F050(reinterpret_cast<const uint32_t*>(curve + 0x66), field_limbs);
+    ext_0086F1A0(field_limbs, order_limbs, mod_limbs);
+
+    ext_0086F8A0(k_dwords);
+    k_dwords[4] |= 1;
+    ext_0086F050(k_dwords, acc);
+    ext_0086F930(acc, mod_limbs, tmp);
+
+    if (ext_0086BF40(reinterpret_cast<const uint8_t*>(tmp)) == 0) {
+        do {
+            ext_0086F120(zero_limbs, acc, acc);
+            ext_0086F930(acc, mod_limbs, tmp);
+        } while (ext_0086BF40(reinterpret_cast<const uint8_t*>(tmp)) == 0);
+    }
+
+    ext_0086FC60(acc, mod_limbs, inv_limbs);
+    ext_0086F0A0(acc, r_out);
+    ext_0086F0A0(inv_limbs, s_out);
+}
+} // namespace lift_0086C020
