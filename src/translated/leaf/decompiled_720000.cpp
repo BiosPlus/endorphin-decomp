@@ -11023,3 +11023,170 @@ uint8_t __thiscall sub_007294F0(void* self, void* arg) {
     return 1;
 }
 } // namespace lift_007294F0
+
+// [0x00720780]
+namespace lift_00720780 {
+// @name sub_00720780
+// @summary Combines two lists of modifier items with an input value and unwraps Euler angles when mode is 2.
+// @field Unknown +0x54 int32_t mode
+// @field Unknown +0x58 uint32_t field_0x58
+// @field Unknown +0x60 uint32_t eulerOrder
+
+
+extern void __fastcall ext_006E3EA0(void* self, void* /*edx*/, double* out);
+extern void __stdcall ext_006E3870(double* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern void __cdecl ext_00720260(void* self, double* dst, const double* a, const double* b);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __cdecl ext_007202F0(void* self, void* out, void* in);
+extern double __cdecl ext_006E4CD0(double a, double b);
+extern void ext_006A73CC(void);
+extern const int32_t mem_00996D70[];
+
+static const double mem_00993C78 = 180.0;
+static const double mem_00993CC8 = 0.002777777777777778;
+static double (*const mem_00925294)(double, double*) = &std::modf;
+static const double mem_00993828 = 0.5;
+static const double mem_0092A270 = 1.0;
+static const double mem_009324A8 = -0.5;
+static const double mem_00993CC0 = 360.0;
+static const double mem_00993C68 = 90.0;
+static const double mem_00993810 = 1e-06;
+static const double mem_00993CB8 = 270.0;
+
+static void accumulate_list(void* self, double* buf, const void* list, uint32_t a4, uint32_t a5, uint32_t a9) {
+    ext_006E3EA0(self, nullptr, buf);
+    int32_t count = lift_field<int32_t>(list, 0x0);
+    void* const* items = lift_field<void* const*>(list, 0x10);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = items[i];
+        double temp[4] = {};
+        ext_006E3870(temp, a4, a5, lift_field<uint32_t>(item, 0x58), a9);
+        ext_00720260(item, buf, buf, temp);
+    }
+}
+
+extern void __cdecl fn_00720780(
+    void* self,
+    double* out,
+    const double* in,
+    uint32_t a4,
+    uint32_t a5,
+    const void* list1,
+    const void* list2,
+    uint32_t /*a8*/,
+    uint32_t a9,
+    const double* prev_vals)
+{
+    double buf1[4] = {};
+    accumulate_list(self, buf1, list1, a4, a5, a9);
+
+    double buf2[4] = {};
+    accumulate_list(self, buf2, list2, a4, a5, a9);
+
+    if (ext_006DEEC0(self) == 0) {
+        using Vfn5 = int32_t(__thiscall*)(void*);
+        Vfn5 vfn5 = *reinterpret_cast<Vfn5*>(*reinterpret_cast<uint8_t**>(self) + 0x14);
+        int32_t n = vfn5(self);
+        for (int32_t i = 0; i < n; ++i) {
+            out[i] = in[i];
+        }
+    } else {
+        out[0] = in[0];
+    }
+
+    if (lift_field<int32_t>(list1, 0x0) != 0) {
+        ext_007202F0(self, buf1, buf1);
+        ext_00720260(self, out, buf1, out);
+    }
+
+    if (lift_field<int32_t>(list2, 0x0) != 0) {
+        ext_007202F0(self, buf2, buf2);
+        ext_00720260(self, out, out, buf2);
+    }
+
+    if (lift_field<int32_t>(self, 0x54) != 2) {
+        return;
+    }
+
+    uint32_t order_idx = lift_field<uint32_t>(self, 0x60);
+    if (order_idx == 0xC) {
+        return;
+    }
+
+    const int32_t* order = &mem_00996D70[order_idx * 3];
+    int32_t i0 = order[0];
+    int32_t i1 = order[1];
+    int32_t i2 = order[2];
+
+    double b0 = prev_vals[i0];
+    double b1 = prev_vals[i1];
+    double b2 = prev_vals[i2];
+
+    double a0 = out[i0];
+    double a1 = out[i1];
+    double a2 = out[i2];
+
+    double f0 = a0 + mem_00993C78;
+    double f1 = mem_00993C78 - a1;
+    double f2 = a2 + mem_00993C78;
+
+    double k0 = 0.0;
+    double frac0 = mem_00925294((b0 - a0) * mem_00993CC8, &k0);
+    if (frac0 > mem_00993828) {
+        k0 += mem_0092A270;
+    }
+    if (frac0 < mem_009324A8) {
+        k0 -= mem_0092A270;
+    }
+    a0 += k0 * mem_00993CC0;
+
+    double k1 = 0.0;
+    double frac1 = mem_00925294((b1 - a1) * mem_00993CC8, &k1);
+    if (frac1 > mem_00993828) {
+        k1 += mem_0092A270;
+    }
+    if (frac1 < mem_009324A8) {
+        k1 -= mem_0092A270;
+    }
+    a1 += k1 * mem_00993CC0;
+
+    a2 = ext_006E4CD0(a2, b2);
+    f0 = ext_006E4CD0(f0, b0);
+    f1 = ext_006E4CD0(f1, b1);
+    f2 = ext_006E4CD0(f2, b2);
+
+    double da0 = a0 - b0;
+    double da1 = a1 - b1;
+    double da2 = a2 - b2;
+    double dist_a = da0 * da0 + da1 * da1 + da2 * da2;
+
+    double df0 = f0 - b0;
+    double df1 = f1 - b1;
+    double df2 = f2 - b2;
+    double dist_f = df0 * df0 + df1 * df1 + df2 * df2;
+
+    if (dist_f < dist_a) {
+        out[i0] = f0;
+        out[i1] = f1;
+        out[i2] = f2;
+    } else {
+        out[i0] = a0;
+        out[i1] = a1;
+        out[i2] = a2;
+    }
+
+    (void)ext_006A73CC;
+    double y = std::fmod(std::fmod(out[i1], mem_00993CC0) + mem_00993CC0, mem_00993CC0);
+    if (std::fabs(y - mem_00993C68) <= mem_00993810) {
+        double d = ((b0 - out[i0]) + (b2 - out[i2])) * mem_00993828;
+        out[i0] += d;
+        out[i2] += d;
+        return;
+    }
+    if (std::fabs(y - mem_00993CB8) <= mem_00993810) {
+        double d = ((b0 - out[i0]) - (b2 - out[i2])) * mem_00993828;
+        out[i0] += d;
+        out[i2] -= d;
+    }
+}
+} // namespace lift_00720780
