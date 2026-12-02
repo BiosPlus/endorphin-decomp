@@ -7211,3 +7211,49 @@ uint32_t fn_007A67C0(uint32_t self)
     return count;
 }
 } // namespace lift_007A67C0
+
+// [0x007A94F0]
+namespace lift_007A94F0 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007A9360(void* self);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name Scene3ds::FindObjectByName
+// @class Scene3ds
+// @summary Loads scene objects if needed and looks up an object's data/index by name, writing it (or 0 if not found) to *out.
+// @field Scene3ds +0x08 void* objects
+void sub_007A94F0(void* self, const char* name, uint32_t* out) {
+    if (self == nullptr || name == nullptr || out == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    ext_007A9360(self);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return;
+    }
+
+    void* objects = lift_field<void*>(self, 0x08);
+    uint32_t count = *reinterpret_cast<const uint32_t*>(objects);
+    uint32_t result = 0;
+
+    if (count > 0) {
+        uintptr_t entries = *reinterpret_cast<const uintptr_t*>(
+            reinterpret_cast<const uint8_t*>(objects) + 0x04);
+        for (uint32_t i = 0; i < count; ++i) {
+            uintptr_t entry = entries + static_cast<uintptr_t>(i) * 0x08;
+            const char* entryName = *reinterpret_cast<const char* const*>(entry);
+            if (std::strcmp(name, entryName) == 0) {
+                result = *reinterpret_cast<const uint32_t*>(entry + 0x04);
+                break;
+            }
+        }
+    }
+
+    *out = result;
+}
+} // namespace lift_007A94F0
