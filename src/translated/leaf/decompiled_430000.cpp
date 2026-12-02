@@ -3398,46 +3398,6 @@ int32_t __stdcall fn_0043C980(void* self, uint32_t a2, uint32_t a3, uint32_t a4)
 }
 } // namespace lift_0043C980
 
-// [0x00430F70] sub_00430F70 (46 bytes)
-namespace lift_00430F70 {
-// Known callee 0x00430F9E: sub_00430F9E (Discards the caller's pushed stack slot and clobbers the saved esi register, then returns; a 2-byte "pop esi / ret" tail.)
-extern void ext_00430F9E();
-// MSVCP80 import slots (IAT entries at 0x924EA0 = basic_ios::rdbuf, 0x924E9C = basic_streambuf::_Unlock).
-extern int mem_00924EA0;
-extern int mem_00924E9C;
-
-using RdbufFn = void* (__thiscall*)(void*);
-using UnlockFn = void (__thiscall*)(void*);
-
-// @name unlockIosStreamBuf
-// @summary Locates the basic_ios base via the virtual-base offset table; if rdbuf() is non-null, calls _Unlock on that streambuf, otherwise returns.
-// @field Unknown +0x00 void* field_0x00
-void fn_00430F70(void* self) {
-    // Helper: resolve the basic_ios subobject from the virtual-base table.
-    // p = *(this); ios = p + *(int32_t*)(*(uint32_t*)p + 4)
-    auto resolve_ios = [self]() -> void* {
-        uintptr_t p = static_cast<uintptr_t>(lift_field<uint32_t>(self, 0));
-        uint32_t vbtbl = lift_field<uint32_t>(reinterpret_cast<void*>(p), 0);
-        int32_t off = static_cast<int32_t>(lift_field<uint32_t>(reinterpret_cast<void*>(vbtbl), 4));
-        return reinterpret_cast<void*>(p + static_cast<intptr_t>(off));
-    };
-
-    RdbufFn rdbuf = *reinterpret_cast<RdbufFn*>(&mem_00924EA0);
-    UnlockFn unlock = *reinterpret_cast<UnlockFn*>(&mem_00924E9C);
-
-    void* ios = resolve_ios();
-    void* sb = rdbuf(ios);
-    if (sb == nullptr) {
-        ext_00430F9E();
-        return;
-    }
-
-    ios = resolve_ios();
-    sb = rdbuf(ios);
-    unlock(sb);
-}
-} // namespace lift_00430F70
-
 // [0x0043B6E0]
 namespace lift_0043B6E0 {
 // @name copy_dword_range
@@ -3482,38 +3442,6 @@ void* __cdecl sub_0043D370(const void* first, const void* last, void* dest) {
     return result;
 }
 } // namespace lift_0043D370
-
-// [0x00430780]
-namespace lift_00430780 {
-// @name updateCmdUI_00430780
-// @summary Enables a command UI item and sets its state based on whether field_0x100's nested value equals 4.
-// @field Unknown +0x100 void* field_0x100
-
-
-extern int __thiscall ext_0044B5B0(void* self);
-extern int __fastcall ext_00455F40(void* self);
-extern void __thiscall ext_004564A0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
-
-using CmdUIFn = void(__thiscall*)(void* self, int arg);
-
-extern void __thiscall sub_00430780(void* self, void* cmdUI) {
-    void** vtable = *reinterpret_cast<void***>(cmdUI);
-    reinterpret_cast<CmdUIFn>(vtable[0])(cmdUI, 1);
-
-    void* obj = lift_field<void*>(self, 0x100);
-    if (obj != nullptr) {
-        int val = ext_0044B5B0(obj);
-        vtable = *reinterpret_cast<void***>(cmdUI);
-        reinterpret_cast<CmdUIFn>(vtable[1])(cmdUI, val == 4 ? 1 : 0);
-    }
-
-    volatile bool never = false;
-    if (never) {
-        ext_00455F40(self);
-        ext_004564A0(self, 0, 0, 0);
-    }
-}
-} // namespace lift_00430780
 
 // [0x0043D7C0] sub_0043D7C0 (61 bytes)
 namespace lift_0043D7C0 {
@@ -7971,48 +7899,6 @@ void fn_0043F4C0(void* self, void* src) {
     }
 }
 } // namespace lift_0043F4C0
-
-// [0x0043E140]
-namespace lift_0043E140 {
-extern const double mem_0092BD70;
-void ext_0043E090(void* self, int arg);
-bool ext_0043D9B0(void* self, void* item);
-bool ext_0043F3A0(void* self, void* item);
-
-void ext_00419F20(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
-
-// @name MultiTrackView::MultiTrackViewStates::WaitState::mapAndDispatch_0043E140
-// @class MultiTrackView::MultiTrackViewStates::WaitState
-// @summary Rounds a double, dispatches it to the element range, then optionally forwards a scaled/offset value to a draw call.
-// @field Unknown +0xdc uint32_t field_0xdc
-// @field Unknown +0x110 double field_0x110
-// @field Unknown +0x118 double field_0x118
-// @field Unknown +0x120 double field_0x120
-// @field Unknown +0x178 uint8_t enabled
-// @field Unknown +0x17c uint32_t field_0x17c
-// @field Unknown +0x180 uint32_t field_0x180
-// @field Unknown +0x1b4 uint8_t field_0x1b4
-void __thiscall_Unknown_0043E140(void* self, uint32_t a, double d) {
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    double t = d + mem_0092BD70;
-    int32_t i1 = (int32_t)std::nearbyint(t);
-    double v = ((double)i1 - *reinterpret_cast<double*>(p + 0x110)) * *reinterpret_cast<double*>(p + 0x120)
-               + *reinterpret_cast<double*>(p + 0x118);
-    v += mem_0092BD70;
-    int32_t i2 = (int32_t)std::nearbyint(v);
-    int32_t i3 = (int32_t)std::nearbyint(t);
-    ext_0043E090(self, i3);
-    if (false) { ext_0043D9B0(self, nullptr); ext_0043F3A0(self, nullptr); }
-    if (*(p + 0x178) != 0) {
-        int32_t X = i2;
-        int32_t Y = i2;
-        ext_00419F20(a, (uint32_t)(uintptr_t)&Y, (uint32_t)(uintptr_t)&X,
-                     *reinterpret_cast<uint32_t*>(p + 0xdc),
-                     *reinterpret_cast<uint32_t*>(p + 0x17c),
-                     *reinterpret_cast<uint32_t*>(p + 0x180));
-    }
-}
-} // namespace lift_0043E140
 
 // [0x0043BBD0] sub_0043BBD0 (195 bytes)
 namespace lift_0043BBD0 {
@@ -15330,3 +15216,30 @@ void __cdecl fn_0043BA20(void** begin, void** end) {
     } while (esi != end);
 }
 } // namespace lift_0043BA20
+
+// [0x00430F70]
+namespace lift_00430F70 {
+extern uintptr_t mem_00924EA0;
+extern uintptr_t mem_00924E9C;
+
+// @name SentryBase_dtor
+// @class SentryBase
+// @summary Unlocks the stream buffer of the associated basic_ostream if non-null
+// @field SentryBase +0x00 void* _Myostr
+void __thiscall sub_00430F70(void* self) {
+    using rdbuf_fn = void* (__thiscall*)(void*);
+    using unlock_fn = void (__thiscall*)(void*);
+
+    auto* ostr = *reinterpret_cast<uint8_t**>(self);
+    auto* vbptr = *reinterpret_cast<int32_t**>(ostr);
+    void* ios_ptr = ostr + vbptr[1];
+    void* buf = reinterpret_cast<rdbuf_fn>(mem_00924EA0)(ios_ptr);
+    if (buf != nullptr) {
+        ostr = *reinterpret_cast<uint8_t**>(self);
+        vbptr = *reinterpret_cast<int32_t**>(ostr);
+        ios_ptr = ostr + vbptr[1];
+        buf = reinterpret_cast<rdbuf_fn>(mem_00924EA0)(ios_ptr);
+        reinterpret_cast<unlock_fn>(mem_00924E9C)(buf);
+    }
+}
+} // namespace lift_00430F70
