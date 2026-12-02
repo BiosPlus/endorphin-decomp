@@ -1,14 +1,13 @@
 // Translated C++20 unit: src/translated/NMData/TargetRigNode.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <string>
 
 // [0x005ABFB0]
 namespace lift_005ABFB0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk to MFC80!ord_762, used as operator new).
-extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
 // Known callee 0x005ABA70: base-class constructor (thiscall: this = new object, arg = outer object).
-extern void ext_005ABA70(void* self, void* outer); // AnimatableTransformDerived::AnimatableTransformDerived
 
 static void store_u32(void* base, std::size_t off, std::uint32_t value) {
     std::memcpy(static_cast<unsigned char*>(base) + off, &value, sizeof(value));
@@ -23,7 +22,7 @@ static void store_u32(void* base, std::size_t off, std::uint32_t value) {
 // @field NMData::TargetRigNode +0x00C void* field_0x00C
 // @field NMData::TargetRigNode +0x150 void* field_0x150
 void* fn_005ABFB0(void* ecx) {
-    void* node = ext_006A5C62(0x194);
+    void* node = ext_006A5C62(static_cast<uint32_t>(0x194));
     if (node == nullptr) {
         return nullptr;
     }
@@ -47,7 +46,6 @@ namespace lift_005AAB10 {
 // @class NMData::TargetRigNode
 // @summary Auto-lifted identical-shape clone of 0x005AAAB0 (NMData::SourceRigNode::vfunc_59).
 // Known callee 0x005B18E0: AssignStringAndSetFlag (copy-assigns the std::string argument into this+0x28 and sets the byte flag at this+0x04 to 1).
-extern void __thiscall ext_005B18E0(void* self, const std::string& src); // AssignStringAndSetFlag
 // Import slot 0x00924FE4 holds MSVCP80 std::basic_string<char>::basic_string(const char*); read via its address below.
 extern int mem_00924FE4;
 // Import slot 0x00924FF4 holds MSVCP80 std::basic_string<char>::~basic_string(); read via its address below.
@@ -65,7 +63,7 @@ void __stdcall fn_005AAB10(void* self) {
     str_ctor(tmp, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x9348D8)));
 
     // Original: ext_005B18E0(self /*ecx*/, &tmp /*pushed*/).
-    ext_005B18E0(self, *reinterpret_cast<const std::string*>(tmp));
+    ext_005B18E0(self, reinterpret_cast<const void*>(&(*reinterpret_cast<const std::string*>(tmp))));
 
     // Original: ~std::string(&tmp) via import slot 0x924FF4.
     const auto str_dtor = *reinterpret_cast<StrDtorFn*>(static_cast<uintptr_t>(0x00924FF4));

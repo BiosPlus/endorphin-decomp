@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/EnableChildren.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004C8740] SeverEventTypes::EnableChildren::vfunc_0 (642 bytes)
 namespace lift_004C8740 {
@@ -9,16 +10,11 @@ namespace lift_004C8740 {
 // @field SeverEventTypes::EnableChildren +0x8 void** field_0x08
 // @field SeverEventTypes::EnableChildren +0xC void** field_0x0C
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull (If this->field_0x04 is non-null, tail-calls its vtable slot 12 (+0x30) with the same stack arguments; otherwise returns popping 0xC bytes.)
-extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
 // Known callee 0x005EED30: sub_005EED30 (117B). Thiscall; fills the vector passed as the single stack argument.
-extern void __thiscall ext_005EED30(void* self, void* out); // collectPostOrder_005EED30
 // Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
 // Vector reallocate/insert helper; the original takes 4 stack arguments and cleans them itself.
-extern void __thiscall ext_0059A140(void* self, void* out, void* pos, uintptr_t count, void* value); // vectorRangeInsertHelper
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.) cdecl, one argument.
-extern void __cdecl ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // IAT slot for MSVCR80!_invalid_parameter_noinfo; only reached on failed bounds asserts, which are not modeled.
 extern int mem_00925134; // "P{b"
@@ -53,8 +49,7 @@ void __thiscall fn_004C8740(void* self) {
             *buf.last = *it;
             ++buf.last;
         } else {
-            ext_0059A140(&buf.first, &buf.first, &buf.first,
-                         reinterpret_cast<uintptr_t>(buf.last), it);
+            ext_0059A140(&buf.first, &buf.first, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&buf.first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf.last)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(it)));
         }
 
         for (void** e = buf.first; e != buf.last; ++e) {

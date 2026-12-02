@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/classes/RelationshipRPROJoint.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "RelationshipRPROJoint.h"
 
 // [0x006595F0] RelationshipRPROJoint::vfunc_52 (24 bytes)
 namespace lift_006595F0 {
 // Known callee 0x00645A00: ZeroDoubleTripleRange (Zeroes the three doubles (+0x00, +0x08, +0x10) of every 24-byte entry in the range [begin, end) held at this+0x10/this+0x14.)
-extern void ext_00645A00(void* self); // ZeroDoubleTripleRange
 // Callee 0x0065C5E0 (sub_0065C5E0, 10 bytes); receives this+0x68 as its implicit `this` (ecx).
-extern void ext_0065C5E0(void* self); // processMemberAt4C
 
 // @name RelationshipRPROJoint::vfunc_52
 // @class RelationshipRPROJoint
@@ -33,12 +32,6 @@ namespace lift_00659770 {
 
 extern void* mem_00B55748;
 
-extern void __thiscall ext_0065C340(void* self, void* arg0); // setSubObject8C
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t __thiscall ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
-extern uint32_t ext_00480920(); // getStaticMatrix4x4
-extern void __thiscall ext_0065C590(void* self, uint32_t arg0, uint32_t arg1, const float* src_mat); // RelationshipRPROJoint::setMatrixAndUpdateTransform
-extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
 
 void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
     void* p228 = lift_field<void*>(arg0, 0x228);
@@ -84,7 +77,7 @@ void __thiscall fn_00659770(void* self, void* arg0, void* arg1) {
         val68 = ext_00647F00(pac_3);
         lift_field<uint8_t>(self, 0x70) = 1;
     } else {
-        val68 = ext_00480920();
+        val68 = static_cast<uint32_t>(ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0)));
         lift_field<uint8_t>(self, 0x70) = 0;
     }
 
@@ -104,8 +97,6 @@ namespace lift_006596B0 {
 // @summary Computes an Euler angle component for the joint's transform by querying its 4x4 matrix, extracting its 3x3 rotation, and converting to Euler angles.
 
 
-void __thiscall ext_0067DAD0(void* self, float* outMat3);
-bool __thiscall ext_00694D80(void* self, float* outAngles);
 
 float __thiscall fn_006596B0(void* self, uint32_t index) {
     float mat1[16] = {
@@ -151,16 +142,6 @@ namespace lift_00659890 {
 
 
 extern void (__cdecl *mem_00925134)(); // "P{b"
-extern void __thiscall ext_0067E560(void* self, const void* p); // buildPaddedMatrixFromParam
-extern void __thiscall ext_0067E820(void* self, uint32_t a); // Matrix4x4::multiplyOrthonormalized
-extern void __thiscall ext_0067E990(void* self, const void* p); // multiplyByInverse
-extern void __thiscall ext_0065C320(void* self, void* dst); // CopyBlock64FromOffset0x0C
-extern void __thiscall ext_006943B0(void* self, float* dest, const float* src); // Vec4::transformByMatrixCopy
-extern void __thiscall ext_006944D0(void* self, void* src); // Quaternion::fromMatrix
-extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag); // SetVec3ByFlag
-extern void __cdecl ext_007C9B30(int32_t flag, void* dst); // setVec4At1A4
-extern void __cdecl ext_007C9B60(int32_t flag, float a, float b, float c); // setVec3At1C0
-extern void __cdecl ext_007C9B90(int32_t flag, float a, float b, float c); // setVec3At1CC
 
 static void check_vec_index(const uint8_t* begin, const uint8_t* end, ptrdiff_t idx) {
     if (!begin || (end - begin) / 24 <= idx) {
@@ -204,8 +185,8 @@ void __fastcall fn_00659890(void* self, void* /*edx*/) {
     if (lift_field<uint8_t>(self, lifted_layout::RelationshipRPROJoint_Fields::kOffset_flag) != 0) {
         uint8_t buf94[64];
         ext_0065C320(static_cast<uint8_t*>(self) + 0x68, buf94);
-        ext_0067E820(static_cast<uint8_t*>(self) + 0x98, lift_field<uint32_t>(self, 0x68));
-        ext_0067E990(mat, buf94);
+        ext_0067E820(reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x98), reinterpret_cast<const float*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x68))));
+        ext_0067E990(mat, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf94)));
     }
 
     float v[3] = {s58, s5c, s60};

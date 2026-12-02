@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/OptimizedMatrixStackManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "OptimizedMatrixStackManager.h"
 
 // [0x0054E9D0] OptimizedMatrixStackManager::vfunc_7 (30 bytes)
@@ -125,9 +126,7 @@ intptr_t fn_0054E990(void* self) {
 // [0x0054EFC0] OptimizedMatrixStackManager::vfunc_0 (46 bytes)
 namespace lift_0054EFC0 {
 // Constructs/resets the embedded sub-object at this+0x0C.
-extern void ext_0054ECB0(void* subobject); // releaseAndReset
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name OptimizedMatrixStackManager::vfunc_0
 // @class OptimizedMatrixStackManager

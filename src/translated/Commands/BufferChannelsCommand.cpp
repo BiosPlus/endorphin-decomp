@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/BufferChannelsCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -12,7 +13,6 @@ namespace lift_0048F4F0 {
 // @field FolderDialog +0x68 uint8_t field_0x68
 
 
-extern uint32_t ext_0048F1F0(uintptr_t arg0); // syncTreeMapAndDispatch
 
 uint32_t __thiscall fn_0048F4F0(uintptr_t self) {
     return ext_0048F1F0(self + 0x20);
@@ -28,7 +28,6 @@ namespace lift_0048F500 {
 // @field FolderDialog +0x68 uint8_t field_0x68
 
 
-extern uint32_t ext_0048F1F0(uintptr_t arg0); // syncTreeMapAndDispatch
 
 uint32_t __thiscall fn_0048F500(uintptr_t self) {
     return ext_0048F1F0(self + 0x14);

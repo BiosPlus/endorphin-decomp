@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ReshapeTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ReshapeTool.h"
 #include <cstdint>
 
@@ -66,7 +67,6 @@ uint32_t ReshapeTool_vfunc_17(void* self) {
 // [0x00544AE0] ReshapeTool::vfunc_32 (29 bytes)
 namespace lift_00544AE0 {
 // Known callee 0x00543470: CameraTool::vfunc_32 (Fetches a 64-byte block via two virtual calls, copies it into this+0x04, then duplicates it into this+0x44.)
-extern void ext_00543470(void* self); // CameraTool::vfunc_32
 
 // @name ReshapeTool::vfunc_32
 // @class ReshapeTool

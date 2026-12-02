@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/templates/SequenceType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004C2160] Properties::SequenceType<std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>, Properties::GetConstStringProxy, DeRefValue>::vfunc_3 (61 bytes)
 namespace lift_004C2160 {
@@ -31,8 +32,6 @@ void fn_004C2160(void* self) {
 // [0x00505B30]
 namespace lift_00505B30 {
 extern uint32_t mem_00925134; // "P{b"
-extern uint32_t __thiscall ext_00494FF0(void* self, void* arg1, uint32_t arg2); // initWithOneAndArg
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 // @name SequenceType_VectorChromosome_vfunc_3
 // @class Properties::SequenceType<std::vector<Chromosome, std::allocator<Chromosome>>, Properties::GetPropertySource, DeRefValue>
@@ -60,7 +59,7 @@ void __stdcall sub_00505B30(uint32_t* vec_ptr, void* visitor) {
         }
 
         uint8_t tmp[16]{};
-        uint32_t* pair = reinterpret_cast<uint32_t*>(ext_00494FF0(tmp, tmp + 4, cur));
+        uint32_t* pair = reinterpret_cast<uint32_t*>((static_cast<void>(cur), ext_00494FF0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp + 4)))));
         void** vtable = *reinterpret_cast<void***>(visitor);
         auto visit_fn = reinterpret_cast<uint8_t(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0]);
         uint8_t keep_going = visit_fn(visitor, pair[0], pair[1]);
@@ -80,8 +79,6 @@ void __stdcall sub_00505B30(uint32_t* vec_ptr, void* visitor) {
 // [0x0050AD30] Properties::SequenceType<std::vector<NMData::TaskParam, std::allocator<NMData::TaskParam>>, Properties::GetPropertySource, DeRefValue>::vfunc_3 (206 bytes)
 namespace lift_0050AD30 {
 extern void (*mem_00925134)(void);  // import slot: _invalid_parameter_noinfo (MSVCR80)
-extern void* __stdcall ext_00494FF0(void* out, uint32_t arg2);  // initWithOneAndArg: returns arg1
-extern void __thiscall ext_00493D90(void* self);                // AddCharacterDialog::vfunc_3 (1 byte, ret only)
 
 // @name Properties::SequenceType::vfunc_3
 // @class Properties::SequenceType<std::vector<NMData::TaskParam, std::allocator<NMData::TaskParam>>, Properties::GetPropertySource, DeRefValue>
@@ -113,7 +110,7 @@ void __stdcall fn_0050AD30(void* holder, void* visitor) {
 
         // Scratch object: obj+0 is the callee's `this` slot, obj+4 receives the pair.
         uint8_t obj[16]{};
-        uint32_t* pair = reinterpret_cast<uint32_t*>(ext_00494FF0(&obj[4], cur));
+        uint32_t* pair = reinterpret_cast<uint32_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00494FF0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&obj[4])), cur))));
 
         // Visitor vfunc_0(pair[0], pair[1]) with this = visitor.
         void** vtable = *reinterpret_cast<void***>(visitor);
@@ -136,9 +133,7 @@ void __stdcall fn_0050AD30(void* holder, void* visitor) {
 // [0x00514820] Properties::SequenceType<DoubleArray, Properties::GetTerminalParent, DeRefValue>::vfunc_3 (206 bytes)
 namespace lift_00514820 {
 // Known callee 0x005142F0: WrapPairInit_005142F0 (Forwards (self, pair) to ext_005136C0 with a zero DWORD and returns self.)
-extern void* __thiscall ext_005142F0(void* self, void* pair_out, uint32_t value); // WrapPairInit_005142F0
 // Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (1B), invoked on a temporary as its destructor-like cleanup.
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 // Import slot: _invalid_parameter_noinfo (MSVCR80)
 extern void (*mem_00925134)(void); // "P{b"
 
@@ -172,7 +167,7 @@ void __stdcall fn_00514820(void* self, void* visitor) {
         // Temporary frame: byte 3 is the `this` for ext_005142F0, bytes 4..11 the out pair.
         uint8_t frame[16]{};
         uint32_t* pair = reinterpret_cast<uint32_t*>(
-            ext_005142F0(frame + 3, frame + 4, cur));
+            (static_cast<void>(cur), ext_005142F0(frame + 3, frame + 4)));
 
         void** vtable = *reinterpret_cast<void***>(visitor);
         auto visit_fn = reinterpret_cast<uint8_t(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0]);
@@ -193,9 +188,7 @@ void __stdcall fn_00514820(void* self, void* visitor) {
 // [0x00522F00] Properties::SequenceType<std::vector<NMData::VariableValue, std::allocator<NMData::VariableValue>>, Properties::GetPropertySource, DeRefValue>::vfunc_3 (206 bytes)
 namespace lift_00522F00 {
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2); returns arg1).
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, no-op stub; invoked with ecx = frame temp).
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 // MSVCR80!_invalid_parameter_noinfo IAT slot (address held in the slot).
 extern int mem_00925134; // "P{b"
 
@@ -275,9 +268,7 @@ void fn_00522F00(void* a1, void* a2) {
 // [0x00495910] Properties::SequenceType<UnsortedSet<NMData::SourceRigNode *>, Properties::GetPropertySource, DeRefPointer>::vfunc_3 (208 bytes)
 namespace lift_00495910 {
 // Known callee 0x00494FF0: initWithOneAndArg (Calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern void* __stdcall ext_00494FF0(void* arg1, uint32_t arg2); // initWithOneAndArg
 // Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte, invoked on a temporary at esp+0x18)
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 extern uint32_t mem_00925134;  // import slot: _invalid_parameter_noinfo (MSVCR80)
 
 // @name Properties::SequenceType::vfunc_3
@@ -312,7 +303,7 @@ void __stdcall fn_00495910(void* self, void* visitor) {
         }
 
         uint32_t elem = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(cur));
-        uint8_t* pair = reinterpret_cast<uint8_t*>(ext_00494FF0(pair_buf, elem));
+        uint8_t* pair = reinterpret_cast<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00494FF0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair_buf)), elem))));
         uint32_t first = lift_field<uint32_t>(pair, 0x00);
         uint32_t second = lift_field<uint32_t>(pair, 0x04);
 

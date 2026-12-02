@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Random.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // Helper calls made by the original code.
-extern "C" void* __thiscall ext_006955D0(void* self); // getStaticInstance00B5BDB8
-extern "C" int32_t __thiscall ext_00508680(void* self, double x); // mersenneNextUInt32
 // Double constants read from .rdata. Only the low dwords appear in the listing
 // (0x00000000 and 0x00100000); the high dwords are not captured here.
 // mem_0093BD38 is used as the 2^32 correction for unsigned conversion.
@@ -40,7 +39,7 @@ float __thiscall fn_006A1730(void* self, void* lhs, void* rhs) {
     const float diff = std::fabs(b - a);
 
     // r = signed 32-bit result of the helper, treated as unsigned.
-    const int32_t r = ext_00508680(rangeObj, static_cast<double>(diff));
+    const int32_t r = static_cast<int32_t>((static_cast<void>(static_cast<double>(diff)), ext_00508680(rangeObj)));
     double scaled = static_cast<double>(r);
     if (r < 0) {
         scaled += mem_0093BD38;  // unsigned fixup (2^32)

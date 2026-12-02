@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_6F0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <string>
 
 // [0x006F0460] sub_006F0460 (34 bytes)
@@ -7,7 +8,6 @@ namespace lift_006F0460 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -26,7 +26,6 @@ namespace lift_006F04A0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -45,7 +44,6 @@ namespace lift_006F05A0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -64,7 +62,6 @@ namespace lift_006F05E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -83,7 +80,6 @@ namespace lift_006F0620 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -102,7 +98,6 @@ namespace lift_006F0660 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -121,7 +116,6 @@ namespace lift_006F06A0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -140,7 +134,6 @@ namespace lift_006F06E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -159,7 +152,6 @@ namespace lift_006F0720 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -178,7 +170,6 @@ namespace lift_006F0760 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -197,7 +188,6 @@ namespace lift_006F07A0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -216,7 +206,6 @@ namespace lift_006F07E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -235,7 +224,6 @@ namespace lift_006F0820 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -254,7 +242,6 @@ namespace lift_006F0860 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -273,7 +260,6 @@ namespace lift_006F0920 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -292,7 +278,6 @@ namespace lift_006F0960 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -311,7 +296,6 @@ namespace lift_006F09A0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -330,7 +314,6 @@ namespace lift_006F09E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -349,7 +332,6 @@ namespace lift_006F0A20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -368,7 +350,6 @@ namespace lift_006F0A60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -387,7 +368,6 @@ namespace lift_006F0AA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -406,7 +386,6 @@ namespace lift_006F0AE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -425,7 +404,6 @@ namespace lift_006F0B20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -444,7 +422,6 @@ namespace lift_006F0B60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -463,7 +440,6 @@ namespace lift_006F0BA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -482,7 +458,6 @@ namespace lift_006F0BE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -501,7 +476,6 @@ namespace lift_006F0C20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -520,7 +494,6 @@ namespace lift_006F0C60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -539,7 +512,6 @@ namespace lift_006F0CA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -558,7 +530,6 @@ namespace lift_006F0CE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -577,7 +548,6 @@ namespace lift_006F0D20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -596,7 +566,6 @@ namespace lift_006F0D60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -615,7 +584,6 @@ namespace lift_006F0DA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -634,7 +602,6 @@ namespace lift_006F0DE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -653,7 +620,6 @@ namespace lift_006F0E20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -672,7 +638,6 @@ namespace lift_006F0E60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -691,7 +656,6 @@ namespace lift_006F0EA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -710,7 +674,6 @@ namespace lift_006F0EE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -729,7 +692,6 @@ namespace lift_006F0F20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -748,7 +710,6 @@ namespace lift_006F1860 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -767,7 +728,6 @@ namespace lift_006F18E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -786,7 +746,6 @@ namespace lift_006F1920 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -805,7 +764,6 @@ namespace lift_006F1960 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -824,7 +782,6 @@ namespace lift_006F19A0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -843,7 +800,6 @@ namespace lift_006F19E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -862,7 +818,6 @@ namespace lift_006F1A20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -881,7 +836,6 @@ namespace lift_006F1A60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -900,7 +854,6 @@ namespace lift_006F1B00 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -919,7 +872,6 @@ namespace lift_006F1B40 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -938,7 +890,6 @@ namespace lift_006F1BA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -957,7 +908,6 @@ namespace lift_006F1BE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -976,7 +926,6 @@ namespace lift_006F1C40 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -995,7 +944,6 @@ namespace lift_006F1C80 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1014,7 +962,6 @@ namespace lift_006F1CE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1033,7 +980,6 @@ namespace lift_006F1D20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1052,7 +998,6 @@ namespace lift_006F1D80 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1071,7 +1016,6 @@ namespace lift_006F1DC0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1090,7 +1034,6 @@ namespace lift_006F1E20 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1109,7 +1052,6 @@ namespace lift_006F1E60 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1128,7 +1070,6 @@ namespace lift_006F1F00 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1147,7 +1088,6 @@ namespace lift_006F1F40 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1166,7 +1106,6 @@ namespace lift_006F1FA0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1185,7 +1124,6 @@ namespace lift_006F1FE0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1204,7 +1142,6 @@ namespace lift_006F2040 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1223,7 +1160,6 @@ namespace lift_006F2080 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1242,7 +1178,6 @@ namespace lift_006F20E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1261,7 +1196,6 @@ namespace lift_006F2120 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1280,7 +1214,6 @@ namespace lift_006F2180 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1299,7 +1232,6 @@ namespace lift_006F21C0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1318,7 +1250,6 @@ namespace lift_006F2220 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1337,7 +1268,6 @@ namespace lift_006F2290 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1356,7 +1286,6 @@ namespace lift_006F2300 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1375,7 +1304,6 @@ namespace lift_006F2370 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1394,7 +1322,6 @@ namespace lift_006F23E0 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F00E0 (Unknown::forwardToSubobject2200).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -1416,8 +1343,6 @@ namespace lift_006F11E0 {
 // @field Unknown +0x4620 uint8_t[] field_0x4620
 
 
-extern void __thiscall ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
-extern void __thiscall ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 void __thiscall sub_006F11E0(void* self, uint32_t arg1, void* arg2) {
     void* child = static_cast<uint8_t*>(self) + 0x4620;
@@ -1431,9 +1356,7 @@ namespace lift_006F1260 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1450,9 +1373,7 @@ namespace lift_006F12A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1469,9 +1390,7 @@ namespace lift_006F12E0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1488,9 +1407,7 @@ namespace lift_006F1320 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1507,9 +1424,7 @@ namespace lift_006F1360 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1526,9 +1441,7 @@ namespace lift_006F13A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1545,9 +1458,7 @@ namespace lift_006F13E0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1564,9 +1475,7 @@ namespace lift_006F1420 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1583,9 +1492,7 @@ namespace lift_006F1460 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1602,9 +1509,7 @@ namespace lift_006F14A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1621,9 +1526,7 @@ namespace lift_006F14E0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1640,9 +1543,7 @@ namespace lift_006F1520 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1659,9 +1560,7 @@ namespace lift_006F1560 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1678,9 +1577,7 @@ namespace lift_006F15A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1697,9 +1594,7 @@ namespace lift_006F15E0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1716,9 +1611,7 @@ namespace lift_006F1620 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1735,9 +1628,7 @@ namespace lift_006F1660 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1754,9 +1645,7 @@ namespace lift_006F16A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1773,9 +1662,7 @@ namespace lift_006F16E0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1792,9 +1679,7 @@ namespace lift_006F1720 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1811,9 +1696,7 @@ namespace lift_006F1760 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1830,9 +1713,7 @@ namespace lift_006F17A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1849,9 +1730,7 @@ namespace lift_006F17E0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1868,9 +1747,7 @@ namespace lift_006F1820 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1887,9 +1764,7 @@ namespace lift_006F18A0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1906,9 +1781,7 @@ namespace lift_006F1AA0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -1925,9 +1798,7 @@ namespace lift_006F1EA0 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F1020 (Unknown::forwardArgsToSubobjectAt4268).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -2021,9 +1892,7 @@ namespace lift_006F1220 {
 // @name FbxImporter::forwardArgsToSubobjectAt4268
 // @summary Auto-lifted identical-shape clone of 0x006F14E0 (sub_006F14E0).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 // Callee 0x00711A70 (15 bytes, unrecovered signature): called thiscall with one stack argument (1).
-extern void ext_00711A70(void* self, uint32_t arg1); // call_SetOrClearFlags78
 
 // @class FbxImporter
 // @field Unknown +0x4268 void* field_0x4268 (subobject, passed as this to callees)
@@ -2040,7 +1909,6 @@ namespace lift_006F2450 {
 // @name FbxImporter::forwardToSubobject2200
 // @summary Auto-lifted identical-shape clone of 0x006F1D20 (sub_006F1D20).
 // Known callee 0x00711D40: Unknown::storeArgsAndNotifyChild (Gets the subobject at self+0x40, calls vtable[0x50] on arg2 passing self, then stores arg1, arg3 and arg4 into the subobject at +0x04, +0x10 and +0x14.)
-extern void ext_00711D40(void* self, uint32_t arg1, void* arg2, uint32_t arg3, uint32_t arg4); // storeArgsAndNotifyChild
 
 // @class FbxImporter
 // @field Unknown +0x2200 uint8_t field_0x2200
@@ -2056,11 +1924,10 @@ void fn_006F2450(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x006FA520] sub_006FA520 (8 bytes)
 namespace lift_006FA520 {
-extern void ext_006FA530(uint32_t arg); // allocConstructAndDispose_006FA530
 
 // @name vfunc_5
 // @summary Auto-lifted identical-shape clone of 0x00551A10 (NMCamera::Orthogonal::vfunc_5).
 void fn_006FA520(uint32_t arg) {
-    ext_006FA530(arg);
+    (static_cast<void>(arg), ext_006FA530());
 }
 } // namespace lift_006FA520

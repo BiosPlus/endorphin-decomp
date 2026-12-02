@@ -1,13 +1,8 @@
 // Translated C++20 unit: src/translated/leaf/tiny_770000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_00771C10(void* self); // Export3DS::~Unknown_00771C10
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void ext_006B9D70(void); // FbxImporter::thunk_detachAndRelease
-extern "C" void __fastcall ext_007720F0(void* self); // resetAndDestroy_007720F0
-extern "C" void __fastcall ext_00774B30(void* self); // FbxExporter::~FbxExporter
-extern "C" void __fastcall ext_0077FA20(void* self); // storeGlobalPtr_0x0
 extern "C" int mem_00996D48;
 
 // [0x00771BF0] sub_00771BF0 (30 bytes)
@@ -28,7 +23,7 @@ extern "C" void* __fastcall fn_00771BF0(void* self, int edx_unused, unsigned int
 // @class FbxImporter
 // @summary Pure jump thunk forwarding to sub_006B9D70.
 extern "C" void fn_00772040(void) {
-    ext_006B9D70();
+    ext_006B9D70(static_cast<void*>(nullptr));
 }
 
 // [0x007720D0] sub_007720D0 (30 bytes)

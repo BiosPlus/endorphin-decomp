@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCDateTimePropertyValue.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B3D40] GWCDateTimePropertyValue::vfunc_1 (123 bytes)
 namespace lift_006B3D40 {
@@ -68,7 +69,6 @@ namespace lift_006B4140 {
 // @field GWCDateTimePropertyValue +0x40 void* field_0x40
 
 
-int32_t ext_006B4090(void* self);
 extern uint32_t mem_009253BC;
 extern uint32_t mem_00924160;
 extern uint32_t mem_0092415C;
@@ -164,11 +164,8 @@ uint8_t* fn_006B41F0(void* self, uint8_t* sret, void* obj, uint32_t arg3, const 
 // [0x006B4310] GWCDateTimePropertyValue::vfunc_5 (210 bytes)
 namespace lift_006B4310 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocator, returns pointer or 0.)
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x006B42B0: convertTime64ThenDecimalRoundTrip (thiscall; fills the 8-byte double at this, sets this+0x08 status, returns this.)
-extern void* ext_006B42B0(void* self, const void* time64); // convertTime64ThenDecimalRoundTrip
 // MSVCR80!_time64 import slot (call dword ptr [0x925310]).
 extern char mem_00925310[];
 
@@ -237,13 +234,6 @@ namespace lift_006AE700 {
 // @field GWCDateTimePropertyValue +0x0c uint8_t field_0x0c
 
 
-    int32_t __thiscall ext_0049AA40(void* self);
-    void* __thiscall ext_006ADE30(void* self, int32_t index);
-    uint32_t __thiscall ext_006AD940(void* self);
-    int __cdecl ext_00412CA0(void* a1, void* a2);
-    void* __thiscall ext_005A07A0(void* self, void* out_iter, const void* key);
-    uint8_t __thiscall ext_0049AD40(void* self, const void* other);
-    void* __thiscall ext_00673DD0(void* self);
 
     extern uint32_t mem_009244D4;
     extern uint32_t mem_00924558;
@@ -290,9 +280,9 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
             break;
         }
         case 3: {
-            int32_t count = ext_0049AA40(self);
+            int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(self)));
             for (int32_t i = 0; i < count; ++i) {
-                void* entry = ext_006ADE30(self, i);
+                void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, i)));
                 auto vfunc2 = reinterpret_cast<entry_vfunc2_t>((*reinterpret_cast<void***>(entry))[2]);
                 uint32_t tmp_cstr = 0;
                 void* res = vfunc2(entry, &tmp_cstr);
@@ -300,8 +290,8 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
                 bool eq = (mfc_cstr_cmp(res, s) == 0);
                 mfc_cstr_dtor(&tmp_cstr);
                 if (eq) {
-                    void* matched = ext_006ADE30(self, i);
-                    uint32_t val = ext_006AD940(matched);
+                    void* matched = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, i)));
+                    uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(matched)));
                     *reinterpret_cast<uint8_t*>(target) = (val == 1) ? 1 : 0;
                     break;
                 }
@@ -310,7 +300,7 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
         }
         case 4:
         case 5: {
-            int32_t count = ext_0049AA40(self);
+            int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(self)));
             if (count == 0) {
                 if (mfc_cstr_cmp(arg_cstr, reinterpret_cast<const char*>(0x928b5d)) == 0) {
                     *reinterpret_cast<uint32_t*>(target) = 0;
@@ -320,7 +310,7 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
                 }
             } else if (count > 0) {
                 for (int32_t i = 0; i < count; ++i) {
-                    void* entry = ext_006ADE30(self, i);
+                    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, i)));
                     auto vfunc2 = reinterpret_cast<entry_vfunc2_t>((*reinterpret_cast<void***>(entry))[2]);
                     uint32_t tmp_cstr = 0;
                     void* res = vfunc2(entry, &tmp_cstr);
@@ -328,8 +318,8 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
                     bool eq = (mfc_cstr_cmp(res, s) == 0);
                     mfc_cstr_dtor(&tmp_cstr);
                     if (eq) {
-                        void* matched = ext_006ADE30(self, i);
-                        *reinterpret_cast<uint32_t*>(target) = ext_006AD940(matched);
+                        void* matched = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, i)));
+                        *reinterpret_cast<uint32_t*>(target) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(matched)));
                         break;
                     }
                 }
@@ -377,17 +367,17 @@ void __thiscall fn_006AE700(void* self, void* arg1) {
             break;
         }
         case 11: {
-            int32_t count = ext_0049AA40(self);
+            int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(self)));
             for (int32_t i = 0; i < count; ++i) {
-                void* entry = ext_006ADE30(self, i);
+                void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, i)));
                 auto vfunc2 = reinterpret_cast<entry_vfunc2_t>((*reinterpret_cast<void***>(entry))[2]);
                 uint32_t tmp_cstr = 0;
                 void* res = vfunc2(entry, &tmp_cstr);
                 int match = ext_00412CA0(res, arg_cstr);
                 mfc_cstr_dtor(&tmp_cstr);
                 if (static_cast<uint8_t>(match) != 0) {
-                    void* matched = ext_006ADE30(self, i);
-                    *reinterpret_cast<uint32_t*>(target) = ext_006AD940(matched);
+                    void* matched = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006ADE30(self, i)));
+                    *reinterpret_cast<uint32_t*>(target) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(matched)));
                     break;
                 }
             }

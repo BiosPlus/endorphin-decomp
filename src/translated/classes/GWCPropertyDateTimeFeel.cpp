@@ -1,18 +1,9 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyDateTimeFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B1EB0] GWCPropertyDateTimeFeel::vfunc_5 (485 bytes)
 namespace lift_006B1EB0 {
-extern void* ext_006B4440(DWORD arg); // getIntField44
-extern int32_t ext_006B4090(void* self); // RotateTool::vfunc_7
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_006B4E30(void* self); // GWCPropertyDateTimeFeel::call_thunk_MFC80_ord_572
-extern DWORD ext_006B4430(void* self); // getIntField40
-extern void ext_008727B4(void* self, DWORD arg); // thunk_MFC80_ord_6040
-extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
-extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
-extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint); // thunk_MFC80_ord_4125
-extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 extern DWORD mem_00B5D20C;
 extern void* mem_00925694; // USER32!SendMessageA
@@ -45,7 +36,7 @@ using GetTextExtentFn = BOOL (*)(HDC, const char*, int, SIZE*);
 void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     using namespace lift_006B1EB0;
 
-    void* helper = ext_006B4440(a5);
+    void* helper = ext_006B4440(reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
     int32_t flag = ext_006B4090(helper);
 
     void* existing = lift_field<void*>(self, 0x04);
@@ -54,7 +45,7 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
         reinterpret_cast<VDestructorFn>(vtbl[1])(existing, 1);
     }
 
-    void* ctrl = ext_006A5C62(0x58);
+    void* ctrl = ext_006A5C62(static_cast<uint32_t>(0x58));
     if (ctrl != nullptr) {
         ctrl = ext_006B4E30(ctrl);
     }
@@ -72,8 +63,8 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     reinterpret_cast<SendMessageAFn>(mem_00925694)(
         parent_hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(ctrl), 0);
 
-    void* helper2 = ext_006B4440(a5);
-    DWORD val = ext_006B4430(helper2);
+    void* helper2 = ext_006B4440(reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
+    DWORD val = static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_006B4430(helper2)));
     ext_008727B4(ctrl, val);
 
     DWORD adj_a4 = a4 - 1;
@@ -102,6 +93,6 @@ void fn_006B1EB0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     ext_006A5E5A(ctrl, static_cast<int32_t>(a1), y, w, h, 1);
 
     lift_field<DWORD>(ctrl, 0x54) = a5;
-    ext_006B0C10(self, a1, a2, a3, adj_a4, a5);
+    (static_cast<void>(a1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(adj_a4), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_006B1EB0

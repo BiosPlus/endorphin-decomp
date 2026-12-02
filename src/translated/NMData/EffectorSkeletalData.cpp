@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/EffectorSkeletalData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -24,8 +25,6 @@ std::string* fn_00626820(void* self, std::string* ret) {
 // [0x00626D00]
 namespace lift_00626D00 {
 // External callees (original asm: ext_0060BB50, ext_0063D8F0).
-void ext_0060BB50(void* self);
-void ext_0063D8F0(void* self);
 
 // @name NMData::EffectorSkeletalData::vfunc_19
 // @class NMData::EffectorSkeletalData
@@ -70,9 +69,7 @@ std::string* fn_00626850(void* self, std::string* ret, void* unused) {
 // [0x00626900] NMData::EffectorSkeletalData::vfunc_17 (253 bytes)
 namespace lift_00626900 {
 // Known callee 0x00622290: sub_00622290 (constructor-like init; returns self)
-extern void* ext_00622290(void* self); // NMData::SkeletalCalibrationVariables::initVtable
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762, operator new-style allocator)
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 extern float mem_0093E990; // .rdata float 1000.0f
 extern float mem_009777B8; // .rdata float 10000.0f
 
@@ -119,9 +116,7 @@ namespace lift_00626A00 {
 // @class NMData::EffectorSkeletalData
 // @summary Auto-lifted identical-shape clone of 0x00626900 (NMData::EffectorSkeletalData::vfunc_17).
 // Known callee 0x00622290: sub_00622290 (constructor-like init; returns self)
-extern void* ext_00622290(void* self); // NMData::SkeletalCalibrationVariables::initVtable
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762, operator new-style allocator)
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 extern float mem_009518E0; // .rdata float 1000.0f
 extern float mem_009518E0; // .rdata float 10000.0f
 
@@ -192,8 +187,6 @@ namespace lift_00626D20 {
 // @field NMData::EffectorSkeletalData +0xa0 float field_0xa0
 
 
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* ext_006267B0(void* self); // ctorFloatFields_006267B0
 extern uintptr_t mem_00924FDC;
 
 void* fn_00626D20(void* self) {
@@ -224,11 +217,8 @@ void* fn_00626D20(void* self) {
 // [0x00627110] NMData::EffectorSkeletalData::vfunc_15 (140 bytes)
 namespace lift_00627110 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762; cdecl, one size arg, returns allocation or 0).
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x006301E0: sub_006301E0 (386B); thiscall on the freshly allocated block, returns the object pointer.
-extern void* __thiscall ext_006301E0(void* self); // NMData::EffectorSkeletalData::EffectorSkeletalData
 // Known callee 0x005A0FF0: sub_005A0FF0 (118B); thiscall (this = a1) with one stack arg, callee-pops, returns pointer.
-extern void* __thiscall ext_005A0FF0(void* self, void* p); // lookupOrResolveMapEntry
 
 // @name NMData::EffectorSkeletalData::vfunc_15
 // @class NMData::EffectorSkeletalData
@@ -264,21 +254,13 @@ extern void* __thiscall fn_00627110(void* self, void* a1, uint32_t a2, uint32_t 
 // [0x00626EB0] NMData::EffectorSkeletalData::vfunc_13 (597 bytes)
 namespace lift_00626EB0 {
 // Known callee 0x0060BA80: NMData::EffectorBaseData::vfunc_13 (Initializes m_name and m_jointName from the provided attribute source after calling vfunc_19.)
-extern void __thiscall ext_0060BA80(uint8_t* self, uint8_t* arg1); // NMData::EffectorBaseData::vfunc_13
 // Known callee 0x0063D8F0: initFields (Initializes float, integer, and flag fields on the object to default values.)
-extern void __thiscall ext_0063D8F0(uint8_t* self); // initFields
 // Known callee 0x0063F530: sub_0063F530 (197B) - thiscall(arg1, a, b, c), returns a sentinel/index in eax.
-extern uint32_t __thiscall ext_0063F530(uint8_t* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x0067EE80: sub_0067EE80 (222B) - cdecl(a, b, c), returns float in st0.
-extern float __cdecl ext_0067EE80(uint32_t a, uint32_t b, uint32_t c); // lookupFloatByName_0067EE80
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00626770: findStringIndex (Searches a 9-element string table at 0x00A97F70 for a match, returning its index or 0 if not found.)
-extern uint32_t __cdecl ext_00626770(void* s); // findStringIndex
 // Known callee 0x00427640: checkStringEqualsConst (Gets a std::string via ext_004275C0, compares it with mem_0092F10C, and stores the boolean result in *out.)
-extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out); // checkStringEqualsConst
 
 extern int mem_00A9ED74;
 extern int mem_00A9F780;
@@ -354,16 +336,16 @@ void __thiscall fn_00626EB0(uint8_t* self, uint8_t* arg1) {
     const uint32_t edi = isSentinel(r) ? kSentinelB : r;
 
     if (!isSentinel(edi)) {
-        lift_field<float>(self, 0x80) = ext_0067EE80(edi, memU32(mem_00A9F4AC), memU32(mem_00A9F780));
-        lift_field<float>(self, 0x84) = ext_0067EE80(edi, memU32(mem_00A9F4A4), memU32(mem_00A9F770));
-        lift_field<float>(self, 0x88) = ext_0067EE80(edi, memU32(mem_00A9F504), memU32(mem_00A9F9FC));
-        lift_field<float>(self, 0x8c) = ext_0067EE80(edi, memU32(mem_00A9F520), memU32(mem_00A9FA5C));
-        lift_field<float>(self, 0x90) = ext_0067EE80(edi, memU32(mem_00A9F4F8), memU32(mem_00A9F9EC));
-        lift_field<float>(self, 0x94) = ext_0067EE80(edi, memU32(mem_00A9F510), memU32(mem_00A9FA44));
-        lift_field<float>(self, 0xa0) = ext_0067EE80(edi, memU32(mem_00A9F4A8), memU32(mem_00A9F77C));
-        lift_field<float>(self, 0x98) = ext_0067EE80(edi, memU32(mem_00A9F4FC), memU32(mem_00A9F9F4));
-        lift_field<float>(self, 0x9c) = ext_0067EE80(edi, memU32(mem_00A9F514), memU32(mem_00A9FA4C));
-        lift_field<float>(self, 0xa4) = ext_0067EE80(edi, 0x0097705Cu, 0x00977068u);
+        lift_field<float>(self, 0x80) = (static_cast<void>(memU32(mem_00A9F780)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4AC)))));
+        lift_field<float>(self, 0x84) = (static_cast<void>(memU32(mem_00A9F770)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4A4)))));
+        lift_field<float>(self, 0x88) = (static_cast<void>(memU32(mem_00A9F9FC)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F504)))));
+        lift_field<float>(self, 0x8c) = (static_cast<void>(memU32(mem_00A9FA5C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F520)))));
+        lift_field<float>(self, 0x90) = (static_cast<void>(memU32(mem_00A9F9EC)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4F8)))));
+        lift_field<float>(self, 0x94) = (static_cast<void>(memU32(mem_00A9FA44)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F510)))));
+        lift_field<float>(self, 0xa0) = (static_cast<void>(memU32(mem_00A9F77C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4A8)))));
+        lift_field<float>(self, 0x98) = (static_cast<void>(memU32(mem_00A9F9F4)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F4FC)))));
+        lift_field<float>(self, 0x9c) = (static_cast<void>(memU32(mem_00A9FA4C)), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(memU32(mem_00A9F514)))));
+        lift_field<float>(self, 0xa4) = (static_cast<void>(0x00977068u), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(edi)), reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0097705Cu))));
     }
 
     // MSVC std::string temporary (28 bytes on MSVC 2005; over-allocated).
@@ -396,13 +378,7 @@ void __thiscall fn_00626EB0(uint8_t* self, uint8_t* arg1) {
 // [0x00626B00] NMData::EffectorSkeletalData::vfunc_14 (501 bytes)
 namespace lift_00626B00 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void __thiscall ext_0060BAD0(void* self, void* node); // NMData::EffectorBaseData::vfunc_14
-extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
-extern void* __thiscall ext_006404E0(void* self, uint32_t key); // createChild_006404E0
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
-extern void __cdecl ext_00640A80(void* node, uint8_t flag); // ResetChildNameFromBool
-extern void __cdecl ext_0067EF60(void* obj, float value, uint32_t a, uint32_t b); // setNamedFloatChildren_0067EF60
 
 extern uint32_t mem_00A9EE64;
 extern uint32_t mem_00A9FA6C;
@@ -442,22 +418,22 @@ extern const char* mem_00A97F70[];
 // @field NMData::EffectorSkeletalData +0xA0 float field_0xa0
 void* __thiscall fn_00626B00(void* self, void* arg1) {
 
-    void* node = ext_006404E0(arg1, mem_00A9EE64);
+    void* node = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE64)));
     ext_0060BAD0(self, node);
 
-    void* child = ext_00640110(node, mem_00A9FA6C);
+    void* child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
     ext_00427550(&child, "Skeletal");
 
-    void* bool_child = ext_00640110(node, mem_00A9F43C);
-    ext_00640A80(bool_child, lift_field<uint8_t>(self, 0x7C));
+    void* bool_child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x7C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(bool_child))));
 
-    child = ext_00640110(node, mem_00A9F774);
+    child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F774)));
     ext_00427550(&child, mem_00A97F70[lift_field<uint32_t>(self, 0x74)]);
 
-    child = ext_00640110(node, mem_00A9F458);
+    child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F458)));
     ext_00427550(&child, mem_00A97F70[lift_field<uint32_t>(self, 0x78)]);
 
-    void* cal_node = ext_006404E0(node, mem_00A9ED74);
+    void* cal_node = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED74)));
 
     ext_0067EF60(cal_node, lift_field<float>(self, 0x80), mem_00A9F4AC, mem_00A9F780);
     ext_0067EF60(cal_node, lift_field<float>(self, 0x84), 0x00972CD0u, mem_00A9F770);

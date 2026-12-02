@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/MaterialPair.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004BAAF0]
 namespace lift_004BAAF0 {
@@ -11,8 +12,6 @@ namespace lift_004BAAF0 {
 // @field NMData::MaterialPair +0x3C uint32_t field_0x3C
 
 
-extern void* ext_00499130(void* out, uint32_t value); // initStaticPairOnce_00499130
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 extern const uint8_t mem_004BAB84[];
 
 void* __thiscall fn_004BAAF0(void* self, void* out, uint32_t key) {

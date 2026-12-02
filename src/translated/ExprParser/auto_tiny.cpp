@@ -1,13 +1,11 @@
 // Translated C++20 unit: src/translated/ExprParser/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <new>
 #include <string>
 
-extern "C" void __fastcall ext_00420070(void* self); // ExprParser::ExpressionException::call_~DIBException
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name ExprParser::BoolType::vfunc_14
 // @class ExprParser::BoolType
 // @summary Stdcall leaf (ret 4): takes one pointer argument and returns the 32-bit value stored at its first dword.
@@ -15,14 +13,6 @@ extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 extern "C" uint32_t __stdcall fn_0049C000(const uint32_t* self) {
     return *self;
 }
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
-extern "C" void __fastcall ext_0066EDB0(void* self); // ExprParser::ExpressionContainerType::scalarDeletingDestructor
-extern "C" void __fastcall ext_006710E0(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_006737B0(void* self); // ExprParser::DeclarationsParser::~DeclarationsParser (base body)
-extern "C" void __fastcall ext_006991A0(void* self); // UnknownClass_dtor_006991A0
-extern "C" void __fastcall ext_0069AA80(void* self); // ExprParser::ExpressionContainer::vfunc_0
-extern "C" void __fastcall ext_0069A830(void* self); // ReleaseOwnedBuffers
-extern "C" void __fastcall ext_006A2C20(void* self); // ExprParser::ParseException::~ParseException
 
 // @name ExprParser::RealType::vfunc_1
 // @class ExprParser::RealType
@@ -176,7 +166,7 @@ extern "C" void* __fastcall fn_0066CE20(void* self, int edx_unused, int a1) {
 // @class ExprParser::ExpressionContainerType
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_0066EDB0.
 extern "C" void __fastcall fn_0066EDA0(void* self) {
-    ext_0066EDB0(static_cast<char*>(self) - 0x4);
+    ext_0066EDB0(static_cast<char*>(self) - 0x4, static_cast<uint32_t>(0));
 }
 
 // [0x00671030] ExprParser::Vector3Type::vfunc_0_off_4 (8 bytes)
@@ -184,7 +174,7 @@ extern "C" void __fastcall fn_0066EDA0(void* self) {
 // @class ExprParser::Vector3Type
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_006710E0.
 extern "C" void __fastcall fn_00671030(void* self) {
-    ext_006710E0(static_cast<char*>(self) - 0x4);
+    ext_006710E0(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x006738B0] ExprParser::DeclarationsParser::vfunc_0 (30 bytes)
@@ -218,7 +208,7 @@ extern "C" void* __fastcall fn_00699340(void* self, int edx_unused, unsigned int
 // @class ExprParser::ExpressionContainer
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls ExprParser::ExpressionContainer::vfunc_0.
 extern "C" void __fastcall fn_0069A820(void* self) {
-    ext_0069AA80(static_cast<char*>(self) - 0x4);
+    ext_0069AA80(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0069AA80] ExprParser::ExpressionContainer::vfunc_0 (30 bytes)

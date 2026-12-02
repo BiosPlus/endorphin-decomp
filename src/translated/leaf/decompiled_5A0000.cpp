@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_5A0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cmath>
 #include <cstddef>
@@ -140,7 +141,6 @@ namespace lift_005AD180 {
 // @summary Auto-lifted identical-shape clone of 0x0043D780 (AllocAndInitRecord).
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Cdecl allocator: takes one size argument (pushed by caller), returns the block address in eax.
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // @field AllocAndInitRecord +0x00 uint32_t field_0x00
 // @field AllocAndInitRecord +0x04 uint32_t field_0x04
@@ -176,7 +176,6 @@ void* fn_005AD180() {
 // [0x005ACC50] sub_005ACC50 (57 bytes)
 namespace lift_005ACC50 {
 // Known callee 0x006657F0: Unknown::InitVtblAndArg (Stores the vtable pointer (0x00987A04), a stack argument at +0x04, and zeroes +0x08/+0x0C; returns self.)
-extern void* __thiscall ext_006657F0(void* self, uint32_t arg); // Command::InitVtblAndArg
 // Vtable for this object (address of the static vtable in the executable).
 extern int mem_0095F594;
 
@@ -208,7 +207,6 @@ void* __thiscall fn_005ACC50(void* self, uint32_t arg0, uint32_t arg1) {
 // [0x005ACEE0] sub_005ACEE0 (57 bytes)
 namespace lift_005ACEE0 {
 // Known callee 0x006657F0: Unknown::InitVtblAndArg (Stores the vtable pointer (0x00987A04), a stack argument at +0x04, and zeroes +0x08/+0x0C; returns self.)
-extern void* __thiscall ext_006657F0(void* self, uint32_t arg); // Command::InitVtblAndArg
 // Vtable for this object (address of the static vtable in the executable).
 extern int mem_0095F5C4;
 
@@ -247,7 +245,6 @@ namespace lift_005AE480 {
 // @field ChainNode +0x0c std::string name
 // @field ChainNode +0x2d u8 done
 
-extern void ext_006A5C5C(void* node);   // IAT thunk -> MFC80!ord_764
 extern uint32_t mem_00924FF4;           // .rdata slot holding basic_string dtor pointer
 
 using StringDtorFn = void(__thiscall*)(void* self);
@@ -284,8 +281,6 @@ namespace lift_005A2BD0 {
 // @field Unknown +0x39 uint8_t flag
 
 extern int mem_00924FF4;
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-void __thiscall ext_005A2BD0(void* self, void* node);
 
 void __thiscall ext_005A2BD0(void* self, void* node) {
     uint8_t* cur = static_cast<uint8_t*>(node);
@@ -335,8 +330,6 @@ namespace lift_005AAD10 {
 // @class ObjectWithChild
 // @summary Looks up a key in a 7-entry string table and stores the resulting index on the object via setValueAndNotifyChild.
 
-extern int __stdcall ext_005AAA00(const void* key); // FindStringInTable
-extern void ext_005AA830(uint8_t* self, int32_t value); // ObjectWithChild::setValueAndNotifyChild
 
 void fn_005AAD10(uint8_t* self, const void* key) {
     int32_t index = ext_005AAA00(key);
@@ -347,7 +340,6 @@ void fn_005AAD10(uint8_t* self, const void* key) {
 // [0x005ABBE0]
 namespace lift_005ABBE0 {
 // Known callee 0x005AAD10: ObjectWithChild::SetValueFromStringKey
-extern void ext_005AAD10(uint8_t* self, const void* key); // ObjectWithChild::SetValueFromStringKey
 
 // @name ObjectWithChild::ForwardValueFromStringKeyIfAllowed
 // @class ObjectWithChild
@@ -382,7 +374,6 @@ namespace lift_005ACB00 {
 // @field Unknown +0x28 float field_0x28
 // @field Unknown +0x2C float field_0x2C
 
-extern void* ext_006657F0(void* self, uint32_t arg); // Command::InitVtblAndArg
 
 void* fn_005ACB00(void* self, uint32_t a1, uint32_t a2, const void* a3) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -406,7 +397,6 @@ void* fn_005ACB00(void* self, uint32_t a1, uint32_t a2, const void* a3) {
 
 // [0x005ACD30] Unknown::InitWithFloat4_005ACD30 (77 bytes)
 namespace lift_005ACD30 {
-extern void* ext_006657F0(void* self, uint32_t arg); // Command::InitVtblAndArg
 
 // @name InitWithFloat4_005ACD30
 // @summary Initializes the object: calls base init (ext_006657F0), stores vtable 0x0095F5AC, two uint32 args at +0x14/+0x18, zeroes +0x10/+0x1C, and copies four floats from the input array to +0x20..+0x2C. Returns self.
@@ -442,7 +432,6 @@ void* fn_005ACD30(void* self, uint32_t arg1, uint32_t arg2, const float* values)
 // [0x005A9F50] sub_005A9F50 (89 bytes)
 namespace lift_005A9F50 {
 // Known callee 0x00678520: XMLConverter::XMLConverter (Constructor: installs XMLConverter primary vtable and default-constructs the std::string member at +0x04; returns this.)
-extern void* ext_00678520(void* self); // XMLConverterSubclass::XMLConverterSubclass
 // Import slot 0x00924FE8: std::string default constructor (MSVCP80, __thiscall, ecx = this).
 extern void (*mem_00924FE8)(void* self);
 
@@ -464,7 +453,6 @@ void* fn_005A9F50(void* self) {
 // [0x005A9FB0] sub_005A9FB0 (97 bytes)
 namespace lift_005A9FB0 {
 // Known callee 0x00678280: Unknown::~Unknown (Destructor: sets the derived vtable, destroys the string member at +0x04, then runs the base-class reset via sub_0065C660.)
-extern void ext_00678280(void* self); // call_initVtable
 // Holds the address of the MSVCP std::string destructor (value 0x00628FF0).
 extern uintptr_t mem_00924FF4;
 
@@ -494,7 +482,6 @@ void fn_005A9FB0(void* self) {
 namespace lift_005A0200 {
 // Known callee 0x0059FDE0: copyStringRangeFromTreeIterator (Walks a red-black tree range from (container, node) up to endNode, assigning each node's std::string at +0x0C into consecutive 0x1C-byte output slots and advancing the iterator; returns the final output pointer.)
 // The caller pushes eight words; the callee reads only the first five (its lifted signature).
-extern void* ext_0059FDE0(void* container, void* node, void* expectedContainer, void* endNode, std::string* out); // copyTreeStringRange
 
 // @name copyStringRangeFromTreeIteratorWrapper
 // @class StringVector
@@ -529,7 +516,6 @@ namespace lift_005A0380 {
 // @name StringVector::advanceIteratorCounted
 // @summary Auto-lifted identical-shape clone of 0x0046A4D0 (advanceIteratorCounted).
 // Known callee 0x00474FF0: sub_00474FF0 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo (called with no arguments).
 extern void (*mem_00925134)(); // "P{b"
 
@@ -556,7 +542,6 @@ namespace lift_005A07A0 {
 // @field TreeMap +0x04 void* head
 
 
-extern void* ext_0055C490(void* self, const void* key); // Tree::lowerBound
 extern void (*mem_00925134)(void); // "P{b"
 extern uint8_t (*mem_00924EF4)(const void* lhs, const void* rhs);
 
@@ -585,10 +570,9 @@ namespace lift_005A3610 {
 // @name callSub00437DC0WithOne
 // @summary Auto-lifted identical-shape clone of 0x0044C940 (sub_0044C940).
 
-extern void ext_005A1070(void* arg); // processNodeTree
 
 void fn_005A3610() {
-    ext_005A1070(reinterpret_cast<void*>(static_cast<uintptr_t>(3)));
+    ext_005A1070(reinterpret_cast<void*>(static_cast<uintptr_t>(3)), static_cast<uint32_t>(0));
 }
 } // namespace lift_005A3610
 
@@ -597,7 +581,6 @@ namespace lift_005A9E70 {
 // @name XMLConverterSubclass::XMLConverterSubclass
 // @summary Auto-lifted identical-shape clone of 0x005A9F50 (XMLConverterSubclass::XMLConverterSubclass).
 // Known callee 0x00678520: XMLConverter::XMLConverter (Constructor: installs XMLConverter primary vtable and default-constructs the std::string member at +0x04; returns this.)
-extern void* ext_00678520(void* self); // XMLConverterSubclass::XMLConverterSubclass
 // Import slot 0x00924FE8: std::string default constructor (MSVCP80, __thiscall, ecx = this).
 extern void (*mem_00924FE8)(void* self);
 
@@ -619,7 +602,6 @@ namespace lift_005A9EE0 {
 // @name ClassVt95EE74::~ClassVt95EE74
 // @summary Auto-lifted identical-shape clone of 0x005A9FB0 (ClassVt95EE74::~ClassVt95EE74).
 // Known callee 0x00678280: Unknown::~Unknown (Destructor: sets the derived vtable, destroys the string member at +0x04, then runs the base-class reset via sub_0065C660.)
-extern void ext_00678280(void* self); // call_initVtable
 // Holds the address of the MSVCP std::string destructor (value 0x00628FF0).
 extern uintptr_t mem_00924FF4;
 
@@ -714,7 +696,6 @@ namespace lift_005ACD80 {
 // @name Commands::MirrorCollisionModelCommand::resetChildAndRefresh
 // @summary Auto-lifted identical-shape clone of 0x0048E310 (Unknown::resetChildAndRefresh_0048E310).
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void ext_00665810(void* self); // Command::initVtable
 
 // @class Commands::MirrorCollisionModelCommand
 // @field Unknown +0x14 void* field_0x14
@@ -782,7 +763,6 @@ namespace lift_005AE100 {
 // @field TreeMap +0x04 void* head
 
 
-extern void* ext_005AD010(void* self, const void* key); // Tree::lowerBound
 extern void (*mem_00925134)(void); // "P{b"
 extern uint8_t (*mem_00924EF4)(const void* lhs, const void* rhs);
 
@@ -829,7 +809,6 @@ uint32_t sub_005AD1C0(uint32_t first, uint32_t last, const uint32_t* val) {
 // [0x005AE170] sub_005AE170 (62 bytes)
 namespace lift_005AE170 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* self); // thunk_MFC80_ord_764
 // IAT slot 0x00924FF4: std::basic_string<char> destructor (MSVCP80), called thiscall with no args.
 extern uintptr_t mem_00924FF4;
 
@@ -873,7 +852,6 @@ namespace lift_005A71E0 {
 // @field Self +0x24 void* tree_head
 // @field Self +0x28 uint32_t tree_size
 
-extern void* __thiscall ext_0059F5C0(void* self); // allocTreeNode0x30
 extern void* (__thiscall *mem_00924FE8)(void* self);
 
 extern void* __thiscall sub_005A71E0(void* self) {
@@ -903,14 +881,6 @@ struct ResultPair005B8EA0 {
     uint32_t offset;
 };
 
-extern void* ext_005B8EA0(
-    ResultPair005B8EA0* out_result,
-    void* first_container,
-    void* first_node,
-    void* last_container,
-    void* last_node,
-    void* fn_ptr,
-    uint32_t offset);
 
 // @name forEachNodeInRange_005A1600
 // @summary If the flag at +0x5EC is set, runs forEachNodeCallWithOffset over the node range at +0x598 with callback 0x5B67A0 and zero offset.
@@ -927,14 +897,7 @@ void fn_005A1600(void* self) {
     void* first_node = *reinterpret_cast<void**>(last_node);
 
     ResultPair005B8EA0 result{};
-    ext_005B8EA0(
-        &result,
-        container,
-        first_node,
-        container,
-        last_node,
-        reinterpret_cast<void*>(static_cast<uintptr_t>(0x005B67A0u)),
-        0u);
+    ext_005B8EA0(&result, container, first_node, container, last_node, reinterpret_cast<void*>(static_cast<uintptr_t>(0x005B67A0u)), 0u);
 }
 } // namespace lift_005A1600
 
@@ -950,9 +913,6 @@ namespace lift_005AD0E0 {
 // @field Node +0x28 uint8_t field_0x28
 // @field Node +0x29 uint8_t field_0x29
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void __stdcall ext_006A6DD2(uint32_t pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 extern void* mem_00924FE0;
 
 extern void* __stdcall fn_005AD0E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint8_t a5) {
@@ -968,7 +928,7 @@ extern void* __stdcall fn_005AD0E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32
             *reinterpret_cast<uint8_t*>(obj + 0x29) = 0;
         } catch (...) {
             ext_006A5C5C(obj);
-            ext_006A6DD2(0, 0);
+            ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(0)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
         }
     }
     return obj;
@@ -978,7 +938,6 @@ extern void* __stdcall fn_005AD0E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32
 // [0x005AC4D0] sub_005AC4D0 (125 bytes)
 namespace lift_005AC4D0 {
 // Known callee 0x00664A80: replaceString (Replaces occurrences of a substring in a std::string and returns the replacement count.)
-extern int ext_00664A80(void* str, const char* find_str, const char* replace_str, bool only_first); // replaceString
 // MSVCP80 std::basic_string<char> copy constructor and destructor, reached through their IAT slots.
 extern int mem_00924FE0;
 extern int mem_00924FF4;
@@ -1020,9 +979,7 @@ namespace lift_005A6E20 {
 // @name resetAndRelease
 // @summary Auto-lifted identical-shape clone of 0x0042E820 (UnknownClass::resetAndRelease).
 // Callee 0x0042C770: sub_0042C770 (thiscall-style, 5 stack args, callee-cleaned)
-extern void ext_005A5690(void* self, void* out, void* a2, uint32_t a3, void* a4, void* a5); // _Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
 extern int mem_0095E808;
 
 // @field UnknownClass +0x00 uint32_t field_0x00
@@ -1044,7 +1001,7 @@ void fn_005A6E20(void* self) {
     ext_005A5690(sub, local, sub, pval, sub, p);
 
     // push [esi+4]; call thunk; add esp, 4
-    ext_006A5C5C(lift_field<uint32_t>(self, 0x08));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x08))));
 
     // [esi+4] = 0; [esi+8] = 0
     lift_field<uint32_t>(self, 0x08) = 0;
@@ -1057,8 +1014,6 @@ namespace lift_005A6E60 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
-extern uint32_t ext_0059E9C0(); // initStaticObjectOnce
-extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2); // Vector::InsertUniqueOrThrow_00475960
 extern uint32_t mem_00924FE4; // std::string(const char*) ctor thunk (IAT slot)
 extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 
@@ -1068,7 +1023,7 @@ using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6E60(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
-    uint32_t init_slot = ext_0059E9C0();
+    uint32_t init_slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0059E9C0()));
     uint32_t init_slot_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&init_slot));
 
     // Temporary std::string built from the caller-supplied C string.
@@ -1079,7 +1034,7 @@ extern void fn_005A6E60(uint32_t this_ptr, uint32_t arg0) {
 
     // ECX for the thiscall is the first dword of *this.
     uint32_t self_ecx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr));
-    ext_00475960(self_ecx, str_ptr, init_slot_ptr, 1);
+    ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(self_ecx)), reinterpret_cast<const void*>(static_cast<uintptr_t>(str_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(init_slot_ptr)), ((1) != 0));
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
@@ -1090,8 +1045,6 @@ namespace lift_005A6EE0 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
-extern uint32_t ext_0059EA20(); // initStaticObjectOnce
-extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2); // Vector::InsertUniqueOrThrow_00475960
 extern uint32_t mem_00924FE4; // std::string(const char*) ctor thunk (IAT slot)
 extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 
@@ -1101,7 +1054,7 @@ using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6EE0(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
-    uint32_t init_slot = ext_0059EA20();
+    uint32_t init_slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0059EA20()));
     uint32_t init_slot_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&init_slot));
 
     // Temporary std::string built from the caller-supplied C string.
@@ -1112,7 +1065,7 @@ extern void fn_005A6EE0(uint32_t this_ptr, uint32_t arg0) {
 
     // ECX for the thiscall is the first dword of *this.
     uint32_t self_ecx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr));
-    ext_00475960(self_ecx, str_ptr, init_slot_ptr, 1);
+    ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(self_ecx)), reinterpret_cast<const void*>(static_cast<uintptr_t>(str_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(init_slot_ptr)), ((1) != 0));
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
@@ -1123,8 +1076,6 @@ namespace lift_005A6F60 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
-extern uint32_t ext_0059EA80(); // initStaticObjectOnce
-extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2); // Vector::InsertUniqueOrThrow_00475960
 extern uint32_t mem_00924FE4; // std::string(const char*) ctor thunk (IAT slot)
 extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 
@@ -1134,7 +1085,7 @@ using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6F60(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
-    uint32_t init_slot = ext_0059EA80();
+    uint32_t init_slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0059EA80()));
     uint32_t init_slot_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&init_slot));
 
     // Temporary std::string built from the caller-supplied C string.
@@ -1145,7 +1096,7 @@ extern void fn_005A6F60(uint32_t this_ptr, uint32_t arg0) {
 
     // ECX for the thiscall is the first dword of *this.
     uint32_t self_ecx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr));
-    ext_00475960(self_ecx, str_ptr, init_slot_ptr, 1);
+    ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(self_ecx)), reinterpret_cast<const void*>(static_cast<uintptr_t>(str_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(init_slot_ptr)), ((1) != 0));
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
@@ -1156,8 +1107,6 @@ namespace lift_005A6FE0 {
 // @name InvokeWithStaticInitAndStringArg
 // @summary Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).
 // Known callee 0x00487ED0: EnsureStaticInit_00487ED0 (One-time guarded init of the global at mem_00AD9DEC; returns the address of the global.)
-extern uint32_t ext_0059EAE0(); // initStaticObjectOnce
-extern void ext_00475960(uint32_t self_ecx, uint32_t arg0, uint32_t arg1, uint32_t arg2); // Vector::InsertUniqueOrThrow_00475960
 extern uint32_t mem_00924FE4; // std::string(const char*) ctor thunk (IAT slot)
 extern uint32_t mem_00924FF4; // std::string dtor thunk (IAT slot)
 
@@ -1167,7 +1116,7 @@ using std_string_dtor_fn = void (__thiscall*)(uint32_t);
 // @field Unknown +0x00 uint32_t field_0x00
 extern void fn_005A6FE0(uint32_t this_ptr, uint32_t arg0) {
     // Static-init global address, held in a local slot whose address is passed on.
-    uint32_t init_slot = ext_0059EAE0();
+    uint32_t init_slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0059EAE0()));
     uint32_t init_slot_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&init_slot));
 
     // Temporary std::string built from the caller-supplied C string.
@@ -1178,7 +1127,7 @@ extern void fn_005A6FE0(uint32_t this_ptr, uint32_t arg0) {
 
     // ECX for the thiscall is the first dword of *this.
     uint32_t self_ecx = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr));
-    ext_00475960(self_ecx, str_ptr, init_slot_ptr, 1);
+    ext_00475960(reinterpret_cast<void*>(static_cast<uintptr_t>(self_ecx)), reinterpret_cast<const void*>(static_cast<uintptr_t>(str_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(init_slot_ptr)), ((1) != 0));
 
     reinterpret_cast<std_string_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 }
@@ -1189,11 +1138,8 @@ namespace lift_005A9C90 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
-extern void* ext_00474F00(void* self, void* str, uint32_t key); // StringMapTree::subscript
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
-extern uint32_t ext_00476360(void* self, void* str); // Tree::findOrInsertKey
 // Known callee 0x00662610: sub_00662610 (cdecl helper that fills a std::string from a C string literal)
-extern void ext_00662610(void* str, const char* text); // TypeInfo::nameThenStripSuffix
 // Import slot holding the MSVCP80 thiscall target invoked on the object returned by ext_00474F00 (no stack args)
 extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
@@ -1204,10 +1150,10 @@ extern int mem_00924FF4;
 uint32_t* fn_005A9C90(void* self, uint32_t* out, uint32_t key) {
     // Local std::string (28-byte MSVC 2005 layout) in the frame.
     alignas(8) uint8_t str[0x1C] = {};
-    ext_00662610(str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xA88248u)));
+    ext_00662610(str, const_cast<void*>(static_cast<const void*>(reinterpret_cast<const char*>(static_cast<uintptr_t>(0xA88248u)))));
 
     if (key != 0) {
-        void* resolved = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, str, key);
+        void* resolved = (static_cast<void>(key), ext_00474F00(static_cast<uint8_t*>(self) + 0x18, str));
 
         using ThisOnlyFn = void (__thiscall*)(void*);
         auto assign = reinterpret_cast<ThisOnlyFn>(
@@ -1215,7 +1161,7 @@ uint32_t* fn_005A9C90(void* self, uint32_t* out, uint32_t key) {
         assign(resolved);
     }
 
-    uint32_t value = ext_00476360(static_cast<uint8_t*>(self) + 0x08, str);
+    uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00476360(static_cast<uint8_t*>(self) + 0x08, str)));
     *out = value;
 
     using StringDtorFn = void (__thiscall*)(void*);
@@ -1232,11 +1178,8 @@ namespace lift_005AC190 {
 // @name lookupStringKeyedValue
 // @summary Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).
 // Known callee 0x00474F00: sub_00474F00 (thiscall on this+0x18; takes (std::string* str, uint32 key); returns a pointer used as the receiver of the follow-up assign import)
-extern void* ext_00474F00(void* self, void* str, uint32_t key); // StringMapTree::subscript
 // Known callee 0x00476360: sub_00476360 (thiscall on this+0x08; takes (std::string* str); returns a 32-bit value)
-extern uint32_t ext_00476360(void* self, void* str); // Tree::findOrInsertKey
 // Known callee 0x00662610: sub_00662610 (cdecl helper that fills a std::string from a C string literal)
-extern void ext_00662610(void* str, const char* text); // TypeInfo::nameThenStripSuffix
 // Import slot holding the MSVCP80 thiscall target invoked on the object returned by ext_00474F00 (no stack args)
 extern int mem_00924FD4;
 // Import slot holding the MSVCP80 std::string destructor (thiscall, no stack args)
@@ -1247,10 +1190,10 @@ extern int mem_00924FF4;
 uint32_t* fn_005AC190(void* self, uint32_t* out, uint32_t key) {
     // Local std::string (28-byte MSVC 2005 layout) in the frame.
     alignas(8) uint8_t str[0x1C] = {};
-    ext_00662610(str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xA88844u)));
+    ext_00662610(str, const_cast<void*>(static_cast<const void*>(reinterpret_cast<const char*>(static_cast<uintptr_t>(0xA88844u)))));
 
     if (key != 0) {
-        void* resolved = ext_00474F00(static_cast<uint8_t*>(self) + 0x18, str, key);
+        void* resolved = (static_cast<void>(key), ext_00474F00(static_cast<uint8_t*>(self) + 0x18, str));
 
         using ThisOnlyFn = void (__thiscall*)(void*);
         auto assign = reinterpret_cast<ThisOnlyFn>(
@@ -1258,7 +1201,7 @@ uint32_t* fn_005AC190(void* self, uint32_t* out, uint32_t key) {
         assign(resolved);
     }
 
-    uint32_t value = ext_00476360(static_cast<uint8_t*>(self) + 0x08, str);
+    uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00476360(static_cast<uint8_t*>(self) + 0x08, str)));
     *out = value;
 
     using StringDtorFn = void (__thiscall*)(void*);
@@ -1275,9 +1218,7 @@ namespace lift_005AFAF0 {
 // @name resetAndRelease
 // @summary Auto-lifted identical-shape clone of 0x0042E820 (UnknownClass::resetAndRelease).
 // Callee 0x0042C770: sub_0042C770 (thiscall-style, 5 stack args, callee-cleaned)
-extern void ext_005AEC70(void* self, void* out, void* a2, uint32_t a3, void* a4, void* a5); // _Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
 extern int mem_0095F6C4;
 
 // @field UnknownClass +0x00 uint32_t field_0x00
@@ -1296,10 +1237,10 @@ void fn_005AFAF0(void* self) {
     const uint32_t pval = lift_field<uint32_t>(p, 0);
 
     uint32_t local[2] = {0, 0};  // [esp+0x0] .. reserved by "sub esp, 8"
-    ext_005AEC70(sub, local, sub, pval, sub, p);
+    ext_005AEC70(sub, local, sub, reinterpret_cast<void*>(static_cast<uintptr_t>(pval)), sub, p);
 
     // push [esi+4]; call thunk; add esp, 4
-    ext_006A5C5C(lift_field<uint32_t>(self, 0x08));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x08))));
 
     // [esi+4] = 0; [esi+8] = 0
     lift_field<uint32_t>(self, 0x08) = 0;
@@ -1309,16 +1250,13 @@ void fn_005AFAF0(void* self) {
 
 // [0x005AED40] sub_005AED40 (52 bytes)
 namespace lift_005AED40 {
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // @name SubObject::ResetSubObjectLinks
 // @summary Auto-lifted identical-shape clone of 0x0048AFE0 (ResetSubObjectLinks_0048AFE0).
 // Callee 0x0048AC80 (sub_0048AC80): __thiscall, ecx = this, five stack args
 // (out buffer, this, *(this+4) dword, this, this+4 pointer). Callee cleans stack.
-extern void __thiscall ext_005AE4E0(uint32_t self, uint32_t out, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // _Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // cdecl, one stack argument, caller cleans.
-extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
 
 // @class SubObject
 // @field SubObject +0x04 uint32_t field_0x04
@@ -1340,7 +1278,7 @@ void fn_005AED40(void* self) {
                  link);
 
     // mov ecx, [esi+4]; push ecx; call 0x006A5C5C; add esp, 4 (re-read: callee may change it)
-    ext_006A5C5C(lift_field<uint32_t>(self, 0x4));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x4))));
 
     // xor eax, eax; mov [esi+4], eax; mov [esi+8], eax
     lift_field<uint32_t>(self, 0x4) = 0;
@@ -1353,11 +1291,8 @@ namespace lift_005A0640 {
 // @name ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
-extern void* __thiscall ext_005DF5C0(void* self); // TreeMap::findValue
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
-extern void __thiscall ext_0041FF30(void* self, void* msg, void* other); // ConstructDecoratedExceptionMessage_0041FF30
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 
 // IAT slots (MSVCP80 std::string): copy-ctor, ctor(const char*), dtor.
 extern uint32_t mem_00924FE0;
@@ -1380,7 +1315,7 @@ void* fn_005A0640(void* self, const void* arg0) {
 
     reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(frame, arg0);
 
-    void* result = ext_005DF5C0(self);
+    void* result = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DF5C0(self)));
     if (result != nullptr) {
         lift_field<int32_t>(frame, 0x70) = -1;
         reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x78);
@@ -1402,11 +1337,8 @@ namespace lift_005A06F0 {
 // @name NMData::BackGroundData::ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
-extern void* __thiscall ext_005DF5C0(void* self); // TreeMap::findValue
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
-extern void __thiscall ext_0041FF30(void* self, void* msg, void* other); // ConstructDecoratedExceptionMessage_0041FF30
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 
 // IAT slots (MSVCP80 std::string): copy-ctor, ctor(const char*), dtor.
 extern uint32_t mem_00924FE0;
@@ -1430,7 +1362,7 @@ void* fn_005A06F0(void* self, const void* arg0) {
 
     reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(frame, arg0);
 
-    void* result = ext_005DF5C0(self);
+    void* result = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DF5C0(self)));
     if (result != nullptr) {
         lift_field<int32_t>(frame, 0x70) = -1;
         reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x78);
@@ -1452,11 +1384,8 @@ namespace lift_005A1F90 {
 // @name Endorphin::ResolveOrThrowMissing
 // @summary Auto-lifted identical-shape clone of 0x00479620 (ResolveOrThrowMissing).
 // Callee 0x005DF5C0: thiscall(self) -> void* (non-null means "found").
-extern void* __thiscall ext_005DF5C0(void* self); // TreeMap::findValue
 // Callee 0x0041FF30: thiscall(self = exception object, msg, other); callee pops its 2 stack args.
-extern void __thiscall ext_0041FF30(void* self, void* msg, void* other); // ConstructDecoratedExceptionMessage_0041FF30
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 
 // IAT slots (MSVCP80 std::string): copy-ctor, ctor(const char*), dtor.
 extern uint32_t mem_00924FE0;
@@ -1480,7 +1409,7 @@ void* fn_005A1F90(void* self, const void* arg0) {
 
     reinterpret_cast<CopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(frame, arg0);
 
-    void* result = ext_005DF5C0(self);
+    void* result = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DF5C0(self)));
     if (result != nullptr) {
         lift_field<int32_t>(frame, 0x70) = -1;
         reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(frame + 0x78);
@@ -1502,11 +1431,8 @@ namespace lift_005A6650 {
 // @name ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
-extern void ext_005A0910(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3); // TreeIterator_EraseRange_005A0910
 // Callee 0x005DF840 (thiscall: ecx = this, then five stack words; a0 is an out-slot pointer).
-extern void ext_005AEC70(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // _Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764, cdecl, one arg).
-extern void ext_006A5C5C(uint32_t p); // thunk_MFC80_ord_764
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
@@ -1519,17 +1445,16 @@ void fn_005A6650(void* self) {
     uint32_t p1 = lift_field<uint32_t>(self, 0x04);
     uint32_t v1 = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(p1));
     uint32_t self32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
-    ext_005A0910(self32, self32, v1, self32, p1);
+    (static_cast<void>(p1), ext_005A0910(self32, self32, v1, self32));
 
     // Second pass: ext_005DF840(this, &out, this, *owned, this, owned)
     uint32_t p2 = lift_field<uint32_t>(self, 0x04);
     uint32_t v2 = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(p2));
     uint32_t out = 0;
-    ext_005AEC70(self32, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)),
-                 self32, v2, self32, p2);
+    ext_005AEC70(reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)))), reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(v2)), reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(p2)));
 
     // Release the owned pointer, then clear the fields.
-    ext_006A5C5C(lift_field<uint32_t>(self, 0x04));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x04))));
     lift_field<uint32_t>(self, 0x04) = 0;
     lift_field<uint32_t>(self, 0x08) = 0;
 }
@@ -1540,11 +1465,8 @@ namespace lift_005A66D0 {
 // @name ReleaseOwnedNode
 // @summary Auto-lifted identical-shape clone of 0x004151D0 (ReleaseOwnedNode_004151D0).
 // Known callee 0x00414E60: TreeIterator::releaseChildrenUntil (thiscall: ecx = this, then four stack words).
-extern void ext_005A0970(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3); // WalkNodeRange_005A0970
 // Callee 0x005DF840 (thiscall: ecx = this, then five stack words; a0 is an out-slot pointer).
-extern void ext_005AEC70(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // _Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764, cdecl, one arg).
-extern void ext_006A5C5C(uint32_t p); // thunk_MFC80_ord_764
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
@@ -1557,17 +1479,16 @@ void fn_005A66D0(void* self) {
     uint32_t p1 = lift_field<uint32_t>(self, 0x04);
     uint32_t v1 = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(p1));
     uint32_t self32 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
-    ext_005A0970(self32, self32, v1, self32, p1);
+    (static_cast<void>(p1), ext_005A0970(reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(v1)), reinterpret_cast<void*>(static_cast<uintptr_t>(self32))));
 
     // Second pass: ext_005DF840(this, &out, this, *owned, this, owned)
     uint32_t p2 = lift_field<uint32_t>(self, 0x04);
     uint32_t v2 = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(p2));
     uint32_t out = 0;
-    ext_005AEC70(self32, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)),
-                 self32, v2, self32, p2);
+    ext_005AEC70(reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out)))), reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(v2)), reinterpret_cast<void*>(static_cast<uintptr_t>(self32)), reinterpret_cast<void*>(static_cast<uintptr_t>(p2)));
 
     // Release the owned pointer, then clear the fields.
-    ext_006A5C5C(lift_field<uint32_t>(self, 0x04));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x04))));
     lift_field<uint32_t>(self, 0x04) = 0;
     lift_field<uint32_t>(self, 0x08) = 0;
 }
@@ -1578,7 +1499,6 @@ namespace lift_005A4640 {
 // @name Tree::assignFrom
 // @summary Auto-lifted identical-shape clone of 0x00402730 (Tree::assignFrom).
 // Known callee 0x00402500: Tree::cloneSubtree (Recursively clones a red-black tree subtree (non-nil nodes) into newly allocated nodes, linking child pointers; on unwind erases the partial clone and rethrows.)
-extern void* ext_005A27F0(void* self, void* rec, void* arg1); // StringMapTree::copySubtree
 
 // Node layout: +0x00 left, +0x08 right, +0x15 isnil.
 static inline bool tree_node_isnil(const void* node) {
@@ -1632,7 +1552,6 @@ void fn_005A4640(void* self, void* arg1) {
 
 // [0x005A2900] sub_005A2900 (709 bytes)
 namespace lift_005A2900 {
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // @name std::_Tree_std_string::erase
 // @summary Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).
@@ -1646,13 +1565,6 @@ extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 // @field RBNode +0x68 uint8_t color
 // @field RBNode +0x69 uint8_t is_nil
 
-extern void* ext_00553E80(void* a); // walkLinkUntilFlagged
-extern void* ext_0059DE00(void* arg); // FindPredecessorOfFlagged
-extern void ext_0046FF90(void* self, void* node); // rbTreeRotateLeft
-extern void ext_004EF730(void* self, void* node); // rbTreeRotateRight
-extern void ext_00667030(void* self); // advanceCursorSkipFlagged
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE4;
 extern void* mem_009251C4;
@@ -1753,7 +1665,7 @@ void* fn_005A2900(void* self, void* out_iter, void* it_proxy, void* it_node) {
         if (myhead->right == erased) {
             myhead->right = (lift_field<uint8_t>(fixnode, 0x39) != 0)
                                 ? fixnode_parent
-                                : reinterpret_cast<RBNode*>(ext_00553E80(fixnode));
+                                : reinterpret_cast<RBNode*>((ext_00553E80(fixnode), static_cast<void*>(nullptr)));
         }
     }
 
@@ -1837,7 +1749,6 @@ rebalance:
 
 // [0x005ADE30] sub_005ADE30 (709 bytes)
 namespace lift_005ADE30 {
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // @name std::_Tree_std_string::erase
 // @summary Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).
@@ -1851,13 +1762,6 @@ extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 // @field RBNode +0x68 uint8_t color
 // @field RBNode +0x69 uint8_t is_nil
 
-extern void* ext_005AC820(void* a); // walkLinkUntilFlagSet_005AC820
-extern void* ext_005AC840(void* arg); // FindPredecessorOfFlagged
-extern void ext_005ACFC0(void* self, void* node); // rbTreeRotateLeft
-extern void ext_005AC860(void* self, void* node); // rbTreeRotateRight
-extern void ext_005AC8C0(void* self); // TreeConstIterator::operator++
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE4;
 extern void* mem_009251C4;
@@ -2042,7 +1946,6 @@ rebalance:
 
 // [0x005AE1B0] sub_005AE1B0 (709 bytes)
 namespace lift_005AE1B0 {
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // @name std::_Tree_std_string::erase
 // @summary Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).
@@ -2056,13 +1959,6 @@ extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 // @field RBNode +0x68 uint8_t color
 // @field RBNode +0x69 uint8_t is_nil
 
-extern void* ext_00476B80(void* a); // walkLinkUntilFlagSet
-extern void* ext_0055E8C0(void* arg); // FindPredecessorOfFlagged
-extern void ext_00476EC0(void* self, void* node); // rbTreeRotateLeft
-extern void ext_006244E0(void* self, void* node); // rbTreeRotateRight
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE4;
 extern void* mem_009251C4;
@@ -2247,10 +2143,6 @@ rebalance:
 
 // [0x005A6220]
 namespace lift_005A6220 {
-extern void* ext_004EBE30(); // AllocAndInitRecord
-extern uint32_t ext_004EC2C0(void* self); // ResetObjectRefFields
-extern void ext_005A4640(void* self, const void* other); // Tree::assignFrom
-extern void ext_006A6DD2(uint32_t p1, uint32_t p2); // thunk_MSVCR80__CxxThrowException
 
 // @name Tree::TreeCopyCtor
 // @class Tree
@@ -2271,10 +2163,10 @@ void* __thiscall fn_005A6220(void* self, const void* other) {
     lift_field<uint32_t>(self, 0x8) = 0;
 
     try {
-        ext_005A4640(self, other);
+        ext_005A4640(self, const_cast<void*>(other));
     } catch (...) {
         ext_004EC2C0(self);
-        ext_006A6DD2(0, 0);
+        ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(0)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
     }
 
     return self;
@@ -2287,10 +2179,6 @@ namespace lift_005A1C90 {
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 // @class Owner
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A2E458;
@@ -2314,8 +2202,8 @@ extern void* fn_005A1C90(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A2E458);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2336,10 +2224,6 @@ namespace lift_005A1D90 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A2E45C;
@@ -2363,8 +2247,8 @@ extern void* fn_005A1D90(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A2E45C);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2386,10 +2270,6 @@ namespace lift_005A1E90 {
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A2E460;
@@ -2413,8 +2293,8 @@ extern void* fn_005A1E90(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A2E460);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2435,10 +2315,6 @@ namespace lift_005A2040 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A2E464;
@@ -2462,8 +2338,8 @@ extern void* fn_005A2040(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A2E464);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2485,10 +2361,6 @@ namespace lift_005A2140 {
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 // @class GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A2E468;
@@ -2512,8 +2384,8 @@ extern void* fn_005A2140(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A2E468);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2534,10 +2406,6 @@ namespace lift_005A2340 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00AC74E4;
@@ -2561,8 +2429,8 @@ extern void* fn_005A2340(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00AC74E4);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2583,10 +2451,6 @@ namespace lift_005A2440 {
 // @name validateStateAndDelegate
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A2E470;
@@ -2610,8 +2474,8 @@ extern void* fn_005A2440(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A2E470);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2633,10 +2497,6 @@ namespace lift_005A2540 {
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 // @class NMData::CharacterData
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00A9FB00;
@@ -2660,8 +2520,8 @@ extern void* fn_005A2540(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00A9FB00);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2684,7 +2544,6 @@ struct MsvcString {
 };
 
 // Known callee 0x005A1E90: sub_005A1E90 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
-extern void* ext_005A1E90(void* self, void* out, MsvcString arg_str); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::validateStateAndDelegate
 extern int mem_00924FE0;
 
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::forwardVirtualStringToMember_005A34C0
@@ -2708,16 +2567,14 @@ void fn_005A34C0(void* self, void* arg) {
     copy_ctor(&tmp, src);
 
     // Callee takes ownership of the by-value string argument; the asm does not destroy tmp here.
-    ext_005A1E90(static_cast<uint8_t*>(self) + 0x550, &tmp, tmp);
+    reinterpret_cast<void* (*)(void*, void*, MsvcString)>(ext_005A1E90)(static_cast<uint8_t*>(self) + 0x550, &tmp, tmp);
 }
 } // namespace lift_005A34C0
 
 // [0x005A27F0] sub_005A27F0 (167 bytes)
 namespace lift_005A27F0 {
 // Known callee 0x004727D0: Unknown::createCopyRecord (Allocates a 0x48-byte record, stores three DWORDs and a byte flag, and copy-constructs the string pair from src; returns the record or null.)
-void* __stdcall ext_004727D0(uint32_t a1, uint32_t a2, uint32_t a3, const void* src, uint8_t a5);
 // Known callee 0x004EC160: StringMapTree::eraseSubtree (Recursively erases a red-black tree subtree of std::string key-value nodes)
-void __thiscall ext_004EC160(void* self, void* nodePtr);
 
 // @name StringMapTree::copySubtree
 // @class StringMapTree
@@ -2768,8 +2625,6 @@ void* __thiscall fn_005A27F0(void* self, void* srcNode, void* parent) {
 namespace lift_005A0810 {
 // @name TreeMap::insertUnique
 // @summary Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).
-extern void __thiscall ext_0059E2B0(void* self); // TreeIterator::decrement
-extern void* __thiscall ext_005A0000(void* self, void* outIter, bool addLeft, void* whereNode, const void* val); // RBTree::insertAt
 extern void* mem_00924EF4; // MSVCP80 operator<(const string&, const string&)
 
 typedef bool (__cdecl *StrLessFn)(const void*, const void*);
@@ -2796,7 +2651,7 @@ extern InsertResult* __thiscall fn_005A0810(void* self, InsertResult* ret, const
     TreeIter tmp;
     if (addLeft) {
         if (where == **(uint8_t***)((uint8_t*)self + 0x4)) {
-            TreeIter* r = (TreeIter*)ext_005A0000(self, &tmp, true, where, val);
+            TreeIter* r = (TreeIter*)ext_005A0000(self, &tmp, static_cast<uint32_t>(true), where, const_cast<void*>(val));
             ret->cont = r->cont;
             ret->node = r->node;
             ret->inserted = true;
@@ -2805,7 +2660,7 @@ extern InsertResult* __thiscall fn_005A0810(void* self, InsertResult* ret, const
         ext_0059E2B0(&it);
     }
     if (strLess(it.node + 0xc, val)) {
-        TreeIter* r = (TreeIter*)ext_005A0000(self, &tmp, addLeft, where, val);
+        TreeIter* r = (TreeIter*)ext_005A0000(self, &tmp, static_cast<uint32_t>(addLeft), where, const_cast<void*>(val));
         ret->cont = r->cont;
         ret->node = r->node;
         ret->inserted = true;
@@ -2827,7 +2682,6 @@ struct MsvcString {
 };
 
 // Known callee 0x005A1E90: sub_005A1E90 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
-extern void* ext_005A2440(void* self, void* out, MsvcString arg_str); // validateStateAndDelegate
 extern int mem_00924FE0;
 
 // @field Unknown +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)
@@ -2848,7 +2702,7 @@ void fn_005A3500(void* self, void* arg) {
     copy_ctor(&tmp, src);
 
     // Callee takes ownership of the by-value string argument; the asm does not destroy tmp here.
-    ext_005A2440(static_cast<uint8_t*>(self) + 0x55C, &tmp, tmp);
+    reinterpret_cast<void* (*)(void*, void*, MsvcString)>(ext_005A2440)(static_cast<uint8_t*>(self) + 0x55C, &tmp, tmp);
 }
 } // namespace lift_005A3500
 
@@ -2861,7 +2715,6 @@ struct MsvcString {
 };
 
 // Known callee 0x005A1E90: sub_005A1E90 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
-extern void* ext_005A1D90(void* self, void* out, MsvcString arg_str); // validateStateAndDelegate
 extern int mem_00924FE0;
 
 // @field Unknown +0x550 uint8_t[] field_0x550 (address only; passed as self to ext_005A1E90)
@@ -2882,7 +2735,7 @@ void fn_005A3540(void* self, void* arg) {
     copy_ctor(&tmp, src);
 
     // Callee takes ownership of the by-value string argument; the asm does not destroy tmp here.
-    ext_005A1D90(static_cast<uint8_t*>(self) + 0x598, &tmp, tmp);
+    reinterpret_cast<void* (*)(void*, void*, MsvcString)>(ext_005A1D90)(static_cast<uint8_t*>(self) + 0x598, &tmp, tmp);
 }
 } // namespace lift_005A3540
 
@@ -2890,9 +2743,6 @@ void fn_005A3540(void* self, void* arg) {
 namespace lift_005A5690 {
 // @name _Tree::eraseRange
 // @summary Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).
-extern void __thiscall ext_005A2BD0(void* self, void* node); // DestroyNodeChain
-extern void* __thiscall ext_005A2900(void* self, void* outIter, void* cont, void* node); // std::_Tree_std_string::erase
-extern void __thiscall ext_00667030(void* self); // advanceCursorSkipFlagged
 extern void (*mem_00925134)(); // "P{b"
 
 struct TreeIter {
@@ -2951,8 +2801,6 @@ extern TreeIter* __thiscall fn_005A5690(void* self, TreeIter* ret, void* firstCo
 namespace lift_005ADD30 {
 // @name TreeMap::insertUnique
 // @summary Auto-lifted identical-shape clone of 0x0042C0D0 (TreeMap::insertUnique).
-extern void __thiscall ext_005AC930(void* self); // TreeIter::increment
-extern void* __thiscall ext_005AD1F0(void* self, void* outIter, bool addLeft, void* whereNode, const void* val); // RBTree::insertAt
 extern void* mem_00924EF4; // MSVCP80 operator<(const string&, const string&)
 
 typedef bool (__cdecl *StrLessFn)(const void*, const void*);
@@ -2979,7 +2827,7 @@ extern InsertResult* __thiscall fn_005ADD30(void* self, InsertResult* ret, const
     TreeIter tmp;
     if (addLeft) {
         if (where == **(uint8_t***)((uint8_t*)self + 0x4)) {
-            TreeIter* r = (TreeIter*)ext_005AD1F0(self, &tmp, true, where, val);
+            TreeIter* r = (TreeIter*)ext_005AD1F0(self, &tmp, static_cast<uint32_t>(true), where, const_cast<void*>(val));
             ret->cont = r->cont;
             ret->node = r->node;
             ret->inserted = true;
@@ -2988,7 +2836,7 @@ extern InsertResult* __thiscall fn_005ADD30(void* self, InsertResult* ret, const
         ext_005AC930(&it);
     }
     if (strLess(it.node + 0xc, val)) {
-        TreeIter* r = (TreeIter*)ext_005AD1F0(self, &tmp, addLeft, where, val);
+        TreeIter* r = (TreeIter*)ext_005AD1F0(self, &tmp, static_cast<uint32_t>(addLeft), where, const_cast<void*>(val));
         ret->cont = r->cont;
         ret->node = r->node;
         ret->inserted = true;
@@ -3005,9 +2853,6 @@ extern InsertResult* __thiscall fn_005ADD30(void* self, InsertResult* ret, const
 namespace lift_005AE4E0 {
 // @name _Tree::eraseRange
 // @summary Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).
-extern void __thiscall ext_005AE170(void* self, void* node); // UnknownNode::ProcessChainRecursive
-extern void* __thiscall ext_005ADE30(void* self, void* outIter, void* cont, void* node); // std::_Tree_std_string::erase
-extern void __thiscall ext_005AC8C0(void* self); // TreeConstIterator::operator++
 extern void (*mem_00925134)(); // "P{b"
 
 struct TreeIter {
@@ -3066,9 +2911,6 @@ extern TreeIter* __thiscall fn_005AE4E0(void* self, TreeIter* ret, void* firstCo
 namespace lift_005AEC70 {
 // @name _Tree::eraseRange
 // @summary Auto-lifted identical-shape clone of 0x0046A810 (_Tree::eraseRange).
-extern void __thiscall ext_005AE480(void* self, void* node); // ReleaseChainNodes
-extern void* __thiscall ext_005AE1B0(void* self, void* outIter, void* cont, void* node); // std::_Tree_std_string::erase
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern void (*mem_00925134)(); // "P{b"
 
 struct TreeIter {
@@ -3128,12 +2970,8 @@ namespace lift_005A0000 {
 // @name RBTree::insertAt
 // @summary Auto-lifted identical-shape clone of 0x00475E50 (RBTree::insertAt_00475E50).
 // Lifted callee 0x00475A40: allocNode_00475A40 (allocates and initializes a 0x3C-byte tree node).
-extern void* ext_00489390(uint32_t a1, uint32_t a2, uint32_t a3, const void* a4, uint8_t a5); // allocNode0x6C
 // Lifted callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 // Unlifted tree rotations (thiscall: ecx = self, one stack arg = node).
-extern void __thiscall ext_00486D80(void* self, void* node);   // rotate left at node
-extern void __thiscall ext_00486DD0(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
 extern int mem_0088F4C2;
 extern int mem_0092C530; // "map/set<T> too long"
@@ -3179,10 +3017,7 @@ void* fn_005A0000(void* self, void* out, uint32_t left_flag, void* node, void* v
     }
 
     void* head = getPtr(self, 0x04);
-    void* newnode = ext_00489390(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)),
-                                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)),
-                                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)),
-                                val, 0);
+    void* newnode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00489390(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), reinterpret_cast<const uint8_t*>(val), 0)));
     lift_field<uint32_t>(self, 0x08) += 1;
 
     if (node == head) {
@@ -3283,12 +3118,8 @@ namespace lift_005AD1F0 {
 // @name RBTree::insertAt
 // @summary Auto-lifted identical-shape clone of 0x00475E50 (RBTree::insertAt_00475E50).
 // Lifted callee 0x00475A40: allocNode_00475A40 (allocates and initializes a 0x3C-byte tree node).
-extern void* ext_005AD0E0(uint32_t a1, uint32_t a2, uint32_t a3, const void* a4, uint8_t a5); // allocAndInitNode_005AD0E0
 // Lifted callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException).
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 // Unlifted tree rotations (thiscall: ecx = self, one stack arg = node).
-extern void __thiscall ext_005ACFC0(void* self, void* node);   // rotate left at node
-extern void __thiscall ext_005AC860(void* self, void* node);   // rotate right at node
 // Referenced only (not called on this path): 0x00476EC0, 0x0059F520, 0x006244E0.
 extern int mem_0088F4C2;
 extern int mem_0092C530; // "map/set<T> too long"
@@ -3334,10 +3165,7 @@ void* fn_005AD1F0(void* self, void* out, uint32_t left_flag, void* node, void* v
     }
 
     void* head = getPtr(self, 0x04);
-    void* newnode = ext_005AD0E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)),
-                                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)),
-                                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)),
-                                val, 0);
+    void* newnode = ext_005AD0E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(val)), 0);
     lift_field<uint32_t>(self, 0x08) += 1;
 
     if (node == head) {
@@ -3435,10 +3263,6 @@ void* fn_005AD1F0(void* self, void* out, uint32_t left_flag, void* node, void* v
 
 // [0x005A4740]
 namespace lift_005A4740 {
-extern void ext_005A0240(DWORD** outPair, DWORD* first, DWORD* last); // partitionByMedianOfThree_005A0240
-extern void ext_0059FE80(DWORD* first, DWORD* last); // InsertionSortDwordRange
-extern void ext_0059FE40(uint32_t* first, const uint32_t* last); // makeHeapU32Range
-extern void ext_004E7E40(DWORD* first, DWORD* last); // sortHeapDWORD
 
 // @name introsortLoopDWORD
 // @summary std::sort-style introsort loop over a DWORD range: partitions via ext_005A0240, recurses on the smaller half, falls back to heapsort when depth budget is exhausted, finishes with insertion sort.
@@ -3453,7 +3277,7 @@ extern void fn_005A4740(DWORD* first, DWORD* last, int ideal)
             return;
         }
         DWORD* mid[2];
-        ext_005A0240(mid, first, last);
+        ext_005A0240(reinterpret_cast<uint32_t**>(mid), reinterpret_cast<uint32_t*>(first), reinterpret_cast<uint32_t*>(last));
         int half = ideal / 2;
         ideal = half + half / 2;
         int leftBytes = (int)(((char*)mid[0] - (char*)first) & ~3);
@@ -3474,8 +3298,6 @@ extern void fn_005A4740(DWORD* first, DWORD* last, int ideal)
 
 // [0x005AD060] sub_005AD060 (95 bytes)
 namespace lift_005AD060 {
-extern void ext_00662610(void* obj, const void* arg2); // TypeInfo::nameThenStripSuffix
-extern void ext_006A6C87(void* fn);
 extern uint8_t mem_00B428C0;
 extern uint8_t mem_00B428A4;
 
@@ -3484,8 +3306,7 @@ extern uint8_t mem_00B428A4;
 void* fn_005AD060(void) {
     if ((mem_00B428C0 & 1u) == 0) {
         mem_00B428C0 |= 1u;
-        ext_00662610(&mem_00B428A4,
-                     reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00A85D18u)));
+        ext_00662610(&mem_00B428A4, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A85D18u)));
         ext_006A6C87(reinterpret_cast<void*>(static_cast<uintptr_t>(0x0091DB00u)));
     }
     return &mem_00B428A4;
@@ -3498,14 +3319,11 @@ namespace lift_005A2CB0 {
 // @summary Auto-lifted identical-shape clone of 0x00599BD0 (thunkCopyTreeRangeStringValues_00599BD0).
 // Known callee 0x00596B80: copyTreeRangeStringValues (Walks a red-black-tree range [iter, endNode), copy-constructing each node's std::string value (node+0x0c) into consecutive 0x1c-byte slots starting at out, advancing the iterator; returns the one-past-last output slot. On exception, destroys the slots already constructed and rethrows.)
 // Call site in 0x00599BD0 pushes 8 cdecl dwords (caller cleans up 36 bytes).
-extern void ext_005A03C0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
-                             uint32_t a5, uint32_t self, uint32_t a5Again,
-                             uint32_t flagWord);
 
 // @class StringVector
 void fn_005A2CB0(uint32_t self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
     // Argument order matches the asm: a1..a5, self, a5 (again), (self & ~0xFF).
-    ext_005A03C0(a1, a2, a3, a4, a5, self, a5, self & 0xFFFFFF00u);
+    (static_cast<void>(self), static_cast<void>(a5), static_cast<void>(self & 0xFFFFFF00u), ext_005A03C0(a1, a2, a3, a4, a5));
 }
 } // namespace lift_005A2CB0
 
@@ -3516,9 +3334,7 @@ namespace lift_005A6750 {
 // @field Unknown +0x00 void* field_0x00
 
 // Callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall; (self, const std::string* a1, const void* a2, bool a3)).
-extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, DWORD a3); // Vector::InsertUniqueOrThrow_00475960
 // Callee 0x0067A670: thiscall with ECX = the static string object; no stack argument at this call site.
-extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // Guard dword for the function-local static at 0x00B414BC (bit 0 = initialized).
 extern int mem_00B414C0;
 // Function-local static std::string storage (first dword is the char data pointer).
@@ -3549,7 +3365,7 @@ void fn_005A6750(void* self, const char* arg) {
 
     // ECX = *(DWORD*)self; stack: &tmpStr, &mem_00B414BC, 1.
     void* vecObj = lift_field<void*>(self, 0x00);
-    ext_00475960(vecObj, tmpStr, &mem_00B414BC, 1);
+    ext_00475960(vecObj, tmpStr, &mem_00B414BC, ((1) != 0));
 
     strDtor(tmpStr);
 }
@@ -3558,9 +3374,7 @@ void fn_005A6750(void* self, const char* arg) {
 // [0x005A6800] sub_005A6800 (165 bytes)
 namespace lift_005A6800 {
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (thiscall; inserts a copy of the std::string at a1 into the sorted vector self; throws if present and a3).
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall; ECX = self; stores the stack argument into the first DWORD of self).
-extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 // Guard byte / static object at 0xB414C4..0xB414C8 (bit 0 of the byte at 0xB414C8 is the one-time-init flag).
 extern int mem_00B414C8;
 extern int mem_00B414C4;
@@ -3577,7 +3391,7 @@ void fn_005A6800(void* self, const char* arg) {
     // One-time initialisation of the static object at 0xB414C4 (guard = bit 0 of byte 0xB414C8).
     if ((*reinterpret_cast<uint8_t*>(&mem_00B414C8) & 1) == 0) {
         *reinterpret_cast<uint8_t*>(&mem_00B414C8) |= 1;
-        ext_0067A670(&mem_00B414C4, 0);                 // mov ecx, 0xb414c4; call 0x67a670 (value 0)
+        (static_cast<void>(0), ext_0067A670(&mem_00B414C4));                 // mov ecx, 0xb414c4; call 0x67a670 (value 0)
         mem_00B414C4 = 0x0095E534;                      // mov [0xb414c4], 0x95e534
     }
 
@@ -3602,9 +3416,7 @@ void fn_005A6800(void* self, const char* arg) {
 // [0x005AC030] sub_005AC030 (165 bytes)
 namespace lift_005AC030 {
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 
 extern uint32_t mem_00B4226C;  // function-local static init guard (bit 0)
 extern uint32_t mem_00B42268;  // function-local static object (first DWORD = data pointer)
@@ -3623,7 +3435,7 @@ void fn_005AC030(void* self, const char* s) {
         // The original passes the caller's ESI as the stack argument here; the
         // first DWORD of the object is overwritten immediately below, so only
         // the callee's side effects matter and the value is not observable.
-        (void)ext_0067A670(&mem_00B42268, 0);
+        (void)(static_cast<void>(0), ext_0067A670(&mem_00B42268));
         mem_00B42268 = 0x0095EF64u;
     }
 
@@ -3648,9 +3460,7 @@ void fn_005AC030(void* self, const char* s) {
 // [0x005AC0E0]
 namespace lift_005AC0E0 {
 // Known callee 0x00475960: Vector::InsertUniqueOrThrow_00475960 (Inserts a copy of the std::string at a1 into the sorted vector self; if it is already present and a3 is set, builds a message and throws it, otherwise returns false.)
-extern bool __thiscall ext_00475960(void* self, const void* a1, const void* a2, bool a3); // Vector::InsertUniqueOrThrow_00475960
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0. Here it is called thiscall with ECX = the static object and no stack argument.
-extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // MSVCP80 IAT slots: the value stored in each slot is the imported function address.
 extern DWORD mem_00924FE4;
 extern DWORD mem_00924FF4;
@@ -3781,9 +3591,7 @@ void fn_005AC930(void* self) {
 // [0x005A09D0] sub_005A09D0 (228 bytes)
 namespace lift_005A09D0 {
 // Known callee 0x006404E0: sub_006404E0 (thiscall-style: ecx = first arg, one stack arg, callee cleans).
-extern uint32_t ext_006404E0(uint32_t self, uint32_t arg); // createChild_006404E0
 // Known callee 0x00673C20: sub_00673C20 (advanceCursorSkipFlagged). Takes the address of a cursor (container, node) pair.
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // IAT slot for MSVCR80!_invalid_parameter_noinfo.
 extern void* mem_00925134; // "P{b"
 
@@ -3816,7 +3624,7 @@ uint32_t fn_005A09D0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
 
     uint32_t base = arg2;
     if (arg3 != 0) {
-        base = ext_006404E0(arg2, arg3);
+        base = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006404E0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), reinterpret_cast<const char*>(static_cast<uintptr_t>(arg3)))));
     }
 
     const uint32_t head = lift_field<uint32_t>(lift_ptr(self), 0x04);
@@ -3842,7 +3650,7 @@ uint32_t fn_005A09D0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
         const uint32_t obj = lift_field<uint32_t>(lift_ptr(cursor.node), 0x28);
         uint32_t value = base;
         if (arg4 != 0) {
-            value = ext_006404E0(base, arg4);
+            value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006404E0(reinterpret_cast<void*>(static_cast<uintptr_t>(base)), reinterpret_cast<const char*>(static_cast<uintptr_t>(arg4)))));
         }
 
         using SlotFn = void (*)(uint32_t self, uint32_t arg);
@@ -3869,9 +3677,7 @@ namespace lift_005A0AC0 {
 // @name NMData::BackGroundData::DispatchToCircularNodesSlot58
 // @summary Auto-lifted identical-shape clone of 0x005A09D0 (Unknown::DispatchToCircularNodesSlot58_005A09D0).
 // Known callee 0x006404E0: sub_006404E0 (thiscall-style: ecx = first arg, one stack arg, callee cleans).
-extern uint32_t ext_006404E0(uint32_t self, uint32_t arg); // createChild_006404E0
 // Known callee 0x00673C20: sub_00673C20 (advanceCursorSkipFlagged). Takes the address of a cursor (container, node) pair.
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // IAT slot for MSVCR80!_invalid_parameter_noinfo.
 extern void* mem_00925134; // "P{b"
 
@@ -3903,7 +3709,7 @@ uint32_t fn_005A0AC0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
 
     uint32_t base = arg2;
     if (arg3 != 0) {
-        base = ext_006404E0(arg2, arg3);
+        base = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006404E0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), reinterpret_cast<const char*>(static_cast<uintptr_t>(arg3)))));
     }
 
     const uint32_t head = lift_field<uint32_t>(lift_ptr(self), 0x04);
@@ -3929,7 +3735,7 @@ uint32_t fn_005A0AC0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
         const uint32_t obj = lift_field<uint32_t>(lift_ptr(cursor.node), 0x28);
         uint32_t value = base;
         if (arg4 != 0) {
-            value = ext_006404E0(base, arg4);
+            value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006404E0(reinterpret_cast<void*>(static_cast<uintptr_t>(base)), reinterpret_cast<const char*>(static_cast<uintptr_t>(arg4)))));
         }
 
         using SlotFn = void (*)(uint32_t self, uint32_t arg);
@@ -3954,12 +3760,8 @@ uint32_t fn_005A0AC0(uint32_t self, uint32_t arg2, uint32_t arg3, uint32_t arg4,
 // [0x005A2240] sub_005A2240 (254 bytes)
 namespace lift_005A2240 {
 // Callees (direct call syntax, signatures recovered from call sites).
-extern int ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
 // 0x006A6DD2: thunk to MSVCR80!_CxxThrowException (cdecl, noreturn).
-extern void ext_006A6DD2(const void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // 0x00478910: StringMapTree::insertUnique (result {iterator, bool} written to out).
-extern void ext_00478910(void* self, void* out, const void* key); // StringMapTree::insertUnique_00478910
 
 // Data referenced by the original asm.
 extern int mem_00A2E46C;   // .data: pointer to a message literal
@@ -3979,14 +3781,14 @@ uint32_t fn_005A2240(void* self, std::string key, uint32_t value) {
 
     std::string keyCopy(key);
 
-    if (ext_005DF5C0(self) != 0) {
+    if (static_cast<int>(ext_005DF5C0(self)) != 0) {
         // Message literal pointer stored in mem_00A2E46C (32-bit VA, truncated on purpose).
         const char* msg = reinterpret_cast<const char*>(
             static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A2E46C)));
         std::string text(msg);
         std::string extra;
         unsigned char exc[0x10] = {};
-        ext_004142E0(exc, &text, &extra);
+        (static_cast<void>(&extra), ext_004142E0(exc, &text));
         // ThrowInfo for the exception type at VA 0x009D1278.
         ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
@@ -4001,14 +3803,9 @@ uint32_t fn_005A2240(void* self, std::string key, uint32_t value) {
 
 // [0x005A4FE0] sub_005A4FE0 (297 bytes)
 namespace lift_005A4FE0 {
-extern void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4); // TreeIterator_EraseRange_005A0910
 // Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
-extern void ext_005AE480(void* self, void* chain); // ReleaseChainNodes
 // Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
-extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
-extern void* ext_0060E4A0(void* elem); // dispatchNamedItemFactory_0060E4A0
 // Known callee 0x005A3500: sub_005A3500 (Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).)
-extern void ext_005A3500(void* self, void* arg); // forwardVirtualStringToMember
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
 extern int mem_00925134; // "P{b"
 
@@ -4062,7 +3859,7 @@ void __thiscall fn_005A4FE0(void* self, void* arg) {
     void* sentinel = static_cast<uint8_t*>(self) + 0x55c;
 
     void* head = lift_field<void*>(self, 0x560);
-    ext_005A0910(sentinel, sentinel, lift_field<void*>(head, 0), sentinel, head);
+    (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(head, 0))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel))));
 
     head = lift_field<void*>(self, 0x560);
     ext_005AE480(sentinel, lift_field<void*>(head, 4));
@@ -4116,14 +3913,9 @@ void __thiscall fn_005A4FE0(void* self, void* arg) {
 namespace lift_005A5110 {
 // @name GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::rebuildFromRange
 // @summary Auto-lifted identical-shape clone of 0x005A4FE0 (Unknown::rebuildFromRange_005A4FE0).
-extern void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4); // TreeIterator_EraseRange_005A0910
 // Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
-extern void ext_005AE480(void* self, void* chain); // ReleaseChainNodes
 // Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
-extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
-extern void* ext_00610400(void* elem); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::LookupAndInvokeWithStringKey
 // Known callee 0x005A3500: sub_005A3500 (Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).)
-extern void ext_005A34C0(void* self, void* arg); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::forwardVirtualStringToMember_005A34C0
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
 extern int mem_00925134; // "P{b"
 
@@ -4175,7 +3967,7 @@ void __thiscall fn_005A5110(void* self, void* arg) {
     void* sentinel = static_cast<uint8_t*>(self) + 0x550;
 
     void* head = lift_field<void*>(self, 0x554);
-    ext_005A0910(sentinel, sentinel, lift_field<void*>(head, 0), sentinel, head);
+    (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(head, 0))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel))));
 
     head = lift_field<void*>(self, 0x554);
     ext_005AE480(sentinel, lift_field<void*>(head, 4));
@@ -4229,7 +4021,6 @@ void __thiscall fn_005A5110(void* self, void* arg) {
 namespace lift_005A2F30 {
 struct MsvcString { unsigned char raw[0x1c]; };
 
-extern void* ext_005A2340(void* self, void* out, MsvcString arg_str); // validateStateAndDelegate
 extern uint32_t mem_00924FE0;
 
 // @name Endorphin::registerNamed
@@ -4241,7 +4032,7 @@ void* sub_005A2F30(void* self, const MsvcString* name, void* out) {
         // string copy-ctor imported via mem_00924FE0 (MSVCP80 basic_string copy ctor)
         (void)mem_00924FE0;
         MsvcString copy = *name;
-        ext_005A2340((char*)self + 0x5e0, out, copy);
+        (static_cast<void>((char*)self + 0x5e0), static_cast<void>(out), static_cast<void>(copy), ext_005A2340());
         *(void**)((char*)out + 0x174) = self;
     }
     return nullptr;
@@ -4252,7 +4043,6 @@ void* sub_005A2F30(void* self, const MsvcString* name, void* out) {
 namespace lift_005A35D0 {
 struct MsvcString { uint8_t raw[0x1c]; };
 
-extern void* ext_005A1C90(void* self, void* out, MsvcString arg_str); // ext_005A1C90
 extern uint32_t mem_00924FE0; // IAT: basic_string copy ctor
 
 // @name Owner::attachChild
@@ -4271,7 +4061,7 @@ void* Owner_attachChild(void* self, void* child)
     MsvcString tmp;
     using CopyCtor = void* (*)(void* thisp, const void* other);
     ((CopyCtor)(uintptr_t)mem_00924FE0)(&tmp, src);
-    return ext_005A1C90((char*)self + 0x5a4, nullptr, tmp);
+    return reinterpret_cast<void* (*)(void*, void*, MsvcString)>(ext_005A1C90)((char*)self + 0x5a4, nullptr, tmp);
 }
 } // namespace lift_005A35D0
 
@@ -4287,9 +4077,6 @@ struct MsvcString {
     uint8_t data[0x1c];
 };
 
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_005A71E0(void* self); // VMCSModes::DefaultImplementation::DefaultImplementation
-extern void* ext_005A2040(void* self, void* out, MsvcString arg_str); // validateStateAndDelegate
 
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924FE0;
@@ -4302,7 +4089,7 @@ extern void __thiscall sub_005A7320(void* self, const MsvcString* name, void* it
         item = mem ? ext_005A71E0(mem) : nullptr;
     }
     lift_field<MsvcString>(item, 0x04) = *name;
-    ext_005A2040(static_cast<uint8_t*>(self) + 0x568, item, *name);
+    reinterpret_cast<void* (*)(void*, void*, MsvcString)>(ext_005A2040)(static_cast<uint8_t*>(self) + 0x568, item, *name);
 }
 } // namespace lift_005A7320
 
@@ -4323,7 +4110,6 @@ namespace lift_005A7060 {
 
 
     extern uint32_t mem_00924FE8;
-    uint32_t __thiscall ext_00555470(void* self);
 
 using string_ctor_t = void (__thiscall*)(void*);
 
@@ -4339,7 +4125,7 @@ void* __thiscall fn_005A7060(void* self) {
     *reinterpret_cast<uint32_t*>(base + 0x24) = 0x0095E808;
 
     void* tree = base + 0x28;
-    uint32_t head = ext_00555470(tree);
+    uint32_t head = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00555470(tree)));
     *reinterpret_cast<uint32_t*>(base + 0x2C) = head;
 
     auto* head_bytes = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(head));
@@ -4360,10 +4146,6 @@ void* __thiscall fn_005A7060(void* self) {
 namespace lift_005A7120 {
 extern void* mem_00924FF4;
 struct TreeIter;
-extern TreeIter* __thiscall ext_005A5690(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
-extern void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
-extern void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
-extern void ext_006A5C5C(void); // thunk_MFC80_ord_764
 
 // @name SomeClass::~SomeClass
 // @class SomeClass
@@ -4386,7 +4168,7 @@ extern void __fastcall fn_005A7120(void* self)
     void* head = *(void**)(tree + 4);
     void* first = *(void**)head;
     uint32_t ret_[4];
-    ext_005A5690(tree, (TreeIter*)ret_, tree, first, tree, head);
+    ext_005A5690(tree, (TreeIter*)ret_, tree, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)), tree, head);
     typedef void(__cdecl* Free)(void*);
     ((Free)ext_006A5C5C)(*(void**)(tree + 4));
     *(uint32_t*)(tree + 4) = 0;
@@ -4406,14 +4188,12 @@ namespace lift_005A0FF0 {
 // @field Unknown +0x5a4 void* field_0x5a4
 
 
-extern void* __thiscall ext_005A0640(void* self, const void* arg0); // ResolveOrThrowMissing
-extern void* __thiscall ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
 extern void* mem_00924FC4;
 extern void* mem_00924FE0;
 
 extern void* __thiscall fn_005A0FF0(void* self, const void* arg0) {
     (void)mem_00924FE0;
-    void* found = ext_005DF5C0(static_cast<char*>(self) + 0x5a4, arg0);
+    void* found = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(arg0), ext_005DF5C0(static_cast<char*>(self) + 0x5a4))));
     if (found != nullptr) {
         return found;
     }
@@ -4441,7 +4221,6 @@ struct MsvcStringParam {
 
 extern uint32_t mem_00924FC4;
 extern uint32_t mem_00924FE0;
-void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key);
 
 // @name findNamedObject
 // @summary Looks up a named object in two tree maps or falls back to an embedded subobject if its name matches.
@@ -4452,7 +4231,7 @@ void* __thiscall fn_005A0F70(void* self, const MsvcStringParam* key) {
     (void)mem_00924FC4;
     (void)mem_00924FE0;
     uint8_t* base = static_cast<uint8_t*>(self);
-    if (void* found = ext_005DF5C0(base + 0x5a4, *key)) {
+    if (void* found = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(*key), ext_005DF5C0(base + 0x5a4))))) {
         return found;
     }
 
@@ -4465,7 +4244,7 @@ void* __thiscall fn_005A0F70(void* self, const MsvcStringParam* key) {
         return subobj;
     }
 
-    return ext_005DF5C0(base + 0x58c, *key);
+    return reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(*key), ext_005DF5C0(base + 0x58c))));
 }
 } // namespace lift_005A0F70
 
@@ -4481,17 +4260,15 @@ struct MsvcStringParam {
 };
 
 extern void* mem_00924FE0;
-void* ext_005DF5C0(void* self, MsvcStringParam key);
-void __thiscall ext_005BF4E0(void* self, const MsvcStringParam* key);
 
 void __thiscall fn_005A19D0(void* self, const MsvcStringParam* ownerName, const MsvcStringParam* objectName) {
     (void)mem_00924FE0;
     void* ownerMap = static_cast<uint8_t*>(self) + 0x598;
-    if (!ext_005DF5C0(ownerMap, *ownerName)) {
+    if (!reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(*ownerName), ext_005DF5C0(ownerMap))))) {
         return;
     }
-    void* owner = ext_005DF5C0(ownerMap, *ownerName);
-    ext_005BF4E0(owner, objectName);
+    void* owner = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(*ownerName), ext_005DF5C0(ownerMap))));
+    ext_005BF4E0(owner, const_cast<void*>(static_cast<const void*>(objectName)));
 }
 } // namespace lift_005A19D0
 
@@ -4501,9 +4278,7 @@ namespace lift_005A03C0 {
 // @class StringVector
 // @summary Auto-lifted identical-shape clone of 0x00596B80 (copyTreeRangeStringValues).
 // Known callee 0x00595AF0: TreeIterator::advanceToSuccessor (Advances a red-black-tree iterator to its in-order successor (stored at this+0x04), with _invalid_parameter_noinfo reporting on null/sentinel inputs.)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 extern uintptr_t mem_00925134;  // IAT slot: MSVCR80!_invalid_parameter_noinfo
 extern uintptr_t mem_00924FE0;  // IAT slot: MSVCP80 basic_string copy ctor (thiscall)
 extern uintptr_t mem_00924FF4;  // IAT slot: MSVCP80 basic_string dtor (thiscall)
@@ -4558,7 +4333,7 @@ uint32_t fn_005A03C0(uint32_t tree, uint32_t node, uint32_t container, uint32_t 
         for (uint32_t p = outStart; p != cur; p += kStringSize) {
             dtor(as_ptr(p));
         }
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     }
 
     return cur;
@@ -4568,9 +4343,7 @@ uint32_t fn_005A03C0(uint32_t tree, uint32_t node, uint32_t container, uint32_t 
 // [0x005A28A0] sub_005A28A0 (83 bytes)
 namespace lift_005A28A0 {
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
 extern int mem_00925134; // "P{b"
 
 // @name NMData::CalibrationData::forEachAdvanceInvoke_005A28A0
@@ -4603,14 +4376,13 @@ void fn_005A28A0(void* slot1, void* slot2, void* slot3, void* end) {
             reinterpret_cast<void (*)()>(invalid_handler)();
         }
 
-        ext_006A5C5C(lift_field<uint32_t>(edi, 0x28));
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(edi, 0x28))));
     }
 }
 } // namespace lift_005A28A0
 
 // [0x005A0910] sub_005A0910 (86 bytes)
 namespace lift_005A0910 {
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern int mem_00925134; // "P{b"
 
 // @name TreeIterator_EraseRange_005A0910
@@ -4661,11 +4433,8 @@ void fn_005A0910(uint32_t first_node, uint32_t first_cont, uint32_t head, uint32
 // [0x005A0970] sub_005A0970 (94 bytes)
 namespace lift_005A0970 {
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // Known callee 0x00621B70: Unknown::clearStringPairVector
-extern void ext_00621B70(void* self); // TreeNode::clearStringPairVector
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 // IAT slot 0x00925134 holding _invalid_parameter_noinfo; called on invalid iterator state.
 extern void (*mem_00925134)(void); // "P{b"
 
@@ -4699,7 +4468,6 @@ void fn_005A0970(void* a1, void* a2, void* a3, void* a4) {
 // [0x005A6300]
 namespace lift_005A6300 {
 extern void (__cdecl *mem_00925134)(); // "P{b"
-extern void __thiscall ext_0059A140(void* self, void* out, void* vec, uint32_t* pos, const uint32_t* value); // vectorRangeInsertHelper
 
 // @name Vector::insertUnique
 // @class Vector
@@ -4740,15 +4508,13 @@ void __thiscall fn_005A6300(void* self, const uint32_t* target) {
 
     if (it == cur_end) {
         uint32_t out[2];
-        ext_0059A140(self, out, self, it, target);
+        ext_0059A140(self, out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(it)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)));
     }
 }
 } // namespace lift_005A6300
 
 // [0x005A1490] sub_005A1490 (153 bytes)
 namespace lift_005A1490 {
-extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern const char* mem_00A9EE30;
 extern int mem_00925134; // "P{b"
 
@@ -4807,17 +4573,13 @@ struct TreeIter {
 };
 
 extern void (__thiscall *mem_00924FF4)(void* self);
-void __stdcall ext_005A28A0(TreeIter first, TreeIter last);
-TreeIter* __thiscall ext_005AEC70(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
-void __cdecl ext_006A5C5C(void* ptr);
-void __fastcall ext_0065F440(void* self);
 
 extern void __fastcall fn_005A7280(void* self) {
     void* tree = static_cast<uint8_t*>(self) + 0x20;
     void* head = lift_field<void*>(self, 0x24);
     void* firstNode = *static_cast<void**>(head);
 
-    ext_005A28A0(TreeIter{tree, firstNode}, TreeIter{tree, head});
+    ext_005A28A0(tree, firstNode, tree, head);
 
     head = lift_field<void*>(tree, 0x4);
     firstNode = *static_cast<void**>(head);
@@ -4837,9 +4599,7 @@ extern void __fastcall fn_005A7280(void* self) {
 // [0x005A1710] sub_005A1710 (177 bytes)
 namespace lift_005A1710 {
 // Known callee 0x00647F30: sub_00647F30 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
-extern float ext_00647F30(void* self); // VMCSModes::DefaultImplementation::GetIndirectField_0x5c_0x00
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern void* mem_00925134; // "P{b"
 
 // @name VMCSModes::DefaultImplementation::sumNodeFloatField_005A1710
@@ -4892,7 +4652,7 @@ void fn_005A1710(void* self) {
             owner = lift_field<void*>(it.node, 0x28);
             void* sub = lift_field<void*>(owner, 0x158);
             void* target = lift_field<void*>(sub, 0xAC);
-            lift_field<float>(self, 0x4F4) += ext_00647F30(target);
+            lift_field<float>(self, 0x4F4) += static_cast<float>(ext_00647F30(target));
         }
 
         ext_00673C20(&it);
@@ -4902,8 +4662,6 @@ void fn_005A1710(void* self) {
 
 // [0x005A3F20] sub_005A3F20 (177 bytes)
 namespace lift_005A3F20 {
-extern void* ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern int mem_00924FE0;
 extern int mem_00925134; // "P{b"
 
@@ -4918,7 +4676,7 @@ void fn_005A3F20(void* self, const void* key) {
     (void)&mem_00925134;
 
     uint8_t* self_bytes = reinterpret_cast<uint8_t*>(self);
-    if (ext_005DF5C0(self_bytes + 0x568, key) == nullptr) {
+    if (reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(self_bytes + 0x568)))) == nullptr) {
         return;
     }
 
@@ -4956,8 +4714,6 @@ void fn_005A3F20(void* self, const void* key) {
 
 // [0x005A3580]
 namespace lift_005A3580 {
-extern void* __thiscall ext_005A1C90(void* self, void* obj, uint8_t key_buf[28]); // Owner::validateStateAndDelegate
-extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList); // Node::addChild
 extern uint32_t mem_00924FE0;
 
 typedef void* (__thiscall* GetNameFn)(void* self);
@@ -4987,8 +4743,6 @@ void __thiscall fn_005A3580(void* self, void* obj)
 
 // [0x005A1070]
 namespace lift_005A1070 {
-void __thiscall ext_00586300(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2);
-void __fastcall ext_00673C20(void* iter);
 
 extern uint32_t mem_00B40640;
 extern void(__cdecl* mem_00925134)(); // "P{b"
@@ -5060,8 +4814,6 @@ extern void* mem_00924FF4;
 extern void* mem_00A88880;
 extern void* mem_00A88884;
 
-extern bool __cdecl ext_00664B20(const void* a, const void* b); // StdStringContainsCStr
-extern int __cdecl ext_00664A80(void* str, const char* find_str, const char* replace_str, bool only_first); // replaceString
 
 // @name swapPairedSubstring
 // @summary Copies a std::string and swaps occurrences of one paired global string for the other if present.
@@ -5104,10 +4856,8 @@ void* __stdcall sub_005AC3D0(void* dst_str, const void* src_str) {
 namespace lift_005AF940 {
 // Known callee 0x005AC3D0: swapPairedSubstring (Copies a std::string and swaps occurrences of one paired global string for the other if present.)
 // Declared with the two-pointer signature; caller passes self in ecx (ignored by the stdcall callee).
-extern void* ext_005AC3D0(void* dst_str, const void* src_str); // swapPairedSubstring
 
 // Known callee 0x005AF8E0 (84B, unnamed): thiscall, self in ecx, then (srcObj, value) on the stack.
-extern void ext_005AF8E0(void* self, void* srcObj, uint32_t value); // insertPairIntoBimap
 
 // Import / rdata constants referenced by the original asm.
 // mem_00924FF4 is the MSVCP80 basic_string destructor IAT slot.
@@ -5158,7 +4908,7 @@ void fn_005AF940(void* self, void* vec, void* srcObj) {
         }
 
         if (it == last) {
-            ext_005AF8E0(self, srcObj, key);
+            ext_005AF8E0(self, srcObj, reinterpret_cast<void*>(static_cast<uintptr_t>(key)));
         }
     }
 
@@ -5170,7 +4920,6 @@ void fn_005AF940(void* self, void* vec, void* srcObj) {
 // [0x005AC9C0] sub_005AC9C0 (286 bytes)
 namespace lift_005AC9C0 {
 // Known callee 0x006657F0: Unknown::InitVtblAndArg (stores vtable, arg at +0x04, zeroes +0x08/+0x0C; returns self)
-extern void* ext_006657F0(void* self, uint32_t arg); // Command::InitVtblAndArg
 extern int mem_0095F564;
 extern int mem_00B40640;
 
@@ -5237,8 +4986,6 @@ void* fn_005AC9C0(void* self, void* peer, uint32_t mode, const float* vals) {
 
 // [0x005AFA60] sub_005AFA60 (140 bytes)
 namespace lift_005AFA60 {
-extern void ext_005AF940(void* self, void* vec, void* srcObj); // copyResolvedStringAndAppendIfMissing
-extern void ext_005AFA60(void* self, void* vec, void* srcObj); // recurseChildrenCopyResolvedStrings
 extern void (*mem_00925134)(); // "P{b"
 
 // @name recurseChildrenCopyResolvedStrings
@@ -5273,9 +5020,6 @@ void fn_005AFA60(void* self, void* vec, void* src) {
 // [0x005AFFD0]
 namespace lift_005AFFD0 {
 extern void (__cdecl *mem_00925134)(); // "P{b"
-extern void __thiscall ext_005AF8E0(void* self, void* obj, void* arg3); // insertPairIntoBimap
-extern void __thiscall ext_005AF940(void* self, void* vec, void* srcObj); // copyResolvedStringAndAppendIfMissing
-extern void __thiscall ext_005AFA60(void* self, void* vec, void* src); // recurseChildrenCopyResolvedStrings
 
 // @name appendObjectResolvedStringsIfNew
 // @summary If obj is absent from the pointer vector, appends its resolved string and, when its vtable check passes and its +0x94 child is non-null, copies strings from that child and recurses.
@@ -5331,15 +5075,10 @@ void __thiscall fn_005AFFD0(void* self, void* vec, void* obj, void* arg3) {
 // [0x005A4EB0] sub_005A4EB0 (293 bytes)
 namespace lift_005A4EB0 {
 // Known callee 0x005A0910: TreeIterator_EraseRange_005A0910 (Walks a tree iterator from first toward last_cont, advancing it and deleting each visited node's payload (vtable slot 0, scalar-deleting dtor).)
-extern void ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4); // TreeIterator_EraseRange_005A0910
 // Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain: for each node, releases its child chain, destroys its string member, and invokes the cleanup thunk.)
-extern void ext_005AE480(void* self, void* chain); // ReleaseChainNodes
 // Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or an element's vfunc(+0xC)(1) returns true)
-extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x005F28D0: Unknown::initFromKeyedRecord_005F28D0 (Copies the std::string at arg+0x04 into a temporary, looks up the static registry entry keyed by it, stores arg2/arg3 into the entry at +0x18C/+0x190 (copying the byte at arg3+0x178 into +0x178 when arg3 is non-null), then invokes the entry's vtable slot 0x54 with arg1; returns the entry.)
-extern void* ext_005F28D0(void* arg1, void* arg2, void* arg3); // NMData::NullRelationshipData::initFromKeyedRecord_005F28D0
 // Known callee 0x005A3580: Owner::addObject (If obj is non-null, set its owner at +0x18C, insert it by name into the map at +0x58C, and add it as a child node at +0x4.)
-extern void ext_005A3580(void* self, void* obj); // Owner::addObject
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (called as a no-argument handler).
 extern int mem_00925134; // "P{b"
 
@@ -5383,7 +5122,7 @@ void fn_005A4EB0(void* self, void* arg) {
 
     void* s = lift_field<void*>(self, 0x590);
     void* s0 = lift_field<void*>(s, 0);
-    ext_005A0910(list, list, s0, list, s);
+    (static_cast<void>(s), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(list))));
 
     void* chain = lift_field<void*>(s, 4);
     ext_005AE480(list, chain);
@@ -5448,16 +5187,6 @@ void fn_005A4EB0(void* self, void* arg) {
 // [0x005A3C10] sub_005A3C10 (295 bytes)
 namespace lift_005A3C10 {
 // Callees (declared with their real prototypes so the calls below type-check).
-extern void ext_005EBB60(void* self, uint32_t arg1);       // Unknown::releaseSubobjectAndForwardRange
-extern void ext_00673C20(void* self);                       // sub_00673C20 (advanceCursorSkipFlagged clone), advances iterator in place
-extern void ext_005BE990();                                 // sub_005BE990 (callback passed by address)
-extern void* ext_005B8EA0(void* out, void* first_container, void* first_node,
-                              void* last_container, void* last_node, void* fn_ptr,
-                              uint32_t offset);                 // forEachNodeCallWithOffset
-extern void ext_0059DEC0();                                 // sub_0059DEC0 (virtual dispatch thunk, callback by address)
-extern void ext_0060BB70();                                 // sub_0060BB70 (callback by address)
-extern void* ext_00596A70(void* out, void* begin_container, void* begin_node,
-                              void* end_container, void* end_node, void* fn); // forEachTreeNode
 
 // CRT _invalid_parameter_noinfo IAT slot used by the original checked-iterator asserts.
 // Those asserts are no-ops in release, so only the reference is kept here.
@@ -5538,12 +5267,7 @@ void fn_005A3C10(void* self, uint32_t arg1) {
     {
         uint32_t treeC = lift_field<uint32_t>(self, 0x560);
         uint8_t result[32]{};
-        ext_00596A70(result,
-                     base + 0x55c,
-                     addr_ptr(lift_field<uint32_t>(addr_ptr(treeC), 0)),
-                     base + 0x55c,
-                     addr_ptr(treeC),
-                     reinterpret_cast<void*>(&ext_0060BB70));
+        ext_00596A70(reinterpret_cast<void**>(result), base + 0x55c, addr_ptr(lift_field<uint32_t>(addr_ptr(treeC), 0)), base + 0x55c, addr_ptr(treeC), reinterpret_cast<void*>(&ext_0060BB70));
     }
 
     // 6) If an owned object is present, call its vtable slot 0 with flag 1
@@ -5565,15 +5289,10 @@ void fn_005A3C10(void* self, uint32_t arg1) {
 // [0x005A4220] sub_005A4220 (295 bytes)
 namespace lift_005A4220 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new(size))
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00870AD0: sub_00870AD0 (Auto-lifted identical-shape clone of 0x008709B0 (NMData::Marker::Marker).)
-extern void* ext_00870AD0(void* self, void* arg); // NMData::Marker::Marker
 // Known callee 0x00587920: Node::addChild (Adds a child node, optionally appending to the list at +0x6c, sets its parent, inserts it uniquely into +0x7c, updates depths, and sets its sibling index at +0x9c.)
-extern void ext_00587920(void* self, void* child, uint8_t addToList); // Node::addChild
 // Known callee 0x005A2F30: Endorphin::registerNamed (If out is non-null, copies the string, forwards it to the sub-object at +0x5e0 and stores this into out+0x174.)
-extern void* ext_005A2F30(void* self, void* name); // Endorphin::registerNamed
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // MSVCR80!_invalid_parameter_noinfo IAT slot
 extern int mem_00925134; // "P{b"
 // MSVCP80 std::string operator== IAT slot
@@ -5629,13 +5348,13 @@ extern void fn_005A4220(void* arg0, void* arg1) {
             static_cast<uint8_t*>(entry) + 0x154, key);
 
         if (eq) {
-            void* created = ext_006A5C62(0x178);
+            void* created = ext_006A5C62(static_cast<uint32_t>(0x178));
             void* child = nullptr;
             if (created != nullptr) {
                 if (node == lift_field<void*>(cont, 4)) {
                     invalid_parameter_noinfo();
                 }
-                child = ext_00870AD0(created, lift_field<void*>(node, 0x28));
+                child = ext_00870AD0(created, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(node, 0x28))));
             }
 
             ext_00587920(arg0, child, 0);
@@ -5653,15 +5372,10 @@ extern void fn_005A4220(void* arg0, void* arg1) {
 // [0x005A17D0] sub_005A17D0 (298 bytes)
 namespace lift_005A17D0 {
 // Known callee 0x00582A70: Matrix4x4::isIdentity (Checks whether a 4x4 float matrix is the identity matrix within 1e-6 tolerance.)
-extern bool ext_00582A70(void* self, uint32_t unused); // Matrix4x4::isIdentity
 // Known callee 0x005A0F70: findNamedObject (Looks up a named object in two tree maps or falls back to an embedded subobject if its name matches.)
-extern void* ext_005A0F70(void* self, const void* key); // findNamedObject
 // Known callee 0x00486E30: sub_00486E30 (Auto-lifted identical-shape clone of 0x005E0B20 (TreeIterator::increment).)
-extern void ext_00486E30(void* self); // TreeIterator::increment
 // Known callee 0x00586D00: Unknown::markSubtreeFlag (Sets byte flag at +0xE0 to 1, then recursively calls itself on each child pointer in [+0x80, +0x84).)
-extern void ext_00586D00(void* self); // markSubtreeFlag
 // Known callee 0x005A1070: sub_005A1070 (Initializes subobject +0x08, processes node +0x160 and all nodes in tree +0x58C via ext_00586300.)
-extern void ext_005A1070(void* self, uint32_t arg0); // processNodeTree
 extern int mem_0094CE80;
 // IAT slot for MSVCR80!_invalid_parameter_noinfo: only used by MSVC iterator-debug
 // assertions (boilerplate, not part of the function's logic). Referenced for metadata only.
@@ -5739,13 +5453,9 @@ void fn_005A17D0(void* self, uint8_t* p, uint32_t arg2) {
 namespace lift_005A2640 {
 // Known callee 0x005A0810: sub_005A0810 (Auto-lifted identical-shape clone of 0x0042C0D0, TreeMap::insertUnique).
 // ecx = tree (this+4), stack: ret (InsertResult*), val (key copy).
-extern void* ext_005A0810(void* self, void* ret, const void* val); // TreeMap::insertUnique
 // Known callee 0x004F9EA0: initStaticObjectOnce_004F9EA0 (one-time static initializer; returns the object's address).
-extern void* ext_004F9EA0(void); // initStaticObjectOnce_004F9EA0
 // Known callee 0x004142E0: ConstructPrefixedExceptionMessage_004142E0 (ecx = exception object, one stack arg = message).
-extern void* ext_004142E0(void* self, const void* msg); // ConstructPrefixedExceptionMessage_004142E0
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException.
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 // IAT slots: MSVCP80 std::basic_string copy ctor and dtor, MSVCR80 _invalid_parameter_noinfo.
 extern void* mem_00924FE0;
@@ -5804,7 +5514,7 @@ void* fn_005A2640(void* self, const void* key, const void* second) {
         void* msg = ext_004F9EA0();
         uint8_t exc_buf[0x34]{};
         ext_004142E0(exc_buf, msg);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     // Validity checks: the asm calls _invalid_parameter_noinfo on a null
@@ -5824,13 +5534,9 @@ void* fn_005A2640(void* self, const void* key, const void* second) {
 // [0x005A1BA0] sub_005A1BA0 (229 bytes)
 namespace lift_005A1BA0 {
 // Known callee 0x00474540: StringMapTree::insertUnique (thiscall, self = map at +0x04; stack args: out pair<iterator,bool>, key).
-extern void* ext_00474540(void* self, void* ret, const void* key); // StringMapTree::insertUnique_00474540
 // Known callee 0x0059E340: one-time guarded initializer; returns the static object's address.
-extern void* ext_0059E340(const void* arg); // StaticObject_GuardedInit_0059E340
 // Known callee 0x004142E0: constructs the exception object (thiscall, one stack arg).
-extern void* ext_004142E0(void* self, const void* arg); // ConstructPrefixedExceptionMessage_004142E0
 // Known callee 0x006A6DD2: IAT thunk forwarding to MSVCR80!_CxxThrowException.
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // _ThrowInfo passed to _CxxThrowException (duplicate-binding error).
 extern int mem_009D1278;
 // IAT slot holding MSVCR80!_invalid_parameter_noinfo.
@@ -5857,7 +5563,7 @@ void* fn_005A1BA0(void* self, const std::string* key, const std::string* value) 
     if (lift_field<uint8_t>(ret, 8) == 0) {
         // Key already present: build the exception object and throw.
         alignas(8) unsigned char exc[0x20] = {};
-        ext_004142E0(exc, ext_0059E340(key));
+        ext_004142E0(exc, (static_cast<void>(key), ext_0059E340()));
         ext_006A6DD2(exc, &mem_009D1278);
     }
 
@@ -5882,9 +5588,6 @@ namespace lift_005A3DF0 {
 // @field Unknown +0x5a4 void* field_0x5a4
 // @field Unknown +0x5a8 void* field_0x5a8
 
-extern void __thiscall ext_005B0780(void* self); // call_DestroyNodeChain
-extern void* __thiscall ext_005A2640(void* self, const void* key, const void* second); // NMData::PoseData::insertUniqueChecked_005A2640
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern void* (__thiscall* mem_00924FDC)(void* self, const void* rhs);
 extern void (*mem_00925134)(void); // "P{b"
 extern void* mem_00B40640;
@@ -5970,19 +5673,12 @@ void __thiscall fn_005A3DF0(void* self, void* a, void* b) {
 // [0x005A9D50] sub_005A9D50 (214 bytes)
 namespace lift_005A9D50 {
 // Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94; returns the container address.)
-extern void* __stdcall ext_006798D0(void* a, const void* b); // getGlobalContainer
 // Known callee 0x005A9C90: sub_005A9C90 (Auto-lifted identical-shape clone of 0x00476430 (Unknown::lookupStringKeyedValue).)
-extern void __thiscall ext_005A9C90(void* self); // lookupStringKeyedValue
 // Known callee 0x006790C0: Unknown::trimSuffixAndInsertKey_006790C0 (Copies a string into a temp, trims it, and inserts it as a key into the map at this+0x14.)
-extern void __thiscall ext_006790C0(void* self); // trimSuffixAndInsertKey_006790C0
 // Known callee 0x005A6E60: sub_005A6E60 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
-extern void __thiscall ext_005A6E60(void* self, uint32_t arg0); // InvokeWithStaticInitAndStringArg
 // Known callee 0x005A6EE0: sub_005A6EE0 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
-extern void __thiscall ext_005A6EE0(void* self, uint32_t arg0); // InvokeWithStaticInitAndStringArg
 // Known callee 0x005A6F60: sub_005A6F60 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
-extern void __thiscall ext_005A6F60(void* self, uint32_t arg0); // InvokeWithStaticInitAndStringArg
 // Known callee 0x005A6FE0: sub_005A6FE0 (Auto-lifted identical-shape clone of 0x0048C1A0 (InvokeWithStaticInitAndStringArg).)
-extern void __thiscall ext_005A6FE0(void* self, uint32_t arg0); // InvokeWithStaticInitAndStringArg
 // IAT slot: MSVCP80 std::string(const char*) constructor
 extern uint32_t mem_00924FE4;
 // IAT slot: MSVCP80 std::string destructor
@@ -6002,22 +5698,22 @@ void fn_005A9D50() {
     uint8_t* s2 = frame + 0x04;
     uint8_t* s1 = frame + 0x20;
 
-    void* container = ext_006798D0(frame, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00945310)));
-    ext_005A9C90(container);
+    void* container = (static_cast<void>(frame), static_cast<void>(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00945310))), ext_006798D0());
+    ext_005A9C90(container, static_cast<uint32_t*>(nullptr), static_cast<uint32_t>(0));
 
     strCtor(s1, "BackGroundData");
     strCtor(s2, "CharacterData");
 
-    container = ext_006798D0(s2, s1);
-    ext_006790C0(container);
+    container = (static_cast<void>(s2), static_cast<void>(s1), ext_006798D0());
+    ext_006790C0(container, static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 
     strDtor(s2);
     strDtor(s1);
 
-    ext_005A6E60(frame, 0x0095ED70);
-    ext_005A6EE0(frame, 0x0095ED68);
-    ext_005A6F60(frame, 0x0095ED60);
-    ext_005A6FE0(frame, 0x0095ED50);
+    ext_005A6E60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame)), 0x0095ED70);
+    ext_005A6EE0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame)), 0x0095ED68);
+    ext_005A6F60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame)), 0x0095ED60);
+    ext_005A6FE0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame)), 0x0095ED50);
 }
 } // namespace lift_005A9D50
 
@@ -6025,8 +5721,6 @@ void fn_005A9D50() {
 namespace lift_005A2F70 {
 struct MsvcString { unsigned char raw[0x1c]; };
 
-extern void* ext_005A1F90(void* self); // Endorphin::ResolveOrThrowMissing
-extern void ext_00623970(void* self, const void* arg1, void* arg2); // insertUniqueKeyCopy_00623970
 extern uint32_t mem_00924FE0;
 
 // @name Endorphin::forwardNamedEntry
@@ -6040,7 +5734,7 @@ void* sub_005A2F70(void* self, const MsvcString* arg1, void* arg2) {
     // MSVCP80 basic_string copy-ctor imported via mem_00924FE0
     (void)mem_00924FE0;
     MsvcString copy = *arg1;
-    void* sub = ext_005A1F90((char*)self + 0x568);
+    void* sub = ext_005A1F90((char*)self + 0x568, static_cast<const void*>(nullptr));
     // Asm passes the value read from the temporary's +0x10 slot as the string argument.
     const void* forwarded = *(const void* const*)(&copy.raw[0x10]);
     ext_00623970(sub, forwarded, arg2);
@@ -6051,11 +5745,8 @@ void* sub_005A2F70(void* self, const MsvcString* arg1, void* arg2) {
 // [0x005A1900] sub_005A1900 (194 bytes)
 namespace lift_005A1900 {
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x0059B5A0: Unknown::mergeRangeEntries_0059B5A0 (Copies a base subobject into a temp, seeks the list iterator to key 1, merges each entry in the [begin,end) range with a looked-up name, then copy-assigns the temp back into the base subobject and destroys it.)
-extern void ext_0059B5A0(void* self); // mergeRangeEntries_0059B5A0
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (holds a function pointer).
 extern void* mem_00925134; // "P{b"
 
@@ -6134,14 +5825,13 @@ void fn_005A1900(void* self) {
 
 // [0x005A0240] sub_005A0240 (308 bytes)
 namespace lift_005A0240 {
-extern void ext_004E76B0(uint32_t* first, uint32_t* mid, uint32_t* last); // SortMedianPivot
 
 // @name partitionByMedianOfThree_005A0240
 // @summary Three-way partition of DWORD range [first,last) around a median-of-3 pivot; writes the equal-to-pivot run bounds to out[0] (begin) and out[1] (end).
 void fn_005A0240(uint32_t** out, uint32_t* first, uint32_t* last) {
     // P: pivot position (mid), Q: end of equal run [P,Q), I: scan-up pointer, J: scan-down pointer.
     uint32_t* P = first + (last - first) / 2;
-    ext_004E76B0(first, P, last - 1);
+    ext_004E76B0(reinterpret_cast<DWORD*>(first), reinterpret_cast<DWORD*>(P), reinterpret_cast<DWORD*>(last - 1));
     uint32_t* Q = P + 1;
 
     // Extend equal run leftward while elements equal *P.
@@ -6222,10 +5912,6 @@ extern int mem_00A9F29C;
 extern int mem_00A9F21C;
 extern int mem_00A9F2F8;
 
-extern uint32_t* __thiscall ext_005AC190(void* self, uint32_t* out, uint32_t key); // lookupStringKeyedValue
-extern void __thiscall ext_005AC030(void* self, const char* s); // InsertCStrIntoSortedVectorChecked_005AC030
-extern void __thiscall ext_005AC0E0(void* self, const char* a1); // insertCStringWithStaticKeyUnique_005AC0E0
-extern void __thiscall ext_006790C0(void* self, const void* a, const void* b); // trimSuffixAndInsertKey_006790C0
 
 // Scoped MSVC std::string temporary (28 bytes), built from a C string and
 // destroyed on scope exit (including unwinding), as the original SEH frame did.
@@ -6280,9 +5966,6 @@ void fn_005AC220(void* self) {
 
 // [0x005A13F0]
 namespace lift_005A13F0 {
-extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void* ext_00623010(void* self, void* parent); // NMData::BackGroundData::rebuildChildEntries_00623010
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern const uint32_t mem_00A9ED78;
 extern int mem_00925134; // "P{b"
 
@@ -6329,8 +6012,6 @@ void fn_005A13F0(void* self, void* arg0) {
 namespace lift_005A2DC0 {
 extern void (*mem_00925134)(); // "P{b"
 extern int (*mem_009251EC)(void*, size_t, const void*, size_t); // "V|b"
-extern uint32_t* ext_00586BE0(uint32_t* out, void* container, uint32_t* begin, void* expectedContainer, uint32_t* end, const uint32_t* key); // findKeyThenCompactTail
-extern void __thiscall ext_00536230(uint8_t* self, const void* owner1, uint32_t* first, const void* owner2, uint32_t* last); // deleteRangeChecked
 
 // @name processAndClearVectorA
 // @class NMData::SceneData
@@ -6400,7 +6081,7 @@ void __thiscall sub_005A2DC0(void* self) {
     if (first > aLast) {
         mem_00925134();
     }
-    ext_00536230(vecA, vecA, first, vecA, aLast);
+    (static_cast<void>(aLast), ext_00536230(vecA, vecA, first, reinterpret_cast<uint32_t*>(const_cast<void*>(static_cast<const void*>(vecA)))));
 
     uint32_t* lastNow = aLast;
     if (aFirst > lastNow) {
@@ -6419,11 +6100,8 @@ void __thiscall sub_005A2DC0(void* self) {
 // [0x005A3FE0] sub_005A3FE0 (358 bytes)
 namespace lift_005A3FE0 {
 // Known callee 0x006239A0: Unknown::copyStringAndForward (Copy-constructs a temporary std::string from the argument and passes it to sub_00623500 on the member at +0x20.)
-extern void ext_006239A0(void* self, const void* src); // NMData::FixedPathJointData::copyStringAndForward
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // Known callee 0x005AE1B0: sub_005AE1B0 (Auto-lifted identical-shape clone of 0x00489E10 (std::_Tree_std_string::erase).)
-extern void* ext_005AE1B0(void* self, void* out_iter, void* it_proxy, void* it_node); // std::_Tree_std_string::erase
 // IAT slot for MSVCP80 std::operator==(const basic_string&, const basic_string&) (cdecl, returns bool).
 extern int mem_00924FC4;
 // IAT slot for MSVCR80 _invalid_parameter_noinfo: iterator-debug guards in the original, omitted (boilerplate).
@@ -6512,9 +6190,6 @@ namespace lift_005AE5B0 {
 // @field UnknownNode +0x48 uint32_t field_0x48
 
 
-extern void __thiscall ext_005AE170(void* self, void* arg); // UnknownNode::ProcessChainRecursive
-extern void* __thiscall ext_005ADD30(void* self, void* ret, const void* val); // TreeMap::insertUnique
-extern void __thiscall ext_005AC8C0(void* iter); // TreeConstIterator::operator++
 
 extern void (__cdecl* mem_00925134)(void); // "P{b"
 extern uint32_t (__thiscall* mem_00925014)(void* self, const char* ptr, uint32_t offset);
@@ -6611,8 +6286,6 @@ namespace lift_005A1150 {
 // @field Self +0x5f4 int32_t current_state
 
 
-extern void __fastcall ext_00673C20(void* iter); // advanceCursorSkipFlagged
-extern void __fastcall ext_005BF5F0(void* self); // propagateToPeersAndHierarchy
 extern void (*mem_00925134)(void); // "P{b"
 
 namespace {
@@ -6781,11 +6454,6 @@ namespace lift_005A0490 {
 // @field Unknown +0x650 void* field_0x650
 
 
-extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
-extern void __thiscall ext_0063F8D0(void* self); // clearOwnedObjects
-extern void __thiscall ext_00640270(void* self, void* name); // assignOrCreateChild
-extern void __thiscall ext_00667030(void* self); // advanceCursorSkipFlagged
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9F0C4;
@@ -6827,7 +6495,7 @@ void __thiscall fn_005A0490(void* self, void* arg) {
             mem_00925134();
         }
 
-        void* r1 = ext_00640110(child, mem_00A9F838);
+        void* r1 = ext_00640110(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         const char* s1 = mem_00924FF0(static_cast<char*>(it.node) + 0x0C);
         ext_0063F8D0(r1);
         StdStringStorage tmp1;
@@ -6858,7 +6526,7 @@ void __thiscall fn_005A0490(void* self, void* arg) {
             }
 
             void* sub_child = ext_006404E0(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F0C4)));
-            void* r2 = ext_00640110(sub_child, mem_00A9F838);
+            void* r2 = ext_00640110(sub_child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
             const char* s2 = mem_00924FF0(cur);
             ext_0063F8D0(r2);
             StdStringStorage tmp2;
@@ -6883,13 +6551,6 @@ struct MsvcString {
     uint32_t words[7];
 };
 
-extern void ext_005A0910(void* self, void* first_cont, void* first_node, void* last_cont, void* last_node); // TreeIterator_EraseRange_005A0910
-extern void ext_005AE480(void* self, void* root); // ReleaseChainNodes
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
-extern void* ext_005A7060(void* self); // GenericLoader::GenericLoader
-extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void* ext_005A2140(void* self, MsvcString arg_str, void* obj); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::validateStateAndDelegate
 
 extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00A9F838;
@@ -6923,7 +6584,7 @@ void fn_005A73B0(void* self, void* arg0) {
     void* const head = host_ptr(lift_field<uint32_t>(tree, 0x4));
     void* const begin_node = host_ptr(lift_field<uint32_t>(head, 0x0));
 
-    ext_005A0910(tree, tree, begin_node, tree, head);
+    (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(begin_node)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree))));
 
     void* const root = host_ptr(lift_field<uint32_t>(head, 0x4));
     ext_005AE480(tree, root);
@@ -6968,7 +6629,7 @@ void fn_005A73B0(void* self, void* arg0) {
             break;
         }
 
-        void* raw = ext_006A5C62(0x54);
+        void* raw = ext_006A5C62(static_cast<uint32_t>(0x54));
         void* obj = (raw != nullptr) ? ext_005A7060(raw) : nullptr;
 
         if (iter1.cont2 == 0) {
@@ -6999,7 +6660,7 @@ void fn_005A73B0(void* self, void* arg0) {
         MsvcString tmp_str{};
         get_name_fn(found, &tmp_str);
 
-        ext_005A2140(tree, tmp_str, obj);
+        reinterpret_cast<void* (*)(void*, MsvcString, void*)>(ext_005A2140)(tree, tmp_str, obj);
 
         if (iter1.ptr >= lift_field<uint32_t>(cont, 0x8)) {
             msvc_invalid_parameter();
@@ -7012,7 +6673,6 @@ void fn_005A73B0(void* self, void* arg0) {
 
 // [0x005ABD70] sub_005ABD70 (175 bytes)
 namespace lift_005ABD70 {
-extern void* ext_0058F200(void* self); // AnimatableTransform::AnimatableTransform
 extern void (*mem_00924FE8)(void* self);
 
 // @name AnimatableTransformSub::AnimatableTransformSub
@@ -7068,14 +6728,6 @@ struct MsvcString {
     uint32_t words[7];
 };
 
-extern void ext_005A0910(void* self, void* first_cont, void* first_node, void* last_cont, void* last_node); // TreeIterator_EraseRange_005A0910
-extern void ext_005AE480(void* self, void* root); // ReleaseChainNodes
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
-extern void* ext_005A71E0(void* self); // VMCSModes::DefaultImplementation::DefaultImplementation
-extern void ext_00623790(void* self, void* arg0); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::deserialize_00623790
-extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void ext_005A7320(void* self, const MsvcString* name, void* item); // insertNamedEntry
 
 extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00A9F838;
@@ -7111,7 +6763,7 @@ void fn_005A7B30(void* self, void* arg0) {
     void* const head = host_ptr(lift_field<uint32_t>(tree, 0x4));
     void* const begin_node = host_ptr(lift_field<uint32_t>(head, 0x0));
 
-    ext_005A0910(tree, tree, begin_node, tree, head);
+    (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(begin_node)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree))));
 
     void* const root = host_ptr(lift_field<uint32_t>(head, 0x4));
     ext_005AE480(tree, root);
@@ -7155,7 +6807,7 @@ void fn_005A7B30(void* self, void* arg0) {
             break;
         }
 
-        void* const allocated = ext_006A5C62(0x2Cu);
+        void* const allocated = ext_006A5C62(static_cast<uint32_t>(0x2Cu));
         void* const entry = allocated ? ext_005A71E0(allocated) : nullptr;
 
         if (it.cont2 == 0 || it.ptr >= lift_field<uint32_t>(host_ptr(it.cont2), 0x8)) {
@@ -7179,7 +6831,7 @@ void fn_005A7B30(void* self, void* arg0) {
 
         MsvcString tmp_str{};
         MsvcString* const name_ptr = get_name(item, &tmp_str);
-        ext_005A7320(self, name_ptr, entry);
+        ext_005A7320(self, static_cast<const void*>(name_ptr), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)));
 
         if (it.ptr >= lift_field<uint32_t>(host_ptr(it.cont2), 0x8)) {
             msvc_invalid_parameter();
@@ -7202,10 +6854,6 @@ struct StringParam28 {
     uint32_t words[7];
 };
 
-extern void* __thiscall ext_005DF5C0(void* self, StringParam28 key); // TreeMap::findValue
-extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
-extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2); // ConstructDecoratedExceptionMessage_0041FF30
-extern void __cdecl ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern void* mem_00924E90;
@@ -7224,7 +6872,7 @@ void* __thiscall fn_005A4150(void* self, const void* key) {
     StringParam28 keyParam{};
     reinterpret_cast<StringCopyCtor>(mem_00924FE0)(&keyParam, key);
 
-    void* found = ext_005DF5C0(static_cast<uint8_t*>(self) + 0x55C, keyParam);
+    void* found = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(keyParam), ext_005DF5C0(static_cast<uint8_t*>(self) + 0x55C))));
     if (found != nullptr) {
         return *reinterpret_cast<void**>(static_cast<uint8_t*>(found) + 0x3C);
     }
@@ -7255,11 +6903,6 @@ extern uint32_t mem_00924E94;
 extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924E98;
 
-extern void* ext_00664C60(void* out, const void* src); // trimmedStringCopy_00664C60
-extern void* __thiscall ext_005ADD30(void* self, void* ret, const void* val); // TreeMap::insertUnique
-extern void* ext_00435D00(void* os, const char* str); // ostreamInsertCString
-extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
-extern void* __thiscall ext_00674150(void* self, const void* key); // StringMapTree::findOrInsertValue
 
 // @name NodeRegistry::registerNodeRecursive
 // @class NodeRegistry
@@ -7334,7 +6977,6 @@ void __thiscall fn_005AED80(uint8_t* self, uint8_t* node) {
 
 // [0x005ABA70] sub_005ABA70 (241 bytes)
 namespace lift_005ABA70 {
-extern void* __thiscall ext_0058F2F0(void* self, const void* other); // AnimatableTransform::AnimatableTransform
 extern int mem_008A2518;
 extern int mem_00924FE0;
 extern int mem_00928EAC; // "@ @"
@@ -7396,13 +7038,9 @@ void* __thiscall fn_005ABA70(void* self, const void* other) {
 
 // [0x005AFB30]
 namespace lift_005AFB30 {
-void* __thiscall ext_005AD180(void* self);
-void* __thiscall ext_0059F5C0(void* self);
-void* __thiscall ext_0046A3C0(void* self);
-void* __thiscall ext_00697290(void* self, uint32_t a1, uint32_t a2);
 
 static void init_rb_tree_29(uint8_t* tree) {
-    auto* head = static_cast<uint8_t*>(ext_005AD180(tree));
+    auto* head = static_cast<uint8_t*>((static_cast<void>(tree), ext_005AD180()));
     auto head_addr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head));
     *reinterpret_cast<uint32_t*>(tree + 0x04) = head_addr;
     *(head + 0x29) = 1;
@@ -7506,18 +7144,6 @@ struct TreeIter_005A9970 {
     void* node;
 };
 
-extern TreeIter_005A9970* ext_004AE420(void* self, TreeIter_005A9970* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
-extern void ext_00495AB0(void* self); // destroyVectorOwner
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void ext_00675650(void* self); // thunk_DestroyOwnedRangeAndFree
-extern void ext_005A6650(void* self); // ReleaseOwnedNode
-extern void ext_0060B2B0(void* self); // NMData::DisabledCollisionPairList::initOwnedMembers
-extern void ext_005A66D0(void* self); // ReleaseOwnedNode
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_005EF450(void* self); // Object::destroyAndRelease
-extern void ext_00401D20(void* self); // Object::~Object_scalar
-extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 static inline void call_virtual_dtor(void* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
@@ -7575,7 +7201,7 @@ void fn_005A9970(void* self) {
     void* const head = lift_field<void*>(tree, 0x04);
     void* const firstNode = *static_cast<void**>(head);
     TreeIter_005A9970 iter;
-    ext_004AE420(tree, &iter, tree, firstNode, tree, head);
+    ext_004AE420(tree, &iter, tree, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(firstNode)), tree, head);
     ext_006A5C5C(lift_field<void*>(tree, 0x04));
     lift_field<void*>(tree, 0x04) = nullptr;
     lift_field<uint32_t>(tree, 0x08) = 0u;
@@ -7633,11 +7259,6 @@ struct MsvcStringParam {
     uint8_t bytes[0x1C];
 };
 
-extern void ext_005A4740(DWORD* first, DWORD* last, int ideal); // introsortLoopDWORD
-extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key); // TreeMap::findValue
-extern void* __thiscall ext_005A0F70(void* self, const MsvcStringParam* key); // findNamedObject
-extern void __thiscall ext_00667030(void* self); // advanceCursorSkipFlagged
-extern void __thiscall ext_0059A140(void* self, void* out, void* pos, const void* value); // vectorRangeInsertHelper
 
 extern void (__cdecl* mem_00925134)(); // "P{b"
 extern void (__thiscall* mem_00924FE0)(void* self, const void* other);
@@ -7698,7 +7319,7 @@ extern void __thiscall fn_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec
 
             MsvcStringParam keyCopy;
             mem_00924FE0(&keyCopy, strIt);
-            DWORD val = static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_005DF5C0(selfBytes + 0x598, keyCopy)));
+            DWORD val = static_cast<DWORD>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(keyCopy), ext_005DF5C0(selfBytes + 0x598))))));
 
             DWORD* searchEnd = filterVec->last;
             DWORD* searchBegin = filterVec->first;
@@ -7725,7 +7346,7 @@ extern void __thiscall fn_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec
         }
 
         if (!matched) {
-            void* obj = ext_005A0F70(self, nodeName);
+            void* obj = ext_005A0F70(self, static_cast<const void*>(nodeName));
             DWORD objVal = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj));
             DWORD* outFirst = outVec->first;
             intptr_t size = outFirst ? (outVec->last - outFirst) : 0;
@@ -7739,7 +7360,7 @@ extern void __thiscall fn_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec
                     mem_00925134();
                 }
                 void* dummyOut = nullptr;
-                ext_0059A140(outVec, &dummyOut, outLast, &objVal);
+                ext_0059A140(outVec, &dummyOut, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(outLast)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&objVal)), static_cast<uint32_t>(0));
             }
         }
 
@@ -7750,8 +7371,6 @@ extern void __thiscall fn_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec
 
 // [0x005A0D10]
 namespace lift_005A0D10 {
-extern void* __cdecl ext_00665010(void* self); // StringBeginEndDispatch
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 extern int mem_00924FE0;
 extern int mem_00925134; // "P{b"
@@ -7863,12 +7482,6 @@ extern void* __thiscall fn_005A0D10(void* self, const void* arg0) {
 
 // [0x005AFD70]
 namespace lift_005AFD70 {
-extern void ext_00697210(void* self); // InitSubobjects
-extern void* ext_0046A810(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
-extern void ext_004026E0(void* self); // std_vector_string_Tidy
-extern void* ext_005AEC70(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
-extern void* ext_005AE4E0(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
 
 using EraseRangeFn = void* (*)(void* self, void* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode);
 
@@ -7905,8 +7518,8 @@ void fn_005AFD70(void* self) {
     // SEH frame push/pop (fs:[0] unwind state) is not modeled; exception path omitted.
     ext_00697210(static_cast<uint8_t*>(self) + 0xa0);
 
-    erase_tree_at(self, 0x94, ext_0046A810);
-    erase_tree_at(self, 0x88, ext_0046A810);
+    erase_tree_at(self, 0x94, reinterpret_cast<EraseRangeFn>(ext_0046A810));
+    erase_tree_at(self, 0x88, reinterpret_cast<EraseRangeFn>(ext_0046A810));
 
     void* buf = lift_field<void*>(self, 0x7c);
     if (buf != nullptr) {
@@ -7919,26 +7532,22 @@ void fn_005AFD70(void* self) {
 
     lift_field<uint32_t>(self, 0x58) = 0x95f6c4u;
     erase_tree_at(self, 0x5c, ext_005AEC70);
-    erase_tree_at(self, 0x4c, ext_005AE4E0);
-    erase_tree_at(self, 0x40, ext_005AE4E0);
-    erase_tree_at(self, 0x34, ext_005AE4E0);
-    erase_tree_at(self, 0x28, ext_005AE4E0);
-    erase_tree_at(self, 0x1c, ext_005AE4E0);
-    erase_tree_at(self, 0x10, ext_005AE4E0);
-    erase_tree_at(self, 0x04, ext_005AE4E0);
+    erase_tree_at(self, 0x4c, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
+    erase_tree_at(self, 0x40, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
+    erase_tree_at(self, 0x34, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
+    erase_tree_at(self, 0x28, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
+    erase_tree_at(self, 0x1c, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
+    erase_tree_at(self, 0x10, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
+    erase_tree_at(self, 0x04, reinterpret_cast<EraseRangeFn>(ext_005AE4E0));
 }
 } // namespace lift_005AFD70
 
 // [0x005A3D40] sub_005A3D40 (128 bytes)
 namespace lift_005A3D40 {
 // Known callee 0x005B0CA0: initNodeWithMapsAndMatrix (Initializes vtables, two empty tree/map sentinel nodes, a 4x4 identity matrix, a std::string, and a trailing dword.)
-extern void ext_005B0CA0(void* self); // initNodeWithMapsAndMatrix
 // Known callee 0x0065C830: AVIIO::vfunc_8 (Reads a file into a string, validates its trailing 16-byte key, strips it, then hands the result to the virtual load slot; falls back to alternate loaders on key mismatch.)
-extern uint8_t ext_0065C830(void* self, const char* path, const void* arg2); // AVIIO::vfunc_8
 // Known callee 0x005A17D0: Unknown::applyNamedTransforms (Walks a node chain from p+0x1c, finds each node's named object, copies a 4x4 matrix into it, then copies a matrix into a subobject and refreshes the tree under self.)
-extern void ext_005A17D0(void* self, void* obj, uint32_t arg); // applyNamedTransforms
 // Known callee 0x005B0D90: Unknown::reset_005B0D90 (Sets vtables, destroys the std::string at +0x64, erases both tree-like members (heads at +0x1C and +0x0C), frees their header nodes, zeroes head/size, then calls ext_0065C660 on self.)
-extern void ext_005B0D90(void* self); // reset_005B0D90
 extern int mem_00B40640;
 
 // @name ExprParser::WriteMethodType<NMData::CharacterData, ValuePtr const &, {public: void __thiscall NMData::CharacterData::setPoseFromFSM(class ValuePtr const &), 0}>::loadAndApplyTransforms
@@ -7951,7 +7560,7 @@ void fn_005A3D40(void* self, const char* path) {
 
     ext_005B0CA0(loader);
     ext_0065C830(loader, path, nullptr);
-    ext_005A17D0(self, loader, static_cast<uint32_t>(mem_00B40640));
+    ext_005A17D0(self, reinterpret_cast<uint8_t*>(loader), static_cast<uint32_t>(mem_00B40640));
     ext_005B0D90(loader);
 }
 } // namespace lift_005A3D40
@@ -7963,13 +7572,10 @@ struct Pair_004ECB40 {
     uint32_t value;
     uint32_t owner;
 };
-extern Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out); // cloneAndQueryHandlePair
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast)
-extern void* ext_006A6E9E(void* in, int vfdelta, const void* src_type, const void* dst_type, int is_reference); // thunk_MSVCR80___RTDynamicCast
 
 // Known callee 0x005A3D40: Unknown::loadAndApplyTransforms (Initializes a local loader, loads the file at path, applies transforms to self, tears down the loader)
-extern void __thiscall ext_005A3D40(void* self, const char* path); // ExprParser::WriteMethodType<NMData::CharacterData, ValuePtr const &, {public: void __thiscall NMData::CharacterData::setPoseFromFSM(class ValuePtr const &), 0}>::loadAndApplyTransforms
 
 // Data: std::string::c_str import slot (IAT) and RTTI descriptors used by the dynamic_cast.
 extern uint32_t mem_00924FF0;
@@ -7981,7 +7587,7 @@ extern const char mem_00A434B0[];
 // @summary Clones an object handle pair from arg1, calls the owner's vfunc+0x60, releases the owner via vtable+0x78, then if the result dynamic-casts, loads the path from its string at +0x08 into self.
 void __thiscall fn_005A45A0(void* self, void* arg1) {
     Pair_004ECB40 local{};
-    Pair_004ECB40* res = ext_004ECB40(arg1, &local);
+    Pair_004ECB40* res = reinterpret_cast<Pair_004ECB40*>(ext_004ECB40(arg1, &local));
 
     // Owner from the clone; vfunc+0x60 is invoked on the owner with the pair pointer.
     uint32_t owner = res->owner;
@@ -7999,8 +7605,7 @@ void __thiscall fn_005A45A0(void* self, void* arg1) {
     }
 
     if (result != 0) {
-        void* cast = ext_006A6E9E(reinterpret_cast<void*>(static_cast<uintptr_t>(result)), 0,
-                                  mem_00A2E2F8, mem_00A434B0, 0);
+        void* cast = ext_006A6E9E(reinterpret_cast<void*>(static_cast<uintptr_t>(result)), static_cast<int32_t>(0), mem_00A2E2F8, mem_00A434B0, static_cast<int32_t>(0));
         if (cast != nullptr) {
             void* str = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(cast) + 0x08);
             auto c_str = reinterpret_cast<const char* (__thiscall*)(void*)>(
@@ -8031,27 +7636,16 @@ struct MsvcStringStorage {
 };
 
 // Known callee 0x005A0910: TreeIterator_EraseRange_005A0910 (Walks a tree iterator from first toward last_cont, advancing it and deleting each visited node's payload.)
-extern void __thiscall ext_005A0910(void* self, void* a0, void* a1, void* a2, void* a3); // TreeIterator_EraseRange_005A0910
 // Known callee 0x005AE480: ReleaseChainNodes (Recursively releases a sibling chain.)
-extern void __thiscall ext_005AE480(void* self, void* arg0); // ReleaseChainNodes
 // Known callee 0x00427A60: advanceIteratorUntilMatch (Advances a checked vector iterator until end or match.)
-extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches item vector at +0x3c for a matching name, returning it or a sentinel.)
-extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new.)
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x008709B0: NMData::Marker::Marker (Constructor, returns this.)
-extern void* __thiscall ext_008709B0(void* self, void* arg); // NMData::Marker::Marker
 // Known callee 0x00584A40: resolveAndDynamicCast_00584A40 (Resolves a symbol via the active SymbolResolver and dynamic-casts it.)
-extern void* __thiscall ext_00584A40(void* self, void* arg0); // resolveAndDynamicCast_00584A40
 // Known callee 0x00587920: Node::addChild (Adds a child node.)
-extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList); // Node::addChild
 // Known callee 0x005A2F30: Endorphin::registerNamed (Copies the name and forwards it to the sub-object at +0x5E0.)
-extern void* __thiscall ext_005A2F30(void* self, const MsvcStringStorage* name, void* out); // Endorphin::registerNamed
 // Known callee 0x0041FF30: Unknown::ConstructDecoratedExceptionMessage_0041FF30 (Builds the exception-style object from two strings.)
-extern void* __thiscall ext_0041FF30(void* self, const void* arg1, const void* arg2); // ConstructDecoratedExceptionMessage_0041FF30
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException.)
-extern void __cdecl ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void (__cdecl* mem_00925134)(void); // "P{b"
 extern void* (__thiscall* mem_00924FDC)(void* dst, const void* src);
@@ -8077,7 +7671,7 @@ void __thiscall fn_005A4AE0(void* self, void* arg0) {
     void* head = static_cast<uint8_t*>(self) + 0x5E0;
     void* root_cell = lift_field<void*>(self, 0x5E4);
     void* root_val = *static_cast<void**>(root_cell);
-    ext_005A0910(head, head, root_val, head, root_cell);
+    (static_cast<void>(root_cell), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(root_val)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head))));
 
     void* first = lift_field<void*>(head, 0x4);
     ext_005AE480(head, lift_field<void*>(first, 0x4));
@@ -8124,7 +7718,7 @@ void __thiscall fn_005A4AE0(void* self, void* arg0) {
         MsvcStringStorage name{};
         mem_00924FE8(&name);
 
-        void* found = ext_0063EFE0(item, mem_00A9F838);
+        void* found = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(item, mem_00A9F838)));
         void** vtbl = *static_cast<void***>(found);
         MsvcStringStorage tmp{};
         void* (*get_name)(void*, void*) = reinterpret_cast<void* (*)(void*, void*)>(vtbl[2]);
@@ -8135,11 +7729,10 @@ void __thiscall fn_005A4AE0(void* self, void* arg0) {
         void* marker = nullptr;
         void* raw = ext_006A5C62(0x178);
         if (raw != nullptr) {
-            marker = ext_008709B0(raw, item);
+            marker = ext_008709B0(raw, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
         }
 
-        void* resolved = ext_00584A40(static_cast<uint8_t*>(container) + 4,
-                                      static_cast<uint8_t*>(marker) + 0x154);
+        void* resolved = ext_00584A40(static_cast<uint8_t*>(container) + 4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(marker) + 0x154)));
         if (resolved == nullptr) {
             MsvcStringStorage lit{};
             mem_00924FE4(&lit, mem_0095E7BC);
@@ -8149,7 +7742,7 @@ void __thiscall fn_005A4AE0(void* self, void* arg0) {
         }
 
         ext_00587920(resolved, marker, 0);
-        ext_005A2F30(container, &name, marker);
+        (static_cast<void>(marker), ext_005A2F30(container, const_cast<void*>(static_cast<const void*>(&name))));
         mem_00924FF4(&name);
 
         if (reinterpret_cast<uintptr_t>(it1.ptr) >=
@@ -8165,17 +7758,11 @@ void __thiscall fn_005A4AE0(void* self, void* arg0) {
 // [0x005A7D20]
 namespace lift_005A7D20 {
 // Known callee 0x004AE040: eraseTreeSubtree_004AE040
-extern void __thiscall ext_004AE040(void* self, void* node); // eraseTreeSubtree_004AE040
 // Known callee 0x00427A60: advanceIteratorUntilMatch
-extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x0063EFE0: sub_0063EFE0
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
 // Known callee 0x004AE4F0: TreeMap::findOrInsertValue
-extern void* __thiscall ext_004AE4F0(void* self, const void* key); // TreeMap::findOrInsertValue
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate
-extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // copyStringRangeTruncate
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0
-extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 
 // .rdata 0x00925134: MSVCR80!_invalid_parameter_noinfo import slot.
 extern void* mem_00925134; // "P{b"
@@ -8365,15 +7952,6 @@ namespace lift_005AF230 {
 // @field Unknown +0x5C uint8_t string_map_tree
 // @field Unknown +0x210 void* dispatcher
 
-    void* __thiscall ext_00674150(void* self, const void* key);
-    void* __stdcall ext_005AC3D0(void* dst_str, const void* src_str);
-    void* __cdecl ext_006A6E9E(void* ptr, int32_t vf_delta, const void* src_type, const void* dst_type, int32_t is_ref);
-    void* __cdecl ext_00435D00(void* os, const char* str);
-    void* __cdecl ext_006A5C62(uint32_t size);
-    void* __thiscall ext_005ACC50(void* self, void* arg0, void* arg1);
-    void* __thiscall ext_005ACEE0(void* self, void* arg0, void* arg1);
-    void __thiscall ext_00666670(void* self, void* obj);
-    void __thiscall ext_005AC8C0(void* iter);
 
     extern uintptr_t mem_00925134; // "P{b"
     extern uintptr_t mem_00924E90;
@@ -8450,7 +8028,7 @@ extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
 
                 void* obj = ext_006A5C62(0x2c);
                 if (obj != nullptr) {
-                    obj = ext_005ACC50(obj, edi_cast, ebp_cast);
+                    obj = ext_005ACC50(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi_cast)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp_cast)));
                 }
                 void* dispatcher = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x210);
                 ext_00666670(dispatcher, obj);
@@ -8467,7 +8045,7 @@ extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
 
                 void* obj = ext_006A5C62(0x2c);
                 if (obj != nullptr) {
-                    obj = ext_005ACEE0(obj, edi_cast, ebx_cast);
+                    obj = ext_005ACEE0(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi_cast)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebx_cast)));
                 }
                 void* dispatcher = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x210);
                 ext_00666670(dispatcher, obj);
@@ -8484,13 +8062,9 @@ extern void __thiscall fn_005AF230(void* self, void* arg0, void* /*arg1*/) {
 // [0x005A6130] sub_005A6130 (234 bytes)
 namespace lift_005A6130 {
 // Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
-extern uint8_t __fastcall ext_00410390(void* self); // isKnownStateString
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
-extern uint32_t __thiscall ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5); // copyStringRangeTruncate
 // Known callee 0x00495CB0: populateFilteredFileNames (Clears out_vec, enumerates matching files in the directory from index 3, strips their extension, filters by two optional containers, and falls back to a default string if empty.)
-extern void __cdecl ext_00495CB0(void* out_vec, void* filter1, void* filter2); // populateFilteredFileNames
 // Known callee 0x004026E0: std_vector_string_Tidy (Destroys all std::string elements in a vector, frees the buffer, and resets pointers to null.)
-extern void __thiscall ext_004026E0(void* this_ptr); // std_vector_string_Tidy
 // .data u32 0x0093EAA8 (default file-name string pointer)
 extern uint32_t mem_00A34654;
 // MSVCP80!operator!=(const basic_string&, const char*) IAT slot
@@ -8538,7 +8112,7 @@ uint8_t __thiscall fn_005A6130(void* self) {
     }
 
     FilteredNameScratch scratch{};
-    ext_00406510(&scratch.vec_self, &scratch.sret, &scratch.vec_self, nullptr, &scratch.vec_self, nullptr);
+    ext_00406510(&scratch.vec_self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&scratch.sret)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&scratch.vec_self)), 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&scratch.vec_self)), 0);
     ext_00495CB0(&scratch.vec_self, self, nullptr);
 
     uint8_t found = 0;
@@ -8563,10 +8137,6 @@ uint8_t __thiscall fn_005A6130(void* self) {
 
 // [0x005A12B0]
 namespace lift_005A12B0 {
-void __thiscall ext_005A1150(void* self, int32_t arg1, uint32_t arg2);
-void __thiscall ext_005C2C30(void* self, uint32_t arg0);
-void __thiscall ext_005EBAC0(void* self, uint32_t arg0);
-void __thiscall ext_00673C20(void* iter);
 
 extern void(__cdecl* mem_00925134)(); // "P{b"
 
@@ -8599,7 +8169,7 @@ static void traverse_tree_598(uint8_t* tree, uint32_t arg0, bool use_5c2c30) {
         if (use_5c2c30) {
             ext_005C2C30(obj, arg0);
         } else {
-            ext_005EBAC0(obj, arg0);
+            ext_005EBAC0(obj, reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)));
         }
         ext_00673C20(&it);
     }
@@ -8614,17 +8184,15 @@ static void traverse_tree_598(uint8_t* tree, uint32_t arg0, bool use_5c2c30) {
 // @field Self +0x598 void* tree_598
 // @field Self +0x59C void* tree_598_head
 void __thiscall sub_005A12B0(uint8_t* self, uint32_t arg0) {
-    ext_005A1150(self, 0, arg0);
+    ext_005A1150(self, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(arg0), static_cast<uint32_t>(0));
     traverse_tree_598(self + 0x598, arg0, true);
-    ext_005EBAC0(self + 0x160, arg0);
+    ext_005EBAC0(self + 0x160, reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)));
     traverse_tree_598(self + 0x58C, arg0, false);
 }
 } // namespace lift_005A12B0
 
 // [0x005A13C0] sub_005A13C0 (37 bytes)
 namespace lift_005A13C0 {
-extern void ext_005A12B0(void* self, uint32_t arg0); // ToolEngine::resetAndTraverseTrees
-extern void ext_00624630(void* self); // DispatchRangesForSelf_00624630
 
 // @name TraverseTreeAndDispatchRanges_005A13C0
 // @summary If field_0x5ec is non-null, calls ext_005A12B0(self, arg0) and then ext_00624630(field_0x5ec).
@@ -8645,9 +8213,6 @@ namespace lift_005A6380 {
 // @summary Dispatches on mode (0..9) to return 1, call virtual/predicate checks, or check filtered file names; returns 0 otherwise.
 
 
-uint8_t __fastcall ext_00410420(void* self);
-uint32_t ext_004103F0(void* self);
-uint8_t __thiscall ext_005A6130(void* self);
 
 uint8_t __thiscall fn_005A6380(void* self, uint32_t mode) {
     switch (mode) {
@@ -8679,9 +8244,6 @@ namespace lift_005A1A30 {
 
 extern uint32_t mem_00B40640;
 
-void ext_005A13C0(void* self, uint32_t arg0);
-extern void __fastcall ext_005A1150(void* self, void* edx, int32_t arg1, uint32_t arg2); // updateStateAndNotify
-extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1); // forwardToChildAndRecurseRange
 
 void fn_005A1A30(void* self, uint32_t arg1) {
     uint32_t g1 = mem_00B40640;
@@ -8692,25 +8254,19 @@ void fn_005A1A30(void* self, uint32_t arg1) {
 
     void* sub = static_cast<uint8_t*>(self) + 0x04;
     uint32_t flag = (arg1 == 0) ? 1u : 0u;
-    ext_00586A50(sub, flag, 0x00200000u);
+    ext_00586A50(sub, static_cast<DWORD>(flag), static_cast<DWORD>(0x00200000u));
 
     if (arg1 == 2 || arg1 == 4) {
-        ext_00586A50(sub, 1u, 0x01000000u);
+        ext_00586A50(sub, static_cast<DWORD>(1u), static_cast<DWORD>(0x01000000u));
         return;
     }
 
-    ext_00586A50(sub, 0u, 0x01000000u);
+    ext_00586A50(sub, static_cast<DWORD>(0u), static_cast<DWORD>(0x01000000u));
 }
 } // namespace lift_005A1A30
 
 // [0x005A1530]
 namespace lift_005A1530 {
-extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void* ext_006212A0(void* self, void* arg0); // NMData::BackGroundData::serializeEntries_006212A0
-extern void* ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
-extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
-extern const char* __thiscall ext_00924FF0(const void* str);
 extern const uint32_t mem_00A9EDF8;
 extern const uint32_t mem_00A9F584;
 extern const uint32_t mem_00925134; // "P{b"
@@ -8747,7 +8303,7 @@ void fn_005A1530(void* self, void* arg0) {
 
         unsigned char* node = static_cast<unsigned char*>(it.node);
         void* obj = *reinterpret_cast<void* const*>(node + 0x28);
-        void* const entry = ext_006212A0(obj, child);
+        void* const entry = (ext_006212A0(obj, child), static_cast<void*>(nullptr));
 
         const char* tag = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F584));
         void* tmp = ext_00640110(entry, tag);
@@ -8763,13 +8319,9 @@ void fn_005A1530(void* self, void* arg0) {
 // [0x005AEF00] sub_005AEF00 (804 bytes)
 namespace lift_005AEF00 {
 // Known callee 0x00674150: StringMapTree::findOrInsertValue (returns pointer to mapped value slot)
-extern void* ext_00674150(void* self, const void* key); // StringMapTree::findOrInsertValue
 // Known callee 0x005AC8C0: TreeConstIterator::operator++ (advances *iter in place)
-extern void ext_005AC8C0(void* iter); // TreeConstIterator::operator++
 // Known callee 0x005ADE30: std::_Tree_std_string::erase (self = tree, out = iterator result slot)
-extern void* ext_005ADE30(void* self, void* out_iter, void* it_node, void* it_cur); // std::_Tree_std_string::erase
 // Known callee 0x005AC3D0: swapPairedSubstring (ecx = self, copies src string into dst and swaps paired substring)
-extern void* ext_005AC3D0(void* self, void* dst_str, const void* src_str); // swapPairedSubstring
 // IAT slots (MSVCP80): std::string copy-ctor and dtor
 extern uintptr_t mem_00924FE0;
 extern uintptr_t mem_00924FF4;
@@ -8883,7 +8435,7 @@ void fn_005AEF00(void* self, void* a1, void* a2) {
             auto getStr = reinterpret_cast<void (*)(void*, void*)>(kvt[3]);
             getStr(K, T3);
 
-            ext_005AC3D0(self, T30, T3);
+            (static_cast<void>(T3), ext_005AC3D0(self, T30));
             void* ret2 = ext_00674150(stringMap, T30);
             uint32_t O2 = w32(ret2, 0);
 
@@ -8908,7 +8460,6 @@ void fn_005AEF00(void* self, void* a1, void* a2) {
 // [0x005AF8B0] sub_005AF8B0 (40 bytes)
 namespace lift_005AF8B0 {
 // Known callee 0x005AEF00: Unknown::pruneTreesByIdList_005AEF00 (Walks two string-keyed trees (a1, a2); each node's mapped object id (and the id from its +0x94 link, or the swapped-substring id for a2) is checked against an id list from self->+0x214; nodes whose ids are absent are erased from the tree.)
-extern void ext_005AEF00(void* self, void* a1, void* a2); // pruneTreesByIdList_005AEF00
 
 // @name pruneTreesByTag_005AF8B0
 // @summary Reads a 32-bit tag at self+0x00; for tag 2 or 3, prunes the two trees at self+0x04 and self+0x10 (order depends on tag) via pruneTreesByIdList; otherwise does nothing.
@@ -8935,15 +8486,6 @@ namespace lift_005AF4D0 {
 
 
 
-    void* __thiscall ext_00674150(void* self, const void* key);
-    void* __stdcall ext_005AC3D0(void* dst_str, const void* src_str);
-    void* __thiscall ext_005ACB00(void* self, uint32_t a1, uint32_t a2, const void* a3);
-    void* __thiscall ext_005ACD30(void* self, uint32_t arg1, uint32_t arg2, const float* values);
-    void __thiscall ext_00666670(void* self, void* obj);
-    void* __cdecl ext_00435D00(void* os, const char* str);
-    void* __cdecl ext_006A6E9E(void* ptr, int32_t vf_delta, const void* src_type, const void* dst_type, int32_t is_ref);
-    void* __cdecl ext_006A5C62(uint32_t size);
-    void __thiscall ext_005AC8C0(void* iter);
 
     extern uintptr_t mem_00925134; // "P{b"
     extern uintptr_t mem_00924E90;
@@ -8982,9 +8524,7 @@ extern void __thiscall fn_005AF4D0(void* self, void* arg0, void* /*arg1*/) {
 
     // Dynamic cast with the RTTI type descriptors used by this function.
     auto dyn = [](void* p, uintptr_t dst_type) -> void* {
-        return ext_006A6E9E(p, 0,
-                            reinterpret_cast<const void*>(uintptr_t{0x00A2E2BC}),
-                            reinterpret_cast<const void*>(dst_type), 0);
+        return ext_006A6E9E(p, 0, reinterpret_cast<const void*>(uintptr_t{0x00A2E2BC}), reinterpret_cast<const void*>(dst_type), 0);
     };
 
     auto u32 = [](void* p) -> uint32_t {
@@ -9091,9 +8631,7 @@ extern void __thiscall fn_005AF4D0(void* self, void* arg0, void* /*arg1*/) {
 // [0x005AF820] sub_005AF820 (122 bytes)
 namespace lift_005AF820 {
 // Known callee 0x005AF230: Unknown::processPairedObjects_005AF230 (Iterates over a map/tree range, looks up paired objects by swapped name, and dispatches newly constructed wrapper objects.)
-extern void __thiscall ext_005AF230(void* self, void* arg0, void* arg1); // processPairedObjects_005AF230
 // Known callee 0x005AF4D0: Unknown::dispatchPairedObjects_005AF4D0 (Iterates over a string-keyed map/tree range, looks up paired objects by swapped name, and dispatches newly constructed wrapper objects.)
-extern void __thiscall ext_005AF4D0(void* self, void* arg0, void* arg1); // dispatchPairedObjects_005AF4D0
 
 // @name dispatchByState_005AF820
 // @summary Switches on the state dword at +0x00 and dispatches the paired-object walkers over the subobjects at +0x04, +0x10 and +0x88.
@@ -9132,19 +8670,14 @@ void fn_005AF820(void* self) {
 // [0x005A5760]
 namespace lift_005A5760 {
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate
-extern void ext_00406510(); // copyStringRangeTruncate
 extern uint32_t fn_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
 // Known callee 0x00410390: sub_00410390 (virtual predicate helper, compares string at +0x458)
-extern void ext_00410390(); // isKnownStateString
 extern uint8_t fn_00410390(void* self);
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one std::string)
-extern void ext_0040ECB0(); // PushBackString_0040ECB0
 extern void fn_0040ECB0(void* self, const void* value);
 // Known callee 0x00664F50: StringUpperFirstCharRange (uppercases first char of string, returns string ref)
-extern void ext_00664F50(); // StringUpperFirstCharRange
 extern void* fn_00664F50(void* self);
 // Known callee 0x006629B0: fileExistsFromString
-extern void ext_006629B0(); // fileExistsFromString
 extern int fn_006629B0(void* self);
 
 // MSVCP80 std::string entry points, called through their IAT slots.
@@ -9340,11 +8873,6 @@ struct MsvcString {
     uint8_t data[28];
 };
 
-extern void __thiscall ext_005AE170(void* self, void* arg); // UnknownNode::ProcessChainRecursive
-extern void* __thiscall ext_005AE100(void* self, void* out_iter, const void* key); // TreeMap::find
-extern void* __stdcall ext_005AC3D0(void* dst_str, const void* src_str); // swapPairedSubstring
-extern InsertResult* __thiscall ext_005ADD30(void* self, InsertResult* ret, const void* val); // TreeMap::insertUnique
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 extern uintptr_t mem_00925134; // "P{b"
 extern uintptr_t mem_00924FF4;
@@ -9479,17 +9007,6 @@ void __thiscall fn_005AE8C0(void* self) {
 
 // [0x005A4350] sub_005A4350 (585 bytes)
 namespace lift_005A4350 {
-extern void* ext_006A6E9E(void* inptr, uint32_t vfdelta, void* src_type, void* dst_type, uint32_t is_ref); // thunk_MSVCR80___RTDynamicCast
-extern void* ext_005A35D0(void* self, void* child); // Owner::attachChild
-extern void ext_00587450(void* self, void* arg); // call_markSubtreeFlag
-extern void ext_00587920(void* self, void* child, uint8_t addToList); // Node::addChild
-extern void ext_005EE9A0(void* self, void* child); // addChildNode_005EE9A0
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_005C1060(void* self, void* other); // AnimatableTransformSub::AnimatableTransformSub
-extern void ext_005A4220(void* self, void* arg0, void* arg1); // attachNamedListEntryChild
-extern void ext_005A3540(void* self, void* arg); // forwardVirtualStringToMember
-extern void ext_005A3500(void* self, void* arg); // forwardVirtualStringToMember
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00925134; // "P{b"
@@ -9523,7 +9040,7 @@ void fn_005A4350(void* self, void* arg0, void* arg1) {
 
     void* sub_obj = static_cast<uint8_t*>(arg0) + 0x0c;
     void* raw = lift_field<VFn>(*reinterpret_cast<void**>(sub_obj), 0x44)(sub_obj);
-    void* edi = ext_006A6E9E(raw, 0, reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FBBC), 0);
+    void* edi = ext_006A6E9E(raw, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E2BC), reinterpret_cast<void*>(0x00A2FBBC), static_cast<int32_t>(0));
     if (!edi) {
         return;
     }
@@ -9540,9 +9057,9 @@ void fn_005A4350(void* self, void* arg0, void* arg1) {
 
     void* anim_sub = lift_field<void*>(arg0, 0x22c);
     if (anim_sub) {
-        void* mem = ext_006A5C62(0x220);
+        void* mem = ext_006A5C62(static_cast<uint32_t>(0x220));
         void* cloned = mem ? ext_005C1060(mem, anim_sub) : nullptr;
-        ext_005A4220(self, cloned, lift_field<void*>(arg0, 0x18c));
+        (static_cast<void>(lift_field<void*>(arg0, 0x18c)), ext_005A4220(self, cloned));
         ext_005A3540(self, cloned);
         void* name_str = lift_field<VFn>(*reinterpret_cast<void**>(cloned), 0x24)(cloned);
         str_assign(static_cast<uint8_t*>(edi) + 0x1b4, name_str);
@@ -9624,14 +9141,6 @@ struct MsvcString {
     uint32_t words[7];
 };
 
-extern void ext_005A0970(void* self, void* first_cont, void* first_node, void* last_cont, void* last_node); // WalkNodeRange_005A0970
-extern void ext_005AE480(void* self, void* root); // ReleaseChainNodes
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
-extern void* ext_00621B30(void* self); // ResetFieldsEx4_1C
-extern void ext_00621D50(void* self, void* xml_node); // UnknownElementVector::loadFromXml
-extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
-extern uint32_t ext_005A2240(void* self, MsvcString arg_str, void* obj); // StringMapTree::insertUniqueKey_005A2240
 
 extern int mem_00925134; // MSVCR80!_invalid_parameter_noinfo
 extern uint32_t mem_00A9F584;
@@ -9665,7 +9174,7 @@ void fn_005A5240(void* self, void* arg0) {
     void* const head = host_ptr(lift_field<uint32_t>(tree, 0x4));
     void* const begin_node = host_ptr(lift_field<uint32_t>(head, 0x0));
 
-    ext_005A0970(tree, tree, begin_node, tree, head);
+    (static_cast<void>(head), ext_005A0970(tree, tree, begin_node, tree));
 
     void* const root = host_ptr(lift_field<uint32_t>(head, 0x4));
     ext_005AE480(tree, root);
@@ -9710,8 +9219,8 @@ void fn_005A5240(void* self, void* arg0) {
             break;
         }
 
-        void* const raw = ext_006A5C62(0x20);
-        void* const obj = (raw != nullptr) ? ext_00621B30(raw) : nullptr;
+        void* const raw = ext_006A5C62(static_cast<uint32_t>(0x20));
+        void* const obj = (raw != nullptr) ? (ext_00621B30(raw), static_cast<void*>(nullptr)) : nullptr;
 
         if (iter.cont2 == 0) {
             msvc_invalid_parameter();
@@ -9740,7 +9249,7 @@ void fn_005A5240(void* self, void* arg0) {
         MsvcString arg_str{};
         get_key(item, &arg_str);
 
-        ext_005A2240(tree, arg_str, obj);
+        reinterpret_cast<uint32_t (*)(void*, MsvcString, void*)>(ext_005A2240)(tree, arg_str, obj);
 
         if (iter.ptr >= lift_field<uint32_t>(cont, 0x8)) {
             msvc_invalid_parameter();
@@ -9770,22 +9279,6 @@ namespace lift_005A5AD0 {
 // @field Self +0x59C void* field_0x59C
 // @field Self +0x5F8 void* field_0x5F8
 
-    uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
-    void __cdecl ext_004275E0(void* dst, uint32_t obj);
-    void __thiscall ext_00599E40(void* self, void* key);
-    void __thiscall ext_0058F630(void* self, void* arg0);
-    void __thiscall ext_0059A8D0(void* self, void* a1, void* a2);
-    void __cdecl ext_00427640(void* out, void* obj_ptr);
-    void __cdecl ext_0053F5F0(void* out, void* obj_ptr);
-    void __cdecl ext_0046C0A0(void* out, void* obj_ptr);
-    uint32_t __thiscall ext_0063F530(void* self, const void* name, uint32_t a1, uint32_t a2);
-    void __thiscall ext_005A4EB0(void* self, uint32_t arg);
-    uint32_t __thiscall ext_0059D660(void* self, uint32_t id);
-    void* __cdecl ext_006A5C62(uint32_t size);
-    void* __thiscall ext_005EEEF0(void* self);
-    void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
-    void __thiscall ext_005A3580(void* self, void* obj);
-    void __thiscall ext_00673C20(void* iter);
 
     extern uint32_t mem_00A9F590;
     extern uint32_t mem_00A9F72C;
@@ -9814,10 +9307,10 @@ extern void __thiscall fn_005A5AD0(void* self, void* arg0) {
     void* esi = arg0;
 
     uint32_t r0 = ext_0063EFE0(esi, "pathName");
-    ext_004275E0(ebx + 0x490, r0);
+    ext_004275E0(ebx + 0x490, reinterpret_cast<void*>(static_cast<uintptr_t>(r0)));
 
     uint32_t r1 = ext_0063EFE0(esi, "asfPath");
-    ext_004275E0(ebx + 0x4AC, r1);
+    ext_004275E0(ebx + 0x4AC, reinterpret_cast<void*>(static_cast<uintptr_t>(r1)));
 
     void* sub_5f8 = *reinterpret_cast<void**>(ebx + 0x5F8);
     if (sub_5f8 != nullptr) {
@@ -9835,34 +9328,34 @@ extern void __thiscall fn_005A5AD0(void* self, void* arg0) {
     uint32_t v = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F590)));
     if (!is_sentinel_005A5AD0(v)) {
         uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F590)));
-        ext_00427640(ebx + 0x4E0, &tmp);
+        ext_00427640(ebx + 0x4E0, &tmp, static_cast<uint8_t*>(nullptr));
     }
 
     v = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F72C)));
     if (!is_sentinel_005A5AD0(v)) {
         uint32_t tmp = ext_0063EFE0(esi, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F72C)));
-        ext_00427640(ebx + 0x4E6, &tmp);
+        ext_00427640(ebx + 0x4E6, &tmp, static_cast<uint8_t*>(nullptr));
     }
 
     v = ext_0063EFE0(esi, "timelineTrackCount");
     if (!is_sentinel_005A5AD0(v)) {
         uint32_t tmp = ext_0063EFE0(esi, "timelineTrackCount");
-        ext_0053F5F0(ebx + 0x4E8, &tmp);
+        (static_cast<void>(&tmp), ext_0053F5F0(reinterpret_cast<int*>(ebx + 0x4E8)));
     }
 
     v = ext_0063EFE0(esi, "scaleFactor");
     if (!is_sentinel_005A5AD0(v)) {
         uint32_t tmp = ext_0063EFE0(esi, "scaleFactor");
-        ext_0046C0A0(ebx + 0x4EC, &tmp);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebx + 0x4EC)), reinterpret_cast<float*>(&tmp));
     }
 
     v = ext_0063EFE0(esi, "refScaleFactor");
     if (!is_sentinel_005A5AD0(v)) {
         uint32_t tmp = ext_0063EFE0(esi, "refScaleFactor");
-        ext_0046C0A0(ebx + 0x4F0, &tmp);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebx + 0x4F0)), reinterpret_cast<float*>(&tmp));
     }
 
-    v = ext_0063F530(esi, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F0C0)), 0, 1);
+    v = ext_0063F530(esi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F0C0)))), 0, 1);
     if (is_sentinel_005A5AD0(v)) {
         v = 0x00B53B30;
     }
@@ -9870,13 +9363,13 @@ extern void __thiscall fn_005A5AD0(void* self, void* arg0) {
     uint32_t vtbl_self = *reinterpret_cast<uint32_t*>(ebx);
     reinterpret_cast<Vfunc50Fn>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(vtbl_self + 0x50)))(ebx, v);
 
-    v = ext_0063F530(esi, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F200)), 0, 1);
+    v = ext_0063F530(esi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F200)))), 0, 1);
     if (is_sentinel_005A5AD0(v)) {
         v = 0x00B53B30;
     }
-    ext_005A4EB0(ebx, v);
+    ext_005A4EB0(ebx, reinterpret_cast<void*>(static_cast<uintptr_t>(v)));
 
-    v = ext_0063F530(esi, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F288)), 0, 1);
+    v = ext_0063F530(esi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F288)))), 0, 1);
     if (is_sentinel_005A5AD0(v)) {
         v = 0x00B53B30;
     }
@@ -9976,21 +9469,6 @@ namespace lift_005A8C70 {
 // @field Self +0x5FC void* field_0x5FC
 
 
-    std::string* __thiscall ext_0059D5B0(void* self, std::string* dst, void* obj);
-    uint32_t __thiscall ext_0063F530(void* self, const void* name, uint32_t a1, uint32_t a2);
-    void __thiscall ext_005A5110(void* self, uint32_t arg);
-    void __thiscall ext_005A4FE0(void* self, uint32_t arg);
-    void __thiscall ext_005A7B30(void* self, uint32_t arg);
-    void __thiscall ext_005A73B0(void* self, uint32_t arg);
-    void __thiscall ext_005A5240(void* self, uint32_t arg);
-    void* __cdecl ext_006A5C62(uint32_t size);
-    void* __thiscall ext_005EEEF0(void* self);
-    void __thiscall ext_00587920(void* self, void* child, uint8_t addToList);
-    void __thiscall ext_005A3580(void* self, void* obj);
-    void __thiscall ext_00673C20(void* iter);
-    void __thiscall ext_005A4AE0(void* self, uint32_t arg);
-    void __thiscall ext_006755F0(void* self, uint32_t arg);
-    void __thiscall ext_005A7D20(void* self, uint32_t arg);
 
     extern uint32_t mem_00A9F26C;
     extern uint32_t mem_00A9EE74;
@@ -10030,16 +9508,16 @@ extern void __thiscall fn_005A8C70(void* self, void* arg0) {
     std::string* resolved = ext_0059D5B0(self, &tmp_str, arg0);
     *reinterpret_cast<std::string*>(self_bytes + 0x458) = *resolved;
 
-    ext_005A5110(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F26C)), 0, 1)));
-    ext_005A4FE0(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EE74)), 0, 1)));
-    ext_005A7B30(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9ED78)), 0, 1)));
-    ext_005A73B0(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EE30)), 0, 1)));
-    ext_005A5240(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EDF8)), 0, 1)));
+    ext_005A5110(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F26C)))), 0, 1)))));
+    ext_005A4FE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EE74)))), 0, 1)))));
+    ext_005A7B30(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9ED78)))), 0, 1)))));
+    ext_005A73B0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EE30)))), 0, 1)))));
+    ext_005A5240(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EDF8)))), 0, 1)))));
 
     void* head = *reinterpret_cast<void**>(self_bytes + 0x59C);
     MsvcListIter_005A8C70 iter;
@@ -10105,12 +9583,12 @@ extern void __thiscall fn_005A8C70(void* self, void* arg0) {
         ext_00673C20(&iter);
     }
 
-    ext_005A4AE0(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F068)), 0, 1)));
+    ext_005A4AE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F068)))), 0, 1)))));
     ext_006755F0(*reinterpret_cast<void**>(self_bytes + 0x5FC), canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EEC8)), 0, 1)));
-    ext_005A7D20(self, canonicalize_sentinel_005A8C70(
-        ext_0063F530(arg0, reinterpret_cast<const void*>(0x0095E720), 0, 1)));
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9EEC8)))), 0, 1)));
+    ext_005A7D20(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canonicalize_sentinel_005A8C70(
+        ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(0x0095E720))), 0, 1)))));
 }
 } // namespace lift_005A8C70
 
@@ -10121,9 +9599,6 @@ namespace lift_005A1B20 {
 // @field void* +0x5A4 void* field_0x5a4
 // @field void* +0x5A8 void* field_0x5a8
 
-extern int __thiscall ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
-extern void __thiscall ext_005E1760(void* self); // TransformOwner::syncTransformWithParent
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern void (__cdecl* mem_00925134)(void); // "P{b"
 
 struct IterPair {
@@ -10185,18 +9660,6 @@ namespace lift_005A3660 {
 // @field Unknown +0x5EC void* field_0x5EC
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_006249D0(void* self); // VMCSModes::DefaultImplementation::DefaultImplementation
-extern void __thiscall ext_005BE8B0(void* self, uint32_t arg1); // VMCSModes::DefaultImplementation::notifyListeners_005BE8B0
-extern void __thiscall ext_00673C20(void* iter); // advanceCursorSkipFlagged
-extern void __thiscall ext_005EB9E0(void* self, void* arg1, uint32_t arg2); // rebindAttachedObject_005EB9E0
-extern void __thiscall ext_00624950(void* self, uint32_t key, void* arg2); // StringMapTree::pushThenInsertNonEmpty_00624950
-extern void __thiscall ext_00624990(void* self, void* out, const void* key); // VMCSModes::DefaultImplementation::registerKeyRefs_00624990
-extern void* __thiscall ext_00624130(void* self, void* arg0); // buildRemappedMap_00624130
-extern void __thiscall ext_006244C0(void* self, void* arg0, void* arg1); // thisAdjustor_0x28_forwardStringToSubobject_005DFEB0
-extern void* __thiscall ext_006243B0(void* self, void* lookup_ctx); // buildIdToVec4Map_006243B0
-extern void __thiscall ext_006244D0(void* self, void* arg0, void* arg1); // thisAdjustor_0x38_forwardStringToSubobject
-extern void __thiscall ext_005A1710(void* self); // VMCSModes::DefaultImplementation::sumNodeFloatField_005A1710
 
 extern uint32_t mem_00925134; // "P{b"
 
@@ -10264,7 +9727,7 @@ extern void __thiscall fn_005A3660(void* self, uint32_t arg0) {
     }
 
     // Rebind subobject at +0x160
-    ext_005EB9E0(static_cast<char*>(self) + 0x160, lift_field<void*>(self, 0x5EC), arg0);
+    ext_005EB9E0(static_cast<char*>(self) + 0x160, lift_field<void*>(self, 0x5EC), reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)));
 
     // Loop 2: rebind attached objects in tree at +0x58C
     {
@@ -10280,7 +9743,7 @@ extern void __thiscall fn_005A3660(void* self, uint32_t arg0) {
             void* runtime_obj = lift_field<void*>(self, 0x5EC);
             check_iter_deref(it);
             void* elem = lift_field<void*>(it.node, 0x28);
-            ext_005EB9E0(elem, runtime_obj, arg0);
+            ext_005EB9E0(elem, runtime_obj, reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)));
             ext_00673C20(&it);
         }
     }
@@ -10403,7 +9866,7 @@ extern void __thiscall fn_005A3660(void* self, uint32_t arg0) {
             using GetNameFn = void*(__thiscall*)(void*);
             void* name = reinterpret_cast<GetNameFn>(vslot(elem, 0x24))(elem);
             void* mapped = ext_00624130(elem, self);
-            ext_006244C0(lift_field<void*>(self, 0x5EC), mapped, name);
+            (static_cast<void>(mapped), static_cast<void>(name), ext_006244C0(lift_field<void*>(self, 0x5EC)));
             ext_00673C20(&it);
         }
     }
@@ -10425,7 +9888,7 @@ extern void __thiscall fn_005A3660(void* self, uint32_t arg0) {
             using GetNameFn = void*(__thiscall*)(void*);
             void* name = reinterpret_cast<GetNameFn>(vslot(elem_off4, 0x24))(elem_off4);
             void* mapped = ext_006243B0(elem, self);
-            ext_006244D0(lift_field<void*>(self, 0x5EC), mapped, name);
+            (static_cast<void>(mapped), static_cast<void>(name), ext_006244D0(lift_field<void*>(self, 0x5EC)));
             ext_00673C20(&it);
         }
     }
@@ -10459,30 +9922,6 @@ struct TreeIter {
     void* node;
 };
 
-extern void* __thiscall ext_005881D0(void* self, void* src); // Node::assignFrom
-extern void __fastcall ext_0065F280(void* self, void* unused, void* src); // CriticalSectionLock::adjustThisAndCall
-extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList); // Node::addChild
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_005C0E70(void* self); // AnimatableTransformSub::AnimatableTransformSub
-extern void* __thiscall ext_005CF150(void* self); // ctor_005CF150
-extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec); // ctorFromVector_005B5810
-extern void* __thiscall ext_005B5990(void* self, const void* other); // copyAssign_005B5990
-extern void __thiscall ext_005B1870(void* self); // Geometry::~Geometry
-extern void __thiscall ext_005B6750(void* self, void* arg); // setOwnedChild
-extern void* __thiscall ext_005CC2F0(void* self); // NMData::CollisionModelData::ctor_005CC2F0
-extern void __thiscall ext_005BF400(void* self, void* obj); // Registrar::attach
-extern void* __thiscall ext_005C1060(void* self, void* other); // AnimatableTransformSub::AnimatableTransformSub
-extern void __thiscall ext_00587450(void* self, void* arg); // call_markSubtreeFlag
-extern void __thiscall ext_005A3540(void* self, void* arg); // forwardVirtualStringToMember
-extern void __thiscall ext_005A4220(void* self, void* arg0, void* arg1); // attachNamedListEntryChild
-extern void* __thiscall ext_00505F00(void* self, const void* src); // assignRangeFrom8ByteVector
-extern void __thiscall ext_005A4350(void* self, void* arg0, void* arg1); // VMCSModes::DefaultImplementation::cloneNodeHierarchy
-extern void* __thiscall ext_005DF5C0(void* self, MsvcpString key); // TreeMap::findValue
-extern void* __thiscall ext_005A71E0(void* self); // VMCSModes::DefaultImplementation::DefaultImplementation
-extern void __thiscall ext_005A7320(void* self, const void* name, void* item); // insertNamedEntry
-extern void* __thiscall ext_005A1F90(void* self, MsvcpString key); // Endorphin::ResolveOrThrowMissing
-extern void __thiscall ext_00623970(void* self, const void* arg1, void* arg2); // insertUniqueKeyCopy_00623970
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924ECC;
@@ -10554,7 +9993,7 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
     vcall_0x5c(node_160, vcall_0x24(src));
     ext_005881D0(node_160, src);
 
-    ext_0065F280(reinterpret_cast<uint8_t*>(node_160) + 0xe4, nullptr, src_b + 0xe4);
+    (static_cast<void>(src_b + 0xe4), ext_0065F280(reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node_160) + 0xe4), static_cast<const void* const*>(nullptr)));
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node_160) + 0xe8) = *reinterpret_cast<uint32_t*>(src_b + 0xe8);
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(node_160) + 0xec) = *reinterpret_cast<uint32_t*>(src_b + 0xec);
 
@@ -10592,14 +10031,14 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
         ext_005B6750(anim_sub, geom_node);
 
         void* mem_col = ext_006A5C62(0x1a0);
-        void* col_data = mem_col ? ext_005CC2F0(mem_col) : nullptr;
+        void* col_data = mem_col ? (ext_005CC2F0(mem_col), static_cast<void*>(nullptr)) : nullptr;
 
         MsvcpString col_name;
         msvcp_str_ctor_cstr(&col_name, "col");
         vcall_0x5c(col_data, &col_name);
         msvcp_str_dtor(&col_name);
 
-        ext_005BF400(anim_sub, col_data);
+        ext_005BF400(anim_sub, reinterpret_cast<void**>(col_data));
 
         MsvcpString anim_name;
         msvcp_str_concat_cstr(&anim_name, vcall_0x24(src), "Mass");
@@ -10617,7 +10056,7 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
 
     msvcp_str_assign(self_b + 0x314, vcall_0x24(anim_sub));
     ext_00587920(node_160, anim_sub, 0);
-    ext_005A4220(self, anim_sub, *reinterpret_cast<void**>(src_b + 0x18c));
+    (static_cast<void>(*reinterpret_cast<void**>(src_b + 0x18c)), ext_005A4220(self, anim_sub));
     ext_00505F00(self_b + 0x2c8, src_b + 0x168);
 
     if (copyChildren == 0) {
@@ -10648,14 +10087,14 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
             void* key_ptr = reinterpret_cast<uint8_t*>(inner_it.node) + 0x0c;
             MsvcpString key_copy;
             msvcp_str_ctor_copy(&key_copy, key_ptr);
-            if (ext_005DF5C0(self_b + 0x55c, key_copy) != nullptr) {
+            if (reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key_copy), ext_005DF5C0(self_b + 0x55c)))) != nullptr) {
                 void* group_name = vcall_0x24(group);
                 MsvcpString gname_copy;
                 msvcp_str_ctor_copy(&gname_copy, group_name);
-                if (ext_005DF5C0(self_b + 0x568, gname_copy) == nullptr) {
+                if (reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(gname_copy), ext_005DF5C0(self_b + 0x568)))) == nullptr) {
                     void* mem_entry = ext_006A5C62(0x2c);
                     void* new_entry = mem_entry ? ext_005A71E0(mem_entry) : nullptr;
-                    ext_005A7320(self, vcall_0x24(group), new_entry);
+                    ext_005A7320(self, vcall_0x24(group), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(new_entry)));
                 }
 
                 void* item_obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(inner_it.node) + 0x28);
@@ -10663,7 +10102,7 @@ uint8_t __thiscall fn_005A7570(void* self, void* src, uint8_t copyChildren) {
 
                 MsvcpString gname_copy2;
                 msvcp_str_ctor_copy(&gname_copy2, vcall_0x24(group));
-                void* target = ext_005A1F90(self_b + 0x568, gname_copy2);
+                void* target = reinterpret_cast<void* (*)(void*, MsvcpString)>(ext_005A1F90)(self_b + 0x568, gname_copy2);
                 ext_00623970(target, key_ptr, val);
             }
             ext_00673C20(&inner_it);
@@ -10684,39 +10123,22 @@ struct TempStdString {
 
 // Known callees (direct calls; thiscall/cdecl conventions as in the original asm).
 // AnimatableTransform::AnimatableTransform
-extern void* __thiscall ext_0058F200(void* self); // AnimatableTransform::AnimatableTransform
 // NMData::RootRelationshipData::RootRelationshipData
-extern void* __thiscall ext_005EF640(void* self); // NMData::RootRelationshipData::RootRelationshipData
 // Unknown::ctorFromVector_005B5810 (selector, vec[3])
-extern void* __thiscall ext_005B5810(void* self, uint32_t selector, const float* vec); // ctorFromVector_005B5810
 // sub_0059F5C0 (list-head/node constructor, returns node)
-extern void* __thiscall ext_0059F5C0(void* self); // allocTreeNode0x30
 // Unknown::initVtablesAndClearFields
-extern void* __thiscall ext_0060B240(void* self); // NMData::CharacterData::initVtablesAndClearFields
 // thunk_MFC80_ord_762 (operator new style allocation, cdecl)
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Unknown::zeroFields4_8_C
-extern void* __thiscall ext_006A0670(void* self); // zeroFields4_8_C
 // identityVec4Init
-extern void __thiscall ext_0066A310(void* self); // identityVec4Init
 // RigManager::RigManager
-extern void* __thiscall ext_00495A60(void* self); // RigManager::RigManager
 // sub_00555470
-extern void* __thiscall ext_00555470(void* self); // allocTreeNode0x3C
 // TreeIterator_EraseRange_005A0910 (this + 4 stack args)
-extern void __thiscall ext_005A0910(void* self, void* a1, void* a2, void* a3, void* a4); // TreeIterator_EraseRange_005A0910
 // ReleaseChainNodes
-extern void __thiscall ext_005AE480(void* self, void* arg); // ReleaseChainNodes
 // sub_005A2540 (out pointer, string by value)
-extern void* __thiscall ext_005A2540(void* self, void* out, TempStdString arg_str); // NMData::CharacterData::validateStateAndDelegate
 // Vector::insertUnique
-extern void __thiscall ext_005A6300(void* self, const uint32_t* target); // Vector::insertUnique
 // AssignStringAndSetFlag
-extern void __thiscall ext_005B18E0(void* self, const void* src); // AssignStringAndSetFlag
 // sub_00494300
-extern void __thiscall ext_00494300(void* self, void* arg); // setField28
 // NMData::BackGroundData::vfunc_33_off_4 (reset hook)
-extern void __thiscall ext_005A4810(void* self); // NMData::BackGroundData::vfunc_33_off_4
 
 // Read-only data / globals referenced by the original instruction stream.
 extern int mem_00928EFC;
@@ -10801,7 +10223,7 @@ static inline void* make_named_entry(void* container, void* vtable, void* link, 
     }
     TempStdString tmp{};
     msvcp_string_ctor(tmp.bytes, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(name_global))));
-    ext_005A2540(container, p, tmp);
+    reinterpret_cast<void* (*)(void*, void*, TempStdString)>(ext_005A2540)(container, p, tmp);
     return p;
 }
 
@@ -10983,7 +10405,7 @@ void* __thiscall fn_005A9110(void* self) {
     // Drain and re-link the first container's list.
     void* head = lift_field<void*>(edi, 0x4);
     void* first = lift_field<void*>(head, 0x0);
-    ext_005A0910(edi, edi, first, edi, head);
+    (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))));
     void* head_after = lift_field<void*>(edi, 0x4);
     void* last = lift_field<void*>(head_after, 0x4);
     ext_005AE480(edi, last);
@@ -11020,7 +10442,7 @@ void* __thiscall fn_005A9110(void* self) {
     // Final named entry; its result is the 0x14 object itself.
     TempStdString tmpG{};
     msvcp_string_ctor(tmpG.bytes, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00B41854))));
-    ext_005A2540(edi, v14, tmpG);
+    reinterpret_cast<void* (*)(void*, void*, TempStdString)>(ext_005A2540)(edi, v14, tmpG);
 
     // Assign "characters" into the string at +0x4F8, then destroy the temporary.
     TempStdString s2{};
@@ -11029,7 +10451,7 @@ void* __thiscall fn_005A9110(void* self) {
     msvcp_string_dtor(s2.bytes);
 
     ext_00494300(esi + 0x620, esi);
-    ext_005A4810(esi + 0x004);
+    ext_005A4810(reinterpret_cast<uint8_t*>(esi + 0x004));
 
     lift_field<void*>(esi, 0x5BC) = esi;
     return esi;
@@ -11057,7 +10479,6 @@ extern uintptr_t mem_0093BED0;
 extern uintptr_t mem_0093BEDC;
 extern uintptr_t mem_00924FD4;
 
-void __thiscall ext_005A9110(void* self);
 
 using StringAssignFromCStr = void* (__thiscall*)(void*, const char*);
 
@@ -11098,15 +10519,6 @@ namespace lift_005AD3F0 {
 // @field Unknown +0x210 void* field_0x210
 
 
-extern void* __thiscall ext_00666320(void* self, void* arg1, const void* arg2); // InitWithAcquiredObject
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfdelta, void* src_type, void* target_type, int32_t is_reference); // thunk_MSVCR80___RTDynamicCast
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_005AC670(void* self, uint32_t arg); // Command::call_InitVtblAndArg
-extern void __thiscall ext_00666670(void* self, void* arg); // DispatchOrDrain_00666670
-extern void __thiscall ext_00697340(void* self, void* arg1, void* arg2, uint32_t arg3); // reconcileAndDispatch_00697340
-extern void* __thiscall ext_005AC9C0(void* self, void* arg1, void* arg2, void* arg3); // Commands::MirrorCommand::initFromPeerAndMatrices
-extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
-extern void __thiscall ext_006667D0(void* self); // forwardMember_0x0
 
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
@@ -11163,7 +10575,7 @@ static void log_pair(PairEntry* entry, const char* prefix) {
 static void dispatch_pair(void* self, void* arg1, void* arg2) {
     void* obj = ext_006A5C62(0xa8);
     if (obj) {
-        obj = ext_005AC9C0(obj, arg1, arg2, static_cast<uint8_t*>(self) + 0x200);
+        obj = ext_005AC9C0(obj, arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)), reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x200));
     }
     ext_00666670(lift_field<void*>(self, 0x210), obj);
 }
@@ -11216,7 +10628,7 @@ void __thiscall fn_005AD3F0(void* self, uint8_t arg0) {
                 ext_00666670(lift_field<void*>(self, 0x210), obj);
             }
             if (lift_field<uint8_t>(c0, 0x179) == 0 && lift_field<uint8_t>(c1, 0x179) == 0) {
-                ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                ext_00697340(static_cast<uint8_t*>(self) + 0xa0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c1)), static_cast<uint8_t>(0));
                 dispatch_pair(self, c1, c0);
                 if (arg0 != 0) {
                     log_pair(it, "Mirrored Relationship ");
@@ -11226,7 +10638,7 @@ void __thiscall fn_005AD3F0(void* self, uint8_t arg0) {
             c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FB78)), 0);
             c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FB78)), 0);
             if (c0 && c1) {
-                ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                ext_00697340(static_cast<uint8_t*>(self) + 0xa0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c1)), static_cast<uint8_t>(0));
                 dispatch_pair(self, c1, c0);
                 if (arg0 != 0) {
                     log_pair(it, "Mirrored Metabody ");
@@ -11235,7 +10647,7 @@ void __thiscall fn_005AD3F0(void* self, uint8_t arg0) {
                 c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FC0C)), 0);
                 c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FC0C)), 0);
                 if (c0 && c1) {
-                    ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                    ext_00697340(static_cast<uint8_t*>(self) + 0xa0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c1)), static_cast<uint8_t>(0));
                     dispatch_pair(self, c1, c0);
                     if (arg0 != 0) {
                         log_pair(it, "Mirrored CollisionModel ");
@@ -11252,7 +10664,7 @@ void __thiscall fn_005AD3F0(void* self, uint8_t arg0) {
                         c0 = ext_006A6E9E(it->first, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FBE4)), 0);
                         c1 = ext_006A6E9E(it->second, 0, base_rtti, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00A2FBE4)), 0);
                         if (c0 && c1) {
-                            ext_00697340(static_cast<uint8_t*>(self) + 0xa0, c0, c1, 0);
+                            ext_00697340(static_cast<uint8_t*>(self) + 0xa0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(c1)), static_cast<uint8_t>(0));
                             dispatch_pair(self, c1, c0);
                             if (arg0 != 0) {
                                 log_pair(it, "Mirrored Marker ");
@@ -11315,44 +10727,6 @@ namespace lift_005A7FA0 {
 // @field Unknown +0x620 uint8_t field_0x620
 
 
-extern std::string* __thiscall ext_0059D5B0(void* self, std::string* dst, void* obj); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::copyOrResolveVirtualString_0059D5B0
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern void __thiscall ext_00599E40(void* self, const void* key); // eraseIfFound_00599E40
-extern void __thiscall ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
-extern void __thiscall ext_0059A8D0(void* self, void* a0, void* a1); // StringMapTree::call_findOrInsertValue
-extern void __cdecl ext_0053F5F0(void* out, void* arg); // parseIntFromStringProp
-extern void __cdecl ext_00427640(void* out, void* arg); // checkStringEqualsConst
-extern void __cdecl ext_0046C0A0(void* out, void* arg); // parseFloatFromString
-extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
-extern void __thiscall ext_005A5110(void* self, uint32_t arg); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::rebuildFromRange
-extern void __thiscall ext_005A4FE0(void* self, uint32_t arg); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadNonEditableParts(class AdvXMLParser::Element const &), 0}>::rebuildFromRange_005A4FE0
-extern void __thiscall ext_005A7B30(void* self, uint32_t arg); // rebuildTreeFromVector_005A7B30
-extern void __thiscall ext_005A73B0(void* self, uint32_t arg); // rebuildTreeFromVector_005A73B0
-extern void __thiscall ext_005A5240(void* self, uint32_t arg); // rebuildTreeFromVector_005A5240
-extern void __thiscall ext_005A4EB0(void* self, uint32_t arg); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadUserEditableParts(class AdvXMLParser::Element const &), 0}>::resetAndAddFromRange_005A4EB0
-extern uint32_t __thiscall ext_0059D660(void* self, uint32_t id); // GenericLoader<NMData::CharacterData, {public: void __thiscall NMData::CharacterData::loadUserEditableParts(class AdvXMLParser::Element const &), 0}>::ForwardUnlessIgnoredId
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_005EEEF0(void* self); // ctor_005EEEF0
-extern void __thiscall ext_00587920(void* self, void* child, uint8_t addToList); // Node::addChild
-extern void __thiscall ext_005A3580(void* self, void* obj); // Owner::addObject
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
-extern void __thiscall ext_005A4AE0(void* self, uint32_t arg); // Endorphin::rebuildTreeAndRegisterMatches
-extern void __thiscall ext_006755F0(void* self, uint32_t arg); // resolveAndProcess_006755F0
-extern void __thiscall ext_005A7D20(void* self, uint32_t arg); // RecordStore::rebuildNamedValueIndex_005A7D20
-extern void __thiscall ext_00586240(void* self); // Node::traverseAndInvoke
-extern void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isReference); // thunk_MSVCR80___RTDynamicCast
-extern void __thiscall ext_00495B20(void* self); // RigManager::buildFileListStripExtensions_00495B20
-extern void __thiscall ext_00496CE0(void* self, const void* key); // ObjectWithChild::SetValueFromStringKey
-extern void __thiscall ext_004966F0(void* self); // loadAndCloneHierarchy_004966F0
-extern void* __thiscall ext_00495140(void* self, const void* key); // castFoundEntry_00495140
-extern void __cdecl ext_00496150(void* self, void* vec); // dynCastAndDispatchRange
-extern void* __thiscall ext_00586140(void* self, const void* key); // call_thunk_MSVCR80___RTDynamicCast
-extern void __thiscall ext_005AA8D0(void* self, const void* src); // NMData::RigEventData::setNameAndNotify
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void* __thiscall ext_0058F2F0(void* self, const void* other); // AnimatableTransform::AnimatableTransform
-extern void __thiscall ext_00587470(void* self, uint32_t nodeAddr); // detachNodeAndResetDepth_00587470
-extern void __thiscall ext_00528C70(void* self); // setFlagOnPointedObject
 
 extern const char* mem_00A9F558;
 extern const char* mem_00A9F590;
@@ -11457,38 +10831,38 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
         *reinterpret_cast<uint32_t*>(self_b + 0x600) = 4;
     } else {
         uint32_t v = ext_0063EFE0(arg0, mem_00A9F558);
-        ext_0053F5F0(self_b + 0x600, &v);
+        (static_cast<void>(&v), ext_0053F5F0(reinterpret_cast<int*>(self_b + 0x600)));
     }
 
     if (!is_sentinel(ext_0063EFE0(arg0, mem_00A9F590))) {
         uint32_t v = ext_0063EFE0(arg0, mem_00A9F590);
-        ext_00427640(self_b + 0x4E0, &v);
+        ext_00427640(self_b + 0x4E0, &v, static_cast<uint8_t*>(nullptr));
     }
     if (!is_sentinel(ext_0063EFE0(arg0, mem_00A9F72C))) {
         uint32_t v = ext_0063EFE0(arg0, mem_00A9F72C);
-        ext_00427640(self_b + 0x4E6, &v);
+        ext_00427640(self_b + 0x4E6, &v, static_cast<uint8_t*>(nullptr));
     }
     if (!is_sentinel(ext_0063EFE0(arg0, mem_0095E754))) {
         uint32_t v = ext_0063EFE0(arg0, mem_0095E754);
-        ext_0053F5F0(self_b + 0x4E8, &v);
+        (static_cast<void>(&v), ext_0053F5F0(reinterpret_cast<int*>(self_b + 0x4E8)));
     }
     if (!is_sentinel(ext_0063EFE0(arg0, mem_0095E748))) {
         uint32_t v = ext_0063EFE0(arg0, mem_0095E748);
-        ext_0046C0A0(self_b + 0x4EC, &v);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self_b + 0x4EC)), reinterpret_cast<float*>(&v));
     }
     if (!is_sentinel(ext_0063EFE0(arg0, mem_0095E738))) {
         uint32_t v = ext_0063EFE0(arg0, mem_0095E738);
-        ext_0046C0A0(self_b + 0x4F0, &v);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self_b + 0x4F0)), reinterpret_cast<float*>(&v));
     }
 
-    ext_005A5110(self, canon_sentinel(ext_0063F530(arg0, mem_00A9F26C, 0, 1)));
-    ext_005A4FE0(self, canon_sentinel(ext_0063F530(arg0, mem_00A9EE74, 0, 1)));
-    ext_005A7B30(self, canon_sentinel(ext_0063F530(arg0, mem_00A9ED78, 0, 1)));
-    ext_005A73B0(self, canon_sentinel(ext_0063F530(arg0, mem_00A9EE30, 0, 1)));
-    ext_005A5240(self, canon_sentinel(ext_0063F530(arg0, mem_00A9EDF8, 0, 1)));
-    vcall1_void(self, 0x50, reinterpret_cast<void*>(canon_sentinel(ext_0063F530(arg0, mem_00A9F0C0, 0, 1))));
-    ext_005A4EB0(self, canon_sentinel(ext_0063F530(arg0, mem_00A9F200, 0, 1)));
-    ext_0059D660(self, canon_sentinel(ext_0063F530(arg0, mem_00A9F288, 0, 1)));
+    ext_005A5110(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F26C)), 0, 1)))));
+    ext_005A4FE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE74)), 0, 1)))));
+    ext_005A7B30(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9ED78)), 0, 1)))));
+    ext_005A73B0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE30)), 0, 1)))));
+    ext_005A5240(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EDF8)), 0, 1)))));
+    vcall1_void(self, 0x50, reinterpret_cast<void*>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F0C0)), 0, 1))));
+    ext_005A4EB0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F200)), 0, 1)))));
+    ext_0059D660(self, canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F288)), 0, 1)));
 
     struct TreeIter {
         void* container;
@@ -11531,10 +10905,10 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
         ext_00673C20(&it);
     }
 
-    ext_005A4AE0(self, canon_sentinel(ext_0063F530(arg0, mem_00A9F068, 0, 1)));
+    ext_005A4AE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F068)), 0, 1)))));
     ext_00587920(self_b + 0x04, self_b + 0x160, 0);
-    ext_006755F0(*reinterpret_cast<void**>(self_b + 0x5FC), canon_sentinel(ext_0063F530(arg0, mem_00A9EEC8, 0, 1)));
-    ext_005A7D20(self, canon_sentinel(ext_0063F530(arg0, mem_0095E720, 0, 1)));
+    ext_006755F0(*reinterpret_cast<void**>(self_b + 0x5FC), canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EEC8)), 0, 1)));
+    ext_005A7D20(self, reinterpret_cast<void*>(static_cast<uintptr_t>(canon_sentinel(ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0095E720)), 0, 1)))));
     ext_00586240(self_b + 0x04);
 
     if (vcall0_u8(self, 0x28) == 0 && *reinterpret_cast<uint32_t*>(self_b + 0x600) < mem_009849AC) {
@@ -11542,7 +10916,7 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
         void** begin = *reinterpret_cast<void***>(self_b + 0x84);
         void** end = *reinterpret_cast<void***>(self_b + 0x88);
         for (void** p = begin; p != end; ++p) {
-            void* casted = ext_006A6E9E(*p, 0, reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30158u), 0);
+            void* casted = ext_006A6E9E(*p, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30158u), static_cast<int32_t>(0));
             if (casted != nullptr) {
                 std::string s = std::string(mem_00A34648) + *static_cast<const std::string*>(vcall0_ptr(casted, 0x24));
                 vcall1_void(casted, 0x5C, &s);
@@ -11556,7 +10930,7 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
         ext_00495B20(sub);
         {
             std::string key(mem_00A3464C);
-            ext_00496CE0(sub, &key);
+            ext_00496CE0(reinterpret_cast<uint8_t*>(sub), &key);
         }
         ext_004966F0(sub);
         void* root = nullptr;
@@ -11573,7 +10947,7 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
                     void** end;
                     void** cap;
                 } vec = { 0, nullptr, nullptr, nullptr };
-                ext_00496150(static_cast<uint8_t*>(first_match) + 0x7C, &vec);
+                ext_00496150(static_cast<uint8_t*>(first_match) + 0x7C, reinterpret_cast<void**>(&vec), static_cast<void*>(nullptr));
                 for (void** it_v = vec.begin; it_v != vec.end; ++it_v) {
                     uint8_t* elem = static_cast<uint8_t*>(*it_v);
                     if (elem != nullptr) {
@@ -11581,7 +10955,7 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
                         void* found = ext_00586140(root, &elem_name);
                         if (found != nullptr) {
                             uint8_t* target = static_cast<uint8_t*>(
-                                ext_006A6E9E(found, 0, reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30138u), 0));
+                                ext_006A6E9E(found, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30138u), static_cast<int32_t>(0)));
                             if (target != nullptr) {
                                 void* res = vcall2_ptr(elem + 0x04, 0x08, mem_00B40640, mem_00B40640);
                                 vcall2_void(target + 0x04, 0x00, 2, res);
@@ -11597,11 +10971,11 @@ void __thiscall fn_005A7FA0(void* self, void* arg0, uint32_t /*arg1*/) {
 
             void** p = *reinterpret_cast<void***>(self_b + 0x84);
             while (p != *reinterpret_cast<void***>(self_b + 0x88)) {
-                void* casted = ext_006A6E9E(*p, 0, reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30158u), 0);
+                void* casted = ext_006A6E9E(*p, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30158u), static_cast<int32_t>(0));
                 if (casted != nullptr && casted != root) {
                     std::string name(*static_cast<const std::string*>(vcall0_ptr(casted, 0x24)));
                     void* found = ext_00586140(root, &name);
-                    void* existing = ext_006A6E9E(found, 0, reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30158u), 0);
+                    void* existing = ext_006A6E9E(found, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E2BCu), reinterpret_cast<void*>(0x00A30158u), static_cast<int32_t>(0));
                     if (existing == nullptr) {
                         void* mem = ext_006A5C62(0x154);
                         uint8_t* obj = nullptr;
@@ -11645,27 +11019,18 @@ namespace lift_005A3620 {
 // @field Unknown +0x5fc void* field_0x5fc
 
 
-extern void __fastcall ext_005A1150(void* self, void* /*edx*/, int32_t arg1, uint32_t arg2);
-extern void __fastcall ext_00675050(void* self, void* /*edx*/, void* arg1);
 
 extern void __fastcall fn_005A3620(void* self, void* /*edx*/, uint32_t arg1) {
     ext_005A1150(self, nullptr, 7, arg1);
     void* subobj = lift_field<void*>(self, 0x5fc);
     void* arg = self ? static_cast<uint8_t*>(self) + 4 : nullptr;
-    ext_00675050(subobj, nullptr, arg);
+    (static_cast<void>(arg), ext_00675050(subobj, nullptr));
 }
 } // namespace lift_005A3620
 
 // [0x005A1640]
 namespace lift_005A1640 {
 extern void (*mem_00925134)(); // "P{b"
-void __thiscall ext_005A12B0(void* self, uint32_t arg0);
-void __thiscall ext_005A1150(void* self, int32_t arg1, uint32_t arg2);
-void __thiscall ext_005A1600(void* self);
-void __thiscall ext_005B67C0(void* self, float value);
-void __thiscall ext_00673C20(void* iter);
-void __thiscall ext_00587110(void* self);
-void __thiscall ext_00675050(void* self, void* arg);
 
 // @name ToolEngine::resetAndTeardown_005A1640
 // @class ToolEngine
@@ -11684,7 +11049,7 @@ void __thiscall fn_005A1640(void* self, uint32_t arg0) {
 
     ext_005A12B0(self, arg0);
     int32_t state = (lift_field<uint32_t>(base, 0x5F0) != 0) ? 3 : 0;
-    ext_005A1150(self, state, arg0);
+    ext_005A1150(self, reinterpret_cast<void*>(static_cast<uintptr_t>(state)), static_cast<int32_t>(arg0), static_cast<uint32_t>(0));
     ext_005A1600(self);
 
     void* container = base + 0x598;
@@ -11705,7 +11070,7 @@ void __thiscall fn_005A1640(void* self, uint32_t arg0) {
             mem_00925134();
         }
         void* obj = lift_field<void*>(static_cast<uint8_t*>(it.node), 0x28);
-        ext_005B67C0(obj, 0.1f);
+        ext_005B67C0(reinterpret_cast<uint8_t*>(obj), 0.1f);
         ext_00673C20(&it);
     }
 

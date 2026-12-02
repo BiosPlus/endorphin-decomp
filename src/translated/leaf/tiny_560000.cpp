@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_560000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x00566FE0]
@@ -18,7 +19,6 @@ namespace lift_0056D840 {
 // @name NMCIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_00558920(void* self); // ~Unknown_00558920
 extern int mem_009578D4;
 extern int mem_009578C8;
 
@@ -35,7 +35,6 @@ void fn_0056D840(void* self) {
 // [0x00565B00] sub_00565B00 (29 bytes)
 namespace lift_00565B00 {
 // Known callee 0x005654A0: Unknown::setupFCurvesFromModel (Fetches a template from the model, clears its FCurves, and (when the range and flag allow) creates six FCurves and fills their key lists.)
-extern void ext_005654A0(void* self, void* model); // XSIIO::setupFCurvesFromModel
 
 // @name setupFCurvesFromModelGuarded
 // @summary Tail-calls setupFCurvesFromModel only when the model pointer is non-null and field +0x470 is zero; otherwise returns without work.

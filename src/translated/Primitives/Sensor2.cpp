@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/Primitives/Sensor2.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Primitives_Sensor2.h"
 
 // Known callee 0x0053AD10: Primitives::Animation::vfunc_29 (Resets animation state: clears counters, sets flag bits 0x2 and 0x1000 in +0x1C, sets +0x30 to INT_MAX, releases the object at +0x38 via its vtable slot 0 (deleting dtor, arg 1), then marks the DirtyOrCleanBase byte at +0x04 as dirty.)
-extern "C" void ext_0053AD10(void* self); // Primitives::Animation::vfunc_29
 
 // [0x0053CA10] Primitives::Sensor2::vfunc_29 (44 bytes)
 // @name Primitives::Sensor2::vfunc_29

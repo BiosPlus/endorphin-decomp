@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/BottomPanel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "BottomPanel.h"
 #include <cmath>
 #include <cstdint>
@@ -30,12 +31,6 @@ namespace lift_00407750 {
 // @field BottomPanel +0x240 uint8_t field_0x240
 
 
-void __thiscall ext_006A5FE6(void* self, uint32_t arg1, uint32_t arg2);
-void __thiscall ext_006A5FE0(void* self, uint32_t arg1, uint32_t arg2);
-void* __cdecl ext_00465B40(void);
-void __thiscall ext_006A5FDA(void* self, uint32_t enabled);
-void ext_006A5E00(void);
-void ext_006A600A(void);
 extern uint32_t mem_00925650;
 extern uint32_t mem_00925654;
 extern uint32_t mem_00925694;
@@ -50,11 +45,11 @@ void __thiscall fn_00407750(void* self, uint32_t arg1, uint32_t arg2) {
 
     static constexpr uintptr_t kOffsets[] = {0x198, 0x1ec, 0x240};
     for (uintptr_t offset : kOffsets) {
-        void* obj = ext_00465B40();
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         auto vtable = *reinterpret_cast<uintptr_t**>(obj);
         auto vfunc = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtable[0x12c / sizeof(uintptr_t)]);
         uint32_t enabled = static_cast<uint32_t>(vfunc(obj));
-        ext_006A5FDA(reinterpret_cast<uint8_t*>(self) + offset, enabled);
+        ext_006A5FDA(reinterpret_cast<uint8_t*>(self) + offset, static_cast<int32_t>(enabled));
     }
 }
 } // namespace lift_00407750
@@ -62,9 +57,7 @@ void __thiscall fn_00407750(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x00407990] BottomPanel::vfunc_66 (143 bytes)
 namespace lift_00407990 {
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372.)
-extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
 // Known callee 0x006A600A: thunk_MFC80_ord_5202 (IAT jump thunk forwarding to MFC80!ord_5202.)
-extern intptr_t ext_006A600A(void* self, void* msg); // thunk_MFC80_ord_5202
 extern int mem_00925694;
 extern int mem_00925654;
 extern int mem_00925650;
@@ -118,10 +111,6 @@ intptr_t fn_00407990(void* self, void* msg) {
 
 // [0x00407A20] BottomPanel::vfunc_0_off_A8 (392 bytes)
 namespace lift_00407A20 {
-extern void* __cdecl ext_00465B30(void); // get_global_field_0x58
-extern void* __thiscall ext_00468660(void* self); // AVIIO::vfunc_23
-extern void* __cdecl ext_00465B40(void); // getAVIIOField0x54
-extern void __thiscall ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 
 extern int mem_009242FC;  // IAT slot: MFC80!ord_310 (CStringT ctor)
 extern int mem_00924410;  // IAT slot: MFC80!ord_2322 (CStringT::Format)
@@ -166,8 +155,8 @@ void __thiscall fn_00407A20(void* self) {
     auto cstrDtor = reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4));
     auto updateWindow = reinterpret_cast<UpdateWindowFn>(static_cast<uintptr_t>(mem_0092568C));
 
-    void* obj0 = ext_00465B30();
-    void* sub0 = ext_00468660(obj0);
+    void* obj0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+    void* sub0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(obj0)));
     void** sub0Vtbl = lift_field<void**>(sub0, 0x0);
     int32_t val0 = reinterpret_cast<Vfunc0x9CFn>(sub0Vtbl[0x9C / sizeof(void*)])(sub0);
 
@@ -179,21 +168,21 @@ void __thiscall fn_00407A20(void* self) {
     updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd0));
 
     int32_t tmp = 0;
-    void* obj1 = ext_00465B40();
+    void* obj1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** obj1Vtbl = lift_field<void**>(obj1, 0x0);
     reinterpret_cast<VfuncOutIntFn>(obj1Vtbl[0x6C / sizeof(void*)])(obj1, &tmp);
     cstrFormatInt(strBuf, lit_929f48, tmp);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x144, cstrGetStr(strBuf));
     updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd1));
 
-    void* obj2 = ext_00465B40();
+    void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** obj2Vtbl = lift_field<void**>(obj2, 0x0);
     reinterpret_cast<VfuncOutIntFn>(obj2Vtbl[0x74 / sizeof(void*)])(obj2, &tmp);
     cstrFormatInt(strBuf, lit_929f48, tmp);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x198, cstrGetStr(strBuf));
     updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd2));
 
-    void* obj3 = ext_00465B30();
+    void* obj3 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
     void* inner = lift_field<void*>(obj3, 0x14);
     double invVal = 1.0 / static_cast<double>(lift_field<float>(inner, 0x28C));
     cstrFormatDbl(strBuf, lit_92a268, invVal);
@@ -218,13 +207,6 @@ namespace lift_004082E0 {
 
 
 
-void ext_006A6E98(void);
-void ext_006A6E92(void);
-int32_t ext_006A6DE0(void);
-void* ext_006A6004(void* hdc);
-void ext_006A5E54(void* rect);
-void ext_006A5E4E(void* insertAfter, int x, int y, int cx, int cy, uint32_t flags);
-void ext_006A5F50(const char* text);
 
 extern uint32_t mem_009242FC;
 extern uint32_t mem_00924410;
@@ -293,7 +275,7 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
 
         int32_t width = sz.cx;
         int32_t height = rect.bottom - rect.top;
-        ext_006A5E4E(nullptr, sz.cy, rect.top, width, height, 0);
+        ext_006A5E4E(nullptr, static_cast<uint32_t>(sz.cy), static_cast<uint32_t>(rect.top), static_cast<uint32_t>(width), static_cast<uint32_t>(height), 0, static_cast<uint32_t>(0));
 
         int32_t* first = lift_field<int32_t*>(base, 0x3F4);
         int32_t* last = lift_field<int32_t*>(base, 0x3F8);
@@ -311,7 +293,7 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
     }
 
     const char* text = reinterpret_cast<CStringGetStrFn>(mem_00924300)(str_buf);
-    ext_006A5F50(text);
+    ext_006A5F50(const_cast<void*>(static_cast<const void*>(text)), static_cast<const char*>(nullptr));
     reinterpret_cast<CStringDtorFn>(mem_009242F4)(str_buf);
 }
 } // namespace lift_004082E0
@@ -319,17 +301,11 @@ extern void __thiscall fn_004082E0(void* self, int32_t frame) {
 // [0x00407DB0] BottomPanel::vfunc_0_off_AC (289 bytes)
 namespace lift_00407DB0 {
 // Known callee 0x00465B30: get_global_field_0x58 (returns the object pointer used as `this` by the callers below)
-extern void* ext_00465B30(void); // get_global_field_0x58
 // Known callee 0x00468660: sub_00468660 (returns an object pointer; its vtable slot +0x9c is queried)
-extern void* ext_00468660(void* self); // AVIIO::vfunc_23
 // Known callee 0x004686A0: Unknown::forwardClampedAllocation_004686A0
-extern void ext_004686A0(void* self, int32_t arg0); // forwardClampedAllocation_004686A0
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex
-extern void ext_00469530(void* self, uint32_t index, int32_t arg); // dispatchToChildAtIndex
 // Known callee 0x00465B40: sub_00465B40 (returns an object pointer)
-extern void* ext_00465B40(void); // getAVIIOField0x54
 // Known callee 0x0046FA50: called with `this` and one float argument
-extern void ext_0046FA50(void* self, float value); // setNonZeroScaleAndUpdate
 // .rdata double constant 0.01 at 0x0092A280
 extern const double mem_0092A280; // 0.009999999776
 
@@ -362,34 +338,34 @@ void fn_00407DB0(void* self, int32_t arg) {
 
     switch (static_cast<uint32_t>(arg) - 0x441u) {
     case 0: {
-        void* a = ext_00465B30();
-        void* b = ext_00468660(a);
+        void* a = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+        void* b = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(a)));
         int32_t r = lift_call_vslot_ret(b, 0x9c);
-        ext_004686A0(ext_00465B30(), r + 1);
+        ext_004686A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30())), r + 1);
         break;
     }
     case 1: {
-        void* o = ext_00465B40();
+        void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         lift_call_vslot_ptr(o, 0x6c, &arg);
-        o = ext_00465B40();
+        o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         lift_call_vslot_int(o, 0x70, arg + 1);
         break;
     }
     case 2: {
-        void* o = ext_00465B40();
+        void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         lift_call_vslot_ptr(o, 0x74, &arg);
-        o = ext_00465B40();
+        o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         lift_call_vslot_int(o, 0x78, arg + 1);
         break;
     }
     case 3: {
-        void* g = ext_00465B30();
+        void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
         void* sub = *reinterpret_cast<void**>(static_cast<char*>(g) + 0x14);
         float tmp = *reinterpret_cast<float*>(static_cast<char*>(sub) + 0x28c);
         // Only positive, non-NaN values take the forwarding path.
         if (tmp > 0.0f) {
             float v = static_cast<float>(static_cast<double>(tmp) - mem_0092A280);
-            void* g2 = ext_00465B30();
+            void* g2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
             void* sub2 = *reinterpret_cast<void**>(static_cast<char*>(g2) + 0x14);
             ext_0046FA50(sub2, v);
         }
@@ -399,24 +375,18 @@ void fn_00407DB0(void* self, int32_t arg) {
         break;
     }
 
-    ext_00469530(ext_00465B30(), 5u, 0);
+    ext_00469530(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30())), 5u, static_cast<uint32_t>(0));
 }
 } // namespace lift_00407DB0
 
 // [0x00407EF0]
 namespace lift_00407EF0 {
 // Known callee 0x00465B30: get_global_field_0x58 (returns the object pointer used as `this` by the callers below)
-extern void* ext_00465B30(void); // get_global_field_0x58
 // Known callee 0x00468660: sub_00468660 (returns an object pointer; its vtable slot +0x9c is queried)
-extern void* ext_00468660(void* self); // AVIIO::vfunc_23
 // Known callee 0x004686A0: Unknown::forwardClampedAllocation_004686A0
-extern void ext_004686A0(void* self, int32_t arg0); // forwardClampedAllocation_004686A0
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex
-extern void ext_00469530(void* self, uint32_t index, int32_t arg); // dispatchToChildAtIndex
 // Known callee 0x00465B40: sub_00465B40 (returns an object pointer)
-extern void* ext_00465B40(void); // getAVIIOField0x54
 // Known callee 0x0046FA50: called with `this` and one float argument
-extern void ext_0046FA50(void* self, float value); // setNonZeroScaleAndUpdate
 // .rdata double constant 0.01 at 0x0092A280
 extern const double mem_0092A280; // 0.009999999776
 
@@ -448,36 +418,36 @@ void fn_00407EF0(void* self, int32_t arg) {
 
     switch (static_cast<uint32_t>(arg) - 0x441u) {
     case 0: {
-        void* a = ext_00465B30();
-        void* b = ext_00468660(a);
+        void* a = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
+        void* b = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(a)));
         int32_t r = lift_call_vslot_ret(b, 0x9c);
-        ext_004686A0(ext_00465B30(), r - 1);
+        ext_004686A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30())), r - 1);
         break;
     }
     case 1: {
-        void* o = ext_00465B40();
+        void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         lift_call_vslot_ptr(o, 0x6c, &arg);
         if (arg > 0) {
-            o = ext_00465B40();
+            o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
             lift_call_vslot_int(o, 0x70, arg - 1);
         }
         break;
     }
     case 2: {
-        void* o = ext_00465B40();
+        void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         lift_call_vslot_ptr(o, 0x74, &arg);
         if (arg > 1) {
-            o = ext_00465B40();
+            o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
             lift_call_vslot_int(o, 0x78, arg - 1);
         }
         break;
     }
     case 3: {
-        void* g = ext_00465B30();
+        void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
         void* p = *reinterpret_cast<void**>(static_cast<uint8_t*>(g) + 0x14);
         float f = *reinterpret_cast<float*>(static_cast<uint8_t*>(p) + 0x28C);
         if (f > 0.0f) {
-            void* g2 = ext_00465B30();
+            void* g2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
             void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(g2) + 0x14);
             float v = static_cast<float>(static_cast<double>(f) + mem_0092A280);
             ext_0046FA50(obj, v);
@@ -488,14 +458,12 @@ void fn_00407EF0(void* self, int32_t arg) {
         break;
     }
 
-    ext_00469530(ext_00465B30(), 5u, 0);
+    ext_00469530(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30())), 5u, static_cast<uint32_t>(0));
 }
 } // namespace lift_00407EF0
 
 // [0x00407D60]
 namespace lift_00407D60 {
-extern void __thiscall ext_00407BB0(void* self); // SimulationSettingsDialog::ApplySettings
-extern int32_t __thiscall ext_006A5D94(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2); // thunk_MFC80_ord_4722
 
 // @name BottomPanel::vfunc_61
 // @class BottomPanel

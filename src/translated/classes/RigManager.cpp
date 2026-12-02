@@ -1,16 +1,13 @@
 // Translated C++20 unit: src/translated/classes/RigManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004966A0]
 namespace lift_004966A0 {
 // Known callee 0x0046F7D0: initAndReturnObject (cdecl, one stack arg, return ignored).
-extern void ext_0046F7D0(DWORD arg); // initAndReturnObject
 // Known callee 0x00496220: Unknown::rebuildFromChildRange_00496220 (thiscall, ECX = self).
-extern void ext_00496220(void* self); // RigManager::rebuildFromChildRange_00496220
 // Known callee 0x004952F0: sub_004952F0 (35B), one stack arg (callee pops), returns in EAX.
-extern DWORD ext_004952F0(DWORD arg); // getStaticObject_00ADC4E4
 // Known callee 0x0055DA20: initDwordPair (ECX = object, two stack DWORDs, callee pops 8).
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
 
 // @name RigManager::vfunc_14
 // @class RigManager
@@ -25,11 +22,11 @@ DWORD fn_004966A0(void* self, DWORD arg1, DWORD arg2) {
 
         // Original pushes eax and the caller's entry ESI as the two stack DWORDs.
         // The entry ESI is not recoverable in portable C++; 0 is a placeholder.
-        ext_0055DA20(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), t, 0);
+        ext_0055DA20(reinterpret_cast<DWORD*>(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2))), t, 0);
         return arg2;
     }
 
-    ext_0046F7D0(arg1);
+    ext_0046F7D0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
     return arg1;
 }
 } // namespace lift_004966A0

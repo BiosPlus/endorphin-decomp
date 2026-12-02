@@ -1,17 +1,17 @@
 // Translated C++20 unit: src/translated/classes/HelperGraphic.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005F5220] HelperGraphic::vfunc_14 (30 bytes)
 namespace lift_005F5220 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(uint32_t, uint32_t); // initAndReturnObject
 
 // @name HelperGraphic::vfunc_14
 // @class HelperGraphic
 // @summary Calls ext_0046F7D0(arg1, 0) and returns its first argument unchanged.
 uint32_t __stdcall fn_005F5220(uint32_t self, uint32_t arg2) {
     (void)arg2;
-    ext_0046F7D0(self, 0);
+    (static_cast<void>(0), ext_0046F7D0(reinterpret_cast<void*>(static_cast<uintptr_t>(self))));
     return self;
 }
 } // namespace lift_005F5220
@@ -20,7 +20,6 @@ uint32_t __stdcall fn_005F5220(uint32_t self, uint32_t arg2) {
 namespace lift_0058F670 {
 // Known callee 0x00661A70: sub_00661A70 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DD60.)
 // Convention: first value goes in ECX, second is pushed on the stack, result returned in EAX.
-extern uint32_t ext_00661A70(uint32_t ecx_arg, uintptr_t stack_arg); // forwardMember_0x4
 
 // @name HelperGraphic::vfunc_15_off_4
 // @class HelperGraphic
@@ -33,7 +32,7 @@ void fn_0058F670(void* self, uint32_t arg) {
     if (adjusted != 0) {
         stack_arg = reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x14C);
     }
-    const uint32_t result = ext_00661A70(arg, stack_arg);
+    const uint32_t result = ((static_cast<void>(stack_arg), ext_00661A70(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)))), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, 0xE4) = result;
 }
 } // namespace lift_0058F670
@@ -41,7 +40,6 @@ void fn_0058F670(void* self, uint32_t arg) {
 // [0x005F57B0] HelperGraphic::vfunc_0_off_158 (34 bytes)
 namespace lift_005F57B0 {
 // Known callee 0x005F5410: CopyThisFloatTripletToGlobals (On first call, zeroes three float globals and sets init flag bit 0 in mem_00B46878; then copies this->+0x170/+0x174/+0x178 into mem_00B4686C/mem_00B46870/mem_00B46874. thiscall, this in ecx.)
-extern void ext_005F5410(void* self); // CopyThisFloatTripletToGlobals
 
 // Globals filled by the callee; the original caller reads them through eax,
 // which points at mem_00B4686C (the three floats are contiguous).
@@ -70,10 +68,6 @@ void fn_005F57B0(void* self, float* out) {
 namespace lift_005FB420 {
 extern void* mem_00B40640;
 
-uint8_t __thiscall ext_00661B10(void* self);
-uint8_t __thiscall ext_00661F10(void* self);
-void __thiscall ext_00466F00(void* self, void* src);
-void __thiscall ext_00466910(void* self);
 
 using VSlot2Fn = void* (__thiscall*)(void* self, void* ctx);
 
@@ -115,11 +109,8 @@ void __thiscall fn_005FB420(void* self, void* out) {
 // [0x005F5770] HelperGraphic::vfunc_0_off_15C (56 bytes)
 namespace lift_005F5770 {
 // Known callee 0x00661B10: sub_00661B10 (Checks if a checked iterator points to the first element of its container)
-extern uint8_t ext_00661B10(void* self); // isIteratorAtBegin
 // Known callee 0x00661D30: Unknown::invokeIndexedElement_00661D30 (Validates an index against one of two tables selected by this+0x0C; returns the address of the indexed element)
-extern void* ext_00661D30(void* self, uint32_t index); // HelperGraphic::invokeIndexedElement_00661D30
 // Known callee 0x005F53E0: sub_005F53E0 (44B), called on the FrameBufferPlaybackEventListener subobject (this-0x15C)
-extern void ext_005F53E0(void* self, void* arg); // setVec3AndMarkDirty
 
 // @name HelperGraphic::vfunc_0_off_15C
 // @class HelperGraphic
@@ -156,33 +147,26 @@ extern const char mem_0096CCD4[]; // "lineAxis"
 
 extern void* (__thiscall* const mem_00924FF0)(void* str); // std::string::c_str
 
-extern void __thiscall ext_0058F650(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_22
-extern void* __thiscall ext_00640110(void* self, const void* key); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void __cdecl ext_00640BC0(void* node, float value); // setFloatValue
-extern void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t flag); // lookupOrCreateNamedEntry_00640390
-extern void* __thiscall ext_005329A0(void* self, void* xmlNode); // saveNameColorAndFlagToXML_005329A0
 
 void* __thiscall fn_005F52A0(void* self, void* arg) {
     ext_0058F650(self, arg);
 
-    void* node = ext_00640110(arg, mem_0096CCE0);
+    void* node = ext_00640110(arg, reinterpret_cast<const char*>(mem_0096CCE0));
     const char* name = static_cast<const char*>(
         mem_00924FF0(static_cast<uint8_t*>(self) + 0x1A4));
     ext_00427550(&node, name);
 
-    void* momentum_node = ext_00640110(
-        arg, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F944)));
+    void* momentum_node = ext_00640110(arg, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F944))));
     float momentum_scale = lift_field<float>(self, 0x160);
     ext_00640BC0(momentum_node, momentum_scale);
 
-    void* node2 = ext_00640110(arg, mem_0096CCD4);
+    void* node2 = ext_00640110(arg, reinterpret_cast<const char*>(mem_0096CCD4));
     uint32_t idx = lift_field<uint32_t>(self, 0x210);
     void* str_ptr = mem_00B46F80 + idx * 28;
     const char* name2 = static_cast<const char*>(mem_00924FF0(str_ptr));
     ext_00427550(&node2, name2);
 
-    void* entry = ext_00640390(arg, static_cast<uint32_t>(mem_00A9F06C), 0);
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F06C))), 0)));
     ext_005329A0(static_cast<uint8_t*>(self) + 0x168, entry);
 
     return arg;
@@ -204,13 +188,6 @@ namespace lift_005FB240 {
 extern uint8_t mem_00A2E2F8[];
 extern uint8_t mem_00A36F20[];
 
-extern void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
-extern void* __thiscall ext_005F5350(void* self, const void* src); // HelperGraphic::CopyFromSource_005F5350
-extern void __thiscall ext_005F53A0(void* self, float val); // setFloatValueAndMarkDirty
-extern void __thiscall ext_005F54A0(void* self, const void* name_str); // setModeByName
-extern uint32_t __thiscall ext_005F5280(void* self); // IndexedTableAddress
-extern uint32_t __thiscall ext_005F5BA0(void* self, const void* name); // FindStringIndexAndInvoke
-extern void* __thiscall ext_005B6610(void* self, const void* src); // Node::assignFromFull_005B6610
 
 void __thiscall fn_005FB240(void* self, void* src) {
     uint8_t* edi = static_cast<uint8_t*>(
@@ -224,7 +201,7 @@ void __thiscall fn_005FB240(void* self, void* src) {
     ext_005F53A0(esi, *reinterpret_cast<const float*>(edi + 0x160));
     ext_005F54A0(esi, edi + 0x1A4);
 
-    uintptr_t idx = static_cast<uintptr_t>(ext_005F5280(edi));
+    uintptr_t idx = static_cast<uintptr_t>(static_cast<uint32_t>(ext_005F5280(edi)));
     ext_005F5BA0(esi, reinterpret_cast<const void*>(idx));
 
     esi[0x20D] = edi[0x20D];
@@ -239,13 +216,6 @@ void __thiscall fn_005FB240(void* self, void* src) {
 
 // [0x005F5A80] HelperGraphic::vfunc_21 (274 bytes)
 namespace lift_005F5A80 {
-extern void __thiscall ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void __cdecl ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
-extern void __cdecl ext_0046C0A0(void* dst, void* src); // parseFloatFromString
-extern uint32_t __thiscall ext_005F5240(void* self, const void* name); // FindStringTableIndex
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
-extern void __thiscall ext_00532A10(void* self, uint32_t a, uint32_t b); // HelperGraphic::initFromEntries_00532A10
 
 extern int mem_00A9F944;
 extern int mem_00924FE8;
@@ -279,12 +249,12 @@ extern void __thiscall fn_005F5A80(void* self, void* arg) {
     ext_0058F630(self, arg);
 
     uint32_t item1 = ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0096CCE0u));
-    ext_004275E0(obj + 0x1A4, item1);
+    ext_004275E0(obj + 0x1A4, reinterpret_cast<void*>(static_cast<uintptr_t>(item1)));
 
     const char* name2 = reinterpret_cast<const char*>(
         static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F944)));
     uint32_t item2 = ext_0063EFE0(arg, name2);
-    ext_0046C0A0(obj + 0x160, &item2);
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj + 0x160)), reinterpret_cast<float*>(&item2));
 
     auto ctor = reinterpret_cast<void(__thiscall*)(void*)>(
         static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));
@@ -293,14 +263,14 @@ extern void __thiscall fn_005F5A80(void* self, void* arg) {
     ctor(tmp);
 
     uint32_t item3 = ext_0063EFE0(arg, reinterpret_cast<const char*>(0x0096CCD4u));
-    ext_004275E0(tmp, item3);
+    ext_004275E0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(item3)));
 
-    uint32_t idx = ext_005F5240(self, tmp);
+    uint32_t idx = static_cast<uint32_t>((static_cast<void>(tmp), ext_005F5240(self)));
     *reinterpret_cast<uint32_t*>(obj + 0x210) = idx;
 
     uint32_t r = normalize_sentinel(
         ext_0063F530(arg, static_cast<uint32_t>(mem_00A9F06C), 0, 1));
-    ext_00532A10(obj + 0x168, r, 0);
+    ext_00532A10(obj + 0x168, reinterpret_cast<void*>(static_cast<uintptr_t>(r)), 0);
 
     dtor(tmp);
 }
@@ -308,9 +278,6 @@ extern void __thiscall fn_005F5A80(void* self, void* arg) {
 
 // [0x00592860]
 namespace lift_00592860 {
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_0058F2F0(void* self, const void* other); // AnimatableTransform::AnimatableTransform
-extern void __thiscall ext_00586D00(void* self); // markSubtreeFlag
 
 // @name HelperGraphic::vfunc_17_off_C
 // @class HelperGraphic

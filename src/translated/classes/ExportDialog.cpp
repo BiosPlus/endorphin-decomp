@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ExportDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExportDialog.h"
 #include <cstddef>
 #include <cstdint>
@@ -42,10 +43,6 @@ void fn_006A5F4A(void);
 void fn_006A5FB0(void);
 void fn_006A6238(void);
 
-#define ext_006A5E60 fn_006A5E60
-#define ext_006A5F4A fn_006A5F4A
-#define ext_006A5FB0 fn_006A5FB0
-#define ext_006A6238 fn_006A6238
 
 extern uint32_t mem_009242F0;
 extern uint32_t mem_009242F4;
@@ -240,22 +237,6 @@ namespace lift_00418DE0 {
 // @field ExportDialog +0x8B0 object field_0x8B0
 
 
-    void* __cdecl ext_00404F00(void* out_str, int32_t value);
-    void __thiscall ext_00417420(void* self);
-    void __thiscall ext_004174F0(void* self);
-    void __thiscall ext_004180E0(void* self);
-    void __thiscall ext_00418130(void* self);
-    void __thiscall ext_00418BE0(void* self, int32_t a, int32_t b);
-    uint8_t __cdecl ext_006629B0(void* str);
-    void* __cdecl ext_00664840(void* out_str, float value);
-    void __cdecl ext_006A5C5C(void* ptr);
-    void __thiscall ext_006A5E72(void* self, int32_t nCmdShow);
-    void* __cdecl ext_006A5EDE(void);
-    void __thiscall ext_006A5F50(void* self, const char* text);
-    int32_t __thiscall ext_006A5FC8(void* self);
-    void __thiscall ext_006A5FDA(void* self, int32_t enable);
-    void* __thiscall ext_006A6DE0(void* self, void* vec);
-    void ext_0087656E(void);
 
     extern uintptr_t mem_00924300;
     extern uintptr_t mem_00924FDC;
@@ -305,9 +286,9 @@ int32_t __thiscall fn_00418DE0(void* self) {
     ext_006A5FC8(self);
     ext_004180E0(self);
 
-    void* app1 = ext_006A5EDE();
+    void* app1 = ext_006A5EDE(static_cast<void*>(nullptr));
     void* iconBig = loadIcon(*reinterpret_cast<void**>(static_cast<uint8_t*>(app1) + 0x8), reinterpret_cast<const char*>(0xFC));
-    void* app2 = ext_006A5EDE();
+    void* app2 = ext_006A5EDE(static_cast<void*>(nullptr));
     void* iconSmall = loadIcon(*reinterpret_cast<void**>(static_cast<uint8_t*>(app2) + 0x8), reinterpret_cast<const char*>(0xFD));
 
     void* hWnd = *reinterpret_cast<void**>(base + 0x20);
@@ -357,7 +338,7 @@ int32_t __thiscall fn_00418DE0(void* self) {
     ext_006A5F50(base + 0x514, stdCstr(s2));
     stdDtor(strBuf);
 
-    void* s3 = ext_00664840(strBuf, *reinterpret_cast<float*>(settings + 0x10));
+    void* s3 = ext_00664840(reinterpret_cast<std::string*>(strBuf), *reinterpret_cast<float*>(settings + 0x10));
     ext_006A5F50(base + 0x218, stdCstr(s3));
     stdDtor(strBuf);
 
@@ -401,11 +382,11 @@ int32_t __thiscall fn_00418DE0(void* self) {
             float* cap;
         } vec = {0, nullptr, nullptr, nullptr};
 
-        void* vecArg = ext_006A6DE0(&vec, settings + 0x8);
+        void* vecArg = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(settings + 0x8), ext_006A6DE0(static_cast<double>(reinterpret_cast<uintptr_t>(&vec))))));
         int32_t sel = reinterpret_cast<int32_t(__thiscall*)(void*, void*)>(predVtable[0x84 / 4])(predObj, vecArg);
         for (float* it = vec.begin; it != vec.end; ++it) {
             uint8_t strBuf2[32];
-            void* s = ext_00664840(strBuf2, *it);
+            void* s = ext_00664840(reinterpret_cast<std::string*>(strBuf2), *it);
             sendMsg(*reinterpret_cast<void**>(base + 0x5DC), 0x143, 0, reinterpret_cast<intptr_t>(stdCstr(s)));
             stdDtor(strBuf2);
         }
@@ -420,7 +401,7 @@ int32_t __thiscall fn_00418DE0(void* self) {
 
     void* numericCtrl = *reinterpret_cast<void**>(base + 0x8C);
     if (numericCtrl != nullptr) {
-        void* s = ext_00664840(strBuf, *reinterpret_cast<float*>(settings + 0x8));
+        void* s = ext_00664840(reinterpret_cast<std::string*>(strBuf), *reinterpret_cast<float*>(settings + 0x8));
         ext_006A5F50(numericCtrl, stdCstr(s));
         stdDtor(strBuf);
         ext_006A5E72(numericCtrl, 5);
@@ -459,13 +440,13 @@ int32_t __thiscall fn_00418DE0(void* self) {
     }
 
     if (reinterpret_cast<uint8_t(__thiscall*)(void*)>(predVtable[0x90 / 4])(predObj)) {
-        if (!ext_006629B0(settings + 0x8C)) {
+        if (!static_cast<uint8_t>(ext_006629B0(settings + 0x8C))) {
             uint8_t tmpStr[32];
             stdCtor(tmpStr, reinterpret_cast<const char*>(&mem_00928B5D));
             stdAssign(settings + 0x8C, tmpStr);
             stdDtor(tmpStr);
         }
-        uint8_t valid = (settings[0xA8] != 0 && ext_006629B0(settings + 0x8C)) ? 1 : 0;
+        uint8_t valid = (settings[0xA8] != 0 && static_cast<uint8_t>(ext_006629B0(settings + 0x8C))) ? 1 : 0;
         sendMsg(*reinterpret_cast<void**>(base + 0x3E4), 0xF1, valid, 0);
         ext_006A5FDA(base + 0x3C4, 1);
         ext_006A5FDA(base + 0x418, valid);
@@ -484,9 +465,9 @@ int32_t __thiscall fn_00418DE0(void* self) {
     ext_00418130(self);
 
     if (reinterpret_cast<uint8_t(__thiscall*)(void*)>(predVtable[0x94 / 4])(predObj)) {
-        ext_00418BE0(self, 1, 1);
+        ext_00418BE0(self, static_cast<uint8_t>(1), static_cast<uint8_t>(1));
     } else {
-        ext_00418BE0(self, 0, 0);
+        ext_00418BE0(self, static_cast<uint8_t>(0), static_cast<uint8_t>(0));
     }
 
     ext_004174F0(self);

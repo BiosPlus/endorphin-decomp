@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/PropInPlaceSpinbuttonEdit.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00448920]
 namespace lift_00448920 {
@@ -10,7 +11,6 @@ namespace lift_00448920 {
 // @field Properties::PropInPlaceSpinbuttonEdit +0x7c uint32_t field_0x7c
 
 
-extern void __thiscall ext_006A5DA0(void* self, uint32_t* arg1); // thunk_MFC80_ord_5214
 
 void __thiscall fn_00448920(void* self, uint32_t* arg1) {
     if (arg1[1] == 0x100) {
@@ -38,12 +38,6 @@ namespace lift_00448B70 {
     extern uint32_t mem_00B5D200;
     extern uint32_t mem_00925694;
 
-    int32_t __cdecl ext_00665870(void);
-    void __thiscall ext_00665890(uint32_t self);
-    void* __thiscall ext_006B4440(void* self);
-    uint32_t __thiscall ext_006AD940(void* self);
-    uint32_t __thiscall ext_006AD180(void* self);
-    void* __thiscall ext_0041CF50(void* self, void* other);
 
 using SendMessageAFn = uint32_t(__stdcall*)(uint32_t hWnd, uint32_t msg, uint32_t wParam, uint32_t lParam);
 
@@ -59,7 +53,7 @@ void __thiscall fn_00448B70(void* self, uint32_t /*arg0*/) {
         *reinterpret_cast<uint32_t*>(obj + 0x19C) == *reinterpret_cast<uint32_t*>(base + 0x98)) {
         void* field74 = *reinterpret_cast<void**>(base + 0x74);
         void* subObj = ext_006B4440(field74);
-        uint32_t wParam = ext_006AD940(subObj);
+        uint32_t wParam = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(subObj)));
 
         uint32_t msg = mem_00B5D200;
         uint32_t hWnd = *reinterpret_cast<uint32_t*>(base - 0x34);
@@ -77,14 +71,6 @@ void __thiscall fn_00448B70(void* self, uint32_t /*arg0*/) {
 
 // [0x00448F30]
 namespace lift_00448F30 {
-extern int32_t __cdecl ext_00665870(void); // getGlobal_00B59420
-extern void __fastcall ext_00665880(void* self); // SetFlagIfClear
-extern uint32_t __fastcall ext_006AD180(void* self); // getDerefField0x4
-extern void __fastcall ext_00448DD0(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleValue_00448DD0
-extern void __fastcall ext_00448C90(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleAndSetControl_00448C90
-extern void* __fastcall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern uint32_t __fastcall ext_006B4440(void* self); // getIntField44
-extern uint32_t __fastcall ext_006AD940(void* self); // getIntField2C
 extern uint32_t mem_00B5D200;
 extern uint32_t mem_00925694;
 
@@ -109,17 +95,17 @@ extern void __stdcall fn_00448F30(uint8_t* self, int arg)
     uint32_t type = *(uint32_t*)(*(uint8_t**)edi + 0x48);
     uint8_t* obj = self - 0x54;
     if (type == 7 || type == 8)
-        ext_00448C90(obj, 0);
+        ext_00448C90(obj, static_cast<uint32_t>(0));
     else
-        ext_00448DD0(obj, 0);
+        ext_00448DD0(obj, static_cast<uint32_t>(0));
     if (self[0x8c] == 0) {
         ext_0041CF50(self + 0x90, edi + 0x40);
         self[0x8c] = 1;
     } else {
         ext_0041CF50(edi + 0x40, self + 0x90);
     }
-    uint32_t r = ext_006B4440(*(void**)(self + 0x74));
-    r = ext_006AD940((void*)(uintptr_t)r);
+    uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006B4440(*(void**)(self + 0x74))));
+    r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940((void*)(uintptr_t)r)));
     ((int (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t))(uintptr_t)mem_00925694)(*(uint32_t*)(self - 0x34), mem_00B5D200, r, 0);
     self[0x9c] = 1;
 }
@@ -127,14 +113,6 @@ extern void __stdcall fn_00448F30(uint8_t* self, int arg)
 
 // [0x00448FE0]
 namespace lift_00448FE0 {
-extern int32_t __cdecl ext_00665870(void); // getGlobal_00B59420
-extern void __fastcall ext_00665880(void* self); // SetFlagIfClear
-extern uint32_t __fastcall ext_006AD180(void* self); // getDerefField0x4
-extern void __fastcall ext_00448DD0(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleValue_00448DD0
-extern void __fastcall ext_00448C90(void* self, int arg); // Properties::PropInPlaceSpinbuttonEdit::formatAngleAndSetControl_00448C90
-extern void* __fastcall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern uint32_t __fastcall ext_006B4440(void* self); // getIntField44
-extern uint32_t __fastcall ext_006AD940(void* self); // getIntField2C
 extern uint32_t mem_00B5D200;
 extern uint32_t mem_00925694;
 
@@ -158,17 +136,17 @@ extern void __stdcall fn_00448FE0(uint8_t* self, int arg)
     uint32_t type = *(uint32_t*)(*(uint8_t**)edi + 0x48);
     uint8_t* obj = self - 0x54;
     if (type == 7 || type == 8)
-        ext_00448C90(obj, 1);
+        ext_00448C90(obj, static_cast<uint32_t>(1));
     else
-        ext_00448DD0(obj, 1);
+        ext_00448DD0(obj, static_cast<uint32_t>(1));
     if (self[0x8c] == 0) {
         ext_0041CF50(self + 0x90, edi + 0x40);
         self[0x8c] = 1;
     } else {
         ext_0041CF50(edi + 0x40, self + 0x90);
     }
-    uint32_t r = ext_006B4440(*(void**)(self + 0x74));
-    r = ext_006AD940((void*)(uintptr_t)r);
+    uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006B4440(*(void**)(self + 0x74))));
+    r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940((void*)(uintptr_t)r)));
     ((int (__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t))(uintptr_t)mem_00925694)(*(uint32_t*)(self - 0x34), mem_00B5D200, r, 0);
     self[0x9c] = 1;
 }

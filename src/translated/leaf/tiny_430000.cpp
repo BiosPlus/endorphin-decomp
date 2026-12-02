@@ -1,22 +1,17 @@
 // Translated C++20 unit: src/translated/leaf/tiny_430000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 extern "C" const unsigned int mem_0092FF5C;
 extern "C" int mem_0093209C; // "`KE"
-extern "C" void __fastcall ext_00426130(void* self); // exportAviDialog
-extern "C" void __fastcall ext_00425DC0(void* self); // scopedUnknownInitAndDestroy
-extern "C" void __fastcall ext_00433320(void* self); // call_initVtable
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name epiloguePopEsiRet
 // @summary Discards the caller's pushed stack slot and clobbers the saved esi register, then returns; a 2-byte "pop esi / ret" tail.
 // The machine code is `pop esi; ret`: it reads the top stack word into esi, removes it from the stack, and returns.
 // Portable C++ has no equivalent of the esi register or the stack pop, so the observable effect is expressed as a no-op.
 void fn_00430F9E() {
 }
-extern "C" void __fastcall ext_0041C730(void* self); // ForwardVirtual44 (descriptive; owner class not yet identified)
 
 // [0x0043CB70] sub_0043CB70 (4 bytes)
 // @name callVtableSlot0
@@ -51,7 +46,7 @@ extern "C" const char* fn_0043D360() {
 // @summary Member forwarding thunk: loads subobject pointer at +0x14C and tail-calls sub_00426130.
 extern "C" void __fastcall fn_00434FD0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x14C);
-    ext_00426130(delegate_obj);
+    (static_cast<void>(delegate_obj), ext_00426130());
 }
 
 // [0x00434FE0] sub_00434FE0 (11 bytes)
@@ -59,7 +54,7 @@ extern "C" void __fastcall fn_00434FD0(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x14C and tail-calls sub_00425DC0.
 extern "C" void __fastcall fn_00434FE0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x14C);
-    ext_00425DC0(delegate_obj);
+    (static_cast<void>(delegate_obj), ext_00425DC0());
 }
 
 // [0x00435360] sub_00435360 (30 bytes)
@@ -125,7 +120,6 @@ void fn_0043CD80(void* self) {
 namespace lift_00433290 {
 // Known callee 0x0044E160: sub_0044E160 (36 bytes). Receives the child object as `this`
 // and the caller's stack argument unchanged (the original code tail-jumps into it).
-extern void ext_0044E160(void* self, DWORD stackArg); // setFlagAndInvalidate
 
 // @name forwardToChildAt154
 // @summary Forwards the call to the child object at +0x154 via sub_0044E160; does nothing when the child is null.
@@ -237,7 +231,6 @@ namespace lift_00431320 {
 // @summary If the byte at +0xF6 is nonzero, toggles fullscreen mode; otherwise returns.
 // @field CMainFrame +0xF6 uint8_t field_0xF6
 
-extern void __fastcall ext_00431200(void* self); // CMainFrame::toggleFullscreen
 
 extern void __fastcall fn_00431320(void* self) {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);

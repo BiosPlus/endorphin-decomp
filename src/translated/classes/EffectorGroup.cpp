@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/EffectorGroup.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005F40C0]
 namespace lift_005F40C0 {
@@ -9,7 +10,6 @@ namespace lift_005F40C0 {
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
-extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred); // std::binary_search_checked
 extern void* mem_00B46790;
 extern void (*mem_00925134)(); // "P{b"
 
@@ -50,7 +50,6 @@ namespace lift_005F41B0 {
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
-extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred); // std::binary_search_checked
 extern void* mem_00B46790;
 extern void (*mem_00925134)(); // "P{b"
 
@@ -91,7 +90,6 @@ namespace lift_005F42A0 {
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
-extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred); // std::binary_search_checked
 extern void* mem_00B46790;
 extern void (*mem_00925134)(); // "P{b"
 
@@ -132,7 +130,6 @@ namespace lift_005F4390 {
 // @field EffectorGroup +0x2c std::vector<void*> field_0x2c
 
 
-extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred); // std::binary_search_checked
 extern void* mem_00B46790;
 extern void (*mem_00925134)(); // "P{b"
 
@@ -167,7 +164,6 @@ void __thiscall fn_005F4390(void* self, float arg) {
 // [0x005F3FD0] EffectorGroup::vfunc_15 (233 bytes)
 namespace lift_005F3FD0 {
 // Known callee 0x005F3E70: std::binary_search_checked (lower_bound with MSVC80 iterator validation; returns found flag)
-extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred); // std::binary_search_checked
 extern void (*mem_00925134)();   // _invalid_parameter_noinfo slot
 extern void* mem_00B46790;       // global filter set (range object: +0x4 first, +0x8 last)
 
@@ -229,7 +225,6 @@ namespace lift_005F3EE0 {
 // @field EffectorGroup +0x34 void** field_0x34
 
 
-extern uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred); // std::binary_search_checked
 
 extern void* mem_00925134; // "P{b"
 extern void* mem_00B46790;
@@ -317,7 +312,6 @@ namespace lift_005F4840 {
 
 extern void (*mem_00925134)(void); // "P{b"
 extern void* mem_00B46790;
-uint32_t ext_005F3E70(void* iter_container, void* first, void* expected_container, void* last, void* key_ptr, void* pred);
 
 void __thiscall sub_005F4840(void* this_, void* arg0) {
     uint8_t* vec = reinterpret_cast<uint8_t*>(this_) + 0x2c;

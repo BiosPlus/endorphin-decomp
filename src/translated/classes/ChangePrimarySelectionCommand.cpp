@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ChangePrimarySelectionCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -15,9 +16,7 @@ namespace lift_004B0130 {
 // @field ChangePrimarySelectionCommand +0x3C uint32_t field_0x3C
 // @field ChangePrimarySelectionCommand +0x40 uint32_t field_0x40
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void ext_00665810(void* self); // Command::initVtable
 
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x30 void* field_0x30
 // @field Commands::SetTriggeredEventFrameRangeCommand +0x34 uint32_t field_0x34

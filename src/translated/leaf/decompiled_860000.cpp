@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_860000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cpuid.h>
 #include <cstdint>
@@ -116,7 +117,6 @@ void ZeroDwordRange(uint32_t* dst, uint32_t count) {
 
 // [0x0086CCC0] sub_0086CCC0 (32 bytes)
 namespace lift_0086CCC0 {
-extern uint8_t __cdecl ext_0086CCE0(void* arg); // getTagIndexIfFE
 
 // @name ReturnSelfOrChainedPtrIfCheckPasses
 // @summary Calls ext_0086CCE0(self); if it returns 1, returns the pointer stored at self+0x04, otherwise returns self.
@@ -279,11 +279,8 @@ void fn_0086F0E0(DWORD* limbs) {
 // [0x0086F160] sub_0086F160 (58 bytes)
 namespace lift_0086F160 {
 // Known callee 0x0086F020: CopyDwordBlock20Reverse (Copies 20 DWORDs from src to dst, walking indices 19 down to 0.)
-extern void ext_0086F020(const DWORD* src, DWORD* dst); // CopyDwordBlock20Reverse
 // Known callee 0x0086F0E0: NegateLimbs20 (Two's-complement negates a 20-limb number of 16-bit limbs (stored in 32-bit slots) in place; limb 19 is least significant.)
-extern void ext_0086F0E0(DWORD* limbs); // NegateLimbs20
 // Known callee 0x0086F120: addLimbArrays20 (Adds two 20-entry arrays of 16-bit limbs (stored as dwords) with carry propagation from index 19 down to 0; writes the low 16 bits of each result limb to out.)
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
 
 // @name SubtractLimbArrays20
 // @summary out = a - b for 20-limb 16-bit-limb numbers: copies b into a temporary, two's-complement negates it, then adds it to a.
@@ -564,9 +561,7 @@ namespace lift_0086D110 {
 // @field Buffer +0x0C uint32_t field_0x0C
 
 // GlobalAllocZeroFlags clone: allocates zeroed memory of `size` bytes, returns handle/pointer or 0.
-extern uint32_t ext_008596E0(uint32_t size); // AllocGlobalMemory
 // copyMemoryDwordThenBytes: copies n bytes (dwords first, then remainder) and returns dst.
-extern void* ext_00859780(void* dst, const void* src, size_t n); // copyMemoryDwordThenBytes
 
 int32_t Buffer_RebuildIfFlagged(void* self) {
     if ((lift_field<uint32_t>(self, 0x0C) & 1u) == 0) {
@@ -708,7 +703,6 @@ namespace lift_00860EF0 {
 // @name appendDecimalU8
 // @summary Appends the decimal text of an unsigned byte (no leading zeros, "0" for zero) to dst via strcat; returns dst.
 
-extern char* ext_0085E9E0(char* dst, const char* src); // strcat
 
 char* fn_00860EF0(char* dst, std::uint8_t value) {
     char buf[4];
@@ -828,7 +822,6 @@ uint32_t sub_00860800(uint32_t s) {
 
 // [0x008671C0]
 namespace lift_008671C0 {
-extern void* ext_0085D560(uint32_t uBytes); // AllocLocalMemory
 extern uintptr_t mem_00924224;
 
 // @name GetEnvironmentVariableAllocA
@@ -919,7 +912,6 @@ void sub_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t s
 
 // [0x0086D0A0]
 namespace lift_0086D0A0 {
-extern void* ext_00859780(void* dst, const void* src, uint32_t n); // copyMemoryDwordThenBytes
 
 // @name memStreamRead
 // @summary Reads up to count elements of size elemSize from a memory stream into dst, clamping to available bytes and advancing stream position.
@@ -944,7 +936,7 @@ uint32_t fn_0086D0A0(void* dst, uint32_t elemSize, uint32_t count, void* stream)
 
     uint32_t bytesToCopy = actualCount * elemSize;
     uint8_t* src = *reinterpret_cast<uint8_t**>(bufDesc) + pos;
-    ext_00859780(dst, src, bytesToCopy);
+    ext_00859780(dst, src, static_cast<size_t>(bytesToCopy));
     *reinterpret_cast<uint32_t*>(s + 0x08) = pos + bytesToCopy;
 
     return actualCount;
@@ -1089,7 +1081,6 @@ void sub_0086B1C0(uint32_t* p)
 
 // [0x0086CFB0]
 namespace lift_0086CFB0 {
-extern uint32_t ext_008596E0(uint32_t size); // AllocGlobalMemory
 
 // @name AllocFlaggedRecord
 // @summary Allocates a 16-byte record, tags it (0xFE, 1), zeroes two dwords, and sets +0xC to 1 if the argument is 0 else 0; returns the pointer or 0 on allocation failure.
@@ -1117,9 +1108,7 @@ uint32_t AllocFlaggedRecord(uint32_t arg) {
 // [0x0086D210] sub_0086D210 (64 bytes)
 namespace lift_0086D210 {
 // Known callee 0x0085C170: sub_0085C170 (takes one 32-bit key, returns a 32-bit value)
-extern uint32_t ext_0085C170(uint32_t key); // getVarIntSize
 // Known callee 0x0085C130: sub_0085C130 (takes one 32-bit value, returns a 32-bit value)
-extern uint32_t ext_0085C130(uint32_t value); // getEncodedIntSize
 
 // @name ComputeRecordSize
 // @summary Returns ext_0085C170(low 28 bits of the first dword) plus a tail term; when the tail dword at +0x0C is -1 the result is that base plus 3, otherwise it is base + ext_0085C130(tail) + tail.
@@ -1171,8 +1160,6 @@ namespace lift_0086CDB0 {
 // @field Buffer +0x14 uint32_t flags
 
 
-extern uint32_t ext_008596E0(uint32_t size); // AllocGlobalMemory
-extern void* ext_00859780(void* dst, const void* src, size_t n); // copyMemoryDwordThenBytes
 
 uint32_t fn_0086CDB0(void* buf) {
     uint8_t* desc = static_cast<uint8_t*>(buf);
@@ -1339,8 +1326,6 @@ namespace lift_008635C0 {
 extern int32_t mem_00AB9F38;
 extern uint8_t mem_00AB9F40[];
 
-extern int32_t ext_0085F7B0(const void* buf1, const void* buf2, uint32_t count); // memcmp
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 
 int32_t __cdecl sub_008635C0(const uint8_t* rec) {
     const int32_t count = mem_00AB9F38;
@@ -1364,7 +1349,6 @@ int32_t __cdecl sub_008635C0(const uint8_t* rec) {
 // [0x0086EE30] sub_0086EE30 (48 bytes)
 namespace lift_0086EE30 {
 // Known callee 0x0086B220: CopyFiveDwords (Copies five consecutive 32-bit words from src to dst (offsets 0x00..0x10).)
-extern void ext_0086B220(void* src, void* dst); // CopyFiveDwords
 
 // @name CopyTwoFiveDwordBlocks
 // @summary Copy two 20-byte blocks (five dwords each) from src to dst: the block at offset 0x00 and the block at offset 0x14.
@@ -1427,9 +1411,6 @@ uint16_t fn_00860210(uint8_t key, uint8_t* buf, uint32_t len) {
 
 // [0x008680B0]
 namespace lift_008680B0 {
-extern uint32_t ext_0085E1F0(const char* str); // strlen
-extern uint8_t ext_0085E690(uint8_t ch); // ToUpperAscii
-extern const char* ext_00868140(const char* haystack, const char* needle); // strstr_impl
 
 extern const char mem_00AC0668[];
 extern const char mem_00AC0670[];
@@ -1469,7 +1450,6 @@ namespace lift_008602A0 {
 // @field Mode +0x00 uint8_t mode
 
 
-extern void ext_00860330(int32_t a, int32_t b, int32_t* out_divisor, int32_t* out_quotient); // ClampedDivmodPair
 
 extern int32_t mem_00AB990C;
 extern int32_t mem_00AB9910;
@@ -1506,8 +1486,6 @@ void fn_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_di
 namespace lift_00864B80 {
 // @name chunkedRangeDispatch
 // @summary Auto-lifted identical-shape clone of 0x00864AF0 (chunkedRangeDispatch).
-extern int32_t ext_00864790(uint32_t, uint32_t, uint32_t, uint32_t,
-                                uint32_t, uint32_t, uint32_t, uint32_t);
 extern int mem_00AB98EC;
 
 int32_t fn_00864B80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
@@ -1530,10 +1508,7 @@ int32_t fn_00864B80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
         }
         uint16_t half = static_cast<uint16_t>(chunk >> 1);
 
-        int32_t rc = ext_00864790(a0, a1, a2, a3,
-                                  static_cast<uint32_t>(offset),
-                                  static_cast<uint32_t>(half),
-                                  cursor, a7);
+        int32_t rc = ext_00864790(static_cast<uint16_t>(a0), static_cast<uint16_t>(a1), static_cast<uint16_t>(a2), static_cast<uint8_t>(a3), static_cast<uint16_t>(static_cast<uint32_t>(offset)), static_cast<uint16_t>(static_cast<uint32_t>(half)), reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(cursor)), a7);
         if (rc != 0) {
             return rc;
         }
@@ -1555,16 +1530,14 @@ namespace lift_0086F1A0 {
 // @summary Multiplies two 20-entry 16-bit limb arrays (indices 10..19) into a 20-entry output limb array.
 
 
-extern void ext_0086F000(uint32_t* dst); // ZeroDwordArray20
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
 
 void fn_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out) {
     uint32_t tmp[20];
-    ext_0086F000(out);
+    ext_0086F000(reinterpret_cast<DWORD*>(out));
 
     for (int32_t i = 19; i > 9; --i) {
         uint32_t ai = a[i];
-        ext_0086F000(tmp);
+        ext_0086F000(reinterpret_cast<DWORD*>(tmp));
 
         for (int32_t j = 19; j > 9; --j) {
             int32_t idx = i + j - 19;
@@ -1580,8 +1553,6 @@ void fn_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out) {
 
 // [0x0086FE40]
 namespace lift_0086FE40 {
-extern uint32_t ext_0085BC20(void* self); // GetField08
-extern uint32_t ext_00859DD0(void* self); // ReadNextByteOrSentinel
 
 // @name ReadVarLengthUInt32
 // @summary Reads a variable-length big-endian uint32 (or -1 for 0x80) from the stream and returns bytes consumed.
@@ -1614,8 +1585,6 @@ extern uint32_t fn_0086FE40(void* stream, uint32_t* out_value) {
 
 // [0x0086FEE0]
 namespace lift_0086FEE0 {
-uint32_t ext_0085BC20(void* self);
-uint32_t ext_00859DD0(void* self);
 
 // @name ReadTaggedVarInt
 // @summary Decodes a 3-bit-tagged variable-length integer from a byte stream into out_value and returns bytes consumed.
@@ -1651,15 +1620,10 @@ extern uint32_t fn_0086FEE0(void* stream, uint32_t* out_value) {
 // [0x0086CD20] sub_0086CD20 (144 bytes)
 namespace lift_0086CD20 {
 // Known callee 0x0085BC20: GetField08 (Returns the 32-bit value at offset +0x08 of the object pointed to by the first stack argument.)
-extern uint32_t ext_0085BC20(uint32_t self_ptr); // GetField08
 // Known callee 0x0085BF70: CloneStreamHandle (Allocates a stream handle, optionally dereferences the source's inner buffer, increments its refcount, and initializes the clone's fields.)
-extern void* ext_0085BF70(void* src); // CloneStreamHandle
 // Known callee 0x00859E00: streamSeek (Seeks within a stream or buffer object using mode 0 (relative to current), 1 (relative to end), or 2 (absolute), returning 0 on success or 0x1d if out of bounds.)
-extern uint32_t ext_00859E00(void* ctx, uint32_t offset, uint32_t mode); // streamSeek
 // Known callee 0x0086FEE0: ReadTaggedVarInt (Decodes a 3-bit-tagged variable-length integer from a byte stream into out_value and returns bytes consumed.)
-extern uint32_t ext_0086FEE0(void* stream, uint32_t* out_value); // ReadTaggedVarInt
 // Known callee 0x0086FE40: ReadVarLengthUInt32 (Reads a variable-length big-endian uint32 (or -1 for 0x80) from the stream and returns bytes consumed.)
-extern uint32_t ext_0086FE40(void* stream, uint32_t* out_value); // ReadVarLengthUInt32
 
 // Guest (32-bit) address of a host pointer, used for values stored into guest-layout fields.
 static inline uint32_t addr_of(const void* p) {
@@ -1680,15 +1644,15 @@ uint32_t fn_0086CD20(void* src, uint32_t arg2, uint32_t arg3, void* out) {
     (void)arg2;
     (void)arg3;
 
-    const uint32_t base = ext_0085BC20(addr_of(src));
+    const uint32_t base = ext_0085BC20(reinterpret_cast<void*>(static_cast<uintptr_t>(addr_of(src))));
     void* clone = ext_0085BF70(src);
     lift_field<uint32_t>(out, 0x04) = addr_of(clone);
 
     if (clone != nullptr) {
-        lift_field<uint32_t>(out, 0x10) = ext_0085BC20(addr_of(src));
+        lift_field<uint32_t>(out, 0x10) = ext_0085BC20(reinterpret_cast<void*>(static_cast<uintptr_t>(addr_of(src))));
         ext_0086FEE0(src, reinterpret_cast<uint32_t*>(out));
         ext_0086FE40(src, &lift_field<uint32_t>(out, 0x0c));
-        lift_field<uint32_t>(out, 0x08) = ext_0085BC20(addr_of(src));
+        lift_field<uint32_t>(out, 0x08) = ext_0085BC20(reinterpret_cast<void*>(static_cast<uintptr_t>(addr_of(src))));
         lift_field<uint32_t>(out, 0x18) |= 1u;
 
         // Bit 0x20 of the top byte of field_0x00 suppresses the seek.
@@ -1696,19 +1660,18 @@ uint32_t fn_0086CD20(void* src, uint32_t arg2, uint32_t arg3, void* out) {
             ext_00859E00(src, lift_field<uint32_t>(out, 0x0c), 0);
         }
 
-        const uint32_t cur = ext_0085BC20(addr_of(src));
+        const uint32_t cur = ext_0085BC20(reinterpret_cast<void*>(static_cast<uintptr_t>(addr_of(src))));
         const uint32_t delta = lift_field<uint32_t>(out, 0x0c) - lift_field<uint32_t>(out, 0x10);
         lift_field<uint32_t>(out, 0x14) = cur + delta;
     }
 
-    return ext_0085BC20(addr_of(src)) - base;
+    return ext_0085BC20(reinterpret_cast<void*>(static_cast<uintptr_t>(addr_of(src)))) - base;
 }
 } // namespace lift_0086CD20
 
 // [0x00868510] sub_00868510 (174 bytes)
 namespace lift_00868510 {
 // Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
-extern void* ext_0085D560(uint32_t size); // AllocLocalMemory
 
 // Win32 IAT slots (KERNEL32): called through the slot contents.
 extern int mem_00924248;  // IAT: KERNEL32!Sleep
@@ -1805,8 +1768,6 @@ uint64_t sub_0086D160(uint32_t lo, uint32_t hi, uint32_t count)
 
 // [0x0086CFF0]
 namespace lift_0086CFF0 {
-extern void* __cdecl ext_0086CCC0(void* self); // ReturnSelfOrChainedPtrIfCheckPasses
-extern uint32_t ext_008599F0(const void* s); // lookupStringOrLength
 
 // @name compareStringsN
 // @summary Bounded strcmp-like comparison of two string objects; returns <0, 0, >0.
@@ -1837,7 +1798,6 @@ int __cdecl sub_0086CFF0(void* a, void* b, uint32_t n)
 
 // [0x00867640]
 namespace lift_00867640 {
-extern void* __cdecl ext_0085D560(uint32_t size); // AllocLocalMemory
 extern void (__stdcall *mem_00924248)(uint32_t ms);
 extern void (__stdcall *mem_00924210)(void* h);
 extern uint32_t mem_00BC63C8;
@@ -1875,9 +1835,7 @@ extern void __cdecl fn_00867640() {
 // [0x0086C210] sub_0086C210 (189 bytes)
 namespace lift_0086C210 {
 // Known callee 0x0086B200: ZeroDwordArray5 (Zeroes five consecutive DWORD slots starting at the target buffer.)
-extern void ext_0086B200(void* self); // ZeroDwordArray5
 // Known callee 0x0086F050: UnpackDwords5ToLimbs16 (Zeroes a 20-DWORD destination array and unpacks 5 source DWORDs into 16-bit limbs at indices 10..19 (high 16 bits first, low 16 bits second).)
-extern void ext_0086F050(const DWORD* src, DWORD* dst); // UnpackDwords5ToLimbs16
 
 // @name packBytes20ToLimbs16_0086C210
 // @summary Packs up to 20 source bytes into five little-endian DWORD accumulators, zeroes the first five buffer slots, reverses the accumulators into them, masks the top two bits of the first word, and unpacks the result into 16-bit limbs.
@@ -1916,7 +1874,6 @@ void fn_0086C210(const BYTE* src, int count, DWORD* dst) {
 
 // [0x0086CEE0]
 namespace lift_0086CEE0 {
-extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream); // MemStream::write
 
 // @name MemStream::writeVarUInt
 // @summary Encodes a 32-bit value as a header byte plus 7-bit continuation groups and writes it to a memory stream via MemStream::write.
@@ -1966,7 +1923,6 @@ extern unsigned sub_0086CEE0(unsigned char* stream, unsigned value)
 // [0x0086CE10] sub_0086CE10 (207 bytes)
 namespace lift_0086CE10 {
 // Known callee 0x0085B330: MemStream::write (fwrite-style write of count items into a growable/fixed memory stream; returns items written.)
-extern unsigned ext_0085B330(const void* src, unsigned size, unsigned count, unsigned char* stream); // MemStream::write
 
 // @name writeCompactUInt32
 // @summary Encodes an unsigned value as a 1-5 byte tagged integer (tag 0x80-0x84 selects width; big-endian payload) and writes it to the stream; returns the stream write result.
@@ -2011,13 +1967,9 @@ unsigned fn_0086CE10(unsigned char* stream, unsigned value) {
 // [0x00866E50] sub_00866E50 (208 bytes)
 namespace lift_00866E50 {
 // Known callee 0x0085E030: strcpy_impl (Copies a null-terminated C string from src to dst and returns dst.)
-extern char* ext_0085E030(char* dst, const char* src); // strcpy_impl
 // Known callee 0x0085E1F0: strlen (Returns the length of a NUL-terminated byte string (equivalent to C strlen).)
-extern uint32_t ext_0085E1F0(const char* str); // strlen
 // Known callee 0x0085E690: ToUpperAscii (Converts an ASCII lowercase letter (a-z) to uppercase; other values are returned unchanged. Result is in AL.)
-extern uint8_t ext_0085E690(uint8_t ch); // ToUpperAscii
 // Known callee 0x0085F1F0: ParseUInt32Radix16OrGeneric (Parses str as hex digits when mode == 0x10 (stops at the first non-hex char, sets *endptr if non-null); otherwise delegates to ParseUInt32.)
-extern uint32_t ext_0085F1F0(const char* str, const char** endptr, uint32_t mode); // ParseUInt32Radix16OrGeneric
 // Global input string (parsed by this function).
 extern char mem_00BC67B8[];
 // Global result table and its element count.
@@ -2208,7 +2160,6 @@ namespace lift_00860950 {
 // @summary Clears two global packet buffers and populates header and payload fields from arguments and sequence state.
 
 
-extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
 
 extern uint8_t mem_00BC6670[];
 extern uint8_t mem_00BC6388[];
@@ -2249,8 +2200,6 @@ void __cdecl sub_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uin
 
 // [0x00860700]
 namespace lift_00860700 {
-void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
-uint32_t __cdecl ext_00860800(uint32_t s);
 
 extern uint32_t mem_00AB9894;
 extern uint32_t mem_00AB98A4;
@@ -2352,7 +2301,6 @@ int __cdecl fn_008688E0(uint8_t* state, int32_t blockCount)
 // [0x008683F0] sub_008683F0 (288 bytes)
 namespace lift_008683F0 {
 // Known callee 0x00867850: clampInt32InPlace (Clamps a signed 32-bit integer in-place to the inclusive range [min_val, max_val].)
-extern void ext_00867850(int32_t* val, int32_t min_val, int32_t max_val); // clampInt32InPlace
 extern int32_t mem_00BC70E0;
 extern uint32_t mem_00AB9624;
 extern void* mem_00BC70BC;
@@ -2414,13 +2362,9 @@ int32_t __cdecl fn_008683F0(void* obj, uint16_t w, int32_t p3, [[maybe_unused]] 
 // [0x00867230] sub_00867230 (304 bytes)
 namespace lift_00867230 {
 // Known callee 0x0085E030: strcpy_impl (Copies a null-terminated C string from src to dst and returns dst.)
-extern char* ext_0085E030(char* dst, const char* src); // strcpy_impl
 // Known callee 0x0085E1F0: strlen (Returns the length of a NUL-terminated byte string (equivalent to C strlen).)
-extern uint32_t ext_0085E1F0(const char* str); // strlen
 // Known callee 0x00867360: ParseDecimalPrefix_00867360 (Parses leading ASCII decimal digits of a string into a uint32; stops at the first non-digit.)
-extern uint32_t ext_00867360(const char* s); // ParseDecimalPrefix_00867360
 // Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 
 extern uint32_t (*mem_00BC6658)(void* s);
 extern void* (*mem_00BC671C)(void* s);
@@ -2578,7 +2522,6 @@ uint16_t fn_0086B3D0(void) {
 // [0x0086BE10] sub_0086BE10 (304 bytes)
 namespace lift_0086BE10 {
 // Known callee 0x0086B3D0: buildWeightTables_0086B3D0 (Fills global 16-bit tables by stepping powers of 2 mod 317, then stores and returns bitMaskWeightSearch(157).)
-extern void ext_0086B3D0(); // buildWeightTables_0086B3D0
 
 // Globals written/read by this function (addresses in .data/.bss).
 extern uint8_t mem_00BC7D80[];  // uint16_t[158], indexed by 2*i
@@ -2701,9 +2644,7 @@ void copyOrRepackWords_0086B700(const uint32_t* src, uint32_t mode, uint32_t* ds
 // [0x00860380] sub_00860380 (348 bytes)
 namespace lift_00860380 {
 // Known callee 0x0085D530: copyBytesForward (forward byte-by-byte copy, cdecl, no return value).
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 // Known callee 0x0085E210: sub_0085E210 (empty function, returns immediately).
-extern void ext_0085E210(void); // noop
 
 // Globals (data/IAT slots) touched by this function.
 extern int mem_00BC6720;      // counter/handle value, read as dword
@@ -2783,8 +2724,6 @@ int fn_00860380(uint8_t* src, uint32_t id, uint8_t* out, int32_t mode) {
 namespace lift_008676F0 {
 // Known callee 0x00867850: clampInt32InPlace (Clamps a signed 32-bit integer in-place to the inclusive range [min_val, max_val].)
 // Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst.)
-extern void ext_00867850(int32_t* val, int32_t min_val, int32_t max_val); // clampInt32InPlace
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 extern uint32_t mem_00BC63C8;
 extern uint32_t mem_00AB962C;
 extern void* mem_00BC70BC;
@@ -2854,9 +2793,6 @@ namespace lift_008604E0 {
 // @name recvPacketWithTimeout
 // @summary Polls a socket with select() up to 11 retries and receives a validated packet via recvfrom().
 
-extern void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
-extern void __cdecl ext_0085E210(void* ctx); // noop
 
 extern uint32_t mem_00BC5C20;
 extern uint32_t mem_00BC70BC;
@@ -2943,7 +2879,7 @@ extern int32_t __cdecl fn_008604E0(uint8_t* buf, uint32_t max_len, uint8_t* out_
     uint16_t port = *reinterpret_cast<uint16_t*>(sockaddr_buf + 2);
     *reinterpret_cast<uint16_t*>(out_info + 0x0B) = port;
     out_info[0] = 8;
-    ext_0085E210(out_info);
+    (static_cast<void>(out_info), ext_0085E210());
 
     return recv_len;
 }
@@ -2951,11 +2887,6 @@ extern int32_t __cdecl fn_008604E0(uint8_t* buf, uint32_t max_len, uint8_t* out_
 
 // [0x00860CB0]
 namespace lift_00860CB0 {
-char* ext_0085E030(char* dst, const char* src);
-void ext_00860E90(char* dst, const uint8_t* src, int32_t len);
-char* ext_00860EF0(char* dst, uint8_t value);
-char* ext_0085E9E0(char* dst, const char* src);
-uint32_t ext_0085E1F0(const char* str);
 
 extern uint8_t mem_00AB98B8;
 extern uint8_t mem_00AB98B9;
@@ -3092,16 +3023,12 @@ namespace lift_0086EA60 {
 // @field Curve158 +0x16 uint32_t[5] a6
 
 
-extern void ext_0086B220(const void* src, void* dst); // CopyFiveDwords
-extern void ext_0086B180(void* self); // ShiftLeft5DwordsCarryBit29
-extern void ext_0086B510(const void* a, const void* b, void* out); // gf2_onb_mul_158
-extern void ext_0086B200(void* self); // ZeroDwordArray5
 
 void fn_0086EA60(const void* x, const void* curve, void* out) {
     uint32_t x_sq[5];
     uint32_t x_cube[5];
 
-    ext_0086B220(x, x_sq);
+    ext_0086B220(const_cast<void*>(x), x_sq);
     ext_0086B180(x_sq);
     ext_0086B510(x, x_sq, x_cube);
 
@@ -3417,7 +3344,6 @@ uint32_t sub_0086D250(const char* nptr, char** endptr, int32_t base) {
 
 // [0x00868180]
 namespace lift_00868180 {
-extern uint32_t ext_0085D5F0(); // initDynamicLibrary
 extern uint32_t mem_00AB9878;
 extern uint32_t mem_00AB964C;
 
@@ -3515,15 +3441,6 @@ namespace lift_00867E30 {
 // @name initHardlockNetwork
 // @summary Initializes Hardlock network transport, IPX broadcast socket, and HLS_*/HL_SEARCH environment settings.
 
-extern uint32_t ext_0082132A();
-extern uint32_t ext_0085D5F0(); // initDynamicLibrary
-extern int32_t ext_00867FC0(uint32_t* outSocket); // initIpxDatagramSocket
-extern uint32_t ext_00860800(uint32_t s); // configureBroadcastNonBlockingSocket
-extern char* ext_008671C0(const char* name); // GetEnvironmentVariableAllocA
-extern uint32_t ext_00867360(const char* s); // ParseDecimalPrefix_00867360
-extern void ext_00867850(int32_t* val, int32_t min_val, int32_t max_val); // clampInt32InPlace
-extern char* ext_0085E030(char* dst, const char* src); // strcpy_impl
-extern uint32_t ext_008680B0(char* str); // IsIpBeforeNetbios
 
 extern uint32_t mem_00AB9620;
 extern uint32_t mem_00AB9644;
@@ -3606,19 +3523,12 @@ uint32_t __cdecl fn_00867E30() {
 // [0x008681F0] sub_008681F0 (500 bytes)
 namespace lift_008681F0 {
 // Known callee 0x00867E30: initHardlockNetwork (Initializes Hardlock network transport, IPX broadcast socket, and HLS_*/HL_SEARCH environment settings.)
-extern uint32_t ext_00867E30(); // initHardlockNetwork
 // Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 // Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
-extern void* ext_0085D560(uint32_t size); // AllocLocalMemory
 // Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
 // Known callee 0x0085DC90: decryptWordsXor0x55 (Decrypts/deobfuscates an 88-word buffer in-place using a 16-bit key schedule.)
-extern void ext_0085DC90(uint8_t* buf, uint16_t key); // decryptWordsXor0x55
 // Known callee 0x00868510: AllocAndPumpLocalBlock_00868510 (Allocates a 2000-byte local block (retrying once after Sleep(5)), then runs up to 100 dispatch rounds against it and frees the block.)
-extern void ext_00868510(); // AllocAndPumpLocalBlock_00868510
 // Known callee 0x008683F0: retryTaggedObjectQuery (Clamps arg3 to [1,5], queries a buffer of 200000*n bytes through two IAT calls, and returns 1 when obj's tag at +0x00 is 0x802A, +0xDA equals w, and +0x22 <= 0x16 (retrying otherwise); returns 0 on failure.)
-extern int32_t ext_008683F0(void* obj, uint16_t w, int32_t n); // retryTaggedObjectQuery
 extern int mem_00AB9604;
 extern int mem_00BC666C;
 extern int mem_00AB9610;
@@ -3683,7 +3593,7 @@ uint32_t fn_008681F0(void* self) {
         ext_0085D530(block + 0x10C,
                      reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x12))),
                      count);
-        ext_0085DC90(block + 0x10C, lift_field<uint16_t>(block, 0xDA));
+        ext_0085DC90(reinterpret_cast<uint16_t*>(block + 0x10C), lift_field<uint16_t>(block, 0xDA));
     }
 
     // Retry loop: up to 'remaining' rounds of dispatch + send + validate.
@@ -3716,7 +3626,7 @@ uint32_t fn_008681F0(void* self) {
         lift_field<uint16_t>(self, 0x16) = savedSlots;
         lift_field<uint32_t>(self, 0x12) = savedData;
         if (savedSlots != 0) {
-            ext_0085DC90(obj + 0x10C, lift_field<uint16_t>(obj, 0xDA));
+            ext_0085DC90(reinterpret_cast<uint16_t*>(obj + 0x10C), lift_field<uint16_t>(obj, 0xDA));
             ext_0085D530(obj + 0x10C,
                          reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(savedData)),
                          static_cast<uint32_t>(savedSlots) << 3);
@@ -3736,17 +3646,11 @@ uint32_t fn_008681F0(void* self) {
 // [0x00867CA0] sub_00867CA0 (397 bytes)
 namespace lift_00867CA0 {
 // Known callee 0x00867E30: initHardlockNetwork (Initializes Hardlock network transport, IPX broadcast socket, and HLS_*/HL_SEARCH environment settings.)
-extern uint32_t ext_00867E30(); // initHardlockNetwork
 // Known callee 0x0085D560: AllocLocalMemory (Allocates a fixed (non-movable) local heap block of the given size via LocalAlloc(LMEM_FIXED, size).)
-extern void* ext_0085D560(uint32_t size); // AllocLocalMemory
 // Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 // Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
 // Known callee 0x008681F0: initHardlockPacketAndSend_008681F0 (Initializes Hardlock network, builds a 0x1C4-byte request packet and a 0x668-byte object, sends it via WinSock retrying up to 100 times until the object is validated, then frees both blocks and returns the status word at +0x1A.)
-extern uint32_t ext_008681F0(void* self); // initHardlockPacketAndSend_008681F0
 // Known callee 0x00868510: AllocAndPumpLocalBlock_00868510 (Allocates a 2000-byte local block (retrying once after Sleep(5)), then runs up to 100 dispatch rounds against it and frees the block.)
-extern void ext_00868510(); // AllocAndPumpLocalBlock_00868510
 extern int mem_00924210;
 
 using LocalFreeFn = void*(__stdcall*)(void* hMem);
@@ -3843,12 +3747,6 @@ namespace lift_00866F20 {
 // @summary Initializes HLS UDP socket, parses HLS_IPADDR tagged entries, and resolves HLSERVER host/port.
 
 
-char* ext_008671C0(const char* name);
-uint32_t ext_0085E1F0(const char* str);
-char* ext_0085E030(char* dst, const char* src);
-void ext_00867230(const char* src);
-void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
-void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
 
 extern uint32_t mem_00AB963C;
 extern uint32_t mem_00AB9618;
@@ -3986,17 +3884,11 @@ extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00BC6389;
 extern uint8_t mem_00AC05C4[];
 
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendAndReceiveNetworkResponse
 // @summary Sends a network packet, waits for a matching 62- or 70-byte response, and maps the response status code to mem_00AB98EC.
 int32_t fn_00865470() {
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -4004,7 +3896,7 @@ int32_t fn_00865470() {
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -4016,12 +3908,12 @@ int32_t fn_00865470() {
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05C4);
+        (static_cast<void>(mem_00AC05C4), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     }
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     uint8_t code = mem_00BC6389;
     switch (code) {
@@ -4065,14 +3957,6 @@ extern uint8_t mem_00AC059C[];
 extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00AB98B8[];
 
-extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5); // initPacketBuffers
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern void ext_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_divisor); // GetModeDivmodPair
-extern int32_t ext_0085F7E0(const uint8_t* dest_info, int32_t flag); // sendNetworkPacket
-extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout); // receiveAndDecryptPacket
-extern void ext_0085E720(const char* src, int len); // BuildPrintable16Ring
-extern void ext_0085F700(void* self); // call_noop
-extern uint32_t ext_0085F740(uint32_t self); // readByteAt1Preserve
 
 int32_t sub_00862DD0(uint32_t arg1, uint16_t arg2, uint16_t arg3, const uint8_t* arg4, uint8_t arg5) {
     (void)arg1;
@@ -4109,7 +3993,7 @@ int32_t sub_00862DD0(uint32_t arg1, uint16_t arg2, uint16_t arg3, const uint8_t*
             if (got_reply != 0) {
                 break;
             }
-            int32_t send_res = ext_0085F7E0(dest_info, 1);
+            int32_t send_res = static_cast<int32_t>(ext_0085F7E0(dest_info, static_cast<uint32_t>(1)));
             if (send_res != 0) {
                 return send_res;
             }
@@ -4174,15 +4058,6 @@ extern uint32_t mem_00AB9908;
 extern uint32_t mem_00AB9864;
 extern uint8_t mem_00AB98B8[];
 
-extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5); // initPacketBuffers
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern void ext_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_divisor); // GetModeDivmodPair
-extern int32_t ext_0085F7E0(const uint8_t* dest_info, int32_t flag); // sendNetworkPacket
-extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout); // receiveAndDecryptPacket
-extern uint16_t ext_00860210(uint8_t key, uint8_t* buf, uint32_t len); // XorBufferThenRotateBitstream
-extern void ext_0085E720(const char* src, int len); // BuildPrintable16Ring
-extern void ext_0085F700(void* self); // call_noop
-extern uint32_t ext_0085F740(uint32_t self); // readByteAt1Preserve
 
 int32_t sub_00863640(const uint8_t* arg1, uint16_t arg2, uint16_t arg3, uint16_t arg4, uint8_t arg5) {
     uint8_t local_info[13] = {};
@@ -4221,7 +4096,7 @@ int32_t sub_00863640(const uint8_t* arg1, uint16_t arg2, uint16_t arg3, uint16_t
             if (got_reply != 0) {
                 break;
             }
-            int32_t send_res = ext_0085F7E0(dest_info, 1);
+            int32_t send_res = static_cast<int32_t>(ext_0085F7E0(dest_info, static_cast<uint32_t>(1)));
             if (send_res != 0) {
                 return send_res;
             }
@@ -4298,16 +4173,6 @@ extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00BC6389[];
 extern uint8_t mem_00AB98B8[];
 
-extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5); // initPacketBuffers
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern void ext_008602A0(const uint8_t* mode_ptr, int32_t* out_quotient, int32_t* out_divisor); // GetModeDivmodPair
-extern void ext_0085FCE0(); // AllocScratchAndPoll
-extern int32_t ext_0085F7E0(const uint8_t* dest_info, int32_t flag); // sendNetworkPacket
-extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout); // receiveAndDecryptPacket
-extern uint16_t ext_00860210(uint8_t key, uint8_t* buf, uint32_t len); // XorBufferThenRotateBitstream
-extern void ext_0085E720(const char* src, int len); // BuildPrintable16Ring
-extern void ext_0085F700(void* self); // call_noop
-extern uint32_t ext_0085F740(uint32_t self); // readByteAt1Preserve
 
 int32_t sub_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4) {
     if (mem_00ABA454 == 0) {
@@ -4352,7 +4217,7 @@ int32_t sub_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4) 
             for (int j = 0; j < 13; ++j) {
                 dest_info[j] = src[j];
             }
-            int32_t send_res = ext_0085F7E0(dest_info, 0);
+            int32_t send_res = static_cast<int32_t>(ext_0085F7E0(dest_info, static_cast<uint32_t>(0)));
             if (send_res != 0) {
                 return send_res;
             }
@@ -4421,9 +4286,7 @@ int32_t sub_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4) 
 // [0x008658B0] sub_008658B0 (176 bytes)
 namespace lift_008658B0 {
 // Known callee 0x0085D530: copyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst (cdecl, no return value).)
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
 // Known callee 0x00865470: sendAndReceiveNetworkResponse (Sends a network packet, waits for a matching 62- or 70-byte response, and maps the response status code to mem_00AB98EC.)
-extern int32_t ext_00865470(void); // sendAndReceiveNetworkResponse
 extern uint16_t mem_00BC667B;
 extern uint16_t mem_00BC6679;
 extern uint8_t mem_00BC667D[8];
@@ -4473,12 +4336,6 @@ namespace lift_00867390 {
 // @field PacketArg +0xce uint16_t sequenceId
 // @field PacketArg +0xee uint8_t targetAddr
 
-void* __cdecl ext_0085D560(uint32_t size);
-void __cdecl ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
-void __cdecl ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
-void __cdecl ext_0085DC90(uint16_t* buf, uint16_t key);
-void __cdecl ext_00867640();
-int32_t __cdecl ext_008676F0(void* obj, uint16_t w, int32_t n);
 
 extern uint16_t mem_00AB961C;
 extern uint32_t mem_00AB9640;
@@ -4593,8 +4450,6 @@ uint32_t __cdecl fn_00867390(uint8_t* arg1) {
 
 // [0x008656E0]
 namespace lift_008656E0 {
-void ext_008658B0(const uint8_t* src, uint8_t* alt, int32_t flag);
-void ext_00865960(uint32_t* state, const uint32_t* key);
 extern uint32_t mem_00AB98EC;
 
 // @name encryptBufferCBC
@@ -4621,12 +4476,12 @@ void fn_008656E0(uint8_t* data, uint32_t len) {
 
             if (i == 0) {
                 if (num_blocks <= 2) {
-                    ext_008658B0(esi, nullptr, 0);
+                    (static_cast<void>(0), ext_008658B0(esi, nullptr));
                     if (mem_00AB98EC != 0) {
                         return;
                     }
                 } else {
-                    ext_008658B0(esi, reinterpret_cast<uint8_t*>(tmp_key), 0);
+                    (static_cast<void>(0), ext_008658B0(esi, reinterpret_cast<uint8_t*>(tmp_key)));
                     if (mem_00AB98EC != 0) {
                         return;
                     }
@@ -4660,7 +4515,7 @@ void fn_008656E0(uint8_t* data, uint32_t len) {
             state[0] = reinterpret_cast<uint32_t*>(esi)[0];
             state[1] = reinterpret_cast<uint32_t*>(esi)[1];
         }
-        ext_008658B0(state_bytes, nullptr, 0);
+        (static_cast<void>(0), ext_008658B0(state_bytes, nullptr));
     }
 
     if (num_blocks > 1) {
@@ -4683,8 +4538,6 @@ namespace lift_008659D0 {
 
 
 extern uint32_t mem_00AB98EC;
-extern void ext_008658B0(const uint8_t* src, const uint8_t* alt); // prepareAndSendNetworkRequest
-extern void* ext_00865C00(void* pair, void* table); // mixPairWithTable12Rounds
 
 void fn_008659D0(uint8_t* buf, uint32_t len) {
     uint32_t numBlocks = (len + 7) >> 3;
@@ -5070,10 +4923,6 @@ namespace lift_0086D4D0 {
 // @field BlowfishContext +0x1058 uint32_t mode
 
 
-extern void __cdecl ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count); // CopyBytesForward
-extern void __cdecl ext_0086DF60(void* ctx, void* block); // Blowfish_Decrypt
-extern void __cdecl ext_0086DA90(void* ctx, void* block); // blowfishEncryptBlock
-extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count); // fillBytes
 
 extern uint32_t __cdecl fn_0086D4D0(void* ctx, uint8_t* dst, const uint8_t* src, uint32_t size) {
     uint32_t bufA[2];
@@ -5133,8 +4982,6 @@ namespace lift_0086D620 {
 // @field BlowfishCtx +0xc48 uint32_t[256] S3
 
 
-extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count); // CopyBytesForward
-extern void ext_0086DA90(void* ctx, uint32_t* block); // blowfishEncryptBlock
 
 extern const uint8_t mem_00AC3A40[];
 extern const uint8_t mem_00AC3A88[];
@@ -5205,14 +5052,12 @@ namespace lift_0086D480 {
 // @field BlowfishContext +0x1058 uint32_t mode
 
 
-extern uint32_t* __cdecl ext_0086FF80(uint32_t* dst, const uint8_t* src); // ReadBigEndianPairToDwords
-extern void __cdecl ext_0086D620(void* ctx, const void* key, uint32_t keyLen); // blowfishInit
 
 void __cdecl fn_0086D480(void* ctx, const void* key, uint32_t keyLen, const uint8_t* ivSrc, uint32_t mode) {
     lift_field<uint32_t>(ctx, 0x1058) = mode;
     ext_0086FF80(&lift_field<uint32_t>(ctx, 0x1048), ivSrc);
     ext_0086FF80(&lift_field<uint32_t>(ctx, 0x1050), ivSrc);
-    ext_0086D620(ctx, key, keyLen);
+    ext_0086D620(reinterpret_cast<uint8_t*>(ctx), reinterpret_cast<const uint8_t*>(key), static_cast<int32_t>(keyLen));
 }
 } // namespace lift_0086D480
 
@@ -5443,8 +5288,6 @@ void __cdecl sub_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t 
 
 // [0x0086B850]
 namespace lift_0086B850 {
-void ext_0086B700(const uint32_t* src, uint32_t mode, uint32_t* dst);
-void ext_0086EFD0(uint32_t* dst);
 
 extern int16_t mem_00BC7D80[];
 extern uint32_t mem_00BC7888[];
@@ -5679,7 +5522,6 @@ done_gcd:
 
 // [0x0086A800]
 namespace lift_0086A800 {
-extern void ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_divmod
 
 // @name big_uint_mod
 // @summary Computes multi-precision unsigned integer remainder by delegating to big_uint_divmod with a stack-allocated scratch quotient buffer.
@@ -5691,8 +5533,6 @@ void fn_0086A800(uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t*
 
 // [0x0086A840]
 namespace lift_0086A840 {
-extern void __cdecl ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n); // bigint_mul
-extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_divmod
 
 // @name bigint_mulmod
 // @summary Computes (a * b) mod m for n-limb unsigned 32-bit big integers.
@@ -5710,7 +5550,6 @@ namespace lift_0086AD30 {
 // @summary Computes the greatest common divisor of two multi-precision unsigned integers using Euclidean algorithm
 
 
-extern void ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_divmod
 
 void __cdecl sub_0086AD30(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t len) {
     uint32_t buf[4][65];
@@ -5753,10 +5592,6 @@ void __cdecl sub_0086AD30(uint32_t* out, const uint32_t* a, const uint32_t* b, u
 
 // [0x0086EC60]
 namespace lift_0086EC60 {
-extern void ext_0086B850(const uint32_t* src, uint32_t* dst); // gf2Inv317_0086B850
-extern void ext_0086B510(const uint32_t* a, const uint32_t* b, uint32_t* dst); // gf2_onb_mul_158
-extern void ext_0086B220(const void* src, void* dst); // CopyFiveDwords
-extern void ext_0086B180(void* self); // ShiftLeft5DwordsCarryBit29
 
 // @name gf2_ec_double_158
 // @summary Performs elliptic curve point doubling over GF(2^158) using ONB arithmetic.
@@ -5769,7 +5604,7 @@ void fn_0086EC60(const uint32_t* arg0, uint32_t* arg1, uint32_t arg2, const void
     uint32_t buf_5c[5];
 
     ext_0086B850(arg0, buf_34);
-    ext_0086B510(buf_34, arg0 + 5, buf_0c);
+    ext_0086B510(static_cast<const void*>(buf_34), static_cast<const void*>(arg0 + 5), buf_0c);
 
     for (int i = 0; i < 5; ++i) {
         buf_20[i] = arg0[i] ^ buf_0c[i];
@@ -5797,8 +5632,8 @@ void fn_0086EC60(const uint32_t* arg0, uint32_t* arg1, uint32_t arg2, const void
         buf_0c[i] ^= buf_20[i];
     }
 
-    ext_0086B510(buf_0c, arg1, buf_5c);
-    ext_0086B220(arg0, buf_34);
+    ext_0086B510(static_cast<const void*>(buf_0c), static_cast<const void*>(arg1), buf_5c);
+    ext_0086B220(const_cast<uint32_t*>(arg0), buf_34);
     ext_0086B180(buf_34);
 
     for (int i = 0; i < 5; ++i) {
@@ -5809,11 +5644,6 @@ void fn_0086EC60(const uint32_t* arg0, uint32_t* arg1, uint32_t arg2, const void
 
 // [0x0086EAF0]
 namespace lift_0086EAF0 {
-void ext_0086B200(void* self);
-void ext_0086B850(const void* src, void* dst);
-void ext_0086B510(void* a, void* b, void* c);
-void ext_0086B220(void* src, void* dst);
-void ext_0086B180(void* self);
 
 // @name ec_gf2_point_add_0086EAF0
 // @summary Adds two GF(2^158) elliptic curve points in affine coordinates (x, y) using a curve parameter.
@@ -5833,7 +5663,7 @@ void fn_0086EAF0(const void* arg1, void* arg2, const void* arg3) {
         dw[15 + i] = p2[5 + i] ^ p1[5 + i];
     }
 
-    ext_0086B850(buf + 0x28, buf + 0x50);
+    ext_0086B850(reinterpret_cast<const uint32_t*>(buf + 0x28), reinterpret_cast<uint32_t*>(buf + 0x50));
     ext_0086B510(buf + 0x58, buf + 0x44, buf + 0x1c);
     ext_0086B220(buf + 0x20, buf + 0x0c);
     ext_0086B180(buf + 0x08);
@@ -5866,12 +5696,6 @@ namespace lift_0086E880 {
 // @name SolveQuadraticGF2_158
 // @summary Solves x^2 + x = arg1/arg0^2 in GF(2^158) ONB, outputting roots to arg2[0..4] and arg2[5..9].
 
-extern void ext_0086B220(const void* src, void* dst); // CopyFiveDwords
-extern void ext_0086B1C0(uint32_t* p); // RotateRight157Bit
-extern void ext_0086B850(const uint32_t* src, uint32_t* dst); // gf2Inv317_0086B850
-extern void ext_0086B180(void* self); // ShiftLeft5DwordsCarryBit29
-extern void ext_0086B510(const void* a, const void* b, void* dst); // gf2_onb_mul_158
-extern void ext_0086B200(void* self); // ZeroDwordArray5
 
 int fn_0086E880(const uint32_t* arg0, const uint32_t* arg1, uint32_t* arg2) {
     uint32_t or_acc = 0;
@@ -5880,7 +5704,7 @@ int fn_0086E880(const uint32_t* arg0, const uint32_t* arg1, uint32_t* arg2) {
     }
 
     if (or_acc == 0) {
-        ext_0086B220(arg1, arg2);
+        ext_0086B220(const_cast<uint32_t*>(arg1), arg2);
         ext_0086B1C0(arg2);
         ext_0086B220(arg2, arg2 + 5);
         return 0;
@@ -5951,8 +5775,6 @@ namespace lift_0086AB00 {
 // @summary Computes the modular multiplicative inverse a^-1 mod b for n-limb unsigned big integers using the extended Euclidean algorithm.
 
 
-extern void ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_divmod
-extern void ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n); // bigint_mul
 
 void sub_0086AB00(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n) {
     uint32_t t1[130];
@@ -6023,10 +5845,6 @@ void sub_0086AB00(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t 
 
 // [0x0086A8A0]
 namespace lift_0086A8A0 {
-extern void* __cdecl ext_0081CEBA(uint32_t size);
-extern void __cdecl ext_00869FE0(uint32_t* out, const uint32_t* a, const uint32_t* b, uint32_t n); // bigint_mul
-extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_divmod
-extern void __cdecl ext_0084D8E8(void* ptr);
 
 // @name big_uint_powmod
 // @class BitStreamCtx
@@ -6105,9 +5923,6 @@ namespace lift_0086EDC0 {
 // @summary Negates a GF(2^158) elliptic curve point (y' = x ^ y) and adds it to another point.
 
 
-extern void ext_0086B220(void* src, void* dst); // CopyFiveDwords
-extern void ext_0086B200(void* self); // ZeroDwordArray5
-extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3, const void* arg4); // ec_gf2_point_add_0086EAF0
 
 void fn_0086EDC0(const void* arg0, const void* arg1, const void* arg2, const void* arg3) {
     uint32_t local[10];
@@ -6119,18 +5934,12 @@ void fn_0086EDC0(const void* arg0, const void* arg1, const void* arg2, const voi
         local[5 + i] = p1[5 + i] ^ p1[i];
     }
 
-    ext_0086EAF0(arg0, &local[0], arg2, arg3);
+    (static_cast<void>(arg3), ext_0086EAF0(arg0, &local[0], arg2));
 }
 } // namespace lift_0086EDC0
 
 // [0x0086E670]
 namespace lift_0086E670 {
-extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len); // PackBytesDescendingToDwords
-extern uint32_t __cdecl ext_0086AF50(const uint32_t* data, uint32_t count); // TrimTrailingZeroDwords
-extern int __cdecl ext_00857440(int a1, int a2, int a3); // dispatchViaGlobalSlot18
-extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n); // big_uint_powmod
-extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count); // uint32ArrayToBigEndianBytes
-extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count); // fillBytes
 
 // @name rsaModExpWithKey
 // @summary Validates input via global slot +0x18 and computes big-integer modular exponentiation using key modulus and exponent.
@@ -6171,12 +5980,6 @@ extern int __cdecl fn_0086E670(uint8_t* out_buf, const uint8_t* in_buf, int32_t 
 
 // [0x0086E760]
 namespace lift_0086E760 {
-extern void __cdecl ext_00869E50(uint32_t* out, uint32_t count, const uint8_t* src, int32_t len); // PackBytesDescendingToDwords
-extern uint32_t __cdecl ext_0086AF50(const uint32_t* data, uint32_t count); // TrimTrailingZeroDwords
-extern int32_t __cdecl ext_0086AEB0(const uint32_t* a, const uint32_t* b, uint32_t count); // CompareDwordArraysReverse
-extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n); // big_uint_powmod
-extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count); // uint32ArrayToBigEndianBytes
-extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count); // fillBytes
 
 // @name rsaModExpBytes
 // @summary Performs big-integer modular exponentiation (a^e mod m) on big-endian byte arrays, returning 0x401 if a >= m or 0 on success.
@@ -6198,7 +6001,7 @@ int32_t __cdecl fn_0086E760(uint8_t* out, const uint8_t* a_bytes, const uint8_t*
     ext_00869E50(a_buf, m_words, a_bytes, m_len);
     uint32_t e_words = ext_0086AF50(e_buf, m_words);
 
-    if (ext_0086AEB0(a_buf, m_buf, m_words) >= 0) {
+    if ((static_cast<void>(m_words), ext_0086AEB0(a_buf, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_buf)))) >= 0) {
         return 0x401;
     }
 
@@ -6217,20 +6020,13 @@ namespace lift_0086EE60 {
 // @summary Performs elliptic curve scalar multiplication over GF(2^158) using Non-Adjacent Form (NAF) representation.
 
 
-void ext_0086B220(const void* src, void* dst);
-void ext_0086B200(void* dst);
-void ext_0086B1C0(uint32_t* p);
-void ext_0086EE30(const void* src, void* dst);
-void ext_0086EC60(const void* pt, void* out, const void* curve);
-void ext_0086EDC0(const void* pt1, const void* pt2, void* out, const void* curve);
-void ext_0086EAF0(const void* pt1, const void* pt2, void* out, const void* curve);
 
 void fn_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve) {
     uint32_t scalar[5];
     uint32_t temp_pt[10];
     int8_t naf[160];
 
-    ext_0086B220(scalar_ptr, scalar);
+    ext_0086B220(const_cast<void*>(scalar_ptr), scalar);
 
     uint32_t nz = 0;
     for (int16_t i = 0; i < 5; ++i) {
@@ -6272,7 +6068,7 @@ void fn_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, cons
     }
 
     --len;
-    ext_0086EE30(base_pt, out_pt);
+    ext_0086EE30(const_cast<void*>(base_pt), out_pt);
 
     if (len <= 0) {
         return;
@@ -6280,7 +6076,7 @@ void fn_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, cons
 
     while (len != 0) {
         --len;
-        ext_0086EC60(out_pt, temp_pt, curve);
+        ext_0086EC60(reinterpret_cast<const uint32_t*>(out_pt), reinterpret_cast<uint32_t*>(temp_pt), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(curve)), static_cast<const void*>(nullptr));
 
         int8_t digit = naf[len];
         if (digit == -1) {
@@ -6288,7 +6084,7 @@ void fn_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, cons
         } else if (digit == 0) {
             ext_0086EE30(temp_pt, out_pt);
         } else if (digit == 1) {
-            ext_0086EAF0(base_pt, temp_pt, out_pt, curve);
+            (static_cast<void>(curve), ext_0086EAF0(base_pt, temp_pt, out_pt));
         }
     }
 }
@@ -6303,16 +6099,6 @@ namespace lift_0086E430 {
 // @field DHParams +0x08 uint8_t* g_buf
 // @field DHParams +0x0c uint32_t g_len
 
-extern void __cdecl ext_00869F50(uint32_t* bitset, uint32_t bitIndex, uint32_t wordCount); // bitsetZeroAndSetBit
-extern void __cdecl ext_0086AF30(uint32_t* dst, const uint32_t* src, uint32_t count); // copyDwords
-extern void __cdecl ext_00869F30(uint32_t* dst, uint32_t count); // ZeroDwordRange
-extern uint32_t __cdecl ext_00869F90(uint32_t* dst, const uint32_t* src1, const uint32_t* src2, uint32_t count); // subtractWithBorrow
-extern uint32_t __cdecl ext_0086AF80(uint32_t* dst, const uint32_t* a, const uint32_t* b, uint32_t count); // AddDwordArrayWithCarry
-extern int __cdecl ext_00870040(uint32_t* out, const uint32_t* min_val, const uint32_t* max_val, const uint32_t* mod_val, uint32_t n, uint32_t rng_arg); // generateRandomPrimeInRange
-extern uint32_t __cdecl ext_0086A1E0(uint32_t* dst, const uint32_t* src, uint32_t shift, uint32_t count); // MultiWordShiftLeft
-extern void __cdecl ext_0086A2B0(uint32_t* q, uint32_t* r, const uint32_t* u, uint32_t u_len, const uint32_t* v, uint32_t v_len); // big_uint_divmod
-extern void __cdecl ext_0086A8A0(uint32_t* out, const uint32_t* a, const uint32_t* e, uint32_t e_len, const uint32_t* m, uint32_t n); // big_uint_powmod
-extern void __cdecl ext_00869EC0(uint8_t* dst, int32_t dst_len, const uint32_t* src, uint32_t src_count); // uint32ArrayToBigEndianBytes
 
 struct DHParams {
     uint8_t* p_buf;
@@ -6378,13 +6164,6 @@ int __cdecl fn_0086E430(DHParams* out, uint32_t p_bits, uint32_t q_bits, uint32_
 
 // [0x0086F240]
 namespace lift_0086F240 {
-extern void ext_0086F000(uint32_t* dst); // ZeroDwordArray20
-extern void ext_0086F020(const uint32_t* src, uint32_t* dst); // CopyDwordBlock20Reverse
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out); // SubtractLimbArrays20
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_00857490(uint32_t arg); // CallGlobalObjectSlot10IfSet
-extern int ext_00857440(int a1, int a2, int a3); // dispatchViaGlobalSlot18
 
 extern uint16_t mem_00AC4A90;
 extern uint16_t mem_00BC8100;
@@ -6414,8 +6193,8 @@ void fn_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* qu
     uint32_t rem[20];
     uint32_t div[20];
 
-    ext_0086F020(dividend, rem);
-    ext_0086F020(divisor, div);
+    ext_0086F020(reinterpret_cast<const DWORD*>(dividend), reinterpret_cast<DWORD*>(rem));
+    ext_0086F020(reinterpret_cast<const DWORD*>(divisor), reinterpret_cast<DWORD*>(div));
 
     int16_t rem_bits = 320;
     int16_t idx = 0;
@@ -6452,14 +6231,14 @@ void fn_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* qu
     }
 
     if (div_bits == 0) {
-        ext_0086F020(dividend, quotient);
-        ext_0086F000(remainder);
+        ext_0086F020(reinterpret_cast<const DWORD*>(dividend), reinterpret_cast<DWORD*>(quotient));
+        ext_0086F000(reinterpret_cast<DWORD*>(remainder));
         return;
     }
 
     if (div_bits > rem_bits || rem_bits < 1) {
-        ext_0086F000(quotient);
-        ext_0086F020(dividend, remainder);
+        ext_0086F000(reinterpret_cast<DWORD*>(quotient));
+        ext_0086F020(reinterpret_cast<const DWORD*>(dividend), reinterpret_cast<DWORD*>(remainder));
         return;
     }
 
@@ -6485,7 +6264,7 @@ void fn_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* qu
         }
     }
 
-    ext_0086F000(quotient);
+    ext_0086F000(reinterpret_cast<DWORD*>(quotient));
 
     while (shift >= 0) {
         int16_t cmp_idx = 19 - static_cast<int16_t>(static_cast<uint32_t>(static_cast<int32_t>(rem_bits)) >> 4);
@@ -6496,7 +6275,7 @@ void fn_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* qu
         }
 
         if (div[cmp_idx] <= rem[cmp_idx]) {
-            ext_0086F160(rem, div, rem);
+            ext_0086F160(reinterpret_cast<const DWORD*>(rem), reinterpret_cast<const DWORD*>(div), reinterpret_cast<DWORD*>(rem));
             quotient[q_idx] |= (1u << (shift & 0xf));
         }
 
@@ -6509,16 +6288,16 @@ void fn_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* qu
         rem_bits--;
     }
 
-    ext_0086F020(rem, remainder);
+    ext_0086F020(reinterpret_cast<const DWORD*>(rem), reinterpret_cast<DWORD*>(remainder));
 }
 
 static void parseDecimalToLimbArray20(const char* str, uint32_t* out) {
     uint32_t ten[20];
     uint32_t digit[20];
-    ext_0086F000(ten);
+    ext_0086F000(reinterpret_cast<DWORD*>(ten));
     ten[19] = 10;
-    ext_0086F000(digit);
-    ext_0086F000(out);
+    ext_0086F000(reinterpret_cast<DWORD*>(digit));
+    ext_0086F000(reinterpret_cast<DWORD*>(out));
 
     while (*str != '\0') {
         uint32_t ch = static_cast<uint32_t>(static_cast<int32_t>(*str)) & 0xfu;
@@ -6537,8 +6316,8 @@ static void formatLimbArray20ToDecimal(const uint32_t* val, char* buf) {
     uint32_t quot[20];
     uint32_t rem[20];
 
-    ext_0086F020(val, cur);
-    ext_0086F000(ten);
+    ext_0086F020(reinterpret_cast<const DWORD*>(val), reinterpret_cast<DWORD*>(cur));
+    ext_0086F000(reinterpret_cast<DWORD*>(ten));
     ten[19] = 10;
 
     for (int i = 0; i < 0x35; i++) {
@@ -6556,7 +6335,7 @@ static void formatLimbArray20ToDecimal(const uint32_t* val, char* buf) {
         for (int i = 19; i >= 0; i--) {
             nonzero |= quot[i];
         }
-        ext_0086F020(quot, cur);
+        ext_0086F020(reinterpret_cast<const DWORD*>(quot), reinterpret_cast<DWORD*>(cur));
     } while (nonzero != 0);
 }
 
@@ -6636,11 +6415,6 @@ namespace lift_00860670 {
     extern int32_t mem_00AB98EC;
     extern const char mem_00ABAA40[];
 
-    void ext_0085DE10(void);
-    int32_t ext_0085DF30(const char* filename);
-    void ext_0085DE20(void);
-    int32_t ext_00860870(void);
-    uint32_t ext_00860700(void);
 
 extern int32_t fn_00860670(void) {
     if (mem_00AB9878 == 0) {
@@ -6660,7 +6434,7 @@ extern int32_t fn_00860670(void) {
         if (mem_00AB98EC == 0x13) {
             return 0;
         }
-        ext_0085DE20();
+        ext_0085DE20(static_cast<void*>(nullptr));
         mem_00AB98AC = 1;
     }
 
@@ -6678,11 +6452,6 @@ extern int32_t fn_00860670(void) {
 
 // [0x0086AFD0]
 namespace lift_0086AFD0 {
-extern void ext_0086B220(const void* src, void* dst); // CopyFiveDwords
-extern void ext_0086EA60(const void* x, const void* curve, void* out); // gf2_158_curve_eval_rhs
-extern int ext_0086E880(const uint32_t* arg0, const uint32_t* arg1, uint32_t* arg2); // SolveQuadraticGF2_158
-extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
-extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3); // ec_gf2_point_add_0086EAF0
 extern const uint8_t mem_00BC8900[];
 
 // @name ec_gf2_find_point_from_x
@@ -6693,7 +6462,7 @@ void fn_0086AFD0(const void* x_in, const void* curve, int16_t word_idx, int16_t 
     }
 
     uint32_t* out_words = reinterpret_cast<uint32_t*>(out_pt);
-    ext_0086B220(x_in, out_words);
+    ext_0086B220(const_cast<void*>(x_in), out_words);
 
     uint32_t rhs[5];
     uint32_t roots[10];
@@ -6731,12 +6500,6 @@ namespace lift_00865370 {
 // @summary Initializes NetHASP network, validates command/length, builds packet buffers, and encrypts or decrypts payload via CBC.
 
 
-    int32_t ext_00860670(void);
-    void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
-    uint32_t ext_0085F740(uint32_t self);
-    void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5);
-    void ext_008656E0(uint8_t* data, uint32_t len);
-    void ext_008659D0(uint8_t* buf, uint32_t len);
 
     extern uint32_t mem_00AB98EC;
     extern uint8_t mem_00BC6388;
@@ -6793,11 +6556,6 @@ namespace lift_0086BF80 {
 // @name ec_gf2_generate_keypair
 // @summary Generates a random scalar modulo the curve order and computes the corresponding public key point on the GF(2^158) elliptic curve.
 
-void __cdecl ext_0086F8A0(uint32_t* out);
-void __cdecl ext_0086F050(const uint32_t* src, uint32_t* dst);
-void __cdecl ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
-void __cdecl ext_0086F0A0(const uint32_t* src, uint32_t* dst);
-void __cdecl ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
 
 void __cdecl fn_0086BF80(const void* curve, void* out_keypair) {
     uint32_t rand_dwords[5];
@@ -6807,8 +6565,8 @@ void __cdecl fn_0086BF80(const void* curve, void* out_keypair) {
     uint32_t quotient[20];
 
     ext_0086F8A0(rand_dwords);
-    ext_0086F050(rand_dwords, dividend);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(curve) + 0x52), divisor);
+    ext_0086F050(reinterpret_cast<const DWORD*>(rand_dwords), reinterpret_cast<DWORD*>(dividend));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(static_cast<const uint8_t*>(curve) + 0x52)), reinterpret_cast<DWORD*>(divisor));
     ext_0086F240(dividend, divisor, quotient, remainder);
     ext_0086F0A0(remainder, static_cast<uint32_t*>(out_keypair));
     ext_0086EE60(
@@ -6822,11 +6580,6 @@ void __cdecl fn_0086BF80(const void* curve, void* out_keypair) {
 
 // [0x00865240]
 namespace lift_00865240 {
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
-extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint16_t a4, uint8_t a5); // initPacketBuffers
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern int32_t ext_00865470(void); // sendAndReceiveNetworkResponse
 
 extern uint32_t mem_00AB98EC;
 extern uint8_t mem_00BC6389;
@@ -6895,12 +6648,6 @@ namespace lift_00863380 {
 // @summary Broadcasts IPX NetHASP discovery packets and collects unique server responses.
 
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
-extern void* ext_0085D560(uint32_t size); // AllocLocalMemory
-extern void ext_00868510(void); // AllocAndPumpLocalBlock_00868510
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern int32_t ext_008635C0(const uint8_t* rec); // AppendUniqueRecord13
 
 extern uint8_t mem_00BC6660[];
 extern uint32_t mem_00BC70F8;
@@ -7035,14 +6782,6 @@ namespace lift_0086C4B0 {
 // @field EcSig +0x00 uint32_t[5] r
 // @field EcSig +0x14 uint32_t[5] s
 
-extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
-extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3, const void* curve); // ec_gf2_point_add_0086EAF0
-extern void ext_0086F050(const uint32_t* src, uint32_t* dst); // UnpackDwords5ToLimbs16
-extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out); // SubtractLimbArrays20
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder); // divModLimbArrays20
-extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst); // packBytes20ToLimbs16_0086C210
-extern void ext_0086F000(uint32_t* dst); // ZeroDwordArray20
 
 int __cdecl fn_0086C4B0(const uint8_t* msg, int msg_len, const void* curve, const void* pub_key, const void* sig) {
     uint8_t pt1[40];
@@ -7061,24 +6800,24 @@ int __cdecl fn_0086C4B0(const uint8_t* msg, int msg_len, const void* curve, cons
 
     ext_0086EE60(sig_bytes + 0x14, curve_bytes + 0x2A, pt1, curve);
     ext_0086EE60(sig_bytes, pub_key, pt2, curve);
-    ext_0086EAF0(pt1, pt2, pt_sum, curve);
+    (static_cast<void>(curve), ext_0086EAF0(pt1, pt2, pt_sum));
 
-    ext_0086F050(reinterpret_cast<const uint32_t*>(pt_sum), x_limbs);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(sig_bytes), r_limbs);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(curve_bytes + 0x52), order_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(pt_sum)), reinterpret_cast<DWORD*>(x_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(sig_bytes)), reinterpret_cast<DWORD*>(r_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(curve_bytes + 0x52)), reinterpret_cast<DWORD*>(order_limbs));
 
-    ext_0086F160(r_limbs, x_limbs, tmp_limbs);
+    ext_0086F160(reinterpret_cast<const DWORD*>(r_limbs), reinterpret_cast<const DWORD*>(x_limbs), reinterpret_cast<DWORD*>(tmp_limbs));
     while ((tmp_limbs[0] & 0x8000u) != 0) {
         ext_0086F120(order_limbs, tmp_limbs, tmp_limbs);
     }
 
     ext_0086F240(tmp_limbs, order_limbs, quot, rem1);
 
-    ext_0086C210(msg, msg_len, tmp_limbs);
+    ext_0086C210(reinterpret_cast<const BYTE*>(msg), msg_len, reinterpret_cast<DWORD*>(tmp_limbs));
     ext_0086F240(tmp_limbs, order_limbs, quot, rem2);
 
-    ext_0086F000(tmp_limbs);
-    ext_0086F160(rem2, rem1, tmp_limbs);
+    ext_0086F000(reinterpret_cast<DWORD*>(tmp_limbs));
+    ext_0086F160(reinterpret_cast<const DWORD*>(rem2), reinterpret_cast<const DWORD*>(rem1), reinterpret_cast<DWORD*>(tmp_limbs));
     while ((tmp_limbs[0] & 0x8000u) != 0) {
         ext_0086F120(order_limbs, tmp_limbs, tmp_limbs);
     }
@@ -7099,14 +6838,6 @@ namespace lift_0086C680 {
 // @field CurveParams +0x52 uint32_t[5] order_or_modulus
 
 
-void ext_0086B220(const void* src, void* dst);
-void ext_0086F050(const uint32_t* src, uint32_t* dst);
-void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
-void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out);
-void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
-void ext_0086F0A0(const uint32_t* src, uint32_t* dst);
-void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
-void ext_0086EAF0(const void* pt1, const void* pt2, void* out_pt, const void* curve);
 
 void fn_0086C680(
     const void* curve,
@@ -7130,22 +6861,22 @@ void fn_0086C680(
     uint32_t limbs_quot[20];
     uint32_t limbs_rem[20];
 
-    ext_0086B220(reinterpret_cast<const uint8_t*>(arg3) + 0x14, scalar_a);
+    ext_0086B220(const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(arg3) + 0x14), scalar_a);
     for (int i = 0; i < 3; ++i) {
         scalar_a[i] = 0;
     }
     scalar_a[3] = (scalar_a[3] & 0x7FFFU) | 0x8000U;
-    ext_0086F050(scalar_a, limbs_a);
+    ext_0086F050(reinterpret_cast<const DWORD*>(scalar_a), reinterpret_cast<DWORD*>(limbs_a));
 
-    ext_0086B220(pt_in, scalar_b);
+    ext_0086B220(const_cast<void*>(pt_in), scalar_b);
     for (int i = 0; i < 3; ++i) {
         scalar_b[i] = 0;
     }
     scalar_b[3] = (scalar_b[3] & 0x7FFFU) | 0x8000U;
 
-    ext_0086F050(arg2, limbs_b);
-    ext_0086F050(arg3, limbs_c);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(curve) + 0x52), limbs_mod);
+    ext_0086F050(reinterpret_cast<const DWORD*>(arg2), reinterpret_cast<DWORD*>(limbs_b));
+    ext_0086F050(reinterpret_cast<const DWORD*>(arg3), reinterpret_cast<DWORD*>(limbs_c));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(curve) + 0x52)), reinterpret_cast<DWORD*>(limbs_mod));
 
     ext_0086F1A0(limbs_a, limbs_b, limbs_prod);
     ext_0086F120(limbs_prod, limbs_c, limbs_prod);
@@ -7153,7 +6884,7 @@ void fn_0086C680(
     ext_0086F0A0(limbs_rem, packed_rem);
 
     ext_0086EE60(scalar_b, base_pt, pt_tmp1, curve);
-    ext_0086EAF0(pt_in, pt_tmp1, pt_tmp2, curve);
+    (static_cast<void>(curve), ext_0086EAF0(pt_in, pt_tmp1, pt_tmp2));
     ext_0086EE60(packed_rem, pt_tmp2, pt_tmp1, curve);
     ext_0086B220(pt_tmp1, out_secret);
 }
@@ -7166,15 +6897,6 @@ namespace lift_0086C2D0 {
 // @field EcGf2Curve +0x2a uint8_t[40] base_point
 // @field EcGf2Curve +0x52 uint32_t[5] order
 
-extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst); // packBytes20ToLimbs16_0086C210
-extern void ext_0086F050(const uint32_t* src, uint32_t* dst); // UnpackDwords5ToLimbs16
-extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder); // divModLimbArrays20
-extern void ext_0086F8A0(uint32_t* out); // ReadFiveDwordsMasked
-extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst); // pack_u16_pairs_to_u32
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out); // SubtractLimbArrays20
 
 void __cdecl fn_0086C2D0(const uint8_t* msg, int msg_len, const uint8_t* curve, const uint32_t* priv_key, uint32_t* sig) {
     uint32_t msg_limbs[20];
@@ -7189,23 +6911,23 @@ void __cdecl fn_0086C2D0(const uint8_t* msg, int msg_len, const uint8_t* curve, 
     uint32_t priv_limbs[20];
     uint32_t s_limbs[20];
 
-    ext_0086C210(msg, msg_len, msg_limbs);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(curve + 0x52), order_limbs);
+    ext_0086C210(reinterpret_cast<const BYTE*>(msg), msg_len, reinterpret_cast<DWORD*>(msg_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(curve + 0x52)), reinterpret_cast<DWORD*>(order_limbs));
     ext_0086F240(msg_limbs, order_limbs, quot, rem);
 
     ext_0086F8A0(k_dwords);
     ext_0086EE60(k_dwords, curve + 0x2a, kG_pt, curve);
 
-    ext_0086F050(reinterpret_cast<const uint32_t*>(kG_pt), kG_x_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(kG_pt)), reinterpret_cast<DWORD*>(kG_x_limbs));
     ext_0086F120(kG_x_limbs, rem, msg_limbs);
     ext_0086F240(msg_limbs, order_limbs, quot, r_limbs);
     ext_0086F0A0(r_limbs, sig);
 
-    ext_0086F050(k_dwords, k_limbs);
-    ext_0086F050(priv_key, priv_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(k_dwords), reinterpret_cast<DWORD*>(k_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(priv_key), reinterpret_cast<DWORD*>(priv_limbs));
     ext_0086F1A0(priv_limbs, r_limbs, msg_limbs);
     ext_0086F240(msg_limbs, order_limbs, quot, r_limbs);
-    ext_0086F160(k_limbs, r_limbs, r_limbs);
+    ext_0086F160(reinterpret_cast<const DWORD*>(k_limbs), reinterpret_cast<const DWORD*>(r_limbs), reinterpret_cast<DWORD*>(r_limbs));
 
     while ((r_limbs[0] & 0x8000u) != 0) {
         ext_0086F120(order_limbs, r_limbs, r_limbs);
@@ -7222,12 +6944,6 @@ namespace lift_0086FC60 {
 // @summary Computes the modular multiplicative inverse of a 20-limb number modulo another 20-limb number using the extended Euclidean algorithm.
 
 
-extern void ext_0086F020(const DWORD* src, DWORD* dst); // CopyDwordBlock20Reverse
-extern void ext_0086F000(DWORD* dst); // ZeroDwordArray20
-extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder); // divModLimbArrays20
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086F160(const DWORD* a, const DWORD* b, DWORD* out); // SubtractLimbArrays20
 
 void fn_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out) {
     uint32_t arr_08[20];
@@ -7290,14 +7006,6 @@ extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00BC6389;
 extern uint8_t mem_00AC05B0[];
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name initAndSendNethaspQuery
 // @summary Initializes NetHASP network, sends a 0x2b query packet, waits for a matching 62- or 70-byte response, and maps the status code to mem_00AB98EC.
@@ -7310,7 +7018,7 @@ int32_t fn_00864180(uint16_t a1, uint16_t a2, uint8_t a3) {
 
     ext_00860950(0x2b, a1, a2, 1, a3);
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7318,7 +7026,7 @@ int32_t fn_00864180(uint16_t a1, uint16_t a2, uint8_t a3) {
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7330,12 +7038,12 @@ int32_t fn_00864180(uint16_t a1, uint16_t a2, uint8_t a3) {
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05B0);
+        (static_cast<void>(mem_00AC05B0), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     } else {
-        ext_0085F740(mem_00BC6388);
+        ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
     }
 
     uint32_t code = mem_00BC6389;
@@ -7376,14 +7084,6 @@ extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00BC6389;
 extern uint8_t mem_00AC056C[];
 
-extern int32_t ext_00860670(); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name initAndExchangeNetHaspPacket
 // @summary Initializes NetHASP network, builds a 0x30 packet, sends it, waits for a matching 62- or 70-byte response, and maps the status code to mem_00AB98EC.
@@ -7395,7 +7095,7 @@ int32_t fn_00860A00(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
 
     ext_00860950(0x30, a1, a2, a3, a4);
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7403,7 +7103,7 @@ int32_t fn_00860A00(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7415,12 +7115,12 @@ int32_t fn_00860A00(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC056C);
+        (static_cast<void>(mem_00AC056C), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     }
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     uint8_t code = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -7464,14 +7164,6 @@ extern uint16_t mem_00BC6681;
 extern uint16_t mem_00BC6398;
 extern uint16_t mem_00BC639C;
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendNetworkRequestAndDecodeStatus
 // @summary Initializes transport, sends a request built from the arguments, waits for a matching 62- or 70-byte reply, copies reply words to the out-pointers, and maps the reply status byte to mem_00AB98EC (0x81-0x9C); returns the status byte or a negative error.
@@ -7494,7 +7186,7 @@ int32_t fn_00861440(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     mem_00BC667F = arg24;
     mem_00BC6681 = arg14;
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7502,7 +7194,7 @@ int32_t fn_00861440(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7514,7 +7206,7 @@ int32_t fn_00861440(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC0590);
+        (static_cast<void>(mem_00AC0590), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
@@ -7522,7 +7214,7 @@ int32_t fn_00861440(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
 
     *arg18 = mem_00BC6398;
     *arg1c = mem_00BC639C;
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     uint8_t code = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -7563,14 +7255,6 @@ extern uint8_t mem_00BC6389;
 extern uint32_t mem_00BC638A;
 extern uint8_t mem_00AC05C0[];
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendNetworkRequestAndDecodeStatusDword
 // @summary Initializes transport, sends a 0x2E request built from the arguments, waits for a matching 62- or 70-byte reply, copies a reply dword to the out-pointer, and maps the reply status byte to mem_00AB98EC; returns the status byte or a negative error.
@@ -7585,7 +7269,7 @@ int32_t fn_00864F50(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     ext_00860950(0x2e, static_cast<uint16_t>(arg04), static_cast<uint16_t>(arg08),
                  static_cast<uint16_t>(arg0c), static_cast<uint8_t>(arg10));
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7593,7 +7277,7 @@ int32_t fn_00864F50(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7605,7 +7289,7 @@ int32_t fn_00864F50(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05C0);
+        (static_cast<void>(mem_00AC05C0), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
         if (mem_00AB9864 != 0) {
             ext_0085F700(mem_00BC6388);
         }
@@ -7615,7 +7299,7 @@ int32_t fn_00864F50(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
         *arg14 = mem_00BC638A;
     }
 
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     uint32_t status = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -7658,14 +7342,6 @@ extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00BC6389;
 extern uint8_t mem_00AC05AC[];
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name initAndSendNethaspPacket
 // @summary Initializes NetHASP network, sends a 0x2a packet, waits for a matching 62- or 70-byte response, and maps the status code to mem_00AB98EC.
@@ -7685,7 +7361,7 @@ int32_t fn_00863EA0(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
     *reinterpret_cast<uint32_t*>(local_buf + 8) = *reinterpret_cast<uint32_t*>(mem_00AB98B8 + 8);
     local_buf[12] = mem_00AB98B8[12];
 
-    int32_t err = ext_0085F7E0(local_buf, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(local_buf), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7693,7 +7369,7 @@ int32_t fn_00863EA0(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(local_buf, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(local_buf), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7705,12 +7381,12 @@ int32_t fn_00863EA0(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4) {
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05AC);
+        (static_cast<void>(mem_00AC05AC), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     } else {
-        ext_0085F740(mem_00BC6388);
+        ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
     }
 
     uint32_t code = mem_00BC6389;
@@ -7753,14 +7429,6 @@ extern uint16_t mem_00BC667F;
 extern uint16_t mem_00BC6683;
 extern uint16_t mem_00BC6398;
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendNetworkRequest0xEFAndDecodeStatus
 // @summary Initializes transport, sends a 0xEF request built from the arguments, waits for a matching 62- or 70-byte reply, copies reply word to arg18, and maps the reply status byte to mem_00AB98EC; returns the status byte or a negative error.
@@ -7778,7 +7446,7 @@ int32_t fn_00861AF0(uint32_t arg04, uint32_t arg08, uint32_t arg0c,
     mem_00BC667F = arg10;
     mem_00BC6683 = static_cast<uint16_t>(static_cast<uint8_t>(arg14));
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7786,7 +7454,7 @@ int32_t fn_00861AF0(uint32_t arg04, uint32_t arg08, uint32_t arg0c,
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7798,14 +7466,14 @@ int32_t fn_00861AF0(uint32_t arg04, uint32_t arg08, uint32_t arg0c,
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC0598);
+        (static_cast<void>(mem_00AC0598), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     }
 
     *arg18 = mem_00BC6398;
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     uint8_t status = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -7850,14 +7518,6 @@ extern uint16_t mem_00BC638E;
 extern uint16_t mem_00BC6390;
 extern uint8_t mem_00AC05BC[];
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendNethaspRequest4Words
 // @summary Initializes transport, sends a 0x29 request, waits for a matching 62- or 70-byte reply, copies 4 reply words to the out-pointer, and maps the reply status byte to mem_00AB98EC.
@@ -7875,7 +7535,7 @@ int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     ext_00860950(0x29, static_cast<uint16_t>(arg04), static_cast<uint16_t>(arg08),
                  static_cast<uint16_t>(arg0c), static_cast<uint8_t>(arg10));
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -7883,7 +7543,7 @@ int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -7895,7 +7555,7 @@ int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05BC);
+        (static_cast<void>(mem_00AC05BC), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
@@ -7908,7 +7568,7 @@ int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
         arg14[3] = mem_00BC6390;
     }
 
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
     uint32_t status = mem_00BC6389;
     mem_00AB98EC = 0;
 
@@ -7942,16 +7602,6 @@ int32_t fn_00864C10(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
 // [0x00863B40] sub_00863B40 (741 bytes)
 namespace lift_00863B40 {
 // Callees (direct calls; arg order follows the original pushes).
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t a1, uint16_t a2, uint16_t a3, uint32_t a4, uint8_t a5); // initPacketBuffers
-extern int32_t ext_0085F7E0(void* dst, int32_t kind); // sendNetworkPacket
-extern int32_t ext_0085FF80(const uint8_t* mode_ptr, uint8_t* out_info, int32_t retry_on_timeout); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(const uint8_t* a, const uint8_t* b); // compare_tagged_payload
-extern void ext_0085E720(const char* src, int32_t len, const char* extra); // BuildPrintable16Ring
-extern void ext_0085F700(void* self); // call_noop
-extern uint32_t ext_0085F740(uint32_t self); // readByteAt1Preserve
-extern int32_t ext_0085D9D0(uint16_t a1, uint16_t a2, uint16_t a3, uint32_t a4); // findOrFirstFreeEntry
-extern void ext_0085DB40(uint16_t a0, uint16_t a1, uint16_t a2, uint32_t a3, uint8_t* out); // obfuscateSeedAndWriteTokenBytes
 
 // Globals.
 extern uint16_t mem_00AB98A8;
@@ -8010,7 +7660,7 @@ int32_t fn_00863B40(uint16_t a1, uint16_t a2, uint32_t a3, uint8_t a4) {
     mem_00AB98EC = 0;
     if (ext_00860670() == 0) return -270; // 0xFFFFFEF2
 
-    ext_00860950(0x2A, a1, a2, a3, a4);
+    ext_00860950(0x2A, a1, a2, static_cast<uint16_t>(a3), a4);
 
     // Frame scratch: offsets match the original esp-relative offsets from the frame base.
     alignas(8) uint8_t frame[0x80] = {};
@@ -8022,7 +7672,7 @@ int32_t fn_00863B40(uint16_t a1, uint16_t a2, uint32_t a3, uint8_t a4) {
     lift_field<uint8_t>(frame, 0x1C) = lift_field<uint8_t>(&mem_00AB98B8, 0xC);
 
     {
-        int32_t sent = ext_0085F7E0(frame + 0x10, 1);
+        int32_t sent = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(frame + 0x10), static_cast<uint32_t>(1)));
         if (sent != 0) return sent;
     }
 
@@ -8031,7 +7681,7 @@ int32_t fn_00863B40(uint16_t a1, uint16_t a2, uint32_t a3, uint8_t a4) {
         int32_t n = ext_0085FF80(frame + 0x10, frame + 0x20, 1);
         if (n == 0) return -1;
         if (n == 0x3E || n == 0x46) {
-            if (ext_0085F750(frame + 0x20, reinterpret_cast<const uint8_t*>(&mem_00AB98B8)) != 0) {
+            if (ext_0085F750(const_cast<void*>(static_cast<const void*>(frame + 0x20)), const_cast<void*>(static_cast<const void*>(reinterpret_cast<const uint8_t*>(&mem_00AB98B8)))) != 0) {
                 break;
             }
         }
@@ -8040,7 +7690,7 @@ int32_t fn_00863B40(uint16_t a1, uint16_t a2, uint32_t a3, uint8_t a4) {
     // Byte buffer at 0x00BC6388; mem_00BC6389 is its +1 byte.
     const uintptr_t kByteBuf = 0x00BC6388;
     if (mem_00AB9864 != 0) {
-        ext_0085E720(reinterpret_cast<const char*>(kByteBuf), 0x3E, reinterpret_cast<const char*>(uintptr_t{0x00AC05A8}));
+        (static_cast<void>(reinterpret_cast<const char*>(uintptr_t{0x00AC05A8})), ext_0085E720(reinterpret_cast<const char*>(kByteBuf), static_cast<int>(0x3E)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(reinterpret_cast<void*>(kByteBuf));
@@ -8098,15 +7748,6 @@ namespace lift_0086C840 {
 // @field EcGf2Curve +0x2a uint8_t[40] base_point
 // @field EcGf2Curve +0x52 uint32_t[5] order
 
-extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst); // packBytes20ToLimbs16_0086C210
-extern void ext_0086F8A0(uint32_t* out); // ReadFiveDwordsMasked
-extern void ext_0086F050(const uint32_t* src, uint32_t* dst); // UnpackDwords5ToLimbs16
-extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder); // divModLimbArrays20
-extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst); // pack_u16_pairs_to_u32
-extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out); // modInverseLimbArrays20
 
 void __cdecl fn_0086C840(const uint8_t* msg, int msg_len, const uint8_t* curve, const uint32_t* priv_key, uint32_t* sig) {
     uint32_t work[20];          // general 20-limb scratch (asm: frame +0x000)
@@ -8129,23 +7770,23 @@ void __cdecl fn_0086C840(const uint8_t* msg, int msg_len, const uint8_t* curve, 
 
     const uint32_t* order_src = reinterpret_cast<const uint32_t*>(curve + 0x52);
 
-    ext_0086C210(msg, msg_len, msg_limbs);
+    ext_0086C210(reinterpret_cast<const BYTE*>(msg), msg_len, reinterpret_cast<DWORD*>(msg_limbs));
     ext_0086F8A0(k_dwords);
-    ext_0086F050(k_dwords, k_limbs);
-    ext_0086F050(order_src, ord_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(k_dwords), reinterpret_cast<DWORD*>(k_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(order_src), reinterpret_cast<DWORD*>(ord_limbs));
     ext_0086F240(k_limbs, ord_limbs, q1, k_mod_n);
     ext_0086F0A0(k_mod_n, k_mod_n_packed);
     ext_0086EE60(k_mod_n_packed, curve + 0x2a, kG_pt, curve);
-    ext_0086F050(order_src, ord2_limbs);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(kG_pt), kG_x_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(order_src), reinterpret_cast<DWORD*>(ord2_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(kG_pt)), reinterpret_cast<DWORD*>(kG_x_limbs));
     ext_0086F240(kG_x_limbs, ord2_limbs, q2, r2);
     ext_0086F0A0(r2, sig);
 
-    ext_0086F050(priv_key, priv_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(priv_key), reinterpret_cast<DWORD*>(priv_limbs));
     ext_0086F1A0(priv_limbs, r2, work);
     ext_0086F120(work, msg_limbs, work);
     ext_0086F240(work, ord2_limbs, q2, rem3);
-    ext_0086F050(k_mod_n_packed, work);
+    ext_0086F050(reinterpret_cast<const DWORD*>(k_mod_n_packed), reinterpret_cast<DWORD*>(work));
     ext_0086FC60(work, ord2_limbs, inv);
     ext_0086F1A0(inv, rem3, work);
     ext_0086F240(work, ord2_limbs, q2, rem4);
@@ -8162,17 +7803,6 @@ namespace lift_0086CA70 {
 // @field EcSig +0x00 uint32_t[5] r
 // @field EcSig +0x14 uint32_t[5] s
 
-extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
-extern void ext_0086EAF0(const void* arg1, void* arg2, const void* arg3, const void* curve); // ec_gf2_point_add_0086EAF0
-extern void ext_0086F050(const uint32_t* src, uint32_t* dst); // UnpackDwords5ToLimbs16
-extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst); // pack_u16_pairs_to_u32
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out); // SubtractLimbArrays20
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder); // divModLimbArrays20
-extern void ext_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out); // modInverseLimbArrays20
-extern void ext_0086C210(const uint8_t* src, int count, uint32_t* dst); // packBytes20ToLimbs16_0086C210
-extern void ext_0086F000(uint32_t* dst); // ZeroDwordArray20
 
 int __cdecl fn_0086CA70(const uint8_t* msg, int msg_len, const void* curve, const void* pub_key, const void* sig) {
     const uint8_t* curve_bytes = reinterpret_cast<const uint8_t*>(curve);
@@ -8193,27 +7823,27 @@ int __cdecl fn_0086CA70(const uint8_t* msg, int msg_len, const void* curve, cons
     uint8_t pt2[40];
     uint8_t pt_sum[40];
 
-    ext_0086F050(reinterpret_cast<const uint32_t*>(curve_bytes + 0x52), order_limbs);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(sig_bytes + 0x14), work);
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(curve_bytes + 0x52)), reinterpret_cast<DWORD*>(order_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(sig_bytes + 0x14)), reinterpret_cast<DWORD*>(work));
     ext_0086FC60(work, order_limbs, s_inv);
-    ext_0086C210(msg, msg_len, hash_limbs);
+    ext_0086C210(reinterpret_cast<const BYTE*>(msg), msg_len, reinterpret_cast<DWORD*>(hash_limbs));
     ext_0086F1A0(hash_limbs, s_inv, work);
     ext_0086F240(work, order_limbs, quot, rem1);
     ext_0086F0A0(rem1, pack1);
 
-    ext_0086F050(reinterpret_cast<const uint32_t*>(sig_bytes), r_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(sig_bytes)), reinterpret_cast<DWORD*>(r_limbs));
     ext_0086F1A0(s_inv, r_limbs, work);
     ext_0086F240(work, order_limbs, quot, rem2);
     ext_0086F0A0(rem2, pack2);
 
     ext_0086EE60(pack1, curve_bytes + 0x2A, pt1, curve);
     ext_0086EE60(pack2, pub_key, pt2, curve);
-    ext_0086EAF0(pt1, pt2, pt_sum, curve);
+    (static_cast<void>(curve), ext_0086EAF0(pt1, pt2, pt_sum));
 
-    ext_0086F050(reinterpret_cast<const uint32_t*>(pt_sum), work);
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(pt_sum)), reinterpret_cast<DWORD*>(work));
     ext_0086F240(work, order_limbs, quot, rem3);
-    ext_0086F000(work);
-    ext_0086F160(r_limbs, rem3, work);
+    ext_0086F000(reinterpret_cast<DWORD*>(work));
+    ext_0086F160(reinterpret_cast<const DWORD*>(r_limbs), reinterpret_cast<const DWORD*>(rem3), reinterpret_cast<DWORD*>(work));
 
     while ((work[0] & 0x8000u) != 0) {
         ext_0086F120(order_limbs, work, work);
@@ -8240,15 +7870,6 @@ extern uint8_t mem_00BC6388[];
 extern uint8_t mem_00BC6389;
 extern uint8_t mem_00AC05B8[];
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern void ext_0085D530(void*, const void*, uint32_t); // copyBytesForward
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name exchangeNetHaspPacketChecked
 // @summary Validates the request length and flags, copies the payload into the global request buffer, sends it, waits for a matching 62- or 70-byte reply, and maps the reply status code to mem_00AB98EC.
@@ -8274,9 +7895,9 @@ int32_t fn_00864790(uint16_t a0, uint16_t a1, uint16_t a2, uint8_t a3,
 
     mem_00BC6679 = a4;
     mem_00BC667B = a5;
-    ext_0085D530(mem_00BC667D, a6, static_cast<uint32_t>(a5) * 2u);
+    ext_0085D530(reinterpret_cast<uint8_t*>(mem_00BC667D), reinterpret_cast<const uint8_t*>(a6), static_cast<uint32_t>(a5) * 2u);
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -8284,7 +7905,7 @@ int32_t fn_00864790(uint16_t a0, uint16_t a1, uint16_t a2, uint8_t a3,
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -8294,12 +7915,12 @@ int32_t fn_00864790(uint16_t a0, uint16_t a1, uint16_t a2, uint8_t a3,
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05B8);
+        (static_cast<void>(mem_00AC05B8), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     }
-    ext_0085F740(mem_00BC6388);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     const uint8_t code = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -8345,15 +7966,6 @@ extern uint8_t mem_00BC6396[];
 extern uint16_t mem_00BC6679;
 extern uint16_t mem_00BC667B;
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern void ext_0085D530(void*, void*, uint32_t); // copyBytesForward
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendNetworkRequestWithReplyStatus
 // @summary Validates a 16-bit length and flags, initializes transport, sends a request, waits for a matching 62- or 70-byte reply, copies the reply payload into the caller buffer when a flag is clear, and maps the reply status byte to mem_00AB98EC (0x81-0x92, 0x0A); returns 0x2B for status bytes 3 and 4, otherwise the status byte, or a negative error.
@@ -8385,7 +7997,7 @@ int32_t fn_00864430(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     mem_00BC6679 = arg14;
     mem_00BC667B = arg18;
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -8393,7 +8005,7 @@ int32_t fn_00864430(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     int32_t matched = 0;
     uint8_t out_info[16]{};
     while (matched == 0) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             mem_00AB98EC = 0xf;
             return -1;
@@ -8407,7 +8019,7 @@ int32_t fn_00864430(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC05B4);
+        (static_cast<void>(mem_00AC05B4), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
         if (mem_00AB9864 != 0) {
             ext_0085F700(mem_00BC6388);
         }
@@ -8415,10 +8027,10 @@ int32_t fn_00864430(uint32_t arg04, uint32_t arg08, uint32_t arg0c, uint32_t arg
 
     if (mem_00BC6389 == 0) {
         const uint32_t count = static_cast<uint32_t>(arg18) * 2u;
-        ext_0085D530(arg1c, mem_00BC6396, count);
+        ext_0085D530(reinterpret_cast<uint8_t*>(arg1c), reinterpret_cast<const uint8_t*>(mem_00BC6396), count);
     }
 
-    (void)ext_0085F740(mem_00BC6388);
+    (void)ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     const uint8_t reply_status = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -8454,15 +8066,6 @@ extern uint8_t mem_00BC667D[];
 extern uint16_t mem_00BC667B;
 extern uint8_t mem_00BC66B9;
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern void ext_0085D530(void*, const void*, uint32_t); // copyBytesForward
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 // @name sendNetHaspPacketAndDecodeReply
 // @summary Initializes NetHASP, sends a 0x13F/0x140 request built from the caller's arguments, waits for a 62- or 70-byte reply whose tag matches, copies up to 6 entries of 8 bytes, and maps the reply status byte to mem_00AB98EC.
@@ -8488,10 +8091,10 @@ int32_t fn_00861760(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4, uint8_t* 
 
     mem_00BC667B = a6;
     uint32_t count = static_cast<uint32_t>(a6) * 8u;
-    ext_0085D530(mem_00BC667D, a5, count);
+    ext_0085D530(reinterpret_cast<uint8_t*>(mem_00BC667D), reinterpret_cast<const uint8_t*>(a5), count);
     mem_00BC66B9 = a7;
 
-    int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -8499,7 +8102,7 @@ int32_t fn_00861760(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4, uint8_t* 
     bool matched = false;
     uint8_t out_info[16]{};
     while (!matched) {
-        int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -8511,13 +8114,13 @@ int32_t fn_00861760(uint16_t a1, uint16_t a2, uint16_t a3, uint8_t a4, uint8_t* 
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC0594);
+        (static_cast<void>(mem_00AC0594), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     }
-    ext_0085D530(a5, mem_00BC6396, count);
-    ext_0085F740(mem_00BC6388);
+    ext_0085D530(reinterpret_cast<uint8_t*>(a5), reinterpret_cast<const uint8_t*>(mem_00BC6396), count);
+    ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
 
     uint8_t code = mem_00BC6389;
     mem_00AB98EC = 0;
@@ -8556,12 +8159,6 @@ namespace lift_00862FA0 {
 // @field NetHASPEntry +0x08 uint32_t field_0x08
 // @field NetHASPEntry +0x0C uint8_t field_0x0C
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern void ext_0085E470(uint32_t key, uint16_t value); // RegisterKeyIfAbsent
-extern int32_t ext_008638A0(uint16_t arg1, uint16_t arg2, uint16_t arg3, uint8_t arg4); // broadcastAndReceivePacket
-extern int32_t ext_00863640(const uint8_t* arg1, uint16_t arg2, uint16_t arg3, uint16_t arg4, uint8_t arg5); // sendAndReceivePacketAlt
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
-extern int32_t ext_00863380(void); // DiscoverIpxNethaspServers
 
 extern uint16_t mem_00AB98A8;
 extern uint32_t mem_00AB98EC;
@@ -8666,11 +8263,8 @@ int32_t fn_00862FA0(uint16_t arg1, uint16_t arg2, uint32_t arg3, uint32_t arg4) 
 // [0x00862980] sub_00862980 (878 bytes)
 namespace lift_00862980 {
 // Known callee 0x00860670: initNethaspNetwork (Initializes NetHASP configuration and UDP/IPX broadcast sockets, returning 1 if at least one transport is active.)
-extern int32_t ext_00860670(void); // initNethaspNetwork
 // Known callee 0x00862DD0: sendAndReceivePacketWithRetry (Initializes packet buffers, sends a packet, and retries receiving a response until a valid reply arrives or retries are exhausted.)
-extern int32_t ext_00862DD0(uint32_t arg1, uint16_t arg2, uint16_t arg3, uint32_t arg4, uint32_t arg5); // sendAndReceivePacketWithRetry
 // Known callee 0x0085D510: memsetBytes (Fills a memory buffer with a byte value for a given count.)
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
 
 extern uint32_t mem_00AB98A8;
 extern uint32_t mem_00AB98EC;
@@ -8830,16 +8424,6 @@ extern uint8_t mem_009242D8[];   // IAT slot: KERNEL32 ReleaseSemaphore
 extern uint8_t mem_009241E0[];   // IAT slot: KERNEL32 CloseHandle
 extern uint8_t mem_009242D4[];   // IAT slot: KERNEL32 OpenSemaphoreA
 
-extern int32_t ext_00860670(void); // initNethaspNetwork
-extern int32_t ext_0085D9D0(uint16_t, uint16_t, uint16_t, uint32_t); // findOrFirstFreeEntry
-extern void ext_0085DB40(uint16_t, uint16_t, uint16_t, uint32_t, uint8_t*); // obfuscateSeedAndWriteTokenBytes
-extern void ext_00860950(uint8_t, uint16_t, uint16_t, uint16_t, uint8_t); // initPacketBuffers
-extern int32_t ext_0085F7E0(void*, int32_t); // sendNetworkPacket
-extern int32_t ext_0085FF80(void*, void*, int32_t); // receiveAndDecryptPacket
-extern int32_t ext_0085F750(void*, void*); // compare_tagged_payload
-extern void ext_0085E720(void*, int32_t, void*); // BuildPrintable16Ring
-extern void ext_0085F700(void*); // call_noop
-extern uint32_t ext_0085F740(void*); // readByteAt1Preserve
 
 using ReleaseSemaphoreFn = int32_t (*)(uint32_t hSemaphore, int32_t lReleaseCount, uint32_t* lpPreviousCount);
 using CloseHandleFn = int32_t (*)(uint32_t hObject);
@@ -8896,7 +8480,7 @@ int32_t fn_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3, uint8_t a4) {
     }
 
     ext_00860950(0x2b, a1, static_cast<uint16_t>(a2), 1, static_cast<uint8_t>(a3));
-    const int32_t err = ext_0085F7E0(mem_00AB98B8, 1);
+    const int32_t err = static_cast<int32_t>(ext_0085F7E0(reinterpret_cast<const uint8_t*>(mem_00AB98B8), static_cast<uint32_t>(1)));
     if (err != 0) {
         return err;
     }
@@ -8904,7 +8488,7 @@ int32_t fn_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3, uint8_t a4) {
     uint8_t out_info[16]{};
     bool matched = false;
     while (!matched) {
-        const int32_t len = ext_0085FF80(mem_00AB98B8, out_info, 1);
+        const int32_t len = ext_0085FF80(reinterpret_cast<const uint8_t*>(mem_00AB98B8), reinterpret_cast<uint8_t*>(out_info), 1);
         if (len == 0) {
             return -1;
         }
@@ -8914,12 +8498,12 @@ int32_t fn_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3, uint8_t a4) {
     }
 
     if (mem_00AB9864 != 0) {
-        ext_0085E720(mem_00BC6388, 0x3e, mem_00AC058C);
+        (static_cast<void>(mem_00AC058C), ext_0085E720(reinterpret_cast<const char*>(mem_00BC6388), static_cast<int>(0x3e)));
     }
     if (mem_00AB9864 != 0) {
         ext_0085F700(mem_00BC6388);
     } else {
-        ext_0085F740(mem_00BC6388);
+        ext_0085F740(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00BC6388)));
     }
 
     const uint32_t code = mem_00BC6389;
@@ -8961,15 +8545,6 @@ namespace lift_0086C020 {
 // @field EcGf2Curve +0x52 uint32_t[5] order
 // @field EcGf2Curve +0x66 uint32_t[5] field_0x66
 
-extern void ext_0086F000(uint32_t* dst); // ZeroDwordArray20
-extern void ext_0086F050(const uint32_t* src, uint32_t* dst); // UnpackDwords5ToLimbs16
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_0086F8A0(uint32_t* out); // ReadFiveDwordsMasked
-extern void ext_0086F930(const uint32_t* a1, const uint32_t* a2, uint32_t* out); // gcdLimbArrays20
-extern uint16_t ext_0086BF40(const uint8_t* obj); // checkEmptyArrayAndFlag
-extern void ext_0086F120(const uint32_t* a, const uint32_t* b, uint32_t* out); // addLimbArrays20
-extern void ext_0086FC60(const uint32_t* a, const uint32_t* modulus, uint32_t* out); // modInverseLimbArrays20
-extern void ext_0086F0A0(const uint32_t* src, uint32_t* dst); // pack_u16_pairs_to_u32
 
 void __cdecl fn_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out) {
     uint32_t k_dwords[5];
@@ -8981,16 +8556,16 @@ void __cdecl fn_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out)
     uint32_t field_limbs[20];
     uint32_t inv_limbs[20];
 
-    ext_0086F000(zero_limbs);
+    ext_0086F000(reinterpret_cast<DWORD*>(zero_limbs));
     zero_limbs[19] = 2;
 
-    ext_0086F050(reinterpret_cast<const uint32_t*>(curve + 0x52), order_limbs);
-    ext_0086F050(reinterpret_cast<const uint32_t*>(curve + 0x66), field_limbs);
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(curve + 0x52)), reinterpret_cast<DWORD*>(order_limbs));
+    ext_0086F050(reinterpret_cast<const DWORD*>(reinterpret_cast<const uint32_t*>(curve + 0x66)), reinterpret_cast<DWORD*>(field_limbs));
     ext_0086F1A0(field_limbs, order_limbs, mod_limbs);
 
     ext_0086F8A0(k_dwords);
     k_dwords[4] |= 1;
-    ext_0086F050(k_dwords, acc);
+    ext_0086F050(reinterpret_cast<const DWORD*>(k_dwords), reinterpret_cast<DWORD*>(acc));
     ext_0086F930(acc, mod_limbs, tmp);
 
     if (ext_0086BF40(reinterpret_cast<const uint8_t*>(tmp)) == 0) {
@@ -9008,8 +8583,6 @@ void __cdecl fn_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out)
 
 // [0x0086C1D0]
 namespace lift_0086C1D0 {
-extern void __cdecl ext_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out); // ec_gf2_sign_rs_0086C020
-extern void __cdecl ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
 
 // @name ec_gf2_sign_and_mul_0086C1D0
 // @summary Computes signature component r over GF(2^158) (r stored as five dwords in a local buffer), writes s to s_out, then scalar-multiplies base_pt by r into out_pt.
@@ -9023,11 +8596,8 @@ void __cdecl sub_0086C1D0(const uint8_t* curve, const void* base_pt, void* out_p
 // [0x0086C180] sub_0086C180 (79 bytes)
 namespace lift_0086C180 {
 // Known callee 0x0086AFD0: ec_gf2_find_point_from_x (Finds a valid GF(2^158) elliptic curve point from an x-coordinate by incrementing a word until a quadratic root exists, then selects y.)
-extern void ext_0086AFD0(const void* x_in, const void* curve, int16_t word_idx, int16_t y_sel, void* out_pt); // ec_gf2_find_point_from_x
 // Known callee 0x0086C020: ec_gf2_sign_rs_0086C020 (Computes signature components r and s over GF(2^158) from the curve order and a nonce, writing each as five packed dwords.)
-extern void ext_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out); // ec_gf2_sign_rs_0086C020
 // Known callee 0x0086EE60: ec_gf2_scalar_mul_naf (Performs elliptic curve scalar multiplication over GF(2^158) using Non-Adjacent Form (NAF) representation.)
-extern void ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve); // ec_gf2_scalar_mul_naf
 
 // @name ec_gf2_sign_and_mul_0086C180
 // @summary Derives a GF(2^158) point from x_in, signs with r/s (s written to caller buffer), then multiplies the point by r into out_pt.
@@ -9044,7 +8614,6 @@ void fn_0086C180(const uint8_t* curve, const void* x_in, void* out_pt, uint32_t*
 namespace lift_00860F60 {
 // Known callee 0x00860FD0: consumeNethaspSlotAndSendRequest (Drops one reference on a NetHASP slot (releasing/closing its semaphore when the last reference goes), then either bails out or sends a request via the packet layer, waits for a matching 62- or 70-byte reply, and maps the status byte to mem_00AB98EC.)
 // Caller pushes only 3 args (a1=dx, a2=cx, a3=ax); the callee's 4th param is not passed here.
-extern int32_t ext_00860FD0(uint16_t a1, uint32_t a2, uint32_t a3); // consumeNethaspSlotAndSendRequest
 extern uint32_t mem_00AB98C8;
 extern uint32_t mem_00AB98EC;
 // NetHASP slot table in .data: 20-byte records; record 0 starts at 0x00ABB374.
@@ -9072,7 +8641,7 @@ uint32_t fn_00860F60() {
             uint16_t ax = lift_field<uint16_t>(rec, 0x04);
             uint32_t esi = lift_field<uint32_t>(rec, 0x0C);
 
-            ext_00860FD0(dx, cx, ax);
+            ext_00860FD0(dx, cx, ax, static_cast<uint8_t>(0));
 
             if (lift_field<uint32_t>(rec, 0x0C) == esi) {
                 lift_field<uint32_t>(rec, 0x0C) = 0;
@@ -9117,36 +8686,6 @@ extern uint32_t mem_00AB98EC;
 extern uint32_t mem_00AB98F0;
 extern uint32_t mem_00AB98F4;
 
-int32_t ext_0083DC86(uint32_t* out);
-int32_t ext_00862FA0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
-int32_t ext_00863B40(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-uint32_t ext_0085DA60(void);
-int32_t ext_00860FD0(uint32_t a1, uint32_t a2, uint32_t a3);
-int32_t ext_00864430(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint8_t* a7, uint32_t a8);
-int32_t ext_00864790(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint8_t* a7, uint32_t a8);
-int32_t ext_00864AF0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
-int32_t ext_00864B80(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
-int32_t ext_00864F50(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t* a5);
-int32_t ext_00861AF0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint16_t* a6);
-int32_t ext_00864C10(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-int32_t ext_00861440(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint16_t* a6, uint16_t* a7);
-int32_t ext_00865240(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
-int32_t ext_00861760(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
-int32_t ext_00860A00(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-int32_t ext_0085DD70(uint32_t a1, uint32_t a2);
-int32_t ext_0085F310(uint32_t a1, uint32_t a2);
-void ext_00862980(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-int32_t ext_0085F3B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-int32_t ext_00865370(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
-void ext_00860CB0(uint32_t a1, uint32_t a2, uint32_t a3, uint16_t* a4);
-uint32_t ext_00862970(void);
-int32_t ext_00864F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-int32_t ext_00864180(uint32_t a1, uint32_t a2, uint32_t a3);
-void ext_0085DA40(void);
-int32_t ext_00863EA0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
-void ext_00860F60(void);
-uint16_t ext_00861DF0(int32_t arg);
 
 int32_t fn_00862010(uint8_t* req) {
     uint16_t cmd = lift_field<uint16_t>(req, 0x18);
@@ -9187,60 +8726,33 @@ int32_t fn_00862010(uint8_t* req) {
         }
         result = 0;
         if (mem_00AB98C8 != 0) {
-            result = ext_00862FA0(
-                lift_field<uint32_t>(req, 0x08),
-                lift_field<uint32_t>(req, 0x0C),
-                1,
-                lift_field<uint16_t>(req, 0x56));
+            result = ext_00862FA0(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), 1, lift_field<uint16_t>(req, 0x56));
         }
         if (result == 0) {
             ext_0085D530(req + 0xEE, reinterpret_cast<const uint8_t*>(&mem_00AB98B8), 0x0D);
-            result = ext_00863B40(
-                lift_field<uint32_t>(req, 0x08),
-                lift_field<uint32_t>(req, 0x0C),
-                1,
-                lift_field<uint16_t>(req, 0x56));
+            result = ext_00863B40(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), 1, static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)));
         }
-        mem_00AB98C8 = ext_0085DA60();
+        mem_00AB98C8 = static_cast<uint32_t>(ext_0085DA60(static_cast<void*>(nullptr)));
         write_global_status = true;
         break;
     }
 
     case 0x08:
-        result = ext_00860FD0(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x56));
-        mem_00AB98C8 = ext_0085DA60();
+        result = ext_00860FD0(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), lift_field<uint32_t>(req, 0x0C), lift_field<uint16_t>(req, 0x56), static_cast<uint8_t>(0));
+        mem_00AB98C8 = static_cast<uint32_t>(ext_0085DA60(static_cast<void*>(nullptr)));
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
     case 0x14: {
         uint16_t tmp = 0;
-        result = ext_00864430(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint16_t>(req, 0x10),
-            1,
-            reinterpret_cast<uint8_t*>(&tmp),
-            0);
+        result = ext_00864430(lift_field<uint32_t>(req, 0x08), lift_field<uint32_t>(req, 0x0C), 1, lift_field<uint16_t>(req, 0x56), static_cast<uint16_t>(lift_field<uint16_t>(req, 0x10)), static_cast<uint16_t>(1), reinterpret_cast<uint8_t*>(&tmp), 0);
         lift_field<uint16_t>(req, 0x82) = tmp;
         write_global_status = true;
         break;
     }
 
     case 0x15:
-        result = ext_00864790(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint16_t>(req, 0x10),
-            1,
-            req + 0x82,
-            0);
+        result = ext_00864790(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(1), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)), static_cast<uint16_t>(lift_field<uint16_t>(req, 0x10)), static_cast<uint16_t>(1), req + 0x82, 0);
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
@@ -9319,13 +8831,7 @@ int32_t fn_00862010(uint8_t* req) {
     }
 
     case 0x26:
-        ext_00861AF0(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint16_t>(req, 0x3E),
-            lift_field<uint8_t>(req, 0x55),
-            reinterpret_cast<uint16_t*>(req + 0x10));
+        ext_00861AF0(lift_field<uint32_t>(req, 0x08), lift_field<uint32_t>(req, 0x0C), lift_field<uint16_t>(req, 0x56), static_cast<uint16_t>(lift_field<uint16_t>(req, 0x3E)), lift_field<uint8_t>(req, 0x55), reinterpret_cast<uint16_t*>(req + 0x10));
         result = static_cast<int32_t>(mem_00AB98EC);
         break;
 
@@ -9338,37 +8844,18 @@ int32_t fn_00862010(uint8_t* req) {
         break;
 
     case 0x12E:
-        result = ext_00864C10(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x10),
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12));
+        result = ext_00864C10(lift_field<uint32_t>(req, 0x08), lift_field<uint32_t>(req, 0x0C), lift_field<uint16_t>(req, 0x10), lift_field<uint16_t>(req, 0x56), reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))));
         break;
 
     case 0x12F:
         mem_00AB98EC = 0;
-        ext_00861440(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint16_t>(req, 0x10),
-            lift_field<uint16_t>(req, 0x82),
-            reinterpret_cast<uint16_t*>(req + 0x10),
-            reinterpret_cast<uint16_t*>(req + 0x84));
+        ext_00861440(lift_field<uint32_t>(req, 0x08), lift_field<uint32_t>(req, 0x0C), lift_field<uint16_t>(req, 0x56), lift_field<uint16_t>(req, 0x10), static_cast<uint16_t>(lift_field<uint16_t>(req, 0x82)), reinterpret_cast<uint16_t*>(req + 0x10), reinterpret_cast<uint16_t*>(req + 0x84), static_cast<uint32_t>(0), static_cast<uint16_t>(0));
         result = static_cast<int32_t>(mem_00AB98EC);
         break;
 
     case 0x13C: {
         uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
-        result = ext_00865240(
-            0x58,
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12),
-            count);
+        result = ext_00865240(static_cast<uint8_t>(0x58), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(1), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), count);
         mem_00AB98EC = 0;
         lift_field<uint16_t>(req, 0x84) = 0;
         break;
@@ -9376,14 +8863,7 @@ int32_t fn_00862010(uint8_t* req) {
 
     case 0x13D: {
         uint16_t count = static_cast<uint16_t>((lift_field<uint16_t>(req, 0x16) << 3) - lift_field<uint16_t>(req, 0x3E));
-        result = ext_00865240(
-            0x59,
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12),
-            count);
+        result = ext_00865240(static_cast<uint8_t>(0x59), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(1), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), count);
         mem_00AB98EC = 0;
         lift_field<uint16_t>(req, 0x84) = 0;
         break;
@@ -9391,14 +8871,7 @@ int32_t fn_00862010(uint8_t* req) {
 
     case 0x13F:
     case 0x140:
-        ext_00861760(
-            cmd,
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12),
-            lift_field<uint16_t>(req, 0x16),
-            lift_field<uint8_t>(req, 0x55));
+        ext_00861760(static_cast<uint16_t>(cmd), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), static_cast<uint16_t>(lift_field<uint16_t>(req, 0x16)), static_cast<uint8_t>(lift_field<uint8_t>(req, 0x55)));
         result = static_cast<int32_t>(mem_00AB98EC);
         break;
 
@@ -9413,31 +8886,19 @@ int32_t fn_00862010(uint8_t* req) {
         break;
 
     case 0x17D:
-        result = ext_00860A00(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x10),
-            lift_field<uint16_t>(req, 0x56));
+        result = ext_00860A00(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(lift_field<uint16_t>(req, 0x10)), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)));
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
     case 0x17E:
-        result = ext_0085DD70(
-            lift_field<uint32_t>(req, 0x12),
-            lift_field<uint16_t>(req, 0x82));
+        result = ext_0085DD70(reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), lift_field<uint16_t>(req, 0x82));
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
     case 0x17F:
-        result = ext_0085F310(
-            lift_field<uint32_t>(req, 0x12),
-            lift_field<uint16_t>(req, 0x82));
+        result = static_cast<int32_t>(ext_0085F310(reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), lift_field<uint16_t>(req, 0x82)));
         if (mem_00AB98EC == 0) {
-            ext_00862980(
-                lift_field<uint32_t>(req, 0x08),
-                lift_field<uint32_t>(req, 0x0C),
-                1,
-                lift_field<uint16_t>(req, 0x56));
+            ext_00862980(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), 1, lift_field<uint16_t>(req, 0x56));
             if (mem_00AB98EC == 0) {
                 mem_00AB98C8 = 0;
             }
@@ -9446,45 +8907,21 @@ int32_t fn_00862010(uint8_t* req) {
         break;
 
     case 0x180:
-        result = ext_0085F3B0(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12));
+        result = ext_0085F3B0(static_cast<int32_t>(lift_field<uint32_t>(req, 0x08)), static_cast<int32_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<int32_t>(lift_field<uint16_t>(req, 0x56)), reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))));
         break;
 
     case 0x181:
-        result = ext_00865370(
-            0x58,
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12),
-            lift_field<uint16_t>(req, 0x3E),
-            lift_field<uint16_t>(req, 0x10));
+        result = ext_00865370(static_cast<uint8_t>(0x58), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(1), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), lift_field<uint16_t>(req, 0x3E), lift_field<uint16_t>(req, 0x10));
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
     case 0x182:
-        result = ext_00865370(
-            0x59,
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12),
-            lift_field<uint16_t>(req, 0x3E),
-            lift_field<uint16_t>(req, 0x10));
+        result = ext_00865370(static_cast<uint8_t>(0x59), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(1), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), lift_field<uint16_t>(req, 0x3E), lift_field<uint16_t>(req, 0x10));
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
     case 0x184:
-        ext_00860CB0(
-            lift_field<uint32_t>(req, 0x12),
-            lift_field<uint16_t>(req, 0x10),
-            lift_field<uint16_t>(req, 0x82),
-            reinterpret_cast<uint16_t*>(req + 0x82));
+        ext_00860CB0(reinterpret_cast<char*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12))), static_cast<int32_t>(lift_field<uint16_t>(req, 0x10)), static_cast<int32_t>(lift_field<uint16_t>(req, 0x82)), reinterpret_cast<uint16_t*>(req + 0x82));
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
         break;
 
@@ -9504,38 +8941,22 @@ int32_t fn_00862010(uint8_t* req) {
         }
         result = 0;
         if (mem_00AB98C8 != 0) {
-            result = ext_00862FA0(
-                lift_field<uint32_t>(req, 0x08),
-                lift_field<uint32_t>(req, 0x0C),
-                1,
-                lift_field<uint16_t>(req, 0x56));
+            result = ext_00862FA0(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), 1, lift_field<uint16_t>(req, 0x56));
         }
         if (result == 0) {
             ext_0085D530(req + 0xEE, reinterpret_cast<const uint8_t*>(&mem_00AB98B8), 0x0D);
-            result = ext_00863B40(
-                lift_field<uint32_t>(req, 0x08),
-                lift_field<uint32_t>(req, 0x0C),
-                1,
-                lift_field<uint16_t>(req, 0x56));
+            result = ext_00863B40(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), 1, static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)));
         }
-        mem_00AB98C8 = ext_0085DA60();
+        mem_00AB98C8 = static_cast<uint32_t>(ext_0085DA60(static_cast<void*>(nullptr)));
         write_global_status = true;
         break;
 
     case 0x187:
-        result = ext_00864F30(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x10),
-            lift_field<uint16_t>(req, 0x56),
-            lift_field<uint32_t>(req, 0x12));
+        result = static_cast<int32_t>(ext_00864F30(lift_field<uint32_t>(req, 0x08), lift_field<uint32_t>(req, 0x0C), lift_field<uint16_t>(req, 0x10), lift_field<uint16_t>(req, 0x56), reinterpret_cast<uint16_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(req, 0x12)))));
         break;
 
     case 0x188:
-        result = ext_00864180(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            lift_field<uint16_t>(req, 0x56));
+        result = ext_00864180(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)));
         mem_00AB98C8 = 1;
         ext_0085DA40();
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
@@ -9549,18 +8970,10 @@ int32_t fn_00862010(uint8_t* req) {
         if (lift_field<uint16_t>(req, 0x10) != 0) {
             mem_00AB98E0 = ext_00862970();
         }
-        result = ext_00862FA0(
-            lift_field<uint32_t>(req, 0x08),
-            lift_field<uint32_t>(req, 0x0C),
-            1,
-            lift_field<uint16_t>(req, 0x56));
+        result = ext_00862FA0(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), 1, lift_field<uint16_t>(req, 0x56));
         if (result == 0) {
             ext_0085D530(req + 0xEE, reinterpret_cast<const uint8_t*>(&mem_00AB98B8), 0x0D);
-            result = ext_00863EA0(
-                lift_field<uint32_t>(req, 0x08),
-                lift_field<uint32_t>(req, 0x0C),
-                1,
-                lift_field<uint16_t>(req, 0x56));
+            result = ext_00863EA0(static_cast<uint16_t>(lift_field<uint32_t>(req, 0x08)), static_cast<uint16_t>(lift_field<uint32_t>(req, 0x0C)), static_cast<uint16_t>(1), static_cast<uint8_t>(lift_field<uint16_t>(req, 0x56)));
         }
         write_global_status = true;
         break;
@@ -9583,7 +8996,7 @@ int32_t fn_00862010(uint8_t* req) {
         lift_field<uint16_t>(req, 0x84) = static_cast<uint16_t>(mem_00AB98EC);
     }
 
-    lift_field<uint16_t>(req, 0x1A) = ext_00861DF0(result);
+    lift_field<uint16_t>(req, 0x1A) = ext_00861DF0(static_cast<uint32_t>(result));
     return result;
 }
 } // namespace lift_00862010
@@ -9594,7 +9007,6 @@ namespace lift_00869530 {
 // @summary Performs the MD5 compression function on a 64-byte block and updates the 128-bit state.
 
 
-extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count); // fillBytes
 
 static inline uint32_t rotl32(uint32_t x, uint32_t n) {
     return (x << n) | (x >> (32 - n));
@@ -9719,9 +9131,7 @@ extern void __cdecl fn_00869530(uint32_t* state, const uint8_t* block) {
 // [0x008693B0] sub_008693B0 (176 bytes)
 namespace lift_008693B0 {
 // Known callee 0x00869310: CopyBytesForward (Forward byte-by-byte copy of `count` bytes from src to dst; no-op when count is zero.)
-extern void ext_00869310(uint8_t* dst, const uint8_t* src, uint32_t count); // CopyBytesForward
 // Known callee 0x00869530: md5Transform (MD5 compression of one 64-byte block into the 128-bit state.)
-extern void ext_00869530(uint32_t* state, const uint8_t* block); // md5Transform
 
 // @name MD5Context::update_008693B0
 // @class MD5Context
@@ -9762,9 +9172,7 @@ void fn_008693B0(void* self, const uint8_t* data, uint32_t len) {
 // [0x00869460] sub_00869460 (208 bytes)
 namespace lift_00869460 {
 // Known callee 0x008693B0: MD5Context::update_008693B0 (Feeds `len` bytes into an MD5 context: updates the 64-bit bit count, fills and transforms the pending 64-byte block, then buffers the remainder.)
-extern void ext_008693B0(void* self, const uint8_t* data, uint32_t len); // MD5Context::update_008693B0
 // Known callee 0x008692F0: fillBytes (Writes the low byte of a value to `count` consecutive bytes starting at `dst` (cdecl, memset-like; no-op when count is 0).)
-extern void ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count); // fillBytes
 // RDATA padding block (0x80 followed by zeros), 0x00AC3900
 extern int mem_00AC3900;
 
@@ -9832,14 +9240,6 @@ namespace lift_00867870 {
 // @field HardlockCtx +0xfe uint8_t field_0xfe
 
 
-extern uint32_t ext_00867E30(); // initHardlockNetwork
-extern void* ext_0085D560(uint32_t size); // AllocLocalMemory
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
-extern void ext_00868510(); // AllocAndPumpLocalBlock_00868510
-extern void ext_00866E50(); // ParseCommaSeparatedHexTokens
-extern int32_t ext_0085F7B0(const void* buf1, const void* buf2, uint32_t count); // memcmp
-extern void ext_008665E0(void* arg0); // DispatchHardlockCommand
 
 extern uint16_t mem_00BC6660;
 extern uint8_t mem_00BC6662[];
@@ -9897,7 +9297,7 @@ uint32_t fn_00867870(void* arg0) {
     int32_t from_len = 0x10;
 
     do {
-        ext_00866E50();
+        ext_00866E50(static_cast<void*>(nullptr));
         mem_00924248(0);
 
         mem_00BC70D8(mem_00BC70E0, send_pkt, 4, 0, &mem_00BC6660, 0x10);
@@ -10018,21 +9418,6 @@ namespace lift_008665E0 {
 // @field HardlockContext +0xEE uint8_t[16] addressBuffer
 
 
-extern uint32_t ext_00868180(); // initDynamicModule
-extern uint32_t ext_00867E30(); // initHardlockNetwork
-extern uint32_t ext_008147F9(void* arg0);
-extern uint32_t ext_00867870(void* arg0); // DiscoverHardlockServers
-extern uint32_t ext_00866F20(); // InitHlsNetwork_00866F20
-extern uint32_t ext_00867390(uint8_t* arg1); // sendAndReceiveEncryptedPacket
-extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count); // memsetBytes
-extern uint32_t ext_008681F0(void* self); // initHardlockPacketAndSend_008681F0
-extern void* ext_0085D560(uint32_t size); // AllocLocalMemory
-extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count); // copyBytesForward
-extern uint32_t ext_008669D0(void* arg0);
-extern uint32_t ext_00867CA0(void* self); // initHardlockAndSync_00867CA0
-extern int32_t ext_0085F7B0(const void* buf1, const void* buf2, uint32_t count); // memcmp
-extern void ext_00866E50(void* self); // ParseCommaSeparatedHexTokens
-extern void ext_00868510(); // AllocAndPumpLocalBlock_00868510
 
 extern uint32_t mem_00AB9648;
 extern uint32_t mem_00AB9634;
@@ -10184,18 +9569,6 @@ uint32_t fn_008665E0(void* arg0) {
 
 // [0x00865C80]
 namespace lift_00865C80 {
-int32_t ext_008665E0(uint8_t* ctx);
-void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
-char* ext_0085E030(char* dst, const char* src);
-void ext_00860E90(char* dst, const uint8_t* src, int32_t len);
-char* ext_00860EF0(char* dst, uint8_t value);
-char* ext_0085E9E0(char* dst, const char* src);
-uint32_t ext_0085E1F0(const char* str);
-void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
-void ext_00857490(uint32_t arg);
-int ext_0086E670(uint8_t* out_buf, const uint8_t* in_buf, int32_t in_len, const void* key, int a3);
-int32_t ext_0086E760(uint8_t* out, const uint8_t* a_bytes, const uint8_t* e_bytes, int32_t e_len, const void* modulus);
-uint32_t ext_0085D390(const uint8_t* src, uint32_t srcLen, uint8_t* dst, uint32_t* outLen, const void* key);
 
 extern uint8_t mem_00BC6660[];
 extern uint8_t mem_00BC6400[];
@@ -10240,12 +9613,12 @@ int32_t __cdecl fn_00865C80(uint8_t* ctx) {
     switch (cmd) {
     case 0x29: {
         lift_field<uint16_t>(ctx, 0x18) = 0x44;
-        int32_t res = ext_008665E0(ctx);
+        int32_t res = static_cast<int32_t>(ext_008665E0(ctx));
         if (res != 0) {
             return res;
         }
         lift_field<uint16_t>(ctx, 0x18) = 0x45;
-        if (ext_008665E0(ctx) == 7) {
+        if (static_cast<int32_t>(ext_008665E0(ctx)) == 7) {
             return 0x12;
         }
         return 6;
@@ -10529,14 +9902,13 @@ int32_t __cdecl fn_00865C80(uint8_t* ctx) {
     }
 
     default:
-        return ext_008665E0(ctx);
+        return static_cast<int32_t>(ext_008665E0(ctx));
     }
 }
 } // namespace lift_00865C80
 
 // [0x0086B2A0] sub_0086B2A0 (303 bytes)
 namespace lift_0086B2A0 {
-extern uint16_t ext_0086B2A0(uint32_t value); // floorLog2_u32
 extern int mem_00BC7110;
 extern int mem_00BC7390;
 extern int mem_00BC760A;
@@ -10604,13 +9976,6 @@ static void fn_0086B2E0_initMod317Tables() {
 
 // [0x0086F930]
 namespace lift_0086F930 {
-extern void ext_0086F000(uint32_t* dst); // ZeroDwordArray20
-extern void ext_0086F020(const uint32_t* src, uint32_t* dst); // CopyDwordBlock20Reverse
-extern void ext_0086F0E0(uint32_t* limbs); // NegateLimbs20
-extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out); // SubtractLimbArrays20
-extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out); // mulLimbArrays20
-extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder); // divModLimbArrays20
-extern void ext_0086F8F0(uint32_t* arr); // shiftRight1_20
 
 // @name gcdLimbArrays20
 // @summary Computes the greatest common divisor of two 20-limb 16-bit-limb numbers using binary GCD (Stein's algorithm).
@@ -10619,9 +9984,9 @@ void fn_0086F930(const uint32_t* a, const uint32_t* b, uint32_t* out) {
     uint32_t u[20];
     uint32_t v[20];
 
-    ext_0086F020(a, u);
+    ext_0086F020(reinterpret_cast<const DWORD*>(a), reinterpret_cast<DWORD*>(u));
     int16_t shift = 0;
-    ext_0086F020(b, v);
+    ext_0086F020(reinterpret_cast<const DWORD*>(b), reinterpret_cast<DWORD*>(v));
 
     while ((u[19] & 1u) == 0u && (v[19] & 1u) == 0u) {
         ++shift;
@@ -10632,10 +9997,10 @@ void fn_0086F930(const uint32_t* a, const uint32_t* b, uint32_t* out) {
     int16_t sign;
     if ((u[19] & 1u) != 0u) {
         sign = -1;
-        ext_0086F020(v, t);
+        ext_0086F020(reinterpret_cast<const DWORD*>(v), reinterpret_cast<DWORD*>(t));
     } else {
         sign = 1;
-        ext_0086F020(u, t);
+        ext_0086F020(reinterpret_cast<const DWORD*>(u), reinterpret_cast<DWORD*>(t));
     }
 
     auto is_nonzero = [](const uint32_t* arr) -> bool {
@@ -10652,20 +10017,20 @@ void fn_0086F930(const uint32_t* a, const uint32_t* b, uint32_t* out) {
         }
 
         if (sign > 0) {
-            ext_0086F020(t, u);
+            ext_0086F020(reinterpret_cast<const DWORD*>(t), reinterpret_cast<DWORD*>(u));
         } else {
-            ext_0086F020(t, v);
+            ext_0086F020(reinterpret_cast<const DWORD*>(t), reinterpret_cast<DWORD*>(v));
         }
 
         sign = 1;
-        ext_0086F160(u, v, t);
+        ext_0086F160(reinterpret_cast<const DWORD*>(u), reinterpret_cast<const DWORD*>(v), reinterpret_cast<DWORD*>(t));
         if ((t[0] & 0x8000u) != 0u) {
             sign = -1;
-            ext_0086F0E0(t);
+            ext_0086F0E0(reinterpret_cast<DWORD*>(t));
         }
     }
 
-    ext_0086F020(u, out);
+    ext_0086F020(reinterpret_cast<const DWORD*>(u), reinterpret_cast<DWORD*>(out));
 
     while (static_cast<uint32_t>(static_cast<int32_t>(shift)) > 16u) {
         for (int i = 0; i < 19; ++i) {
@@ -10695,10 +10060,10 @@ void fn_0086FB20(const uint32_t* base, const uint32_t* exp, const uint32_t* modu
     uint32_t prod[20];
     uint32_t quot[20];
 
-    ext_0086F020(exp, e);
-    ext_0086F000(res);
+    ext_0086F020(reinterpret_cast<const DWORD*>(exp), reinterpret_cast<DWORD*>(e));
+    ext_0086F000(reinterpret_cast<DWORD*>(res));
     res[19] = 1;
-    ext_0086F020(base, b);
+    ext_0086F020(reinterpret_cast<const DWORD*>(base), reinterpret_cast<DWORD*>(b));
 
     auto is_nonzero = [](const uint32_t* arr) -> bool {
         uint32_t acc = 0;
@@ -10718,6 +10083,6 @@ void fn_0086FB20(const uint32_t* base, const uint32_t* exp, const uint32_t* modu
         ext_0086F240(prod, modulus, quot, b);
     }
 
-    ext_0086F020(res, out);
+    ext_0086F020(reinterpret_cast<const DWORD*>(res), reinterpret_cast<DWORD*>(out));
 }
 } // namespace lift_0086F930

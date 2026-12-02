@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/ExprParser/VPtrProxyType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_VPtrProxyType.h"
 #include <cmath>
 
 // Callee: sub_0041CF50 (thiscall-style: ecx = receiver, one stack argument, callee cleans).
-extern "C" uint32_t ext_0041CF50(void* self, void* arg); // assignFromOther_0041CF50
 
 // [0x0066BC40]
 // @name ExprParser::VPtrProxyType::vfunc_39
@@ -15,7 +15,7 @@ uint32_t fn_0066BC40(void* self, void* arg) {
     // ecx = [self + 0x00] (held pointer becomes the receiver)
     void* held = lift_field<void*>(self, lifted_layout::ExprParser_VPtrProxyType_Fields::kOffset_function);
     // push arg; call ext_0041CF50 (callee pops its own argument); ret 8
-    return ext_0041CF50(held, arg);
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0041CF50(held, arg)));
 }
 
 // [0x0066BCE0] ExprParser::VPtrProxyType::vfunc_47 (23 bytes)
@@ -42,14 +42,12 @@ uint32_t fn_0066BCE0(void* self) {
 
 // [0x0066BB90] ExprParser::VPtrProxyType::vfunc_37 (12 bytes)
 namespace lift_0066BB90 {
-extern void ext_00671FE0(void* self); // ExprParser::VPtrProxyType::call_initStaticObjectTable
 
 // @name ExprParser::VPtrProxyType::vfunc_37
 // @class ExprParser::VPtrProxyType
 // @summary Auto-lifted identical-shape clone of 0x005B1160 (Geometry::CuboidType::vfunc_1).
 // @field ExprParser::VPtrProxyType +0x0 void* vtable (no direct field access in this function)
 // Known callee 0x00647C30: sub_00647C30 (Auto-lifted identical-shape clone of 0x00647BF0 (Unknown::ForwardFloat68ToSubobjectA4).)
-extern void ext_00671FE0(void* self); // ExprParser::VPtrProxyType::call_initStaticObjectTable
 
 // @field Geometry::CuboidType +0x00 void* vtable (no direct field access in this function)
 void fn_0066BB90(void* self) {

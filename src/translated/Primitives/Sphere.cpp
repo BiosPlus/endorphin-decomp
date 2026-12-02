@@ -1,21 +1,17 @@
 // Translated C++20 unit: src/translated/Primitives/Sphere.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
-extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 // sub_005B11D0 (thiscall, one stack arg, callee-cleaned): returns a pointer to a float.
-extern "C" float* ext_005B11D0(void* self, uint32_t arg); // getElementPtr
 // Known callee 0x0063E036: thunk_GLU32_gluSphere (IAT jump thunk forwarding to GLU32!gluSphere.)
 // Signature: void gluSphere(GLUquadric* qobj, GLdouble radius, GLint slices, GLint stacks)
-extern "C" void ext_0063E036(void* qobj, double radius, int32_t slices, int32_t stacks); // thunk_GLU32_gluSphere
 
 // sub_005B11D0 (thiscall, one stack arg, callee-cleaned): returns a pointer to a float.
-extern "C" float* ext_005B11D0(void* self, uint32_t arg); // getElementPtr
 // Known callee 0x0063E036: thunk_GLU32_gluSphere (IAT jump thunk forwarding to GLU32!gluSphere.)
 // Signature: void gluSphere(GLUquadric* qobj, GLdouble radius, GLint slices, GLint stacks)
-extern "C" void ext_0063E036(void* qobj, double radius, int32_t slices, int32_t stacks); // thunk_GLU32_gluSphere
 // @field Primitives::Sphere +0x40 uint32_t field_0x40
 // Note: arg2 is dereferenced at +0x80/+0x84; its type is not recovered here.
 // Note: original is thiscall with 3 stack args and `ret 0xc` (callee-cleaned); the portable form uses a plain signature.
@@ -45,7 +41,7 @@ void fn_0053B760(void* self) {
 
     uint32_t sub_obj = 0;
     std::memcpy(&sub_obj, base + 0x20, sizeof sub_obj);
-    float* radius_ptr = ext_005B11D0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_obj)), 0);
+    float* radius_ptr = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_obj)))), 0));
 
     float radius_f = 0.0f;
     std::memcpy(&radius_f, radius_ptr, sizeof radius_f);

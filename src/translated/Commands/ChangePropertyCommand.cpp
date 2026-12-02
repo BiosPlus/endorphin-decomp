@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/ChangePropertyCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <sstream>
 #include <string>
 
@@ -42,8 +43,6 @@ void __thiscall fn_006A04E0(void* self) {
 
 // [0x006A0560] Commands::ChangePropertyCommand::vfunc_3 (267 bytes)
 namespace lift_006A0560 {
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
-extern int ext_00435D00(int value); // ostreamInsertCString
 
 extern int mem_00924E4C;
 extern int mem_00924E94;
@@ -74,8 +73,8 @@ void* fn_006A0560(void* self, void* out) {
     ext_0041CEB0(base + 0x18, arg2);
 
     std::ostringstream ss;
-    int s1 = ext_00435D00(0x0098FCC8);
-    int s2 = ext_00435D00(0x009441A4);
+    int s1 = static_cast<int>(reinterpret_cast<uintptr_t>(ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(0x0098FCC8)), static_cast<const char*>(nullptr))));
+    int s2 = static_cast<int>(reinterpret_cast<uintptr_t>(ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(0x009441A4)), static_cast<const char*>(nullptr))));
     ss << s1 << temp2 << s2 << temp1;
 
     auto* dst = static_cast<std::string*>(out);

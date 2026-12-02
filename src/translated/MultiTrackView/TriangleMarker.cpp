@@ -1,23 +1,16 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TriangleMarker.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004413E0] MultiTrackView::TriangleMarker::vfunc_1 (586 bytes)
 namespace lift_004413E0 {
 // Known callee 0x0066A310: identityVec4Init (writes (0,0,0,1) into the vector at self).
-extern void ext_0066A310(void* self); // identityVec4Init
 // Known callee 0x00669E40: setFloat4FromStack (writes four floats into the vector at self).
-extern void ext_00669E40(void* self, float a0, float a1, float a2, float a3); // setFloat4FromStack
 // sub_0066A180: thiscall, takes the vector as this, returns int32 in eax.
-extern int32_t ext_0066A180(void* self); // floatRgbToColorRef
 // sub_0041A790 / sub_0041A830: thiscall, two stack args (dc, value), return int32 in eax.
-extern int32_t __thiscall ext_0041A790(void* self, void* dc, int32_t value); // getOrInsertValue_0041A790
-extern int32_t __thiscall ext_0041A830(void* self, void* dc, int32_t value); // getOrInsertEntry_0041A830
 // Known callee 0x006A61A8: thunk_MFC80_ord_5640 (thiscall on the DC, one stack arg).
-extern void __thiscall ext_006A61A8(void* dc, int32_t value); // thunk_MFC80_ord_5640
 // Known callee 0x006A610C: thunk_MFC80_ord_5641 (thiscall on the DC, one stack arg).
-extern void __thiscall ext_006A610C(void* dc, int32_t value); // thunk_MFC80_ord_5641
 // AddCharacterDialog::vfunc_3 (1-byte no-op, used as the destructor of the local vectors).
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 // Rodata float constants.
 extern const float mem_009324A4;  // 0.5f
@@ -79,10 +72,10 @@ int32_t* fn_004413E0(void* self, int32_t* out, void* dc, const int32_t* src) {
     }
 
     void* sub = static_cast<uint8_t*>(view) + 0x1b4;
-    const int32_t r1 = ext_0066A180(A);
-    const int32_t t1 = ext_0041A790(sub, dc, r1);
-    const int32_t r2 = ext_0066A180(B);
-    const int32_t t2 = ext_0041A830(sub, dc, r2);
+    const int32_t r1 = static_cast<int32_t>(ext_0066A180(A));
+    const int32_t t1 = (ext_0041A790(sub, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dc)), static_cast<uint32_t>(r1), static_cast<uint32_t>(0), static_cast<uint32_t>(0)), static_cast<int32_t>(0));
+    const int32_t r2 = static_cast<int32_t>(ext_0066A180(B));
+    const int32_t t2 = (ext_0041A830(sub, dc, static_cast<uint32_t>(r2)), static_cast<int32_t>(0));
 
     // dc->m_hDC lives at +4 of the CDC object.
     void* hdc = lift_field<void*>(dc, 4);
@@ -93,8 +86,8 @@ int32_t* fn_004413E0(void* self, int32_t* out, void* dc, const int32_t* src) {
     };
     mem_009240D8(hdc, pts, 3);
 
-    ext_006A61A8(dc, t2);
-    ext_006A610C(dc, t1);
+    ext_006A61A8(dc, reinterpret_cast<void*>(static_cast<uintptr_t>(t2)));
+    ext_006A610C(dc, reinterpret_cast<void*>(static_cast<uintptr_t>(t1)));
 
     out[0] = left;
     out[1] = y0;

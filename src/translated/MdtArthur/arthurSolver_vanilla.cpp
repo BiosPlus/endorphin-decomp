@@ -1,8 +1,7 @@
 // Translated C++20 unit: src/translated/MdtArthur/arthurSolver_vanilla.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __cdecl ext_007F3440(int32_t* out_block_idx, int32_t* out_elem_idx, float* w_data, uint32_t w_f4, uint32_t w_f8, float* x_data, uint32_t x_f4, uint32_t x_f8, float* lo_data, uint32_t lo_f4, uint32_t lo_f8, float* hi_data, uint32_t hi_f4, uint32_t hi_f8, float eps); // ComponentSelect_007F3440
-extern "C" void __cdecl ext_007F2F80(float* w_data, uint32_t w_f4, uint32_t w_f8, const uint32_t* matrix_31dwords, uint32_t aux0, uint32_t aux1, uint32_t aux2, uint32_t aux3, float delta, int32_t idx); // accumulate_bone_matrices_007F2F80
 
 // [0x007F3740]
 // @name MdtArthur::arthurSolver_vanilla::vfunc_1
@@ -12,7 +11,6 @@ extern "C" void __cdecl ext_007F2F80(float* w_data, uint32_t w_f4, uint32_t w_f8
 // @field MdtArthur::arthurSolver_vanilla +0x2c int field_0x2c
 
 // Callee: sub_007F36C0 (cdecl, 4 args: out, obj, table/offset, flag)
-void ext_007F36C0(float* out, void* obj, const void* aux, int flag);
 
 namespace {
 
@@ -55,10 +53,10 @@ void vfunc_1(float* out,
         }
 
         if (ra != -1) {
-            ext_007F36C0(cursor, &e, idxA + ia * 3, 0);
+            ext_007F36C0(cursor, reinterpret_cast<const unsigned char*>(&e), reinterpret_cast<const float*>(idxA + ia * 3), 0);
         }
         if (rb != -1) {
-            ext_007F36C0(cursor, &e, idxB + ib * 3, 1);
+            ext_007F36C0(cursor, reinterpret_cast<const unsigned char*>(&e), reinterpret_cast<const float*>(idxB + ib * 3), 1);
         }
 
         for (int j = 0; j < 4; ++j) {
@@ -144,12 +142,7 @@ void __stdcall fn_007F3870(
 
     int32_t block_idx = 0;
     int32_t elem_idx = 0;
-    ext_007F3440(&block_idx, &elem_idx,
-                 w_data, w_f4, w_f8,
-                 x_data, x_f4, x_f8,
-                 lo.data, lo.field_0x04, lo.field_0x08,
-                 hi.data, hi.field_0x04, hi.field_0x08,
-                 eps);
+    ext_007F3440(reinterpret_cast<int*>(&block_idx), reinterpret_cast<int*>(&elem_idx), w_data, static_cast<int>(w_f4), static_cast<int>(w_f8), x_data, static_cast<int>(x_f4), static_cast<int>(x_f8), lo.data, static_cast<int>(lo.field_0x04), static_cast<int>(lo.field_0x08), hi.data, static_cast<int>(hi.field_0x04), static_cast<int>(hi.field_0x08), eps);
 
     int32_t iter = 0;
     out_x->status = 0;
@@ -184,19 +177,11 @@ void __stdcall fn_007F3870(
         }
 
         x_data[idx] += delta;
-        ext_007F2F80(w_data, w_f4, w_f8,
-                     matrix.words,
-                     aux.words[0], aux.words[1], aux.words[2], aux.words[3],
-                     delta, idx);
+        ext_007F2F80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(w_data)), w_f4, w_f8, matrix.words, aux.words[0], aux.words[1], aux.words[2], aux.words[3], delta, idx);
 
         w_data[idx] += (diag_c.data[idx] * c1 + c2) * delta;
 
-        ext_007F3440(&block_idx, &elem_idx,
-                     w_data, w_f4, w_f8,
-                     x_data, x_f4, x_f8,
-                     lo.data, lo.field_0x04, lo.field_0x08,
-                     hi.data, hi.field_0x04, hi.field_0x08,
-                     eps);
+        ext_007F3440(reinterpret_cast<int*>(&block_idx), reinterpret_cast<int*>(&elem_idx), w_data, static_cast<int>(w_f4), static_cast<int>(w_f8), x_data, static_cast<int>(x_f4), static_cast<int>(x_f8), lo.data, static_cast<int>(lo.field_0x04), static_cast<int>(lo.field_0x08), hi.data, static_cast<int>(hi.field_0x04), static_cast<int>(hi.field_0x08), eps);
         ++iter;
     }
 

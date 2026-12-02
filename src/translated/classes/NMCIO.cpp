@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMCIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <string>
 
@@ -11,12 +12,10 @@ static inline void* vtbl_slot(void* obj, size_t index) {
     void** vtbl = *reinterpret_cast<void***>(obj);
     return vtbl[index];
 }
-extern "C" void ext_006619D0(void* self, void* arg); // copyFieldsFrom
 
 // [0x0056D920] NMCIO::vfunc_13 (61 bytes)
 namespace lift_0056D920 {
 // Known callee 0x006619D0: Unknown::copyFieldsFrom (copy-assigns the three DWORD fields from src into self, skipping self-assignment; sets the flag byte at +0x00 to 1; returns self).
-extern void* __thiscall ext_006619D0(void* self, const void* src); // copyFieldsFrom
 // MSVCP80 import slot for std::basic_string<char>::c_str (IAT entry at 0x924FF0).
 extern int mem_00924FF0;
 

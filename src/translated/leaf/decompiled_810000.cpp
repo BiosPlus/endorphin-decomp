@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_810000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -237,17 +238,15 @@ namespace lift_00811190 {
 // @summary Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).
 
 
-extern uint32_t __cdecl ext_0080FF10(uint32_t handle, uint32_t size); // stringsCaseInsensitiveEqualNonNull_0080FF10
 
 uint32_t __cdecl fn_00811190(uint32_t handle, uint32_t size) {
-    return ext_0080FF10(handle, size);
+    return static_cast<uint32_t>(ext_0080FF10(reinterpret_cast<const void*>(static_cast<uintptr_t>(handle)), reinterpret_cast<const void*>(static_cast<uintptr_t>(size))));
 }
 } // namespace lift_00811190
 
 // [0x008106D0] sub_008106D0 (21 bytes)
 namespace lift_008106D0 {
 // Known callee 0x0080EB80: CopyStringToFixedBuffer (Copies src into dst via strncpyZeroPad using (size - 1) bytes, forces a NUL terminator at dst[size - 1], and returns 1.)
-extern void ext_0080EB80(uint8_t* dst, size_t size, const uint8_t* src); // CopyStringToFixedBuffer
 extern int mem_00AB6AC4;
 
 // @name CopyStringToStaticBuffer
@@ -264,9 +263,7 @@ namespace lift_008106A0 {
 // @summary Copies the source string into a 3-byte static buffer (truncated, NUL-terminated), stores strlen of that buffer into mem_00AB6AB4, and returns it.
 
 // CopyStringToFixedBuffer clone: copies src into dst (size bytes), forcing a NUL terminator.
-extern void ext_0080EB80(uint8_t* dst, size_t size, const uint8_t* src); // CopyStringToFixedBuffer
 // strlen clone: returns the length of a NUL-terminated string.
-extern uint32_t ext_0080F700(const char* str); // strlen
 
 extern uint32_t mem_00AB6AB4; // result slot (.data, initial 0x00000001)
 extern uint32_t mem_00AB6AC0; // 4-byte string buffer (.data, initial 0x0000002C)
@@ -281,8 +278,6 @@ uint32_t fn_008106A0(const uint8_t* src) {
 
 // [0x00810660] sub_00810660 (58 bytes)
 namespace lift_00810660 {
-extern uint32_t __cdecl ext_0080F700(const char* str); // strlen
-extern void __cdecl ext_0080EB80(uint8_t* dst, size_t size, const uint8_t* src); // CopyStringToFixedBuffer
 
 extern uint32_t mem_00AB6AB0;
 extern uint8_t mem_00AB6AB8;
@@ -311,7 +306,6 @@ namespace lift_00811080 {
 // @summary Case-insensitive ASCII string equality check up to max_len characters
 
 
-extern int ext_008110F0(int c); // ToUpperAsciiLowercaseOnly
 
 int __cdecl fn_00811080(const char* s1, uint32_t max_len, const char* s2) {
     if (!s1 || !s2) {
@@ -402,7 +396,6 @@ int fn_008115A0(void* self, uint8_t* out, const uint32_t* table, uint32_t flags,
 namespace lift_00811110 {
 // Known callee 0x00811190: sub_00811190 (Auto-lifted identical-shape clone of 0x0080B540 (LocalBlockResizeThunk).)
 // Called with pointers to two stack bytes/dwords (see body).
-extern uint32_t ext_00811190(void* p0, void* p1); // LocalBlockResizeThunk
 // Byte table written in 256-entry rows (row base = 0x000, 0x100, ... 0xFF00).
 extern uint8_t mem_00B73EA0[];
 
@@ -421,7 +414,7 @@ void fn_00811110() {
         frame[0xe] = static_cast<uint8_t>(row_counter);
         for (uint32_t value = 0; value < 0x100; ++value) {   // ebx
             frame[0xc] = static_cast<uint8_t>(value);
-            if (ext_00811190(&frame[0xe], &frame[0xc]) != 0) {
+            if (ext_00811190(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame[0xe])), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame[0xc]))) != 0) {
                 mem_00B73EA0[row_base + out_index] = static_cast<uint8_t>(value);
                 ++out_index;
             }
@@ -437,7 +430,6 @@ void fn_00811110() {
 namespace lift_008106F0 {
 // @name callWithPackedFrame
 // @summary Auto-lifted identical-shape clone of 0x0080DC20 (callWithPackedFrame_0080DC20).
-extern uint32_t ext_00810730(void* args, void* unused0, void* constAddr, uint32_t a3, void* frame, void* unused1); // ScanfWithScratchBuffer
 
 uint32_t fn_008106F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     struct Frame {
@@ -450,12 +442,7 @@ uint32_t fn_008106F0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     frame.a1 = a1;
     frame.a2 = a2;
 
-    return ext_00810730(&frame.a1,
-                        nullptr,
-                        reinterpret_cast<void*>(static_cast<uintptr_t>(0x8116B0u)),
-                        a3,
-                        &frame,
-                        nullptr);
+    return ext_00810730(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame.a1)), 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(0x8116B0u)))), a3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&frame)), 0);
 }
 } // namespace lift_008106F0
 
@@ -487,10 +474,6 @@ namespace lift_008111B0 {
 // @field Scanner +0x10 int32_t position
 
 
-void* ext_00859740(void* dst, uint8_t value, uint32_t count);
-void ext_00810C30(void* self);
-int ext_008110F0(int c);
-uint64_t ext_00859360(uint64_t a, uint64_t b);
 
 extern uint32_t mem_00AB6B04;
 extern int32_t mem_00B73CA0[];
@@ -603,8 +586,6 @@ int32_t fn_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_c
 
 // [0x008113E0]
 namespace lift_008113E0 {
-int32_t ext_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_chars, int32_t base);
-int ext_008110F0(int c);
 extern uint8_t mem_00AB8E00[];
 
 // @name ScanEscapedString
@@ -678,8 +659,6 @@ namespace lift_00811530 {
 // @field Scanner +0x0c int32_t current_char
 
 
-extern void ext_00810C30(void* self); // ChainWalkWhileFlagged
-extern int32_t ext_008113E0(void* self, char* buf, uint32_t flags, int32_t max_len); // ScanEscapedString
 extern const uint16_t mem_00AB8E00[];
 
 int32_t fn_00811530(void* self, char* buf, uint32_t flags, int32_t max_len) {
@@ -711,7 +690,6 @@ int32_t fn_00811530(void* self, char* buf, uint32_t flags, int32_t max_len) {
 // [0x00810490] sub_00810490 (42 bytes)
 namespace lift_00810490 {
 // Known callee 0x0080F070: FormatInteger64 (Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.)
-extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base); // FormatInteger64
 
 // @name FormatInteger64_Wrapper_00810490
 // @summary Unpacks a format request and forwards its output sink, sign-extended 64-bit value, and format options to FormatInteger64.
@@ -747,8 +725,6 @@ namespace lift_008104C0 {
 // @field FormatSpec +0x0c int32_t precision
 // @field FormatSpec +0x10 int32_t base
 
-extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags,
-                         int32_t width, int32_t precision, int32_t base);
 
 extern void fn_008104C0(void* p, uint32_t valLo) {
     // Addresses are 32-bit values stored inside the structs; rebuild host pointers from them.
@@ -770,7 +746,6 @@ extern void fn_008104C0(void* p, uint32_t valLo) {
 // [0x00810600] sub_00810600 (89 bytes)
 namespace lift_00810600 {
 // Known callee 0x0080F070: FormatInteger64 (Formats a 64-bit (or 32-bit) integer in a given base with width, precision, sign, prefix, and grouping flags to a character-output callback.)
-extern void ext_0080F070(void* out, uint32_t valLo, uint32_t valHi, uint32_t flags, int32_t width, int32_t precision, int32_t base); // FormatInteger64
 extern const char mem_0099F050[]; // "(nil)"
 
 // @name FormatIntegerOrNil
@@ -801,10 +776,8 @@ void fn_00810600(void* ctx, uint32_t value) {
 // [0x00810C70] sub_00810C70 (1040 bytes)
 namespace lift_00810C70 {
 // Known callee 0x00811110: sub_00811110 (Fill64KFlagTable) (For each of 256 rows, calls ext_00811190 for every byte value 0..255 and records the values that return nonzero into mem_00B73EA0 (compacted per row, terminated by a 0 byte).)
-extern void ext_00811110(); // call_LocalBlockResizeThunk
 // Known callee 0x00811080: StringEqualsIgnoreCaseN (Case-insensitive ASCII string equality check up to max_len characters)
 // Returns nonzero when the strings match.
-extern int ext_00811080(const char* s1, uint32_t max_len, const char* s2); // StringEqualsIgnoreCaseN
 
 extern int mem_00AB6B08;
 extern uint16_t mem_00AB8E00[];   // 256 x u16 character-class attribute bits
@@ -987,14 +960,6 @@ namespace lift_008107D0 {
 // @field FormatSpec +0x20 void* dest_ptr
 
 
-    int32_t ext_008111B0(void* self, uint64_t* out_val, uint32_t flags, int32_t max_chars, int32_t base);
-    int32_t ext_00811530(void* self, char* buf, uint32_t flags, int32_t max_len);
-    void* ext_00859740(void* dst, uint8_t value, uint32_t count);
-    int32_t ext_00810C70(const char* base, const int32_t* offset, uint32_t* flags, void* self);
-    int32_t ext_008115A0(void* self, uint8_t* out, const uint32_t* table, uint32_t flags, int32_t maxCount);
-    int32_t ext_008113E0(void* self, char* buf, uint32_t flags, int32_t max_len);
-    int32_t ext_00811610(void* self, void* dest, uint32_t flags);
-    int32_t ext_00810C30(void* self);
 
     extern uint16_t mem_00AB8E00[];
 
@@ -1098,12 +1063,12 @@ int32_t fn_008107D0(void* scanner, const char* fmt, uint8_t* specs) {
                         fmt_idx++;
                         uint32_t counts[257];
                         ext_00859740(counts, 0, 0x404);
-                        int32_t res = ext_00810C70(fmt, &fmt_idx, &flags, counts);
+                        int32_t res = static_cast<int32_t>(ext_00810C70(fmt, &fmt_idx, &flags, counts));
                         if (res < 0) {
                             return res;
                         }
                         uint8_t* out = (flags & 0x8000000) ? nullptr : *reinterpret_cast<uint8_t**>(cur_spec + 0x20);
-                        if (ext_008115A0(scanner, out, counts, flags, *reinterpret_cast<int32_t*>(cur_spec + 0x08)) == 0) {
+                        if (static_cast<int32_t>(ext_008115A0(scanner, out, counts, flags, *reinterpret_cast<int32_t*>(cur_spec + 0x08))) == 0) {
                             return assigned_count;
                         }
                         if (!(flags & 0x8000000)) {
@@ -1170,7 +1135,7 @@ int32_t fn_008107D0(void* scanner, const char* fmt, uint8_t* specs) {
         } else {
             int8_t s_cl = static_cast<int8_t>(cl);
             if (mem_00AB8E00[s_cl] & 0x8) {
-                ch = ext_00810C30(scanner);
+                ch = (ext_00810C30(scanner), static_cast<int32_t>(0));
             } else {
                 if (ch != static_cast<int32_t>(s_cl)) {
                     return assigned_count;
@@ -1189,10 +1154,6 @@ int32_t fn_008107D0(void* scanner, const char* fmt, uint8_t* specs) {
 
 // [0x00810550]
 namespace lift_00810550 {
-extern uint32_t ext_008596E0(uint32_t size); // AllocGlobalMemory
-extern int32_t ext_0080DD00(int32_t mode, uint32_t fmt_arg, uint32_t params_arg, uint32_t va_arg_ptr, uint32_t args_ptr); // TrioParseFormat
-extern int32_t ext_0080ECA0(uint32_t a, uint32_t b, uint32_t c); // FormatWithArgTable
-extern uint32_t ext_00859730(void* hMem); // LocalFreeWrapper
 
 // @name ParseFormatAndDispatch
 // @summary Allocates a 0x5A00 buffer, parses the format via TrioParseFormat, dispatches through ext_0080ECA0 (a non-zero override at +0x1c of *a1 replaces the result), frees the buffer and returns the status.
@@ -1203,10 +1164,10 @@ uint32_t fn_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
         return (uint32_t)-1;
     }
 
-    int32_t r = ext_0080DD00(1, a2, mem, a3, a4);
+    int32_t r = ext_0080DD00(1, static_cast<uintptr_t>(a2), static_cast<uintptr_t>(mem), static_cast<uintptr_t>(a3), static_cast<uintptr_t>(a4));
     if (r >= 0) {
         uint32_t p = *(uint32_t*)(uintptr_t)a1;
-        r = ext_0080ECA0(p, a2, mem);
+        r = ext_0080ECA0(reinterpret_cast<void*>(static_cast<uintptr_t>(p)), reinterpret_cast<const char*>(static_cast<uintptr_t>(a2)), reinterpret_cast<void*>(static_cast<uintptr_t>(mem)));
         uint32_t override_val = *(uint32_t*)(uintptr_t)(p + 0x1c);
         if (override_val != 0) {
             r = (int32_t)override_val;
@@ -1221,7 +1182,6 @@ uint32_t fn_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
 // [0x008105C0] sub_008105C0 (26 bytes)
 namespace lift_008105C0 {
 // Known callee 0x00810550: ParseFormatAndDispatch (Allocates a 0x5A00 buffer, parses the format via TrioParseFormat, dispatches through ext_0080ECA0 (a non-zero override at +0x1c of *a1 replaces the result), frees the buffer and returns the status.)
-extern uint32_t ext_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // ParseFormatAndDispatch
 
 // @name ParseFormatAndDispatchWrapper
 // @summary Forwards its first two arguments and a pointer to the variadic tail (third argument slot) to ParseFormatAndDispatch with a zero fourth argument, returning its status.
@@ -1232,7 +1192,6 @@ uint32_t fn_008105C0(uint32_t a1, uint32_t a2, uint32_t a3) {
 
 // [0x008105E0]
 namespace lift_008105E0 {
-extern uint32_t ext_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // ParseFormatAndDispatch
 
 // @name ParseFormatAndDispatchDefault
 // @summary Wrapper that forwards (a1, a2, 0, a3) to ParseFormatAndDispatch (ext_00810550).
@@ -1243,11 +1202,6 @@ uint32_t fn_008105E0(uint32_t a1, uint32_t a2, uint32_t a3) {
 
 // [0x00810730] sub_00810730 (160 bytes)
 namespace lift_00810730 {
-extern uint32_t ext_008596E0(uint32_t size); // AllocGlobalMemory
-extern void* ext_00859740(void* dst, uint8_t value, uint32_t count); // MemsetReturnDst
-extern int32_t ext_0080DD00(int32_t mode, uint32_t fmt_arg, uint32_t params_arg, uint32_t va_arg_ptr, uint32_t args_ptr); // TrioParseFormat
-extern int32_t ext_008107D0(void* scanner, uint32_t fmt, uint32_t specs); // ScanfCore
-extern uint32_t ext_00859730(void* hMem); // LocalFreeWrapper
 
 // @name ScanfWithScratchBuffer
 // @summary Allocates a 0x5A00 scratch buffer, builds a 0x20-byte scanner block, parses format and runs ScanfCore, frees the buffer and returns status.
@@ -1264,9 +1218,9 @@ uint32_t fn_00810730(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
     blk[6] = a2;
     blk[7] = 0;
 
-    int32_t r = ext_0080DD00(2, a4, mem, a5, a6);
+    int32_t r = ext_0080DD00(2, static_cast<uintptr_t>(a4), static_cast<uintptr_t>(mem), static_cast<uintptr_t>(a5), static_cast<uintptr_t>(a6));
     if (r >= 0) {
-        r = ext_008107D0(blk, a4, mem);
+        r = ext_008107D0(blk, reinterpret_cast<const char*>(static_cast<uintptr_t>(a4)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(mem)));
         if (blk[7] != 0) {
             r = (int32_t)blk[7];
         }
@@ -1279,7 +1233,6 @@ uint32_t fn_00810730(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
 
 // [0x00810520]
 namespace lift_00810520 {
-extern uint32_t ext_00810550(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // ParseFormatAndDispatch
 
 // @name FormatAndDispatchV
 // @summary Variadic wrapper that packs trailing arguments into a va_list and forwards to ParseFormatAndDispatch (0x00810550) with a null fourth argument.

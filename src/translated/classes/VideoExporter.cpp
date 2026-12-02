@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/VideoExporter.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -13,8 +14,6 @@ namespace lift_00404150 {
 // @field FloatVector +0x04 float* field_0x04
 // @field FloatVector +0x08 float* field_0x08
 
-extern int __thiscall ext_00558080(void* self, int32_t count, void* out_vector); // AVIIO::vfunc_33
-extern int __thiscall ext_0041CD60(void* self); // vfunc_9
 extern void (*mem_00925134)(void); // "P{b"
 extern uint32_t mem_00993838;
 

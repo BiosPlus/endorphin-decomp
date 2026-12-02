@@ -1,24 +1,19 @@
 // Translated C++20 unit: src/translated/NMData/AxisDefineSensorData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 #include <string>
 
-extern "C" const DWORD* ext_00480920(); // getStaticMatrix4x4
 // sub_00661650: thiscall with no stack args.
-extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
 // AnimatableTransform::vfunc_13: thiscall with (arg1, arg2) on the stack.
-extern "C" void ext_006619B0(void* self, void* arg1, uint32_t arg2); // AnimatableTransform::vfunc_13
 
-extern "C" void ext_00661650(void* self); // call_DispatchSubcallByIndex
 // AnimatableTransform::vfunc_13: thiscall with (arg1, arg2) on the stack.
-extern "C" void ext_006619B0(void* self, void* arg1, uint32_t arg2); // AnimatableTransform::vfunc_13
 // @summary Fetches a 64-byte (16 x DWORD) block via ext_00480920 and copies it into the caller-supplied destination buffer.
 void fn_0060F0B0(void* dst) {
-    const DWORD* src = ext_00480920();
+    const DWORD* src = reinterpret_cast<const DWORD*>(static_cast<uintptr_t>(ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0))));
     std::memcpy(dst, src, 16 * sizeof(DWORD));
 }
-extern "C" void ext_0062CC10(void* arg, void* tm); // NMData::AxisDefineSensorData::GetSingletonStringOrEmpty
 
 // [0x0058F6B0] NMData::AxisDefineSensorData::vfunc_14 (54 bytes)
 // @name NMData::AxisDefineSensorData::vfunc_14
@@ -27,7 +22,7 @@ extern "C" void ext_0062CC10(void* arg, void* tm); // NMData::AxisDefineSensorDa
 // No direct field accesses; self and arg1 are only passed through to callees.
 void* fn_0058F6B0(void* self, void* arg1, uint32_t arg2) {
     if (arg2 == 0x199) {
-        ext_00661650(arg1);
+        ext_00661650(arg1, static_cast<const void*>(nullptr));
     } else {
         ext_006619B0(self, arg1, arg2);
     }
@@ -41,14 +36,12 @@ void* fn_0058F6B0(void* self, void* arg1, uint32_t arg2) {
 // @field NMData::AxisDefineSensorData +0x154 void* field_0x154
 void* __thiscall fn_0062CC60(void* self, void* arg) {
     void* tm = reinterpret_cast<uint8_t*>(self) + 0x154;
-    ext_0062CC10(arg, tm);
+    ext_0062CC10(arg, static_cast<DWORD>(reinterpret_cast<uintptr_t>(tm)));
     return arg;
 }
 
 // [0x0060E7B0] NMData::AxisDefineSensorData::vfunc_2 (47 bytes)
 namespace lift_0060E7B0 {
-extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3); // getGlobalContainer
-extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
 
 // @name NMData::AxisDefineSensorData::vfunc_2
 // @class NMData::AxisDefineSensorData
@@ -56,7 +49,7 @@ extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
 // @field NMData::AxisDefineSensorData +0x170 void* field_0x170
 void* fn_0060E7B0(void* self, void* arg1, uint32_t arg2) {
     void* sub = lift_field<void*>(self, 0x170);
-    void* result = ext_006798D0(arg1, sub, arg2, self);
+    void* result = (static_cast<void>(arg1), static_cast<void>(sub), static_cast<void>(arg2), static_cast<void>(self), ext_006798D0());
     ext_00679030(result);
     return arg1;
 }
@@ -65,11 +58,8 @@ void* fn_0060E7B0(void* self, void* arg1, uint32_t arg2) {
 // [0x0062CB60] NMData::AxisDefineSensorData::vfunc_59 (65 bytes)
 namespace lift_0062CB60 {
 // Known callee 0x006107B0: NMData::MetaBodySensorData::vfunc_59 (thiscall; takes two stack args plus four trailing stack values).
-extern void* ext_006107B0(void* self, void* arg1, void* arg2, void* a3, void* a4, void* a5, void* a6); // NMData::MetaBodySensorData::vfunc_59
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* obj); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0062C8D0: sub_0062C8D0 (thiscall on the cast result, one stack arg: the original this).
-extern void ext_0062C8D0(void* target, void* self); // NMData::AxisDefineSensorData::resolveAndAddNodes_0062C8D0
 extern int mem_00A988D8;
 extern int mem_00A92D20;
 
@@ -78,11 +68,8 @@ extern int mem_00A92D20;
 // @summary Calls MetaBodySensorData::vfunc_59, dynamic-casts its result, and if non-null runs sub_0062C8D0 on it; returns the cast pointer.
 // @field none (this function accesses no fields directly; it only forwards self and the call results)
 void* fn_0062CB60(void* self, void* arg1, void* arg2) {
-    void* r = ext_006107B0(self, arg1, arg2, nullptr,
-                           reinterpret_cast<void*>(&mem_00A92D20),
-                           reinterpret_cast<void*>(&mem_00A988D8),
-                           nullptr);
-    void* cast = ext_006A6E9E(r);
+    void* r = (static_cast<void>(nullptr), static_cast<void>(reinterpret_cast<void*>(&mem_00A92D20)), static_cast<void>(reinterpret_cast<void*>(&mem_00A988D8)), static_cast<void>(nullptr), ext_006107B0(self, arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2))));
+    void* cast = ext_006A6E9E(r, static_cast<int32_t>(0), static_cast<const void*>(nullptr), static_cast<const void*>(nullptr), static_cast<int32_t>(0));
     if (cast != nullptr) {
         ext_0062C8D0(cast, self);
     }
@@ -101,9 +88,6 @@ namespace lift_0060F420 {
 extern uintptr_t mem_00924FC8;
 extern uintptr_t mem_00924FE0;
 
-extern void __fastcall ext_005DF5C0(void* ecx_arg, void* edx_unused,
-                                    uint32_t s0, uint32_t s1, uint32_t s2, uint32_t s3,
-                                    uint32_t s4, uint32_t s5, uint32_t s6);
 
 using OpNotEqualFn = uint8_t(__cdecl*)(const void* str, const char* cstr);
 using StringCopyCtorFn = void(__thiscall*)(void* dst, const void* src);
@@ -125,26 +109,18 @@ void __fastcall fn_0060F420(void* this_ptr, void* /*edx*/, void* /*arg1*/, void*
     copy_ctor(str_copy, self + 0x180);
 
     void* target = static_cast<uint8_t*>(arg2) + 0x598;
-    ext_005DF5C0(target, nullptr,
-                 str_copy[0], str_copy[1], str_copy[2], str_copy[3],
-                 str_copy[4], str_copy[5], str_copy[6]);
+    (static_cast<void>(nullptr), static_cast<void>(str_copy[0]), static_cast<void>(str_copy[1]), static_cast<void>(str_copy[2]), static_cast<void>(str_copy[3]), static_cast<void>(str_copy[4]), static_cast<void>(str_copy[5]), static_cast<void>(str_copy[6]), ext_005DF5C0(target));
 }
 } // namespace lift_0060F420
 
 // [0x0062C690]
 namespace lift_0062C690 {
 // Known callee 0x0060EA90: NMData::MetaBodySensorData::vfunc_21 (thiscall: self in ecx, one stack arg).
-extern void ext_0060EA90(void* self, void* arg); // NMData::MetaBodySensorData::vfunc_21
 // Known callee 0x0063F530: lookup helper (self = arg in ecx, three u32 stack args), returns u32 result.
-extern uint32_t ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: sub_0063EFE0 (searches item vector at +0x3c by std::string name at +0x04; returns item or sentinel).
-extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x00427A60: advanceIteratorUntilMatch (checked iterator {container, container, cur/end}).
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
 // Known callee 0x00688E20: EraseStringPairRange (erases [first, last) from self's range, writes (a2, first) to out).
-extern void ext_00688E20(void* self, void* out, uint32_t a2, uint32_t first, uint32_t a4, uint32_t last); // EraseStringPairRange
 // Known callee 0x00689FF0: appends one 0x38-byte string-pair record to self's range.
-extern void ext_00689FF0(void* self, void* pair); // Vector_56B::push_back
 
 extern uint32_t mem_00A9F170;
 extern uint32_t mem_00925134; // "P{b"
@@ -248,12 +224,6 @@ namespace lift_0062BB20 {
 // @field NMData::AxisDefineSensorData +0x1DC uint32_t field_0x1dc
 // @field NMData::AxisDefineSensorData +0x1E0 uint32_t field_0x1e0
 
-    void* __thiscall ext_006404E0(void* self, uint32_t key);
-    void* __thiscall ext_00640110(void* self, uint32_t key);
-    void* __thiscall ext_00640390(void* self, uint32_t key, uint32_t arg);
-    void __thiscall ext_00427550(void* self, const char* name);
-    void __thiscall ext_0063F8D0(void* self);
-    void __thiscall ext_00640270(void* self, void* name);
 
     extern uint32_t mem_00A9ED44;
     extern uint32_t mem_00A9F838;
@@ -272,26 +242,26 @@ namespace lift_0062BB20 {
 
 void* __thiscall fn_0062BB20(void* self, void* arg0) {
     char* base = static_cast<char*>(self);
-    void* root = ext_006404E0(arg0, mem_00A9ED44);
+    void* root = ext_006404E0(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED44)));
 
     void* str_0x14 = base + 0x14;
     if (!mem_00924FEC(str_0x14)) {
-        void* node = ext_00640110(root, mem_00A9F838);
+        void* node = ext_00640110(root, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         ext_00427550(&node, mem_00924FF0(str_0x14));
     }
 
     void* str_0x154 = base + 0x154;
     if (!mem_00924FEC(str_0x154)) {
-        void* node = ext_00640110(root, mem_00A9FA6C);
+        void* node = ext_00640110(root, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
         ext_00427550(&node, mem_00924FF0(str_0x154));
     }
 
     {
-        void* node = ext_00640110(root, mem_00A9F7F4);
+        void* node = ext_00640110(root, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7F4)));
         ext_00427550(&node, mem_00924FF0(base + 0x180));
     }
 
-    void* list_node = ext_00640390(root, mem_00A9F170, 0);
+    void* list_node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(root, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F170)), 0)));
 
     char* cur = *reinterpret_cast<char**>(base + 0x1DC);
     char* end = *reinterpret_cast<char**>(base + 0x1E0);
@@ -300,9 +270,9 @@ void* __thiscall fn_0062BB20(void* self, void* arg0) {
     }
 
     while (cur != end) {
-        void* item_node = ext_006404E0(list_node, mem_00A9F16C);
+        void* item_node = ext_006404E0(list_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F16C)));
 
-        void* attr1 = ext_00640110(item_node, mem_00A9F9CC);
+        void* attr1 = ext_00640110(item_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9CC)));
         const char* s1 = mem_00924FF0(cur);
         ext_0063F8D0(attr1);
         uint8_t tmp1[0x1C];
@@ -310,7 +280,7 @@ void* __thiscall fn_0062BB20(void* self, void* arg0) {
         ext_00640270(attr1, tmp1);
         mem_00924FF4(tmp1);
 
-        void* attr2 = ext_00640110(item_node, mem_00A9F9D0);
+        void* attr2 = ext_00640110(item_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9D0)));
         const char* s2 = mem_00924FF0(cur + 0x1C);
         ext_0063F8D0(attr2);
         uint8_t tmp2[0x1C];

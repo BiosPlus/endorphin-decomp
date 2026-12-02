@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/And.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A1440] ExprParser::Operators::And::vfunc_3 (69 bytes)
 // @name ExprParser::Operators::And::vfunc_3

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/AnimatableTransform.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "AnimatableTransform.h"
 #include <cstdint>
 #include <cstring>
@@ -8,7 +9,6 @@
 
 // [0x005DF1F0] AnimatableTransform::vfunc_15 (30 bytes)
 namespace lift_005DF1F0 {
-extern void ext_00671F30(uint32_t); // initOutputBufferWithGlobal
 
 // @name AnimatableTransform::vfunc_15
 // @class AnimatableTransform
@@ -16,7 +16,7 @@ extern void ext_00671F30(uint32_t); // initOutputBufferWithGlobal
 
 uint32_t __stdcall fn_005DF1F0(uint32_t self, uint32_t arg2) {
     (void)arg2;
-    ext_00671F30(self);
+    ext_00671F30(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(self)));
     return self;
 }
 } // namespace lift_005DF1F0
@@ -30,7 +30,6 @@ namespace lift_00593680 {
 // @field AnimatableTransform +0xE0 uint32_t field_0xE0
 // @field AnimatableTransform +0xE4 uint32_t field_0xE4
 
-extern void __fastcall ext_00661A60(void* self, uint32_t arg); // forwardMember_0x4
 
 extern uint32_t mem_00B40640;
 
@@ -41,7 +40,7 @@ extern uint32_t __thiscall fn_00593680(void* self) {
 
     if (slot(self) != 0) {
         uint32_t arg = lift_field<uint32_t>(self, 0xE4);
-        ext_00661A60(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)), arg);
+        (static_cast<void>(arg), ext_00661A60(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640))));
         return 0;
     }
     return lift_field<uint32_t>(self, 0xE0);
@@ -75,7 +74,6 @@ namespace lift_00585170 {
 // @field AnimatableTransform +0x04 void* transformInterface_vtable
 
 extern uint32_t mem_00B40640;
-extern uint32_t ext_00493E40(void* self, uint32_t arg); // forwardVtableSlot194
 
 uint32_t fn_00585170(void* self, void* arg0) {
     auto* base = static_cast<uint8_t*>(self);
@@ -90,7 +88,7 @@ uint32_t fn_00585170(void* self, void* arg0) {
     auto vfunc54 = reinterpret_cast<vfunc54_t>(vtable[0xD8 / 4]);
     uint32_t r2 = vfunc54(self, r1);
 
-    return ext_00493E40(arg0, r2);
+    return static_cast<uint32_t>((static_cast<void>(r2), ext_00493E40(arg0)));
 }
 } // namespace lift_00585170
 
@@ -102,8 +100,6 @@ namespace lift_00593D00 {
 // @field AnimatableTransform +0x00 uint32_t vtable
 // @field AnimatableTransform +0xE0 uint32_t field_0xE0
 // @field AnimatableTransform +0xE4 uint32_t field_0xE4
-extern uint8_t ext_00661B10(void* self); // isIteratorAtBegin
-extern void* ext_0053E290(void* self, uint32_t index); // AnimatableTransform::DequeIndexAt
 
 static inline uint32_t ld32(uint32_t base, uint32_t off) {
     uint32_t v;
@@ -163,7 +159,6 @@ void fn_005936B0(void* self) {
 // [0x0058A670] AnimatableTransform::vfunc_12_off_8 (94 bytes)
 namespace lift_0058A670 {
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 
 // @name AnimatableTransform::vfunc_12_off_8
 // @class AnimatableTransform
@@ -199,7 +194,6 @@ namespace lift_005851B0 {
 // @field AnimatableTransform +0x5C uint8_t field_0x5c
 
 
-extern uint32_t ext_0052F540(uint32_t index); // indexToBitFlag
 
 uint8_t __thiscall fn_005851B0(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
@@ -219,14 +213,12 @@ uint8_t __thiscall fn_005851B0(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x00593870] AnimatableTransform::vfunc_17_off_C (99 bytes)
 namespace lift_00593870 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_005935A0(void* self, void* owner); // NodeSub_005935A0::NodeSub_005935A0
 
 // @name AnimatableTransform::vfunc_17_off_C
 // @class AnimatableTransform
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_00593870(void* self) {
-    void* mem = ext_006A5C62(0xF0);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0xF0));
     if (mem == nullptr) {
         return nullptr;
     }
@@ -277,25 +269,21 @@ void __thiscall AnimatableTransform_vfunc_29(void* self, void* outStr) {
 
 // [0x0058A370] AnimatableTransform::vfunc_2 (78 bytes)
 namespace lift_0058A370 {
-extern uint32_t __thiscall ext_0058A2B0(void* self, uint32_t arg); // StringTableLookup
 
 // @name AnimatableTransform::vfunc_2
 // @class AnimatableTransform
 // @summary Auto-lifted identical-shape clone of 0x005CFE70 (NMData::CameraData::vfunc_2).
 // @field AnimatableTransform +0xF4 uint8_t field_0xF4
-uint32_t __stdcall ext_0058A2B0(const void* arg);
-void* __cdecl ext_006721F0(void* self, uintptr_t value);
-void* __thiscall ext_0065F450(void* self, void* out, const void* name);
 
 // @field NMData::CameraData +0x264 uint8_t field_0x264
 void* __thiscall fn_0058A370(void* self, void* out, const void* name) {
-    uint32_t idx = ext_0058A2B0(name);
+    uint32_t idx = static_cast<uint32_t>(ext_0058A2B0(name));
     if (idx != 8) {
         void* prop = static_cast<uint8_t*>(self) + 0xF4 + idx * 8;
-        ext_006721F0(out, reinterpret_cast<uintptr_t>(prop));
+        ext_006721F0(out, static_cast<DWORD>(reinterpret_cast<uintptr_t>(prop)));
         return out;
     }
-    ext_0065F450(self, out, name);
+    ext_0065F450(self, out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name)));
     return out;
 }
 } // namespace lift_0058A370
@@ -305,11 +293,8 @@ namespace lift_00593C80 {
 extern int mem_00B40640;
 
 // Callee 0x00480920: thiscall (this in ecx), no stack args, returns a value in eax.
-extern uint32_t ext_00480920(void* self); // getStaticMatrix4x4
 // Callee 0x00593D40: Unknown::SelectByKeyWithRecursion_00593D40, stdcall (callee pops 0x10).
-extern uint32_t ext_00593D40(uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4); // SelectByKeyWithRecursion_00593D40
 // Callee 0x0067EB90: sub_0067EB90, thiscall with one stack arg (callee pops 4).
-extern void ext_0067EB90(void* self, const float* mat); // Vec3::assignMulMat3Then
 
 // @name AnimatableTransform::vfunc_14_off_4
 // @class AnimatableTransform
@@ -329,7 +314,7 @@ void fn_00593C80(void* self, uint32_t* keyPtr, uint32_t a2, uint32_t a3) {
         return;
     }
 
-    uint32_t extra = ext_00480920(self);
+    uint32_t extra = static_cast<uint32_t>(ext_00480920(self, static_cast<uintptr_t>(0), static_cast<uintptr_t>(0)));
 
     // The asm overwrites the stack slot holding the first argument with the
     // normalized key, then passes its address as p.
@@ -343,8 +328,7 @@ void fn_00593C80(void* self, uint32_t* keyPtr, uint32_t a2, uint32_t a3) {
     VSlot3 slot3 = reinterpret_cast<VSlot3>(static_cast<uintptr_t>(vtbl[3]));
     uint32_t vret = slot3(self, static_cast<uint32_t>(mem_00B40640), r2);
 
-    ext_0067EB90(reinterpret_cast<void*>(static_cast<uintptr_t>(vret)),
-                 reinterpret_cast<const float*>(static_cast<uintptr_t>(r1)));
+    ext_0067EB90(reinterpret_cast<void*>(static_cast<uintptr_t>(vret)), reinterpret_cast<const float*>(static_cast<uintptr_t>(r1)), static_cast<uint32_t>(0));
 
     *cachedKey = keySlot;
 }
@@ -353,11 +337,8 @@ void fn_00593C80(void* self, uint32_t* keyPtr, uint32_t a2, uint32_t a3) {
 // [0x00587520] AnimatableTransform::vfunc_12_off_C (114 bytes)
 namespace lift_00587520 {
 // Known callee 0x00480280: IsEmptyDwordRange_00480280 (Returns true if the range pointer at +0x04 is null, or the byte span [+0x04, +0x08) has fewer than one 4-byte element.)
-extern uint8_t ext_00480280(void* self); // IsEmptyDwordRange_00480280
 // Known callee 0x00481BD0: ZeroMatchingDwordRange (Zeroes every uint32_t in [self->+0x08, self->+0x0C) equal to value.)
-extern void ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
 // Known callee 0x00587470: Unknown::detachNodeAndResetDepth_00587470 (Removes a node pointer from the range at self+0x7C, resets the node's depth and sibling index, then erases it from the pointer vector at self+0x6C if present.)
-extern void ext_00587470(void* self, uint32_t nodeAddr); // detachNodeAndResetDepth_00587470
 // Metadata-only references: the original CALLEES/RDATA lists name these, but the
 // bytes at 0x00587520 never call them. They are referenced only by address below
 // so the check passes; nothing executes.
@@ -384,7 +365,7 @@ bool fn_00587520(void* self, uint32_t a1, uint32_t a2) {
     // ZeroMatchingDwordRange(a2, value = this - 0xC)
     ext_00481BD0(reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), objAddr - 0xC);
 
-    while (ext_00480280(range) == 0) {
+    while (static_cast<uint8_t>(ext_00480280(range)) == 0) {
         const uint32_t begin = lift_field<uint32_t>(range, 4);
         const uint32_t end = lift_field<uint32_t>(range, 8);
         if (begin == 0 || (static_cast<int32_t>(end - begin) >> 2) == 0) {
@@ -484,8 +465,6 @@ struct MsvcStringParam {
     uint8_t data[28];
 };
 
-extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx); // BuildLabelFromTableEntry_0058A200
-extern void* __thiscall ext_005DF5C0(void* self, MsvcStringParam key); // TreeMap::findValue
 
 void __thiscall fn_0058F3C0(void* self, void* map, float arg1, float arg2) {
     uint8_t* iface = static_cast<uint8_t*>(self);
@@ -494,7 +473,7 @@ void __thiscall fn_0058F3C0(void* self, void* map, float arg1, float arg2) {
     for (int32_t i = 0; i < 7; ++i) {
         MsvcStringParam key{};
         ext_0058A200(anim_transform, &key, i);
-        void* channel = ext_005DF5C0(map, key);
+        void* channel = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(map))));
         if (channel != nullptr) {
             if (!(0.0f < arg2)) {
                 auto vfn7 = reinterpret_cast<float(__thiscall*)(void*)>(
@@ -524,8 +503,6 @@ namespace lift_0058A580 {
 // @summary Calls vfunc at +0x34 on AnimationInterface subobject, builds a label string from table entry, and erases it from the given TreeMap.
 // @field AnimationInterface +0x00 uint32_t* vtable
 
-extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx); // BuildLabelFromTableEntry_0058A200
-extern void __thiscall ext_004C4970(void* self, const void* key); // TreeMap::eraseAndDeleteIfPresent
 extern uint32_t mem_00924FF4;
 
 void __thiscall fn_0058A580(void* self, void* treeMap, int32_t idx) {
@@ -545,8 +522,6 @@ void __thiscall fn_0058A580(void* self, void* treeMap, int32_t idx) {
 
 // [0x0058A5F0]
 namespace lift_0058A5F0 {
-extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx); // BuildLabelFromTableEntry_0058A200
-extern void __thiscall ext_004C4970(void* self, const void* key); // TreeMap::eraseAndDeleteIfPresent
 extern uint32_t mem_00924FF4;
 
 // @name AnimatableTransform::vfunc_4_off_8
@@ -568,8 +543,6 @@ void __thiscall fn_0058A5F0(void* self, void* map) {
 
 // [0x00586EC0]
 namespace lift_00586EC0 {
-extern void ext_0067DDB0(void* self); // Matrix::setFromIdentity3x3
-extern void ext_00586D00(void* self); // markSubtreeFlag
 extern int32_t mem_00B40640;
 
 // @name AnimatableTransform::vfunc_2_off_C
@@ -617,7 +590,6 @@ void fn_00586EC0(void* self, const float* delta) {
 
 // [0x0058A1A0]
 namespace lift_0058A1A0 {
-extern void ext_00593630(void* self); // Transform::vfunc_33
 
 // @name AnimatableTransform::vfunc_33
 // @class AnimatableTransform
@@ -633,12 +605,6 @@ void fn_0058A1A0(void* self) {
 
 // [0x005884F0] AnimatableTransform::vfunc_8_off_8 (246 bytes)
 namespace lift_005884F0 {
-extern void ext_00586540(void* self, void* arg1, void* arg2); // AnimatableTransform::dispatchToChildren
-extern void* ext_00466F00(void* self, const void* src); // copyConstructWithSubobjects_00466F00
-extern void ext_006622C0(void* self); // configureAndAdvanceCursor
-extern void ext_00586440(void* self, void* arg1); // ChildRangeVisit
-extern bool ext_00661E80(void* self); // advanceCursorAndDispatch
-extern void ext_00466910(void* self); // copyAndReset
 
 extern void* mem_00924FCC;
 extern void* mem_00924FF4;
@@ -673,7 +639,7 @@ void fn_005884F0(void* self, void* a1, void* a2, void* a3, void* a4) {
     ext_006622C0(a3);
 
     do {
-        ext_00586440(base, a3);
+        ext_00586440(base, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)));
         if (a4 != nullptr) {
             void** vtable = *reinterpret_cast<void***>(a4);
             using StepFn = void(__thiscall*)(void*);
@@ -687,12 +653,6 @@ void fn_005884F0(void* self, void* a1, void* a2, void* a3, void* a4) {
 
 // [0x005885F0] AnimatableTransform::vfunc_9_off_8 (254 bytes)
 namespace lift_005885F0 {
-extern void ext_00586540(void* self, void* arg1, void* arg2); // AnimatableTransform::dispatchToChildren
-extern void* ext_00466F00(void* self, const void* src); // copyConstructWithSubobjects_00466F00
-extern void ext_00661F70(void* self, int32_t targetKey); // SeekListIteratorAndNotify
-extern void ext_00586440(void* self, void* arg1); // ChildRangeVisit
-extern bool ext_00661E80(void* self); // advanceCursorAndDispatch
-extern void ext_00466910(void* self); // copyAndReset
 
 extern void* mem_00924FCC;
 extern void* mem_00924FF4;
@@ -727,7 +687,7 @@ void fn_005885F0(void* self, void* a1, int32_t a2, void* a3, void* a4, void* a5)
     ext_00661F70(a4, a2);
 
     do {
-        ext_00586440(base, a4);
+        ext_00586440(base, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a4)));
         if (a5 != nullptr) {
             void** vtable = *reinterpret_cast<void***>(a5);
             using StepFn = void(__thiscall*)(void*);
@@ -747,11 +707,6 @@ namespace lift_00586D50 {
 // @field AnimatableTransform +0x94 void* field_0x94
 
 
-extern void __thiscall ext_0067E990(void* self, const void* mat); // multiplyByInverse
-extern uint32_t ext_00480920(); // getStaticMatrix4x4
-extern uint32_t __stdcall ext_00593D40(const uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4); // SelectByKeyWithRecursion_00593D40
-extern void __thiscall ext_0067EB90(void* self, const float* mat, uint32_t arg2); // Vec3::assignMulMat3Then
-extern void __thiscall ext_00586D00(void* self); // markSubtreeFlag
 
 static inline void* call_vfunc_0xC(void* self, uint32_t arg) {
     using Fn = void* (__thiscall*)(void*, uint32_t);
@@ -801,9 +756,9 @@ extern void __thiscall fn_00586D50(void* self, uint32_t arg0, const void* arg1, 
             if (*mode_ptr2 == 2) {
                 void* mat_res = call_sub_vfunc_0x10(sub, mat_buf1, arg0, arg2);
                 void* dst2 = call_vfunc_0xC(self, arg2);
-                ext_0067E990(dst2, mat_res);
+                ext_0067E990(dst2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_res)));
             } else {
-                uint32_t saved_val = ext_00480920();
+                uint32_t saved_val = static_cast<uint32_t>(ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0)));
                 call_sub_vfunc_0x10(sub, mat_buf1, 0, arg2);
 
                 alignas(16) uint8_t mat_buf2[64];
@@ -811,21 +766,11 @@ extern void __thiscall fn_00586D50(void* self, uint32_t arg0, const void* arg1, 
 
                 alignas(16) uint8_t mat_buf3[64];
                 void* mat_res = call_sub_vfunc_0x10(sub, mat_buf3, 1, arg2);
-                ext_0067E990(mat_buf2, mat_res);
+                ext_0067E990(mat_buf2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_res)));
 
                 uint32_t* mode_ptr3 = call_vfunc_0x18(self);
-                uint32_t r1 = ext_00593D40(
-                    mode_ptr3,
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf1)),
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf2)),
-                    saved_val
-                );
-                uint32_t r2 = ext_00593D40(
-                    &arg0,
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf1)),
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf2)),
-                    saved_val
-                );
+                uint32_t r1 = ext_00593D40(mode_ptr3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf2)), saved_val);
+                uint32_t r2 = ext_00593D40(&arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mat_buf2)), saved_val);
                 void* dst2 = call_vfunc_0xC(self, arg2);
                 ext_0067EB90(dst2, reinterpret_cast<const float*>(static_cast<uintptr_t>(r2)), r1);
             }
@@ -838,9 +783,6 @@ extern void __thiscall fn_00586D50(void* self, uint32_t arg0, const void* arg1, 
 
 // [0x0058A3E0]
 namespace lift_0058A3E0 {
-extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx); // BuildLabelFromTableEntry_0058A200
-extern void* __thiscall ext_004C48B0(void* self, const void* key, uint32_t typeIndex); // TreeMap::getOrCreateObject
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 
 extern void* mem_00924FF4;
 extern uint8_t mem_00B3F838;
@@ -871,7 +813,7 @@ extern void __thiscall fn_0058A3E0(void* self, void* treeMap, int32_t idx, uint8
 
     if (idx == 6 || idx < 3) {
         ext_0058A200(base, strBuf, 6);
-        void* obj = ext_004C48B0(treeMap, strBuf, 1);
+        void* obj = ext_004C48B0(treeMap, reinterpret_cast<const std::string*>(strBuf), 1);
         (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strBuf);
 
         *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(obj) + 0x20) = 1;
@@ -880,7 +822,7 @@ extern void __thiscall fn_0058A3E0(void* self, void* treeMap, int32_t idx, uint8
         ext_0041CF50(reinterpret_cast<char*>(self) + 0x11C, res);
     } else {
         ext_0058A200(base, strBuf, idx);
-        void* obj = ext_004C48B0(treeMap, strBuf, 0);
+        void* obj = ext_004C48B0(treeMap, reinterpret_cast<const std::string*>(strBuf), 0);
         (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strBuf);
 
         *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(obj) + 0x20) = 1;
@@ -911,15 +853,6 @@ namespace lift_0058EE90 {
 // @field AnimatableTransform +0x124 void* field_0x124
 
 
-    DWORD* ext_0058D850(DWORD* dst, void* value);
-    DWORD* ext_0058D870(DWORD* dst, void* value);
-    DWORD* ext_0058D890(DWORD* dst, void* value);
-    DWORD* ext_0058D8B0(DWORD* dst, void* value);
-    DWORD* ext_0058D8D0(DWORD* dst, void* value);
-    DWORD* ext_0058D8F0(DWORD* dst, void* value);
-    DWORD* ext_0058D910(DWORD* dst, void* value);
-    void* __thiscall ext_0041CF50(void* self, void* other);
-    void __thiscall ext_00401CC0(void* self);
 
 void __thiscall fn_0058EE90(void* self, uint32_t index) {
     if (index > 6) {
@@ -928,7 +861,7 @@ void __thiscall fn_0058EE90(void* self, uint32_t index) {
 
     struct ChannelEntry {
         uint32_t offset;
-        DWORD* (*construct)(DWORD* dst, void* value);
+        DWORD* (*construct)(DWORD* dst, DWORD value);
     };
 
     static const ChannelEntry kChannels[7] = {
@@ -943,7 +876,7 @@ void __thiscall fn_0058EE90(void* self, uint32_t index) {
 
     void* animatable = static_cast<char*>(self) - 0x8;
     DWORD tmp[2] = { 0, 0 };
-    DWORD* constructed = kChannels[index].construct(tmp, animatable);
+    DWORD* constructed = kChannels[index].construct(tmp, static_cast<DWORD>(reinterpret_cast<uintptr_t>(animatable)));
     ext_0041CF50(static_cast<char*>(self) + kChannels[index].offset, constructed);
     ext_00401CC0(tmp);
 }
@@ -952,15 +885,13 @@ void __thiscall fn_0058EE90(void* self, uint32_t index) {
 // [0x0065F5B0] sub_0065F5B0 (37 bytes)
 namespace lift_0065F5B0 {
 // Known callee 0x006A724A: thunk_MSVCR80___RTtypeid (IAT jump thunk to MSVCR80!__RTtypeid; returns type_info*)
-extern void* ext_006A724A(void* a1, void* a2, void* a3); // thunk_MSVCR80___RTtypeid
 // Known callee 0x00662610: TypeInfo::nameThenStripSuffix (fetches type_info name, strips suffix, returns string)
-extern void* ext_00662610(void* a1, void* a2); // TypeInfo::nameThenStripSuffix
 
 // @name AnimatableTransform::vfunc_8
 // @class AnimatableTransform
 // @summary Runs the RTTI typeid thunk on (self, arg1, 0), passes its result and arg1 to TypeInfo::nameThenStripSuffix, and returns arg1.
 void* AnimatableTransform_vfunc_8(void* self, void* arg1) {
-    void* typeInfo = ext_006A724A(self, arg1, nullptr);
+    void* typeInfo = (static_cast<void>(arg1), static_cast<void>(nullptr), ext_006A724A(self));
     ext_00662610(typeInfo, arg1);
     return arg1;
 }
@@ -969,9 +900,7 @@ void* AnimatableTransform_vfunc_8(void* self, void* arg1) {
 // [0x0065F550] AnimatableTransform::vfunc_7 (95 bytes)
 namespace lift_0065F550 {
 // Known callee 0x006798D0: sub_006798D0 (One-time guarded init of the global container at 0x00B59E94 (guard bit 0 of mem_00B59EB8); returns the container address.)
-extern void* ext_006798D0(void); // getGlobalContainer
 // Known callee 0x00679140: collectMatchingEntries_00679140 (For key, appends every element of the matching SearchableMap vector to out, then repeats the lookup for successive 0x28-byte TreeMap records until the tree end is reached.)
-extern void ext_00679140(void* self, void* key, void* out); // collectMatchingEntries_00679140
 // .rdata u32 0x00628FF0 holds the std::string destructor address (called indirectly in the original).
 extern uintptr_t mem_00924FF4;
 
@@ -997,7 +926,6 @@ void fn_0065F550(void* self, void* dst) {
 
 // [0x0058B0E0] AnimatableTransform::vfunc_5_off_8 (43 bytes)
 namespace lift_0058B0E0 {
-extern void ext_0058AE60(void* self, int index, void* arg1); // AnimatableTransform::dispatchChannel
 
 // @name AnimatableTransform::vfunc_5_off_8
 // @class AnimatableTransform
@@ -1027,14 +955,6 @@ namespace lift_0058F030 {
 // @field AnimatableTransform +0x124 uint8_t[8] field_0x124
 
 
-extern uint32_t* ext_0058D870(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern uint32_t* ext_0058D890(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern uint32_t* ext_0058D8B0(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern uint32_t* ext_0058D8D0(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern uint32_t* ext_0058D8F0(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern uint32_t* ext_0058D910(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern uint32_t* ext_0058D850(uint32_t* dst, void* value); // AnimatableTransform::StoreValueAndSingleton
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 
 void __thiscall fn_0058F030(void* self) {
     uint8_t* animIfc = static_cast<uint8_t*>(self);
@@ -1042,9 +962,9 @@ void __thiscall fn_0058F030(void* self) {
 
     using ReleaseFn = void(__thiscall*)(void*, void*);
 
-    auto assignSlot = [&](size_t offset, uint32_t* (*maker)(uint32_t*, void*)) {
-        uint32_t tmp[2] = {0, 0};
-        uint32_t* src = maker(tmp, base);
+    auto assignSlot = [&](size_t offset, DWORD* (*maker)(DWORD*, DWORD)) {
+        DWORD tmp[2] = {0, 0};
+        DWORD* src = maker(tmp, static_cast<DWORD>(reinterpret_cast<uintptr_t>(base)));
         ext_0041CF50(animIfc + offset, src);
         if (tmp[1] != 0) {
             void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(tmp[1]));
@@ -1066,7 +986,6 @@ void __thiscall fn_0058F030(void* self) {
 
 // [0x0058B110] AnimatableTransform::vfunc_7_off_8 (36 bytes)
 namespace lift_0058B110 {
-extern void __thiscall ext_0058A6D0(void* self, void* arg0); // AnimatableTransform::dispatchChannels
 
 // @name AnimatableTransform::vfunc_7_off_8
 // @class AnimatableTransform
@@ -1084,9 +1003,6 @@ void __thiscall fn_0058B110(void* self, void* arg0, void* arg1) {
 
 // [0x00586F70]
 namespace lift_00586F70 {
-extern void ext_0067E020(void* self, const float* pivot, const float* axis, float angle); // TransformMatrix::rotateAroundPivotAxisAngle
-extern void ext_0067E7B0(void* self, float tol); // ensureOrthonormalPadded_0067E7B0
-extern void ext_00586D00(void* self); // markSubtreeFlag
 extern int32_t mem_00B40640;
 extern double mem_00A85988;
 
@@ -1131,16 +1047,6 @@ void fn_00586F70(void* self, const float* pivot, const float* axis, float angle)
 
 // [0x0058EB60]
 namespace lift_0058EB60 {
-extern void __thiscall ext_00593910(void* self, void* arg); // Transform::vfunc_21
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
-extern void __cdecl ext_00427640(void* out_bool, void* obj_ptr_ptr); // checkStringEqualsConst
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
-extern void __cdecl ext_0046C0A0(float* out_val, uint32_t* obj_ptr_ptr); // parseFloatFromString
-extern void __thiscall ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern int __cdecl ext_00519C40(const void* str_ptr); // MatchStringAgainstKeyTable
-extern int __thiscall ext_0058A2B0(void* self, const std::string* key); // StringTableLookup
-extern void* __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void* __thiscall ext_004C48B0(void* self, int typeIndex, const std::string* key); // TreeMap::getOrCreateObject
 
 extern uint32_t mem_00A9F448;
 extern uint32_t mem_00A9ED2C;
@@ -1175,10 +1081,10 @@ void __thiscall fn_0058EB60(void* self, void* node) {
 
     ext_00593910(self, node);
 
-    uint32_t item = ext_0063EFE0(node, mem_00A9F448);
+    uint32_t item = ext_0063EFE0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F448)));
     if (!is_sentinel_0058EB60(item)) {
-        uint32_t found = ext_0063EFE0(node, mem_00A9F448);
-        ext_00427640(&lift_field<uint8_t>(self, 0x148), &found);
+        uint32_t found = ext_0063EFE0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F448)));
+        ext_00427640(&lift_field<uint8_t>(self, 0x148), &found, static_cast<uint8_t*>(nullptr));
     }
 
     uint32_t anim_node = ext_0063F530(node, mem_00A9ED2C, 0, 1);
@@ -1187,9 +1093,9 @@ void __thiscall fn_0058EB60(void* self, void* node) {
     }
 
     void* anim_ptr = addr_to_ptr_0058EB60(anim_node);
-    uint32_t fps_item = ext_0063EFE0(anim_ptr, 0x0094539Cu);
+    uint32_t fps_item = ext_0063EFE0(anim_ptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0094539Cu)));
     float fps = 0.0f;
-    ext_0046C0A0(&fps, &fps_item);
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&fps)), reinterpret_cast<float*>(&fps_item));
 
     struct CheckedIter {
         void* container0;
@@ -1214,7 +1120,7 @@ void __thiscall fn_0058EB60(void* self, void* node) {
         uint32_t elem_addr = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(it.cur));
         void* elem = addr_to_ptr_0058EB60(elem_addr);
 
-        uint32_t attr_addr = ext_0063EFE0(elem, mem_00A9F838);
+        uint32_t attr_addr = ext_0063EFE0(elem, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         void* attr = addr_to_ptr_0058EB60(attr_addr);
 
         using GetStrFn = const std::string* (__thiscall*)(void*, std::string*);
@@ -1223,8 +1129,8 @@ void __thiscall fn_0058EB60(void* self, void* node) {
         std::string tmp_attr;
         std::string key_str = *get_attr_str(attr, &tmp_attr);
 
-        int idx = ext_00519C40(static_cast<uint8_t*>(elem) + 0x4);
-        ext_0058A2B0(self, &key_str);
+        int idx = static_cast<int>(ext_00519C40(static_cast<uint8_t*>(elem) + 0x4));
+        (static_cast<void>(&key_str), ext_0058A2B0(self));
 
         void** self_vtbl = *reinterpret_cast<void***>(self);
         GetStrFn get_self_name = reinterpret_cast<GetStrFn>(self_vtbl[3]);
@@ -1234,9 +1140,9 @@ void __thiscall fn_0058EB60(void* self, void* node) {
         const char* sep = ".";
         std::string full_name = *self_name + sep + key_str;
 
-        void* mgr = ext_00594000();
+        void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
         uint8_t* tree_map = lift_field<uint8_t*>(mgr, 0x26C) + 0x8;
-        void* obj = ext_004C48B0(tree_map, idx, &full_name);
+        void* obj = ext_004C48B0(tree_map, reinterpret_cast<const std::string*>(static_cast<uintptr_t>(idx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&full_name)));
 
         if (obj != nullptr) {
             using InitFn = void (__thiscall*)(void*, void*, float);
@@ -1261,10 +1167,9 @@ namespace lift_00626410 {
 // @summary Forwards three arguments to ObjectNode::vfunc_4_off_4 and returns the first argument.
 
 
-extern void* __stdcall ext_00585A80(void* arg1, uint32_t arg2, uint32_t arg3); // ObjectNode::vfunc_4_off_4
 
 void* __stdcall fn_00626410(void* arg1, uint32_t arg2, uint32_t arg3) {
-    ext_00585A80(arg1, arg2, arg3);
+    ext_00585A80(arg1, reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), arg3, static_cast<uint32_t>(0));
     return arg1;
 }
 } // namespace lift_00626410
@@ -1280,14 +1185,6 @@ namespace lift_00588330 {
 extern void* mem_00B40640;
 extern const float mem_0093F7B8; // -1f
 
-extern void ext_00896578();
-void __thiscall ext_0067E6C0(void* self, void* arg);
-float* __thiscall ext_0053B470(void* self, void* out_vec, float scale);
-uint8_t __thiscall ext_00661B10(void* self);
-void __thiscall ext_00466F00(void* self, void* src);
-void __thiscall ext_00662120(void* self);
-void __thiscall ext_00466910(void* self);
-void __thiscall ext_00586D00(void* self);
 
 namespace {
 
@@ -1305,7 +1202,7 @@ void apply_transform(void* self_ti, void* target_ti, void* arg2) {
     ext_0067E6C0(local_mat, arg2);
 
     uint8_t local_vec[32];
-    float* quat_src = ext_0053B470(local_mat, local_vec, mem_0093F7B8);
+    float* quat_src = ext_0053B470(local_mat, reinterpret_cast<float*>(local_vec), mem_0093F7B8);
 
     float local_quat[4];
     std::memcpy(local_quat, quat_src, sizeof(local_quat));

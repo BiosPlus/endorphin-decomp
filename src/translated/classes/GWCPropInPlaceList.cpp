@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceList.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "GWCPropInPlaceList.h"
 
 // [0x006B70B0]
@@ -20,10 +21,6 @@ namespace lift_006B70B0 {
 #define __thiscall
 #endif
 
-void __thiscall ext_006B6CF0(void* self, int32_t commit);
-void* __stdcall ext_006A5E00(void* hWnd);
-void __thiscall ext_006A60D0(void* self);
-int32_t __thiscall ext_006A5DA0(void* self, void* pMsg);
 
 extern uintptr_t mem_00925650;
 extern uintptr_t mem_009255A0;
@@ -42,7 +39,7 @@ int32_t __thiscall fn_006B70B0(void* self, void* pMsg) {
     if (message == 0x100) {
         uint32_t wParam = lift_field<uint32_t>(pMsg, 0x8);
         if (wParam == 0x1B || wParam == 0xD) {
-            ext_006B6CF0(self, wParam == 0xD ? 1 : 0);
+            ext_006B6CF0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(wParam == 0xD ? 1 : 0)));
             void* parent = reinterpret_cast<GetParentFn>(mem_00925650)(lift_field<void*>(self, lifted_layout::GWCPropInPlaceList_Fields::kOffset_m_hWnd));
             void* parent_wnd = ext_006A5E00(parent);
             ext_006A60D0(parent_wnd);

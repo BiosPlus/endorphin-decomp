@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/VectorConstructor.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 namespace {
 // Operand evaluation: child->vfunc_1(operand) returns a float.

@@ -1,10 +1,8 @@
 // Translated C++20 unit: src/translated/NMCamera/Orthogonal.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <string>
 
-extern "C" unsigned char __fastcall ext_00546520(void* self, void* edx_unused, void* arg); // equalsVec4
-extern "C" unsigned char __fastcall ext_00551960(void* self, void* edx_unused, void* arg); // vec3Equals
-extern "C" void ext_005480D0(uint32_t arg); // GetFloatViaIndirectOrInline
 
 // [0x00551AF0] NMCamera::Orthogonal::vfunc_8 (88 bytes)
 // @name NMCamera::Orthogonal::vfunc_8
@@ -55,13 +53,11 @@ extern "C" int __fastcall fn_00551AF0(void* self, void* edx_unused) {
 // @class NMCamera::Orthogonal
 // @summary Forwards its single stack argument unchanged to ext_005480D0 and returns (callee pops 4 bytes).
 void fn_00551A10(uint32_t arg) {
-    ext_005480D0(arg);
+    ext_005480D0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
 }
 
 // [0x00551CB0]
 namespace lift_00551CB0 {
-extern double ext_005480D0(void* self); // GetFloatViaIndirectOrInline
-extern int32_t ext_006A6DE0(double val);
 extern double mem_00993828; // 0.5
 
 // @name NMCamera::Orthogonal::vfunc_19
@@ -89,7 +85,6 @@ void __thiscall fn_00551CB0(void* self, const float* in_coords, int32_t* out_coo
 
 // [0x00551A80]
 namespace lift_00551A80 {
-double __thiscall ext_005480D0(void* self);
 extern double mem_00993828; // 0.5
 extern void (__stdcall *mem_00925410)(double left, double right, double bottom, double top, double zNear, double zFar); // 8.212307062e-307
 
@@ -113,7 +108,6 @@ void __thiscall fn_00551A80(void* self) {
 // [0x00551C30] NMCamera::Orthogonal::vfunc_20 (125 bytes)
 namespace lift_00551C30 {
 // Known callee 0x005480D0: GetFloatViaIndirectOrInline (Returns float at this+0x1F4 of the object pointed to by this+0xA0 if non-null, else float at this+0x70.)
-extern float ext_005480D0(void* self); // GetFloatViaIndirectOrInline
 extern const double mem_0092A270; // .rdata double 1.0
 extern const double mem_00993828; // .rdata double 0.5
 
@@ -128,14 +122,14 @@ void fn_00551C30(void* self, const int32_t* xy, const float* p, float* out) {
     const float pv = *p;
 
     // out[0] = f0 * (2x / B0 - 1) * 0.5 * C0, where f0 = GetFloatViaIndirectOrInline(self)
-    const double f0 = static_cast<double>(ext_005480D0(self));
+    const double f0 = static_cast<double>(static_cast<float>(ext_005480D0(self)));
     const double x = static_cast<double>(xy[0]);
     const double b0 = lift_field<double>(self, 0xB0);
     const double c0 = lift_field<double>(self, 0xC0);
     const double v0 = f0 * (2.0 * x / b0 - mem_0092A270) * mem_00993828 * c0;
 
     // out[1] = f1 * (1 - 2y / B8) * 0.5, where f1 = GetFloatViaIndirectOrInline(self)
-    const double f1 = static_cast<double>(ext_005480D0(self));
+    const double f1 = static_cast<double>(static_cast<float>(ext_005480D0(self)));
     const double y = static_cast<double>(xy[1]);
     const double b8 = lift_field<double>(self, 0xB8);
     const double v1 = f1 * (mem_0092A270 - 2.0 * y / b8) * mem_00993828;
@@ -150,7 +144,6 @@ void fn_00551C30(void* self, const int32_t* xy, const float* p, float* out) {
 // [0x00551B50] NMCamera::Orthogonal::vfunc_7 (182 bytes)
 namespace lift_00551B50 {
 // Known callee 0x00547AB0: Camera::vfunc_7 (If Camera+0xA0 is non-null, tail-dispatch vtable slot 9 on that object; otherwise return &Camera+0x08.)
-extern void* __thiscall ext_00547AB0(void* self); // Camera::vfunc_7
 
 // MSVCP80 import slots (IAT entries read through by pointer).
 extern uint32_t mem_00924FCC;
@@ -208,13 +201,9 @@ extern void* __thiscall fn_00551B50(void* self) {
 // [0x00551DE0] NMCamera::Orthogonal::vfunc_17 (323 bytes)
 namespace lift_00551DE0 {
 // Known callee 0x0047FFA0: Vector4Subtract_0047FFA0 (out[i] = a[i] - b[i], i in 0..3; returns out).
-extern float* ext_0047FFA0(const float* self, float* out, const float* b); // Vector4Subtract_0047FFA0
 // Known callee 0x00540D60: Vec3::normalize (normalizes in place if length is non-zero; returns this).
-extern float* ext_00540D60(float* self); // Vec3::normalize
 // Known callee 0x00547820: Vec3::cross (out = self x rhs, w = 0; returns out).
-extern float* ext_00547820(const float* self, float* out, const float* rhs); // Vec3::cross
 // Known callee 0x006936A0: unnamed 21-byte helper, called as (self, v, s).
-extern void ext_006936A0(void* self, const float* v, float s); // rotateVec3ByAxisAngleThunk_006936A0
 // Constant 0x00993838 (float 0.0f), compared against the vector length.
 extern float mem_00993838; // 0f
 
@@ -272,7 +261,7 @@ void fn_00551DE0(void* self) {
     ext_006936A0(dir, rhs, F(0x6C));
 
     float diff[4];
-    const float* r = ext_0047FFA0(reinterpret_cast<float*>(base + 0x80), diff, dir);
+    const float* r = (ext_0047FFA0(reinterpret_cast<float*>(base + 0x80), diff, dir), static_cast<float*>(nullptr));
     F(0xE8) = r[0];
     F(0xEC) = r[1];
     F(0xF0) = r[2];
@@ -287,9 +276,6 @@ namespace lift_00551DA0 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
 // Known callee 0x00548A20: Camera::vfunc_2
 // Callee 0x00640110: sub_00640110 (296B), thiscall(self, u32) -> u32
-extern uint32_t ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
-extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void ext_00548A20(void* self, void* arg); // Camera::vfunc_2
 extern int mem_00A9FA6C;
 extern int mem_00924FF0;
 
@@ -301,7 +287,7 @@ void fn_00551DA0(void* self, void* arg) {
     const uint32_t global_value = static_cast<uint32_t>(mem_00A9FA6C);
 
     // sub_00640110 is thiscall: ecx = arg, stack = global_value; result is stored in the arg slot.
-    uint32_t child = ext_00640110(arg, global_value);
+    uint32_t child = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00640110(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(global_value)))));
 
     // c_str of the global std::string at 0x00AF7470, via the function pointer stored at 0x00924FF0.
     using c_str_fn = const char* (*)(void*);
@@ -323,11 +309,6 @@ namespace lift_00551F30 {
 // @summary Projects screen-space delta coordinates into world/camera space using the orthogonal scale and camera transform.
 // @field NMCamera::Orthogonal +0xB8 double field_0xb8
 
-double __thiscall ext_005480D0(void* self);
-void __thiscall ext_00548150(void* self, float* mat4);
-void __thiscall ext_004875A0(void* self, float* out_mat, float* in_mat);
-void __thiscall ext_00551D20(float* mat4);
-float* __thiscall ext_006943B0(float* self_vec4, float* out_vec4, float* mat4);
 
 void __thiscall fn_00551F30(void* self, int32_t x, int32_t y, void* target, float* out_vec4) {
     double scale = ext_005480D0(self) / lift_field<double>(self, 0xB8);
@@ -347,11 +328,11 @@ void __thiscall fn_00551F30(void* self, int32_t x, int32_t y, void* target, floa
     ext_00548150(self, mat4);
 
     float mat_5c[16];
-    ext_004875A0(target, mat_5c, mat4);
+    ext_004875A0(reinterpret_cast<const float*>(target), mat_5c, mat4);
     ext_00551D20(mat_5c);
 
     float temp_vec4[4];
-    float* res = ext_006943B0(out_vec4, temp_vec4, mat_5c);
+    float* res = (ext_006943B0(out_vec4, temp_vec4, mat_5c), static_cast<float*>(nullptr));
     out_vec4[0] = res[0];
     out_vec4[1] = res[1];
     out_vec4[2] = res[2];

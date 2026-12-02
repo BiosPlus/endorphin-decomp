@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/templates/Function2Type.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <stdexcept>
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
-extern "C" void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 extern "C" int mem_00A398B0;
 extern "C" int mem_00A2E2F8;
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
@@ -16,19 +16,15 @@ extern "C" int mem_00A87014;
 // @class ExprParser::Function2Type<SelectionVariable, bool, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, ValuePtr const &, {public: bool __thiscall SelectionVariable::getMethodForEachChild(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, ValuePtr const &), 0}>
 // @summary Runtime type check: dynamic-casts self to the type at mem_00A398B0 (source type mem_00A2E2F8) and returns the result or NULL.
 void* fn_004ECA70(void* self) {
-    return ext_006A6E9E(self, 0, reinterpret_cast<const void*>(&mem_00A2E2F8),
-                        reinterpret_cast<const void*>(&mem_00A398B0), 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), reinterpret_cast<const void*>(&mem_00A2E2F8), reinterpret_cast<const void*>(&mem_00A398B0), static_cast<int32_t>(0));
 }
 // Known callee 0x0067AB10: sub_0067AB10 (105 bytes). Thiscall: receives the exception-object buffer in ecx.
-extern "C" void ext_0067AB10(void* self); // DerivedException::DerivedException
 
 // Known callee 0x0067AB10: sub_0067AB10 (105 bytes). Thiscall: receives the exception-object buffer in ecx.
-extern "C" void ext_0067AB10(void* self); // DerivedException::DerivedException
 // @class ExprParser::Function2Type<World, ValuePtr, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class ValuePtr __thiscall World::getCollisionWithSensor(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>
 // @summary Runtime type check: dynamic-casts self to the type at mem_00A87014 (source type mem_00A2E2F8) and returns the result or NULL.
 void* fn_00594440(void* self) {
-    return ext_006A6E9E(self, 0, reinterpret_cast<const void*>(&mem_00A2E2F8),
-                        reinterpret_cast<const void*>(&mem_00A87014), 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), reinterpret_cast<const void*>(&mem_00A2E2F8), reinterpret_cast<const void*>(&mem_00A87014), static_cast<int32_t>(0));
 }
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // Signature: void* __RTDynamicCast(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference)
@@ -50,8 +46,6 @@ void fn_0067ABB0(void* self) {
 
 // [0x0068C120]
 namespace lift_0068C120 {
-extern float __thiscall ext_0068BDF0(void* self, float minVal, float maxVal); // VTableDispatch::GetTableEntry28ViaSlot30
-extern void __thiscall ext_00672080(void* self, float val); // call_call_initStaticObjectTable
 
 // @name ExprParser::Function2Type<Randomizer, float, float, float, &Randomizer::randBounded>::vfunc_49
 // @class ExprParser::Function2Type<Randomizer, float, float, float, &Randomizer::randBounded>
@@ -77,7 +71,6 @@ void* __thiscall fn_0068C120(void* self, void* arg0, void* arg1, void* arg2, voi
 
 // [0x0068BD10] ExprParser::Function2Type<Randomizer, float, float, float, {public: float __thiscall Randomizer::randBounded(float, float), 0}>::vfunc_16 (30 bytes)
 namespace lift_0068BD10 {
-extern void* ext_006A6E9E(void* inptr, long vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 extern int mem_00A2E2F8;
 extern int mem_00AA3000;
 
@@ -85,8 +78,7 @@ extern int mem_00AA3000;
 // @class ExprParser::Function2Type<Randomizer, float, float, float, {public: float __thiscall Randomizer::randBounded(float, float), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0064F1F0 (ExprParser::ROWriteMethodType::vfunc_16 (SkeletalJoint vcall 132)).
 void* fn_0068BD10(void* self) {
-    return ext_006A6E9E(self, 0, reinterpret_cast<const void*>(&mem_00A2E2F8),
-                        reinterpret_cast<const void*>(&mem_00AA3000), 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), reinterpret_cast<const void*>(&mem_00A2E2F8), reinterpret_cast<const void*>(&mem_00AA3000), static_cast<int32_t>(0));
 }
 } // namespace lift_0068BD10
 
@@ -97,17 +89,14 @@ namespace lift_004EE390 {
 // @summary Evaluates SelectionVariable::getMethodForEachChild on a string and ValuePtr argument and stores the bool result into a ValuePtr.
 
 
-extern uint32_t ext_0046E780(void* self, void* out_str, void* a2, void* a3); // forwardVtableSlot4
-extern uint8_t ext_004EDE30(void* self, void* str_arg, void* val_arg); // ExprParser::Function2Type::fillTypedSlotsFromPair_004EDE30
-extern void ext_006720A0(void* self, uint32_t val); // call_call_initStaticObjectTable
 extern uint32_t mem_00924FF4;
 
 void* __stdcall fn_004EE390(void* arg1, void* arg2, void* arg3, void* arg4) {
     uint8_t str_buf[28] = {};
     void* target = *reinterpret_cast<void**>(arg2);
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg3) + 0x4);
-    uint32_t str_ptr = ext_0046E780(obj, str_buf, arg3, arg2);
-    uint8_t res = ext_004EDE30(target, reinterpret_cast<void*>(str_ptr), arg4);
+    uint32_t str_ptr = ext_0046E780(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg3)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)));
+    uint8_t res = static_cast<uint8_t>(ext_004EDE30(target, reinterpret_cast<void*>(str_ptr), arg4));
     uint32_t packed = (reinterpret_cast<uintptr_t>(arg2) & ~0xFFu) | res;
     ext_006720A0(arg1, packed);
     using dtor_fn = void (__thiscall*)(void*);
@@ -119,9 +108,7 @@ void* __stdcall fn_004EE390(void* arg1, void* arg2, void* arg3, void* arg4) {
 // [0x00594AA0] ExprParser::Function2Type<World, ValuePtr, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class ValuePtr __thiscall World::getCollisionWithSensor(class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &), 0}>::vfunc_49 (252 bytes)
 namespace lift_00594AA0 {
 // Known callee 0x0046E780: Unknown::forwardVtableSlot4 (Calls virtual slot 4 on self with two forwarded args and a zero arg; returns the first arg.)
-extern void* __thiscall ext_0046E780(void* self, void* a1, void* a2, void* a3); // forwardVtableSlot4
 // Callee 0x00593F90 (102B): thiscall, three stack args, returns a pointer to the result object.
-extern void* __thiscall ext_00593F90(void* self, void* a1, void* a2, void* a3); // World::getCollisionWithSensor
 // Listed in the callee metadata but not called by the disassembled bytes; only the address is taken below.
 // Import slot 0x00924FF4 holding the std::string destructor entry point.
 extern uint32_t mem_00924FF4;
@@ -148,13 +135,13 @@ void* __thiscall fn_00594AA0(void* self, void* arg0, void* out, void* a, void* b
     void* this_obj = lift_field<void*>(out, 0);
 
     // First string temporary is filled from b via the helper at 0x0046E780.
-    void* x1_ptr = ext_0046E780(lift_field<void*>(b, 4), x1, b, out);
+    void* x1_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0046E780(lift_field<void*>(b, 4), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(x1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(b)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out)))));
 
     // Second string temporary is filled from a via the same helper.
-    void* x2_ptr = ext_0046E780(lift_field<void*>(b, 4), x2, b, a);
+    void* x2_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0046E780(lift_field<void*>(b, 4), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(x2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(b)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a)))));
 
     // Lookup against this_obj writes its result into x3 and returns the result object.
-    void* r = ext_00593F90(this_obj, x3, x2_ptr, x1_ptr);
+    void* r = (static_cast<void>(x1_ptr), ext_00593F90(reinterpret_cast<uint32_t*>(this_obj), x3, x2_ptr));
 
     void* y = nullptr;
     void* value_src = &y;

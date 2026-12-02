@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Conditional.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A1500] ExprParser::Operators::Conditional::vfunc_3 (52 bytes)
 namespace lift_006A1500 {
-extern void ext_006A1490(); // ExprParser::Operators::Conditional::assignFromClonedPair_006A1490
 
 // @name ExprParser::Operators::Conditional::vfunc_3
 // @class ExprParser::Operators::Conditional
@@ -34,9 +34,7 @@ uint32_t fn_006A1500(void* self, void* arg2, void* arg3) {
 namespace lift_006A2310 {
 // Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (Walks 8-byte entries from begin up to (not including) end; for each entry whose +4 pointer is non-null, calls that object's virtual slot 0x78 (index 30) with the entry address as its single argument.)
 // Call site pushes three cdecl arguments: (entry range begin, range end, vec); caller pops them.
-extern void ext_0048A120(uint8_t* begin, uint8_t* end, void* ctx); // ForEachEntryDispatchVirtual_0048A120
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (no arguments).
 extern int mem_00925134; // "P{b"
 
@@ -95,7 +93,7 @@ void fn_006A2310(void* self, uint32_t /*stack arg1: never read by the original*/
         if ((static_cast<int32_t>(e - b) >> 3) == 0) {
             return;
         }
-        ext_0048A120(to_ptr(e - 8u), to_ptr(e), vec);
+        (static_cast<void>(vec), ext_0048A120(to_ptr(e - 8u), to_ptr(e)));
         lift_field<uint32_t>(vec, 0x08) -= 8u;
     };
     pop_top_dispatching();

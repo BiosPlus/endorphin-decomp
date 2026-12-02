@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TimeRuler.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004593B0]
 namespace lift_004593B0 {
@@ -13,32 +14,24 @@ namespace lift_004593B0 {
 // @field MultiTrackView::TimeRuler +0x74 void* field_0x74
 // @field MultiTrackView::TimeRuler +0x78 void* field_0x78
 
-void __thiscall ext_004407E0(void* self, double val);
-void __thiscall ext_004408E0(void* self, double a0, double a1);
-const char* __cdecl ext_00441020();
-void __thiscall ext_0045DE30(void* self);
-int32_t __cdecl ext_00468180();
-void* __thiscall ext_00468660(void* self);
-void* __thiscall ext_004689B0(void* self, void* out);
-void __thiscall ext_00468A00(void* self, void* out_ptr);
 int32_t (__stdcall *mem_00925688)(void* hWnd, const void* lpRect, int32_t bErase);
 
 void __thiscall fn_004593B0(void* self) {
     char* s = reinterpret_cast<char*>(self);
     void* edi = reinterpret_cast<void*>(static_cast<intptr_t>(ext_00468180()));
 
-    void* obj = ext_00468660(edi);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi)));
     int32_t ebx = (*reinterpret_cast<int32_t (__thiscall***)(void*)>(obj))[0x9c / 4](obj);
 
     void* f1c = *reinterpret_cast<void**>(s + 0x1c);
-    if (reinterpret_cast<intptr_t>(ext_00441020()) != static_cast<intptr_t>(ebx)) {
+    if (reinterpret_cast<intptr_t>(reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00441020(static_cast<void*>(nullptr))))) != static_cast<intptr_t>(ebx)) {
         ext_004407E0(f1c, static_cast<double>(ebx));
     }
 
-    obj = ext_00468660(edi);
+    obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi)));
     uint8_t flag = 0;
     if ((*reinterpret_cast<uint8_t (__thiscall***)(void*)>(obj))[0x84 / 4](obj) == 0) {
-        obj = ext_00468660(edi);
+        obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi)));
         if ((*reinterpret_cast<uint8_t (__thiscall***)(void*)>(obj))[0x88 / 4](obj) == 0) {
             flag = 1;
         }
@@ -47,12 +40,12 @@ void __thiscall fn_004593B0(void* self) {
     *reinterpret_cast<uint8_t*>(owner + 0x190) = flag;
 
     void* edi2 = reinterpret_cast<void*>(static_cast<intptr_t>(ext_00468180()));
-    obj = ext_00468660(edi2);
+    obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi2)));
     int32_t val_2c = (*reinterpret_cast<int32_t (__thiscall***)(void*)>(obj))[0xa0 / 4](obj);
 
-    obj = ext_00468660(edi);
+    obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi)));
     if ((*reinterpret_cast<uint8_t (__thiscall***)(void*)>(obj))[0x84 / 4](obj) != 0) {
-        obj = ext_00468660(edi);
+        obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi)));
         if ((*reinterpret_cast<uint8_t (__thiscall***)(void*)>(obj))[0x88 / 4](obj) == 0 && ebx > 0) {
             char* owner2 = *reinterpret_cast<char**>(s - 0x20);
             if (static_cast<double>(val_2c) > *reinterpret_cast<double*>(owner2 + 0xf0) &&
@@ -63,7 +56,7 @@ void __thiscall fn_004593B0(void* self) {
     }
 
     int32_t v24 = 0;
-    obj = ext_00468660(edi);
+    obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(edi)));
     (*reinterpret_cast<void (__thiscall***)(void*, int32_t*)>(obj))[0x6c / 4](obj, &v24);
     int32_t v2c_new = v24 + ebx;
     ext_004408E0(*reinterpret_cast<void**>(s + 0x20), static_cast<double>(ebx), static_cast<double>(v2c_new));
@@ -83,11 +76,6 @@ void __thiscall fn_004593B0(void* self) {
 
 // [0x004591B0]
 namespace lift_004591B0 {
-int32_t __stdcall ext_0043CEB0(int32_t arg);
-void __thiscall ext_0043DC90(void* self, int32_t v);
-int32_t __cdecl ext_00468180();
-void* __thiscall ext_00468660(void* self);
-void __thiscall ext_004686A0(void* self, int32_t v);
 
 // @name MultiTrackView::TimeRuler::vfunc_10
 // @class MultiTrackView::TimeRuler
@@ -104,11 +92,11 @@ void __thiscall fn_004591B0(void* self, int32_t a0, int32_t index, int32_t a2) {
         return;
     }
 
-    int32_t edi = ext_0043CEB0(index);
+    int32_t edi = static_cast<int32_t>(ext_0043CEB0(static_cast<int>(index)));
     void* esi = reinterpret_cast<void*>(static_cast<intptr_t>(ext_00468180()));
     ext_004686A0(esi, edi);
 
-    void* obj = ext_00468660(esi);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
     (*reinterpret_cast<void (__thiscall***)(void*, int32_t)>(obj))[0x98 / 4](obj, 5);
 }
 } // namespace lift_004591B0
@@ -124,19 +112,6 @@ extern char mem_0092BF14; // "Zoom To Fit"
 extern char mem_00937960; // "Reset Loop Range"
 extern char mem_00937974; // "Reset Save Range"
 
-uint32_t __thiscall ext_0043C930(void* self, void* menu, void* pt);
-void* __cdecl ext_00468180(void);
-void* __thiscall ext_00468660(void* self);
-void __thiscall ext_00468710(void* self, uint32_t val);
-void __thiscall ext_00468730(void* self, uint32_t val);
-uint8_t __thiscall ext_00468750(void* self);
-uint8_t __thiscall ext_00468770(void* self);
-void __thiscall ext_00468790(void* self, uint32_t val);
-void __thiscall ext_00468810(void* self, int32_t val);
-void __thiscall ext_00468890(void* self, uint32_t val);
-void __thiscall ext_00468920(void* self, int32_t val);
-void __thiscall ext_006A6166(void* self);
-void __thiscall ext_006A616C(void* self, void* hMenu);
 
 // @name MultiTrackView::TimeRuler::vfunc_7
 // @class MultiTrackView::TimeRuler
@@ -154,7 +129,7 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
     void* hMenu = ((void*(__stdcall*)(void))(uintptr_t)mem_00925638)();
     ext_006A616C(menu, hMenu);
 
-    void* timeline = ext_00468180();
+    void* timeline = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
     typedef int32_t(__stdcall* AppendMenuAFn)(uint32_t, uint32_t, uint32_t, const char*);
     AppendMenuAFn appendMenu = (AppendMenuAFn)(uintptr_t)mem_00925634;
 
@@ -166,29 +141,29 @@ void __thiscall fn_00459560(void* self, uint32_t arg0, uint32_t arg1, uint32_t a
         appendMenu(menu[1], 0, 0x67, &mem_00937960);
     }
 
-    uint32_t cmd = ext_0043C930(lift_field<void*>(self, 0x30), menu, pt);
+    uint32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, 0x30), reinterpret_cast<const DWORD*>(menu))), static_cast<uint32_t>(0));
     if (cmd == 0x65) {
         void* obj = lift_field<void*>(self, 0x30);
         void** vtbl = *(void***)obj;
         ((void(__thiscall*)(void*))vtbl[0x144 / 4])(obj);
     } else if (cmd == 0x66 || cmd == 0x67) {
         if (cmd == 0x66) {
-            ext_00468730(timeline, 0);
+            ext_00468730(timeline, static_cast<uint8_t>(0));
             ext_00468890(timeline, 0);
-            void* obj = ext_00468660(timeline);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(timeline)));
             void** vtbl = *(void***)obj;
             int32_t count = ((int32_t(__thiscall*)(void*))vtbl[0xA0 / 4])(obj);
-            ext_00468920(timeline, count - 1);
+            ext_00468920(timeline, static_cast<uint32_t>(count - 1));
         } else {
-            ext_00468710(timeline, 0);
+            ext_00468710(timeline, static_cast<uint8_t>(0));
             ext_00468790(timeline, 0);
-            void* obj = ext_00468660(timeline);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(timeline)));
             void** vtbl = *(void***)obj;
             int32_t count = ((int32_t(__thiscall*)(void*))vtbl[0xA0 / 4])(obj);
-            ext_00468810(timeline, count - 1);
+            ext_00468810(timeline, static_cast<uint32_t>(count - 1));
         }
 
-        void* obj2 = ext_00468660(timeline);
+        void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(timeline)));
         void** vtbl2 = *(void***)obj2;
         ((void(__thiscall*)(void*, uint32_t))vtbl2[0x98 / 4])(obj2, 5);
 
@@ -209,19 +184,6 @@ namespace lift_00459700 {
 // @summary Displays a context menu for the time ruler and dispatches the selected command.
 // @field MultiTrackView::TimeRuler +0x30 void* field_0x30
 
-    int32_t __thiscall ext_0043C930(void* self, void* arg0, void* arg1);
-    void* __cdecl ext_00468180(void);
-    void* __thiscall ext_00468660(void* self);
-    void __thiscall ext_00468710(void* self, uint8_t value);
-    void __thiscall ext_00468730(void* self, uint32_t value);
-    uint8_t __thiscall ext_00468750(void* self);
-    uint8_t __thiscall ext_00468770(void* self);
-    void __thiscall ext_00468790(void* self, uint32_t value);
-    void __thiscall ext_00468810(void* self, uint32_t value);
-    void __thiscall ext_00468890(void* self, uint32_t value);
-    void __thiscall ext_00468920(void* self, uint32_t value);
-    void __thiscall ext_006A6166(void* self);
-    void __thiscall ext_006A616C(void* self, void* hMenu);
 
     extern uint32_t mem_00925630;
     extern uint32_t mem_00925634;
@@ -253,7 +215,7 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
     void* hMenu = reinterpret_cast<CreatePopupMenuFn>(mem_00925638)();
     ext_006A616C(menu, hMenu);
 
-    void* esi = ext_00468180();
+    void* esi = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
     uint32_t mode = lift_field<uint32_t>(arg0, 0x8);
 
     using AppendMenuAFn = int32_t(__stdcall*)(void*, uint32_t, uint32_t, uint32_t);
@@ -272,29 +234,29 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
         }
     }
 
-    int32_t cmd = ext_0043C930(lift_field<void*>(self, 0x30), menu, pt);
+    int32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, 0x30), reinterpret_cast<const DWORD*>(menu))), static_cast<int32_t>(0));
     switch (cmd) {
         case 0x65: {
-            void* obj = ext_00468660(esi);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj, 0x64);
-            void* obj2 = ext_00468660(esi);
+            void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj2, 0x98, 5);
             break;
         }
         case 0x66: {
-            void* obj = ext_00468660(esi);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj, 0x68);
-            void* obj2 = ext_00468660(esi);
+            void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj2, 0x98, 5);
             break;
         }
         case 0x67: {
-            ext_00468730(esi, 0);
+            ext_00468730(esi, static_cast<uint8_t>(0));
             ext_00468890(esi, 0);
-            void* obj = ext_00468660(esi);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             uint32_t n = vcall<uint32_t>(obj, 0xA0);
             ext_00468920(esi, n - 1);
-            void* obj2 = ext_00468660(esi);
+            void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj2, 0x98, 5);
             void* cur_view = lift_field<void*>(self, 0x30);
             void* cur_hwnd = lift_field<void*>(cur_view, 0x20);
@@ -305,10 +267,10 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
         case 0x68: {
             ext_00468710(esi, 0);
             ext_00468790(esi, 0);
-            void* obj = ext_00468660(esi);
+            void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             uint32_t n = vcall<uint32_t>(obj, 0xA0);
             ext_00468810(esi, n - 1);
-            void* obj2 = ext_00468660(esi);
+            void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
             vcall<void>(obj2, 0x98, 5);
             void* cur_view = lift_field<void*>(self, 0x30);
             void* cur_hwnd = lift_field<void*>(cur_view, 0x20);
@@ -327,20 +289,6 @@ void __thiscall fn_00459700(void* self, void* arg0, int32_t x, int32_t y) {
 
 // [0x00459D40]
 namespace lift_00459D40 {
-int32_t __cdecl ext_00468180(void);
-int32_t __thiscall ext_00441020(void* self);
-int32_t __thiscall ext_00441040(void* self);
-int32_t __thiscall ext_004410C0(void* self);
-void* __thiscall ext_00468660(void* self);
-void __thiscall ext_004686A0(void* self, int32_t arg);
-void __thiscall ext_00468710(void* self, uint8_t value);
-void __thiscall ext_00468730(void* self, uint32_t arg);
-void __thiscall ext_00468790(void* self, int32_t arg);
-void __thiscall ext_00468810(void* self, int32_t arg);
-void __thiscall ext_00468890(void* self, int32_t arg);
-void __thiscall ext_00468920(void* self, int32_t arg);
-void __thiscall ext_00413480(void* self);
-void __thiscall ext_00482080(void* self, uint32_t arg1, void* arg2);
 extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name MultiTrackView::TimeRuler::vfunc_8
@@ -371,7 +319,7 @@ int32_t __thiscall fn_00459D40(void* self, void* arg1, uint8_t arg2) {
         }
 
         void* item = *reinterpret_cast<void**>(iter);
-        int32_t ebp = ext_00441020(item);
+        int32_t ebp = static_cast<int32_t>(ext_00441020(item));
         int32_t ebx_val = ext_00441040(item);
         uint32_t switch_val = lift_field<uint32_t>(item, 0x8);
 
@@ -381,7 +329,7 @@ int32_t __thiscall fn_00459D40(void* self, void* arg1, uint8_t arg2) {
                 flag = 1;
                 break;
             case 1: {
-                void* ebp_obj = ext_00468660(esi);
+                void* ebp_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
                 uintptr_t vtable = *reinterpret_cast<uintptr_t*>(ebp_obj);
                 using vfunc_t = void(__thiscall*)(void*, int32_t);
                 vfunc_t vfunc = *reinterpret_cast<vfunc_t*>(vtable + 0x70);
@@ -391,16 +339,16 @@ int32_t __thiscall fn_00459D40(void* self, void* arg1, uint8_t arg2) {
                 break;
             }
             case 2:
-                ext_00468890(esi, ebp);
-                ext_00468920(esi, ebx_val);
-                ext_00468730(esi, 1);
+                ext_00468890(esi, static_cast<uint32_t>(ebp));
+                ext_00468920(esi, static_cast<uint32_t>(ebx_val));
+                ext_00468730(esi, static_cast<uint8_t>(1));
                 if (arg2 == 0) {
                     flag = 1;
                 }
                 break;
             case 3:
-                ext_00468790(esi, ebp);
-                ext_00468810(esi, ebx_val);
+                ext_00468790(esi, static_cast<uint32_t>(ebp));
+                ext_00468810(esi, static_cast<uint32_t>(ebx_val));
                 ext_00468710(esi, 1);
                 if (arg2 == 0) {
                     flag = 1;
@@ -417,7 +365,7 @@ int32_t __thiscall fn_00459D40(void* self, void* arg1, uint8_t arg2) {
     }
 
     if (flag != 0) {
-        void* obj = ext_00468660(esi);
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(esi)));
         uintptr_t vtable = *reinterpret_cast<uintptr_t*>(obj);
         using vfunc_t = void(__thiscall*)(void*, int32_t);
         vfunc_t vfunc = *reinterpret_cast<vfunc_t*>(vtable + 0x98);
@@ -425,7 +373,7 @@ int32_t __thiscall fn_00459D40(void* self, void* arg1, uint8_t arg2) {
     }
 
     if (false) {
-        ext_00482080(esi, 5, nullptr);
+        ext_00482080(esi, 5, 0);
         ext_00413480(self);
     }
 

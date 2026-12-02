@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/BoolType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_BoolType.h"
 #include <cmath>
 #include <cstdint>
@@ -7,11 +8,8 @@
 #include <new>
 #include <string>
 
-extern "C" uint32_t __thiscall ext_0041CF50(uint32_t self, uint32_t arg); // assignFromOther_0041CF50
 // RTTI type lookup (MSVCR80 __RTtypeid); returns the type_info pointer for the object.
-extern "C" void* __cdecl ext_006A724A(void* obj); // thunk_MSVCR80___RTtypeid
 
-extern "C" void* __cdecl ext_006A724A(void* obj); // thunk_MSVCR80___RTtypeid
 // @name ExprParser::BoolType::vfunc_34
 // @class ExprParser::BoolType
 // @summary Auto-lifted identical-shape clone of 0x0066B0B0 (ExprParser::RealType::vfunc_8).
@@ -21,12 +19,10 @@ uint32_t __stdcall fn_0067A6E0(uint32_t first, uint32_t second) {
     // push eax          -> argument pushed for the callee
     // call ext_006720C0 -> result left in eax
     // ret 8             -> callee-cleans-two-arguments (stdcall)
-    return ext_0041CF50(first, second);
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0041CF50(reinterpret_cast<void*>(static_cast<uintptr_t>(first)), reinterpret_cast<void*>(static_cast<uintptr_t>(second)))));
 }
 // Callee 0x00698A90 (thiscall, one stack argument): second-stage helper.
-extern "C" uint32_t __thiscall ext_00698A90(uint32_t self, uint32_t arg); // call_at
 
-extern "C" uint32_t __thiscall ext_00698A90(uint32_t self, uint32_t arg); // call_at
 // @name ExprParser::BoolType::vfunc_51
 // @class ExprParser::BoolType
 // @summary Returns the RTTI type_info pointer for this object by forwarding to __RTtypeid.
@@ -34,9 +30,7 @@ void* __thiscall fn_0046C430(void* self) {
     return ext_006A724A(self);
 }
 // Callee 0x006720A0 (thiscall, one stack argument, callee pops 4 bytes).
-extern "C" void __thiscall ext_006720A0(void* self, uint8_t flag); // call_call_initStaticObjectTable
 
-extern "C" void __thiscall ext_006720A0(void* self, uint8_t flag); // call_call_initStaticObjectTable
 // @name ExprParser::BoolType::vfunc_33
 // @class ExprParser::BoolType
 // @summary Calls virtual slot 29 on this with out (result discarded), then stores ext_00698A90(a2, a3) into *out.
@@ -50,11 +44,8 @@ void __thiscall fn_0067A6B0(void* self, void* out, uint32_t a2, uint32_t a3) {
 extern "C" uint32_t mem_00B5966C;
 // Storage of the function-local static object (only its address is used).
 extern "C" uint8_t mem_00B59664[];
-extern "C" void __cdecl ext_006A6C87(const void* arg);
 // Callee 0x00698ED0 (thiscall: ecx = self, one stack argument, callee pops 4 bytes); result in eax.
-extern "C" uint32_t __thiscall ext_00698ED0(uint32_t self, uint32_t arg); // VectorU8::pushBackU32
 
-extern "C" uint32_t __thiscall ext_00698ED0(uint32_t self, uint32_t arg); // VectorU8::pushBackU32
 // @name ExprParser::BoolType::vfunc_42
 // @class ExprParser::BoolType
 // @summary Returns 1 if sub->vfn3(obj) equals sub->vfn3(obj) where sub = obj->field_0x04 (both calls identical); the second argument is unused.
@@ -70,7 +61,6 @@ uint8_t __stdcall fn_0066B1A0(void* obj, void* other) {
     uint8_t rhs = reinterpret_cast<VFn3>(vtbl[3])(sub, obj);
     return lhs == rhs ? 1 : 0;
 }
-extern "C" void ext_0046C460(void* self, uint8_t flag); // StdString::constructFromLiteral_0046C460
 
 // @summary Sets *flag to 1 if it is already nonzero or if sub->vfn3(other) is nonzero (sub = other->field_0x04); otherwise sets *flag to 0.
 // @field Unknown +0x04 void* field_0x04
@@ -183,7 +173,7 @@ void* __thiscall fn_0066CF70(void* self, uint32_t arg) {
     void* obj = static_cast<void*>(mem_00B59664);
     if ((mem_00B5966C & 1u) == 0) {
         mem_00B5966C |= 1u;
-        ext_006720A0(obj, 0);
+        ext_006720A0(obj, static_cast<uint32_t>(0));
         ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00921770)));
     }
     return obj;
@@ -241,12 +231,11 @@ uint32_t __stdcall fn_0067A700(const uint32_t* first, uint32_t self) {
     const uint32_t value = *first;
     // push ecx; mov ecx,[esp+0xc] (second stack arg as this); call ext_00698ED0
     // ret 8 (stdcall, callee cleans two arguments); eax holds the helper's result.
-    return ext_00698ED0(self, value);
+    return (ext_00698ED0(reinterpret_cast<void*>(static_cast<uintptr_t>(self)), value), static_cast<uint32_t>(0));
 }
 
 // [0x0067AA30]
 
-extern "C" void ext_0041CEB0(void* a, uintptr_t b, uint32_t c); // forwardToSubobjectSlot4
 
 // @name ExprParser::BoolType::vfunc_25
 // @class ExprParser::BoolType
@@ -256,7 +245,7 @@ void* fn_0067AA30(void* self, void* arg2) {
     (void)arg2; // second argument is loaded into ecx but never read
     // The original pushes the first argument, a preserved-register copy (not modelled here as 0),
     // and a zero flag, then calls sub_0041CEB0. Stack cleanup in the original is not reproduced.
-    ext_0041CEB0(self, 0, 0);
+    (static_cast<void>(0), ext_0041CEB0(self, static_cast<uint32_t>(0)));
     return self;
 }
 
@@ -267,13 +256,12 @@ void* fn_0067AA30(void* self, void* arg2) {
 // @field none (receiver is only passed through; the flag byte is read from the second argument, not from a BoolType field)
 void* fn_0066AF10(void* self, const uint8_t* flag_src) {
     const uint8_t flag = *flag_src;
-    ext_0046C460(self, flag);
+    ext_0046C460(self, static_cast<unsigned char>(flag));
     return self;
 }
 
 // [0x0066EE70] ExprParser::BoolType::vfunc_50 (65 bytes)
 namespace lift_0066EE70 {
-extern void ext_0049AD90(); // checkFlagMatchesOrThrow
 
 namespace {
 
@@ -323,9 +311,7 @@ namespace lift_005B65E0 {
 // @class ExprParser::BoolType
 // @summary Auto-lifted identical-shape clone of 0x0046C4E0 (ExceptionWithMessage::throwDefaultMessage_0046C4E0).
 // Known callee 0x0046C320: ExceptionWithMessage::constructDefaultMessage (Constructs an ExceptionWithMessage-derived exception with a default message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk forwarding to MSVCR80!_CxxThrowException.)
-[[noreturn]] void ext_006A6DD2(void* pObject, const void* pThrowInfo);
 // RDATA 0x009DEBA4: .rdata throw info (u32 0x00000000), passed by address as the ThrowInfo argument.
 extern uint32_t mem_009DEC1C;
 
@@ -339,14 +325,13 @@ void fn_005B65E0(void) {
 // [0x0066AE90] ExprParser::BoolType::vfunc_0 (36 bytes)
 namespace lift_0066AE90 {
 // Callee 0x006720A0 (thiscall: ecx = self, one stack argument, callee pops 4 bytes).
-extern void __thiscall ext_006720A0(void* self, uint8_t flag); // call_call_initStaticObjectTable
 
 // @name ExprParser::BoolType::vfunc_0
 // @class ExprParser::BoolType
 // @summary Reads one byte from the second argument and passes it to ext_006720A0 on self; returns self.
 void* __stdcall fn_0066AE90(void* self, const uint8_t* src) {
     uint8_t flag = *src;
-    ext_006720A0(self, flag);
+    ext_006720A0(self, static_cast<uint32_t>(flag));
     return self;
 }
 } // namespace lift_0066AE90
@@ -355,9 +340,7 @@ void* __stdcall fn_0066AE90(void* self, const uint8_t* src) {
 namespace lift_0067A980 {
 // Callees referenced by the original asm (kept as ext_/mem_ for differential testing).
 // Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (copies a (value, object) pair into self; value comes from virtual slot 0x70 of the source object, or 0 if there is no object)
-extern void* __thiscall ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
 // Known callee 0x00671F30: sub_00671F30 (zeroes the first dword of the output buffer and stores mem_00B599BC into the second dword)
-extern void ext_00671F30(void* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -395,7 +378,7 @@ void* fn_0067A980(void* self, void* out, void* value) {
             handler(self, &pair);
         }
     } else {
-        ext_00671F30(out);
+        ext_00671F30(reinterpret_cast<uint32_t*>(out));
     }
 
     return out;
@@ -410,12 +393,6 @@ namespace lift_0067ABD0 {
 // @field ExprParser::BoolType +0x04 void* field_0x04
 
 
-void __thiscall ext_0048B4C0(void* self);
-void __cdecl ext_006651D0(void* str);
-BOOL __thiscall ext_00671F50(void* self, void* other);
-void __thiscall ext_0067FA00(void* self);
-void __thiscall ext_00680800(void* self);
-uint8_t __thiscall ext_00680C10(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4, uint32_t a5, void* a6);
 
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FC0;
@@ -444,7 +421,7 @@ void* __thiscall fn_0067ABD0(void* self, void* arg0, void* arg1, void* arg2, voi
     if (lift_field<uint32_t>(arg1, 0x40) != 0) {
         uint8_t local_buf[0x54];
         ext_0067FA00(local_buf);
-        uint8_t ok = ext_00680C10(local_buf, (uint8_t*)arg1 + 0x2c, arg3, 0, 1, 0, arg2);
+        uint8_t ok = ext_00680C10(local_buf, (uint8_t*)arg1 + 0x2c, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg3)), static_cast<uint8_t>(0), 1, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)));
         if ((ok & 0xFF) != 0) {
             ext_00680800(local_buf);
             void* arg0_owner = lift_field<void*>(arg0, 0x4);

@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/GWCFontPropertyValue.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B4480] GWCFontPropertyValue::vfunc_5 (126 bytes)
 namespace lift_006B4480 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 extern int mem_0092A5D4;
 
 // @name GWCFontPropertyValue::vfunc_5
@@ -114,7 +114,6 @@ void* fn_006B4760(void* self, void* arg1, void* arg2, void* arg3, void* arg4) {
 // [0x006B4630] GWCFontPropertyValue::vfunc_1 (299 bytes)
 namespace lift_006B4630 {
 // Known callee 0x006B12F0: roundDoubleToInt (Truncates x via ext_006A6DE0, then corrects to the nearest integer (ties away from zero, NaN/zero take the -1 branch).)
-extern int32_t ext_006B12F0(double x); // roundDoubleToInt
 
 // IAT slots (call [slot] in the original).
 extern void* mem_00924094;  // GDI32!GetObjectA
@@ -219,11 +218,8 @@ void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t 
 // [0x006B4500]
 namespace lift_006B4500 {
 // Known callee 0x006A5FFE: thunk_MFC80_ord_1280 (IAT jump thunk forwarding to MFC80!ord_1280; thiscall on a wrapper, takes an HFONT).
-extern void ext_006A5FFE(void* self, void* hfont); // thunk_MFC80_ord_1280
 // Known callee 0x006B12F0: roundDoubleToInt (Truncates x via ext_006A6DE0, then corrects to the nearest integer (ties away from zero, NaN/zero take the -1 branch).)
-extern int32_t ext_006B12F0(double x); // roundDoubleToInt
 // Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934; thiscall on a wrapper, no args).
-extern void ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 
 // IAT slots (call [slot] in the original).
 extern void* mem_00924100;  // GDI32!GetStockObject

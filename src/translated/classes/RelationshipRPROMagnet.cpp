@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/classes/RelationshipRPROMagnet.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00648EF0]
 namespace lift_00648EF0 {
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t ext_007C9260(void* self); // getField9CBit0
 
 // @name RelationshipRPROMagnet::vfunc_49
 // @class RelationshipRPROMagnet
@@ -26,8 +25,6 @@ namespace lift_00648F90 {
 // @field RelationshipRPROMagnet +0x94 uint32_t field_0x94
 
 
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern void ext_007C9930(void* self); // CallHelperThenDispatchAt15C
 
 extern void __thiscall fn_00648F90(void* self) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -51,11 +48,8 @@ namespace lift_00648F50 {
 // @summary Auto-lifted identical-shape clone of 0x00658B00 (RelationshipHinge::vfunc_7).
 // @field RelationshipRPROMagnet +0x94 uint32_t field_0x94
 // Known callee 0x007D8700: sub_007D8700 (identity: returns its first stack argument unchanged)
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Known callee 0x007C9260: Unknown::getField9CBit0 (returns bit 0 of the 32-bit field at +0x9C of the object)
-extern uint32_t ext_007C9260(uint32_t self); // getField9CBit0
 // Known callee 0x007C9860: sub_007C9860 (87B, single stack argument)
-extern void ext_007C9860(uint32_t arg0); // removeFromTrees
 // Metadata-only callee: listed in CALLEES but never called by the 45 bytes below.
 
 // @field RelationshipHinge +0x64 uint32_t field_0x64
@@ -63,9 +57,9 @@ void fn_00648F50(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
 
     const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x94));
-    if (ext_007C9260(first) != 0) {
+    if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(first))) != 0) {
         const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, 0x94));
-        ext_007C9860(second);
+        ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(second)));
     }
 }
 } // namespace lift_00648F50
@@ -77,27 +71,18 @@ namespace lift_00648F10 {
 // @summary Passes field +0x94 through 0x007D8700; if 0x007C9260 returns 0, passes field +0x94 through 0x007D8700 again and calls 0x007C97F0.
 // @field RelationshipRPROMagnet +0x94 uint32_t field_0x94
 
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t ext_007C9260(uint32_t self); // getField9CBit0
-extern void ext_007C97F0(uint32_t self); // activateAndRegister
 
 void fn_00648F10(void* self) {
     const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x94));
-    if (ext_007C9260(first) == 0) {
+    if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(first))) == 0) {
         const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, 0x94));
-        ext_007C97F0(second);
+        ext_007C97F0(reinterpret_cast<void*>(static_cast<uintptr_t>(second)));
     }
 }
 } // namespace lift_00648F10
 
 // [0x006498A0]
 namespace lift_006498A0 {
-extern void __thiscall ext_0067E990(void* self, uint32_t arg0); // multiplyByInverse
-extern void __cdecl ext_007C9AA0(void* self, float x, float y, float z, int32_t flag); // SetVec3ByFlag
-extern void __thiscall ext_0067DAD0(void* self, float* out_mat3); // extractMat3FromMat4
-extern void __thiscall ext_00694330(void* self, const float* src); // Quaternion::fromMatrix3x3
-extern void __thiscall ext_006944D0(void* self, void* src); // Quaternion::fromMatrix
-extern void __cdecl ext_007C9AE0(void* self, float x, float y, float z, float w, uint32_t flag); // setVector4ByFlag
 
 // @name RelationshipRPROMagnet::vfunc_43
 // @class RelationshipRPROMagnet
@@ -170,22 +155,16 @@ namespace lift_0064C010 {
 extern double mem_00A9BEB0;
 extern float mem_00968ED8; // 0.001f
 
-void __cdecl ext_007C9A60(void* self, uint32_t flag, float* out);
-void __thiscall ext_0067E510(void* self, const void* p);
-void __thiscall ext_0067E7B0(void* self, float tol);
-uint8_t __thiscall ext_0064B900(void* self, float value);
-uint32_t __cdecl ext_007D8700(void* arg0);
-uint32_t __cdecl ext_007C9370(uint32_t self, void* arg2);
 
 void __thiscall fn_0064C010(void* self, void* out) {
     float vec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     void* subobj = lift_field<void*>(self, 0x94);
-    ext_007C9A60(subobj, 0, vec);
+    ext_007C9A60(reinterpret_cast<uint8_t*>(subobj), static_cast<DWORD>(0), vec);
     ext_0067E510(out, vec);
     ext_0067E7B0(out, static_cast<float>(mem_00A9BEB0));
     ext_0064B900(out, mem_00968ED8);
-    uint32_t forwarded = ext_007D8700(lift_field<void*>(self, 0x94));
-    ext_007C9370(forwarded, static_cast<uint8_t*>(out) + 0x30);
+    uint32_t forwarded = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x94))));
+    ext_007C9370(reinterpret_cast<void*>(static_cast<uintptr_t>(forwarded)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(out) + 0x30)));
 }
 } // namespace lift_0064C010
 
@@ -197,8 +176,6 @@ namespace lift_00648FD0 {
 // @field RelationshipRPROMagnet +0x98 uint8_t field_0x98
 
 
-extern void __thiscall ext_00645A00(void* self); // ZeroDoubleTripleRange
-extern void __thiscall ext_006457F0(void* self, const void* src); // Vec3Container::setFromTransform
 
 void* __thiscall fn_00648FD0(void* self, void* arg1, void* arg2) {
     uint8_t* pThis = static_cast<uint8_t*>(self);
@@ -225,9 +202,6 @@ namespace lift_00649A50 {
 // @class RelationshipRPROMagnet
 // @summary Computes an Euler angle or translation component for the magnet's transform by querying its 4x4 matrix.
 
-void __thiscall ext_0067DAD0(void* self, float* outMat3);
-bool __thiscall ext_00694D80(void* self, float* outAngles);
-void __thiscall ext_004F9950(void* self, float* outVec4);
 
 float __thiscall fn_00649A50(void* self, uint32_t index) {
     float mat1[16] = {
@@ -276,13 +250,6 @@ namespace lift_0064B970 {
 
 extern void* mem_00B55748;
 
-extern void* ext_007C9BC0(void* self); // call_initObject2
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t __thiscall ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
-extern uint32_t ext_00480920(); // getStaticMatrix4x4
-extern uint32_t ext_007C9480(void* self, uint32_t val22c, uint32_t val228); // invokeCallbackA8
-extern void __thiscall ext_006457F0(void* self, const void* src); // Vec3Container::setFromTransform
-extern void ext_007C97A0(uint32_t handle, uint32_t value); // setField44IfBit0Clear
 
 void __thiscall fn_0064B970(void* self, void* arg0, void* arg1) {
     void* p228 = lift_field<void*>(arg0, 0x228);
@@ -322,14 +289,14 @@ void __thiscall fn_0064B970(void* self, void* arg0, void* arg1) {
         field68_val = ext_00647F00(pac_3);
         lift_field<uint8_t>(self, 0x64) = 1;
     } else {
-        field68_val = ext_00480920();
+        field68_val = static_cast<uint32_t>(ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0)));
         lift_field<uint8_t>(self, 0x64) = 0;
     }
     lift_field<uint32_t>(self, 0x68) = field68_val;
 
     void* j_ptr = lift_field<void*>(self, 0x94);
     uint32_t j_id = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(j_ptr)));
-    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(j_id)), val22c, val228);
+    (static_cast<void>(val22c), static_cast<void>(val228), ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(j_id))));
 
     void* sub4 = reinterpret_cast<uint8_t*>(arg0) + 0x4;
     void** vtable4 = *reinterpret_cast<void***>(sub4);
@@ -345,7 +312,7 @@ void __thiscall fn_0064B970(void* self, void* arg0, void* arg1) {
 
     uint32_t counter = lift_field<uint32_t>(edi, 0x38);
     lift_field<uint32_t>(edi, 0x38) = counter + 1;
-    ext_007C97A0(joint_handle, counter);
+    ext_007C97A0(reinterpret_cast<void*>(static_cast<uintptr_t>(joint_handle)), counter);
 }
 } // namespace lift_0064B970
 
@@ -361,9 +328,6 @@ namespace lift_0064BAA0 {
 
 
 extern void (__cdecl *mem_00925134)(); // "P{b"
-extern void __thiscall ext_0067E560(void* self, const void* p); // buildPaddedMatrixFromParam
-extern void __cdecl ext_007C9B90(void* a, float b, float c, float d); // setVec3At1CC
-extern void __cdecl ext_007C9B60(void* a, float b, float c, float d); // setVec3At1C0
 
 static void check_vec_index(const uint8_t* begin, const uint8_t* end, size_t idx) {
     if (!begin || (size_t)((end - begin) / 24) <= idx) {
@@ -420,12 +384,7 @@ void __fastcall fn_0064BAA0(void* self, void* /*edx*/) {
 
     begin = lift_field<const uint8_t*>(self, 0x10);
     void* obj = lift_field<void*>(self, 0x94);
-    ext_007C9B90(
-        obj,
-        (float)(*reinterpret_cast<const double*>(begin + 0x48)),
-        (float)(*reinterpret_cast<const double*>(begin + 0x60)),
-        (float)(*reinterpret_cast<const double*>(begin + 0x78))
-    );
+    ext_007C9B90(static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj)), (float)(*reinterpret_cast<const double*>(begin + 0x48)), (float)(*reinterpret_cast<const double*>(begin + 0x60)), (float)(*reinterpret_cast<const double*>(begin + 0x78)));
 
     begin = lift_field<const uint8_t*>(self, 0x10);
     end = lift_field<const uint8_t*>(self, 0x14);
@@ -435,11 +394,6 @@ void __fastcall fn_0064BAA0(void* self, void* /*edx*/) {
 
     begin = lift_field<const uint8_t*>(self, 0x10);
     obj = lift_field<void*>(self, 0x94);
-    ext_007C9B60(
-        obj,
-        (float)(*reinterpret_cast<const double*>(begin + 0x00)),
-        (float)(*reinterpret_cast<const double*>(begin + 0x18)),
-        (float)(*reinterpret_cast<const double*>(begin + 0x30))
-    );
+    ext_007C9B60(static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj)), (float)(*reinterpret_cast<const double*>(begin + 0x00)), (float)(*reinterpret_cast<const double*>(begin + 0x18)), (float)(*reinterpret_cast<const double*>(begin + 0x30)));
 }
 } // namespace lift_0064BAA0

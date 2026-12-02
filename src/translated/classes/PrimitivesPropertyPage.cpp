@@ -1,12 +1,9 @@
 // Translated C++20 unit: src/translated/classes/PrimitivesPropertyPage.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00447AD0]
 namespace lift_00447AD0 {
-extern void ext_006A6226(); // thunk_MFC80_ord_4867
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
-extern void* ext_00664840(void* out_str, float value); // formatFloatTrimmedString
 
 extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str
 extern int mem_00924FF4;  // IAT slot: MSVCP80 std::string dtor
@@ -59,7 +56,7 @@ int fn_00447AD0(void* self) {
         float val = fn(data);
 
         alignas(8) uint8_t strBuf[0x1C];
-        void* s = ext_00664840(strBuf, val);
+        void* s = ext_00664840(reinterpret_cast<std::string*>(strBuf), val);
         ext_006A5F50(static_cast<uint8_t*>(self) + ctrlOffset, cStr(s));
         strDtor(strBuf);
     };

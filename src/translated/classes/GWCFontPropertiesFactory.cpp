@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/classes/GWCFontPropertiesFactory.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "GWCFontPropertiesFactory.h"
 
 // [0x006B19D0] fn_006B19D0 (202 bytes)
 namespace lift_006B19D0 {
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* ext_006B43F0(void* self, uint32_t arg1, uint32_t arg2, uint8_t arg3); // GWCFontPropertiesFactory::initVtableAndFlag_006B43F0
 extern uint32_t mem_00991A2C;
 extern uint32_t mem_00991A30;
 
@@ -28,7 +27,7 @@ void* __stdcall fn_006B19D0(uint32_t arg1, uint32_t selector, uint32_t arg3) {
         return nullptr;
     }
 
-    void* self = ext_006B43F0(alloc, arg1, selector, flag);
+    void* self = ext_006B43F0(alloc, static_cast<DWORD>(arg1), static_cast<DWORD>(selector), static_cast<BYTE>(flag));
 
     // Virtual call: vtable = *self; slot at +0x14 (index 5).
     void* vtable = lift_field<void*>(self, lifted_layout::GWCFontPropertiesFactory_Fields::kOffset_vtable);

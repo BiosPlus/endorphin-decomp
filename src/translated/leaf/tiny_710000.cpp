@@ -1,36 +1,22 @@
 // Translated C++20 unit: src/translated/leaf/tiny_710000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_007100F0(void* self); // destroy_007100F0
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void __fastcall ext_00711220(void* self); // Node::~Node_00711220
 extern "C" int32_t mem_00B5F220;
 extern "C" int32_t mem_00B5F1F0;
 extern "C" int mem_00B5F1E8;
 extern "C" int32_t mem_00AAB8E4;
-extern "C" void __fastcall ext_00712580(void* self); // destructor
 extern "C" int mem_00995FE8;
 extern "C" int mem_00AAC03C;
-extern "C" void __fastcall ext_00714060(void* self);
 extern "C" int32_t mem_00B5FA80;
 extern "C" int32_t mem_00B5FA78;
 extern "C" int mem_00B5FA70;
-extern "C" void __fastcall ext_007152D0(void* self); // destroyEmbeddedSubobjects
-extern "C" void __fastcall ext_00715450(void* self); // call_storeGlobalPtr_0x0
-extern "C" void __fastcall ext_00717D60(void* self); // ObjectBase::destructor
 extern "C" int32_t mem_00B5FC88;
 extern "C" int32_t mem_00B5FC98;
 extern "C" int mem_00B5FC90;
-extern "C" void __fastcall ext_0071A1F0(void* self); // Node::~Node_0071A1F0
-extern "C" void __fastcall ext_0071A970(void* self); // destroyObjectAndNotifyMember
 extern "C" int32_t mem_00B5FE20;
 extern "C" int32_t mem_00B5FE30;
 extern "C" int mem_00B5FE28;
-extern "C" void __fastcall ext_0071DD00(void* self); // ResetSubobjectAndFinalize
-extern "C" void __fastcall ext_0071DDF0(void* self); // call_storeGlobalPtr_0x0
-extern "C" void __fastcall ext_0071E510(void* self); // FbxImporter::initSubobjectsAndDelegate_0071E510
-extern "C" void __fastcall ext_0071F060(void* self); // InitZeroAndDelegate
-extern "C" void __fastcall ext_006D2250(void* self); // ResetAndFreeBuffer156
 
 // [0x007100D0] sub_007100D0 (30 bytes)
 // @name scalarDeletingDestructor
@@ -726,7 +712,6 @@ void fn_0071A160(void* self, uint32_t a0, uint32_t a1) {
 // [0x00713860]
 namespace lift_00713860 {
 extern uint8_t mem_00B5F410[];
-extern void ext_00714060(void* self);
 
 // @name tailcall_00714060_global_00B5F410
 // @summary Tail-calls sub_00714060 with global object mem_00B5F410 in ecx.
@@ -742,7 +727,6 @@ namespace lift_007138A0 {
 
 
 extern uint8_t mem_00B5F8A0[];
-extern void __thiscall ext_00714060(void* self);
 
 extern void sub_007138A0() {
     ext_00714060(mem_00B5F8A0);
@@ -756,7 +740,6 @@ namespace lift_007137E0 {
 
 
 extern uint8_t mem_00B5F888[];
-extern void __thiscall ext_00714060(void* self);
 
 void sub_007137E0() {
     ext_00714060(mem_00B5F888);
@@ -766,7 +749,6 @@ void sub_007137E0() {
 // [0x00713820]
 namespace lift_00713820 {
 extern uint8_t mem_00B5F708[];
-extern void ext_00714060(void* ecx);
 
 // @name initGlobal_00B5F708
 // @summary Tail-calls sub_00714060 with global object mem_00B5F708 in ecx.
@@ -778,7 +760,6 @@ void sub_00713820(void) {
 // [0x00713920]
 namespace lift_00713920 {
 extern void* mem_00B5F798;
-extern void ext_00714060(void* self);
 
 // @name thunk_sub_00714060
 // @summary Tail-calls sub_00714060 with global mem_00B5F798 as this pointer
@@ -802,7 +783,6 @@ int32_t sub_007138E0(void) {
 // [0x00713980]
 namespace lift_00713980 {
 extern uint8_t mem_00B5F3E0[];
-extern void __thiscall ext_00714060(void* self);
 
 // @name invokeWithGlobalB5F3E0
 // @summary Tail-calls sub_00714060 with global object mem_00B5F3E0 as this
@@ -817,7 +797,6 @@ namespace lift_007139C0 {
 // @summary Tail-calls ext_00714060 with global object mem_00B5F498 as this.
 
 extern uint8_t mem_00B5F498[];
-extern void __thiscall ext_00714060(void* self);
 
 void __cdecl sub_007139C0() {
     ext_00714060(mem_00B5F498);
@@ -831,7 +810,6 @@ namespace lift_00713A00 {
 
 
 extern uint8_t mem_00B5F5F0[];
-extern void ext_00714060(void* self);
 
 void fn_00713A00() {
     ext_00714060(mem_00B5F5F0);
@@ -841,7 +819,6 @@ void fn_00713A00() {
 // [0x00713A40]
 namespace lift_00713A40 {
 extern uint8_t mem_00B5F780[];
-extern void __thiscall ext_00714060(void* thisPtr);
 
 // @name thunk_sub_00714060
 // @summary Tail-call thunk passing global object mem_00B5F780 as this to sub_00714060
@@ -856,13 +833,12 @@ namespace lift_00713760 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F810[];
 
 extern void fn_00713760(void) {
     (void)mem_00B5F810;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713760
 
@@ -872,13 +848,12 @@ namespace lift_007137A0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F7B0[];
 
 extern void fn_007137A0(void) {
     (void)mem_00B5F7B0;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007137A0
 
@@ -888,13 +863,12 @@ namespace lift_00713A80 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F650[];
 
 extern void fn_00713A80(void) {
     (void)mem_00B5F650;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713A80
 
@@ -904,13 +878,12 @@ namespace lift_00713AC0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F608[];
 
 extern void fn_00713AC0(void) {
     (void)mem_00B5F608;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713AC0
 
@@ -920,13 +893,12 @@ namespace lift_00713B00 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F620[];
 
 extern void fn_00713B00(void) {
     (void)mem_00B5F620;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713B00
 
@@ -936,13 +908,12 @@ namespace lift_00713B40 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F428[];
 
 extern void fn_00713B40(void) {
     (void)mem_00B5F428;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713B40
 
@@ -952,13 +923,12 @@ namespace lift_00713B80 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F440[];
 
 extern void fn_00713B80(void) {
     (void)mem_00B5F440;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713B80
 
@@ -968,13 +938,12 @@ namespace lift_00713BC0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F6D8[];
 
 extern void fn_00713BC0(void) {
     (void)mem_00B5F6D8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713BC0
 
@@ -984,13 +953,12 @@ namespace lift_00713C00 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F4C8[];
 
 extern void fn_00713C00(void) {
     (void)mem_00B5F4C8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713C00
 
@@ -1000,13 +968,12 @@ namespace lift_00713C40 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F398[];
 
 extern void fn_00713C40(void) {
     (void)mem_00B5F398;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713C40
 
@@ -1016,13 +983,12 @@ namespace lift_00713C80 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F738[];
 
 extern void fn_00713C80(void) {
     (void)mem_00B5F738;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713C80
 
@@ -1032,13 +998,12 @@ namespace lift_00713CC0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F720[];
 
 extern void fn_00713CC0(void) {
     (void)mem_00B5F720;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713CC0
 
@@ -1048,13 +1013,12 @@ namespace lift_00713D00 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F5D8[];
 
 extern void fn_00713D00(void) {
     (void)mem_00B5F5D8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713D00
 
@@ -1064,13 +1028,12 @@ namespace lift_00713E20 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F870[];
 
 extern void fn_00713E20(void) {
     (void)mem_00B5F870;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713E20
 
@@ -1080,13 +1043,12 @@ namespace lift_00713EB0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F768[];
 
 extern void fn_00713EB0(void) {
     (void)mem_00B5F768;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713EB0
 
@@ -1096,13 +1058,12 @@ namespace lift_00713F20 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F750[];
 
 extern void fn_00713F20(void) {
     (void)mem_00B5F750;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00713F20
 
@@ -1112,13 +1073,12 @@ namespace lift_00714050 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F668[];
 
 extern void fn_00714050(void) {
     (void)mem_00B5F668;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714050
 
@@ -1128,13 +1088,12 @@ namespace lift_007140A0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F5A8[];
 
 extern void fn_007140A0(void) {
     (void)mem_00B5F5A8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007140A0
 
@@ -1144,13 +1103,12 @@ namespace lift_00714110 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F698[];
 
 extern void fn_00714110(void) {
     (void)mem_00B5F698;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714110
 
@@ -1160,13 +1118,12 @@ namespace lift_00714150 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F828[];
 
 extern void fn_00714150(void) {
     (void)mem_00B5F828;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714150
 
@@ -1176,13 +1133,12 @@ namespace lift_00714190 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F4F8[];
 
 extern void fn_00714190(void) {
     (void)mem_00B5F4F8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714190
 
@@ -1192,13 +1148,12 @@ namespace lift_007141D0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F3C8[];
 
 extern void fn_007141D0(void) {
     (void)mem_00B5F3C8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007141D0
 
@@ -1208,13 +1163,12 @@ namespace lift_00714210 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F6C0[];
 
 extern void fn_00714210(void) {
     (void)mem_00B5F6C0;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714210
 
@@ -1224,13 +1178,12 @@ namespace lift_00714250 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F7C8[];
 
 extern void fn_00714250(void) {
     (void)mem_00B5F7C8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714250
 
@@ -1240,13 +1193,12 @@ namespace lift_007142C0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F5C0[];
 
 extern void fn_007142C0(void) {
     (void)mem_00B5F5C0;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007142C0
 
@@ -1256,13 +1208,12 @@ namespace lift_00714300 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F6F0[];
 
 extern void fn_00714300(void) {
     (void)mem_00B5F6F0;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714300
 
@@ -1272,13 +1223,12 @@ namespace lift_00714340 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F680[];
 
 extern void fn_00714340(void) {
     (void)mem_00B5F680;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714340
 
@@ -1288,13 +1238,12 @@ namespace lift_00714380 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F638[];
 
 extern void fn_00714380(void) {
     (void)mem_00B5F638;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714380
 
@@ -1304,13 +1253,12 @@ namespace lift_007143C0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F3F8[];
 
 extern void fn_007143C0(void) {
     (void)mem_00B5F3F8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007143C0
 
@@ -1320,13 +1268,12 @@ namespace lift_00714430 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F3B0[];
 
 extern void fn_00714430(void) {
     (void)mem_00B5F3B0;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714430
 
@@ -1336,13 +1283,12 @@ namespace lift_007144A0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F550[];
 
 extern void fn_007144A0(void) {
     (void)mem_00B5F550;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007144A0
 
@@ -1352,13 +1298,12 @@ namespace lift_007144E0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F4B0[];
 
 extern void fn_007144E0(void) {
     (void)mem_00B5F4B0;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_007144E0
 
@@ -1368,13 +1313,12 @@ namespace lift_00714520 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F840[];
 
 extern void fn_00714520(void) {
     (void)mem_00B5F840;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714520
 
@@ -1384,13 +1328,12 @@ namespace lift_00714560 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00714060(void);
 
 extern uint8_t mem_00B5F7F8[];
 
 extern void fn_00714560(void) {
     (void)mem_00B5F7F8;
-    ext_00714060();
+    ext_00714060(static_cast<void*>(nullptr));
 }
 } // namespace lift_00714560
 
@@ -2167,11 +2110,10 @@ namespace lift_0071F060 {
 // @summary Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).
 // @field Unknown +0x00 uint32_t field_0x00
 
-extern void* ext_006D2160(void* ecx); // thunk_ResetAndFreeBuffer156
 
 void* fn_0071F060(void* ecx) {
     *static_cast<uint32_t*>(ecx) = 10053548;
-    return ext_006D2160(static_cast<uint8_t*>(ecx) + 8);
+    return (ext_006D2160(static_cast<uint8_t*>(ecx) + 8), static_cast<void*>(nullptr));
 }
 } // namespace lift_0071F060
 

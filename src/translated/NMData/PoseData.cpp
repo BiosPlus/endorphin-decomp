@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/PoseData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -37,17 +38,6 @@ namespace lift_005B0820 {
 // @field NMData::PoseData +0x64 std::string field_0x64
 // @field NMData::PoseData +0x80 uint32_t field_0x80
 
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
-extern void __thiscall ext_005877B0(void* self); // initState_005877B0
-extern void __thiscall ext_00593520(void* self); // initWithChildSubobject_00593520
-extern uint32_t __cdecl ext_00593710(std::string s); // ClassifyStringToken
-extern void __thiscall ext_00593910(void* self, void* node); // Transform::vfunc_21
-extern void __thiscall ext_005A2640(void* self, void* key, uint32_t val); // NMData::PoseData::insertUniqueChecked_005A2640
-extern void __thiscall ext_005B0780(void* self); // call_DestroyNodeChain
-extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern void __thiscall ext_0065F2A0(void* self); // dispatchFirstFieldToGlobal
 
 extern const char* mem_00A9F554;
 extern const char* mem_00A9F8D8;
@@ -76,7 +66,7 @@ struct CheckedVecIter {
 using GetStrFn = std::string* (__thiscall*)(void* self, std::string* out);
 
 void load_transform_map(void* xmlNode, const char* listTag, void* targetMap) {
-    void* listNode = ext_0063F530(xmlNode, listTag, 0, 1);
+    void* listNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(listTag)), 0, 1)));
     if (is_xml_sentinel(listNode)) {
         listNode = reinterpret_cast<void*>(0x00B53B30);
     }
@@ -98,14 +88,14 @@ void load_transform_map(void* xmlNode, const char* listTag, void* targetMap) {
         void* elem = *it.ptr;
         ext_00593910(transform, elem);
 
-        void* keyNode = ext_0063EFE0(elem, mem_00A9F838);
+        void* keyNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(elem, mem_00A9F838)));
         void** vtbl = *reinterpret_cast<void***>(keyNode);
         auto getStr = reinterpret_cast<GetStrFn>(vtbl[2]);
         std::string keyStr;
         getStr(keyNode, &keyStr);
 
         uint32_t valPtr = *reinterpret_cast<uint32_t*>(transform + 0xE4);
-        ext_005A2640(targetMap, &keyStr, valPtr);
+        ext_005A2640(targetMap, &keyStr, reinterpret_cast<const void*>(static_cast<uintptr_t>(valPtr)));
 
         ext_0065F2A0(transform + 0xE4);
         ext_005877B0(transform);
@@ -122,19 +112,19 @@ void __thiscall sub_005B0820(uint8_t* self, void* xmlNode) {
     (void)mem_00925134;
     ext_005B0780(self);
 
-    void* nameNode = ext_0063EFE0(xmlNode, mem_00A9F554);
+    void* nameNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F554)));
     ext_004275E0(self + 0x64, nameNode);
 
-    void* modeNode = ext_0063EFE0(xmlNode, mem_00A9F8D8);
+    void* modeNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F8D8)));
     if (is_xml_sentinel(modeNode)) {
         *reinterpret_cast<uint32_t*>(self + 0x80) = 0;
     } else {
-        void* modeNode2 = ext_0063EFE0(xmlNode, mem_00A9F8D8);
+        void* modeNode2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F8D8)));
         void** vtbl = *reinterpret_cast<void***>(modeNode2);
         auto getStr = reinterpret_cast<GetStrFn>(vtbl[2]);
         std::string modeStr;
         getStr(modeNode2, &modeStr);
-        *reinterpret_cast<uint32_t*>(self + 0x80) = ext_00593710(modeStr);
+        *reinterpret_cast<uint32_t*>(self + 0x80) = static_cast<uint32_t>(ext_00593710(&modeStr));
     }
 
     load_transform_map(xmlNode, mem_00A9F0C0, self + 0x04);
@@ -142,7 +132,7 @@ void __thiscall sub_005B0820(uint8_t* self, void* xmlNode) {
 
     uint8_t transform[0xF0];
     ext_00593520(transform);
-    void* rootNode = ext_0063F530(xmlNode, mem_00A9ED98, 0, 1);
+    void* rootNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9ED98)), 0, 1)));
     if (is_xml_sentinel(rootNode)) {
         rootNode = reinterpret_cast<void*>(0x00B53B30);
     }
@@ -182,18 +172,6 @@ extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_00925134; // "P{b"
 
-extern void* __thiscall ext_00640110(void* self, uint32_t tag); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern std::string* __cdecl ext_005937B0(std::string* out, uint32_t val); // nameForKind
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
-extern void __thiscall ext_00593520(void* self); // initWithChildSubobject_00593520
-extern void* __thiscall ext_00593D00(void* self, uint32_t arg); // AnimatableTransform::vfunc_2_off_4
-extern void* __thiscall ext_00593AE0(void* self, void* xmlNode); // Transform::vfunc_22
-extern void __thiscall ext_0063F8D0(void* self); // clearOwnedObjects
-extern void __thiscall ext_00640270(void* self, const std::string* name); // assignOrCreateChild
-extern void __thiscall ext_0065F2A0(void* self); // dispatchFirstFieldToGlobal
-extern void __thiscall ext_005877B0(void* self); // initState_005877B0
-extern void __thiscall ext_00486E30(void* self); // TreeIterator::increment
 
 namespace {
 
@@ -211,18 +189,18 @@ void serializeTransformMap(void* container, void* listNode, uint32_t itemTag) {
         ext_00593520(transformBuf);
 
         uint8_t* entry = reinterpret_cast<uint8_t*>(it.node) + 0x0C;
-        void* dst = ext_00593D00(transformBuf + 0x04, mem_00B40640);
+        void* dst = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00593D00(transformBuf + 0x04, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)))));
         std::memcpy(dst, entry + 0x1C, 0x40);
 
-        void* itemXml = ext_006404E0(listNode, itemTag);
-        void* serialized = ext_00593AE0(transformBuf, itemXml);
-        void* nameChild = ext_00640110(serialized, mem_00A9F838);
+        void* itemXml = ext_006404E0(listNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(itemTag)));
+        void* serialized = (ext_00593AE0(transformBuf, itemXml), static_cast<void*>(nullptr));
+        void* nameChild = ext_00640110(serialized, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
 
         const std::string* entryName = reinterpret_cast<const std::string*>(entry);
         const char* nameCStr = entryName->c_str();
         ext_0063F8D0(nameChild);
         std::string tmpName(nameCStr);
-        ext_00640270(nameChild, &tmpName);
+        ext_00640270(nameChild, const_cast<void*>(static_cast<const void*>(&tmpName)));
 
         ext_0065F2A0(transformBuf + 0xE4);
         ext_005877B0(transformBuf);
@@ -240,27 +218,27 @@ void* __thiscall fn_005B0370(void* self, void* xmlNode) {
     (void)mem_00925134;
     uint8_t* selfBytes = reinterpret_cast<uint8_t*>(self);
 
-    void* nameNode = ext_00640110(xmlNode, mem_00A9F554);
+    void* nameNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F554)));
     const std::string* selfName = reinterpret_cast<const std::string*>(selfBytes + 0x64);
     ext_00427550(&nameNode, selfName->c_str());
 
     std::string idStr;
     std::string* formattedId = ext_005937B0(&idStr, *reinterpret_cast<uint32_t*>(selfBytes + 0x80));
-    void* idNode = ext_00640110(xmlNode, mem_00A9F8D8);
+    void* idNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8D8)));
     ext_00427550(&idNode, formattedId->c_str());
 
-    void* firstListNode = ext_006404E0(xmlNode, mem_00A9F0C0);
+    void* firstListNode = ext_006404E0(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F0C0)));
     serializeTransformMap(selfBytes + 0x08, firstListNode, mem_00A9F0C4);
 
-    void* secondListNode = ext_006404E0(xmlNode, mem_00A9F200);
+    void* secondListNode = ext_006404E0(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F200)));
     serializeTransformMap(selfBytes + 0x18, secondListNode, mem_00A9F1F8);
 
     alignas(16) uint8_t rootTransform[0xF0];
     ext_00593520(rootTransform);
-    void* rootDst = ext_00593D00(rootTransform + 0x04, mem_00B40640);
+    void* rootDst = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00593D00(rootTransform + 0x04, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00B40640)))));
     std::memcpy(rootDst, selfBytes + 0x24, 0x40);
 
-    void* rootXml = ext_006404E0(xmlNode, mem_00A9ED98);
+    void* rootXml = ext_006404E0(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED98)));
     ext_00593AE0(rootTransform, rootXml);
 
     ext_0065F2A0(rootTransform + 0xE4);

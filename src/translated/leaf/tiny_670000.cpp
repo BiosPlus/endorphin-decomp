@@ -1,33 +1,25 @@
 // Translated C++20 unit: src/translated/leaf/tiny_670000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
 
-extern "C" void __fastcall ext_00671040(void* self); // cleanupSubObjects_00671040
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name popReturnToEdiAndRet4
 // @summary Pops the return address into edi and returns, releasing 4 bytes of stack arguments.
 extern "C" void __stdcall fn_0067AEE8() {
     // Branchless tiny leaf: restores edi from the stack, then returns popping 4 bytes of arguments.
 }
 extern "C" int32_t mem_00B59DB8;
-extern "C" void __fastcall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern "C" void __fastcall ext_004AEE60(void* self); // StdListClear
 extern "C" int mem_0098C254;
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 // @name cleanup_epilogue_pop_edi_stdcall4
 // @summary Stdcall (ret 4) epilogue fragment: restores the saved edi register and drops one stack argument; no other effect.
 extern "C" void __stdcall fn_0067AF28(void* arg) {
     (void)arg;
 }
-extern "C" void __fastcall ext_00679990(void* self); // PerfTimer::getElapsedMs
-extern "C" void __fastcall ext_0067A080(void* self); // LookupOrThrow
 extern "C" int mem_0098C5E4;
 
 // @name scalarDeletingDestructor
@@ -84,14 +76,14 @@ extern "C" void __fastcall fn_00679A50(void* self) {
 // @name thisAdjustor_0x14_findOrThrow
 // @summary This-adjustor thunk: adjusts `this` by +0x14 and tail-calls sub_0067A080.
 extern "C" void __fastcall fn_0067A0F0(void* self) {
-    ext_0067A080(static_cast<char*>(self) + 0x14);
+    ext_0067A080(static_cast<char*>(self) + 0x14, static_cast<const void*>(nullptr));
 }
 
 // [0x0067A100] sub_0067A100 (8 bytes)
 // @name thisAdjustor_0x24_findOrThrow
 // @summary This-adjustor thunk: adjusts `this` by +0x24 and tail-calls sub_0067A080.
 extern "C" void __fastcall fn_0067A100(void* self) {
-    ext_0067A080(static_cast<char*>(self) + 0x24);
+    ext_0067A080(static_cast<char*>(self) + 0x24, static_cast<const void*>(nullptr));
 }
 
 // [0x0067B2E0] sub_0067B2E0 (7 bytes)
@@ -228,7 +220,6 @@ void fn_00672060(void* self) {
 // [0x00673B60] sub_00673B60 (17 bytes)
 namespace lift_00673B60 {
 // Known callee 0x00687250: SubObject::getActiveSubobject (Returns the address of the +0x10 subobject when the flag at +0x68 is zero, otherwise the +0x54 subobject.)
-extern void* ext_00687250(void* self); // SubObject::getActiveSubobject
 
 // @name SubObject::getInlineOrDelegate
 // @class SubObject

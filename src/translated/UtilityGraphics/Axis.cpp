@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Axis.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00538570]
 namespace lift_00538570 {
@@ -14,7 +15,6 @@ extern void (__stdcall *mem_00925404)();
 extern const char* mem_00A9F420;
 extern const char* mem_00A9F428;
 extern const char* mem_00A9F430;
-extern void __cdecl ext_0054C800(const char* fmt, ...); // glPrintFormatted
 
 // @name UtilityGraphics::Axis::vfunc_22
 // @class UtilityGraphics::Axis

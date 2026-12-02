@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/classes/VMCActionDocManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00467F00] VMCActionDocManager::vfunc_13 (30 bytes)
 namespace lift_00467F00 {
-extern void ext_00467AC0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p); // VMCActionDocManager::showFileDialog_00467AC0
-extern void ext_00467780(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p); // VMCActionDocManager::buildFilterList_00467780
 
 // @name VMCActionDocManager::vfunc_13
 // @class VMCActionDocManager
@@ -12,9 +11,9 @@ extern void ext_00467780(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p); // 
 // @field VMCActionDocManager +0x00 void* field_0x00
 void fn_00467F00(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t p) {
     if (p != 0) {
-        ext_00467AC0(a0, a1, a2, p);
+        ext_00467AC0(reinterpret_cast<void*>(static_cast<uintptr_t>(a0)), reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), a2, p, static_cast<int>(0), static_cast<const char*>(nullptr));
     } else {
-        ext_00467780(a0, a1, a2, 0);
+        ext_00467780(reinterpret_cast<void*>(static_cast<uintptr_t>(a0)), static_cast<DWORD>(a1), static_cast<DWORD>(a2), static_cast<DWORD>(0), static_cast<DWORD>(0), static_cast<DWORD>(0));
     }
 }
 } // namespace lift_00467F00

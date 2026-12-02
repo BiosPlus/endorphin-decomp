@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ViewManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -29,10 +30,6 @@ extern uint32_t mem_00AE0CAC[];
 extern const char mem_0092F10C[]; // "true"
 extern void* mem_00924FF4;
 
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern uint32_t __thiscall ext_0063EFE0(uint32_t self, uint32_t name); // findItemByName
-extern uint32_t __thiscall ext_004275C0(uint32_t* self, void* out_str); // getDefaultConstantPtr
-extern void __thiscall ext_004B0930(void* self, uint32_t index, uint32_t flag); // SetFlagByIndex
 
 static bool is_xml_sentinel(uint32_t v) {
     return v == 0x00B53A34u || v == 0x00B53B30u || v == 0x00B53AB0u ||
@@ -53,15 +50,15 @@ void __thiscall fn_004B0C40(void* self, void* xml_node) {
     auto dtor_fn = reinterpret_cast<dtor_fn_t>(mem_00924FF4);
 
     for (uint32_t i = 0; i < 15; ++i) {
-        uint32_t entry = ext_0063EFE0(target, mem_00AE0CAC[i]);
+        uint32_t entry = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AE0CAC[i])));
         if (!is_xml_sentinel(entry)) {
             uint8_t str_buf[32]{};
             uint32_t tmp = entry;
-            uint32_t str_ptr = ext_004275C0(&tmp, str_buf);
+            uint32_t str_ptr = ext_004275C0(&tmp, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf)));
             flag = eq_fn(str_ptr, mem_0092F10C) ? 1 : 0;
             dtor_fn(str_buf);
         }
-        ext_004B0930(self, i, flag);
+        ext_004B0930(self, i, static_cast<uint8_t>(flag));
     }
 }
 } // namespace lift_004B0C40
@@ -69,13 +66,9 @@ void __thiscall fn_004B0C40(void* self, void* xml_node) {
 // [0x004B08D0] ViewManager::vfunc_3 (86 bytes)
 namespace lift_004B08D0 {
 // Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
-extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-extern void* ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
 // Known callee 0x004B08A0: hasBitFlag (Checks whether the bit flag corresponding to the given index is set in the object's flags field at +0x10.)
-extern bool ext_004B08A0(void* self, uint32_t index); // hasBitFlag
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
-extern void ext_00640A80(void* child, uint8_t flag); // ResetChildNameFromBool
 extern uint32_t mem_00A9F3E8;
 extern uint32_t mem_00AE0CAC[16];
 
@@ -89,7 +82,7 @@ void* fn_004B08D0(void* self, void* parent) {
         const char* slotName = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AE0CAC[i]));
         void* target = ext_00640110(child, slotName);
         bool flag = ext_004B08A0(self, i);
-        ext_00640A80(target, static_cast<uint8_t>(flag));
+        (static_cast<void>(static_cast<uint8_t>(flag)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(target))));
     }
     return parent;
 }

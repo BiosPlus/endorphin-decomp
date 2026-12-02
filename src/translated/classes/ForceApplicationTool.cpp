@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ForceApplicationTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ForceApplicationTool.h"
 
 // [0x00544070]
@@ -26,7 +27,6 @@ void __thiscall fn_00544070(void* self) {
 namespace lift_005441C0 {
 // Known callee 0x00552860: UnknownClass::SetIndexInRange (accepts index within [vfunc_2(), vfunc_3()],
 // stores 0.3f and the index on success, else stores -1 as the index).
-extern void ext_00552860(void* self, int32_t index); // SetIndexInRange
 
 // @name ForceApplicationTool::vfunc_28
 // @class ForceApplicationTool
@@ -75,9 +75,7 @@ uint32_t fn_00544040(void* self) {
 // [0x00544490] ForceApplicationTool::vfunc_31 (172 bytes)
 namespace lift_00544490 {
 // Known callee 0x00480430: initIdentity3x3IntoPadded (Builds a local 3x3 float identity matrix on the stack, runs sub_0067DAD0 and sub_0067B7F0 over it (once on the whole block and once per row), then copies it into the padded matrix at this via copyPacked3x3ToPaddedMatrix.)
-extern void ext_00480430(void* self); // initIdentity3x3IntoPadded
 // Known callee 0x005434C0: sub_005434C0 (Returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
-extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 // Win32/OpenGL IAT slots (OPENGL32!glPushMatrix, glMultMatrixf, glPopMatrix).
 extern void* mem_00925414; // ":tb"
 extern void* mem_009253C8; // ".sb"
@@ -158,7 +156,6 @@ namespace lift_005443A0 {
 // @field ForceApplicationTool +0xA8 void* field_0xA8
 
 
-extern void __cdecl ext_006A6C87(void* fn);
 
     extern uint32_t mem_00AF2940;
     extern float mem_00AF2900;
@@ -235,9 +232,6 @@ namespace lift_00543E40 {
 // @field ForceApplicationTool +0xA4 float field_0xA4
 // @field ForceApplicationTool +0xC4 float field_0xC4
 
-void* __thiscall ext_00640110(void* self, uint32_t tag);
-void __thiscall ext_00427550(void* self, const char* name);
-void __cdecl ext_00640BC0(void* self, float value);
 
 extern uint32_t mem_00A9F7C8;
 extern uint32_t mem_00A9F8E4;
@@ -246,24 +240,24 @@ extern uint32_t mem_00A9F038;
 extern uint32_t mem_00A9F6E4;
 
 void* __thiscall fn_00543E40(void* self, void* xmlNode) {
-    void* child1 = ext_00640110(xmlNode, mem_00A9F7C8);
+    void* child1 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7C8)));
     ext_00640BC0(child1, lift_field<float>(self, 0xA0));
 
-    void* child2 = ext_00640110(xmlNode, mem_00A9F8E4);
+    void* child2 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8E4)));
     ext_00640BC0(child2, lift_field<float>(self, 0xA4));
 
     uint32_t mode = lift_field<uint32_t>(self, 0x9C);
     if (mode == 1) {
-        void* child = ext_00640110(xmlNode, mem_00A9FA6C);
+        void* child = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
         const char* name = "Impulse";
         ext_00427550(&child, name);
     } else if (mode == 0) {
-        void* child = ext_00640110(xmlNode, mem_00A9FA6C);
+        void* child = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
         const char* name = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F038));
         ext_00427550(&child, name);
     }
 
-    void* child3 = ext_00640110(xmlNode, mem_00A9F6E4);
+    void* child3 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6E4)));
     ext_00640BC0(child3, lift_field<float>(self, 0xC4));
 
     return xmlNode;
@@ -281,11 +275,8 @@ namespace lift_00543F00 {
 // @field ForceApplicationTool +0xC4 float field_0xC4
 
 // Known callee 0x0063EFE0: sub_0063EFE0 (__thiscall lookup of an item by name under the container argument)
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x0046C0A0: parseFloatFromString (reads the string of the item in *slot, atof's it into *out)
-extern void ext_0046C0A0(float* out, const uint32_t* slot); // parseFloatFromString
 // Known callee 0x004275E0: assignVirtualString (assigns vtable[2] string of obj into dst)
-extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 
 // .data pointers holding C-string name keys used by the lookups
 extern const uint32_t mem_00A9F7C8;
@@ -310,26 +301,26 @@ void fn_00543F00(void* self, uint32_t arg1) {
     void* a1 = reinterpret_cast<void*>(static_cast<uintptr_t>(arg1));
 
     // Lookup A -> parse into +0xA0
-    uint32_t slot = ext_0063EFE0(a1, mem_00A9F7C8);
-    ext_0046C0A0(&lift_field<float>(self, 0xA0), &slot);
+    uint32_t slot = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7C8)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0xA0))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
 
     // Lookup B -> parse into +0xA4
-    slot = ext_0063EFE0(a1, mem_00A9F8E4);
-    ext_0046C0A0(&lift_field<float>(self, 0xA4), &slot);
+    slot = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8E4)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0xA4))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
 
     // Lookup C -> string compared to the .rdata literal at 0x00956258
     uint8_t str_buf[0x1C];
     reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE8))(str_buf);
-    uint32_t item_c = ext_0063EFE0(a1, mem_00A9FA6C);
-    ext_004275E0(str_buf, item_c);
+    uint32_t item_c = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
+    ext_004275E0(str_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(item_c)));
     const char* literal = "Impulse";
     bool equal = reinterpret_cast<str_eq_fn>(static_cast<uintptr_t>(mem_00924FC0))(str_buf, literal);
     lift_field<uint32_t>(self, 0x9C) = equal ? 1u : 0u;
 
     // Lookup D -> parse into +0xC4 (via a temporary float)
-    slot = ext_0063EFE0(a1, mem_00A9F6E4);
+    slot = ext_0063EFE0(a1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6E4)));
     float tmp = 0.0f;
-    ext_0046C0A0(&tmp, &slot);
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
     lift_field<float>(self, 0xC4) = tmp;
 
     // Clamp +0xC4: below 0.1 or above 1.0 becomes 0.1; NaN is left alone.
@@ -351,7 +342,6 @@ namespace lift_005440A0 {
 // @field ForceApplicationTool +0x88 void* field_0x88
 
 
-extern void __thiscall ext_0067E020(void* self, const float* pivot, const float* axis, float angle); // TransformMatrix::rotateAroundPivotAxisAngle
 
 void __thiscall fn_005440A0(void* self, const float* pivot, const float* axis, float angle) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -372,10 +362,6 @@ namespace lift_00544540 {
 extern const float mem_0093F8F0; // 0.01f
 extern const double mem_0092C508; // 0.1000000015
 
-void ext_0047FFA0(const float* a, float* out, const float* b);
-float __thiscall ext_00486850(const void* thisPtr, const void* other);
-void __thiscall ext_00543E00(void* self, float delta);
-uint32_t __thiscall ext_005434F0(void* self, const int32_t* arg0, const int32_t* arg1, uint32_t flags);
 
 // @name ForceApplicationTool::vfunc_15
 // @class ForceApplicationTool
@@ -401,7 +387,7 @@ uint32_t __thiscall fn_00544540(void* self, const int32_t* arg0, const int32_t* 
     }
 
     if (lift_field<int32_t>(self, 0xC0) != 0xA) {
-        ext_005434F0(lift_field<void*>(self, 0xA8), arg0, arg1, flags);
+        (static_cast<void>(arg0), static_cast<void>(arg1), static_cast<void>(flags), ext_005434F0(lift_field<void*>(self, 0xA8)));
         return 1;
     }
 

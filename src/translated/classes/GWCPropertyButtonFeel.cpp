@@ -1,17 +1,9 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyButtonFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B22A0] GWCPropertyButtonFeel::vfunc_5 (352 bytes)
 namespace lift_006B22A0 {
-extern void* ext_006A5C62(DWORD size); // thunk_MFC80_ord_762
-extern void* ext_006B4FF0(void* self, BYTE a, BYTE b, BYTE c); // initObjectWithSubobjectAndFlags
-extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
-extern void ext_006A5FFE(void* self, DWORD arg); // thunk_MFC80_ord_1280
-extern void ext_006A5F50(void* self, DWORD arg); // thunk_MFC80_ord_6067
-extern void ext_006A5E5A(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // thunk_MFC80_ord_4125
-extern void ext_006B5AE0(void* self, void* arg); // SomeClass::PaintSelectionTextLine
-extern void ext_006B6030(void* self, DWORD value, void* arg); // GWCPropertyButtonFeel::setValueAndForward
-extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5); // GWCPropertyFeel::vfunc_5
 
 extern void* mem_00925694;
 extern DWORD mem_00B5D20C;
@@ -32,20 +24,16 @@ using VirtualMethod7 = void (*)(void*, DWORD, DWORD, DWORD, DWORD*, DWORD, DWORD
 void fn_006B22A0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5) {
     void* ctrl = lift_field<void*>(self, 0x04);
     if (ctrl == nullptr) {
-        void* raw = ext_006A5C62(0xE0);
+        void* raw = ext_006A5C62(static_cast<uint32_t>(0xE0));
         if (raw != nullptr) {
-            ctrl = ext_006B4FF0(
-                raw,
-                lift_field<BYTE>(self, 0x10),
-                lift_field<BYTE>(self, 0x12),
-                lift_field<BYTE>(self, 0x11));
+            ctrl = ext_006B4FF0(raw, static_cast<uint8_t>(lift_field<BYTE>(self, 0x10)), static_cast<uint8_t>(lift_field<BYTE>(self, 0x12)), static_cast<uint8_t>(lift_field<BYTE>(self, 0x11)));
         } else {
             ctrl = nullptr;
         }
 
         void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
-        ext_006A5FFE(reinterpret_cast<BYTE*>(ctrl) + 0x5C, arg);
+        ext_006A5FFE(reinterpret_cast<BYTE*>(ctrl) + 0x5C, reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
 
         DWORD out[4] = {0, 0, 0, 0};
         void** vtbl = *reinterpret_cast<void***>(ctrl);
@@ -54,7 +42,7 @@ void fn_006B22A0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5) {
                lift_field<DWORD>(self, 0x0C), lift_field<DWORD>(self, 0x08), 0);
 
         if (lift_field<BYTE>(self, 0x13) != 0 && lift_field<BYTE>(self, 0x12) == 0) {
-            ext_006A5F50(ctrl, 0x00928B5D);
+            ext_006A5F50(ctrl, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00928B5D)));
         }
 
         lift_field<void*>(self, 0x04) = ctrl;
@@ -66,9 +54,9 @@ void fn_006B22A0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, void* a5) {
     sendMessageA(hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(sel), 0);
 
     DWORD bottomMinusOne = a4 - 1;
-    ext_006A5E5A(ctrl, a1, a2, a3 - a1, bottomMinusOne - a2, 1);
-    ext_006B5AE0(ctrl, a5);
-    ext_006B6030(ctrl, lift_field<DWORD>(a5, 0x4C), a5);
-    ext_006B0C10(self, a1, a2, a3, bottomMinusOne, a5);
+    ext_006A5E5A(ctrl, static_cast<int32_t>(a1), static_cast<int32_t>(a2), static_cast<int32_t>(a3 - a1), static_cast<int32_t>(bottomMinusOne - a2), static_cast<int32_t>(1));
+    ext_006B5AE0(ctrl, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a5)));
+    ext_006B6030(ctrl, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<DWORD>(a5, 0x4C))), static_cast<int>(reinterpret_cast<uintptr_t>(a5)));
+    (static_cast<void>(a1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(bottomMinusOne), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_006B22A0

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CMemDC.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CMemDC.h"
 
 // [0x0041B740] CMemDC::vfunc_27 (68 bytes)

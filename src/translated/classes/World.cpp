@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/World.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "World.h"
 #include <cstdint>
 #include <new>
@@ -11,17 +12,15 @@ namespace lift_0059C7E0 {
 // @class World
 // @summary Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).
 
-extern void ext_0059C770(void* arg); // setStage_0059C770
 
 void fn_0059C7E0() {
-    ext_0059C770(reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
+    ext_0059C770(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(0));
 }
 } // namespace lift_0059C7E0
 
 // [0x00594650] World::vfunc_1 (111 bytes)
 namespace lift_00594650 {
 // Callee 0x00586140: sub_00586140 (thiscall: self in ECX, one stack argument).
-extern void* ext_00586140(void* self, void* arg); // call_thunk_MSVCR80___RTDynamicCast
 // Metadata-only references (not called by these bytes; address taken only, no runtime effect).
 // Global string literal pointer loaded from 0x00A9EFF8 (value is 0x00986C98).
 extern void* mem_00A9EFF8;
@@ -70,8 +69,6 @@ void* fn_00594650(void* self, void* arg) {
 
 // [0x0059AA30] World::vfunc_6
 namespace lift_0059AA30 {
-extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
-extern void __thiscall ext_00479C80(void* self, void* first, void* last, void* dest, void* p4, void* p5, void* p6); // StringVector::insertRange
 extern void (*mem_00925134)(); // "P{b"
 extern void* (__thiscall* mem_00924FE4)(void* self, const char* s);
 extern void (__thiscall* mem_00924FF4)(void* self);
@@ -93,7 +90,7 @@ void __thiscall fn_0059AA30(void* self, void* vec) {
     if (v[1] > v[2]) {
         mem_00925134();
     }
-    ext_00479C80(vec, vec, last, member, innerVal, member, inner);
+    ext_00479C80(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(last)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(member)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(innerVal)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(member)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(inner)));
 
     if (*reinterpret_cast<void**>(base + 0x270) != nullptr) {
         alignas(4) uint8_t str[28];
@@ -112,10 +109,7 @@ namespace lift_0059AAF0 {
 // @field World +0x280 void* field_0x280
 
 // Known callee 0x0065F550: AnimatableTransform::vfunc_7 (thiscall, one stack arg).
-extern void ext_0065F550(void* self, void* dst); // AnimatableTransform::vfunc_7
 // Known callee 0x0059A2D0: identical-shape clone of StringVector::insertRange (ecx + 7 stack args).
-extern void ext_0059A2D0(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
-                         void* a5, void* a6, void* a7);
 // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -132,15 +126,12 @@ void fn_0059AAF0(void* self, void* arg) {
         mem_00925134();  // _invalid_parameter_noinfo
     }
 
-    ext_0059A2D0(arg, arg, b, edi, local, edi, ebp, arg);
+    (static_cast<void>(arg), ext_0059A2D0(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), b, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp))));
 }
 } // namespace lift_0059AAF0
 
 // [0x0059AFC0] World::vfunc_21 (165 bytes)
 namespace lift_0059AFC0 {
-extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2); // findNamedEntryValue_0063F530
-extern void ext_0059AB50(void* self, uint32_t status); // collectMatchingChildren_0059AB50
-extern uint32_t ext_0059AE40(void* self, uint32_t status, uint32_t param); // World::resetAndCollectNamedRecords_0059AE40
 
 extern uint32_t mem_00A9F26C;
 extern uint32_t mem_00AA2390;
@@ -161,10 +152,10 @@ static uint32_t normalizeStatus(uint32_t status) {
 // @field World +0x278 uint8_t field_0x278
 uint32_t fn_0059AFC0(void* self, void* arg) {
     uint32_t status1 = normalizeStatus(ext_0063F530(arg, mem_00A9F26C, 0, 1));
-    ext_0059AB50(self, status1);
+    ext_0059AB50(self, reinterpret_cast<void*>(static_cast<uintptr_t>(status1)));
 
     uint32_t status2 = normalizeStatus(ext_0063F530(arg, mem_00AA2390, 0, 1));
-    uint32_t result = ext_0059AE40(static_cast<uint8_t*>(self) + 0x278, status2, mem_00AA238C);
+    uint32_t result = (ext_0059AE40(static_cast<uint8_t*>(self) + 0x278, reinterpret_cast<void*>(static_cast<uintptr_t>(status2)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA238C))), static_cast<uint32_t>(0));
 
     lift_field<uint32_t>(self, 0xF4) = 1;
     return result;

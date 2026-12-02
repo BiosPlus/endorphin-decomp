@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/classes/EffectorSkeletal.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" uint32_t __thiscall ext_006944D0(uint32_t self, uint32_t arg); // Quaternion::fromMatrix
 
 // [0x00630C90] EffectorSkeletal::vfunc_31 (17 bytes)
 // @name EffectorSkeletal::vfunc_31
@@ -13,13 +13,11 @@ uint32_t __stdcall fn_00630C90(uint32_t first, uint32_t second) {
     // push eax          -> argument pushed for the callee
     // call ext_006720C0 -> result left in eax
     // ret 8             -> callee-cleans-two-arguments (stdcall)
-    return ext_006944D0(first, second);
+    return (ext_006944D0(reinterpret_cast<void*>(static_cast<uintptr_t>(first)), reinterpret_cast<void*>(static_cast<uintptr_t>(second))), static_cast<uint32_t>(0));
 }
 
 // [0x006310F0] EffectorSkeletal::vfunc_19 (12 bytes)
 namespace lift_006310F0 {
-extern uint32_t __thiscall ext_00630370(uint32_t self, uint32_t arg); // setFieldC4
-extern uint32_t __thiscall ext_00630DD0(uint32_t self); // setOrthoTripleAndSetFlag
 
 // @name EffectorSkeletal::vfunc_19
 // @class EffectorSkeletal
@@ -45,10 +43,6 @@ namespace lift_00630D00 {
 // @field EffectorSkeletal +0xF0 float field_0xF0
 
 // Callee conventions: __thiscall (ecx = this), stack args callee-cleaned.
-extern void* __thiscall ext_006035D0(void* self, void* arg); // copyRecordData
-extern void __thiscall ext_00630CB0(void* self, float value); // initTimerState
-extern void* __thiscall ext_006305A0(void* self); // getOrInitSubobject114
-extern void __thiscall ext_006304B0(void* self, const void* value); // setVec3At90AndSetFlagF5
 
 void* fn_00630D00(void* self) {
     unsigned char* base = static_cast<unsigned char*>(self);
@@ -74,11 +68,8 @@ void* fn_00630D00(void* self) {
 namespace lift_00630D40 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // cdecl, 5 stack arguments (caller pops).
-extern void* ext_006A6E9E(void* obj, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x006035D0: sub_006035D0 (157B). Original calling convention: ecx = object, one stack argument; returns pointer in eax.
-extern void* ext_006035D0(void* ecx_obj, void* stack_arg); // copyRecordData
 // Known callee 0x00630CB0: sub_00630CB0 (43B). Original calling convention: ecx = object, one float stack argument.
-extern void ext_00630CB0(void* ecx_obj, float stack_arg); // initTimerState
 
 // RTTI TypeDescriptor addresses used by the dynamic cast (image data, not dereferenced here).
 extern char mem_00A93768[];
@@ -138,7 +129,6 @@ extern void (__thiscall* mem_00924FF4)(void* self);
 // Literal "Normal" in .rdata.
 extern const char mem_00979AF8[]; // "Normal"
 // Helper at 0x005DFAD0: thiscall(this = self+0x0C, arg0 = self+0x08, arg1 = &str), returns object pointer.
-extern void* __thiscall ext_005DFAD0(void* self, void* arg0, void* arg1); // NestedTreeMap::lowerBoundValue
 
 // @name EffectorSkeletal::vfunc_22
 // @class EffectorSkeletal
@@ -153,9 +143,7 @@ void __thiscall fn_00630A70(void* self, float scale) {
     alignas(8) unsigned char str[0x1C];
     mem_00924FE4(str, mem_00979AF8);
 
-    void* obj = ext_005DFAD0(lift_field<void*>(self, 0x0C),
-                             lift_field<void*>(self, 0x08),
-                             str);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08))), str)));
 
     mem_00924FF4(str);
 
@@ -182,7 +170,6 @@ void __thiscall fn_00630A70(void* self, float scale) {
 namespace lift_00630B20 {
 // Callee 0x005DFAD0: thiscall(ecx = self->+0x0C, arg1 = self->+0x08, arg2 = &std::string("Normal")),
 // returns an effector object pointer (or null).
-extern void* __thiscall ext_005DFAD0(void* self, void* arg1, void* arg2); // NestedTreeMap::lowerBoundValue
 // IAT slots: MSVCP80 std::string ctor(const char*) and dtor, called through [mem_*].
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -224,9 +211,7 @@ void fn_00630B20(void* self, float scale) {
     reinterpret_cast<StringCtorFn>(iat_target(&mem_00924FE4))(
         name_str, reinterpret_cast<const char*>(&mem_00979AF8));
 
-    void* effector = ext_005DFAD0(lift_field<void*>(self, 0x0C),
-                                  lift_field<void*>(self, 0x08),
-                                  name_str);
+    void* effector = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08))), name_str)));
 
     reinterpret_cast<StringDtorFn>(iat_target(&mem_00924FF4))(name_str);
 
@@ -256,8 +241,6 @@ namespace lift_00630EA0 {
 // @field EffectorSkeletal +0xEC float field_0xEC
 
 
-uint32_t __thiscall ext_005DFAD0(void* self, uint32_t key, const void* name);
-void __thiscall ext_00630CB0(void* self, float value);
 
 void __thiscall fn_00630EA0(void* self, const void* name) {
     uint32_t key = lift_field<uint32_t>(self, 0x08);
@@ -291,7 +274,6 @@ void __thiscall fn_00630EA0(void* self, const void* name) {
 
 // [0x00630BD0]
 namespace lift_00630BD0 {
-extern uint32_t ext_005DFAD0(void* self, uint32_t key, const void* name); // NestedTreeMap::lowerBoundValue
 extern const char mem_00979AF8[]; // "Normal"
 extern void (__thiscall* mem_00924FE4)(void*, const char*);
 extern void (__thiscall* mem_00924FF4)(void*);
@@ -333,9 +315,7 @@ extern void (__thiscall* mem_00924FF4)(void* self);
 // Literal "Normal" in .rdata.
 extern const char mem_00979AF8[]; // "Normal"
 // Helper at 0x005DFAD0: thiscall(this = self+0x0C, arg0 = self+0x08, arg1 = &str), returns object pointer.
-extern void* __thiscall ext_005DFAD0(void* self, void* arg0, void* arg1); // NestedTreeMap::lowerBoundValue
 // Helper at 0x00630CB0 (sub_00630CB0, 43B): thiscall(this = self, float arg0).
-extern void __thiscall ext_00630CB0(void* self, float v); // initTimerState
 
 // @name EffectorSkeletal::vfunc_21
 // @class EffectorSkeletal
@@ -356,9 +336,7 @@ void __thiscall fn_00630F80(void* self, float scale) {
     alignas(8) unsigned char str[0x1C];
     mem_00924FE4(str, mem_00979AF8);
 
-    void* obj = ext_005DFAD0(lift_field<void*>(self, 0x0C),
-                             lift_field<void*>(self, 0x08),
-                             str);
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DFAD0(lift_field<void*>(self, 0x0C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x08))), str)));
 
     mem_00924FF4(str);
 
@@ -392,9 +370,7 @@ void __thiscall fn_00630F80(void* self, float scale) {
 namespace lift_00630F60 {
 // Known callee 0x005DFBC0: Unknown::copyResolveDispatch_005DFBC0 (Copy the std::string argument into a local, resolve it via the subobject at +0x04, then dispatch the resolved pointer and the copied value through sub_005DFB10.)
 // Signature: DWORD __thiscall (void* self, void* hidden, const void* arg)
-extern uint32_t __thiscall ext_005DFBC0(uint32_t self, uint32_t hidden, uint32_t arg); // EffectorSkeletal::copyResolveDispatch_005DFBC0
 // Signature: sub_00630D90 is __thiscall with one stack argument; result is unused here.
-extern uint32_t __thiscall ext_00630D90(uint32_t self, uint32_t arg); // setOrthoTripleAndClearFlag
 
 // @name EffectorSkeletal::vfunc_16
 // @class EffectorSkeletal
@@ -405,7 +381,7 @@ void fn_00630F60(uint32_t self, uint32_t arg) {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
     uint32_t hidden = *reinterpret_cast<uint32_t*>(obj + 0x08);
     uint32_t subSelf = *reinterpret_cast<uint32_t*>(obj + 0x10);
-    uint32_t result = ext_005DFBC0(subSelf, hidden, arg);
+    uint32_t result = static_cast<uint32_t>(ext_005DFBC0(reinterpret_cast<void*>(static_cast<uintptr_t>(subSelf)), reinterpret_cast<void*>(static_cast<uintptr_t>(hidden)), reinterpret_cast<const void*>(static_cast<uintptr_t>(arg))));
     ext_00630D90(self, result);
 }
 } // namespace lift_00630F60

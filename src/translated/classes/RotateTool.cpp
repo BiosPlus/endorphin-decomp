@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/RotateTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00546760] RotateTool::vfunc_29 (31 bytes)
 namespace lift_00546760 {
 // Known callee 0x005528A0: SubObject::resetScaleAndIndex (Sets the float at +0x0C to 1.0f and the int32 at +0x10 to -1 on the object passed in ecx.)
-extern void __fastcall ext_005528A0(void* self); // SubObject::resetScaleAndIndex
 
 // @name RotateTool::vfunc_29
 // @class RotateTool
@@ -21,7 +21,6 @@ void fn_00546760(void* self) {
 // [0x00546780] RotateTool::vfunc_28 (92 bytes)
 namespace lift_00546780 {
 // Known callee 0x00552860: UnknownClass::SetIndexInRange (Accepts an index if it lies within [vfunc_2(), vfunc_3()]; stores 0.3f and the index on success, else stores -1 as the index.)
-extern void ext_00552860(void* self); // SetIndexInRange
 
 // @name RotateTool::vfunc_28
 // @class RotateTool
@@ -44,11 +43,11 @@ void fn_00546780(void* self, int32_t /*arg1*/, int32_t mode) {
     }
 
     if (bytes[0xE4] != 0) {
-        ext_00552860(bytes + 0xB8);
+        ext_00552860(bytes + 0xB8, static_cast<int32_t>(0));
         return;
     }
 
-    ext_00552860(bytes + 0x98);
+    ext_00552860(bytes + 0x98, static_cast<int32_t>(0));
     slot80(self);
 }
 } // namespace lift_00546780
@@ -124,9 +123,6 @@ namespace lift_00546870 {
 // @field RotateTool +0xE4 uint8_t field_0xE4
 // @field RotateTool +0xE6 uint8_t field_0xE6
 
-extern void ext_00543470(void* self); // CameraTool::vfunc_32
-extern float* ext_004F9950(void* self, float* out); // copyVec3WithZeroW_004F9950
-extern bool ext_00546570(const float* self, const float* other); // Vec4::operator!=
 
 template <typename T>
 static T& fld(void* base, std::size_t off) {
@@ -150,9 +146,9 @@ void RotateTool_vfunc_32(void* self) {
 
     float outA[4];
     float outB[4];
-    float* a = ext_004F9950(copy1, outA);
-    float* b = ext_004F9950(copy2, outB);
-    const bool changed = ext_00546570(b, a);
+    float* a = (ext_004F9950(copy1, outA), static_cast<float*>(nullptr));
+    float* b = (ext_004F9950(copy2, outB), static_cast<float*>(nullptr));
+    const bool changed = ext_00546570(static_cast<const void*>(b), static_cast<const void*>(a));
 
     bool reset = (fld<uint8_t>(self, 0xE4) != 0) || (fld<uint8_t>(self, 0xE6) != 0);
     if (!reset) {
@@ -199,7 +195,6 @@ void RotateTool_vfunc_32(void* self) {
 // [0x00546610] RotateTool::vfunc_31 (335 bytes)
 namespace lift_00546610 {
 // Known callee 0x005434C0: sub_005434C0 (returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
-extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL32 IAT slots (called through the slot pointer).
 extern void* mem_00925424;  // glIsEnabled
@@ -345,13 +340,6 @@ namespace lift_00546990 {
 // @field RotateTool +0xE4 uint8_t field_0xE4
 
 
-extern void __thiscall ext_006943B0(void* self, float* dest, const float* src); // Vec4::transformByMatrixCopy
-extern void __thiscall ext_00694480(void* self, const float* mat); // Vec4::transformByInverseMatrix
-extern void __thiscall ext_005465D0(void* self, const float* src); // Vec4::transformByMatrixInPlace
-extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
-extern float* __thiscall ext_00540D60(float* self); // Vec3::normalize
-extern void __thiscall ext_006936C0(const float* dirA, float* outAxis, float* outAngle, const float* dirB); // Vector3::thunk_angleAxisTo
-extern void __thiscall ext_0067E020(void* self, const float* axis, const float* pivot, float angle); // TransformMatrix::rotateAroundPivotAxisAngle
 
 extern float mem_00956054; // 0.07f
 
@@ -487,9 +475,9 @@ uint8_t __thiscall fn_00546990(void* self, const int32_t* prevPos, const int32_t
 
     float dirA[4];
     float dirB[4];
-    float* normA = ext_00540D60(ext_0047FFA0(vecA, dirA, pivot));
+    float* normA = ext_00540D60((ext_0047FFA0(vecA, dirA, pivot), static_cast<float*>(nullptr)));
     float dirACopy[4] = {normA[0], normA[1], normA[2], normA[3]};
-    float* normB = ext_00540D60(ext_0047FFA0(vecB, dirB, pivot));
+    float* normB = ext_00540D60((ext_0047FFA0(vecB, dirB, pivot), static_cast<float*>(nullptr)));
     float dirBCopy[4] = {normB[0], normB[1], normB[2], normB[3]};
 
     float angle = 0.0f;

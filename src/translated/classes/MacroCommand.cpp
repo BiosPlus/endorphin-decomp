@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/MacroCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00665840] MacroCommand::vfunc_3 (33 bytes)
 namespace lift_00665840 {

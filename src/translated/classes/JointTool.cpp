@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/JointTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "JointTool.h"
 
 // [0x005470F0]
@@ -32,7 +33,6 @@ void JointTool_vfunc_23(void* self) {
 // [0x00545850] JointTool::vfunc_31 (134 bytes)
 namespace lift_00545850 {
 // Known callee 0x005434C0: sub_005434C0 (Returns 1 if this->field_0x88 is null; otherwise tail-dispatches vtable slot 8 (+0x20) on the object at field_0x88 and returns its result.)
-extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL32 import slots (IAT entries holding function pointers).
 extern void* mem_00925414;   // glPushMatrix

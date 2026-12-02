@@ -1,14 +1,13 @@
 // Translated C++20 unit: src/translated/NMCamera/Perspective.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Callee 0x006A6DE0: takes the x87 top-of-stack value as a double and returns a
 // 32-bit integer in eax (round/convert helper; callers pre-add the half offset).
-extern "C" int32_t ext_006A6DE0(double rounded);
 // Constant 0.5 (double) in .rdata.
 extern "C" const double mem_00993828; // 0.5
 
 // 32-bit integer in eax (round/convert helper; callers pre-add the half offset).
-extern "C" int32_t ext_006A6DE0(double rounded);
 // Constant 0.5 (double) in .rdata.
 extern "C" const double mem_00993828; // 0.5
 // @field NMCamera::Perspective +0xB0 double field_0xB0
@@ -92,9 +91,6 @@ namespace lift_00552270 {
 // @summary Applies the perspective projection matrix using gluPerspective.
 // @field NMCamera::Perspective +0xC0 double field_0xC0
 
-extern double __fastcall ext_005481A0(void* self); // getDoubleValueOrFallback
-extern double __fastcall ext_005481C0(void* self); // GetFloatFromChildOrDouble
-extern void __stdcall ext_0063E048(double fovy, double aspect, double zNear, double zFar); // thunk_GLU32_gluPerspective
 
 void __fastcall fn_00552270(void* self) {
     double zFar = ext_005481A0(self);
@@ -110,9 +106,7 @@ void __fastcall fn_00552270(void* self) {
 // [0x005526A0] NMCamera::Perspective::vfunc_5 (124 bytes)
 namespace lift_005526A0 {
 // Known callee 0x005B11E0: ReadFloatArrayElement (thiscall, ret 4). Returns float element `index` of the array at this+0x10.
-extern float ext_005B11E0(void* self, int32_t index); // ReadFloatArrayElement
 // Known callee 0x005D0670: sub_005D06D0 (ecx = field_0xA0 value). Returns float.
-extern float ext_005D0670(uint32_t ecx); // readFloatAtIndex3
 // .rdata double 25.4 (constant)
 extern double mem_009574F0; // 25.39999962
 // global double used when field_0xA0 is null
@@ -131,7 +125,7 @@ float fn_005526A0(void* self, const float* arg) {
         const float v1 = ext_005B11E0(elem_self, 2);
 
         const double scaled = static_cast<double>(*arg) * static_cast<double>(v1) * mem_009574F0;
-        const float r = ext_005D0670(a0);
+        const float r = ext_005D0670(reinterpret_cast<void*>(static_cast<uintptr_t>(a0)));
         const double q = scaled / static_cast<double>(r);
         return std::fabs(static_cast<float>(q));
     }
@@ -145,12 +139,9 @@ float fn_005526A0(void* self, const float* arg) {
 namespace lift_00552490 {
 // Known callee 0x0047FFA0: Vector4Subtract_0047FFA0. out[i] = a[i] - b[i] for i in 0..3.
 // Caller reads the result through the returned pointer (eax), so it is modelled as returning out.
-extern float* ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
 // Known callee 0x0053B470: sub_0053B470 (56B, thiscall). Takes this=P+0x20, out ptr, scalar -1.0f.
 // Caller reads the result through the returned pointer (eax), so it is modelled as returning out.
-extern float* ext_0053B470(void* self, float* out, float scale); // scaleVec4
 // Known callee 0x00540D60: Vec3::normalize. Normalizes the first 3 floats in place, returns this.
-extern void* ext_00540D60(float* self); // Vec3::normalize
 // .rdata float -1.0f (u32 0xBF800000).
 extern const float mem_0093F7B8; // -1f
 // Global dword passed as the argument to the vtable slot-5 call on the object at field_0xA0+4.
@@ -182,9 +173,7 @@ void fn_00552490(void* self, const float* arg) {
         float* p = vcallSlot5(a0);
         src = ext_0053B470(static_cast<uint8_t*>(static_cast<void*>(p)) + 0x20, tmpA, mem_0093F7B8);
     } else {
-        src = ext_0047FFA0(reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0x80),
-                           tmpB,
-                           reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0xE8));
+        src = (ext_0047FFA0(reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0x80), tmpB, reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0xE8)), static_cast<float*>(nullptr));
     }
     for (int i = 0; i < 4; ++i) v[i] = src[i];
 
@@ -222,10 +211,6 @@ void fn_00552490(void* self, const float* arg) {
 
 // [0x005523E0]
 namespace lift_005523E0 {
-void __thiscall ext_00548390(void* self, void* arg);
-uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
-uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c);
-void __cdecl ext_00517FC0(void* unused, double* outVal);
 extern uint32_t mem_00A9EEE4;
 
 static inline bool is_lookup_hit(uint32_t v) {
@@ -264,13 +249,9 @@ void __thiscall fn_005523E0(uint8_t* self, void* name) {
 // [0x005521E0] NMCamera::Perspective::vfunc_2 (99 bytes)
 namespace lift_005521E0 {
 // Known callee 0x00640110: thiscall lookup on props by key, returns a pointer.
-extern void* __thiscall ext_00640110(void* self, const char* key); // findOrCreateChild_00640110
 // Known callee 0x00640AD0: cdecl (void* obj, double value).
-extern void __cdecl ext_00640AD0(void* obj, double value); // setDoubleValue
 // Known callee 0x00427550: ResetChildAndAssignName (thiscall; self is the address of a slot holding the child pointer).
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x00548A20: Camera::vfunc_2 (thiscall, one stack arg).
-extern void __thiscall ext_00548A20(void* self, void* arg); // Camera::vfunc_2
 
 // Rodata / data references.
 extern const char mem_009574E0[];    // .rdata "fieldOfView"
@@ -318,11 +299,6 @@ namespace lift_005525A0 {
 // @field NMCamera::Perspective +0xB8 double field_0xB8
 
 
-uintptr_t __thiscall ext_004875A0(uintptr_t this_ptr, uintptr_t out_mat, uintptr_t in_mat);
-void __thiscall ext_00548150(uintptr_t this_ptr, uintptr_t mat_ptr);
-void __thiscall ext_00551D20(uintptr_t this_ptr);
-uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index);
-uintptr_t __thiscall ext_006943B0(uintptr_t this_ptr, uintptr_t out_ptr, uintptr_t mat_ptr);
 
 void __thiscall sub_005525A0(uintptr_t this_ptr, int32_t x, int32_t y, uintptr_t mat_ptr, uintptr_t out_ptr) {
     float row3[4];
@@ -345,14 +321,14 @@ void __thiscall sub_005525A0(uintptr_t this_ptr, int32_t x, int32_t y, uintptr_t
         0.0f, 0.0f, 1.0f, 0.0f,
         0.0f, 0.0f, 0.0f, 1.0f
     };
-    ext_00548150(this_ptr, reinterpret_cast<uintptr_t>(mat));
+    ext_00548150(reinterpret_cast<void*>(static_cast<uintptr_t>(this_ptr)), reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(mat))));
 
     float inv_mat[16];
-    ext_004875A0(mat_ptr, reinterpret_cast<uintptr_t>(inv_mat), reinterpret_cast<uintptr_t>(mat));
-    ext_00551D20(reinterpret_cast<uintptr_t>(inv_mat));
+    ext_004875A0(reinterpret_cast<const float*>(static_cast<uintptr_t>(mat_ptr)), reinterpret_cast<float*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(inv_mat))), reinterpret_cast<const float*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(mat))));
+    ext_00551D20(reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(inv_mat))));
 
     float tmp[4];
-    uintptr_t res_ptr = ext_006943B0(out_ptr, reinterpret_cast<uintptr_t>(tmp), reinterpret_cast<uintptr_t>(inv_mat));
+    uintptr_t res_ptr = (ext_006943B0(reinterpret_cast<void*>(static_cast<uintptr_t>(out_ptr)), reinterpret_cast<float*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(tmp))), reinterpret_cast<const float*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(inv_mat)))), static_cast<uintptr_t>(0));
     const float* res = reinterpret_cast<const float*>(res_ptr);
     out[0] = res[0];
     out[1] = res[1];

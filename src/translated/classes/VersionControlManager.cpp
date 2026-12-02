@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/VersionControlManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -36,11 +37,6 @@ namespace lift_004A97D0 {
 // @field VersionControlManager +0x10 uint32_t field_0x10
 // @field VersionControlManager +0x14 uint32_t field_0x14
 
-extern void* ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
-extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void ext_0063F8D0(void* self); // clearOwnedObjects
-extern void ext_00640270(void* self, void* name); // assignOrCreateChild
 
 extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str
 extern int mem_00924FE4;  // IAT slot: MSVCP80 std::string(const char*) ctor
@@ -90,15 +86,10 @@ void fn_004A97D0(void* self, void* root) {
 // [0x004A9900]
 namespace lift_004A9900 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall, one C-string argument; searches a vector at +0x3c, returns item or sentinel).
-extern void* ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (cdecl; vtable[2] on obj yields a temp std::string assigned into dst).
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x004A96E0: FindStringTableIndex (cdecl, one std::string key; returns matching table index or 0).
-extern uint32_t ext_004A96E0(const void* key); // FindStringTableIndex
 // Known callee 0x0063F530: named-entry finder (thiscall, three stack DWORD args; returns DWORD).
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x004A9760: NameTableFindIndex (thiscall by call site, one std::string argument; returns index).
-extern int ext_004A9760(void* self, const void* name); // NameTableFindIndex
 // NUL-terminated string literal at 0x009414D0 (.rdata), used as the lookup name.
 extern const char mem_009414D0[]; // "System"
 // MSVCP80 import slots (std::string ctor/dtor/c_str/operator=) referenced by the original asm; metadata only.
@@ -125,7 +116,7 @@ void __thiscall fn_004A9900(void* self, void* obj) {
     std::string key;   // original stack string at esp+0x2c
     std::string name;  // original stack string at esp+0x10
 
-    void* item = ext_0063EFE0(obj, mem_009414D0);
+    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(obj, mem_009414D0)));
     ext_004275E0(&key, item);
     lift_field<uint32_t>(base, 0x4) = ext_004A96E0(&key);
 
@@ -143,7 +134,7 @@ void __thiscall fn_004A9900(void* self, void* obj) {
     for (int i = 0; i < 4; ++i) {
         const std::string* entry =
             reinterpret_cast<const std::string*>(static_cast<uintptr_t>(0x00ADF290u + 28u * i));
-        void* found = ext_0063EFE0(ctxObj, entry->c_str());
+        void* found = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(ctxObj, entry->c_str())));
 
         std::string tmp;
         void** vt = *reinterpret_cast<void***>(found);
@@ -152,7 +143,7 @@ void __thiscall fn_004A9900(void* self, void* obj) {
         name = *static_cast<std::string*>(ret);
 
         lift_field<uint32_t>(base, 0x8 + 4 * i) =
-            static_cast<uint32_t>(ext_004A9760(self, &name));
+            static_cast<uint32_t>((static_cast<void>(&name), ext_004A9760(self)));
     }
 }
 } // namespace lift_004A9900

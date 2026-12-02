@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/StateMachine/State.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0051F9C0] StateMachine::State::vfunc_9 (17 bytes)
 // @name StateMachine::State::vfunc_9
@@ -45,20 +46,17 @@ uint32_t __thiscall fn_0051DE30(void* self) {
 
 // [0x0051EBB0]
 namespace lift_0051EBB0 {
-extern uint32_t __thiscall ext_00501140(void* self, uint32_t arg); // ValidatedCursorAdvance_00501140
-extern void ext_006721F0(void* arg0, uint32_t arg1); // InitFirstDwordSeedSecondAndStore_006721F0
-extern void __thiscall ext_0065F450(void* self, void* arg); // Character::vfunc_2
 
 // @name StateMachine::State::vfunc_2
 // @class StateMachine::State
 // @summary Forwards a stack argument to the sub-object at +0x158; if it yields a nonzero result, calls ext_006721F0, otherwise calls Character::vfunc_2. Returns the first argument.
 // @field StateMachine::State +0x158 uint8_t field_0x158 (sub-object; only its address is taken)
 void* fn_0051EBB0(void* self, void* a1, uint32_t a2) {
-    uint32_t sel = ext_00501140(static_cast<uint8_t*>(self) + 0x158, a2);
+    uint32_t sel = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00501140(static_cast<uint8_t*>(self) + 0x158, static_cast<DWORD>(a2))));
     if (sel != 0) {
-        ext_006721F0(a1, sel);
+        ext_006721F0(a1, static_cast<DWORD>(sel));
     } else {
-        ext_0065F450(self, a1);
+        ext_0065F450(self, a1, static_cast<uint32_t>(0));
     }
     return a1;
 }

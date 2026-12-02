@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/SpinButtonStates/ClickedDownState.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004587A0]
 namespace lift_004587A0 {
@@ -8,7 +9,6 @@ namespace lift_004587A0 {
 // @summary Kills timers 2 and 3 on the owner object stored at self+0x08.
 // @field SpinButtonStates::ClickedDownState +0x08 void* field_0x08
 
-extern BOOL ext_004586C0(void* self, UINT_PTR timerId); // KillOwnerTimerWithId
 
 struct ClickedDownState {
     unsigned char _pad_0x00[0x08];
@@ -24,7 +24,6 @@ void vfunc_2(ClickedDownState* self) {
 // [0x00458790] SpinButtonStates::ClickedDownState::vfunc_1 (16 bytes)
 namespace lift_00458790 {
 // Known callee 0x004586A0: StartOwnerTimerWithId (Starts a Win32 timer (no callback) with the given id and interval on the owner window stored at self+0x20.)
-extern void ext_004586A0(void* self, UINT_PTR nIDEvent, UINT uElapse); // SetTimerOnWindow
 
 // @name SpinButtonStates::ClickedDownState::vfunc_1
 // @class SpinButtonStates::ClickedDownState
@@ -40,9 +39,7 @@ void fn_00458790(void* self) {
 namespace lift_00458900 {
 // Known callee 0x006A5EC0: thunk_MFC80_ord_2654 (IAT jump thunk forwarding to MFC80!ord_2654.)
 // Takes its argument in ecx and returns a value in eax.
-extern uintptr_t ext_006A5EC0(void* self); // thunk_MFC80_ord_2654
 // Known callee 0x00458860: Unknown::setCurrentByIndex (Releases the current element via vtable slot 2, selects element `index` from the array at +0x04..+0x08, stores it as current at +0x10, and invokes its vtable slot 1.)
-extern void ext_00458860(void* self, uint32_t index); // selectItemByIndex
 
 // Thiscall virtual slot taking one pointer-sized argument (ecx = object, arg on stack).
 using VSlotArgFn = void (*)(void* self, uintptr_t arg);
@@ -58,12 +55,12 @@ void fn_00458900(void* self) {
 
     void* obj = lift_field<void*>(s, 0x04);
     void** vt = *reinterpret_cast<void***>(obj);
-    uintptr_t r0 = ext_006A5EC0(lift_field<void*>(s, 0x08));
+    uintptr_t r0 = static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5EC0(lift_field<void*>(s, 0x08))));
     reinterpret_cast<VSlotArgFn>(vt[1])(obj, r0);
 
     obj = lift_field<void*>(s, 0x04);
     vt = *reinterpret_cast<void***>(obj);
-    uintptr_t r1 = ext_006A5EC0(lift_field<void*>(s, 0x08));
+    uintptr_t r1 = static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5EC0(lift_field<void*>(s, 0x08))));
     reinterpret_cast<VSlotArgFn>(vt[2])(lift_field<void*>(s, 0x04), r1);
 
     ext_00458860(lift_field<void*>(s, 0x0C), 0);
@@ -74,11 +71,8 @@ void fn_00458900(void* self) {
 namespace lift_00458740 {
 // Known callee 0x006A5EC0: thunk_MFC80_ord_2654 (IAT jump thunk forwarding to MFC80!ord_2654.)
 // Caller loads ecx from self+0x08 before the call; the result in eax is forwarded as an argument.
-extern UINT_PTR ext_006A5EC0(void* ecx); // thunk_MFC80_ord_2654
 // Known callee 0x004586C0: KillOwnerTimerWithId (Kills the timer identified by the argument, owned by the window handle at self+0x20.)
-extern BOOL ext_004586C0(void* self, UINT_PTR timerId); // KillOwnerTimerWithId
 // Known callee 0x004586A0: StartOwnerTimerWithId (Starts a Win32 timer (no callback) with the given id and interval on the owner window stored at self+0x20.)
-extern void ext_004586A0(void* self, UINT_PTR nIDEvent, UINT uElapse); // SetTimerOnWindow
 
 // @name SpinButtonStates::ClickedDownState::vfunc_3
 // @class SpinButtonStates::ClickedDownState
@@ -91,7 +85,7 @@ void fn_00458740(void* self, UINT arg) {
         void* owner = lift_field<void*>(self, 0x08);
         void** vtbl = *reinterpret_cast<void***>(child);
 
-        UINT_PTR result = ext_006A5EC0(owner);
+        UINT_PTR result = static_cast<UINT_PTR>(reinterpret_cast<uintptr_t>(ext_006A5EC0(owner)));
 
         auto slot1 = reinterpret_cast<void(__thiscall*)(void*, UINT_PTR)>(vtbl[1]);
         slot1(child, result);

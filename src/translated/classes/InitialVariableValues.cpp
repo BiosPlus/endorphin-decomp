@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/InitialVariableValues.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "InitialVariableValues.h"
 #include <cstdint>
 #include <new>
@@ -7,8 +8,6 @@
 
 // [0x00507450]
 namespace lift_00507450 {
-extern DWORD* ext_00505A10(DWORD* dst, DWORD value); // InitialVariableValues::StoreValueAndSingleton
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name InitialVariableValues::GetPropertyValue
 // @class InitialVariableValues
@@ -59,9 +58,7 @@ void* fn_005272C0(void* self, void* out, void* a2, uint32_t index) {
 // [0x00527700] InitialVariableValues::vfunc_22 (49 bytes)
 namespace lift_00527700 {
 // Interpreter::vfunc_22 (thiscall, one stack arg, callee-cleans).
-extern void __thiscall ext_005058B0(void* self, void* a1); // Interpreter::vfunc_22
 // Known callee 0x005275A0: PtrVector::applyToAll (cdecl, 5 stack args).
-extern void* ext_005275A0(void* vec, void* a2, void* a3, void* a4, void* a5); // PtrVector::applyToAll
 extern uint32_t mem_00A9F3B0;
 extern uint32_t mem_00A9F3B4;
 
@@ -86,11 +83,6 @@ namespace lift_00527740 {
 // Portable form: self = this, a1 = first stack arg, a2 = second stack arg.
 
 // Callee declarations (original ABI noted per callee).
-extern void* ext_0046F7D0(void* obj);                    // initAndReturnObject, cdecl, 1 arg
-extern void* ext_005049B0(void* self, uint32_t idx);      // GetElementPtr, thiscall + 1 stack arg
-extern DWORD ext_00527660(void);                          // sub_00527660, cdecl, returns DWORD
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b);  // initDwordPair, thiscall + 2 stack args
-extern void  ext_00661650(void* self, void* elem);        // thiscall + 1 stack arg
 
 // Data / import-slot globals.
 extern DWORD mem_00A9F3B4;  // const char* literal used by first compare
@@ -125,7 +117,7 @@ void* fn_00527740(void* self, void* a1, void* a2) {
             mem_00AED314 = ext_00527660();
         }
         DWORD b = static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj + 0x3C));
-        ext_0055DA20(a2, mem_00AED314, b);
+        ext_0055DA20(reinterpret_cast<DWORD*>(a2), mem_00AED314, b);
         return a2;
     }
 
@@ -151,7 +143,6 @@ void* fn_00527740(void* self, void* a1, void* a2) {
 // [0x00527410] InitialVariableValues::vfunc_24 (209 bytes)
 namespace lift_00527410 {
 // Known callee 0x0066A820: Unknown::appendFormat (printf-style append into the owned char buffer at its current length; grows the buffer and retries when vsnprintf reports truncation.)
-extern void* ext_0066A820(void* self, const char* fmt, ...); // appendFormat
 
 // Data / import-slot globals.
 extern DWORD mem_00925134;  // MSVCR80!_invalid_parameter_noinfo import slot (bounds-check failure path)
@@ -220,9 +211,6 @@ void fn_00527410(void* self, void* out) {
 
 // [0x005282A0]
 namespace lift_005282A0 {
-extern void __fastcall ext_00507D10(void* self, int edx_unused, uint32_t name); // Interpreter::vfunc_21
-extern void* __fastcall ext_0063F530(void* self, int edx_unused, uint32_t key, int a, int b); // findNamedEntryValue_0063F530
-extern void __fastcall ext_00528150(void* self, int edx_unused, uint32_t name, void* out, uint32_t aux, int clear); // InitialVariableValues::cloneNamedEntriesInto_00528150
 extern uint32_t mem_00A9F3B4;
 extern uint32_t mem_00A9F3B0;
 
@@ -242,12 +230,12 @@ extern void __fastcall fn_005282A0(void* self, int edx_unused, uint32_t name) {
     char* base = (char*)self;
     void* ctx = (void*)(uintptr_t)name;
 
-    ext_00507D10(self, 0, name);
+    (static_cast<void>(name), ext_00507D10(self, static_cast<uint32_t>(0)));
 
-    uint32_t key = pick((uint32_t)(uintptr_t)ext_0063F530(ctx, 0, mem_00A9F3B4, 0, 1));
+    uint32_t key = pick((uint32_t)(uintptr_t)reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(1), ext_0063F530(ctx, static_cast<uint32_t>(0), mem_00A9F3B4, static_cast<uint32_t>(0))))));
 
     void* out = (void*)(base + 0x3c);
-    ext_00528150((void*)(uintptr_t)mem_00A9F3B0, (int)(uintptr_t)out, key, out, mem_00A9F3B0, 1);
+    (static_cast<void>(mem_00A9F3B0), static_cast<void>(1), ext_00528150((void*)(uintptr_t)mem_00A9F3B0, reinterpret_cast<void*>(static_cast<uintptr_t>((int)(uintptr_t)out)), reinterpret_cast<const char*>(static_cast<uintptr_t>(key)), (reinterpret_cast<uintptr_t>(out) != 0)));
 
     (*(void(__thiscall**)(void*, uint32_t))(*(char**)self + 0x5c))(self, 0u);
 }
@@ -264,9 +252,6 @@ namespace lift_00527810 {
 // @field InitialVariableValues +0x44 void** field_0x44
 
 
-extern void* ext_00660A50(); // getSymbolResolver
-extern void __thiscall ext_00672080(void* self, float value); // call_call_initStaticObjectTable
-extern void* ext_00435D00(void* os, const char* str); // ostreamInsertCString
 
 extern void (*mem_00925134)(); // "P{b"
 extern void* mem_00B599BC;
@@ -375,10 +360,6 @@ void __thiscall fn_00527810(void* self) {
 
 // [0x005283C0]
 namespace lift_005283C0 {
-extern void* __thiscall ext_00514B20(void* self); // ChromosomeHolder::ChromosomeHolder
-extern void __thiscall ext_005241E0(void* self, uint32_t count); // resize104ByteElement
-extern void __thiscall ext_004A2500(void* self, uint32_t count); // setFieldAt0x24
-extern void __thiscall ext_00514E00(void* self, uint32_t mode); // initRandomSamples_00514E00
 
 extern void (*mem_00925134)(); // "P{b"
 extern const char mem_009533A4[]; // "InitialVariableValues"

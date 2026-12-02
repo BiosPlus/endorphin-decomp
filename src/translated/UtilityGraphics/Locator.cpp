@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Locator.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x00539510]
@@ -22,8 +23,6 @@ namespace lift_00539510 {
     extern double mem_009939D8; // 0.01
     extern double mem_00955248; // 0.02
 
-    void __stdcall ext_0063E012(uint32_t quadric, uint32_t drawStyle);
-    void __stdcall ext_0063E024(uint32_t quadric, double innerRadius, double outerRadius, int32_t slices, int32_t loops);
 
 void __thiscall fn_00539510(void* this_ptr, uint32_t /*unused*/) {
     float mat[16];
@@ -57,12 +56,12 @@ void __thiscall fn_00539510(void* this_ptr, uint32_t /*unused*/) {
     reinterpret_cast<glScalef_t>(static_cast<uintptr_t>(mem_009254B0))(scale, scale, scale);
 
     uint32_t quadric = lift_field<uint32_t>(this_ptr, 0x14);
-    ext_0063E012(quadric, 0x186AC);
-    ext_0063E024(quadric, 0.0, mem_00955258, 16, 1);
-    ext_0063E024(quadric, mem_009939D8, mem_00955250, 16, 2);
+    ext_0063E012(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), 0x186AC);
+    ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<GLdouble>(0.0), static_cast<GLdouble>(mem_00955258), static_cast<GLint>(16), static_cast<GLint>(1));
+    ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<GLdouble>(mem_009939D8), static_cast<GLdouble>(mem_00955250), static_cast<GLint>(16), static_cast<GLint>(2));
 
-    ext_0063E012(quadric, 0x186AB);
-    ext_0063E024(quadric, mem_00955248, mem_00955248, 16, 1);
+    ext_0063E012(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), 0x186AB);
+    ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<GLdouble>(mem_00955248), static_cast<GLdouble>(mem_00955248), static_cast<GLint>(16), static_cast<GLint>(1));
 
     reinterpret_cast<glPopMatrix_t>(static_cast<uintptr_t>(mem_00925404))();
 }

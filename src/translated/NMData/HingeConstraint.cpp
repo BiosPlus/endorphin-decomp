@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/NMData/HingeConstraint.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
 // Known callee 0x0061E780: member function (thiscall, 2 stack args) invoked on the subobject at self+0x164.
-extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c); // Entry::extractSlice
 
-extern "C" void ext_0061E780(void* subobj, uint32_t a, uint32_t c); // Entry::extractSlice
 // @name NMData::HingeConstraint::setFirstComponentVector
 // @class NMData::HingeConstraint
 // @summary When index < 1, forwards the vector (value, 0, 0) to virtual slot 61 (offset 0xF4) on self.
@@ -32,17 +31,14 @@ float fn_00611740(void* self, int32_t index) {
     }
     return 0.0f;
 }
-extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern "C" void* ext_0061D2A0(void* self, void* owner); // NMData::HingeConstraint::copyCtor_0061D2A0
 
-extern "C" void* ext_0061D2A0(void* self, void* owner); // NMData::HingeConstraint::copyCtor_0061D2A0
 // @name NMData::HingeConstraint::forwardToSubobject
 // @class NMData::HingeConstraint
 // @summary Calls ext_0061E780 on the embedded subobject at self+0x164 with (a, c) and returns a unchanged; the second argument is unused.
 // @field NMData::HingeConstraint +0x164 uint8_t subobject
 uint32_t fn_0061E9A0(void* self, uint32_t a, uint32_t /*unused*/, uint32_t c) {
     void* subobj = reinterpret_cast<uint8_t*>(self) + 0x164;
-    ext_0061E780(subobj, a, c);
+    ext_0061E780(subobj, reinterpret_cast<void*>(static_cast<uintptr_t>(a)), static_cast<int32_t>(c));
     return a;
 }
 
@@ -51,7 +47,7 @@ uint32_t fn_0061E9A0(void* self, uint32_t a, uint32_t /*unused*/, uint32_t c) {
 // @class NMData::HingeConstraint
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_0061E930(void* self) {
-    void* mem = ext_006A5C62(0x1D4);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0x1D4));
     if (mem == nullptr) {
         return nullptr;
     }
@@ -68,9 +64,6 @@ namespace lift_006115F0 {
 // @field NMData::HingeConstraint +0x164 uint8_t subobject
 
 
-void __cdecl ext_0046F7D0(void* arg1);
-void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
-void __thiscall ext_00661650(void* self, void* arg1);
 
 void* __thiscall fn_006115F0(void* self, void* arg1, uint32_t arg2) {
     if (arg2 != 0xc8) {
@@ -97,9 +90,6 @@ namespace lift_006116E0 {
 
 extern uint32_t mem_00B40640;
 
-extern void __fastcall ext_0067E410(void* ecx); // buildIdentityEulerMatrix_0067E410
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void* __fastcall ext_00493EE0(void* ecx); // dispatchVirtualSlot154OfPointedObject
 
 void __thiscall fn_006116E0(void* this_ptr, const float* angle) {
     float vec[3];
@@ -113,7 +103,7 @@ void __thiscall fn_006116E0(void* this_ptr, const float* angle) {
     VFunc fn = reinterpret_cast<VFunc>(vtable[3]);
 
     void* res = fn(ti, mem_00B40640, 0, vec);
-    ext_0067E410(res);
+    ext_0067E410(res, static_cast<int32_t>(0), static_cast<const float*>(nullptr));
 
     int32_t obj = ext_00594000();
     if (obj != 0) {
@@ -128,9 +118,6 @@ namespace lift_0061F940 {
 // @class NMData::HingeConstraint
 // @summary Dispatches property/attribute IDs 0x247 and 0x27C to HingeConstraint helpers, delegating others to AnimatableTransform::vfunc_15.
 
-uint32_t __stdcall ext_005DF1F0(uint32_t self, uint32_t arg2);
-DWORD* ext_0061EF90(DWORD* dst, DWORD value);
-DWORD* ext_0061EFB0(DWORD* dst, DWORD value);
 
 uint32_t __stdcall fn_0061F940(uint32_t self, uint32_t id) {
     if (id == 0x247) {
@@ -182,20 +169,16 @@ namespace lift_00611650 {
 
 extern uint32_t mem_00B40644;
 
-extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
-extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // ApplyToChildTree
-extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1); // forwardToChildAndRecurseRange
-extern void __thiscall ext_00469530(void* self, unsigned int index, int arg); // dispatchToChildAtIndex
 
 void __thiscall fn_00611650(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
     lift_field<uint8_t>(self, 0x160) = static_cast<uint8_t>(arg2);
     ext_00586AD0(self, 0x1000, arg2, mem_00B40644);
-    ext_00586A50(self, 0x1000, arg2);
+    ext_00586A50(self, static_cast<DWORD>(0x1000), static_cast<DWORD>(arg2));
 
     int32_t obj = ext_00468180();
     if (obj != 0) {
-        ext_00469530(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(obj))), 5, 0);
+        ext_00469530(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(obj))), static_cast<uint32_t>(5), static_cast<uint32_t>(0));
     }
 }
 } // namespace lift_00611650
@@ -203,13 +186,9 @@ void __thiscall fn_00611650(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x0061D3F0] NMData::HingeConstraint::vfunc_34 (170 bytes)
 namespace lift_0061D3F0 {
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
-extern uintptr_t __cdecl ext_00493E40(void* self, uintptr_t arg1); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void __fastcall ext_00528B90(void* self, int edx_unused, void* peer); // setPeerWithBackLink
 // Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
-extern void __fastcall ext_00586A50(void* self, int edx_unused, DWORD arg0, DWORD arg1); // forwardToChildAndRecurseRange
 // Known callee 0x00586AD0: Unknown::ApplyToChildTree (Forwards (a0, a1, a2) to the sub-object at this+0x0C, then recursively applies the same call to every child pointer stored in the vector at this+0x80..this+0x84.)
-extern void __fastcall ext_00586AD0(void* self, int edx_unused, DWORD a0, DWORD a1, DWORD a2); // ApplyToChildTree
 extern DWORD mem_00B40640;
 extern DWORD mem_00B40644;
 
@@ -237,14 +216,14 @@ uintptr_t fn_0061D3F0(void* self, int edx_unused, DWORD stack_arg) {
         *reinterpret_cast<TransformIfaceSlot3Fn*>(iface_vtable + 0x0C);
     uintptr_t slot_result = slot3(base + 0x4, 0, mem_00B40640, sub_arg, 0);
 
-    uintptr_t obj_value = ext_00493E40(hinge_slot, slot_result);
+    uintptr_t obj_value = (static_cast<void>(slot_result), ext_00493E40(hinge_slot));
     uint8_t* obj = reinterpret_cast<uint8_t*>(obj_value);
 
     lift_field<uintptr_t>(obj, 0x20) = reinterpret_cast<uintptr_t>(hinge_slot);
-    ext_00528B90(base + 0xC, 0, obj);
+    (static_cast<void>(obj), ext_00528B90(base + 0xC, reinterpret_cast<void*>(static_cast<uintptr_t>(0))));
 
-    ext_00586AD0(self, 0, 0x1000, base[0x160], mem_00B40644);
-    ext_00586A50(self, 0, 0x1000, base[0x160]);
+    (static_cast<void>(mem_00B40644), ext_00586AD0(self, static_cast<uint32_t>(0), static_cast<uint32_t>(0x1000), static_cast<uint32_t>(base[0x160])));
+    (static_cast<void>(base[0x160]), ext_00586A50(self, static_cast<DWORD>(0), 0x1000));
 
     return obj_value;
 }
@@ -254,8 +233,6 @@ uintptr_t fn_0061D3F0(void* self, int edx_unused, DWORD stack_arg) {
 namespace lift_00612980 {
 extern uint32_t mem_00B40640;
 extern double mem_00993830; // -1
-extern void ext_0067DAD0(void* self, void* m); // extractMat3FromMat4
-extern void ext_00694B60(void* self, uint32_t flag, void* out); // EulerAnglesFromHMatrixReordered
 
 // @name NMData::HingeConstraint::vfunc_68
 // @class NMData::HingeConstraint
@@ -274,8 +251,8 @@ void __thiscall fn_00612980(void* self, float* out) {
     void* obj = reinterpret_cast<Slot2Fn>(slot2)(
         static_cast<uint8_t*>(self) + 4, mem_00B40640);
 
-    ext_0067DAD0(obj, mat);
-    ext_00694B60(mat, 0u, vec);
+    ext_0067DAD0(obj, reinterpret_cast<float*>(mat));
+    ext_00694B60(reinterpret_cast<const float*>(mat), static_cast<int>(0u), reinterpret_cast<float*>(vec));
 
     const double k = mem_00993830;  // -1.0
     out[0] = static_cast<float>(static_cast<double>(vec[0]) * k);
@@ -292,13 +269,6 @@ namespace lift_0061F760 {
 // @field NMData::HingeConstraint +0x00 void** vtable
 // @field NMData::HingeConstraint +0x160 uint8_t field_0x160
 
-    void __thiscall ext_00612650(void* self, void* node);
-    uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a2, uint32_t a3);
-    float __cdecl ext_0067EE80(uint32_t node, uint32_t key1, uint32_t key2);
-    void __thiscall ext_00593910(void* self, uint32_t node);
-    void __thiscall ext_0061F510(void* self, uint32_t node);
-    uint32_t __thiscall ext_0063EFE0(void* self, uint32_t key);
-    void __cdecl ext_00427640(void* out, void* obj);
 
     extern uint8_t mem_00972D68[]; // "InitialHingeAngle"
     extern uint8_t mem_00972D60[]; // "bvalue"
@@ -330,34 +300,28 @@ void __thiscall fn_0061F760(void* self, void* arg0) {
     VFunc60 vfunc_60 = reinterpret_cast<VFunc60>(vtable[0xF0 / 4]);
 
     if (!is_sentinel(sub)) {
-        float val = ext_0067EE80(
-            sub,
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00972D60)),
-            mem_00A9FAC0);
+        float val = (static_cast<void>(mem_00A9FAC0), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)), reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00972D60))))));
         vfunc_60(self, 0, val);
 
         uint32_t sub2 = normalize_sentinel(
             ext_0063F530(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)), mem_00A9F34C, 0, 1));
         if (!is_sentinel(sub2)) {
-            ext_00593910(self, sub);
+            ext_00593910(self, reinterpret_cast<void*>(static_cast<uintptr_t>(sub)));
         }
     } else {
-        float val = ext_0067EE80(
-            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg0)),
-            mem_00A9F49C,
-            mem_00A9F6D8);
+        float val = (static_cast<void>(mem_00A9F6D8), ext_0067EE80(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg0)))), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F49C))));
         vfunc_60(self, 0, val);
     }
 
     uint32_t sub3 = normalize_sentinel(ext_0063F530(arg0, mem_00A9F008, 0, 1));
-    ext_0061F510(self, sub3);
+    ext_0061F510(self, reinterpret_cast<void*>(static_cast<uintptr_t>(sub3)));
 
-    uint32_t item = ext_0063EFE0(arg0, mem_00A9F604);
+    uint32_t item = ext_0063EFE0(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604)));
     if (is_sentinel(item)) {
         *reinterpret_cast<uint8_t*>(self_bytes + 0x160) = 1;
     } else {
         uint32_t local_item = item;
-        ext_00427640(self_bytes + 0x160, &local_item);
+        ext_00427640(self_bytes + 0x160, &local_item, static_cast<uint8_t*>(nullptr));
     }
 }
 } // namespace lift_0061F760
@@ -373,13 +337,6 @@ namespace lift_006114F0 {
 extern uint32_t mem_00A9FAC0;
 extern uint32_t mem_00A9F604;
 
-extern void* __thiscall ext_00611270(void* self, void* other); // NMData::Constraint::vfunc_22
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
-extern void __cdecl ext_0067EF60(void* obj, float val, uint32_t a3, uint32_t a4); // setNamedFloatChildren_0067EF60
-extern void __thiscall ext_00593AE0(void* self, void* arg); // Transform::vfunc_22
-extern void __thiscall ext_006112B0(void* self, void* arg); // NMData::HingeConstraint::exportActiveEntries_006112B0
-extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
-extern void __cdecl ext_00640A80(void* obj, uint32_t flag); // ResetChildNameFromBool
 
 void* __thiscall fn_006114F0(void* self, void* arg) {
     ext_00611270(self, arg);
@@ -388,15 +345,15 @@ void* __thiscall fn_006114F0(void* self, void* arg) {
     auto vfunc_10c = reinterpret_cast<float(__thiscall*)(void*, uint32_t)>(vtable[0x10C / 4]);
     float val = vfunc_10c(self, 0);
 
-    void* child = ext_006404E0(arg, 0x00972D68);
+    void* child = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00972D68)));
     ext_0067EF60(child, val, 0x00972D60, mem_00A9FAC0);
 
     ext_00593AE0(self, child);
     ext_006112B0(self, arg);
 
-    void* node = ext_00640110(arg, mem_00A9F604);
+    void* node = ext_00640110(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604)));
     uint8_t flag = lift_field<uint8_t>(self, 0x160);
-    ext_00640A80(node, static_cast<uint32_t>(flag));
+    (static_cast<void>(static_cast<uint32_t>(flag)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node))));
 
     return arg;
 }

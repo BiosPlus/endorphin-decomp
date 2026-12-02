@@ -1,9 +1,8 @@
 // Translated C++20 unit: src/translated/ExprParser/Vector3Type.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_Vector3Type.h"
 
-extern "C" void ext_0066C030(void* self, void* arg); // pushNodeThreadSafe
-extern "C" void ext_00672110(void* self, void* arg); // call_initStaticObjectTable
 
 void fn_0066D0C0(void* self, void** slot) {
     ext_0066C030(static_cast<char*>(self) + 0x08, *slot);
@@ -28,13 +27,9 @@ void* fn_0066B530(void* self, void* a1, void* a2) {
     ext_00672110(a2, r);
     return a2;
 }
-extern "C" uint32_t __thiscall ext_00699000(uint32_t self, uint32_t arg); // VectorU8::pushBackVec3
 // Helper (sub_006715C0, 208 bytes): thiscall with two stack arguments, callee pops 8.
-extern "C" uint32_t __thiscall ext_006715C0(void* self, uint32_t arg1, uint32_t arg2); // ExprParser::Vector3Type::acquireVec3FromPool
 // Known callee 0x00698B50: sub_00698B50 (49B), thiscall taking this=arg2 and two stack args.
-extern "C" void ext_00698B50(void* self, void* p0, void* p1); // ByteVector::readVector3
 
-extern "C" void ext_00698B50(void* self, void* p0, void* p1); // ByteVector::readVector3
 // @name ExprParser::Vector3Type::vfunc_43
 // @class ExprParser::Vector3Type
 // @summary Adds the vector from arg2->+0x04->vfunc_5(arg2) component-wise into the float[3] at *a1.
@@ -50,8 +45,6 @@ void fn_0066B680(void* self, void** a1, void* a2) {
         dst[i] += src[i];
     }
 }
-extern "C" void __stdcall ext_006719A0(void* self); // ExprParser::Vector3Type::lazyAcquireVec3IntoSlot
-extern "C" void ext_0067B5F0(void* self); // Vec3::toString
 
 // [0x0066B6B0] ExprParser::Vector3Type::vfunc_44 (48 bytes)
 // @name ExprParser::Vector3Type::vfunc_44
@@ -126,9 +119,7 @@ extern uint8_t mem_00B5967C; // function-local static vector object
 extern uint8_t mem_009217B0; // destructor registration argument
 
 // Static object constructor (this, arg). Matches the signature already declared in the merged file.
-extern "C" void ext_00672110(void* self, void* arg); // call_initStaticObjectTable
 // Registers a destructor for a static object (__cdecl, one argument).
-extern "C" void __cdecl ext_006A6C87(void* dtorArg);
 
 extern "C" void* __thiscall fn_0066D040(void* self, uint32_t unused) {
     (void)self;
@@ -200,7 +191,7 @@ void fn_0066B6E0(void* a1, void* a2) {
 // @field ExprParser::Vector3Type +0x00 void* vtable (unverified; no direct field access in this function)
 extern "C" uint32_t __stdcall fn_0066B5D0(uint32_t* arg1, uint32_t arg2) {
     uint32_t value = *arg1;
-    return ext_00699000(arg2, value);
+    return (ext_00699000(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), reinterpret_cast<const float*>(static_cast<uintptr_t>(value))), static_cast<uint32_t>(0));
 }
 
 // [0x006719C0] ExprParser::Vector3Type::vfunc_29 (21 bytes)
@@ -210,7 +201,7 @@ extern "C" uint32_t __stdcall fn_0066B5D0(uint32_t* arg1, uint32_t arg2) {
 // @field ExprParser::Vector3Type +0x08 void* field_0x08
 void fn_006719C0(void* self, uint32_t* out) {
     void* sub = static_cast<char*>(self) + 0x08;
-    uint32_t result = ext_006715C0(sub, 0u, 0u);
+    uint32_t result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006715C0(sub, static_cast<uint8_t>(0u), reinterpret_cast<const float*>(static_cast<uintptr_t>(0u)))));
     *out = result;
 }
 
@@ -221,7 +212,7 @@ void fn_006719C0(void* self, uint32_t* out) {
 // @field ExprParser::Vector3Type +0x08 void* field_0x08
 uint32_t* fn_006719E0(void* self, uint32_t* out, const uint32_t* in) {
     uint32_t value = *in;
-    uint32_t result = ext_006715C0(static_cast<char*>(self) + 0x08, 1u, value);
+    uint32_t result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006715C0(static_cast<char*>(self) + 0x08, static_cast<uint8_t>(1u), reinterpret_cast<const float*>(static_cast<uintptr_t>(value)))));
     *out = result;
     return out;
 }
@@ -240,7 +231,7 @@ void fn_0066B5A0(void* self, void* arg1, void* arg2, void* arg3) {
 
     // Forward: receiver = arg2, stack args = arg3 and the pointer-sized value stored at arg1.
     void* first = *reinterpret_cast<void**>(arg1);
-    ext_00698B50(arg2, arg3, first);
+    ext_00698B50(arg2, reinterpret_cast<uint32_t*>(arg3), reinterpret_cast<float*>(first));
 }
 
 // [0x00671A00] ExprParser::Vector3Type::vfunc_11 (37 bytes)
@@ -249,7 +240,7 @@ void fn_0066B5A0(void* self, void* arg1, void* arg2, void* arg3) {
 // @summary Calls the helper on the destination object, then copies three floats from src into the destination's float buffer.
 // @field ExprParser::Vector3Type +0x00 float* data (first dword of the destination object is a float* buffer; conflicts with base vtable slot at +0x0)
 void fn_00671A00(void* self, const float* src) {
-    ext_006719A0(self);
+    ext_006719A0(self, static_cast<void**>(nullptr));
     float* data = lift_field<float*>(self, lifted_layout::ExprParser_Vector3Type_Fields::kOffset_vtable);
     data[0] = src[0];
     data[1] = src[1];
@@ -268,14 +259,13 @@ void* fn_0066B5F0(void* self, void* arg1, void* arg2) {
     auto slot5 = reinterpret_cast<VSlot5>(vtable[5]);
     void* result = slot5(self, arg2, arg1, 0);
 
-    ext_0067B5F0(result);
+    ext_0067B5F0(result, static_cast<std::string*>(nullptr));
     return arg1;
 }
 
 // [0x0066D0E0] ExprParser::Vector3Type::vfunc_50 (49 bytes)
 namespace lift_0066D0E0 {
 // Callee sub_004B70B0 (164B): thiscall, this = stack slot of arg3, three stack args.
-extern void ext_004B70B0(void* self, void* p0, void* p1, void* p2); // ExprParser::Vector3Type::forwardToHelper_004B70B0
 // Constant data pointer pushed as the last argument (0x0098B17C).
 extern uint8_t mem_0098B17C[]; // "Vector3Value"
 
@@ -301,7 +291,7 @@ void fn_0066D0E0(void* a0, void* a1, void* a2, void* a3) {
     void* r2 = callSlot5(sub0, a0);
 
     // sub_004B70B0(this = &a2, r2, r1, 0x0098B17C)
-    ext_004B70B0(&a2, r2, r1, mem_0098B17C);
+    ext_004B70B0(&a2, r2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0098B17C)));
 }
 } // namespace lift_0066D0E0
 

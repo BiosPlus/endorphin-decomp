@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/RigEditorFrame.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x00453F40]
 namespace lift_00453F40 {
-extern void ext_00453E00(void* self); // TabDialog::updateTitleAndHierarchy
 
 // @name RigEditorFrame::vfunc_0_off_144
 // @class RigEditorFrame
@@ -19,10 +19,7 @@ void fn_00453F40(void* self, uint32_t /*unused*/) {
 // [0x0044CD30]
 namespace lift_0044CD30 {
 // Known callee 0x004564A0: ForwardToFirstChildWindow (lifted as fn_004564A0).
-extern void ext_004564A0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2); // ForwardToFirstChildWindow
 // Known callee 0x006A5E4E: thunk_MFC80_ord_6065 (IAT jump thunk forwarding to MFC80!ord_6065).
-extern void ext_006A5E4E(void* self, uint32_t a0, uint32_t a1, uint32_t a2,
-                         uint32_t a3, uint32_t a4, uint32_t a5);
 
 // @name RigEditorFrame::vfunc_108
 // @class RigEditorFrame
@@ -37,13 +34,6 @@ void fn_0044CD30(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
 
 // [0x0044D0E0] RigEditorFrame::vfunc_107 (174 bytes)
 namespace lift_0044D0E0 {
-extern int32_t ext_00454560(void* self, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e); // setFiveIntsAt130
-extern void ext_00454BE0(void* self, int32_t arg); // setField120AndSubobjectField10
-extern int32_t ext_00455C80(void* self, int32_t arg); // CheckResultAndClearField_E8
-extern void ext_00455F10(void* self, uint32_t color); // setBackgroundColor
-extern void ext_006A5E00(void* arg); // thunk_MFC80_ord_2372
-extern void ext_006A5E72(void* self, int32_t arg); // thunk_MFC80_ord_6090
-extern void ext_006A63B2(void* self, int32_t a, int32_t b, int32_t c, int32_t d); // thunk_MFC80_ord_5733
 extern int mem_009256C0;
 extern int mem_0093A0C4; // "bfu"
 extern int mem_0093A0CC;
@@ -80,15 +70,10 @@ int32_t fn_0044D0E0(void* self, int32_t arg) {
 
     ext_006A5E00(parented);
     ext_006A5E72(sub, 5);
-    ext_006A63B2(self, 0, 0, 0, 0);
-    ext_00455F10(self, static_cast<uint32_t>(mem_0093A0C4));
-    ext_00454BE0(self, mem_0093A0CC);
-    ext_00454560(self,
-                 mem_0093A0DC,
-                 mem_0093A0E0,
-                 mem_0093A0D4,
-                 mem_0093A0D8,
-                 mem_0093A0C4);
+    ext_006A63B2(self, static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
+    ext_00455F10(self, static_cast<COLORREF>(static_cast<uint32_t>(mem_0093A0C4)));
+    ext_00454BE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_0093A0CC)), static_cast<uint32_t>(0));
+    ext_00454560(self, static_cast<uint32_t>(mem_0093A0DC), static_cast<uint32_t>(mem_0093A0E0), static_cast<uint32_t>(mem_0093A0D4), static_cast<uint32_t>(mem_0093A0D8), static_cast<uint32_t>(mem_0093A0C4));
     return 0;
 }
 } // namespace lift_0044D0E0

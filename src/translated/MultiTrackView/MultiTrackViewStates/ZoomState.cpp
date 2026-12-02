@@ -1,14 +1,13 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/ZoomState.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00443390] MultiTrackView::MultiTrackViewStates::ZoomState::vfunc_1 (49 bytes)
 namespace lift_00443390 {
 // Known callee 0x0043C900: sub_0043C900 (21 bytes). Caller pushes one argument (3) and
 // performs no cleanup afterwards, so the callee is assumed to pop it.
-extern void ext_0043C900(DWORD arg0); // SetCursorFromTable
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk forwarding to MFC80!ord_2372).
 // Called with one stack argument: the HWND returned by SetCapture.
-extern void ext_006A5E00(DWORD arg0); // thunk_MFC80_ord_2372
 // IAT slot for USER32!SetCapture.
 extern int mem_009256D8;
 
@@ -26,7 +25,7 @@ void fn_00443390(void* self) {
     double lo = lift_field<double>(owner, 0xE8);
     lift_field<double>(self, 0x10) = hi - lo;
 
-    ext_0043C900(3);
+    ext_0043C900(reinterpret_cast<void*>(static_cast<uintptr_t>(3)), static_cast<uint32_t>(0));
 
     owner = lift_field<void*>(self, 0x08);
     DWORD hwnd = lift_field<DWORD>(owner, 0x20);
@@ -35,13 +34,12 @@ void fn_00443390(void* self) {
     auto set_capture = reinterpret_cast<SetCaptureFn>(static_cast<uintptr_t>(mem_009256D8));
     DWORD prev = set_capture(hwnd);
 
-    ext_006A5E00(prev);
+    ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(prev)));
 }
 } // namespace lift_00443390
 
 // [0x004433D0]
 namespace lift_004433D0 {
-extern void __thiscall ext_0043DD60(void* self, double start, double end); // clampAndDispatchFloatPair
 extern uint32_t mem_00925688;
 
 // @name MultiTrackView::MultiTrackViewStates::ZoomState::vfunc_12

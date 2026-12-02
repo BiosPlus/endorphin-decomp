@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/ValidatingValue.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004623B0]
 namespace lift_004623B0 {

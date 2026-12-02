@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/Marker.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <string>
 
@@ -41,7 +42,6 @@ extern void __attribute__((thiscall)) ext_005B18E0(void* self, const void* src);
 // Callee 0x005B5810 (thiscall, callee-cleans): (int n, float* v) on a global object.
 extern void __attribute__((thiscall)) ext_005B5810(void* self, int n, float* v); // ctorFromVector_005B5810
 // Callee 0x006A6C87 (cdecl): registers the destructor at mem_009221C0 for atexit-style teardown.
-extern void ext_006A6C87(const void* dtor_entry);
 
 extern int mem_00BC817C;   // guard dword; bit 0 = initialized
 extern int mem_0099F130;   // .rdata float 0.025
@@ -141,15 +141,10 @@ std::string* __thiscall fn_008704D0(void* self, std::string* out) {
 // [0x00870650] NMData::Marker::vfunc_21 (412 bytes)
 namespace lift_00870650 {
 // Known callee 0x0058F630: NMData::CollisionModelDataBase::vfunc_21 (thiscall, one stack argument)
-extern void __thiscall ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0063F530: sub_0063F530 (thiscall, three stack arguments)
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // findNamedEntryValue_0063F530
 // Known callee 0x0067B930: loadThreeNamedFloats (Looks up three named items in the container and parses each item's string as a float into this+0x00, this+0x04 and this+0x08.)
-extern void __thiscall ext_0067B930(void* self, uint32_t container); // loadThreeNamedFloats
 extern uint32_t mem_00A9F7F4;
 extern uint32_t mem_00A9F744;
 extern uint32_t mem_00A9F1B0;
@@ -186,13 +181,13 @@ void __thiscall fn_00870650(void* self, void* owner) {
     ext_0058F630(self, owner);
 
     uint32_t key = mem_00A9F7F4;
-    uint32_t r = ext_0063EFE0(owner, key);
+    uint32_t r = ext_0063EFE0(owner, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
     bool assign = true;
     if (!isSentinel(r)) {
         lift_field<uint32_t>(self, 0x170) = 0;
     } else {
         key = mem_00A9F744;
-        r = ext_0063EFE0(owner, key);
+        r = ext_0063EFE0(owner, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
         if (isSentinel(r)) {
             assign = false;
         } else {
@@ -201,7 +196,7 @@ void __thiscall fn_00870650(void* self, void* owner) {
     }
 
     if (assign) {
-        uint32_t found = ext_0063EFE0(owner, key);
+        uint32_t found = ext_0063EFE0(owner, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
         ext_004275E0(static_cast<uint8_t*>(self) + 0x154, asPtr(found));
     }
 
@@ -213,7 +208,7 @@ void __thiscall fn_00870650(void* self, void* owner) {
     float f[3] = {0.0f, 0.0f, 0.0f};
     uint32_t r5 = ext_0063F530(asPtr(r4), mem_00A9F3B8, 0, 1);
     uint32_t container = isSentinel(r5) ? kSentinelB : r5;
-    ext_0067B930(f, container);
+    ext_0067B930(f, reinterpret_cast<void*>(static_cast<uintptr_t>(container)));
 
     void* iface = static_cast<uint8_t*>(self) + 0x4;
     void** vtbl = *reinterpret_cast<void***>(iface);
@@ -229,11 +224,8 @@ void __thiscall fn_00870650(void* self, void* owner) {
 // [0x00870B70] NMData::Marker::vfunc_17_off_C (167 bytes)
 namespace lift_00870B70 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x00587EE0: sub_00587EE0 (129B) - thiscall, returns object pointer in eax
-extern void* __thiscall ext_00587EE0(void* self); // NMData::Marker::Marker
 // Known callee 0x005881D0: sub_005881D0 (352B) - thiscall, one stack argument
-extern void __thiscall ext_005881D0(void* self, void* arg); // Node::assignFrom
 // IAT slot 0x924FDC holds the address of MSVCP80 std::string::operator=(const string&)
 extern uint32_t mem_00924FDC;
 // Global pointer/value at 0xB40640, passed as the argument to two virtual calls
@@ -300,8 +292,6 @@ void* __thiscall fn_00870B70(void* self) {
 
 // [0x00870C20]
 namespace lift_00870C20 {
-extern void ext_005BE710(void*, void*); // makeUniqueRtrimmedKey
-extern void ext_005A2340(void); // validateStateAndDelegate
 
 extern void* mem_00924FDC;
 extern void* mem_00924FE0;
@@ -365,20 +355,16 @@ extern void* mem_00924FF0;
 extern void* mem_00924FDC;
 extern void* mem_00924FE0;
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
-extern void __thiscall ext_0058F650(void* self, void* node); // NMData::CollisionModelDataBase::vfunc_22
-extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 
 void* __thiscall fn_00870460(void* self, void* arg1) {
     (void)mem_00924FDC;
     (void)mem_00924FE0;
 
-    void* node = ext_006404E0(arg1, mem_00A9F064);
+    void* node = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F064)));
     ext_0058F650(self, node);
 
     uint32_t key = (lift_field<uint32_t>(self, 0x170) != 0) ? mem_00A9F744 : mem_00A9F7F4;
-    void* child = ext_00640110(node, key);
+    void* child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)));
 
     using c_str_fn = const char* (__thiscall*)(void*);
     const char* name = reinterpret_cast<c_str_fn>(mem_00924FF0)(
@@ -394,12 +380,6 @@ void* __thiscall fn_00870460(void* self, void* arg1) {
 
 // [0x00870C90]
 namespace lift_00870C90 {
-extern void ext_0041A920(void* self, void* arg); // push_back_0041A920
-extern void ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
-extern void ext_00587470(void* self, void* arg); // detachNodeAndResetDepth_00587470
-extern void ext_0059A140(void* self, void* out_iter, void* pos, void* val_ptr); // vectorRangeInsertHelper
-extern void ext_005BFFE0(void* self, void* str_val); // TreeMap::eraseAndDeleteByKey
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 extern void* mem_00925134; // "P{b"
 extern void* mem_00924FE0;
@@ -424,7 +404,7 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
     };
     VecProxy vec = { nullptr, nullptr, nullptr, nullptr };
     void* temp_arg = marker_base;
-    ext_0041A920(&vec, &temp_arg);
+    ext_0041A920(&vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&temp_arg)));
 
     uint32_t* cur = *reinterpret_cast<uint32_t**>(static_cast<char*>(self) + 0x74);
     char* src_vec = static_cast<char*>(self) + 0x70;
@@ -454,7 +434,7 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
                 invalid_param();
             }
             void* dummy_iter = nullptr;
-            ext_0059A140(&vec, &dummy_iter, vec.end, cur);
+            ext_0059A140(&vec, &dummy_iter, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec.end)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)), static_cast<uint32_t>(0));
         }
 
         if (cur >= *reinterpret_cast<uint32_t**>(src_vec + 0x8)) {
@@ -468,7 +448,7 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
     vfunc_44(arg1, &vec);
 
     void* obj_88 = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x88);
-    ext_00587470(obj_88, marker_base);
+    ext_00587470(obj_88, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(marker_base)));
 
     char* obj_168 = *reinterpret_cast<char**>(static_cast<char*>(self) + 0x168);
     void** vtbl_marker = *reinterpret_cast<void***>(marker_base);
@@ -480,7 +460,7 @@ uint8_t __thiscall fn_00870C90(void* self, void* arg1, void* arg2) {
     } str_copy{};
     auto str_ctor = reinterpret_cast<void(__thiscall*)(void*, void*)>(mem_00924FE0);
     str_ctor(&str_copy, str_ref);
-    ext_005BFFE0(obj_168 + 0x5E0, &str_copy);
+    ext_005BFFE0(obj_168 + 0x5E0, reinterpret_cast<uint8_t*>(&str_copy));
 
     if (vec.begin != nullptr) {
         ext_006A5C5C(vec.begin);

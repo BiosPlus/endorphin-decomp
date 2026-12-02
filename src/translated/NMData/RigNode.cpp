@@ -1,18 +1,17 @@
 // Translated C++20 unit: src/translated/NMData/RigNode.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_RigNode.h"
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern "C" void* ext_005ABA70(void* self, void* owner); // AnimatableTransformDerived::AnimatableTransformDerived
 
 // [0x005ABB70] NMData::RigNode::vfunc_17_off_C (99 bytes)
 // @name NMData::RigNode::vfunc_17_off_C
 // @class NMData::RigNode
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_005ABB70(void* self) {
-    void* mem = ext_006A5C62(0x194);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0x194));
     if (mem == nullptr) {
         return nullptr;
     }
@@ -23,11 +22,8 @@ void* fn_005ABB70(void* self) {
 // [0x005AA900] NMData::RigNode::vfunc_14 (210 bytes)
 namespace lift_005AA900 {
 // Known callee 0x0058F6B0: NMData::AxisDefineSensorData::vfunc_14 (Returns arg1; if arg2 == 0x199 calls sub_00661650 on arg1, otherwise calls AnimatableTransform::vfunc_13 on self with (arg1, arg2).)
-extern void* __thiscall ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 // sub_00661680 (38B): thiscall on obj with (count, pointer) args.
-extern void __thiscall ext_00661680(void* self, uint32_t count, void* p); // call_DispatchSubcallByIndex
 // Known callee 0x0046F7D0: initAndReturnObject (Initializes an object via ext_00661620 and returns it.)
-extern void* ext_0046F7D0(void* obj); // initAndReturnObject
 
 // @name NMData::RigNode::vfunc_14
 // @class NMData::RigNode
@@ -55,12 +51,12 @@ void* fn_005AA900(void* self, void* arg1, uint32_t arg2) {
         uint32_t mode = lift_field<uint32_t>(self, 0x154);
         if (arg2 == 0x134) {
             if (mode == 1 || mode == 3) {
-                ext_00661680(arg1, 3, reinterpret_cast<uint8_t*>(self) + 0x158);
+                ext_00661680(arg1, static_cast<DWORD>(3), static_cast<DWORD>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(self) + 0x158)));
                 return arg1;
             }
         } else { // arg2 == 0x0D
             if (mode == 2 || mode == 3) {
-                ext_00661680(arg1, 3, reinterpret_cast<uint8_t*>(self) + 0x164);
+                ext_00661680(arg1, static_cast<DWORD>(3), static_cast<DWORD>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(self) + 0x164)));
                 return arg1;
             }
         }
@@ -74,11 +70,7 @@ void* fn_005AA900(void* self, void* arg1, uint32_t arg2) {
 // [0x005ABC10] NMData::RigNode::vfunc_34 (200 bytes)
 namespace lift_005ABC10 {
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
-extern void ext_00493E40(); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void ext_00528B90(); // setPeerWithBackLink
-extern void ext_005B5780(); // ctor_005B5780
-extern void ext_006A6C87();
 extern int mem_00B42264;
 extern int mem_00B40640;
 extern int mem_00B42218;
@@ -147,19 +139,12 @@ void* fn_005ABC10(void* self, void* frame_slot_0x24) {
 // [0x005AAB90] NMData::RigNode::vfunc_21 (384 bytes)
 namespace lift_005AAB90 {
 // Known callee 0x004275E0: assignVirtualString (cdecl; copies the string returned by obj's vtable[2] into dst)
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00427640: checkStringEqualsConst (cdecl; two stack args, obj at +0x18c and out-bool pointer)
-extern void __cdecl ext_00427640(void* obj, uint8_t* out); // checkStringEqualsConst
 // Callee 0x0058F630: NMData::CollisionModelDataBase::vfunc_21 (thiscall on the original this, one stack arg; result unused)
-extern void __thiscall ext_0058F630(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_21
 // Known callee 0x005AAA00: FindStringInTable (thiscall on this; key pointer; returns table index or 0)
-extern int32_t __thiscall ext_005AAA00(void* self, const void* key); // FindStringInTable
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall on container; C-string name; returns item pointer or sentinel)
-extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x0063F530: sub_0063F530 (thiscall on container; key, 0, 1; returns a sentinel-or-value code)
-extern uint32_t __thiscall ext_0063F530(void* self, uintptr_t key, int a, int b); // findNamedEntryValue_0063F530
 // Known callee 0x0067EFD0: sub_0067EFD0 (cdecl; out slot and key; returns pointer to a float triple)
-extern const float* __cdecl ext_0067EFD0(void* out, uintptr_t key); // lookupVec3ByKey
 // MSVC std::string destructor, reached through the import slot at 0x00924FF4
 extern int mem_00924FF4;
 // Data cells holding C-string / key pointers
@@ -196,12 +181,12 @@ void __thiscall fn_005AAB90(void* self, void* arg) {
 
     // Item A: vtable[2] yields a temporary std::string (sret into tmp), whose address is the key.
     const char* nameA = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6BC));
-    void* itemA = ext_0063EFE0(arg, nameA);
+    void* itemA = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg, nameA)));
     alignas(8) uint8_t tmp[0x1C];
     void** vtblA = *static_cast<void***>(itemA);
     auto vfnA = reinterpret_cast<void* (__thiscall*)(void*, void*)>(vtblA[2]);
     void* keyA = vfnA(itemA, tmp);
-    lift_field<int32_t>(self, 0x154) = ext_005AAA00(self, keyA);
+    lift_field<int32_t>(self, 0x154) = static_cast<int32_t>((static_cast<void>(keyA), ext_005AAA00(self)));
 
     // Destroy the temporary std::string through the import slot.
     using DtorFn = void(__thiscall*)(void*);
@@ -209,27 +194,27 @@ void __thiscall fn_005AAB90(void* self, void* arg) {
 
     // Item C: assign its string into self+0x170.
     const char* nameC = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7F4));
-    void* itemC = ext_0063EFE0(arg, nameC);
+    void* itemC = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg, nameC)));
     ext_004275E0(base + 0x170, itemC);
 
     // Item D: its address is stored in a slot that the string check writes a bool into.
-    void* itemD = ext_0063EFE0(arg, "ignoreRigNodePostion");
+    void* itemD = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg, "ignoreRigNodePostion")));
     uint32_t slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(itemD));
-    ext_00427640(base + 0x18C, reinterpret_cast<uint8_t*>(&slot));
+    ext_00427640(base + 0x18C, reinterpret_cast<uint8_t*>(&slot), static_cast<uint8_t*>(nullptr));
 
     // First float triple -> +0x158, +0x15C, +0x160.
     const char* keyB = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F1B8));
-    uint32_t r1 = normalize(ext_0063F530(arg, reinterpret_cast<uintptr_t>(keyB), 0, 1));
+    uint32_t r1 = normalize(ext_0063F530(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(keyB)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
     uint32_t scratch1 = 0;
-    const float* p1 = ext_0067EFD0(&scratch1, r1);
+    const float* p1 = ext_0067EFD0(&scratch1, static_cast<uint32_t>(r1));
     lift_field<float>(self, 0x158) = p1[0];
     lift_field<float>(self, 0x15C) = p1[1];
     lift_field<float>(self, 0x160) = p1[2];
 
     // Second float triple -> +0x164, +0x168, +0x16C.
-    uint32_t r2 = normalize(ext_0063F530(arg, static_cast<uintptr_t>(mem_00A9ED1C), 0, 1));
+    uint32_t r2 = normalize(ext_0063F530(arg, static_cast<uint32_t>(static_cast<uintptr_t>(mem_00A9ED1C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
     uint32_t scratch2 = 0;
-    const float* p2 = ext_0067EFD0(&scratch2, r2);
+    const float* p2 = ext_0067EFD0(&scratch2, static_cast<uint32_t>(r2));
     lift_field<float>(self, 0x164) = p2[0];
     lift_field<float>(self, 0x168) = p2[1];
     lift_field<float>(self, 0x16C) = p2[2];
@@ -248,13 +233,6 @@ namespace lift_005AA6C0 {
 // @field NMData::RigNode +0x170 uint8_t field_0x170[28]
 // @field NMData::RigNode +0x18C uint8_t field_0x18C
 
-void ext_00427550(void* self, const char* name);
-void ext_0058F650(void* self, void* node);
-void* ext_00640110(void* self, void* key);
-void* ext_00640390(void* self, void* key, int32_t zero, void* data);
-void* ext_006404E0(void* self, const char* name);
-void ext_00640A80(void* child, uint8_t flag);
-void ext_0067F040(void* node);
 
 extern void* mem_00924FEC;
 extern void* mem_00924FF0;
@@ -286,24 +264,24 @@ void* fn_005AA6C0(void* self, void* arg0) {
 
     int32_t idx = lift_field<int32_t>(self, 0x154);
     void* str_entry = reinterpret_cast<uint8_t*>(0x00B42600) + (idx * 28);
-    void* child = ext_00640110(edi, mem_00A9F6BC);
+    void* child = ext_00640110(edi, reinterpret_cast<const char*>(mem_00A9F6BC));
     auto c_str_fn = reinterpret_cast<const char* (*)(void*)>(mem_00924FF0);
     ext_00427550(&child, c_str_fn(str_entry));
 
-    void* flag_child = ext_00640110(edi, reinterpret_cast<void*>(0x0095EF48));
-    ext_00640A80(flag_child, lift_field<uint8_t>(self, 0x18C));
+    void* flag_child = ext_00640110(edi, reinterpret_cast<const char*>(reinterpret_cast<void*>(0x0095EF48)));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x18C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(flag_child))));
 
     void* str_0x170 = static_cast<uint8_t*>(self) + 0x170;
     auto empty_fn = reinterpret_cast<uint8_t (*)(void*)>(mem_00924FEC);
     if (!empty_fn(str_0x170)) {
-        void* opt_child = ext_00640110(edi, mem_00A9F7F4);
+        void* opt_child = ext_00640110(edi, reinterpret_cast<const char*>(mem_00A9F7F4));
         ext_00427550(&opt_child, c_str_fn(str_0x170));
     }
 
-    void* res1 = ext_00640390(edi, mem_00A9F1B8, 0, static_cast<uint8_t*>(self) + 0x158);
+    void* res1 = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(static_cast<uint8_t*>(self) + 0x158), ext_00640390(edi, reinterpret_cast<const char*>(mem_00A9F1B8), static_cast<uint32_t>(0)))));
     ext_0067F040(res1);
 
-    void* res2 = ext_00640390(edi, mem_00A9ED1C, 0, static_cast<uint8_t*>(self) + 0x164);
+    void* res2 = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(static_cast<uint8_t*>(self) + 0x164), ext_00640390(edi, reinterpret_cast<const char*>(mem_00A9ED1C), static_cast<uint32_t>(0)))));
     ext_0067F040(res2);
 
     return edi;

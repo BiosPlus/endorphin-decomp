@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Method2.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A2100]
 namespace lift_006A2100 {
@@ -10,8 +11,6 @@ namespace lift_006A2100 {
 // @field std::vector<Entry8> +0x08 uint8_t* end
 
 
-extern void ext_0048A120(uint8_t* begin, uint8_t* end); // ForEachEntryDispatchVirtual_0048A120
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 extern void (*mem_00925134)(void); // "P{b"
 
 void __thiscall fn_006A2100(void* self, uint8_t* arg1, uint8_t* arg2) {
@@ -23,7 +22,7 @@ void __thiscall fn_006A2100(void* self, uint8_t* arg1, uint8_t* arg2) {
         count = static_cast<int32_t>(end - begin) >> 3;
     }
     if (begin == nullptr || count < 3) {
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     }
 
     uint32_t idx0 = static_cast<uint32_t>(count - 3);

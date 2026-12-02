@@ -1,11 +1,9 @@
 // Translated C++20 unit: src/translated/MdtArthur/arthurSolver_sse.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <xmmintrin.h>
 
-extern "C" void ext_007F3F00(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11, uint32_t a12, uint32_t a13, uint32_t a14, uint32_t a15, uint32_t a16, uint32_t a17, uint32_t a18, uint32_t a19, float a20); // findMaxAbsMaskedBoundsSimd
-extern "C" void ext_007F2F80(uint32_t a0, uint32_t a1, uint32_t a2, const uint32_t* a3_31dwords, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, float a8, int32_t a9); // accumulate_bone_matrices_007F2F80
-extern "C" void ext_007F4160(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8, uint32_t a9, uint32_t a10, uint32_t a11, uint32_t a12, uint32_t a13, uint32_t a14, uint32_t a15, uint32_t a16, uint32_t a17, uint32_t a18, uint32_t a19, float a20); // findMaxAbsMaskedSimd
 
 // @name MdtArthur::arthurSolver_sse::vfunc_2
 // @class MdtArthur::arthurSolver_sse
@@ -153,7 +151,6 @@ namespace lift_007F4330 {
 // @field MdtArthur::arthurSolver_sse +0x2C int32_t field_0x2c
 
 
-extern void ext_007F36C0(float* out, const uint8_t* base, const float* mat, int idx); // accumulateStridedProducts
 
 struct ArthurSolverParams {
     const uint8_t* blk_base;   // +0x00 (ebp+0x14)
@@ -204,13 +201,13 @@ void __stdcall fn_007F4330(
         if (c != -1) {
             int32_t idx = params.table1[params.stride * c + i] + params.table2[c];
             const float* mat = reinterpret_cast<const float*>(params.blk_base + idx * 96);
-            ext_007F36C0(sum, esi, mat, 0);
+            ext_007F36C0(sum, reinterpret_cast<const unsigned char*>(esi), mat, 0);
         }
 
         if (b != -1) {
             int32_t idx = params.table1[params.stride * b + i] + params.table2[b];
             const float* mat = reinterpret_cast<const float*>(params.blk_base + idx * 96);
-            ext_007F36C0(sum, esi, mat, 1);
+            ext_007F36C0(sum, reinterpret_cast<const unsigned char*>(esi), mat, 1);
         }
 
         __m128 v_in = _mm_load_ps(in_vec + i * 4);

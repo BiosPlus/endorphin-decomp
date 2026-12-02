@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_6A0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <algorithm>
 #include <cstdarg>
 #include <cstdint>
@@ -10,7 +11,6 @@
 
 namespace lift_006AD0A0 {
 // Known callee 0x006AD950: fn_006AD950 (Increments the 32-bit counter at offset +0x38 of the object passed in ecx.)
-extern void ext_006AD950(void* self); // incrementCounterAt38
 
 // @name UnknownObject::setField44
 // @class UnknownObject
@@ -26,7 +26,6 @@ void fn_006AD0A0(void* self, uint32_t value) {
 // [0x006AD150] sub_006AD150 (21 bytes)
 namespace lift_006AD150 {
 // Known callee 0x006ACFD0: getField0x1COrZero (Returns the 32-bit field at offset 0x1C if the object pointer is non-null, otherwise 0.)
-extern uint32_t __thiscall ext_006ACFD0(uint32_t self); // getField0x1COrZero
 
 // @name ChainLengthViaField1C
 // @class GWCCategoryWithButtonsItem
@@ -36,7 +35,7 @@ uint32_t fn_006AD150(uint32_t self) {
     uint32_t count = 0;
     uint32_t cur = self;
     for (;;) {
-        const uint32_t next = ext_006ACFD0(cur);
+        const uint32_t next = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006ACFD0(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)))));
         if (next == 0) {
             return count;
         }
@@ -49,7 +48,6 @@ uint32_t fn_006AD150(uint32_t self) {
 // [0x006ACFE0] sub_006ACFE0 (22 bytes)
 namespace lift_006ACFE0 {
 // Callee takes its single argument in ecx and returns the result in eax.
-extern DWORD ext_006A7D50(DWORD arg); // getDwordAt194
 
 // @name SetFieldAndStoreCallResult
 // @summary Stores the stack argument at +0x14, calls ext_006A7D50 with it, and stores the result at +0x48.
@@ -57,7 +55,7 @@ extern DWORD ext_006A7D50(DWORD arg); // getDwordAt194
 // @field Unknown +0x48 DWORD field_0x48
 void fn_006ACFE0(void* self, DWORD arg) {
     lift_field<DWORD>(self, 0x14) = arg;
-    DWORD result = ext_006A7D50(arg);
+    DWORD result = static_cast<DWORD>(ext_006A7D50(reinterpret_cast<void*>(static_cast<uintptr_t>(arg))));
     lift_field<DWORD>(self, 0x48) = result;
 }
 } // namespace lift_006ACFE0
@@ -71,11 +69,10 @@ namespace lift_006A9340 {
 
 // IAT thunk to MFC80!ord_5714. Receiver in ecx, then two stack args
 // (pushed as eax then edx, so the first stack param is edx).
-extern uint32_t __thiscall ext_006A6796(void* self, uint32_t field_a4, uint32_t arg1); // thunk_MFC80_ord_5714
 
 uint32_t __thiscall sub_006A9340(void* self, uint32_t arg1) {
     uint32_t field_a4 = lift_field<uint32_t>(self, 0xA4);
-    return ext_006A6796(static_cast<uint8_t*>(self) + 0x9C, field_a4, arg1);
+    return (ext_006A6796(static_cast<uint8_t*>(self) + 0x9C, static_cast<int32_t>(field_a4), reinterpret_cast<void*>(static_cast<uintptr_t>(arg1))), static_cast<uint32_t>(0));
 }
 
 } // namespace lift_006A9340
@@ -83,7 +80,6 @@ uint32_t __thiscall sub_006A9340(void* self, uint32_t arg1) {
 // [0x006AD130] sub_006AD130 (29 bytes)
 namespace lift_006AD130 {
 // Known callee 0x006ACFD0: getField0x1COrZero (Returns the 32-bit field at offset 0x1C if the object pointer is non-null, otherwise 0.)
-extern void ext_006ACFD0(); // getField0x1COrZero
 
 // @name walkChainFindTarget
 // @summary Follows the 0x1C link chain from self (via getField0x1COrZero) and returns 1 if target is found in it, else 0 (also 1 when the chain ends at target == 0).
@@ -126,12 +122,10 @@ namespace lift_006A88A0 {
 // @class TreeListView
 // @summary Calls ext_006A7C10 once; if nonzero, repeatedly calls ext_006A7C20 with each returned value (passing this) until it returns zero, and returns the number of successful iterations.
 
-extern uint32_t ext_006A7C10(void* self); // getIntField58
-extern uint32_t ext_006A7C20(void* self, uint32_t arg); // call_get_field_0x20
 
 uint32_t sub_006A88A0(void* self) {
     uint32_t count = 0;
-    uint32_t value = ext_006A7C10(self);
+    uint32_t value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(self)));
     if (value != 0) {
         do {
             count += 1;
@@ -150,17 +144,15 @@ namespace lift_006AF8E0 {
 // @field this +0x58 int32_t field_0x58
 
 
-extern int32_t ext_006A7C10(void); // getIntField58
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 uint32_t __thiscall fn_006AF8E0(uint8_t* self, int32_t index) {
-    int32_t limit = ext_006A7C10();
+    int32_t limit = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(static_cast<void*>(nullptr))));
     if (index >= limit) {
         return 0;
     }
     int32_t count = *reinterpret_cast<const int32_t*>(self + 0x58);
     if (index < 0 || index >= count) {
-        ext_006A60EE();
+        ext_006A60EE(static_cast<void*>(nullptr));
         return 0;
     }
     uint32_t data = *reinterpret_cast<const uint32_t*>(self + 0x54);
@@ -228,9 +220,7 @@ uint32_t sub_006A0530(uintptr_t ebp) {
 // [0x006A8800] sub_006A8800 (54 bytes)
 namespace lift_006A8800 {
 // Callee 0x006B0C30: thiscall, ecx = object, one stack argument (callee pops 4).
-extern void ext_006B0C30(void* self, uint32_t arg); // setFieldAt0x8
 // Callee 0x00872754: thunk_MFC80_ord_869, thiscall, ecx = object, one stack argument; returns a pointer in eax.
-extern void* ext_00872754(void* self, uint32_t arg); // thunk_MFC80_ord_869
 
 // @name AllocIndexAndStoreObject
 // @summary Takes the next index from the counter at +0x16C, passes the index to the object in arg2, then stores arg2 into the slot returned by the sub-object at +0xB0 for arg1.
@@ -252,7 +242,6 @@ void fn_006A8800(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x006A9360] sub_006A9360 (60 bytes)
 namespace lift_006A9360 {
-extern void __fastcall ext_006A8980(void* self); // releaseMember100
 // IAT slot holding USER32!IsChild.
 extern void* mem_009256BC;
 // IAT slot holding USER32!InvalidateRect.
@@ -290,8 +279,6 @@ int fn_006A9360(void* self, void* other, void* unused) {
 
 // [0x006ACE40] sub_006ACE40 (67 bytes)
 namespace lift_006ACE40 {
-extern uint32_t ext_00626440(void* ecx, void* eax); // TransformRefNode::vfunc_6_off_4
-extern uint32_t ext_006A7C40(void* ecx);            // sub_006A7C40
 
 // @name copyRecordRebased
 // @summary Copies a 16-byte record from arg into out, rebases field 0 by (node query + 1) and sets field 2 to node query + rebased field 0; returns out.
@@ -305,11 +292,11 @@ void* fn_006ACE40(void* self, void* out, void* in) {
     *reinterpret_cast<uint32_t*>(o + 0xC) = lift_field<uint32_t>(in, 0xC);
 
     void* node = lift_field<void*>(self, 0x14);
-    uint32_t r = ext_00626440(node, in);
+    uint32_t r = static_cast<uint32_t>((static_cast<void>(in), ext_00626440(node)));
 
     *reinterpret_cast<uint32_t*>(o + 0x0) += r + 1;
 
-    uint32_t s = ext_006A7C40(node);
+    uint32_t s = static_cast<uint32_t>(ext_006A7C40(node));
     *reinterpret_cast<uint32_t*>(o + 0x8) = s + *reinterpret_cast<uint32_t*>(o + 0x0);
 
     return out;
@@ -319,9 +306,7 @@ void* fn_006ACE40(void* self, void* out, void* in) {
 // [0x006ACF10] sub_006ACF10 (68 bytes)
 namespace lift_006ACF10 {
 // Known callee 0x00626440: TransformRefNode::vfunc_6_off_4 (called on the object at this+0x14; returns a 32-bit value in eax).
-extern uint32_t ext_00626440(void* obj); // TransformRefNode::vfunc_6_off_4
 // Known callee 0x006A7C40: sub_006A7C40 (called on the object at this+0x14; returns a 32-bit value in eax).
-extern uint32_t ext_006A7C40(void* obj); // getDwordAtEC
 
 // @name TransformRefNode::fillAdjustedRecord
 // @class TransformRefNode
@@ -340,8 +325,8 @@ AdjustedRecord* fn_006ACF10(void* self, AdjustedRecord* out, uint32_t a2, uint32
     out->f8 = a4;
     out->fc = a5;
 
-    uint32_t r1 = ext_00626440(lift_field<void*>(self, 0x14));
-    uint32_t r2 = ext_006A7C40(lift_field<void*>(self, 0x14));
+    uint32_t r1 = static_cast<uint32_t>(ext_00626440(lift_field<void*>(self, 0x14)));
+    uint32_t r2 = static_cast<uint32_t>(ext_006A7C40(lift_field<void*>(self, 0x14)));
     out->f0 += r1 + r2 + 2;
     return out;
 }
@@ -350,7 +335,6 @@ AdjustedRecord* fn_006ACF10(void* self, AdjustedRecord* out, uint32_t a2, uint32
 // [0x006A7FF0] sub_006A7FF0 (42 bytes)
 namespace lift_006A7FF0 {
 // Known callee 0x0041FD20: Unknown::GetOrLoadModule (Returns cached module handle at +0x4; otherwise resolves it by name via GetModuleHandleA, falling back to LoadLibraryA (sets +0x8 flag on load path).)
-extern HMODULE ext_0041FD20(void* self); // ModuleLoader::ResolveModuleHandle
 
 // Known .rdata slot 0x009241D8: KERNEL32!GetProcAddress (IAT entry)
 typedef void* (__stdcall *GetProcAddressFn)(HMODULE, LPCSTR);
@@ -373,11 +357,8 @@ void fn_006A7FF0(void* self, void** out) {
 // [0x006AAC90] sub_006AAC90 (72 bytes)
 namespace lift_006AAC90 {
 // Known callee 0x006A663A: thunk_MFC80_ord_4888 (IAT jump thunk forwarding to MFC80!ord_4888.)
-extern void __stdcall ext_006A663A(DWORD arg); // thunk_MFC80_ord_4888
 // Known callee 0x006AA920 (sub_006AA920, 233 bytes): thiscall, one pointer arg, callee-cleans.
-extern void ext_006AA920(void* self, void* slot); // updateNodeClientRect
 // Known callee 0x006AD0D0 (sub_006AD0D0, 4 bytes): thiscall, returns bool in al.
-extern uint8_t ext_006AD0D0(void* self); // getByteField41
 // USER32!InvalidateRect via IAT slot 0x00925688.
 extern BOOL(__stdcall* mem_00925688)(HWND, const RECT*, BOOL);
 
@@ -387,7 +368,7 @@ extern BOOL(__stdcall* mem_00925688)(HWND, const RECT*, BOOL);
 // @field Unknown +0x54 void* field_0x54
 // @field Unknown +0x100 DWORD field_0x100
 void fn_006AAC90(void* self, DWORD arg) {
-    ext_006A663A(arg);
+    ext_006A663A(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), static_cast<void*>(nullptr));
 
     if (arg == lift_field<DWORD>(self, 0x100) && arg != 0) {
         return;
@@ -441,9 +422,6 @@ RECT* __stdcall fn_006ACE90(const RECT* src, RECT* dst) {
 namespace lift_006A92F0 {
 // Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
 // Callee signatures inferred from the disassembly: `this` is passed in ecx.
-extern void ext_006A5EA8(void* self); // thunk_MFC80_ord_1903
-extern uint8_t ext_006AD0D0(void* self); // getByteField41
-extern void ext_006A8980(void* self); // releaseMember100
 
 // IAT slots for USER32!IsChild and USER32!InvalidateRect.
 extern uint32_t mem_009256BC;
@@ -495,14 +473,12 @@ namespace lift_006A0680 {
 
 extern uint32_t mem_00B5CA84;
 extern uint8_t mem_00B5CA74[];
-extern void* ext_006A0670(void* self); // zeroFields4_8_C
-extern void ext_006A6C87(uint32_t fn);
 
 void* sub_006A0680() {
     if ((mem_00B5CA84 & 1u) == 0u) {
         mem_00B5CA84 |= 1u;
         ext_006A0670(mem_00B5CA74);
-        ext_006A6C87(0x00922030u);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00922030u)));
     }
     return mem_00B5CA74;
 }
@@ -511,7 +487,6 @@ void* sub_006A0680() {
 // [0x006A8A00] sub_006A8A00 (94 bytes)
 namespace lift_006A8A00 {
 // Known callee 0x006A60EE: IAT jump thunk forwarding to MFC80!ord_1185 (no-return failure path).
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 // @name GWCTreeItem::ForEachChildUntilNonZero
 // @class GWCTreeItem
@@ -525,7 +500,7 @@ uint32_t fn_006A8A00(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     }
     for (;;) {
         if (esi < 0 || esi >= lift_field<int32_t>(self, 0xA4)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return 0;
         }
         void** array = lift_field<void**>(self, 0xA0);
@@ -557,9 +532,7 @@ namespace lift_006A3700 {
 // Thiscall in the original: `self` is the ecx value, (n, src) are stack args, callee-cleaned (ret 8).
 // Unreachable in practice: the original compares n against 0xFFFFFFFF unsigned and only calls on a
 // value above that, which a 32-bit n cannot be.
-extern void ext_00405FB0(); // throwErrorFromLiteral
 // Allocator: returns the new block in eax; the second (zero) argument is pushed by the caller.
-extern uint8_t* ext_0041A100(uint32_t n, uint32_t zero); // allocateArrayOrThrow
 
 void fn_006A3700(void* self, uint32_t n, const uint8_t* src) {
     lift_field<uint8_t*>(self, 0x04) = nullptr;
@@ -571,10 +544,10 @@ void fn_006A3700(void* self, uint32_t n, const uint8_t* src) {
     }
 
     if (n > 0xFFFFFFFFu) {
-        ext_00405FB0();
+        ext_00405FB0(static_cast<void*>(nullptr));
     }
 
-    uint8_t* dst = ext_0041A100(n, 0);
+    uint8_t* dst = reinterpret_cast<uint8_t*>((static_cast<void>(0), ext_0041A100(n)));
     lift_field<uint8_t*>(self, 0x0C) = dst + n;
     lift_field<uint8_t*>(self, 0x04) = dst;
     lift_field<uint8_t*>(self, 0x08) = dst;
@@ -589,8 +562,6 @@ void fn_006A3700(void* self, uint32_t n, const uint8_t* src) {
 
 // [0x006AD3C0]
 namespace lift_006AD3C0 {
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_006AD960(void* self); // ReleaseRefAndNotifyOnZero
 extern uint32_t mem_009242F4;
 
 // @name DestructSub6AD3C0
@@ -647,9 +618,7 @@ uint32_t sub_006A7A90() {
 // [0x006AF840] sub_006AF840 (66 bytes)
 namespace lift_006AF840 {
 // Known callee 0x006AD090: sub_006AD090 (Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).)
-extern uint8_t ext_006AD090(void* self); // ReadF8ObjectByte12C
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 // @name AnyElementMatches
 // @summary Scans the pointer array at +0x54 (count at +0x58); returns 1 on the first element for which ext_006AD090 returns nonzero, else 0.
@@ -666,7 +635,7 @@ uint8_t fn_006AF840(void* self) {
         // loop path (i starts at 0 and only advances while i < count), but kept
         // to preserve the original control flow.
         if (i < 0 || i >= lift_field<int32_t>(self, 0x58)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             // The thunk was a tail jump; its return value is not modeled here.
             return 0;
         }
@@ -743,10 +712,9 @@ namespace lift_006A9290 {
 // @summary Checks MFC80_ord_1903 result and dispatches virtual method +0x13c on subobject at +0x108
 // @field Unknown +0x108 void* field_0x108
 
-extern int32_t __thiscall ext_006A5EA8(void* self); // thunk_MFC80_ord_1903
 
 int32_t __thiscall fn_006A9290(void* self, void* /*unused*/) {
-    int32_t res = ext_006A5EA8(self);
+    int32_t res = (ext_006A5EA8(self), static_cast<int32_t>(0));
     if (res == -1) {
         return res;
     }
@@ -763,7 +731,6 @@ int32_t __thiscall fn_006A9290(void* self, void* /*unused*/) {
 
 // [0x006AC2E0]
 namespace lift_006AC2E0 {
-extern void __thiscall ext_006AB410(void* self, int32_t width, int32_t height); // TreeListView::hitTestRow
 extern uintptr_t mem_00925584; // USER32!LockWindowUpdate
 extern uintptr_t mem_0092566C; // USER32!GetClientRect
 extern uintptr_t mem_00925668; // USER32!RedrawWindow
@@ -806,7 +773,6 @@ void __thiscall sub_006AC2E0(void* self) {
 // [0x006A8840] sub_006A8840 (96 bytes)
 namespace lift_006A8840 {
 // Known callee 0x0087274E: thunk_MFC80_ord_4066 (IAT jump thunk forwarding to MFC80!ord_4066.)
-extern void ext_0087274E(void* self, uint32_t value, void* out); // thunk_MFC80_ord_4066
 extern int mem_00924300;
 extern int mem_009242F4;
 
@@ -898,7 +864,6 @@ void __thiscall fn_006A9210(void* self, RECT* rc) {
 // [0x006A9190] sub_006A9190 (119 bytes)
 namespace lift_006A9190 {
 // Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk forwarding to MFC80!ord_4125.)
-extern void ext_006A5E5A(); // thunk_MFC80_ord_4125
 extern std::uint32_t mem_0092566C; // IAT slot: USER32!GetClientRect
 extern std::uint32_t mem_0092563C; // IAT slot: USER32!GetSystemMetrics
 
@@ -949,12 +914,6 @@ namespace lift_006A7D80 {
 // @class TreeListView
 // @summary Walks an indexed array from the last element down; for the first element accepted by ext_006AD090 and ext_006A63BE it restarts from that element, otherwise returns the current object.
 
-uint8_t __thiscall ext_006AEC90(void* self);                   // NullRelationship::vfunc_49
-int32_t __thiscall ext_006A7C10(void* self);                   // sub_006A7C10: element count
-uint32_t __thiscall ext_006AF8E0(void* self, int32_t index);   // getArrayElement (bounds-checked)
-uint8_t __thiscall ext_006AD090(void* self);                   // predicate on element
-void* __cdecl ext_006AEC60(void);                              // GWCCategoryItem::vfunc_0 -> &mem_00991104
-int32_t __thiscall ext_006A63BE(void* self, void* arg);        // thunk_MFC80_ord_3952
 
 extern uint32_t __stdcall fn_006A7D80(uint32_t self, uint8_t flag) {
     uint32_t cur = self;
@@ -966,14 +925,14 @@ extern uint32_t __stdcall fn_006A7D80(uint32_t self, uint8_t flag) {
         if (ext_006AEC90(obj) == 0 && f == 0)
             return cur;
 
-        if (ext_006A7C10(obj) == 0)
+        if (static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(obj))) == 0)
             return cur;
 
-        int32_t i = ext_006A7C10(obj) - 1;
+        int32_t i = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(obj))) - 1;
         bool restarted = false;
 
         for (; i >= 0; --i) {
-            uint32_t elem = ext_006AF8E0(obj, i);
+            uint32_t elem = ext_006AF8E0(reinterpret_cast<uint8_t*>(obj), i);
             void* elemPtr = reinterpret_cast<void*>(elem);
 
             if (ext_006AD090(elemPtr) == 0)
@@ -998,11 +957,8 @@ extern uint32_t __stdcall fn_006A7D80(uint32_t self, uint8_t flag) {
 // [0x006AD580] sub_006AD580 (127 bytes)
 namespace lift_006AD580 {
 // Known callee 0x006ACE90: BuildMetricInsetRect_006ACE90 (Copies src RECT into dst, moves top down 1 and right in 4, then sets left = right - GetSystemMetrics(71) and bottom = top + GetSystemMetrics(72); returns dst.)
-extern RECT* ext_006ACE90(const RECT* src, RECT* dst); // BuildMetricInsetRect_006ACE90
 // Known callee 0x006ACFC0: sub_006ACFC0 (Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).)
-extern uint8_t ext_006ACFC0(void* self); // ReadF8ObjectByte12C
 // Known callee 0x006ACFD0: getField0x1COrZero (Returns the 32-bit field at offset 0x1C if the object pointer is non-null, otherwise 0.)
-extern uint32_t ext_006ACFD0(void* self); // getField0x1COrZero
 // Import slot for USER32!DrawFrameControl (IAT entry at 0x009256C8).
 extern int mem_009256C8;
 
@@ -1018,7 +974,7 @@ void fn_006AD580(void* self, void* arg1, RECT* arg2, RECT* arg3) {
         return;
     }
 
-    const uint32_t field1c = ext_006ACFD0(self);
+    const uint32_t field1c = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006ACFD0(self)));
 
     // Stack scratch RECT passed as the source of 0x006ACE90 (uninitialized in the original; zeroed here).
     RECT src{};
@@ -1044,9 +1000,6 @@ void fn_006AD580(void* self, void* arg1, RECT* arg2, RECT* arg3) {
 
 // [0x006AA890] sub_006AA890 (129 bytes)
 namespace lift_006AA890 {
-extern void ext_006A8980(void* self); // releaseMember100
-extern void ext_006A6790(void* self, int32_t a, int32_t b); // thunk_MFC80_ord_6005
-extern void ext_006A60EE(void* self); // thunk_MFC80_ord_1185
 extern uint32_t mem_00925688;
 
 // @name Properties::GWCPropertiesControlDriver::NotifyChildrenAndReset
@@ -1111,12 +1064,6 @@ namespace lift_006AD440 {
 // @field Self +0x48 uint32_t field_0x48
 
 
-extern uint32_t __thiscall ext_006A7C00(uint32_t self); // getIntField54
-extern uint32_t __stdcall ext_006A5E00(uint32_t hwnd); // thunk_MFC80_ord_2372
-extern uint32_t __thiscall ext_006A7D10(uint32_t self); // getDwordAt188
-extern uint32_t __thiscall ext_006A7D30(uint32_t self); // getDwordAt18C
-extern uint32_t __thiscall ext_006A7D50(uint32_t self); // getDwordAt194
-extern uint32_t __thiscall ext_006A7D70(uint32_t self); // getDwordAt190
 
 extern uint32_t mem_00925654;
 extern uint32_t mem_009256BC;
@@ -1126,12 +1073,12 @@ extern void __thiscall fn_006AD440(void* self, uint32_t* out1, uint32_t* out2, u
     using IsChildFn = uint32_t(__stdcall*)(uint32_t, uint32_t);
 
     uint32_t ctrl = lift_field<uint32_t>(self, 0x14);
-    uint32_t active = ext_006A7C00(ctrl);
+    uint32_t active = static_cast<uint32_t>(ext_006A7C00(reinterpret_cast<void*>(static_cast<uintptr_t>(ctrl))));
     uint32_t val1 = 0;
 
     if (active == static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) {
         uint32_t focusHwnd = reinterpret_cast<GetFocusFn>(static_cast<uintptr_t>(mem_00925654))();
-        uint32_t focusWnd = ext_006A5E00(focusHwnd);
+        uint32_t focusWnd = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(focusHwnd)))));
         uint32_t targetCtrl = lift_field<uint32_t>(self, 0x14);
 
         bool isFocused = (focusWnd == targetCtrl);
@@ -1142,28 +1089,27 @@ extern void __thiscall fn_006AD440(void* self, uint32_t* out1, uint32_t* out2, u
         }
 
         if (isFocused) {
-            *out2 = ext_006A7D70(lift_field<uint32_t>(self, 0x14));
-            val1 = ext_006A7D10(lift_field<uint32_t>(self, 0x14));
+            *out2 = ext_006A7D70(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14))));
+            val1 = ext_006A7D10(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14))));
             *out1 = val1;
-            *out3 = ext_006A7D50(lift_field<uint32_t>(self, 0x14));
+            *out3 = ext_006A7D50(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14))));
             return;
         }
 
-        *out2 = ext_006A7D50(lift_field<uint32_t>(self, 0x14));
+        *out2 = ext_006A7D50(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14))));
     } else {
         *out2 = lift_field<uint32_t>(self, 0x48);
     }
 
-    val1 = ext_006A7D30(lift_field<uint32_t>(self, 0x14));
+    val1 = ext_006A7D30(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14))));
     *out1 = val1;
-    *out3 = ext_006A7D50(lift_field<uint32_t>(self, 0x14));
+    *out3 = ext_006A7D50(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x14))));
 }
 } // namespace lift_006AD440
 
 // [0x006A02B0] sub_006A02B0 (138 bytes)
 namespace lift_006A02B0 {
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void __fastcall ext_00665810(void* self); // Command::initVtable
 
 // @name ClassUnknown::cleanup_006A02B0
 // @class ClassUnknown
@@ -1239,9 +1185,7 @@ void fn_006AD890(void* self, void* a1, const Vec16* a2, uint32_t a3, uint32_t a4
 // [0x006AA500] sub_006AA500 (142 bytes)
 namespace lift_006AA500 {
 // Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
-extern void ext_006A9210(void* self, RECT* rc); // ClientRectAdjust::adjustClientRect
 // Callee 0x006A7C20 (12 bytes): thiscall, takes one stack argument, returns the next value in eax.
-extern uint32_t ext_006A7C20(void* self, uint32_t value); // call_get_field_0x20
 // Holds the USER32!OffsetRect function pointer (loaded at run time).
 extern int mem_0092564C;
 
@@ -1293,9 +1237,6 @@ namespace lift_006A84D0 {
 // @summary Checks if a window class is already registered and registers it via AfxRegisterClass if not.
 
 
-extern void* ext_006A5EDE(void); // thunk_MFC80_ord_1084
-extern int32_t ext_006A6724(void* wndcls); // thunk_MFC80_ord_1160
-extern void ext_006A631C(void); // thunk_MFC80_ord_1192
 
 extern uint8_t mem_0092DF38[]; // "PropertiesCtrl"
 extern uint32_t mem_009256C4;
@@ -1318,7 +1259,7 @@ struct WndClassA {
 } // namespace
 
 extern int32_t fn_006A84D0(void) {
-    void* module_state = ext_006A5EDE();
+    void* module_state = ext_006A5EDE(static_cast<void*>(nullptr));
     uint32_t hInstance = lift_field<uint32_t>(module_state, 0x8);
 
     WndClassA wndcls{};
@@ -1335,7 +1276,7 @@ extern int32_t fn_006A84D0(void) {
     wndcls.hInstance = hInstance;
     wndcls.hIcon = 0;
 
-    ext_006A5EDE();
+    ext_006A5EDE(static_cast<void*>(nullptr));
 
     using LoadCursorAFn = uint32_t(__stdcall*)(uint32_t, uintptr_t);
     auto load_cursor = reinterpret_cast<LoadCursorAFn>(static_cast<uintptr_t>(mem_0092571C));
@@ -1344,7 +1285,7 @@ extern int32_t fn_006A84D0(void) {
     wndcls.lpszMenuName = 0;
     wndcls.lpszClassName = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0092DF38));
 
-    if (ext_006A6724(&wndcls) != 0) {
+    if (static_cast<int32_t>(ext_006A6724(&wndcls)) != 0) {
         return 1;
     }
 
@@ -1368,8 +1309,6 @@ namespace lift_006ADBF0 {
 // @field sub_006ADBF0 +0x3c uint32_t field_0x3c
 
 
-extern uint32_t __thiscall ext_0059F5C0(void* self); // allocTreeNode0x30
-extern void __thiscall ext_006A6778(void* self); // thunk_MFC80_ord_530
 
 extern void* __thiscall fn_006ADBF0(void* self, uint32_t arg1, uint32_t arg2) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -1377,7 +1316,7 @@ extern void* __thiscall fn_006ADBF0(void* self, uint32_t arg1, uint32_t arg2) {
     *reinterpret_cast<uint32_t*>(base + 0x04) = arg2;
 
     uint8_t* tree = base + 0x0C;
-    uint32_t head = ext_0059F5C0(tree);
+    uint32_t head = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0059F5C0(tree)));
     *reinterpret_cast<uint32_t*>(tree + 0x04) = head;
     *reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(head) + 0x2D) = 1;
 
@@ -1416,25 +1355,18 @@ namespace lift_006A8760 {
 // @field Container +0x78 void** itemsData
 // @field Container +0x7c int32_t itemsCount
 
-void __thiscall ext_004B0EB0(void* self, void* arg);
-void __thiscall ext_006A6796(void* self, int32_t index, void* element);
-void __cdecl ext_006A60EE(void);
-void __thiscall ext_006ACFE0(void* self, void* arg);
-void __thiscall ext_006AD0E0(void* self, void* arg);
-void __thiscall ext_006AD0F0(void* self, void* arg);
-void __thiscall ext_006AD1B0(void* self, void* arg);
 
 extern int (__stdcall *mem_00925688)(void* hWnd, const void* lpRect, int bErase);
 
 void* __thiscall fn_006A8760(void* self, void* item) {
-    ext_006ACFE0(item, self);
+    ext_006ACFE0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
 
     if (lift_field<void*>(self, 0x60) == nullptr) {
         lift_field<void*>(self, 0x60) = item;
         lift_field<void*>(self, 0x68) = item;
     } else {
         void* tail = lift_field<void*>(self, 0x64);
-        ext_006AD0F0(item, tail);
+        ext_006AD0F0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(tail)));
         ext_006AD0E0(lift_field<void*>(self, 0x64), item);
     }
 
@@ -1442,7 +1374,7 @@ void* __thiscall fn_006A8760(void* self, void* item) {
     if (count != 0) {
         int32_t idx = count - 1;
         if (idx < 0 || idx >= lift_field<int32_t>(self, 0x7c)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void** data = lift_field<void**>(self, 0x78);
         void* prev = data[idx];
@@ -1469,11 +1401,8 @@ void* __thiscall fn_006A8760(void* self, void* item) {
 // [0x006AF490] sub_006AF490 (156 bytes)
 namespace lift_006AF490 {
 // Known callee 0x006A6784: thunk_MFC80_ord_722 (IAT jump thunk forwarding to MFC80!ord_722.)
-extern void ext_006A6784(); // thunk_MFC80_ord_722
 // Known callee 0x006AD3C0: DestructSub6AD3C0 (Destructor that resets vtable, releases sub-object at +0x44, decrements refcount at +0x4, and destroys members at +0xC and +0x8.)
-extern void ext_006AD3C0(); // DestructSub6AD3C0
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
-extern void ext_006A60EE(); // thunk_MFC80_ord_1185
 // IAT slot holding MSVCP80!basic_string<char>::~basic_string (value 0x00628FF0 in .rdata).
 extern int mem_00924FF4;
 
@@ -1498,7 +1427,7 @@ void fn_006AF490(void* self) {
     if (lift_field<int32_t>(self, 0x58) > 0) {
         for (;;) {
             if (i < 0 || i >= lift_field<int32_t>(self, 0x58)) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
                 return;
             }
             void* entry = lift_field<void**>(self, 0x54)[i];
@@ -1528,7 +1457,6 @@ void fn_006AF490(void* self) {
 
 // [0x006ABF00] sub_006ABF00 (97 bytes)
 namespace lift_006ABF00 {
-extern void* ext_006AA260(void* self, void* a, void* b, void* c); // Container::createAndAppendItem
 extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
@@ -1540,7 +1468,7 @@ void* fn_006ABF00(void* self, void* arg1, void* arg2, void* arg3) {
     typedef void (__attribute__((thiscall)) *DtorFn)(void*);
     void* tmp = nullptr;
     void* s = reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_009242F0))(&tmp, arg2);
-    void* r = ext_006AA260(self, arg1, s, arg3);
+    void* r = ext_006AA260(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg3)));
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_009242F4))(&tmp);
     return r;
 }
@@ -1550,7 +1478,6 @@ void* fn_006ABF00(void* self, void* arg1, void* arg2, void* arg3) {
 namespace lift_006AF9F0 {
 // @name Properties::GWCPropertiesControlDriver::wrapperWithTempString
 // @summary Auto-lifted identical-shape clone of 0x006ABF00 (wrapperWithTempString).
-extern void* ext_006AF670(void* self, void* a, void* b, void* c); // GWCTreeItem::addChildItem
 extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
@@ -1569,7 +1496,6 @@ void* fn_006AF9F0(void* self, void* arg1, void* arg2, void* arg3) {
 // [0x006AC230] sub_006AC230 (163 bytes)
 namespace lift_006AC230 {
 // Callee 0x006AB410: sub_006AB410 (thiscall; args: width, height)
-extern void ext_006AB410(void* self, int32_t width, int32_t height); // TreeListView::hitTestRow
 // USER32 IAT slots: [0x92566C] GetClientRect, [0x925688] InvalidateRect
 extern void* mem_0092566C;
 extern void* mem_00925688;
@@ -1622,9 +1548,7 @@ int32_t fn_006AC230(void* self, int32_t desired) {
 
 // [0x006A06E0] sub_006A06E0 (163 bytes)
 namespace lift_006A06E0 {
-extern uint32_t ext_004AB940(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t); // lowerBoundUInt
 // Known callee 0x0059A140: sub_0059A140 (Auto-lifted identical-shape clone of 0x0044CAF0 (vectorRangeInsertHelper_0044CAF0).)
-extern void ext_0059A140(void* self, void* out); // vectorRangeInsertHelper
 extern int mem_00925134; // "P{b"
 
 // @name vectorTryInsertIndexed
@@ -1640,19 +1564,19 @@ bool fn_006A06E0(void* self, uint32_t* arg1) {
     uint32_t limit = lift_field<uint32_t>(self, 0x08);
     uint32_t argBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
 
-    uint32_t found = ext_004AB940(count, limit, argBits, argBits, 0);
+    uint32_t found = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_004AB940(reinterpret_cast<void*>(static_cast<uintptr_t>(count)), reinterpret_cast<void*>(static_cast<uintptr_t>(limit)), reinterpret_cast<void*>(static_cast<uintptr_t>(argBits)), reinterpret_cast<void*>(static_cast<uintptr_t>(argBits)), 0)));
 
     limit = lift_field<uint32_t>(self, 0x08);
     if (found == limit) {
         uint32_t out[2] = {0, 0};
-        ext_0059A140(self, out);
+        ext_0059A140(self, out, static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
         return true;
     }
 
     uint32_t* elem = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(found));
     if (*arg1 < *elem) {
         uint32_t out[2] = {0, 0};
-        ext_0059A140(self, out);
+        ext_0059A140(self, out, static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
         return true;
     }
     return false;
@@ -1662,9 +1586,7 @@ bool fn_006A06E0(void* self, uint32_t* arg1) {
 // [0x006AF3E0] sub_006AF3E0 (167 bytes)
 namespace lift_006AF3E0 {
 // Known callee 0x006AD150: ChainLengthViaField1C (Counts how many links are in a chain by following the 32-bit field at offset 0x1C from self until it reads as zero; returns that count (0 if self's field is already zero).)
-extern uint32_t __thiscall ext_006AD150(void* self); // ChainLengthViaField1C
 // Known callee 0x00626440: TransformRefNode::vfunc_6_off_4 (7B), thiscall, no stack args.
-extern uint32_t __thiscall ext_00626440(void* self); // TransformRefNode::vfunc_6_off_4
 // IAT slots: mem_00925678 -> USER32!InflateRect, mem_0092564C -> USER32!OffsetRect.
 extern uint32_t mem_00925678;
 extern uint32_t mem_0092564C;
@@ -1677,7 +1599,7 @@ RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, i
     using InflateRectFn = BOOL(__stdcall*)(RECT*, int, int);
     using OffsetRectFn = BOOL(__stdcall*)(RECT*, int, int);
 
-    const int32_t count = static_cast<int32_t>(ext_006AD150(self));
+    const int32_t count = static_cast<int32_t>(ext_006AD150(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))));
 
     out->left = left;
     out->top = top;
@@ -1686,7 +1608,7 @@ RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, i
 
     uint8_t* selfBytes = static_cast<uint8_t*>(self);
     uint32_t child = *reinterpret_cast<uint32_t*>(selfBytes + 0x14);
-    out->right = static_cast<LONG>(ext_00626440(reinterpret_cast<void*>(static_cast<uintptr_t>(child))));
+    out->right = static_cast<LONG>(static_cast<uint32_t>(ext_00626440(reinterpret_cast<void*>(static_cast<uintptr_t>(child)))));
 
     auto inflateRect = reinterpret_cast<InflateRectFn>(static_cast<uintptr_t>(mem_00925678));
     auto offsetRect = reinterpret_cast<OffsetRectFn>(static_cast<uintptr_t>(mem_0092564C));
@@ -1705,7 +1627,7 @@ RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, i
         const int32_t width = out->right - out->left;
         child = *reinterpret_cast<uint32_t*>(selfBytes + 0x14);
         const int32_t t = static_cast<int32_t>(
-            ext_00626440(reinterpret_cast<void*>(static_cast<uintptr_t>(child))));
+            static_cast<uint32_t>(ext_00626440(reinterpret_cast<void*>(static_cast<uintptr_t>(child)))));
         const uint32_t step = (static_cast<uint32_t>(width) + 3u) * (static_cast<uint32_t>(count) - 1u);
         offsetRect(out, static_cast<int>(static_cast<uint32_t>(t) + step), 0);
     }
@@ -1717,16 +1639,10 @@ RECT* __thiscall fn_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, i
 // [0x006AD4D0] sub_006AD4D0 (167 bytes)
 namespace lift_006AD4D0 {
 // Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
-extern void ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 // Known callee 0x006A6100: thunk_MFC80_ord_4001 (IAT jump thunk forwarding to MFC80!ord_4001.)
-extern void ext_006A6100(void* self, DWORD a, DWORD b); // thunk_MFC80_ord_4001
 // Known callee 0x006A6106: thunk_MFC80_ord_4123 (IAT jump thunk forwarding to MFC80!ord_4123.)
-extern void ext_006A6106(void* self, uintptr_t out, DWORD b, DWORD c); // thunk_MFC80_ord_4123
 // Known callee 0x006A610C: thunk_MFC80_ord_5641 (IAT jump thunk forwarding to MFC80!ord_5641.)
-extern DWORD ext_006A610C(void* self, uintptr_t arg); // thunk_MFC80_ord_5641
 // Known callee 0x006A6148: thunk_MFC80_ord_502 (IAT jump thunk forwarding to MFC80!ord_502.)
-extern void ext_006A6148(void* self, DWORD a, DWORD b, DWORD c); // thunk_MFC80_ord_502
-extern DWORD ext_006A7BA0(void* self); // getDwordAt184
 extern int mem_008B7418;
 extern int mem_0092A23C;
 
@@ -1740,21 +1656,21 @@ void fn_006AD4D0(void* self, void* a1, void* a2, void* a3) {
     (void)a3;
 
     void* obj = lift_field<void*>(self, 0x14);
-    DWORD r1 = ext_006A7BA0(obj);
+    DWORD r1 = static_cast<DWORD>(ext_006A7BA0(obj));
 
     alignas(8) uint8_t tmp[16] = {};
-    ext_006A6148(tmp, 0, 1, r1);
+    ext_006A6148(tmp, static_cast<int>(0), static_cast<int>(1), static_cast<uint32_t>(r1));
 
-    DWORD rb = ext_006A610C(a1, reinterpret_cast<uintptr_t>(tmp));
+    DWORD rb = static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_006A610C(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(tmp))))));
 
     DWORD c1 = lift_field<DWORD>(a2, 0x04);
     DWORD c2 = lift_field<DWORD>(a2, 0x08);
-    ext_006A6106(a1, reinterpret_cast<uintptr_t>(tmp + 8), c2, c1);
+    ext_006A6106(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(tmp + 8))), static_cast<int32_t>(c2), static_cast<int32_t>(c1));
 
     DWORD c3 = lift_field<DWORD>(a2, 0x0C);
-    ext_006A6100(a1, c2, c3);
+    ext_006A6100(a1, static_cast<int32_t>(c2), static_cast<int32_t>(c3));
 
-    ext_006A610C(a1, static_cast<uintptr_t>(rb));
+    ext_006A610C(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uintptr_t>(rb))));
 
     lift_field<void*>(tmp, 0) = &mem_0092A23C;
     ext_006A5FF2(tmp);
@@ -1765,13 +1681,10 @@ void fn_006AD4D0(void* self, void* a1, void* a2, void* a3) {
 namespace lift_006ADC80 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl: one stack argument (allocation size), caller cleans; returns eax.
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x006A6796: thunk_MFC80_ord_5714 (IAT jump thunk forwarding to MFC80!ord_5714.)
 // thiscall-style: ecx = this, two stack arguments, callee cleans.
-extern void ext_006A6796(void* self, uint32_t arg, void* obj); // thunk_MFC80_ord_5714
 // Known callee 0x006ADBF0: sub_006ADBF0 (Constructor initializing vtable, std::map-like tree at +0xc, MFC object at +0x18, and fields)
 // thiscall-style: ecx = this (the new object), two stack arguments; returns eax.
-extern void* ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2); // initTreeContainerObject
 
 // @name CreateAndRegisterEntries_006ADC80
 // @summary Walks a null-terminated vararg list; for each entry allocates a 0x40-byte object, constructs it, and registers it with the MFC object at self+0x18.
@@ -1807,7 +1720,7 @@ extern void fn_006ADC80(void* self, uint32_t arg2, ...) {
         // MFC call with this = self + 0x18, args (self->field_0x20, node)
         void* mfcThis = static_cast<uint8_t*>(self) + 0x18;
         uint32_t fieldValue = lift_field<uint32_t>(self, 0x20);
-        ext_006A6796(mfcThis, fieldValue, node);
+        ext_006A6796(mfcThis, static_cast<int32_t>(fieldValue), node);
 
         item = va_arg(ap, uint32_t);
     } while (item != 0);
@@ -1818,11 +1731,8 @@ extern void fn_006ADC80(void* self, uint32_t arg2, ...) {
 
 // [0x006ADE30] sub_006ADE30 (68 bytes)
 namespace lift_006ADE30 {
-extern uint32_t ext_0049AA40(void); // getIntField20
 // Known callee 0x006ADC80: Unknown::CreateAndRegisterEntries_006ADC80 (Walks a null-terminated vararg list; for each entry allocates a 0x40-byte object, constructs it, and registers it with the MFC object at self+0x18.)
-extern void ext_006ADC80(void* self, uint32_t arg2, ...); // CreateAndRegisterEntries_006ADC80
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 // @name GetEntryOrRegister_006ADE30
 // @summary Returns table entry [index] from self+0x1c when 0 <= index < self+0x20; otherwise calls MFC80 thunk. Registers entries first when ext_0049AA40 returns 0 and self+0x04 == 3.
@@ -1830,7 +1740,7 @@ extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 // @field Unknown +0x1c uint32_t field_0x1c
 // @field Unknown +0x20 int32_t field_0x20
 uint32_t fn_006ADE30(void* self, int32_t index) {
-    if (ext_0049AA40() == 0 && lift_field<uint32_t>(self, 0x04) == 3) {
+    if (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(static_cast<void*>(nullptr)))) == 0 && lift_field<uint32_t>(self, 0x04) == 3) {
         ext_006ADC80(self, 1u, 0xB5D1F8u, 0xB5D1FCu, 0u);
     }
 
@@ -1842,7 +1752,7 @@ uint32_t fn_006ADE30(void* self, int32_t index) {
     }
 
     // Original disassembly ends with a call (no ret); treat as non-returning path.
-    ext_006A60EE();
+    ext_006A60EE(static_cast<void*>(nullptr));
     return 0;
 }
 } // namespace lift_006ADE30
@@ -1850,11 +1760,8 @@ uint32_t fn_006ADE30(void* self, int32_t index) {
 // [0x006AC360] sub_006AC360 (171 bytes)
 namespace lift_006AC360 {
 // Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
-extern void ext_006A5EA8(); // thunk_MFC80_ord_1903
 // Known callee 0x006A6DE0: takes the value in st0 (passed as double), returns int32 in eax.
-extern int32_t ext_006A6DE0(double x);
 // Known callee 0x006AB410: thiscall(this, int32 a, int32 b).
-extern void ext_006AB410(void* self, int32_t a, int32_t b); // TreeListView::hitTestRow
 // IAT slot for USER32!InvalidateRect.
 extern void* mem_00925688;
 // float 0.5 (bit pattern 0x3F000000).
@@ -1870,7 +1777,7 @@ using InvalidateRectFn = BOOL(__stdcall*)(void* hWnd, const void* lpRect, BOOL b
 // @field Unknown +0xF0 int32_t count
 void fn_006AC360(void* self, int32_t unused0, int32_t newVal, int32_t flag) {
     (void)unused0;
-    ext_006A5EA8();
+    ext_006A5EA8(static_cast<void*>(nullptr));
     if (flag == 0) {
         return;
     }
@@ -1908,9 +1815,7 @@ void fn_006AC360(void* self, int32_t unused0, int32_t newVal, int32_t flag) {
 // [0x006A8560] sub_006A8560 (172 bytes)
 namespace lift_006A8560 {
 // Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
-extern void __fastcall ext_006A5EA8(void* self); // thunk_MFC80_ord_1903
 // Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
-extern void* __stdcall ext_006A6004(void* hdc); // thunk_MFC80_ord_2367
 extern void* mem_00925658;  // IAT slot: USER32!GetDC
 extern void* mem_009242F0;  // IAT slot: MFC80!ord_304 (CString::CString(LPCSTR))
 extern void* mem_0092431C;  // IAT slot: MFC80!ord_2902 (CString::GetLength)
@@ -1979,7 +1884,6 @@ void __thiscall fn_006A8560(void* self, int32_t arg0, int32_t arg1) {
 // [0x006AD1D0] sub_006AD1D0 (184 bytes)
 namespace lift_006AD1D0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* ext_006A5C62(); // thunk_MFC80_ord_762
 extern int mem_00925680;
 extern int mem_009242FC;
 
@@ -2035,7 +1939,7 @@ void* fn_006AD1D0(void* self, DWORD arg) {
     lift_field<DWORD>(self, 0x4C) = 0;
 
     // Thunk to MFC80!ord_762 returns a helper object pointer in eax.
-    void* obj = ext_006A5C62();
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0));
     lift_field<void*>(self, 0x04) = obj;
     lift_field<uint8_t>(obj, 0x04) = 1;
     lift_field<uint8_t>(obj, 0x05) = 0;
@@ -2052,13 +1956,9 @@ void* fn_006AD1D0(void* self, DWORD arg) {
 // [0x006AECD0] sub_006AECD0 (145 bytes)
 namespace lift_006AECD0 {
 // Known callee 0x006A6778: thunk_MFC80_ord_530 (IAT jump thunk forwarding to MFC80!ord_530.)
-extern void ext_006A6778(void* self); // thunk_MFC80_ord_530
 // Known callee 0x006AD000: sub_006AD000 (This-adjustor thunk: adjusts `this` by +0x8 and forwards through mem_009244D4.)
-extern void ext_006AD000(void* self, DWORD arg); // thisAdjustor_0x8_mem_009244D4
 // Known callee 0x006AD1D0: Unknown::ctor_006AD1D0 (Thiscall initializer: sets vtable, runs two MFC80 ord_310 sub-init calls, zeroes state, allocates a helper object via ord_762, and stores GetSysColor(COLOR_BTNFACE-like index 8).)
-extern void* ext_006AD1D0(void* self, DWORD arg); // GWCTreeItem::ctor_006AD1D0
 // Known callee 0x006AECC0: GWCCategoryItem::vfunc_12 (This-adjustor thunk: adjusts `this` by +0x6C and forwards through mem_00924FD4.)
-extern void ext_006AECC0(void* self, DWORD arg); // GWCCategoryItem::vfunc_12
 // IAT slot holding the MSVCP80 std::string default-constructor pointer (mem_00924FE8).
 extern void* mem_00924FE8;
 
@@ -2089,8 +1989,8 @@ void* fn_006AECD0(void* self, DWORD a1, DWORD a2, DWORD a3) {
     using StringCtorFn = void (*)(void*);
     (*reinterpret_cast<StringCtorFn*>(&mem_00924FE8))(base + 0x6C);
 
-    ext_006AD000(self, a2);
-    ext_006AECC0(self, 0x0092AB78u);
+    (static_cast<void>(a2), ext_006AD000(self));
+    (static_cast<void>(0x0092AB78u), ext_006AECC0(self));
 
     return self;
 }
@@ -2098,12 +1998,8 @@ void* fn_006AECD0(void* self, DWORD a1, DWORD a2, DWORD a3) {
 
 // [0x006AAA10] sub_006AAA10 (190 bytes)
 namespace lift_006AAA10 {
-extern uint32_t __fastcall ext_006A7BB0(void* self); // getIntField68
-extern int __fastcall ext_006A7BD0(void* self); // getDwordAtE8
 // Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
-extern void __thiscall ext_006A9210(void* self, RECT* rc); // ClientRectAdjust::adjustClientRect
 // Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
-extern uint32_t __fastcall ext_006AD120(uint32_t self); // get_field_0x20
 // IAT slot: USER32!OffsetRect (loaded at run time).
 extern uint32_t mem_0092564C;
 
@@ -2153,11 +2049,8 @@ RECT* __thiscall fn_006AAA10(void* self, RECT* out, uint32_t arg2) {
 // [0x006AA260] sub_006AA260 (114 bytes)
 namespace lift_006AA260 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new)
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x006AECD0: Unknown::init_006AECD0 (thiscall, 3 stack args)
-extern void* __thiscall ext_006AECD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Container::init_006AECD0
 // Known callee 0x006A8760: Container::appendItem
-extern void* __thiscall ext_006A8760(void* self, void* item); // Container::appendItem
 
 // @name Container::createAndAppendItem
 // @class Container
@@ -2166,7 +2059,7 @@ void* __thiscall fn_006AA260(void* self, uint32_t a1, uint32_t a2, uint32_t a3) 
     void* mem = ext_006A5C62(0x88);
     void* item = nullptr;
     if (mem) {
-        item = ext_006AECD0(mem, a1, a2, a3);
+        item = ext_006AECD0(mem, static_cast<DWORD>(a1), static_cast<DWORD>(a2), static_cast<DWORD>(a3));
     }
     return ext_006A8760(self, item);
 }
@@ -2174,10 +2067,7 @@ void* __thiscall fn_006AA260(void* self, uint32_t a1, uint32_t a2, uint32_t a3) 
 
 // [0x006AF310] sub_006AF310 (197 bytes)
 namespace lift_006AF310 {
-extern void ext_006A7B90(); // getByteAtFD
 // Known callee 0x006AD150: ChainLengthViaField1C (Counts how many links are in a chain by following the 32-bit field at offset 0x1C from self until it reads as zero; returns that count (0 if self's field is already zero).)
-extern void ext_006AD150(); // ChainLengthViaField1C
-extern void ext_00626440(); // TransformRefNode::vfunc_6_off_4
 extern int mem_0092564C;
 
 // @name chainRectExtent
@@ -2231,11 +2121,10 @@ namespace lift_006ACE20 {
 // @summary Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.
 // @field RectOwner +0x14 void* inner
 
-extern RECT* __fastcall ext_006AAA10(void* self, void* edx, RECT* out, uint32_t arg2); // computeClientRectWithOffsets
 
 RECT* __fastcall fn_006ACE20(void* self, void* edx, RECT* out) {
     void* inner = *(void**)((char*)self + 0x14);
-    ext_006AAA10(inner, edx, out, (uint32_t)(uintptr_t)self);
+    (static_cast<void>((uint32_t)(uintptr_t)self), ext_006AAA10(inner, reinterpret_cast<RECT*>(edx), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out))));
     return out;
 }
 } // namespace lift_006ACE20
@@ -2243,15 +2132,10 @@ RECT* __fastcall fn_006ACE20(void* self, void* edx, RECT* out) {
 // [0x006ABF70] sub_006ABF70 (169 bytes)
 namespace lift_006ABF70 {
 // Known callee 0x006A8980: sub_006A8980 (38B)
-extern void __thiscall ext_006A8980(void* self); // releaseMember100
 // Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
-extern void __thiscall ext_006A9210(void* self, RECT* rc); // ClientRectAdjust::adjustClientRect
 // Known callee 0x006AA920: sub_006AA920 (233B)
-extern void __thiscall ext_006AA920(void* self, void** slot); // updateNodeClientRect
 // Known callee 0x006ACE20: RectOwner::getClientRect (Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.)
-extern RECT* __fastcall ext_006ACE20(void* self, void* edx, RECT* out); // RectOwner::getClientRect
 // Known callee 0x006ACF90: sub_006ACF90 (If `this` (ECX) is non-null, store the low byte of the stack argument at this+0x40; stdcall, pops 4.)
-extern void __thiscall ext_006ACF90(void* self, uint8_t arg); // setByteField40IfNonNull
 // IAT slot for USER32!InvalidateRect (called via `call dword ptr [0x925688]`).
 extern void* mem_00925688;
 
@@ -2309,11 +2193,8 @@ void __thiscall fn_006ABF70(void* self, void* arg) {
 // [0x006AA1B0] sub_006AA1B0 (163 bytes)
 namespace lift_006AA1B0 {
 // Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
-extern void __thiscall ext_006A9210(void* self, RECT* rc); // ClientRectAdjust::adjustClientRect
 // Callee 0x006A7C20 (sub_006A7C20): thiscall, one stack arg (current node); returns next node in eax.
-extern void* __thiscall ext_006A7C20(void* self, void* node); // call_get_field_0x20
 // Known callee 0x006ACE20: RectOwner::getClientRect (Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.)
-extern RECT* __fastcall ext_006ACE20(void* self, void* edx, RECT* out); // RectOwner::getClientRect
 // IAT slot (.rdata u32 0x006287A6) holding the USER32!PtInRect pointer.
 extern uint32_t mem_00925628;
 
@@ -2341,7 +2222,7 @@ void* __thiscall fn_006AA1B0(void* self, POINT* pt) {
         if (ptInRect(&r, *pt)) {
             return node;
         }
-        node = ext_006A7C20(self, node);
+        node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A7C20(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)))));
     }
     return nullptr;
 }
@@ -2350,7 +2231,6 @@ void* __thiscall fn_006AA1B0(void* self, POINT* pt) {
 // [0x006A7944] sub_006A7944 (205 bytes)
 namespace lift_006A7944 {
 // Known callee 0x006A745E: sub_006A745E (15 bytes; stack-cookie check tail, takes the cookie in ecx).
-extern void ext_006A745E();
 // Security cookie global (XORed with EBP in the original prologue/epilogue).
 extern int mem_00AA7E40;
 // KERNEL32 IAT slots.
@@ -2393,7 +2273,7 @@ uint32_t fn_006A7944(void) {
         codePage = getACP();
     }
 
-    ext_006A745E();
+    ext_006A745E(static_cast<uint32_t>(0));
     return codePage;
 }
 } // namespace lift_006A7944
@@ -2475,20 +2355,15 @@ namespace lift_006A7B00 {
 // @name findItemById
 // @summary Recursively searches a GWCCategoryItem tree for an item matching the given ID.
 
-extern uint32_t __thiscall ext_006ACFB0(void* self); // getIntField10
-extern int32_t __thiscall ext_006A7C10(void* self); // getIntField58
-extern void* __thiscall ext_006AF8E0(void* self, int32_t index); // getArrayElement
-extern void* __cdecl ext_006AEC60(void); // GWCCategoryItem::vfunc_0
-extern int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
 
 extern void* __thiscall fn_006A7B00(void* self, uint32_t targetId, void* item) {
-    if (ext_006ACFB0(item) == targetId) {
+    if (static_cast<uint32_t>(ext_006ACFB0(item)) == targetId) {
         return item;
     }
 
-    int32_t count = ext_006A7C10(item);
+    int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(item)));
     for (int32_t i = 0; i < count; ++i) {
-        void* child = ext_006AF8E0(item, i);
+        void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AF8E0(reinterpret_cast<uint8_t*>(item), i)));
         void* categoryClass = ext_006AEC60();
         if (ext_006A63BE(child, categoryClass) != 0) {
             void* found = fn_006A7B00(self, targetId, child);
@@ -2496,11 +2371,11 @@ extern void* __thiscall fn_006A7B00(void* self, uint32_t targetId, void* item) {
                 return found;
             }
         } else {
-            if (ext_006ACFB0(child) == targetId) {
+            if (static_cast<uint32_t>(ext_006ACFB0(child)) == targetId) {
                 return child;
             }
         }
-        count = ext_006A7C10(item);
+        count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(item)));
     }
 
     return nullptr;
@@ -2509,8 +2384,6 @@ extern void* __thiscall fn_006A7B00(void* self, uint32_t targetId, void* item) {
 
 // [0x006A89B0] sub_006A89B0 (65 bytes)
 namespace lift_006A89B0 {
-extern void* __thiscall ext_006A7B00(void* self, uint32_t targetId, void* item); // findItemById
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 // @name findItemByIdInArray
 // @summary Iterates the item-pointer array at this+0x78 (count at this+0x7C) and calls findItemById on each element, returning the first non-null match or nullptr. Out-of-range index calls the MFC80 failure thunk.
@@ -2523,7 +2396,7 @@ void* fn_006A89B0(void* self, uint32_t targetId) {
     }
     for (int32_t i = 0; i < count; ++i) {
         if (i < 0 || i >= lift_field<int32_t>(self, 0x7C)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return nullptr;
         }
         void** items = lift_field<void**>(self, 0x78);
@@ -2580,14 +2453,6 @@ namespace lift_006A8660 {
 // @field GWCTreeItem +0x1c void* m_parent
 
 
-extern void* __cdecl ext_006AEC60(void); // GWCCategoryItem::vfunc_0
-extern int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
-extern void __thiscall ext_006AD060(void* self, uint32_t val); // SelectionBuffer::vfunc_0
-extern int32_t __thiscall ext_006A7C10(void* self); // getIntField58
-extern void* __thiscall ext_006AF8E0(void* self, int32_t index); // getArrayElement
-extern void* __thiscall ext_006AD100(void* self); // getIntField28
-extern void __thiscall ext_006AD0E0(void* self, void* val); // setField28IfNonNull
-extern void __thiscall ext_006AD0F0(void* self, void* val); // setField2C
 
 extern uint32_t mem_00925688;
 
@@ -2602,12 +2467,12 @@ void __thiscall fn_006A8660(uint8_t* self, uint8_t* parent, uint8_t* item) {
     uint8_t* lastChild = nullptr;
     uint8_t* cur = parent;
     while (true) {
-        int32_t count = ext_006A7C10(cur);
+        int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(cur)));
         if (count <= 0) {
             break;
         }
-        int32_t lastIdx = ext_006A7C10(cur) - 1;
-        lastChild = static_cast<uint8_t*>(ext_006AF8E0(cur, lastIdx));
+        int32_t lastIdx = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(cur))) - 1;
+        lastChild = static_cast<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AF8E0(reinterpret_cast<uint8_t*>(cur), lastIdx))));
         cur = lastChild;
         if (lastChild == nullptr) {
             break;
@@ -2622,15 +2487,15 @@ void __thiscall fn_006A8660(uint8_t* self, uint8_t* parent, uint8_t* item) {
     if (lastChild != nullptr) {
         nextItem = ext_006AD100(lastChild);
         ext_006AD0E0(lastChild, item);
-        ext_006AD0F0(nextItem, item);
-        ext_006AD0F0(item, lastChild);
+        ext_006AD0F0(nextItem, static_cast<DWORD>(reinterpret_cast<uintptr_t>(item)));
+        ext_006AD0F0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(lastChild)));
         ext_006AD0E0(item, nextItem);
     } else {
         nextItem = ext_006AD100(parent);
         ext_006AD0E0(parent, item);
-        ext_006AD0F0(nextItem, item);
+        ext_006AD0F0(nextItem, static_cast<DWORD>(reinterpret_cast<uintptr_t>(item)));
         ext_006AD0E0(item, nextItem);
-        ext_006AD0F0(item, parent);
+        ext_006AD0F0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(parent)));
     }
 
     if (nextItem == nullptr) {
@@ -2652,17 +2517,15 @@ struct Pair_004ECB40 {
     uint32_t value;
     uint32_t owner;
 };
-extern Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out); // cloneAndQueryHandlePair
 
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 
 // @name ExprParser::Operators::Conditional::assignFromClonedPair_006A1490
 // @class ExprParser::Operators::Conditional
 // @summary Clones an object handle pair from arg1, assigns it into this via 0041CF50, then releases the pair's owner through vtable+0x78.
 void __thiscall fn_006A1490(void* self, void* arg1) {
     Pair_004ECB40 local{};
-    Pair_004ECB40* res = ext_004ECB40(arg1, &local);
+    Pair_004ECB40* res = reinterpret_cast<Pair_004ECB40*>(ext_004ECB40(arg1, &local));
     ext_0041CF50(self, res);
 
     if (local.owner != 0) {
@@ -2686,28 +2549,20 @@ namespace lift_006AF530 {
 // @field GWCTreeItem +0x58 int32_t childrenCount
 
 
-void __thiscall ext_004B0EB0(void* self, void* arg);
-void __cdecl ext_006A60EE(void);
-void __thiscall ext_006A6796(void* self, int32_t index, void* element);
-void __thiscall ext_006A8660(void* self, void* parent, void* item);
-void __thiscall ext_006ACFE0(void* self, void* arg);
-void __thiscall ext_006AD000(void* self, void* arg);
-void __thiscall ext_006AD040(void* self, void* arg);
-void __thiscall ext_006AD1B0(void* self, void* arg);
 
 void* __thiscall fn_006AF530(void* self, void* item, void* arg1, void* arg2) {
-    ext_006AD000(item, arg1);
-    ext_006AD040(item, arg2);
+    (static_cast<void>(arg1), ext_006AD000(item));
+    (static_cast<void>(arg2), ext_006AD040(item));
 
     void* treeCtrl = lift_field<void*>(self, 0x14);
-    ext_006ACFE0(item, treeCtrl);
-    ext_006A8660(lift_field<void*>(self, 0x14), self, item);
+    ext_006ACFE0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(treeCtrl)));
+    ext_006A8660(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x14)), reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(item));
 
     int32_t count = lift_field<int32_t>(self, 0x58);
     if (count != 0) {
         int32_t idx = count - 1;
         if (idx < 0 || idx >= lift_field<int32_t>(self, 0x58)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void** data = lift_field<void**>(self, 0x54);
         void* prev = data[idx];
@@ -2743,34 +2598,23 @@ namespace lift_006AF670 {
 // @field GWCTreeItem +0x54 void** childrenData
 // @field GWCTreeItem +0x58 int32_t childrenCount
 
-void* __cdecl ext_006A5C62(uint32_t size);
-void* __thiscall ext_006B2AC0(void* self, void* arg);
-void __thiscall ext_006AD000(void* self, void* arg);
-void __thiscall ext_006AD040(void* self, void* arg);
-void __thiscall ext_006ACFE0(void* self, void* arg);
-void __thiscall ext_006A8660(void* self, void* parent, void* item);
-void __thiscall ext_004B0EB0(void* self, void* arg);
-void __thiscall ext_006AD1B0(void* self, void* arg);
-void __thiscall ext_006A6796(void* self, int32_t index, void* element);
-void __thiscall ext_006AD060(void* self, int32_t arg);
-void __cdecl ext_006A60EE(void);
 
 void* __thiscall fn_006AF670(void* self, void* arg0, void* arg1, void* arg2) {
     void* mem = ext_006A5C62(0x5c);
-    void* item = mem ? ext_006B2AC0(mem, arg0) : nullptr;
+    void* item = mem ? ext_006B2AC0(mem, static_cast<DWORD>(reinterpret_cast<uintptr_t>(arg0))) : nullptr;
 
-    ext_006AD000(item, arg1);
-    ext_006AD040(item, arg2);
+    (static_cast<void>(arg1), ext_006AD000(item));
+    (static_cast<void>(arg2), ext_006AD040(item));
 
     void* treeCtrl = lift_field<void*>(self, 0x14);
-    ext_006ACFE0(item, treeCtrl);
-    ext_006A8660(lift_field<void*>(self, 0x14), self, item);
+    ext_006ACFE0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(treeCtrl)));
+    ext_006A8660(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x14)), reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(item));
 
     int32_t count = lift_field<int32_t>(self, 0x58);
     if (count != 0) {
         int32_t idx = count - 1;
         if (idx < 0 || idx >= lift_field<int32_t>(self, 0x58)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void** data = lift_field<void**>(self, 0x54);
         void* prev = data[idx];
@@ -2791,16 +2635,13 @@ void* __thiscall fn_006AF670(void* self, void* arg0, void* arg1, void* arg2) {
         reinterpret_cast<Vfn6>(itemVtable[6])(item, 0);
     }
 
-    ext_006AD060(item, 0);
+    ext_006AD060(item, static_cast<uint32_t>(0));
     return item;
 }
 } // namespace lift_006AF670
 
 // [0x006AE230]
 namespace lift_006AE230 {
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
-extern void* ext_00673DD0(void* self); // checkedListIteratorDeref
-extern uint32_t ext_004142A0(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // GWCPropertyValue::dispatchToSlot70
 
 extern uintptr_t mem_00925134; // "P{b"
 extern uintptr_t mem_009242FC;
@@ -2872,11 +2713,6 @@ void fn_006AE230(void* self, void* iter_container, void* iter_node, void* target
 
 // [0x006A8020] sub_006A8020 (252 bytes)
 namespace lift_006A8020 {
-extern void* __stdcall ext_006A5EDE(uint32_t* out); // thunk_MFC80_ord_1084
-extern uint32_t __stdcall ext_006A63D0(uint32_t arg); // thunk_MFC80_ord_6752
-extern void ext_006A7FF0(void* self, void** out); // GWCCategoryItem::GetOrResolveProcAddress
-extern void __stdcall ext_006A60EE(void); // thunk_MFC80_ord_1185
-extern void __stdcall ext_006A63CA(uint32_t handle, uint32_t flags); // thunk_MFC80_ord_6754
 
 extern uintptr_t mem_00924204;
 extern uintptr_t mem_0092420C;
@@ -2903,7 +2739,7 @@ uint32_t fn_006A8020(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t
 
     PfnInvoke6 fn = lift_field<PfnInvoke6>(self, 0x3c);
     if (fn == nullptr) {
-        ext_006A60EE();
+        ext_006A60EE(static_cast<void*>(nullptr));
     }
 
     result = fn(a0, a1, a2, a3, a4, a5);
@@ -2936,23 +2772,17 @@ namespace lift_006AF770 {
 // @field GWCTreeItem +0x58 int32_t childrenCount
 
 
-void __thiscall ext_004B0EB0(void* self, void* arg);
-void __cdecl ext_006A60EE(void);
-void __thiscall ext_006A6796(void* self, int32_t index, void* element);
-void __thiscall ext_006A8660(void* self, void* parent, void* item);
-void __thiscall ext_006ACFE0(void* self, void* arg);
-void __thiscall ext_006AD1B0(void* self, void* arg);
 
 void* __thiscall fn_006AF770(void* self, void* item) {
     void* treeCtrl = lift_field<void*>(self, 0x14);
-    ext_006ACFE0(item, treeCtrl);
-    ext_006A8660(lift_field<void*>(self, 0x14), self, item);
+    ext_006ACFE0(item, static_cast<DWORD>(reinterpret_cast<uintptr_t>(treeCtrl)));
+    ext_006A8660(reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x14)), reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(item));
 
     int32_t count = lift_field<int32_t>(self, 0x58);
     if (count != 0) {
         int32_t idx = count - 1;
         if (idx < 0 || idx >= lift_field<int32_t>(self, 0x58)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void** data = lift_field<void**>(self, 0x54);
         void* prev = data[idx];
@@ -2977,17 +2807,12 @@ namespace lift_006AF960 {
 // @summary Allocates and constructs a 0x50-byte child tree item, resolves its associated object via the tree control at +0x14, sets it on the item, inserts the item as a child, and returns it.
 // @field GWCTreeItem +0x14 void* treeControl
 
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_006AD1D0(void* self, uint32_t arg); // GWCTreeItem::ctor_006AD1D0
-extern uint32_t ext_006A8A00(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // GWCTreeItem::ForEachChildUntilNonZero
-extern void ext_006AD0A0(void* self, uint32_t value); // UnknownObject::setField44
-extern void* ext_006AF530(void* self, void* item, void* arg1, void* arg2); // GWCTreeItem::insertChildItem
 
 void* fn_006AF960(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3, void* arg4) {
-    void* raw = ext_006A5C62(0x50);
+    void* raw = ext_006A5C62(static_cast<uint32_t>(0x50));
     void* item = nullptr;
     if (raw != nullptr) {
-        item = ext_006AD1D0(raw, arg0);
+        item = ext_006AD1D0(raw, static_cast<DWORD>(arg0));
     }
     void* treeControl = lift_field<void*>(self, 0x14);
     uint32_t resolved = ext_006A8A00(treeControl, arg0, arg2, arg3);
@@ -3003,10 +2828,6 @@ namespace lift_006AF5D0 {
 // @class GWCTreeItem
 // @summary Allocates a 0x50-byte child tree item, initializes it with arg0 and arg2, constructs a temporary string from arg1, inserts it via insertChildItem, and returns the new item.
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_006AD1D0(void* self, uint32_t arg0); // GWCTreeItem::ctor_006AD1D0
-extern void __thiscall ext_006AD0A0(void* self, uint32_t value); // UnknownObject::setField44
-extern void* __thiscall ext_006AF530(void* self, void* item, void* arg1, uint32_t arg2); // GWCTreeItem::insertChildItem
 
 extern void (__thiscall* mem_009242F0)(void* self, uint32_t arg);
 extern void (__thiscall* mem_009242F4)(void* self);
@@ -3015,13 +2836,13 @@ void* __thiscall fn_006AF5D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t 
     void* mem = ext_006A5C62(0x50);
     void* item = nullptr;
     if (mem != nullptr) {
-        item = ext_006AD1D0(mem, arg0);
+        item = ext_006AD1D0(mem, static_cast<DWORD>(arg0));
     }
     ext_006AD0A0(item, arg2);
 
     uint32_t temp_str = 0;
     mem_009242F0(&temp_str, arg1);
-    ext_006AF530(self, item, &temp_str, arg3);
+    ext_006AF530(self, item, &temp_str, reinterpret_cast<void*>(static_cast<uintptr_t>(arg3)));
     mem_009242F4(&temp_str);
 
     return item;
@@ -3038,11 +2859,6 @@ namespace lift_006ADD30 {
 // @field Self +0x20 uint32_t field_0x20
 
 
-    void* __cdecl ext_006A5C62(uint32_t size);
-    uint32_t __thiscall ext_0049AA40(void* self);
-    void* __thiscall ext_006ADBF0(void* self, uint32_t arg1, uint32_t arg2);
-    void* __thiscall ext_00478910(void* self, void* out, void* key_val_pair);
-    void __thiscall ext_006A6796(void* self, uint32_t index, void* item);
 
     extern uintptr_t mem_009242F0;
     extern uintptr_t mem_00924FE4;
@@ -3055,7 +2871,7 @@ extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) 
     void* mem = ext_006A5C62(0x40);
     void* item = nullptr;
     if (mem != nullptr) {
-        uint32_t val = ext_0049AA40(self);
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(self)));
         item = ext_006ADBF0(mem, val, 1);
     }
 
@@ -3088,7 +2904,7 @@ extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) 
     reinterpret_cast<stdstr_dtor_t>(mem_00924FF4)(str1);
 
     uint32_t idx = *reinterpret_cast<uint32_t*>(self_bytes + 0x20);
-    ext_006A6796(self_bytes + 0x18, idx, item);
+    ext_006A6796(self_bytes + 0x18, static_cast<int32_t>(idx), item);
 }
 } // namespace lift_006ADD30
 
@@ -3105,8 +2921,6 @@ namespace lift_006A0360 {
 // @field Unknown +0x18 uint8_t[8] field_0x18
 // @field Unknown +0x20 uint8_t[8] field_0x20
 
-extern void* __thiscall ext_006657F0(void* self, uint32_t arg); // Command::InitVtblAndArg
-extern void* __thiscall ext_004ECB40(const void* self, void* out); // cloneAndQueryHandlePair
 
 void* __thiscall fn_006A0360(
     void* self,
@@ -3162,8 +2976,6 @@ void* __thiscall fn_006A0360(
 
 // [0x006A9540]
 namespace lift_006A9540 {
-extern void* ext_006A5EDE(void); // thunk_MFC80_ord_1084
-extern uint32_t __thiscall ext_006A8020(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // GWCCategoryItem::invokeResolvedProcWithLastError_006A8020
 
 // @name GWCCategoryItem::invokeCategoryProc
 // @class GWCCategoryItem
@@ -3178,7 +2990,7 @@ extern bool __thiscall fn_006A9540(void* self, uint32_t arg0, void* arg1, uint32
     uint32_t a0 = lift_field<uint32_t>(obj, 0x4);
     uint32_t a2 = arg1 ? lift_field<uint32_t>(arg1, 0x4) : 0;
 
-    void* state = ext_006A5EDE();
+    void* state = ext_006A5EDE(static_cast<void*>(nullptr));
     void* wrapper = lift_field<void*>(state, 0x94);
     void* target = lift_field<void*>(wrapper, 0x0);
 
@@ -3189,9 +3001,6 @@ extern bool __thiscall fn_006A9540(void* self, uint32_t arg0, void* arg1, uint32
 
 // [0x006AFA60] sub_006AFA60 (109 bytes)
 namespace lift_006AFA60 {
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_006B3320(void* self, uint32_t a1, uint32_t a2); // Container::call_init
-extern void* __thiscall ext_006AF770(void* self, void* item); // GWCTreeItem::appendChildItem
 
 // @name GWCTreeItem::createAndAppendChildItem
 // @class GWCTreeItem
@@ -3208,7 +3017,6 @@ void* __thiscall fn_006AFA60(void* self, uint32_t a1, uint32_t a2) {
 
 // [0x006AFCD0] sub_006AFCD0 (107 bytes)
 namespace lift_006AFCD0 {
-extern void* ext_006AF960(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t arg3, void* arg4); // GWCTreeItem::addChildItem
 extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
@@ -3228,7 +3036,6 @@ void* fn_006AFCD0(void* self, uint32_t arg0, void* arg1, uint32_t arg2, uint32_t
 
 // [0x006AFD40] sub_006AFD40 (92 bytes)
 namespace lift_006AFD40 {
-extern void* __thiscall ext_006AFA60(void* self, uint32_t a1, uint32_t a2); // GWCTreeItem::createAndAppendChildItem
 extern unsigned int mem_009242F0;  // IAT: MFC80!ord_304 (string ctor)
 extern unsigned int mem_009242F4;  // IAT: MFC80!ord_578 (string dtor)
 
@@ -3259,13 +3066,6 @@ namespace lift_006ACC60 {
 // @field Control +0x108 uint8_t scrollBar[1]
 // @field Control +0x128 HWND hScrollBar
 
-    uint32_t __thiscall ext_006AD110(uintptr_t self);
-    RECT* __fastcall ext_006ACE20(void* self, void* edx, RECT* out);
-    void __thiscall ext_006A9210(void* self, RECT* rc);
-    void __thiscall ext_00872772(void* self, int32_t nBar, void* lpScrollInfo, int32_t fMask);
-    int32_t __thiscall ext_006A8140(uint32_t this_ptr, int32_t nPos, int32_t bRedraw);
-    void __thiscall ext_006ABF70(void* self, void* arg);
-    void __thiscall ext_006A5EA8(void* self);
     extern uintptr_t mem_0092557C;
 
 void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t item, int32_t targetTop, void* sendMessageFn) {
@@ -3282,7 +3082,7 @@ void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t i
             if (edx == 0) {
                 break;
             }
-            ebx = ext_006AD110(ebx);
+            ebx = ext_006AD110(static_cast<uint32_t>(ebx));
             RECT rc{};
             RECT* pRc = ext_006ACE20(reinterpret_cast<void*>(ebx), nullptr, &rc);
             if (pRc->top < targetTop) {
@@ -3290,7 +3090,7 @@ void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t i
                 using SendMsgFn = intptr_t(__stdcall*)(HWND, uint32_t, uintptr_t, intptr_t);
                 reinterpret_cast<SendMsgFn>(sendMessageFn)(hWnd, 0x115, 0, 0);
             }
-            if (ext_006AD110(ebx) == 0) {
+            if (ext_006AD110(static_cast<uint32_t>(ebx)) == 0) {
                 break;
             }
         }
@@ -3310,16 +3110,16 @@ void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t i
         uintptr_t edi = lift_field<uintptr_t>(s, 0x5c);
         int32_t ebx = visibleCount - 1;
 
-        if (ext_006AD110(edi) != 0) {
+        if (ext_006AD110(static_cast<uint32_t>(edi)) != 0) {
             do {
                 int32_t edx = ebx;
                 ebx -= 1;
                 if (edx == 0) {
                     break;
                 }
-                edi = ext_006AD110(edi);
+                edi = ext_006AD110(static_cast<uint32_t>(edi));
                 lift_field<uintptr_t>(s, 0x68) = edi;
-            } while (ext_006AD110(edi) != 0);
+            } while (ext_006AD110(static_cast<uint32_t>(edi)) != 0);
         }
 
         struct ScrollInfo {
@@ -3348,23 +3148,14 @@ void __thiscall fn_006ACC60(void* self, int32_t mode, int32_t count, uintptr_t i
 // [0x006A7E00] sub_006A7E00 (295 bytes)
 namespace lift_006A7E00 {
 // Known callee 0x006AD070: sub_006AD070 (If `this` (ECX) is non-null, store the stack argument (dword) at this+0x20; stdcall-style, pops 4.)
-extern void ext_006AD070(void* self, uint32_t value); // setDwordField20IfNonNull
 // Known callee 0x006AD080: Unknown::setField24IfNonNull (If the object pointer is non-null, store the single stack argument at +0x24; callee pops 4 bytes.)
-extern void ext_006AD080(void* self, uint32_t value); // setField24IfNonNull
 // NullRelationship::vfunc_49 (returns al as bool)
-extern uint8_t ext_006AEC90(void* self); // NullRelationship::vfunc_49
 // sub_006A7C10 (returns signed element count)
-extern int32_t ext_006A7C10(void* self); // getIntField58
 // Known callee 0x006AF8E0: getArrayElement (Bounds-checked 32-bit array element accessor returning 0 when index >= limit)
-extern uint32_t ext_006AF8E0(void* self, int32_t index); // getArrayElement
 // Known callee 0x006AD090: sub_006AD090 (Auto-lifted identical-shape clone of 0x0046F910 (Unknown::ReadF8ObjectByte12C).)
-extern uint8_t ext_006AD090(void* self); // ReadF8ObjectByte12C
 // Known callee 0x006AEC60: GWCCategoryItem::vfunc_0 (Returns address of global mem_00991104.)
-extern uint32_t ext_006AEC60(void); // GWCCategoryItem::vfunc_0
 // Known callee 0x006A63BE: thunk_MFC80_ord_3952 (IAT jump thunk forwarding to MFC80!ord_3952.)
-extern uint32_t ext_006A63BE(void* self, uint32_t arg); // thunk_MFC80_ord_3952
 // SymbolContainer::vfunc_11 (returns next object pointer)
-extern uint32_t ext_006AD190(void* self); // SymbolContainer::vfunc_11
 
 static inline void* as_ptr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
@@ -3383,25 +3174,25 @@ uint32_t fn_006A7E00(void* self, uint32_t a1, uint32_t a2) {
     if (ext_006AEC90(as_ptr(a1)) == 0) {
         return result;
     }
-    if (ext_006A7C10(as_ptr(a1)) == 0) {
+    if (static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(as_ptr(a1)))) == 0) {
         return result;
     }
 
-    int32_t count = ext_006A7C10(as_ptr(a1));
+    int32_t count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(as_ptr(a1))));
     if (count > 0) {
         int32_t i = 0;
         do {
-            uint32_t elem = ext_006AF8E0(as_ptr(a1), i);
+            uint32_t elem = ext_006AF8E0(reinterpret_cast<uint8_t*>(as_ptr(a1)), i);
             if (ext_006AD090(as_ptr(elem)) != 0) {
                 ext_006AD070(as_ptr(result), elem);
                 ext_006AD080(as_ptr(elem), result);
                 result = elem;
 
-                uint32_t hook = ext_006A63BE(as_ptr(elem), ext_006AEC60());
+                uint32_t hook = static_cast<uint32_t>(ext_006A63BE(as_ptr(elem), reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AEC60()))))));
                 if (hook != 0) {
-                    uint32_t p = ext_006AD190(as_ptr(elem));
+                    uint32_t p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD190(as_ptr(elem))));
                     while (p != 0 && ext_006AD090(as_ptr(p)) == 0) {
-                        p = ext_006AD190(as_ptr(p));
+                        p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD190(as_ptr(p))));
                     }
                     uint32_t next = (p != 0) ? p : a2;
                     result = fn_006A7E00(self, elem, next);
@@ -3411,7 +3202,7 @@ uint32_t fn_006A7E00(void* self, uint32_t a1, uint32_t a2) {
                 }
             }
             ++i;
-            count = ext_006A7C10(as_ptr(a1));
+            count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A7C10(as_ptr(a1))));
         } while (i < count);
     }
 
@@ -3491,15 +3282,10 @@ void fn_006A3200(const uint8_t* data, uint32_t len, std::string* out, bool wrap)
 // [0x006AAAD0] sub_006AAAD0 (333 bytes)
 namespace lift_006AAAD0 {
 // Known callee 0x006A7BB0: sub_006A7BB0 (4B), thiscall-style, returns a 32-bit handle/value.
-extern uint32_t __fastcall ext_006A7BB0(void* self); // getIntField68
 // Known callee 0x006A9210: ClientRectAdjust::adjustClientRect (Fills RECT with the window client area, then shrinks/shifts it for optional header, scrollbar and border insets.)
-extern void __thiscall ext_006A9210(void* self, RECT* rc); // ClientRectAdjust::adjustClientRect
 // Known callee 0x006A7BD0: sub_006A7BD0 (7B), thiscall, returns a 32-bit signed offset.
-extern int32_t __thiscall ext_006A7BD0(void* self); // getDwordAtE8
 // Known callee 0x006AD110: sub_006AD110_getField24 (Returns the 32-bit value at offset +0x24 if the pointer is non-null, otherwise 0.)
-extern uint32_t __thiscall ext_006AD110(uintptr_t self); // getField24OrZero
 // Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
-extern uint32_t __fastcall ext_006AD120(uint32_t self); // get_field_0x20
 // IAT slot: mem_0092564C -> USER32!OffsetRect (loaded at run time).
 extern uint32_t mem_0092564C;
 
@@ -3527,7 +3313,7 @@ void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
     r.left = rc.left;
     r.top = rc.top;
     r.right = rc.right;
-    r.bottom = ext_006A7BD0(self) + rc.top;
+    r.bottom = static_cast<int32_t>(ext_006A7BD0(self)) + rc.top;
 
     if (edi != 0) {
         if (edi == target) {
@@ -3536,8 +3322,8 @@ void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
         }
         // Walk the chain via +0x24, subtracting the offset each step.
         do {
-            edi = ext_006AD110(edi);
-            const int32_t dy = ext_006A7BD0(self);
+            edi = ext_006AD110(static_cast<uint32_t>(edi));
+            const int32_t dy = static_cast<int32_t>(ext_006A7BD0(self));
             offsetRect(&r, 0, -dy);
         } while (edi != 0 && edi != target);
         if (edi == target) {
@@ -3550,7 +3336,7 @@ void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
     r.left = rc.left;
     r.top = rc.top;
     r.right = rc.right;
-    r.bottom = ext_006A7BD0(self) + rc.top;
+    r.bottom = static_cast<int32_t>(ext_006A7BD0(self)) + rc.top;
 
     edi = ext_006A7BB0(self);
     if (edi == 0) {
@@ -3567,7 +3353,7 @@ void fn_006AAAD0(void* self, RECT* out, uint32_t target) {
     // Walk the chain via +0x20, adding the offset each step.
     do {
         const uint32_t next = ext_006AD120(edi);
-        const int32_t dy = ext_006A7BD0(self);
+        const int32_t dy = static_cast<int32_t>(ext_006A7BD0(self));
         offsetRect(&r, 0, dy);
         edi = next;
     } while (edi != 0 && edi != target);
@@ -3593,9 +3379,6 @@ namespace lift_006A93A0 {
 // @field CWnd +0x174 uint32_t m_pToolTip
 // @field CWnd +0x178 uint8_t m_bToolTipsEnabled
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_006B16A0(void* self, void* parent); // Properties::GWCPropertiesControlDriver::call_thunk_MFC80_ord_563
-extern void* __cdecl ext_006A5EDE(void); // thunk_MFC80_ord_1084
 
 extern uint32_t mem_00925694;
 
@@ -3662,7 +3445,7 @@ extern void __thiscall fn_006A93A0(void* self, uint8_t enable) {
     ti[2] = hwnd;
     ti[3] = hwnd;
 
-    void* mod_state = ext_006A5EDE();
+    void* mod_state = ext_006A5EDE(static_cast<void*>(nullptr));
     ti[8] = lift_field<uint32_t>(mod_state, 0x8);
     ti[9] = 0;
 
@@ -3680,8 +3463,6 @@ namespace lift_006A7CA0 {
 // @field unknown +0x184 int32_t field_0x184
 
 
-extern void __cdecl ext_006B1510(uint32_t rgb, double* h, double* s, double* l); // rgbToHsl
-extern int32_t __cdecl ext_006B13F0(double h, double s, double l); // HslToPackedRgb
 
 void __thiscall sub_006A7CA0(void* self, uint32_t rgb) {
     double h = 0.0;
@@ -3694,7 +3475,6 @@ void __thiscall sub_006A7CA0(void* self, uint32_t rgb) {
 
 // [0x006A2940] sub_006A2940 (453 bytes)
 namespace lift_006A2940 {
-extern void ext_008B6D58();
 
 // Imported MSVCP80 entry points (original asm called through IAT slots).
 extern void* ext_basic_string_ctor_cstr(void* self, const char* s);                       // mem_00924FE4
@@ -3878,8 +3658,6 @@ namespace lift_006A5740 {
 // @field AesCipher +0x0c uint8_t[16] iv
 // @field AesCipher +0x1c int32_t rounds
 
-extern void __thiscall ext_006A4CE0(void* self, const void* key); // AesCipher::expandKey
-extern void __thiscall ext_006A4EC0(void* self); // aes_inv_mix_columns_rounds
 
 extern int32_t __thiscall sub_006A5740(
     void* self,
@@ -3948,10 +3726,8 @@ extern int32_t __thiscall sub_006A5740(
 
 // [0x006A2D90]
 namespace lift_006A2D90 {
-extern void ext_006A2940(); // ErrorFormatter::FormatErrorPrefix_006A2940
 void* fn_006A2940(void* ret_buf, void* obj);
 
-extern void ext_006A2B10(); // TableLookup_006A2B10
 const char* fn_006A2B10(uint32_t index);
 
 // Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
@@ -4039,14 +3815,6 @@ namespace lift_006A3500 {
 // @field VectorU8 +0x08 uint8_t* _Mylast
 // @field VectorU8 +0x0C uint8_t* _Myend
 
-extern void ext_00405FB0(void* self); // throwErrorFromLiteral
-extern void* ext_0041A100(uint32_t count); // allocateArrayOrThrow
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern uint8_t* __thiscall ext_0065D540(void* self, const uint8_t* first, const uint8_t* last, uint8_t* dst); // moveMemoryRange
-extern uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out); // Range::get
-extern int __thiscall ext_0041A070(void* self, void* other); // VectorU8::checkedDiff
-extern void* __cdecl ext_005356C0(const void* first, const void* last, void* dst); // copy_bytes_memmove
-extern void* __cdecl ext_0041A160(const void* first, const void* last, void* destEnd); // copyBackwardBytes
 extern int (__cdecl *mem_009251EC)(void* dest, size_t destsz, const void* src, size_t count); // "V|b"
 extern void (__cdecl *mem_00925134)(void); // "P{b"
 
@@ -4119,7 +3887,7 @@ void __thiscall fn_006A3500(void* self, void* iter_cont, uint8_t* where_ptr, con
         uint32_t* r = ext_00410D10(self, range_out);
         int diff = ext_0041A070(r, &iter_cont);
         const uint8_t* mid = first + diff;
-        ext_0065D540(self, mid, last, lift_field<uint8_t*>(self, 0x08));
+        ext_0065D540(self, const_cast<uint8_t*>(mid), const_cast<uint8_t*>(last), lift_field<uint8_t*>(self, 0x08));
         lift_field<uint8_t*>(self, 0x08) += count;
         ext_005356C0(first, mid, where_ptr);
         return;
@@ -4156,17 +3924,6 @@ namespace lift_006AB200 {
 // @field Unknown +0x174 void* field_0x174
 
 
-void ext_006A63B8(void* self);
-void ext_006AA890(void* self);
-void ext_0087275A(void* self, void* pos, void* key, void* value);
-void ext_0087278A(void* self);
-void ext_006A6790(void* self, int32_t new_size, int32_t grow_by);
-void ext_0087276C(void* self);
-void ext_006A5FF2(void* self);
-void ext_0087273C(void* self);
-void ext_006A6784(void* self);
-void ext_006A6310(void* self);
-void ext_006A60EE(void);
 
 extern uint32_t mem_009242FC;
 extern uint32_t mem_009242F4;
@@ -4208,7 +3965,7 @@ void __thiscall fn_006AB200(void* self) {
     int32_t count_a4 = lift_field<int32_t>(self, 0xA4);
     for (int32_t i = 0; i < count_a4; ++i) {
         if (i < 0 || i >= lift_field<int32_t>(self, 0xA4)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
         void** arr_a0 = lift_field<void**>(self, 0xA0);
@@ -4220,7 +3977,7 @@ void __thiscall fn_006AB200(void* self) {
     int32_t count_90 = lift_field<int32_t>(self, 0x90);
     for (int32_t i = 0; i < count_90; ++i) {
         if (i < 0 || i >= lift_field<int32_t>(self, 0x90)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
         void** arr_8c = lift_field<void**>(self, 0x8C);
@@ -4259,16 +4016,6 @@ namespace lift_006AB4F0 {
 // @field PropertyGrid +0xf8 int32_t field_0xf8
 
 
-extern void* __thiscall ext_006AA1B0(void* self, POINT* pt); // ClientRectAdjust::findRectOwnerAtPoint
-extern RECT* __thiscall ext_006AAA10(void* self, RECT* out, uint32_t arg2); // computeClientRectWithOffsets
-extern void* __cdecl ext_006AEC60(void); // GWCCategoryItem::vfunc_0
-extern int32_t __thiscall ext_006A63BE(void* self, void* runtime_class); // thunk_MFC80_ord_3952
-extern RECT* __thiscall ext_006AF3E0(void* self, RECT* out, int32_t left, int32_t top, int32_t right, int32_t bottom); // PropertyGrid::LayoutChainRectWithStep
-extern void* __cdecl ext_006B2AB0(void); // GWCHotLinkItem::vfunc_0
-extern uint8_t __thiscall ext_006AF840(void* self); // AnyElementMatches
-extern uint8_t __thiscall ext_006ACF00(void* self); // getByteField38
-extern void* __thiscall ext_006ACE40(void* self, void* out, void* in); // copyRecordRebased
-extern RECT* __stdcall ext_006ACE90(const RECT* src, RECT* dst); // BuildMetricInsetRect_006ACE90
 
 extern uint32_t mem_00925628; // USER32!PtInRect
 extern uint32_t mem_0092566C; // USER32!GetClientRect
@@ -4368,15 +4115,6 @@ struct ScrollInfo {
     int32_t nTrackPos;
 };
 
-extern void ext_006A9210(void* self, RECT* rc); // ClientRectAdjust::adjustClientRect
-extern uint32_t ext_006A88A0(void* self); // TreeListView::countIteratedItems
-extern void ext_006A680E(void* self, int nBar, ScrollInfo* lpScrollInfo, BOOL bRedraw); // thunk_MFC80_ord_5985
-extern uint32_t __fastcall ext_006AD120(uint32_t self); // get_field_0x20
-extern uint8_t ext_006ACFC0(void* self); // ReadF8ObjectByte12C
-extern RECT* ext_006ACE20(void* self, RECT* out); // RectOwner::getClientRect
-extern AdjustedRecord* ext_006ACF10(void* self, AdjustedRecord* out, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // TransformRefNode::fillAdjustedRecord
-extern void* ext_0046C090(void* self); // getIntField18
-extern void ext_006A8980(void* self); // releaseMember100
 
 extern uintptr_t mem_009256CC; // USER32!IsWindowVisible
 extern uintptr_t mem_00925710; // USER32!ShowScrollBar
@@ -4431,7 +4169,7 @@ void __thiscall fn_006AA2E0(void* self) {
         si.nMin = 0;
         si.nMax = itemCount - 1;
         si.nPage = static_cast<uint32_t>(availHeight / rowHeight);
-        ext_006A680E(scrollTarget, 2, &si, TRUE);
+        (static_cast<void>(scrollTarget), static_cast<void>(2), static_cast<void>(&si), static_cast<void>(TRUE), ext_006A680E());
     } else if (pIsWindowVisible(scrollHwnd)) {
         pShowScrollBar(lift_field<HWND>(self, 0x128), 2, FALSE);
         pSetScrollPos(lift_field<HWND>(self, 0x128), 2, 0, TRUE);
@@ -4441,7 +4179,7 @@ void __thiscall fn_006AA2E0(void* self) {
         si.nMin = 0;
         si.nMax = 0;
         si.nPage = 0;
-        ext_006A680E(scrollTarget, 2, &si, TRUE);
+        (static_cast<void>(scrollTarget), static_cast<void>(2), static_cast<void>(&si), static_cast<void>(TRUE), ext_006A680E());
     }
 
     uint32_t cur = lift_field<uint32_t>(self, 0x58);
@@ -4467,15 +4205,9 @@ void __thiscall fn_006AA2E0(void* self) {
     }
 
     RECT itemRect{};
-    ext_006ACE20(obj, &itemRect);
+    ext_006ACE20(obj, &itemRect, static_cast<RECT*>(nullptr));
     AdjustedRecord adjBuf{};
-    AdjustedRecord* adj = ext_006ACF10(
-        obj,
-        &adjBuf,
-        static_cast<uint32_t>(itemRect.left),
-        static_cast<uint32_t>(itemRect.top),
-        static_cast<uint32_t>(itemRect.right),
-        static_cast<uint32_t>(itemRect.bottom));
+    AdjustedRecord* adj = reinterpret_cast<AdjustedRecord*>(ext_006ACF10(obj, &adjBuf, static_cast<uint32_t>(itemRect.left), static_cast<uint32_t>(itemRect.top), static_cast<uint32_t>(itemRect.right), static_cast<uint32_t>(itemRect.bottom)));
 
     AdjustedRecord finalRect = *adj;
     void* widget = ext_0046C090(obj);
@@ -4504,12 +4236,6 @@ namespace lift_006AC660 {
 // @field PropertyGrid +0x174 void* m_pToolTip
 
 
-void* __cdecl ext_006A5E00(HWND hwnd);
-void __thiscall ext_006A60D0(void* self);
-int32_t __thiscall ext_006AB4F0(void* self, POINT* pt);
-void* __thiscall ext_006AA1B0(void* self, POINT* pt);
-void __thiscall ext_006ABF70(void* self, void* owner);
-void __thiscall ext_006A5EA8(void* self);
 
 extern uintptr_t mem_00925654;
 extern uintptr_t mem_00925688;
@@ -4561,10 +4287,6 @@ namespace lift_006AB710 {
 // @field PropertyGrid +0x20 HWND m_hWnd
 
 
-int32_t __thiscall ext_006AB4F0(void* self, POINT* pt);
-void ext_006A5EDE(void);
-void* __thiscall ext_006AA1B0(void* self, POINT* pt);
-int32_t __thiscall ext_006A5EA8(void* self, void* pWnd, uint32_t nHitTest, uint32_t message);
 
 extern int32_t(__stdcall* mem_00925718)(POINT* lpPoint);
 extern int32_t(__stdcall* mem_0092570C)(HWND hWnd, POINT* lpPoint);
@@ -4580,12 +4302,12 @@ int32_t __thiscall fn_006AB710(void* self, void* pWnd, uint32_t nHitTest, uint32
 
     int32_t hit = ext_006AB4F0(self, &pt);
     if (hit == 0x16) {
-        ext_006A5EDE();
+        ext_006A5EDE(static_cast<void*>(nullptr));
         mem_00925704(mem_0092571C(nullptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x7F84))));
         return 1;
     }
     if (hit == 0x19) {
-        ext_006A5EDE();
+        ext_006A5EDE(static_cast<void*>(nullptr));
         mem_00925704(mem_0092571C(nullptr, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x7F85))));
         return 1;
     }
@@ -4599,7 +4321,7 @@ int32_t __thiscall fn_006AB710(void* self, void* pWnd, uint32_t nHitTest, uint32
         }
     }
 
-    return ext_006A5EA8(self, pWnd, nHitTest, message);
+    return ((static_cast<void>(pWnd), static_cast<void>(nHitTest), static_cast<void>(message), ext_006A5EA8(self)), static_cast<int32_t>(0));
 }
 } // namespace lift_006AB710
 
@@ -4620,16 +4342,6 @@ struct Rect32 {
     int32_t bottom;
 };
 
-    uint8_t __thiscall ext_006AF840(void* self);
-    uint8_t __thiscall ext_006AEC90(void* self);
-    uint32_t __thiscall ext_006AD120(void* self);
-    void __thiscall ext_006A7E00(void* self, void* item, uint32_t arg);
-    void __thiscall ext_006AA2E0(void* self);
-    void* __thiscall ext_006A7D80(void* self, void* item, uint8_t flag);
-    void __thiscall ext_006AD080(void* self, void* arg);
-    void __thiscall ext_006AD070(void* self, uint32_t arg);
-    uint8_t __thiscall ext_006AD130(void* self, void* target);
-    void __thiscall ext_006AB410(void* self, int32_t width, int32_t height);
 
     extern int32_t (__stdcall *mem_0092566C)(void* hwnd, Rect32* rect);
     extern int32_t (__stdcall *mem_00925688)(void* hwnd, const void* rect, int32_t erase);
@@ -4640,20 +4352,20 @@ void __thiscall fn_006ABE30(void* self, void* item) {
     }
 
     if (ext_006AEC90(item)) {
-        uint32_t field20 = ext_006AD120(item);
-        ext_006A7E00(self, item, field20);
+        uint32_t field20 = ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
+        ext_006A7E00(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)), field20);
         ext_006AA2E0(self);
     } else {
-        void* target = ext_006A7D80(self, item, 1);
-        void* target_field20 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(target)));
-        ext_006AD080(target_field20, item);
-        ext_006AD070(item, ext_006AD120(target));
+        void* target = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(1), ext_006A7D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint8_t>(reinterpret_cast<uintptr_t>(item))))));
+        void* target_field20 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target)))));
+        ext_006AD080(target_field20, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
+        ext_006AD070(item, ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target))));
 
-        if (ext_006AD120(target) == 0) {
+        if (ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(target))) == 0) {
             lift_field<void*>(self, 0x5c) = item;
         }
 
-        if (ext_006AD130(lift_field<void*>(self, 0x54), item)) {
+        if (static_cast<uint8_t>(ext_006AD130(lift_field<void*>(self, 0x54), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item))))) {
             lift_field<void*>(self, 0x54) = item;
         }
 
@@ -4675,10 +4387,6 @@ namespace lift_006AF7E0 {
 // @field GWCCategoryItem +0x58 int32_t childCount
 
 
-extern void __thiscall ext_006AEC70(void* self, uint8_t expanded); // TreeListItem::setExpanded
-extern void* __cdecl ext_006AEC60(void); // GWCCategoryItem::vfunc_0
-extern int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
-extern void __cdecl ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 void __thiscall fn_006AF7E0(void* self, uint8_t expanded) {
     ext_006AEC70(self, expanded);
@@ -4690,7 +4398,7 @@ void __thiscall fn_006AF7E0(void* self, uint8_t expanded) {
 
     for (int32_t i = 0; i < lift_field<int32_t>(self, 0x58); ++i) {
         if (i < 0 || i >= lift_field<int32_t>(self, 0x58)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void** children = lift_field<void**>(self, 0x54);
         void* child = children[i];
@@ -4704,10 +4412,8 @@ void __thiscall fn_006AF7E0(void* self, uint8_t expanded) {
 
 // [0x006A30C0]
 namespace lift_006A30C0 {
-extern void ext_0067F6C0(); // ErrorException::call_operator
 void* fn_0067F6C0(void* self, void* out_str);
 
-extern void ext_006A2940(); // ErrorFormatter::FormatErrorPrefix_006A2940
 void* fn_006A2940(void* ret_buf, void* obj);
 
 // Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
@@ -4770,13 +4476,10 @@ void* fn_006A30C0(void* self, void* arg1, const void* arg2) {
 
 // [0x006A2F70]
 namespace lift_006A2F70 {
-extern void ext_0067F6C0(); // ErrorException::call_operator
 void* fn_0067F6C0(void* self, void* out_str);
 
-extern void ext_006A2940(); // ErrorFormatter::FormatErrorPrefix_006A2940
 void* fn_006A2940(void* ret_buf, void* obj);
 
-extern void ext_006A2B10(); // TableLookup_006A2B10
 const char* fn_006A2B10(uint32_t index);
 
 // Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
@@ -4882,20 +4585,6 @@ extern uintptr_t mem_00925694; // USER32!SendMessageA
 extern uintptr_t mem_009256D8; // USER32!SetCapture
 extern uintptr_t mem_00925574; // USER32!mouse_event
 
-#define ext_006A5E00 fn_006A5E00
-#define ext_006A60D0 fn_006A60D0
-#define ext_006AB4F0 fn_006AB4F0
-#define ext_006A5EA8 fn_006A5EA8
-#define ext_006AA1B0 fn_006AA1B0
-#define ext_006AEC90 fn_006AEC90
-#define ext_006AD130 fn_006AD130
-#define ext_006A8980 fn_006A8980
-#define ext_006AEC70 fn_006AEC70
-#define ext_006ABF70 fn_006ABF70
-#define ext_006ACFD0 fn_006ACFD0
-#define ext_006AEC60 fn_006AEC60
-#define ext_006A63BE fn_006A63BE
-#define ext_006ACFC0 fn_006ACFC0
 
 void __thiscall fn_006AC410(void* self, uint32_t nFlags, POINT pt) {
     using GetFocusFn = void* (__stdcall*)(void);
@@ -4946,7 +4635,7 @@ void __thiscall fn_006AC410(void* self, uint32_t nFlags, POINT pt) {
             if (ext_006AEC90(item) != 0 &&
                 lift_field<uint32_t>(self, 0x100) != 0 &&
                 lift_field<void*>(self, 0x54) != nullptr &&
-                static_cast<uint8_t>(ext_006AD130(lift_field<void*>(self, 0x54), item)) != 0) {
+                static_cast<uint8_t>(ext_006AD130(lift_field<void*>(self, 0x54), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)))) != 0) {
                 ext_006A8980(self);
             }
             uint8_t isExpanded = ext_006AEC90(item);
@@ -4964,7 +4653,7 @@ void __thiscall fn_006AC410(void* self, uint32_t nFlags, POINT pt) {
         if (hit == 0x1A) {
             void* parent = ext_006ACFD0(item);
             if (parent != nullptr &&
-                ext_006A63BE(parent, ext_006AEC60()) != nullptr &&
+                ext_006A63BE(parent, ext_006AEC60()) != 0 &&
                 ext_006ACFC0(parent) != 0) {
                 uint8_t cur = ext_006ACFC0(item);
                 using VFunc18 = void (__thiscall*)(void*, uint32_t);
@@ -5001,14 +4690,6 @@ void __thiscall fn_006AC410(void* self, uint32_t nFlags, POINT pt) {
 
 // [0x006A8180]
 namespace lift_006A8180 {
-extern void ext_006A61A2(void); // thunk_MFC80_ord_347
-extern void ext_006A6190(void); // thunk_MFC80_ord_1279
-extern void ext_006A5FFE(void); // thunk_MFC80_ord_1280
-extern void ext_006A6196(void); // thunk_MFC80_ord_5637
-extern void ext_006A6370(void); // thunk_MFC80_ord_5727
-extern void ext_006A6376(void); // thunk_MFC80_ord_6037
-extern void ext_006A5FF2(void); // thunk_MFC80_ord_1934
-extern void ext_006A619C(void); // thunk_MFC80_ord_602
 
 extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC
 extern uint32_t mem_0092408C; // GDI32!CreateCompatibleBitmap
@@ -5116,13 +4797,6 @@ void fn_006A8180(void* self, int xDest, int yDest, int nWidth, int nHeight, void
 
 // [0x006AEB40]
 namespace lift_006AEB40 {
-extern int32_t ext_0049AA40(uint32_t ecx); // getIntField20
-extern uint32_t ext_006ADE30(uint32_t ecx, int32_t index); // GetEntryOrRegister_006ADE30
-extern void ext_006A6790(uint32_t ecx, uint32_t a0, uint32_t a1); // thunk_MFC80_ord_6005
-extern void ext_006AD980(uint32_t ecx, uint32_t a0, uint32_t a1); // GWCPropertyValue::vfunc_5
-extern void ext_006A6784(uint32_t ecx); // thunk_MFC80_ord_722
-extern void ext_005AEC70(uint32_t ecx, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // _Tree::eraseRange
-extern void ext_006A5C5C(uint32_t p); // thunk_MFC80_ord_764
 // SEH scope table referenced only by the frame prologue/epilogue (boilerplate).
 extern int mem_00875928;
 
@@ -5141,11 +4815,11 @@ void fn_006AEB40(void* self) {
     lift_field<uint32_t>(self, 0x00) = 0x009910BCu;
 
     // Release every registered entry.
-    int32_t n = ext_0049AA40(selfv);
+    int32_t n = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(reinterpret_cast<void*>(static_cast<uintptr_t>(selfv)))));
     if (n > 0) {
         int32_t i = 0;
         do {
-            uint32_t e = ext_006ADE30(selfv, i);
+            uint32_t e = ext_006ADE30(reinterpret_cast<void*>(static_cast<uintptr_t>(selfv)), i);
             if (e != 0) {
                 void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(e));
                 void** vtbl = *reinterpret_cast<void***>(obj);
@@ -5157,13 +4831,13 @@ void fn_006AEB40(void* self) {
                 reinterpret_cast<VirtDelete>(vtbl[0])(obj, 1);
             }
             ++i;
-            n = ext_0049AA40(selfv);
+            n = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_0049AA40(reinterpret_cast<void*>(static_cast<uintptr_t>(selfv)))));
         } while (i < n);
     }
 
     // Reset the sub-object at +0x18.
     const uint32_t sub18 = selfv + 0x18;
-    ext_006A6790(sub18, 0x0u, 0xFFFFFFFFu);
+    ext_006A6790(reinterpret_cast<void*>(static_cast<uintptr_t>(sub18)), static_cast<int32_t>(0x0u), static_cast<int32_t>(0xFFFFFFFFu));
 
     // Release the owned object at +0x30.
     uint32_t owned30 = lift_field<uint32_t>(self, 0x30);
@@ -5178,20 +4852,18 @@ void fn_006AEB40(void* self) {
         reinterpret_cast<VirtDelete>(vtbl[0])(obj, 1);
     }
 
-    ext_006AD980(selfv, 0u, 0u);
-    ext_006A6784(sub18);
+    ext_006AD980(reinterpret_cast<void*>(static_cast<uintptr_t>(selfv)), reinterpret_cast<void*>(static_cast<uintptr_t>(0u)), static_cast<uint8_t>(0u));
+    ext_006A6784(reinterpret_cast<void*>(static_cast<uintptr_t>(sub18)));
 
     // Walk the tree at +0x0c from the node pointed to by +0x10.
     const uint32_t nodeA = lift_field<uint32_t>(self, 0x10);
     const uint32_t firstNode = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(nodeA));
     const uint32_t sub0c = selfv + 0x0c;
     uint32_t iterOut[2] = {0u, 0u};
-    ext_005AEC70(sub0c,
-                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&iterOut)),
-                 sub0c, firstNode, sub0c, nodeA);
+    ext_005AEC70(reinterpret_cast<void*>(static_cast<uintptr_t>(sub0c)), reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&iterOut)))), reinterpret_cast<void*>(static_cast<uintptr_t>(sub0c)), reinterpret_cast<void*>(static_cast<uintptr_t>(firstNode)), reinterpret_cast<void*>(static_cast<uintptr_t>(sub0c)), reinterpret_cast<void*>(static_cast<uintptr_t>(nodeA)));
 
     // Release the node pointer (re-read after the tree walk) and clear +0x10 / +0x14.
-    ext_006A5C5C(lift_field<uint32_t>(self, 0x10));
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x10))));
     lift_field<uint32_t>(self, 0x10) = 0u;
     lift_field<uint32_t>(self, 0x14) = 0u;
 }
@@ -5200,22 +4872,6 @@ void fn_006AEB40(void* self) {
 // [0x006AC710] sub_006AC710 (638 bytes)
 namespace lift_006AC710 {
 // Callee prototypes. Calling conventions are flattened; argument order and count follow the asm.
-extern uint8_t ext_006AD090(void* self);                              // predicate on item
-extern uint32_t ext_006A7C30(void* self, void* item); // invokeThiscallOnArg
-extern void* ext_006AEC60(void);                                      // GWCCategoryItem::vfunc_0 -> &mem_00991104
-extern int32_t ext_006A63BE(void* self, void* arg);                   // thunk_MFC80_ord_3952
-extern uint32_t ext_006A7D80(void* self, void* item, uint32_t flag);  // FindAcceptedArrayElementOrSelf
-extern uint32_t ext_006AD120(void* self);                             // get_field_0x20 (0 if null)
-extern uint8_t ext_006AD130(void* self, void* target);                // walkChainFindTarget
-extern uint32_t ext_006A7C20(void* self, void* item); // call_get_field_0x20
-extern void ext_006AD080(void* self, uint32_t value);                 // setField24IfNonNull
-extern void ext_006AD070(void* self, uint32_t value);                 // store +0x20 if non-null
-extern void ext_006ABF70(void* self, void* arg);                      // RectOwner::setOwnerAndRefresh
-extern uint32_t ext_006AD1A0(void* self);                             // next element / link
-extern uint32_t ext_006ACFD0(void* self);                             // getField0x1COrZero
-extern void ext_006A7E00(void* self, void* a1, uint32_t a2);          // linkChildrenRecursive
-extern uint8_t ext_006AEC90(void* self);                              // NullRelationship::vfunc_49
-extern void ext_006AB410(void* self, int32_t width, int32_t height); // TreeListView::hitTestRow
 
 // USER32 import IAT slots (values are the imported function pointers).
 extern int mem_009256CC;  // USER32!IsWindowVisible
@@ -5249,15 +4905,15 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
         const uint32_t a = ext_006A7C30(self, item);
         void* gwc = ext_006AEC60();
         if (ext_006A63BE(item, gwc) != 0) {
-            b = ext_006A7D80(self, item, 0);
+            b = (static_cast<void>(0), ext_006A7D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint8_t>(reinterpret_cast<uintptr_t>(item))));
             if (b != 0) {
-                b = ext_006AD120(toPtr(b));
+                b = ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(toPtr(b))));
             }
-            if (ext_006AD130(toPtr(field5c), item) != 0) {
+            if (static_cast<uint8_t>(ext_006AD130(toPtr(field5c), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)))) != 0) {
                 field5c = a;
             }
         } else {
-            b = ext_006A7C20(self, item);
+            b = ext_006A7C20(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
         }
         ext_006AD080(toPtr(b), a);
         ext_006AD070(toPtr(a), b);
@@ -5291,17 +4947,17 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
         if (found) {
             void* gwc = ext_006AEC60();
             if (ext_006A63BE(toPtr(b), gwc) != 0) {
-                b = ext_006A7D80(self, toPtr(b), 0);
+                b = (static_cast<void>(0), ext_006A7D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint8_t>(reinterpret_cast<uintptr_t>(toPtr(b)))));
             }
         }
         if (b == 0) {
-            b = ext_006ACFD0(item);
+            b = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006ACFD0(item)));
         }
 
         void* gwcItem = ext_006AEC60();
         if (ext_006A63BE(item, gwcItem) != 0) {
-            const uint32_t ctx = (b != 0) ? ext_006AD120(toPtr(b)) : field58;
-            ext_006A7E00(self, item, ctx);
+            const uint32_t ctx = (b != 0) ? ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(toPtr(b)))) : field58;
+            ext_006A7E00(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)), ctx);
             if (b == 0) field58 = it;
             if (field68 != field58) {
                 auto isWindowVisible = reinterpret_cast<int (*)(void*)>(static_cast<uintptr_t>(mem_009256CC));
@@ -5310,9 +4966,9 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
                 }
             }
         } else {
-            const uint32_t v1 = ext_006AD120(toPtr(b));
+            const uint32_t v1 = ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(toPtr(b))));
             ext_006AD070(item, v1);
-            const uint32_t v2 = ext_006AD120(toPtr(b));
+            const uint32_t v2 = ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(toPtr(b))));
             ext_006AD080(toPtr(v2), it);
         }
 
@@ -5322,7 +4978,7 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
             bool skipSet = false;
             void* gwcB = ext_006AEC60();
             if (ext_006A63BE(toPtr(b), gwcB) != 0) {
-                const uint32_t v = ext_006ACFD0(item);
+                const uint32_t v = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006ACFD0(item)));
                 if (v != 0 && ext_006AEC90(toPtr(v)) == 0) {
                     skipSet = true;
                 }
@@ -5337,7 +4993,7 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
         if (field5c == b) {
             void* gwcItem2 = ext_006AEC60();
             if (ext_006A63BE(item, gwcItem2) != 0) {
-                field5c = ext_006A7D80(self, item, 0);
+                field5c = (static_cast<void>(0), ext_006A7D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint8_t>(reinterpret_cast<uintptr_t>(item))));
             } else {
                 field5c = it;
             }
@@ -5364,13 +5020,10 @@ void fn_006AC710(void* self, void* item, uint32_t unusedArg) {
 
 // [0x006A2B20]
 namespace lift_006A2B20 {
-extern void ext_0069B290(); // formatErrorLine
 void* fn_0069B290(void* self, void* out);
 
-extern void ext_006A2940(); // ErrorFormatter::FormatErrorPrefix_006A2940
 void* fn_006A2940(void* ret_buf, void* obj);
 
-extern void ext_006A2B10(); // TableLookup_006A2B10
 uint32_t fn_006A2B10(uint32_t index);
 
 // Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
@@ -5434,10 +5087,8 @@ void* fn_006A2B20(void* self, uint32_t arg1, void* arg2) {
 
 // [0x006A2C30]
 namespace lift_006A2C30 {
-extern void ext_0069B290(); // formatErrorLine
 void* fn_0069B290(void* self, void* out);
 
-extern void ext_006A2940(); // ErrorFormatter::FormatErrorPrefix_006A2940
 void* fn_006A2940(void* ret_buf, void* obj);
 
 // Imported MSVCR80 / MSVCP80 entry points (original asm called through IAT slots).
@@ -5677,17 +5328,6 @@ namespace lift_006AC990 {
 // @field TreeListView +0xe8 int32_t itemHeight
 
 
-void* __cdecl ext_006AEC60(void);
-int32_t __thiscall ext_006A63BE(void* self, void* runtimeClass);
-uint8_t __thiscall ext_006AF840(void* self);
-uint8_t __thiscall ext_006AEC90(void* self);
-void __thiscall ext_006AEC70(void* self, uint8_t expanded);
-void __thiscall ext_006A5EA8(void* self);
-void* __thiscall ext_006AD120(void* self);
-void* __thiscall ext_006AD110(void* self);
-void __thiscall ext_006A9210(void* self, RECT* rc);
-void __thiscall ext_006AAAD0(void* self, RECT* out, void* target);
-RECT* __thiscall ext_006ACE20(void* self, RECT* out);
 
 using SendMessageA_t = int32_t(__stdcall*)(void* hWnd, uint32_t Msg, uintptr_t wParam, intptr_t lParam);
 extern uintptr_t mem_00925694;
@@ -5724,18 +5364,18 @@ void __thiscall fn_006AC990(void* self, uint32_t nChar, uint32_t nRepCnt, uint32
                 return;
             }
         }
-        void* next = ext_006AD120(selected);
+        void* next = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(selected)))));
         if (!next) {
             return;
         }
         RECT clientRc{};
         RECT itemRc{};
         ext_006A9210(self, &clientRc);
-        ext_006AAAD0(self, &itemRc, next);
+        ext_006AAAD0(self, &itemRc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(next)));
         if (itemRc.top < clientRc.top) {
             while (itemRc.top < 0) {
                 sendScroll(0);
-                ext_006AAAD0(self, &itemRc, next);
+                ext_006AAAD0(self, &itemRc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(next)));
             }
         } else if (itemRc.bottom > clientRc.bottom) {
             sendScroll(1);
@@ -5752,20 +5392,20 @@ void __thiscall fn_006AC990(void* self, uint32_t nChar, uint32_t nRepCnt, uint32
                 return;
             }
         }
-        void* prev = ext_006AD110(selected);
+        void* prev = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD110(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(selected)))));
         if (!prev) {
             return;
         }
         RECT clientRc{};
         RECT itemRc{};
         ext_006A9210(self, &clientRc);
-        ext_006AAAD0(self, &itemRc, prev);
+        ext_006AAAD0(self, &itemRc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prev)));
         if (itemRc.top < clientRc.top) {
             sendScroll(0);
         } else if (itemRc.bottom > clientRc.bottom) {
             do {
                 sendScroll(1);
-                ext_006AAAD0(self, &itemRc, prev);
+                ext_006AAAD0(self, &itemRc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prev)));
             } while (itemRc.bottom >= clientRc.bottom);
         }
         break;
@@ -5777,15 +5417,15 @@ void __thiscall fn_006AC990(void* self, uint32_t nChar, uint32_t nRepCnt, uint32
         int32_t itemHeight = lift_field<int32_t>(self, 0xE8);
         int32_t count = (clientRc.bottom - clientRc.top) / itemHeight - 1;
         void* cur = selected;
-        if (ext_006AD120(cur)) {
+        if (reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)))))) {
             while (count-- != 0) {
-                cur = ext_006AD120(cur);
+                cur = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)))));
                 RECT itemRc{};
-                RECT* pRc = ext_006ACE20(cur, &itemRc);
+                RECT* pRc = ext_006ACE20(cur, &itemRc, static_cast<RECT*>(nullptr));
                 if (pRc->bottom > clientRc.bottom) {
                     sendScroll(1);
                 }
-                if (!ext_006AD120(cur)) {
+                if (!reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD120(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)))))) {
                     break;
                 }
             }
@@ -5799,15 +5439,15 @@ void __thiscall fn_006AC990(void* self, uint32_t nChar, uint32_t nRepCnt, uint32
         int32_t itemHeight = lift_field<int32_t>(self, 0xE8);
         int32_t count = (clientRc.bottom - clientRc.top) / itemHeight - 1;
         void* cur = selected;
-        if (ext_006AD110(cur)) {
+        if (reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD110(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)))))) {
             while (count-- != 0) {
-                cur = ext_006AD110(cur);
+                cur = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD110(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)))));
                 RECT itemRc{};
-                RECT* pRc = ext_006ACE20(cur, &itemRc);
+                RECT* pRc = ext_006ACE20(cur, &itemRc, static_cast<RECT*>(nullptr));
                 if (pRc->top < clientRc.top) {
                     sendScroll(0);
                 }
-                if (!ext_006AD110(cur)) {
+                if (!reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006AD110(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)))))) {
                     break;
                 }
             }
@@ -5842,17 +5482,6 @@ struct LiftScrollInfo {
     int32_t nTrackPos;
 };
 
-void __thiscall ext_006A9210(void* self, RECT* rc);
-void __thiscall ext_00872772(void* self, int32_t nBar, LiftScrollInfo* lpScrollInfo, uint32_t nMask);
-uint32_t __fastcall ext_006AD120(uint32_t self);
-int32_t __thiscall ext_006A8140(void* self, int32_t nPos, int32_t bRedraw);
-uint32_t __thiscall ext_006AD110(uint32_t self);
-uint32_t __thiscall ext_006A88A0(void* self);
-uint32_t __thiscall ext_006A7C20(void* self, uint32_t item);
-uint32_t __thiscall ext_006A7C30(void* self, uint32_t item);
-void __thiscall ext_006AA2E0(void* self);
-void __thiscall ext_006A60D0(void* self);
-void __thiscall ext_006A65FE(void* self, uint32_t nSBCode, uint32_t nPos, void* pScrollBar);
 
 extern int32_t (__stdcall *mem_00925580)(HWND hWnd, int32_t nBar);
 extern int32_t (__stdcall *mem_0092557C)(HWND hWnd, int32_t nBar, int32_t nPos, int32_t bRedraw);
@@ -5875,7 +5504,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
     LiftScrollInfo si{};
     si.cbSize = sizeof(LiftScrollInfo);
     si.fMask = 0x3;
-    ext_00872772(scrollBar, 2, &si, 0x17);
+    ext_00872772(scrollBar, 2, &si, static_cast<int32_t>(0x17));
 
     HWND sbHwnd = lift_field<HWND>(self, 0x128);
     HWND hWnd = lift_field<HWND>(self, 0x20);
@@ -5898,7 +5527,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
             if (pos < maxPos) {
                 lift_field<uint32_t>(self, 0x68) = ext_006AD120(lift_field<uint32_t>(self, 0x68));
                 int32_t cur = mem_00925580(lift_field<HWND>(self, 0x128), 2);
-                ext_006A8140(scrollBar, cur + 1, 1);
+                ext_006A8140(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scrollBar)), cur + 1, 1);
                 mem_00925688(lift_field<HWND>(self, 0x20), nullptr, 1);
             }
         }
@@ -5910,7 +5539,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
             target = 0;
         }
         for (int32_t i = 0; i < mem_00925580(lift_field<HWND>(self, 0x128), 2) - target; ++i) {
-            lift_field<uint32_t>(self, 0x68) = ext_006A7C30(self, lift_field<uint32_t>(self, 0x68));
+            lift_field<uint32_t>(self, 0x68) = ext_006A7C30(self, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x68))));
         }
         mem_0092557C(lift_field<HWND>(self, 0x128), 2, target, 1);
         mem_00925688(lift_field<HWND>(self, 0x20), nullptr, 1);
@@ -5936,7 +5565,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
             if (target > mem_00925580(lift_field<HWND>(self, 0x128), 2)) {
                 lift_field<uint32_t>(self, 0x68) = ext_006A7C20(self, lift_field<uint32_t>(self, 0x68));
             } else {
-                lift_field<uint32_t>(self, 0x68) = ext_006A7C30(self, lift_field<uint32_t>(self, 0x68));
+                lift_field<uint32_t>(self, 0x68) = ext_006A7C30(self, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x68))));
             }
         }
         mem_0092557C(lift_field<HWND>(self, 0x128), 2, target, 1);
@@ -5947,7 +5576,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
         break;
     }
 
-    ext_00872772(scrollBar, 2, &si, 0x17);
+    ext_00872772(scrollBar, 2, &si, static_cast<int32_t>(0x17));
     mem_00925578(lift_field<HWND>(self, 0x128), 2, 0);
 
     int32_t curPos = mem_00925580(lift_field<HWND>(self, 0x128), 2);
@@ -5962,7 +5591,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
     if (mem_00925654() != lift_field<HWND>(self, 0x20)) {
         ext_006A60D0(self);
     }
-    ext_006A65FE(self, nSBCode, nPos, pScrollBar);
+    ext_006A65FE(self, static_cast<int>(nSBCode), static_cast<int>(nPos), static_cast<int>(reinterpret_cast<uintptr_t>(pScrollBar)));
 }
 } // namespace lift_006AA590
 
@@ -5970,20 +5599,7 @@ void __thiscall fn_006AA590(void* self, uint32_t nSBCode, uint32_t nPos, void* p
 namespace lift_006A8A60 {
 // MFC80 thiscall thunks (self = this pointer in ecx; remaining args on stack).
 // Named by the MFC ordinal they forward to.
-extern void ext_006A6172(void* self, const int32_t* rect, uint32_t color);      // ord_2264 (CDC::FillSolidRect)
-extern void ext_006A6106(void* self, void* pt, int32_t x, int32_t y);           // ord_4123
-extern void ext_006A6100(void* self, int32_t x, int32_t y);                     // ord_4001 (CDC::LineTo)
-extern void ext_006A6148(void* self, int32_t style, int32_t width, uint32_t c); // ord_502 (CPen::CreatePen)
-extern void* ext_006A610C(void* self, void* obj);                               // ord_5641 (CDC::SelectObject)
-extern void ext_006A5FF2(void* self);                                           // ord_1934 (CGdiObject attach/detach)
-extern void ext_006A61A2(void* self);                                           // ord_347 (object ctor)
-extern void ext_006A619C(void* self);                                           // ord_602 (object dtor)
-extern void ext_006A6190(void* self, void* hdc);                                // ord_1279 (CDC::Attach)
-extern void* ext_006A6196(void* hdc, void* obj);                                // ord_5637 (::SelectObject)
-extern void ext_0087277E(void* self, ...);                                      // ord_2074 (variadic: 5 or 6 int args)
 // Non-thunk callee sub_006A8180 (CDC::DrawTransparent-style masked blit; 7 stack args).
-extern void ext_006A8180(void* self, int32_t a0, int32_t a1, int32_t a2, void* a3,
-                             int32_t a4, int32_t a5, uint32_t a6);
 
 // Import-slot globals (IAT values): GetSysColor and GDI32!CreateCompatibleDC.
 extern int mem_00925680;
@@ -6028,7 +5644,7 @@ void fn_006A8A60(void* self, void* dc, int32_t left, int32_t top, int32_t right,
 
     // Fill the rect with COLOR_BTNFACE.
     uint32_t btnFace = callGetSysColor(15);
-    ext_006A6172(dc, rc, btnFace);
+    ext_006A6172(dc, reinterpret_cast<const RECT*>(rc), btnFace);
 
     if (lift_field<uint8_t>(self, 0x179) == 0) {
         // Virtual slot 11 on the DC (SetBkMode-style call with 6).
@@ -6041,14 +5657,14 @@ void fn_006A8A60(void* self, void* dc, int32_t left, int32_t top, int32_t right,
 
         // Light pen (COLOR_BTNTEXT) selected in, remembering the previous object.
         uint32_t penColorA = callGetSysColor(22);
-        ext_006A6148(pen24, 0, 1, penColorA);
+        ext_006A6148(pen24, static_cast<int>(0), static_cast<int>(1), penColorA);
         void* oldSel = ext_006A610C(dc, obj18);
 
         ext_006A6106(dc, pt28, left, bottom - 2);
         ext_006A6100(dc, right, bottom - 2);
 
         uint32_t penColorB = callGetSysColor(16);
-        ext_006A6148(obj1c, 0, 1, penColorB);
+        ext_006A6148(obj1c, static_cast<int>(0), static_cast<int>(1), penColorB);
         ext_006A610C(dc, obj10);
 
         ext_006A6106(dc, pt28, left, bottom - 1);
@@ -6065,13 +5681,13 @@ void fn_006A8A60(void* self, void* dc, int32_t left, int32_t top, int32_t right,
     if (lift_field<uint8_t>(self, 0xfd) != 0 && lift_field<uint8_t>(self, 0x168) == 0) {
         int32_t frame[4] = {3, 2, 0x1A, 0x18};
         uint32_t frameColor = callGetSysColor(10);
-        ext_006A6172(dc, frame, frameColor);
+        ext_006A6172(dc, reinterpret_cast<const RECT*>(frame), frameColor);
     }
 
     if (lift_field<uint8_t>(self, 0xfd) == 0 && lift_field<uint8_t>(self, 0x169) == 0) {
         int32_t frame[4] = {0x1D, 2, 0x34, 0x18};
         uint32_t frameColor = callGetSysColor(10);
-        ext_006A6172(dc, frame, frameColor);
+        ext_006A6172(dc, reinterpret_cast<const RECT*>(frame), frameColor);
     }
 
     // Build the memory DC from the owner DC's handle and attach it.
@@ -6085,12 +5701,12 @@ void fn_006A8A60(void* self, void* dc, int32_t left, int32_t top, int32_t right,
     void* bitmapA = lift_field<void*>(self, 0xD0);
     void* oldBmp = ext_006A6196(memHdc, bitmapA);
 
-    ext_006A8180(dc, 6, 5, 0x10, blk3c, 0, 0, 0x00FF00FFu);
+    ext_006A8180(dc, static_cast<int>(6), static_cast<int>(5), static_cast<int>(0x10), static_cast<int>(reinterpret_cast<uintptr_t>(blk3c)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int>(0), static_cast<int>(0x00FF00FFu), static_cast<COLORREF>(0));
 
     void* bitmapB = lift_field<void*>(self, 0xD8);
     ext_006A6196(memHdc, bitmapB);
 
-    ext_006A8180(dc, 0x20, 5, 0x10, blk3c, 0, 0, 0x00FF00FFu);
+    ext_006A8180(dc, static_cast<int>(0x20), static_cast<int>(5), static_cast<int>(0x10), static_cast<int>(reinterpret_cast<uintptr_t>(blk3c)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int>(0), static_cast<int>(0x00FF00FFu), static_cast<COLORREF>(0));
 
     // Restore the replaced bitmap handle into the memory DC.
     void* oldHandle = oldBmp ? lift_field<void*>(oldBmp, 0x04) : oldBmp;
@@ -6288,11 +5904,8 @@ void __thiscall sub_006A4FB0(void* self, const uint32_t* in, uint32_t* out) {
 // [0x006A5860] sub_006A5860 (452 bytes)
 namespace lift_006A5860 {
 // Known callee 0x006A4FB0: AesContext::encryptBlock (__thiscall, self in ECX, stack: in, out)
-extern void __thiscall ext_006A4FB0(void* self, const void* in, void* out); // AesContext::encryptBlock
 // Known callee 0x006A6EF8: thunk_MSVCR80_memcpy (cdecl: dst, src, n)
-extern void* ext_006A6EF8(void* dst, const void* src, size_t n); // thunk_MSVCR80_memcpy
 // Known callee 0x006A6E8C: thunk_MSVCR80_memset (cdecl: dst, val, n)
-extern void* ext_006A6E8C(void* dst, int val, size_t n); // thunk_MSVCR80_memset
 
 // @name AesContext::encryptPkcs7
 // @class AesContext
@@ -6352,7 +5965,6 @@ int32_t __thiscall fn_006A5860(void* self, const uint8_t* in, int32_t len, uint8
 // [0x006A5A30] sub_006A5A30 (556 bytes)
 namespace lift_006A5A30 {
 // Known callee 0x006A5390: AesContext::decryptBlock (Decrypts a 16-byte AES block using T-tables and inverse S-box.)
-extern void ext_006A5390(void* self, const uint8_t* in, uint8_t* out); // AesContext::decryptBlock
 // Callee 0x006A6EF8 is an IAT jump thunk to MSVCR80!memcpy (boilerplate); lifted as std::memcpy.
 
 // @name AesContext::decryptPadded
@@ -6446,17 +6058,6 @@ extern uint32_t mem_0092431C; // MFC80!ord_2902 (CString method)
 extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
 extern uint32_t mem_00924080; // GDI32!GetTextExtentPoint32A
 
-extern void ext_006A5FF2(void* self);                                                  // thunk_MFC80_ord_1934 (CGdiObject dtor)
-extern void ext_006A5FFE(void* self, uint32_t hobj);                                   // thunk_MFC80_ord_1280 (CFont::Attach)
-extern uint32_t ext_006A610C(void* self, void* obj);                                   // thunk_MFC80_ord_5641 (CDC::SelectObject)
-extern void ext_006A6148(void* self, uint32_t style, uint32_t width, uint32_t color);  // thunk_MFC80_ord_502 (CPen ctor)
-extern void ext_006A6100(void* self, uint32_t arg1, uint32_t arg2);                    // thunk_MFC80_ord_4001
-extern void ext_006A6106(void* self, void* p, uint32_t x, uint32_t y);                 // thunk_MFC80_ord_4123
-extern void ext_006A6172(void* self, void* p, uint32_t v);                             // thunk_MFC80_ord_2264
-extern uint32_t ext_006A7D30(void* self);                                              // sub_006A7D30
-extern uint32_t ext_006A7D50(void* self);                                              // sub_006A7D50
-extern void* ext_006AD010(void* self, void* arg1);                                     // sub_006AD010
-extern void* ext_006AD050(void* self);                                                 // NMData::ValuePtrData::vfunc_9
 
 using GetSysColor_t = uint32_t(__stdcall*)(int32_t index);
 using GetObjectA_t = int32_t(__stdcall*)(void* h, int32_t count, void* buf);
@@ -6502,38 +6103,38 @@ void fn_006A8D90(void* self, void* dc, int32_t a, int32_t b, int32_t c, int32_t 
     uint8_t* const lf = L + 76;
 
     const uint32_t r0 = ext_006A7D30(self);
-    ext_006A6172(dc, &a, r0);
+    ext_006A6172(dc, reinterpret_cast<const RECT*>(&a), r0);
 
     if (lift_field<uint8_t>(self, 0x179) == 0) {
         reinterpret_cast<VtVoidU_t>(fp(vslot(dc, 0x2c)))(dc, 6);
 
-        ext_006A6106(dc, L + 20, static_cast<uint32_t>(a), static_cast<uint32_t>(b));
-        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b));
+        ext_006A6106(dc, L + 20, static_cast<int32_t>(static_cast<uint32_t>(a)), static_cast<int32_t>(static_cast<uint32_t>(b)));
+        ext_006A6100(dc, static_cast<int32_t>(static_cast<uint32_t>(c)), static_cast<int32_t>(static_cast<uint32_t>(b)));
 
-        ext_006A6106(dc, L + 20, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 2));
-        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 2));
+        ext_006A6106(dc, L + 20, static_cast<int32_t>(static_cast<uint32_t>(a)), static_cast<int32_t>(static_cast<uint32_t>(b + 2)));
+        ext_006A6100(dc, static_cast<int32_t>(static_cast<uint32_t>(c)), static_cast<int32_t>(static_cast<uint32_t>(b + 2)));
 
         auto get_sys_color = reinterpret_cast<GetSysColor_t>(fp(mem_00925680));
-        ext_006A6148(pen1, 0, 1, get_sys_color(0x16));
-        const uint32_t old_pen = ext_006A610C(dc, pen1);
+        ext_006A6148(pen1, static_cast<int>(0), static_cast<int>(1), get_sys_color(0x16));
+        const uint32_t old_pen = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A610C(dc, pen1)));
 
-        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 1));
-        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 1));
+        ext_006A6106(dc, L + 68, static_cast<int32_t>(static_cast<uint32_t>(a)), static_cast<int32_t>(static_cast<uint32_t>(b + 1)));
+        ext_006A6100(dc, static_cast<int32_t>(static_cast<uint32_t>(c)), static_cast<int32_t>(static_cast<uint32_t>(b + 1)));
 
-        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 3));
-        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 3));
+        ext_006A6106(dc, L + 68, static_cast<int32_t>(static_cast<uint32_t>(a)), static_cast<int32_t>(static_cast<uint32_t>(b + 3)));
+        ext_006A6100(dc, static_cast<int32_t>(static_cast<uint32_t>(c)), static_cast<int32_t>(static_cast<uint32_t>(b + 3)));
 
-        ext_006A6148(pen2, 0, 1, get_sys_color(0x10));
+        ext_006A6148(pen2, static_cast<int>(0), static_cast<int>(1), get_sys_color(0x10));
         (void)ext_006A610C(dc, pen2);
 
-        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 4));
-        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 4));
+        ext_006A6106(dc, L + 68, static_cast<int32_t>(static_cast<uint32_t>(a)), static_cast<int32_t>(static_cast<uint32_t>(b + 4)));
+        ext_006A6100(dc, static_cast<int32_t>(static_cast<uint32_t>(c)), static_cast<int32_t>(static_cast<uint32_t>(b + 4)));
 
-        ext_006A6148(pen3, 0, 1, get_sys_color(0x15));
+        ext_006A6148(pen3, static_cast<int>(0), static_cast<int>(1), get_sys_color(0x15));
         (void)ext_006A610C(dc, pen3);
 
-        ext_006A6106(dc, L + 68, static_cast<uint32_t>(a), static_cast<uint32_t>(b + 5));
-        ext_006A6100(dc, static_cast<uint32_t>(c), static_cast<uint32_t>(b + 5));
+        ext_006A6106(dc, L + 68, static_cast<int32_t>(static_cast<uint32_t>(a)), static_cast<int32_t>(static_cast<uint32_t>(b + 5)));
+        ext_006A6100(dc, static_cast<int32_t>(static_cast<uint32_t>(c)), static_cast<int32_t>(static_cast<uint32_t>(b + 5)));
 
         (void)ext_006A610C(dc, gp(old_pen));
 
@@ -6567,7 +6168,7 @@ void fn_006A8D90(void* self, void* dc, int32_t a, int32_t b, int32_t c, int32_t 
     put32(cfont, 0x92a5d4);
     auto create_font = reinterpret_cast<CreateFontIndirectA_t>(fp(mem_009240D4));
     void* hfont = create_font(lf);
-    ext_006A5FFE(cfont, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hfont)));
+    ext_006A5FFE(cfont, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hfont)))));
 
     const uint32_t r3 = ext_006A7D50(self);
     const uint32_t vc38 = reinterpret_cast<VtRetU_t>(fp(vslot(dc, 0x38)))(dc, r3);
@@ -6627,28 +6228,6 @@ namespace lift_006A9C60 {
 // @field Unknown +0x18c uint32_t field_0x18c
 
 
-void __thiscall ext_006A9210(void* self, RECT* rc);
-void __thiscall ext_006A5ECC(void* self, void* wnd);
-void __thiscall ext_006A61A2(void* self);
-void __thiscall ext_006A6190(void* self, HDC hdc);
-void __thiscall ext_006A5FFE(void* self, void* obj);
-void* __stdcall ext_006A6196(HDC hdc, void* obj);
-void __thiscall ext_006A8A60(void* self, void* dc, RECT rc);
-void __thiscall ext_006A6172(void* self, const RECT* rc, uint32_t color);
-uint32_t __thiscall ext_006A7BA0(void* self);
-void __thiscall ext_006A6148(void* self, int style, int width, uint32_t color);
-void* __thiscall ext_006A610C(void* self, void* pen);
-int32_t __thiscall ext_00626440(void* self);
-void* __thiscall ext_006A6106(void* self, POINT* ret, int x, int y);
-void __thiscall ext_006A6100(void* self, int x, int y);
-void* __thiscall ext_006A7C20(void* self, void* node);
-void __cdecl ext_006B1510(uint32_t rgb, double* h, double* s, double* l);
-int32_t __cdecl ext_006B13F0(double h, double s, double l);
-void __thiscall ext_006A636A(void* self, int index);
-void __thiscall ext_006A5FF2(void* self);
-void __thiscall ext_006A8D90(void* self, void* dc, RECT rc);
-void __thiscall ext_006A619C(void* self);
-void __thiscall ext_006A5EBA(void* self);
 
 extern uintptr_t mem_0092566C;
 extern uintptr_t mem_009240AC;
@@ -6706,7 +6285,7 @@ void __thiscall fn_006A9C60(void* self) {
         topRect.top = clientRect.top;
         topRect.right = clientRect.right;
         topRect.bottom = clientRect.top + 0x1c;
-        ext_006A8A60(self, memDC, topRect);
+        ext_006A8A60(self, memDC, topRect.left, topRect.top, topRect.right, topRect.bottom);
         pBitBlt(
             paintHdc,
             0,
@@ -6736,8 +6315,8 @@ void __thiscall fn_006A9C60(void* self) {
         ext_006A6172(memDC, &boxRect, ext_006A7BA0(self));
     } else {
         int32_t x = lift_field<int32_t>(self, 0xe4);
-        ext_006A6106(memDC, &pt, x, adjRect.top);
-        ext_006A6100(memDC, x, adjRect.bottom);
+        ext_006A6106(memDC, &pt, static_cast<int32_t>(x), static_cast<int32_t>(adjRect.top));
+        ext_006A6100(memDC, static_cast<int32_t>(x), static_cast<int32_t>(adjRect.bottom));
     }
 
     RECT rowRect{};
@@ -6757,12 +6336,12 @@ void __thiscall fn_006A9C60(void* self) {
         if (visible != 0) {
             ext_006A610C(memDC, pen);
             int32_t x = lift_field<int32_t>(self, 0xe4);
-            ext_006A6106(memDC, &pt, x, rowRect.bottom - 1);
-            ext_006A6100(memDC, rowRect.right, rowRect.bottom - 1);
+            ext_006A6106(memDC, &pt, static_cast<int32_t>(x), static_cast<int32_t>(rowRect.bottom - 1));
+            ext_006A6100(memDC, static_cast<int32_t>(rowRect.right), static_cast<int32_t>(rowRect.bottom - 1));
         }
 
         pOffsetRect(&rowRect, 0, lift_field<int32_t>(self, 0xe8));
-        node = ext_006A7C20(self, node);
+        node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A7C20(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)))));
         if (rowRect.top > adjRect.bottom) {
             break;
         }
@@ -6810,7 +6389,7 @@ void __thiscall fn_006A9C60(void* self) {
         bottomRect.top = clientRect.bottom - lift_field<int32_t>(self, 0xf8);
         bottomRect.right = clientRect.right;
         bottomRect.bottom = clientRect.bottom;
-        ext_006A8D90(self, memDC, bottomRect);
+        ext_006A8D90(self, memDC, bottomRect.left, bottomRect.top, bottomRect.right, bottomRect.bottom);
         pBitBlt(
             paintHdc,
             bottomRect.left,
@@ -6895,23 +6474,6 @@ struct PG_TOOLINFOA {
     extern uint32_t mem_00924300; // MFC80!ord_876
     extern uint32_t mem_009242F4; // MFC80!ord_578
 
-    void __thiscall ext_006AB410(void* self, int32_t w, int32_t h);
-    void __thiscall ext_006AA920(void* self, void* arg);
-    void* __thiscall ext_006AA1B0(void* self, PG_POINT* pt);
-    void* __cdecl ext_006AEC60(void);
-    int __thiscall ext_006A63BE(void* self, void* cls);
-    uint8_t __thiscall ext_006ACFA0(void* self);
-    PG_RECT* __thiscall ext_006ACE20(void* self, PG_RECT* out);
-    PG_RECT* __thiscall ext_006ACF10(void* self, PG_RECT* out, int32_t a2, int32_t a3, int32_t a4, int32_t a5);
-    void* __thiscall ext_006B4440(void* self);
-    void* __thiscall ext_00407830(void* self);
-    int __thiscall ext_0042EA50(void* self, void* dc);
-    int __cdecl ext_006B3280(const int32_t* pt, void* lprcDst);
-    void __thiscall ext_006A67CC(void* self, PG_RECT* rect);
-    void __thiscall ext_00872790(void* self, const char* text, void* wnd, void* hWnd);
-    uint32_t __thiscall ext_006A8160(void* self, uint32_t lParam);
-    int32_t* __thiscall ext_004077E0(void* self, PG_SIZE* out_size, void* str);
-    void __thiscall ext_006A5EA8(void* self);
 
 void __thiscall fn_006AB800(void* self, uint32_t nFlags, PG_POINT pt) {
     (void)nFlags;
@@ -7021,16 +6583,16 @@ void __thiscall fn_006AB800(void* self, uint32_t nFlags, PG_POINT pt) {
         ti.uId = (uint32_t)(uintptr_t)lift_field<void*>(self, 0x20);
         fnSendMessageA(lift_field<void*>(tooltip, 0x20), 0x411, 0, (int32_t)(uintptr_t)&ti);
 
-        void* item = ext_006AA1B0(self, &pt);
+        void* item = ext_006AA1B0(self, reinterpret_cast<POINT*>(&pt));
         if (item != nullptr &&
-            ext_006A63BE(item, ext_006AEC60()) == 0 &&
-            ext_006ACFA0(item) == 0) {
+            static_cast<int>(ext_006A63BE(item, ext_006AEC60())) == 0 &&
+            static_cast<uint8_t>(ext_006ACFA0(item, static_cast<uint8_t>(0))) == 0) {
             PG_RECT clientRect;
-            ext_006ACE20(item, &clientRect);
+            ext_006ACE20(item, &clientRect, static_cast<RECT*>(nullptr));
             PG_RECT adjRect;
-            ext_006ACF10(item, &adjRect, clientRect.left, clientRect.top, clientRect.right, clientRect.bottom);
+            ext_006ACF10(item, &adjRect, static_cast<uint32_t>(clientRect.left), static_cast<uint32_t>(clientRect.top), static_cast<uint32_t>(clientRect.right), static_cast<uint32_t>(clientRect.bottom));
             if (fnPtInRect(&adjRect, pt) && ext_006B4440(item) != nullptr) {
-                void* dc = ext_00407830(self);
+                void* dc = (ext_00407830(self), static_cast<void*>(nullptr));
                 void* obj = ext_006B4440(item);
                 PG_RECT itemRect;
                 typedef void (__thiscall *GetItemRect_t)(void*, PG_RECT*, void*, void*, PG_RECT*);
@@ -7065,7 +6627,7 @@ void __thiscall fn_006AB800(void* self, uint32_t nFlags, PG_POINT pt) {
                         ext_006A8160(lift_field<void*>(self, 0x174), (uint32_t)(uintptr_t)&margin);
 
                         if (tmpRect.right > workArea.right) {
-                            void* dc2 = ext_00407830(self);
+                            void* dc2 = (ext_00407830(self), static_cast<void*>(nullptr));
                             void* str2 = nullptr;
                             void* obj3 = ext_006B4440(item);
                             (*(GetText_t**)(obj3))[2](obj3, &str2);
@@ -7073,7 +6635,7 @@ void __thiscall fn_006AB800(void* self, uint32_t nFlags, PG_POINT pt) {
                             typedef void* (__thiscall *SelectObj_t)(void*, void*);
                             void* oldFont = (*(SelectObj_t**)(dc2))[12](dc2, (char*)self + 0xdc);
                             PG_SIZE sz;
-                            ext_004077E0(dc2, &sz, &str2);
+                            ext_004077E0(dc2, reinterpret_cast<int32_t*>(&sz), &str2);
                             (*(SelectObj_t**)(dc2))[12](dc2, oldFont);
                             ext_0042EA50(self, dc2);
                             tipPt.x = (workArea.right - sz.cx) - 5;
@@ -7108,8 +6670,6 @@ namespace lift_006A4380 {
 // @field VectorU8 +0x08 uint32_t end
 
 
-extern void ext_00536600(void* self, uint32_t n, uint8_t value); // VectorU8::resize
-extern uint32_t ext_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer); // hasp_read
 extern void (*mem_00925134)(); // "P{b"
 
 uint32_t __thiscall fn_006A4380(void* self, void* out_vec) {
@@ -7135,11 +6695,6 @@ namespace lift_006A3760 {
 // @field LicenseInfo +0x38 char[28] field_0x38
 // @field LicenseInfo +0x54 uint8_t use_hasp_dongle
 
-extern void* __cdecl ext_006A4010(void* out_vec); // getStaticInstance
-extern uint32_t __thiscall ext_006A4380(void* self, void* out_vec); // HaspDongle::readMemory
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void __thiscall ext_006A3500(void* self, void* iter_cont, uint8_t* where_ptr,
-                                         const uint8_t* first, const uint8_t* last, uint32_t iter_tag);
 
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FF4;
@@ -7232,10 +6787,6 @@ extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_009251E4; // "B|b"
 extern uint32_t mem_00924FE0;
 
-uint32_t ext_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer);
-uint32_t ext_00665570(uint32_t a1, uint32_t a2, uint32_t a3, void* self);
-void __thiscall ext_004026E0(void* this_ptr);
-extern void ext_006A5C5C(void); // thunk_MFC80_ord_764
 
 struct StringVec {
     std::string* begin;
@@ -7309,16 +6860,6 @@ namespace lift_006A3A30 {
 // @summary Encrypts an input std::string with AES-256-CBC and PKCS#7 padding using a derived license key, resizing the output std::string or throwing on error.
 
 
-void __thiscall ext_006A3700(void* self, uint32_t n, const uint8_t* src);
-void ext_006A3760(void* src, void* out_vec);
-void __thiscall ext_006A4CD0(void* self);
-int32_t __thiscall ext_006A5740(void* self, int32_t mode, int32_t direction, const uint8_t* key, int32_t keySize, const uint8_t* iv);
-int32_t __thiscall ext_006A5860(void* self, const uint8_t* in, int32_t len, uint8_t* out);
-void* ext_00404F00(void* out_str, int32_t value);
-void* __thiscall ext_00403560(void* self, const void* src);
-void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-void __thiscall ext_00493D90(void* self);
-void ext_006A5C5C(void* ptr);
 
 extern void (__thiscall *mem_00925058)(void* self, uint32_t new_size);
 extern void (*mem_00925134)(void); // "P{b"
@@ -7395,15 +6936,6 @@ namespace lift_006A3BB0 {
 // @name decryptLicenseString
 // @summary Decrypts an AES-CBC-padded license string using a 32-byte XOR-derived key and writes the plaintext to an output std::string.
 
-extern void ext_006A4CD0(void* self); // setVtable
-extern void ext_006A3700(void* self, uint32_t n, const uint8_t* src); // ByteBuffer::assignFromBytes
-extern void ext_006A3760(void* ctx, void* out_vec); // computeLicenseKeyXor
-extern int32_t ext_006A5740(void* self, int32_t mode, int32_t direction, const uint8_t* key, int32_t keySize, const uint8_t* iv); // AesCipher::init
-extern int32_t ext_006A5A30(void* self, const uint8_t* in, int32_t len, uint8_t* out); // AesContext::decryptPadded
-extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 extern const uint32_t mem_00925134; // "P{b"
 extern const uint32_t mem_00924FE4;
@@ -7463,7 +6995,7 @@ void fn_006A3BB0(const void* in_str, void* out_str, void* license_ctx) {
         uint8_t exc_str[0x20]{};
         uint8_t exc_obj[0x30]{};
         ext_00403560(exc_obj, exc_str);
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     } else {
         (void)mem_00925058;
         uint8_t* dst_ptr = msvc8_str_ptr_mut(out_str);
@@ -7487,26 +7019,6 @@ void fn_006A3BB0(const void* in_str, void* out_str, void* license_ctx) {
 
 // [0x006A95E0] sub_006A95E0 (1664 bytes)
 namespace lift_006A95E0 {
-extern void __thiscall ext_006A5C6E(void* self); // thunk_MFC80_ord_572
-extern void __thiscall ext_006A6778(void* self); // thunk_MFC80_ord_530
-extern void __thiscall ext_00872742(void* self, uint32_t arg1); // thunk_MFC80_ord_426
-extern int32_t __cdecl ext_006A84D0(void); // registerWindowClass
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_006B2900(void* self, void* arg0, uint32_t arg1, uint32_t arg2); // GWCPropertyFeel::call_initVtable
-extern void __thiscall ext_006A8800(void* self, uint32_t arg1, void* arg2); // AllocIndexAndStoreObject
-extern void* __thiscall ext_006B2590(void* self, void* arg0, uint32_t arg1); // InitWithFlagAndVtable
-extern void* __thiscall ext_006B2400(void* self, void* arg0); // ctor_vtbl_00991768_with_arg
-extern void* __thiscall ext_006B2230(void* self, void* arg0, uint8_t arg1, uint8_t arg2, uint8_t arg3, uint8_t arg4); // GWCPropertyFeel::initColor
-extern void* __thiscall ext_006B20A0(void* self, void* arg0); // GWCPropertyFontFeel::call_initVtable
-extern void* __thiscall ext_006B1E60(void* self, void* arg0); // ctor_vtbl_00991768_with_arg
-extern void* __thiscall ext_006B1C00(void* self, void* arg0); // ctor_vtbl_00991768_with_arg
-extern void* __thiscall ext_006B1AA0(void* self, void* arg0); // ctor_vtbl_00991768_with_arg
-extern void __thiscall ext_006A5FFE(void* self, uint32_t arg1); // thunk_MFC80_ord_1280
-extern uint32_t __thiscall ext_006A9340(void* self, void* arg1); // ForwardField0xA4AndArg
-extern void* __thiscall ext_006B19B0(void* self); // initVtable_006B19B0
-extern void* __thiscall ext_006B1900(void* self); // GWCDateTimePropertiesFactory::initVtable
-extern void* __thiscall ext_006B1830(void* self); // GWCHotKeyPropertiesFactory::initVtable
-extern uint32_t __stdcall ext_006A63D6(uint32_t lpszName, uint32_t lpszType); // thunk_MFC80_ord_1063
 
 extern uint32_t mem_00924100;
 extern uint32_t mem_009256D4;
@@ -7642,56 +7154,56 @@ void* __thiscall fn_006A95E0(void* self) {
     ext_006A84D0();
 
     void* obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x0092DFC8u, obj ? ext_006B2900(obj, self, 0, 0) : nullptr);
+    ext_006A8800(self, 0x0092DFC8u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2900(obj, self, 0, 0) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x00990BA4u, obj ? ext_006B2900(obj, self, 1, 0) : nullptr);
+    ext_006A8800(self, 0x00990BA4u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2900(obj, self, 1, 0) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x00990B98u, obj ? ext_006B2900(obj, self, 0, 1) : nullptr);
+    ext_006A8800(self, 0x00990B98u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2900(obj, self, 0, 1) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x0092DF88u, obj ? ext_006B2590(obj, self, 0) : nullptr);
+    ext_006A8800(self, 0x0092DF88u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B2590(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0))) : nullptr)));
 
     obj = ext_006A5C62(0x10);
-    ext_006A8800(self, 0x00990B8Cu, obj ? ext_006B2400(obj, self) : nullptr);
+    ext_006A8800(self, 0x00990B8Cu, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2400(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x00990B84u, obj ? ext_006B2590(obj, self, 1) : nullptr);
+    ext_006A8800(self, 0x00990B84u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006B2590(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 1))) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x0092DF90u, obj ? ext_006B2230(obj, self, 0, 0, 0, 0) : nullptr);
+    ext_006A8800(self, 0x0092DF90u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2230(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0, 0, 0, 0) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x00990B78u, obj ? ext_006B2230(obj, self, 1, 0, 0, 0) : nullptr);
+    ext_006A8800(self, 0x00990B78u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2230(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 1, 0, 0, 0) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x00990B70u, obj ? ext_006B2230(obj, self, 0, 1, 0, 0) : nullptr);
+    ext_006A8800(self, 0x00990B70u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2230(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0, 1, 0, 0) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x00990B64u, obj ? ext_006B2230(obj, self, 1, 1, 0, 0) : nullptr);
+    ext_006A8800(self, 0x00990B64u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2230(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 1, 1, 0, 0) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x0092DFA8u, obj ? ext_006B2230(obj, self, 1, 1, 1, 0) : nullptr);
+    ext_006A8800(self, 0x0092DFA8u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2230(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 1, 1, 1, 0) : nullptr)));
 
     obj = ext_006A5C62(0x10);
-    ext_006A8800(self, 0x00990B58u, obj ? ext_006B20A0(obj, self) : nullptr);
+    ext_006A8800(self, 0x00990B58u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B20A0(obj, self) : nullptr)));
 
     obj = ext_006A5C62(0x10);
-    ext_006A8800(self, 0x00990B4Cu, obj ? ext_006B1E60(obj, self) : nullptr);
+    ext_006A8800(self, 0x00990B4Cu, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B1E60(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) : nullptr)));
 
     obj = ext_006A5C62(0x10);
-    ext_006A8800(self, 0x00990B44u, obj ? ext_006B1C00(obj, self) : nullptr);
+    ext_006A8800(self, 0x00990B44u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B1C00(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) : nullptr)));
 
     obj = ext_006A5C62(0x10);
-    ext_006A8800(self, 0x0092DFD0u, obj ? ext_006B1AA0(obj, self) : nullptr);
+    ext_006A8800(self, 0x0092DFD0u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B1AA0(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))) : nullptr)));
 
     obj = ext_006A5C62(0x14);
-    ext_006A8800(self, 0x0092DF98u, obj ? ext_006B2230(obj, self, 0, 0, 0, 1) : nullptr);
+    ext_006A8800(self, 0x0092DF98u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj ? ext_006B2230(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0, 0, 0, 1) : nullptr)));
 
     using GetStockObjectFn = uint32_t(__stdcall*)(int32_t);
     auto get_stock_object = reinterpret_cast<GetStockObjectFn>(mem_00924100);
-    ext_006A5FFE(sub_dc, get_stock_object(0x11));
+    ext_006A5FFE(sub_dc, reinterpret_cast<void*>(static_cast<uintptr_t>(get_stock_object(0x11))));
 
     init_vtbl_only(self, ext_006A5C62(0x04), 0x0099090Cu);
     init_vtbl_only(self, ext_006A5C62(0x04), 0x00990918u);
@@ -7707,8 +7219,8 @@ void* __thiscall fn_006A95E0(void* self) {
 
     using LoadBitmapAFn = uint32_t(__stdcall*)(uint32_t, uint32_t);
     auto load_bitmap_a = reinterpret_cast<LoadBitmapAFn>(mem_009256D4);
-    ext_006A5FFE(sub_ptr(self, 0xCC), load_bitmap_a(ext_006A63D6(0x7D4, 2), 0x7D4));
-    ext_006A5FFE(sub_ptr(self, 0xD4), load_bitmap_a(ext_006A63D6(0x7D2, 2), 0x7D2));
+    ext_006A5FFE(sub_ptr(self, 0xCC), reinterpret_cast<void*>(static_cast<uintptr_t>(load_bitmap_a(ext_006A63D6(0x7D4, 2), 0x7D4))));
+    ext_006A5FFE(sub_ptr(self, 0xD4), reinterpret_cast<void*>(static_cast<uintptr_t>(load_bitmap_a(ext_006A63D6(0x7D2, 2), 0x7D2))));
 
     using GetSysColorFn = uint32_t(__stdcall*)(int32_t);
     auto get_sys_color = reinterpret_cast<GetSysColorFn>(mem_00925680);
@@ -7726,10 +7238,6 @@ namespace lift_006A3E10 {
 // @name readAndDecryptLicenseFile
 // @summary Read a license file into a string, strip an optional prefix, and decrypt it, throwing a formatted exception on failure.
 
-extern void ext_006A34D0(const char* filename, std::string* out); // thunk_readFileToString
-extern void ext_006A3BB0(std::string* encrypted, std::string* out, const std::string* key); // decryptLicenseString
-extern void* ext_006A34B0(void* self, const std::string* msg); // StringExceptionWithMember::call_ctor
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00925120;
@@ -7760,7 +7268,7 @@ void fn_006A3E10(const char* filename, std::string* out, const std::string* pref
             content.erase(0, prefix_len);
         }
 
-        ext_006A3BB0(&content, out, prefix_or_key);
+        ext_006A3BB0(static_cast<const void*>(&content), out, const_cast<void*>(static_cast<const void*>(prefix_or_key)));
     } catch (...) {
         std::string msg = std::string(reinterpret_cast<const char*>(0x990588)) +
                           std::string(filename) +
@@ -7769,7 +7277,7 @@ void fn_006A3E10(const char* filename, std::string* out, const std::string* pref
                           reinterpret_cast<const char*>(0x990540);
         uint8_t exc[0x28]{};
         ext_006A34B0(exc, &msg);
-        ext_006A6DD2(exc, 0xA1B424);
+        ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0xA1B424)));
     }
 }
 } // namespace lift_006A3E10
@@ -7856,7 +7364,6 @@ void fn_006A43D0(uint8_t* state, const void* block) {
 // [0x006A3FA0] sub_006A3FA0 (79 bytes)
 namespace lift_006A3FA0 {
 // Known callee 0x00804C10: haspLoginWrapper_00804C10 (Logs HASP login attempt, validates handle prefix, delegates to haspLogin_00805DB0, and logs result.)
-extern uint32_t __stdcall ext_00804C10(uint32_t feature, const uint8_t* vendorCode, uint32_t* handleOut); // haspLoginWrapper_00804C10
 extern uint32_t mem_00AA4B74;
 extern const uint8_t mem_009905A0[0x2E1];
 
@@ -7885,9 +7392,7 @@ uint32_t fn_006A3FA0(uint32_t* handleOut, uint32_t flag) {
 // [0x006A4B50] sub_006A4B50 (202 bytes)
 namespace lift_006A4B50 {
 // Known callee 0x006A6EF8: thunk_MSVCR80_memcpy (IAT jump thunk forwarding to MSVCR80!memcpy.)
-extern void ext_006A6EF8(void* dst, const void* src, size_t n); // thunk_MSVCR80_memcpy
 // Known callee 0x006A43D0: MD5::transform (Performs the MD5 compression function on a 64-byte block, updating the 128-bit state at +0x08..+0x14.)
-extern void ext_006A43D0(void* state, const void* block); // MD5::transform
 
 // @name MD5::update
 // @class MD5
@@ -7923,7 +7428,7 @@ void fn_006A4B50(void* ctx, const uint8_t* data, int32_t len) {
         if (bufIndex + take < 64) {
             return; // still not a full block
         }
-        ext_006A43D0(ctx, buffer);
+        ext_006A43D0(reinterpret_cast<uint8_t*>(ctx), buffer);
         p += take;
         remaining -= take;
     }
@@ -7932,7 +7437,7 @@ void fn_006A4B50(void* ctx, const uint8_t* data, int32_t len) {
         uint32_t blocks = remaining >> 6;
         remaining &= 0x3F;
         do {
-            ext_006A43D0(ctx, p);
+            ext_006A43D0(reinterpret_cast<uint8_t*>(ctx), p);
             p += 64;
         } while (--blocks != 0);
     }
@@ -7946,7 +7451,6 @@ void fn_006A4B50(void* ctx, const uint8_t* data, int32_t len) {
 // [0x006A4C20] sub_006A4C20 (168 bytes)
 namespace lift_006A4C20 {
 // Known callee 0x006A4B50: MD5::update (Appends len bytes to the MD5 context, buffering partial blocks at +0x18 and running transform on each full 64-byte block.)
-extern void ext_006A4B50(void* ctx, const uint8_t* data, int32_t len); // MD5::update
 
 // MD5 padding table (64 bytes) referenced by the original code at 0x00990890.
 extern const uint8_t mem_990890[64];
@@ -8016,7 +7520,6 @@ namespace lift_006AD2E0 {
 
 extern void* mem_009242FC;
 extern void* mem_009244D4;
-extern void ext_006AD950(void* self); // incrementCounterAt38
 
 void* fn_006AD2E0(void* self, void* other) {
     uint8_t* base = static_cast<uint8_t*>(self);

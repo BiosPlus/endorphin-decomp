@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/NotEquals.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A09C0] ExprParser::Operators::NotEquals::vfunc_3 (53 bytes)
 // @name ExprParser::Operators::NotEquals::vfunc_3

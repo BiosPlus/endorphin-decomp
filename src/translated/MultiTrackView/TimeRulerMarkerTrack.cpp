@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/TimeRulerMarkerTrack.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <cstring>
 
@@ -14,16 +15,6 @@ namespace lift_00459F20 {
 // @field MultiTrackView::TimeRulerMarkerTrack +0x28 int32_t field_0x28
 
 // Callees (MSVC __thiscall / __stdcall ABIs).
-extern void __thiscall ext_0043B450(void* self); // initFourVec4Members
-extern void __thiscall ext_00459920(void* self, void* a, void* b); // MultiTrackView::TimeRulerMarkerTrack::strokeClampedRangeOutline_00459920
-extern void __thiscall ext_006A6142(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, const char* text); // thunk_MFC80_ord_2263
-extern int32_t __thiscall ext_00441020(void* self); // GetStringLiteral_00440680
-extern void __thiscall ext_0043F2C0(void* self, void* arg); // ForwardSubobjectArg
-extern void* __thiscall ext_0066A180(void* self, ...); // floatRgbToColorRef
-extern void* __thiscall ext_0041AEE0(void* self, void* arg); // PenCache::getOrCreatePen
-extern void __thiscall ext_00412690(void* self, const void* elem); // Container_EmplaceOrGrow_00412690
-extern int32_t __cdecl ext_006A6DE0(char* buf, int32_t radix, double st0);
-extern void __thiscall ext_0043B4D0(void* self); // AddCharacterDialog::ResetSlots
 
 // Import IAT slots. The original performs `call dword ptr [slot]`; here the slot is read
 // through its address and called with the matching ABI.
@@ -63,10 +54,10 @@ void fn_00459F20(void* self, void* p1, void* p2) {
         const uint32_t a1 = at<uint32_t>(p2, 4);
         const uint32_t a2 = at<uint32_t>(p2, 8);
         const uint32_t t28 = at<uint32_t>(self, 0x28);
-        ext_006A6142(p1, a0, a1, a2, t28, mem_00675753);
+        ext_006A6142(p1, static_cast<int32_t>(a0), static_cast<int32_t>(a1), static_cast<int32_t>(a2), static_cast<int32_t>(t28), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00675753)));
     }
 
-    ext_00459920(self, p1, p2);
+    ext_00459920(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p2)));
 
     void* const view = at<void*>(self, 0x24);
     void** const end = at<void**>(self, 0x1c);
@@ -89,7 +80,7 @@ void fn_00459F20(void* self, void* p1, void* p2) {
             continue;
         }
 
-        tick = ext_00441020(elem);
+        tick = static_cast<int32_t>(ext_00441020(elem));
         double x = static_cast<double>(tick);
         x = x - at<double>(view, 0x110);
         x = x * at<double>(view, 0x120);
@@ -114,15 +105,15 @@ void fn_00459F20(void* self, void* p1, void* p2) {
 
     // Pass 2: container bookkeeping.
     {
-        void* r1 = ext_0066A180(at<void*>(view, 0xd0));
+        void* r1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0066A180(at<void*>(view, 0xd0))));
         void* vt1 = at<void*>(p1, 0);
         using Slot14 = void(__thiscall*)(void* self, void* a);
         Slot14 f14 = reinterpret_cast<Slot14>(at<void*>(vt1, 0x38));
         f14(p1, r1);
     }
     uint8_t* const viewLocal1b4 = static_cast<uint8_t*>(view) + 0x1b4;
-    void* r2 = ext_0066A180(at<void*>(view, 0xd0), 1, 0);
-    void* r3 = ext_0041AEE0(viewLocal1b4, r2);
+    void* r2 = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(1), static_cast<void>(0), ext_0066A180(at<void*>(view, 0xd0)))));
+    void* r3 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0041AEE0(viewLocal1b4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r2)), static_cast<uint32_t>(0), static_cast<uint32_t>(0))));
     uint8_t* const cont = static_cast<uint8_t*>(r3) + 8;
 
     RECT rc{};
@@ -136,15 +127,15 @@ void fn_00459F20(void* self, void* p1, void* p2) {
     {
         const int32_t fc = at<int32_t>(view, 0xfc);
         const int32_t elemA[2] = {fc, bottom};
-        ext_00412690(cont, elemA);
+        ext_00412690(cont, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elemA)));
         const int32_t elemB[2] = {a2, bottom};
-        ext_00412690(cont, elemB);
+        ext_00412690(cont, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elemB)));
     }
 
     // Pass 3: measure the label text for the current scale value.
     char text[16];
     const double vF0 = at<double>(view, 0xf0);
-    const int32_t val = ext_006A6DE0(text, 10, vF0);
+    const int32_t val = (static_cast<void>(10), static_cast<void>(vF0), ext_006A6DE0(static_cast<double>(reinterpret_cast<uintptr_t>(text))));
     iat<char*(__cdecl*)(int32_t, char*, int32_t)>(&mem_00925230)(val, text, 10);
     const std::size_t textLen = std::strlen(text);
     SIZE sz{};
@@ -229,7 +220,7 @@ void fn_00459F20(void* self, void* p1, void* p2) {
         } else {
             esi = v34 - hw;
             // Text label for this tick.
-            const int32_t tv = ext_006A6DE0(text, 10, cur);
+            const int32_t tv = (static_cast<void>(10), static_cast<void>(cur), ext_006A6DE0(static_cast<double>(reinterpret_cast<uintptr_t>(text))));
             iat<char*(__cdecl*)(int32_t, char*, int32_t)>(&mem_00925230)(tv, text, 10);
             const std::size_t len2 = std::strlen(text);
             SIZE sz2{};
@@ -243,9 +234,9 @@ void fn_00459F20(void* self, void* p1, void* p2) {
 
         const int32_t e2 = esi + 2;
         const int32_t elem1[2] = {j, v34};
-        ext_00412690(cont, elem1);
+        ext_00412690(cont, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem1)));
         const int32_t elem2[2] = {j, e2};
-        ext_00412690(cont, elem2);
+        ext_00412690(cont, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem2)));
 
         cur = cur + R;
     }

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/ReshapeCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -27,7 +28,6 @@ void* __thiscall fn_00480250(void* self, void* out) {
 // [0x00486020] Commands::ReshapeCommand::vfunc_2 (21 bytes)
 namespace lift_00486020 {
 // Helper sub_00484CA0: __fastcall (ecx=self, edx=second arg), three stack args, callee pops 12 (ret 0xC).
-extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c); // Collector::applyTransforms_00484CA0
 
 // @name Commands::ReshapeCommand::vfunc_2
 // @class Commands::ReshapeCommand
@@ -40,7 +40,7 @@ void __fastcall fn_00486020(void* self) {
     void* p50 = base + 0x50;
     void* p70 = base + 0x70;
     void* p90 = base + 0x90;
-    ext_00484CA0(self, p70, p50, p70, p90);
+    (static_cast<void>(p90), ext_00484CA0(self, p70, p50, p70));
 }
 } // namespace lift_00486020
 
@@ -53,7 +53,6 @@ namespace lift_00486000 {
 // @field Commands::ReshapeCommand +0x80 void* field_0x80
 // @field Commands::ReshapeCommand +0xA0 void* field_0xA0
 // Helper sub_00484CA0: __fastcall (ecx=self, edx=second arg), three stack args, callee pops 12 (ret 0xC).
-extern void __fastcall ext_00484CA0(void* self, void* edx_arg, void* a, void* b, void* c); // Collector::applyTransforms_00484CA0
 
 // @field Commands::ReshapeCommand +0x50 void* field_0x50
 // @field Commands::ReshapeCommand +0x70 void* field_0x70
@@ -63,6 +62,6 @@ void __fastcall fn_00486000(void* self) {
     void* p50 = base + 0x60;
     void* p70 = base + 0x80;
     void* p90 = base + 0xA0;
-    ext_00484CA0(self, p70, p50, p70, p90);
+    (static_cast<void>(p90), ext_00484CA0(self, p70, p50, p70));
 }
 } // namespace lift_00486000

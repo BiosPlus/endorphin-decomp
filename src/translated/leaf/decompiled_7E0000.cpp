@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_7E0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cmath>
 #include <cstdint>
@@ -141,7 +142,6 @@ namespace lift_007EFE60 {
 // @field Vec3 +0x20 float field_0x20
 // @field Vec3 +0x24 float field_0x24
 
-extern void ext_006A7250(void);   // IAT thunk to MSVCR80!_CIsqrt (replaced by std::sqrt)
 extern const std::uint32_t mem_0092A278; // .rdata constant added before sqrt (value 0)
 
 extern std::int32_t fn_007EFE60(const std::uint8_t* src, std::uint8_t* out, std::uint8_t* outLen)
@@ -173,7 +173,6 @@ extern std::int32_t fn_007EFE60(const std::uint8_t* src, std::uint8_t* out, std:
 namespace lift_007E4770 {
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
 // Replaced below by std::sqrt; the declaration is kept for reference only.
-extern void ext_006A7250(); // thunk_MSVCR80__CIsqrt
 
 // @name NM::Vector3::normalize
 // @class NM::Vector3
@@ -361,7 +360,6 @@ namespace lift_007ED4E0 {
 
 extern float mem_0093F7B8; // -1f
 extern double mem_00958CC8; // 9.999999975e-07
-int __cdecl ext_007E6480(const float* a, const float* b, const float* c, float* tMin, float* tMax, const float* d, float eps);
 
 void sub_007ED4E0(const float* dir, const float* origin, float** outPtr, const float* box, float eps) {
     float tMin = mem_0093F7B8;
@@ -394,7 +392,6 @@ namespace lift_007ED5A0 {
 
 extern const float mem_0093F7B8; // -1f
 extern const double mem_00958CC8; // 9.999999975e-07
-extern int ext_007E6480(const float* a, const float* b, const float* c, float* tMin, float* tMax, const float* d, float eps); // intersectRayBoxSlab
 
 void sub_007ED5A0(
     const float* dir,
@@ -435,7 +432,6 @@ namespace lift_007E6580 {
 // @summary Clips a 3D ray segment against a box slab, appending the entry point and (if tMax < 1.0f) the exit point to an output buffer.
 
 
-int __cdecl ext_007E6480(const float* a, const float* b, const float* c, float* tMin, float* tMax, const float* d, float eps);
 
 void sub_007E6580(const float* dir, const float* origin, float** outPtr, const float* box, float eps) {
     float tMin = 0.0f;
@@ -507,7 +503,6 @@ namespace lift_007ECCD0 {
 // @name clipRayToUnitParamRangeAndEmit
 // @summary Clips a ray (origin ebx, direction edi) to the parametric range [-1,1] via ext_007FB7E0, then emits each valid clipped endpoint to *outCursor.
 
-extern int ext_007FB7E0(void* eax, void* ecx, void* edx, void* esi, float arg); // clampAndCompareFloatPair
 extern float mem_0093F7B8; // -1f
 
 void fn_007ECCD0(void* edi, void* ebx, float** outCursor, float arg) {
@@ -707,7 +702,6 @@ void sub_007E6300(void* arg0, float* arg1, float* arg2, int32_t arg3, float* arg
 
 // [0x007EA060]
 namespace lift_007EA060 {
-extern void ext_007E4770(void* self); // NM::Vector3::normalize
 extern uint32_t mem_0099ECB8;
 
 // @name NM::Vector3::orthonormalizePair
@@ -832,15 +826,11 @@ namespace lift_007EF6F0 {
 // @name intersectSegmentHalfSpace
 // @summary Tests segment intersection against a half-space plane defined by a 3x4 transform and outputs hit point, normal, and signed distance
 
-extern uint32_t ext_007C7000(uint32_t arg0); // call_loadDwordFromPtrArg
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern void __thiscall ext_007E47E0(const void* self, const float* src, float* dst); // Transform34::inverseTransformPoint
-extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out); // Matrix4x4::transformPoint
 
 static constexpr float kEpsilon_0094CE80 = 1e-6f; // 0x358637BD
 
 extern int32_t sub_007EF6F0(uint32_t arg0, const float* p0, const float* p1, void* out) {
-    ext_007C7000(arg0);
+    ext_007C7000(static_cast<DWORD>(arg0));
     void* xform = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F70(arg0)));
 
     float localP0[3];
@@ -1033,19 +1023,12 @@ void fn_007EFF60(void* self, int32_t index) {
 // [0x007E1760] sub_007E1760 (623 bytes)
 namespace lift_007E1760 {
 // Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
 // Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
-extern float ext_007C6F30(void* self); // readFloatAt1C
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
 // Known callee 0x007DFE90: ClampProjectPointToSegment_007DFE90 (Projects point P onto the line Q + r*D (D not normalised), clamps r to [-limit, limit], writes Q + r*D to out.)
-extern void ext_007DFE90(const float* base, const float* dir, float limit, const float* point, float* out); // ClampProjectPointToSegment_007DFE90
 // Known callee 0x007DFE30: sub_007DFE30 (96B). Asm passes its argument in ECX and reads the result from EAX (axis index).
-extern int ext_007DFE30(const float* sq); // minComponentIndex
 // Known callee 0x007E46B0: Vec3::normalize (Normalizes a 3D float vector in-place (setting to (1,0,0) if length <= 0) and returns its original length.)
-extern float ext_007E46B0(void* vec); // Vec3::normalize
 // Known callee 0x007DFF50: addOrientedSegment (Transforms a point and normal, appends a 40-byte vertex/segment entry to a buffer, and optionally appends an extruded endpoint if length is non-zero.)
-extern void ext_007DFF50(const float* pos, const float* dir, float radius, uint32_t flagsLow, uint8_t flagsHigh, const float* extrudeDir, float extrudeLen, const float* matrix, void* buffer); // addOrientedSegment
 // IAT thunk 0x006A7250 (MSVCR80!_CIsqrt) is replaced by std::sqrt.
 // Rdata constant 0x0099EC78 is read as a qword (fmul qword ptr).
 extern double mem_0099EC78; // 6.250000695e-08
@@ -1083,8 +1066,8 @@ uint32_t fn_007E1760(void* self, void* out) {
     const float f = ext_007C6F30(addrOf(*reinterpret_cast<uint32_t*>(selfBytes + 0x04)));
     const float c = ext_007C6F30(addrOf(*reinterpret_cast<uint32_t*>(selfBytes + 0x00)));
     const float sumFC = static_cast<float>(static_cast<double>(f) + static_cast<double>(c));
-    const uint32_t g0 = ext_007C7000(*reinterpret_cast<uint32_t*>(selfBytes + 0x00));
-    const uint32_t g1 = ext_007C7000(*reinterpret_cast<uint32_t*>(selfBytes + 0x04));
+    const uint32_t g0 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(*reinterpret_cast<uint32_t*>(selfBytes + 0x00))));
+    const uint32_t g1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(*reinterpret_cast<uint32_t*>(selfBytes + 0x04))));
     const uint32_t k = *reinterpret_cast<uint32_t*>(addrOf(*reinterpret_cast<uint32_t*>(selfBytes + 0x00)));
 
     *reinterpret_cast<uint32_t*>(outBytes + 0x0C) = 0;
@@ -1241,19 +1224,12 @@ namespace lift_007EF910 {
 // @field HitResult +0x1c float hitDist
 
 
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern uint32_t ext_007C6F70(uint32_t self); // GetField_0x44Thunk
-extern void __thiscall ext_007E47E0(const void* self, const float* src, float* dst); // Transform34::inverseTransformPoint
-extern uint32_t ext_007CA8D0(uint32_t arg0); // add_0x10
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
-extern int32_t ext_007EF110(const float* a, const float* b, const float* c, const float* d, float* out_pos, float* out_t, uint16_t* out_info); // SweptPointVsAabbSlab
-extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out); // Matrix4x4::transformPoint
 
 extern uint32_t mem_0094CE80;
 extern uint32_t mem_0099EC8C;
 
 int32_t fn_007EF910(uint32_t arg0, const float* arg1, const float* arg2, void* arg3) {
-    uint32_t box_obj = ext_007C7000(arg0);
+    uint32_t box_obj = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(arg0)));
     uint32_t transform = ext_007C6F70(arg0);
 
     float local_p1[3];
@@ -1328,9 +1304,6 @@ namespace lift_007EC720 {
 // @name collidePointCylinder_007EC720
 // @summary Computes closest point / collision contact between a point and a capped cylinder along Z, returning false if beyond max_dist.
 
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
-void ext_007E4770(void* self);
-float ext_007EC6E0(float x);
 
 extern float mem_0093F7B8; // -1f
 
@@ -1417,17 +1390,6 @@ namespace lift_007ECB20 {
 // @name collideCylinderSphere
 // @summary Tests collision between a cylinder and a sphere/point using relative rigid transform and populates contact output.
 
-uint32_t ext_007C6F70(uint32_t arg0);
-float ext_007C6F30(void* self);
-uint32_t ext_007C7000(uint32_t self);
-float ext_007CB970(void* self);
-float ext_007CAFC0(void* self);
-void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
-bool ext_007EC720(float* out_depth, float* out_normal, float* out_point, uint16_t* out_feature,
-                  float* out_inv_r, float max_dist, float radius, float half_len, float margin,
-                  const float* point);
-void __thiscall ext_007E4870(const void* self, const float* in, float* out);
-void __thiscall ext_007CA7C0(void* self, const float* in, float* out);
 
 int32_t __cdecl fn_007ECB20(void** pair, void* out_ctx) {
     uint32_t matA_addr = ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])));
@@ -1441,9 +1403,9 @@ int32_t __cdecl fn_007ECB20(void** pair, void* out_ctx) {
     lift_field<uint32_t>(out_ctx, 0x1c) = 0;
 
     void* geomA = reinterpret_cast<void*>(static_cast<uintptr_t>(
-        ext_007C7000(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])))));
+        static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[0])))))));
     void* geomB = reinterpret_cast<void*>(static_cast<uintptr_t>(
-        ext_007C7000(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[1])))));
+        static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair[1])))))));
 
     float cyl_radius = ext_007CB970(geomA);
     float cyl_half_len = ext_007CAFC0(geomA);
@@ -1488,10 +1450,6 @@ int32_t __cdecl fn_007ECB20(void** pair, void* out_ctx) {
 
 // [0x007EFB70]
 namespace lift_007EFB70 {
-void* ext_007D5AE0(void* p);
-void* ext_007D48A0(void* p);
-void ext_007CA280(const float* a, const float* b, float* out);
-void ext_007CB8D0(const float* a, const float* b, float* out);
 
 // @name computeAabbFromMatrices
 // @summary Computes an axis-aligned bounding box from one or two transform matrices and the context's local center and half-extents.
@@ -1545,8 +1503,8 @@ static inline void computeCenterAndRadius(const uint8_t* ctx, const uint8_t* m,
 }
 
 int sub_007EFB70(void* bounds, const void* secondMatrix) {
-    const uint8_t* ctx = static_cast<const uint8_t*>(ext_007D5AE0(bounds));
-    const uint8_t* mat1 = static_cast<const uint8_t*>(ext_007D48A0(bounds));
+    const uint8_t* ctx = static_cast<const uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D5AE0(bounds))));
+    const uint8_t* mat1 = static_cast<const uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0(bounds))));
 
     uint8_t* boundsBytes = static_cast<uint8_t*>(bounds);
     float* minOut = reinterpret_cast<float*>(boundsBytes + 0x08);
@@ -1583,9 +1541,7 @@ int sub_007EFB70(void* bounds, const void* secondMatrix) {
 // [0x007ECDF0] sub_007ECDF0 (826 bytes)
 namespace lift_007ECDF0 {
 // Known callee 0x007FB860: clipRayToSlabAndEmitSegment (Clips a 3D ray (origin ebx, direction edi) against a slab at offset +0x08 with half-extent arg, and emits the two clipped segment endpoints to *outCursor if non-empty.)
-extern void ext_007FB860(void* edi, void* ebx, float** outCursor, float arg); // clipRayToSlabAndEmitSegment
 // Known callee 0x007ECCD0: clipRayToUnitParamRangeAndEmit (Clips a ray (origin ebx, direction edi) to the parametric range [-1,1] via ext_007FB7E0, then emits each valid clipped endpoint to *outCursor.)
-extern void ext_007ECCD0(void* edi, void* ebx, float** outCursor, float arg); // clipRayToUnitParamRangeAndEmit
 extern int mem_0099EC8C;   // float 0x00800000 (FLT_MIN guard for reciprocal)
 extern int mem_0099ECC8;   // double 0.9999999999
 extern int mem_0099ECC0;   // double threshold (qword at 0x0099ECC0)
@@ -1680,9 +1636,7 @@ void fn_007ECDF0(void* eax, void* ecx, void* esi, float** outCursor, float t, fl
 // [0x007ED130] sub_007ED130 (342 bytes)
 namespace lift_007ED130 {
 // Known callee 0x007E4770: NM::Vector3::normalize (Scales the 3-float vector at self to unit length in place; a zero-length vector is left unchanged.)
-extern void ext_007E4770(void* self); // NM::Vector3::normalize
 // Known callee 0x007ECDF0: Unknown::clipCenterRayPairAndEmit_007ECDF0 (Clips six offset rays (center +0x30 +/- A*t, B*t, D*u) against slabs via ext_007FB860/ext_007ECCD0; if none emitted, emits one center-based endpoint chosen by |D.z|^2 thresholds.)
-extern void ext_007ECDF0(void* eax, void* ecx, void* esi, float** outCursor, float t, float u, void* D); // clipCenterRayPairAndEmit_007ECDF0
 extern int mem_0099ECA0;   // qword double threshold (read as double at 0x0099ECA0)
 
 // @name buildPerpBasisAndClip_007ED130
@@ -1743,13 +1697,9 @@ bool fn_007ED130(void* eax, float* outP, void* D, float a3, float a4, float a5) 
 // [0x007EF3A0] sub_007EF3A0 (841 bytes)
 namespace lift_007EF3A0 {
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
-extern void* ext_007C7000(void* self); // call_loadDwordFromPtrArg
 // Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
-extern void* ext_007C6F70(void* arg0); // GetField_0x44Thunk
 // Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
-extern float ext_007CB970(void* self); // readFloatAt10
 // Known callee 0x007EC6E0: reciprocalOrZero_007EC6E0 (Returns 1/x for x with |x| > FLT_MIN (0x00800000), otherwise 0.0f (also for NaN).)
-extern float ext_007EC6E0(float x); // reciprocalOrZero_007EC6E0
 extern int mem_0094CE80;   // .rdata u32 0x358637BD (~1e-6f)
 extern int mem_0099EC8C;   // .rdata u32 0x00800000 (FLT_MIN)
 
@@ -1769,8 +1719,8 @@ int fn_007EF3A0(void* a, const float* B, const float* C, float* O) {
     const float kEpsLen = std::bit_cast<float>(mem_0094CE80);
     const float kMinNormal = std::bit_cast<float>(mem_0099EC8C);
 
-    void* P = ext_007C7000(a);
-    char* Q = static_cast<char*>(ext_007C6F70(a));
+    void* P = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C7000(static_cast<DWORD>(reinterpret_cast<uintptr_t>(a)))));
+    char* Q = static_cast<char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a))))));
 
     const float s = ext_007CB970(P);                                  // radius
     const float px = *reinterpret_cast<float*>(Q + 0x30);             // sphere centre
@@ -1859,7 +1809,6 @@ int fn_007EF3A0(void* a, const float* B, const float* C, float* O) {
 
 // [0x007E8FC0]
 namespace lift_007E8FC0 {
-extern float ext_007EC6E0(float x); // reciprocalOrZero_007EC6E0
 extern uint32_t mem_0099EC98;
 extern uint32_t mem_0099EC90;
 
@@ -1972,7 +1921,6 @@ extern uint8_t fn_007E8FC0(
 
 // [0x007E4A30]
 namespace lift_007E4A30 {
-extern uint8_t ext_007E8FC0(const float* origin, const float* dir, float* tMin, float* tMax, float radius, float halfHeight, float scale); // intersectRayCylinderZ
 
 // @name clipCylinderSegmentToPool
 // @summary Clips a ray against a Z-aligned cylinder and, on hit, writes the two clipped endpoints into a bump-allocated vec3 pool.
@@ -2009,13 +1957,12 @@ namespace lift_007E9460 {
 // @summary Clips a ray (origin edi, direction esi) against a Z-aligned finite cylinder via intersectRayCylinderZ and emits the two clipped endpoints to *outCursor if non-empty.
 
 
-extern uint8_t ext_007E8FC0(void* edi, void* esi, float* ebx, float* tMax, float radius, float halfHeight, float scale); // intersectRayCylinderZ
 
 void fn_007E9460(void* esi, void* edi, float** outCursor, float radius, float halfHeight, float tMin, float tMax, float scale) {
     const float* dir = static_cast<const float*>(esi);
     const float* orig = static_cast<const float*>(edi);
 
-    if (!ext_007E8FC0(edi, esi, &tMin, &tMax, radius, halfHeight, scale)) {
+    if (!ext_007E8FC0(reinterpret_cast<const float*>(edi), reinterpret_cast<const float*>(esi), &tMin, &tMax, radius, halfHeight, scale)) {
         return;
     }
 
@@ -2035,7 +1982,6 @@ void fn_007E9460(void* esi, void* edi, float** outCursor, float radius, float ha
 
 // [0x007E9320]
 namespace lift_007E9320 {
-extern uint8_t ext_007E8FC0(const float* origin, const float* dir, float* tMin, float* tMax, float radius, float halfHeight, float scale); // intersectRayCylinderZ
 
 // @name clipCylinderSegmentPairToPool
 // @summary Clips a ray against a Z-aligned cylinder and writes up to two hit points (origin + dir*t) into a bump-allocated vec3 pool.
@@ -2068,19 +2014,12 @@ extern void fn_007E9320(const float* origin, const float* dir, uint8_t** poolCur
 // [0x007ED290] sub_007ED290 (525 bytes)
 namespace lift_007ED290 {
 // Known callee 0x007C6F70: GetField_0x44Thunk (Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.)
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
 // Known callee 0x007C6F30: readFloatAt1C (Returns the float stored at offset +0x1C of the object pointed to by the single argument.)
-extern float ext_007C6F30(void* self); // readFloatAt1C
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk (Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.)
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
 // Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
-extern float ext_007CB970(void* self); // readFloatAt10
 // Known callee 0x007CAFC0: getFloatField14 (Returns the float stored at offset 0x14 of the object passed as the single stack argument (x87 ST0 return).)
-extern float ext_007CAFC0(void* self); // getFloatField14
 // Known callee 0x007E48D0: Matrix4x4::setRelativeRigid (Sets this to a 3x3 block a*b^T and translation b*(a_t - b_t), row-major indexing (inferred from the asm; semantics unverified).)
-extern void ext_007E48D0(float* self, const float* a, const float* b); // Matrix4x4::setRelativeRigid
 // Known callee 0x007ED130: Unknown::buildPerpBasisAndClip_007ED130 (Builds a 2D perpendicular basis from this XY (fallback (0,1,0)/(1,0,0) when |XY|^2 <= threshold), writes G = field_0x38 - |Z|*a5 - |W.z|*a4 to *outP, and if a3 > G clips via ext_007ECDF0 and returns true.)
-extern bool ext_007ED130(void* eax, float* outP, void* D, float a3, float a4, float a5); // buildPerpBasisAndClip_007ED130
 extern int mem_0099D158;
 extern int mem_0094CE80;
 extern int mem_0092A280;
@@ -2109,8 +2048,8 @@ extern uint8_t fn_007ED290(void* self, void* dst)
     const float r2 = ext_007C6F30(P(p0));
     float c = static_cast<float>(static_cast<double>(r2) + d1);
 
-    const uint32_t g1 = ext_007C7000(p0);
-    (void)ext_007C7000(p4);
+    const uint32_t g1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(p0)));
+    (void)ext_007C7000(static_cast<DWORD>(p4));
 
     lift_field<int32_t>(dst, 0x1c) = 0;
     lift_field<int32_t>(dst, 0x0c) = 0;
@@ -2202,13 +2141,6 @@ namespace lift_007E1350 {
 // @name computeOrientedSegmentContacts
 // @summary Computes oriented segment contacts between two objects and appends them to the output buffer.
 
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern float __cdecl ext_007C6F30(void* self); // readFloatAt1C
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern void __cdecl ext_007DFF50(
-    const float* pos, const float* dir, float radius, uint32_t flagsLow,
-    uint8_t flagsHigh, const float* extrudeDir, float extrudeLen,
-    const float* matrix, void* buffer);
 
 extern const float mem_00954354 = -0.001f; // -0.001f
 extern const float mem_00968ED8 = 0.001f; // 0.001f
@@ -2225,8 +2157,8 @@ extern uint32_t __cdecl sub_007E1350(void* arg0, void* arg1) {
     float rA = ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(a0)));
     float sumR = rA + rB;
 
-    const char* ptrA = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_007C7000(a0)));
-    ext_007C7000(a1);
+    const char* ptrA = reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(a0)))));
+    ext_007C7000(static_cast<DWORD>(a1));
 
     *reinterpret_cast<uint32_t*>(static_cast<char*>(arg1) + 0x0C) = 0;
     *reinterpret_cast<uint32_t*>(static_cast<char*>(arg1) + 0x1C) = 0;
@@ -2317,9 +2249,7 @@ extern uint32_t __cdecl sub_007E1350(void* arg0, void* arg1) {
 // [0x007E8150] sub_007E8150 (987 bytes)
 namespace lift_007E8150 {
 // Known callee 0x007E7FD0: projectOntoSegment (Projects a point onto a line segment, clamping to endpoints and returning whether it fell strictly inside.)
-extern uint16_t ext_007E7FD0(uint32_t eax_in, uint32_t ecx_in, uint32_t edx_in, uint32_t esi_in); // projectOntoSegment
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
-extern void ext_006A7250(); // thunk_MSVCR80__CIsqrt
 extern double mem_00958CC8; // 9.999999975e-07
 extern float mem_0099D148; // 3.402823e+38f
 
@@ -2412,23 +2342,12 @@ bool fn_007E8150(void* self, float* outT, float* outPos, float* outNormal,
 // [0x007E1A10]
 namespace lift_007E1A10 {
 // Known callee 0x007C6F70: GetField_0x44Thunk
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
 // Known callee 0x007C6F30: readFloatAt1C
-extern float ext_007C6F30(void* self); // readFloatAt1C
 // Known callee 0x007C7000: sub_007C7000_derefDwordAt44Thunk
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
 // Known callee 0x007DFE30: sub_007DFE30 (argument in ECX, axis index in EAX)
-extern int ext_007DFE30(const float* sq); // minComponentIndex
 // Known callee 0x007E46B0: Vec3::normalize (returns original length)
-extern float ext_007E46B0(void* vec); // Vec3::normalize
 // Known callee 0x007DFF50: addOrientedSegment
-extern void ext_007DFF50(const float* pos, const float* dir, float radius, uint32_t flagsLow,
-                         uint8_t flagsHigh, const float* extrudeDir, float extrudeLen,
-                         const float* matrix, void* buffer);
 // Known callee 0x007F7660: closestPointsOnSegments
-extern int ext_007F7660(const float* p0, const float* dir0, float min0, float max0,
-                            const float* p1, const float* dir1, float min1, float max1,
-                            float* outT0, float* outT1, float* outDistSq);
 // Rdata constant 0x0099EC70 is read as a dword (fld dword ptr).
 extern float mem_0099EC70; // 6.250001e-08f
 
@@ -2479,8 +2398,8 @@ uint32_t fn_007E1A10(void* self, void* out) {
     const float f = ext_007C6F30(addrOf(objB));
     const float c = ext_007C6F30(addrOf(objA));
     const float sumFC = static_cast<float>(static_cast<double>(f) + static_cast<double>(c));
-    const uint32_t g0 = ext_007C7000(objA);
-    const uint32_t g1 = ext_007C7000(objB);
+    const uint32_t g0 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(objA)));
+    const uint32_t g1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(objB)));
     (void)g0;
 
     uint8_t* const aBytes = addrOf(a);
@@ -2496,12 +2415,7 @@ uint32_t fn_007E1A10(void* self, void* out) {
     float t0 = 0.0f;
     float t1 = 0.0f;
     float distSq = 0.0f;
-    const int nonParallel = ext_007F7660(
-        reinterpret_cast<const float*>(aBytes + 0x30), reinterpret_cast<const float*>(aBytes + 0x20),
-        -rdF(aBytes, 0x14), rdF(aBytes, 0x14),
-        reinterpret_cast<const float*>(bBytes + 0x30), reinterpret_cast<const float*>(bBytes + 0x20),
-        -radiusG1, radiusG1,
-        &t0, &t1, &distSq);
+    const int nonParallel = static_cast<int>(ext_007F7660(reinterpret_cast<const FLOAT*>(reinterpret_cast<const float*>(aBytes + 0x30)), reinterpret_cast<const FLOAT*>(reinterpret_cast<const float*>(aBytes + 0x20)), static_cast<FLOAT>(-rdF(aBytes, 0x14)), static_cast<FLOAT>(rdF(aBytes, 0x14)), reinterpret_cast<const FLOAT*>(reinterpret_cast<const float*>(bBytes + 0x30)), reinterpret_cast<const FLOAT*>(reinterpret_cast<const float*>(bBytes + 0x20)), static_cast<FLOAT>(-radiusG1), static_cast<FLOAT>(radiusG1), reinterpret_cast<FLOAT*>(&t0), reinterpret_cast<FLOAT*>(&t1), reinterpret_cast<FLOAT*>(&distSq)));
 
     // Closest points on each segment.
     float p0[3];
@@ -2590,17 +2504,6 @@ namespace lift_007E8530 {
 // @field ContactResult +0x1c int32_t hasContacts
 
 
-    uint32_t ext_007C7000(uint32_t self);
-    float ext_007CB970(void* self);
-    uint32_t ext_007C6F70(uint32_t self);
-    void __thiscall ext_007E80E0(void* dst, uint32_t src);
-    float __cdecl ext_007C6F30(void* self);
-    void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
-    bool ext_007E8150(void* self, float* outT, float* outNormal, float* outPos, uint16_t* outFlags,
-                      float epsilon, float radius, float (*segs)[3], float scale);
-    float ext_007E46B0(void* vec);
-    void ext_006A6EC0();
-    void ext_006A745E();
     extern uint32_t mem_00AA7E40;
 
 static void transformPoint34(const float* m, const float* p, float* out) {
@@ -2623,8 +2526,8 @@ int __cdecl fn_007E8530(void* pairPtr, void* resultPtr) {
     void* bodyA = reinterpret_cast<void*>(pair[0]);
     void* bodyB = reinterpret_cast<void*>(pair[1]);
 
-    uint32_t shapeA = ext_007C7000(pair[0]);
-    uint32_t shapeB = ext_007C7000(pair[1]);
+    uint32_t shapeA = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pair[0])));
+    uint32_t shapeB = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pair[1])));
     uint32_t objA = *reinterpret_cast<uint32_t*>(bodyA);
 
     float radius = ext_007CB970(reinterpret_cast<void*>(shapeA));
@@ -2633,7 +2536,7 @@ int __cdecl fn_007E8530(void* pairPtr, void* resultPtr) {
     uint32_t tfB = ext_007C6F70(pair[1]);
 
     float mat[12];
-    ext_007E80E0(mat, tfB);
+    ext_007E80E0(reinterpret_cast<float*>(mat), reinterpret_cast<const float*>(static_cast<uintptr_t>(tfB)));
     mat[9] -= posA[0];
     mat[10] -= posA[1];
     mat[11] -= posA[2];
@@ -2731,11 +2634,6 @@ namespace lift_007E41C0 {
 // @name intersectRayCapsule
 // @summary Tests a ray/segment against a transformed capsule and outputs the world-space hit point, normal, and distance.
 
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern uint32_t ext_007C6F70(uint32_t self); // GetField_0x44Thunk
-extern void ext_007DB640(const float* src, const float* m, float* out); // Mat4::TransformPointRelative
-extern float ext_007E46B0(float* vec); // Vec3::normalize
-extern int ext_007E3FF0(const float* sphereCenter, float radius, const float* rayOrigin, const float* rayDir, float maxDist, void* hitInfo); // intersectRaySphere
 
 struct CapsuleHitLocal {
     uint32_t pad0;
@@ -2746,7 +2644,7 @@ struct CapsuleHitLocal {
 
 int __cdecl fn_007E41C0(uint32_t arg0, uint32_t arg1, const float* arg2, float* arg3) {
     (void)arg1;
-    const void* capsule = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_007C7000(arg0)));
+    const void* capsule = reinterpret_cast<const void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(arg0)))));
     const float* m = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C6F70(arg0)));
 
     float p0[3];
@@ -2874,14 +2772,6 @@ namespace lift_007E8A00 {
 // @field HitResult +0x10 float[3] normal
 // @field HitResult +0x1c float distance
 
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern uint32_t ext_007C7000(uint32_t arg0); // call_loadDwordFromPtrArg
-extern float ext_007CB970(void* self); // readFloatAt10
-extern float ext_007CAFC0(void* self); // getFloatField14
-extern void __thiscall ext_007E47E0(const void* self, const float* src, float* dst); // Transform34::inverseTransformPoint
-extern void __thiscall ext_007CA7C0(void* self, const float* in, float* out); // Matrix4x4::transformPoint
-extern void __thiscall ext_007E4770(void* self); // NM::Vector3::normalize
-extern void __thiscall ext_007E4870(const void* self, const float* in, float* out); // TransformVector3ByMatrixColumns
 
 extern uint32_t mem_0094CE80;
 extern uint32_t mem_0099D148;
@@ -2892,7 +2782,7 @@ extern uint32_t mem_0099E0B4;
 
 int __cdecl sub_007E8A00(uint32_t arg0, const float* p0World, const float* p1World, void* outHit) {
     void* transform = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C6F70(arg0)));
-    void* geom = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007C7000(arg0)));
+    void* geom = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(arg0)))));
 
     float radius = ext_007CB970(geom);
     float halfLength = ext_007CAFC0(geom);
@@ -3107,8 +2997,6 @@ namespace lift_007E6B80 {
 extern const float mem_0099EC8C; // 1.175494e-38f
 extern const double mem_00958CC8; // 9.999999975e-07
 
-void ext_007E6580(const float* dir, const float* origin, float** outPtr, const float* box, float eps);
-void ext_007E6680(const float* eax_mat, int edx_axis, int ebx_u, float** out_pts, const float* box_extents, int ebp_v, const void* arg4_struct, const float* rel_R, float plane_limit);
 
 static inline void computeInvDir(const float* v, float* out, float epsMin) {
     out[0] = (std::fabs(v[0]) > epsMin) ? (1.0f / v[0]) : 0.0f;
@@ -3174,7 +3062,6 @@ namespace lift_007E4B60 {
 // @field arg3 +0x0c float* planeNormal
 
 
-    void ext_007CA310(float* dst, float s, const float* src);
     extern const uint32_t mem_0099EC8C;
 
 static inline float flt_min_val() {
@@ -3307,13 +3194,8 @@ void fn_007E4B60(
 // [0x007E98F0] sub_007E98F0 (1899 bytes)
 namespace lift_007E98F0 {
 // Known callee 0x007E8F00: Matrix4x4::setInverseRigid (Sets this to the inverse of a rigid transform (transposed 3x3 rotation, translation = -R^T * t).)
-extern void ext_007E8F00(float* self, const float* src); // Matrix4x4::setInverseRigid
 // Known callee 0x007E9320: clipCylinderSegmentPairToPool (Clips a ray against a Z-aligned cylinder and writes up to two hit points (origin + dir*t) into a bump-allocated vec3 pool.)
-extern void ext_007E9320(const float* origin, const float* dir, uint8_t** poolCursor,
-                             float radius, float halfHeight, float tEnd, float tStart, float scale);
 // Known callee 0x007E9460: clipRayToCylinderAndEmitSegment (Clips a ray (dir esi, origin edi) against a Z-aligned finite cylinder and emits the clipped endpoints to *outCursor if non-empty.)
-extern void ext_007E9460(const float* dir, const float* origin, float** outCursor,
-                             float radius, float halfHeight, float tMin, float tMax, float scale);
 extern int mem_0093F7B8;
 
 // @name emitCylinderFrameClipSegments
@@ -3357,12 +3239,12 @@ void fn_007E98F0(float** cursor, const float* P, float radius, float halfHeight,
         ext_007E9320(b, D, reinterpret_cast<uint8_t**>(cursor), radius, halfHeight, negOne, one, scale);
 
         for (int i = 0; i < 3; ++i) { a[i] = T[i] + D[i]; b[i] = T[i] - D[i]; }
-        ext_007E9460(Zs, a, cursor, radius, halfHeight, negOne, one, scale);
-        ext_007E9460(Zs, b, cursor, radius, halfHeight, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zs)), const_cast<void*>(static_cast<const void*>(a)), cursor, radius, halfHeight, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zs)), const_cast<void*>(static_cast<const void*>(b)), cursor, radius, halfHeight, negOne, one, scale);
 
         for (int i = 0; i < 3; ++i) { a[i] = T[i] + E[i]; b[i] = T[i] - E[i]; }
-        ext_007E9460(Zs, a, cursor, radius, halfHeight, negOne, one, scale);
-        ext_007E9460(Zs, b, cursor, radius, halfHeight, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zs)), const_cast<void*>(static_cast<const void*>(a)), cursor, radius, halfHeight, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zs)), const_cast<void*>(static_cast<const void*>(b)), cursor, radius, halfHeight, negOne, one, scale);
     }
 
     if (flagB != 0) {
@@ -3384,12 +3266,12 @@ void fn_007E98F0(float** cursor, const float* P, float radius, float halfHeight,
         ext_007E9320(b, Lr, reinterpret_cast<uint8_t**>(&localCursor), s7, s8, negOne, one, scale);
 
         for (int i = 0; i < 3; ++i) { a[i] = M[12 + i] + Lr[i]; b[i] = M[12 + i] - Lr[i]; }
-        ext_007E9460(Zc, a, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
-        ext_007E9460(Zc, b, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zc)), const_cast<void*>(static_cast<const void*>(a)), reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zc)), const_cast<void*>(static_cast<const void*>(b)), reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
 
         for (int i = 0; i < 3; ++i) { a[i] = M[12 + i] + W[i]; b[i] = M[12 + i] - W[i]; }
-        ext_007E9460(Zc, a, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
-        ext_007E9460(Zc, b, reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zc)), const_cast<void*>(static_cast<const void*>(a)), reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
+        ext_007E9460(const_cast<void*>(static_cast<const void*>(Zc)), const_cast<void*>(static_cast<const void*>(b)), reinterpret_cast<float**>(&localCursor), s7, s8, negOne, one, scale);
 
         // Map each local point back to world space through P and append to the output pool.
         for (const float* src = buf; src != localCursor; src += 3) {
@@ -3406,13 +3288,9 @@ void fn_007E98F0(float** cursor, const float* P, float radius, float halfHeight,
 // [0x007E52C0] sub_007E52C0 (2629 bytes)
 namespace lift_007E52C0 {
 // Known callee 0x007E4770: NM::Vector3::normalize (Scales the 3-float vector at self to unit length in place; a zero-length vector is left unchanged.)
-extern void ext_007E4770(void* self); // NM::Vector3::normalize
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
-extern float ext_006A7250(float x); // thunk_MSVCR80__CIsqrt
 // Known callee 0x007E4B60: clipBoxEdgesToPlane (Clips box edges against a plane and appends intersection points to an output buffer)
-extern void ext_007E4B60(float plane, float* poolCursor, void* box, float a, float b, int* counter); // clipBoxEdgesToPlane
 // Known callee 0x007E4A30: clipCylinderSegmentToPool (Clips a ray against a Z-aligned cylinder and, on hit, writes the two clipped endpoints into a bump-allocated vec3 pool.)
-extern uint8_t ext_007E4A30(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tStart, float scale); // clipCylinderSegmentToPool
 
 extern int mem_0099ECA0;
 extern int mem_0092A278;
@@ -3486,20 +3364,6 @@ namespace lift_007E5D10 {
 // @field ContactResult +0x10 float[3] accumNormal
 // @field ContactResult +0x1c int32_t hasContacts
 
-    uint32_t ext_007C7000(uint32_t self);
-    float __cdecl ext_007C6F30(void* self);
-    float ext_007CB970(void* self);
-    float ext_007CAFC0(void* self);
-    uint32_t ext_007C6F70(uint32_t self);
-    void __cdecl ext_007CB380(void* shape, float* outCenter, float* outRadius);
-    void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
-    void ext_006A6EC0();
-    void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
-    bool __cdecl ext_007E52C0(float* outT, float* outPoint, float* outDepth, void** outPoolEnd,
-                              uint16_t* outFlags, float s, float tMin, float tMax,
-                              float* frameIn, float radius);
-    float ext_007E46B0(void* vec);
-    void ext_006A745E();
     extern uint32_t mem_00AA7E40;
     extern uint32_t mem_00993838;
     extern double mem_00993830; // -1
@@ -3559,8 +3423,8 @@ int __cdecl fn_007E5D10(void* pairPtr, void* resultPtr) {
     void* bodyA = reinterpret_cast<void*>(pair[0]);
     void* bodyB = reinterpret_cast<void*>(pair[1]);
 
-    uint32_t shapeA = ext_007C7000(pair[0]);
-    uint32_t shapeB = ext_007C7000(pair[1]);
+    uint32_t shapeA = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pair[0])));
+    uint32_t shapeB = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pair[1])));
     uint32_t objA = *reinterpret_cast<uint32_t*>(bodyA);
 
     float marginB = ext_007C6F30(bodyB);
@@ -3636,9 +3500,7 @@ int __cdecl fn_007E5D10(void* pairPtr, void* resultPtr) {
         uint16_t outFlags = 0;
         float objRadius = *reinterpret_cast<const float*>(objA + 0xa0);
 
-        if (!ext_007E52C0(&outT, outPoint, &outDepth, &poolEnd, &outFlags,
-                          marginSum, capsuleRadius, capsuleHalfLen,
-                          frame.edges, objRadius)) {
+        if (!ext_007E52C0(&outT, outPoint, &outDepth, reinterpret_cast<int*>(&poolEnd), &outFlags, marginSum, capsuleRadius, capsuleHalfLen, frame.edges, objRadius)) {
             continue;
         }
 
@@ -3698,11 +3560,6 @@ namespace lift_007ED7B0 {
     extern uint32_t mem_0099EC8C;
     extern float mem_0093F7B8; // -1f
 
-    void ext_007E8F00(float* self, const float* src);
-    void ext_007ED4E0(const float* dir, const float* origin, float** outPtr, const float* box, float eps);
-    void ext_007ED5A0(const float* dir, const float* box, const float* origin, float** outCursor, float epsScale);
-    void ext_007E9320(const float* origin, const float* dir, uint8_t** poolCursor, float radius, float halfHeight, float tEnd, float tStart, float scale);
-    void ext_007E9460(void* esi, void* edi, float** outCursor, float radius, float halfHeight, float tMin, float tMax, float scale);
 
 static inline float safeRecip(float v, float eps) {
     return (std::fabs(v) > eps) ? (1.0f / v) : 0.0f;
@@ -3834,15 +3691,6 @@ namespace lift_007E1D70 {
 // @field ContactBuffer +0x1c uint32_t field_0x1c
 
 
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern float __cdecl ext_007C6F30(void* self); // readFloatAt1C
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern void ext_007DB640(const float* src, const float* m, float* out); // Mat4::TransformPointRelative
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
-extern void __cdecl ext_007DFF50(
-    const float* pos, const float* dir, float radius, uint32_t flagsLow,
-    uint8_t flagsHigh, const float* extrudeDir, float extrudeLen,
-    const float* matrix, void* buffer);
 
 static const float mem_0099EC5C = 0.00025f;
 static const uint32_t mem_0093C1A8_u32 = 0xFF7FFFFFu;
@@ -3861,8 +3709,8 @@ uint32_t __cdecl fn_007E1D70(uint32_t* pair, void* buffer) {
     float r0 = ext_007C6F30(reinterpret_cast<void*>(pair[0]));
     float totalRadius = r0 + r1;
 
-    uint32_t geom0 = ext_007C7000(pair[0]);
-    uint32_t geom1 = ext_007C7000(pair[1]);
+    uint32_t geom0 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pair[0])));
+    uint32_t geom1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pair[1])));
 
     *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(buffer) + 0x0c) = 0;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(buffer) + 0x1c) = 0;
@@ -4149,12 +3997,9 @@ uint32_t __cdecl fn_007E1D70(uint32_t* pair, void* buffer) {
 // [0x007E7000] sub_007E7000 (2586 bytes)
 namespace lift_007E7000 {
 // Known callee 0x007E6300: sub_007E6300 (Compute min/max bounds across 3 axis pairs using bitmask and quadratic threshold checks)
-extern void ext_007E6300(void* arg0, float* arg1, float* arg2, int32_t arg3, float* arg4, float* arg5); // computeAxisPairBounds
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
 // The original calls the CRT sqrt on the x87 stack top; this lift uses std::sqrt on the emulated stack.
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
 // Known callee 0x007E6B80: clipBoxAgainstBox (Clips a box's edges and faces against another box's extents and half-spaces.)
-extern void ext_007E6B80(const void* arg0, float** out_pts, float unused_arg2, const float* arg3, float eps); // clipBoxAgainstBox
 extern int mem_0093F7B8;
 extern int mem_0099ECB0;
 extern int mem_009453D8;
@@ -5053,11 +4898,6 @@ namespace lift_007EE320 {
 // @name intersectBoxCylinderSAT
 // @summary Performs SAT collision detection between an oriented box and a finite cylinder, then computes contact points.
 
-extern void ext_007E4770(void* self); // NM::Vector3::normalize
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
-extern void ext_007ED7B0(void* outContacts, const float* cylTransform, const float* boxExtents,
-                             float cylRadius, float cylHalfHeight, const float* axis1,
-                             const float* axis2, const float* cylZAxis, float param10);
 
 extern const uint32_t mem_0093C1A8;
 extern const uint32_t mem_0099ECA0;
@@ -5298,20 +5138,6 @@ namespace lift_007E7A20 {
 // @field ContactResult +0x10 float[3] accumNormal
 // @field ContactResult +0x1c int32_t hasContacts
 
-    uint32_t ext_007C7000(void* body);
-    float __cdecl ext_007C6F30(void* body);
-    uint32_t ext_007C6F70(void* body);
-    uint32_t ext_007CA8D0(uint32_t shape);
-    void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
-    void __cdecl ext_007CAB10(uint32_t shape, float* outCenter, float* outRadius);
-    void __thiscall ext_007E48D0(float* self, const void* a, const void* b);
-    uint8_t __cdecl ext_007E7000(float* outDepth, float* outNormal, void* clipper,
-                                 float** outPointsEnd, uint16_t* outFlags,
-                                 float totalMargin, uint32_t boxExtents,
-                                 const float** triPtrs, float fieldA0, float* outPoints);
-    float ext_007E46B0(float* vec);
-    void ext_006A6EC0();
-    void ext_006A745E();
     extern uint32_t mem_00AA7E40;
 
 namespace {
@@ -5355,19 +5181,19 @@ inline void transformDir(const float* m, const float* src, float* dst) {
 
 int32_t __cdecl fn_007E7A20(void* pair, void* result) {
     (void)mem_00AA7E40;
-    ext_006A6EC0();
+    ext_006A6EC0(static_cast<size_t>(0));
     void* bodyA = lift_field<void*>(pair, 0x00);
     void* bodyB = lift_field<void*>(pair, 0x04);
 
-    uint32_t shapeA = ext_007C7000(bodyA);
-    uint32_t shapeB = ext_007C7000(bodyB);
+    uint32_t shapeA = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(reinterpret_cast<uintptr_t>(bodyA))));
+    uint32_t shapeB = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(reinterpret_cast<uintptr_t>(bodyB))));
 
     float marginB = ext_007C6F30(bodyB);
     float marginA = ext_007C6F30(bodyA);
     float totalMargin = marginA + marginB;
 
-    const float* transformA = reinterpret_cast<const float*>(ext_007C6F70(bodyA));
-    const float* transformB = reinterpret_cast<const float*>(ext_007C6F70(bodyB));
+    const float* transformA = reinterpret_cast<const float*>(ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bodyA))));
+    const float* transformB = reinterpret_cast<const float*>(ext_007C6F70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bodyB))));
 
     void* boxDesc = lift_field<void*>(bodyA, 0x00);
     lift_field<int32_t>(result, 0x0c) = 0;
@@ -5400,7 +5226,7 @@ int32_t __cdecl fn_007E7A20(void* pair, void* result) {
 
     ContactPoint* contactOut = lift_field<ContactPoint*>(result, 0x04);
     float relTransform[16];
-    ext_007E48D0(relTransform, transformB, transformA);
+    ext_007E48D0(relTransform, reinterpret_cast<const float*>(transformB), reinterpret_cast<const float*>(transformA));
 
     float v0Local[3];
     float v1Local[3];
@@ -5423,8 +5249,7 @@ int32_t __cdecl fn_007E7A20(void* pair, void* result) {
         uint16_t outFlags = 0;
         float fieldA0 = lift_field<float>(boxDesc, 0xa0);
 
-        if (ext_007E7000(&outDepth, outNormal, clipper, &outPointsEnd, &outFlags,
-                         totalMargin, boxExtents, triPtrs, fieldA0, outPoints)) {
+        if (static_cast<uint8_t>(ext_007E7000(&outDepth, outNormal, reinterpret_cast<float*>(clipper), &outPointsEnd, &outFlags, totalMargin, reinterpret_cast<float*>(static_cast<uintptr_t>(boxExtents)), const_cast<void*>(static_cast<const void*>(triPtrs)), fieldA0, outPoints))) {
             float worldNormal[3];
             worldNormal[0] = transformA[0] * outNormal[0] + transformA[4] * outNormal[1] + transformA[8] * outNormal[2];
             worldNormal[1] = transformA[1] * outNormal[0] + transformA[5] * outNormal[1] + transformA[9] * outNormal[2];
@@ -5461,31 +5286,13 @@ int32_t __cdecl fn_007E7A20(void* pair, void* result) {
         lift_field<int32_t>(result, 0x1c) = 0;
     }
 
-    ext_006A745E();
+    ext_006A745E(static_cast<uint32_t>(0));
     return lift_field<int32_t>(result, 0x1c);
 }
 } // namespace lift_007E7A20
 
 // [0x007EEDB0] sub_007EEDB0 (799 bytes)
 namespace lift_007EEDB0 {
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern float ext_007C6F30(void* self); // readFloatAt1C
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern uint32_t ext_007CA8D0(uint32_t arg0); // add_0x10
-extern float ext_007CB970(void* self); // readFloatAt10
-extern float ext_007CAFC0(void* self); // getFloatField14
-extern void ext_007E48D0(float* self, const float* a, const float* b); // Matrix4x4::setRelativeRigid
-extern uint8_t ext_007EE320(
-    float* out0,
-    float* outNormal,
-    float* outDist,
-    float** outEndPtr,
-    float c,
-    uint32_t g1Plus10,
-    float ta,
-    float tb,
-    float* mtx,
-    float p0A0);
 
 extern double mem_009453D8; // 9.999999747e-05
 extern double mem_0099D158; // 0.9999989867
@@ -5516,8 +5323,8 @@ extern uint8_t fn_007EEDB0(void* self, void* dst)
     const float r2 = ext_007C6F30(P(p0));
     const float c = static_cast<float>(static_cast<double>(r2) + d1);
 
-    const uint32_t g1 = ext_007C7000(p0);
-    const uint32_t g2 = ext_007C7000(p4);
+    const uint32_t g1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(p0)));
+    const uint32_t g2 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(p4)));
     const uint32_t p0Head = lift_field<uint32_t>(P(p0), 0x00);
 
     lift_field<int32_t>(dst, 0x0c) = 0;
@@ -5537,7 +5344,7 @@ extern uint8_t fn_007EEDB0(void* self, void* dst)
     float outDist = 0.0f;
     const float p0A0 = lift_field<float>(P(p0Head), 0xa0);
 
-    if (!ext_007EE320(out0, outNormal, &outDist, &outEndPtr, c, g1Plus10, ta, tb, mtx, p0A0)) {
+    if (!ext_007EE320(out0, outNormal, &outDist, reinterpret_cast<uint32_t*>(&outEndPtr), c, reinterpret_cast<const float*>(static_cast<uintptr_t>(g1Plus10)), ta, tb, mtx, p0A0)) {
         return 0;
     }
 
@@ -5610,19 +5417,8 @@ namespace lift_007E0110 {
 // @field ContactBuffer +0x04 uint8_t* data
 // @field ContactBuffer +0x0c int32_t count
 
-extern int __cdecl ext_007F7240(
-    const float* p0, const float* dir0, float min0, float max0,
-    const float* p1, const float* dir1, float min1, float max1,
-    float* outT0, float* outT1, float* outDistSq);
 
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
-extern float ext_007E46B0(float* vec); // Vec3::normalize
 
-extern void __cdecl ext_007DFF50(
-    const float* pos, const float* dir, float radius,
-    uint32_t flagsLow, uint8_t flagsHigh,
-    const float* extrudeDir, float extrudeLen,
-    const float* matrix, void* buffer);
 
 extern const uint32_t mem_0099EC78; // -2.0f
 extern const uint32_t mem_0099D148; // 0x7F7FFFFF (FLT_MAX)
@@ -5763,7 +5559,7 @@ void __cdecl sub_007E0110(
     if (bothInside == 0) {
         for (int i = 0; i < 3; ++i) {
             float t0 = 0.0f, t1 = 0.0f, segDistSq = 0.0f;
-            ext_007F7240(capsulePos, capsuleDir, -halfLen, halfLen, verts[i], edges[i], 0.0f, 1.0f, &t0, &t1, &segDistSq);
+            ext_007F7240(reinterpret_cast<const FLOAT*>(capsulePos), reinterpret_cast<const FLOAT*>(capsuleDir), static_cast<FLOAT>(-halfLen), static_cast<FLOAT>(halfLen), reinterpret_cast<const FLOAT*>(verts[i]), reinterpret_cast<const FLOAT*>(edges[i]), static_cast<FLOAT>(0.0f), static_cast<FLOAT>(1.0f), reinterpret_cast<FLOAT*>(&t0), reinterpret_cast<FLOAT*>(&t1), reinterpret_cast<FLOAT*>(&segDistSq));
 
             float pCap[3] = {
                 capsulePos[0] + t0 * capsuleDir[0],
@@ -5904,17 +5700,6 @@ namespace lift_007E2B30 {
 // @field Capsule +0x10 float radius
 // @field Capsule +0x14 float halfLength
 
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern float ext_007C6F30(void* self); // readFloatAt1C
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern void ext_007DB640(const float* src, const float* m, float* out); // Mat4::TransformPointRelative
-extern int ext_007F7BF0(float* roots, float xMin, float xMax, int degree, const float* poly); // findPolynomialRoots
-extern float ext_007E46B0(void* vec); // Vec3::normalize
-extern void ext_007DFF50(
-    const float* pos, const float* dir, float radius,
-    uint32_t flagsLow, uint8_t flagsHigh,
-    const float* extrudeDir, float extrudeLen,
-    const float* matrix, void* buffer);
 
 static constexpr float kEps25 = 0.00025f;
 static constexpr float kEpsSq = 1e-12f;
@@ -5932,8 +5717,8 @@ uint32_t sub_007E2B30(uint32_t* pair, uint8_t* outBuf) {
     float marginA = ext_007C6F30(reinterpret_cast<void*>(objA));
     float marginSum = marginA + marginB;
 
-    const uint8_t* capA = reinterpret_cast<const uint8_t*>(ext_007C7000(objA));
-    const uint8_t* capB = reinterpret_cast<const uint8_t*>(ext_007C7000(objB));
+    const uint8_t* capA = reinterpret_cast<const uint8_t*>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(objA))));
+    const uint8_t* capB = reinterpret_cast<const uint8_t*>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(objB))));
 
     *reinterpret_cast<uint32_t*>(outBuf + 0x0c) = 0;
     *reinterpret_cast<uint32_t*>(outBuf + 0x1c) = 0;
@@ -6291,24 +6076,9 @@ uint32_t sub_007E2B30(uint32_t* pair, uint8_t* outBuf) {
 
 // [0x007E3DB0]
 namespace lift_007E3DB0 {
-extern uint32_t __cdecl ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern float __cdecl ext_007C6F30(void* self); // readFloatAt1C
-extern uint32_t __cdecl ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern void __cdecl ext_007DB640(const float* src, const float* m, float* out); // Mat4::TransformPointRelative
-extern void __cdecl ext_007E0110(
-    const float* capsuleDir,
-    const float* capsulePos,
-    const void* triPtr,
-    float halfLen,
-    float capsuleRadius,
-    const float* matrix,
-    float threshold,
-    void* buffer);
 
 extern const float mem_0099EC88; // 1.44e-14f
 extern const uint32_t mem_00AA7E40;
-extern void __cdecl ext_006A6EC0(void);
-extern void __cdecl ext_006A745E(void);
 
 // @name collideCapsuleMesh
 // @summary Transforms a capsule into mesh-local space, queries overlapping triangles, and accumulates normalized contact results.
@@ -6338,8 +6108,8 @@ int __cdecl sub_007E3DB0(void* pair, void* contactOut)
     double marginA = static_cast<double>(ext_007C6F30(reinterpret_cast<void*>(static_cast<uintptr_t>(pairPtr[0]))));
     float margin = static_cast<float>(marginA + marginB);
 
-    const float* capsuleData = reinterpret_cast<const float*>(static_cast<uintptr_t>(ext_007C7000(pairPtr[0])));
-    uint8_t* meshData = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007C7000(pairPtr[1])));
+    const float* capsuleData = reinterpret_cast<const float*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pairPtr[0])))));
+    uint8_t* meshData = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(pairPtr[1])))));
 
     uint8_t* outBytes = static_cast<uint8_t*>(contactOut);
     lift_field<uint32_t>(outBytes, 0x0C) = 0;
@@ -6409,16 +6179,6 @@ namespace lift_007EA220 {
 // @field Frame +0x30 float[3] pos
 
 
-void ext_007E4770(void* self);
-float* ext_007E51F0(void* self, float* out, const float* b);
-float* ext_007E5280(float* out, uint32_t n, const float* in);
-float* ext_007E5240(float* a, const float* b, int32_t i);
-float ext_007CA790(const float* self, const float* other);
-float ext_007FAC20(int32_t n, float* p, float tol, float ftol, uint32_t func_ptr, uint32_t dfunc_ptr);
-void ext_007EA060(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
-void* ext_007CA2F0(void* self, const void* src);
-float* ext_007CA310(float* dst, float s, const float* src);
-void ext_007E98F0(float** cursor, const float* P, float radius, float halfHeight, const float* v4, const float* v5, uint8_t flagB, float s7, float s8, const float* dirA, const float* dirB, uint8_t flagA, float scale);
 
 extern uint32_t mem_0099DE58;
 extern uint64_t mem_00933FD0;
@@ -6542,11 +6302,11 @@ uint8_t fn_007EA220(
     float v_14c[3] = { 0.0f, 0.0f, 0.0f };
     if (v_cc[0] * v_cc[0] + v_cc[1] * v_cc[1] > epsSq) {
         ext_007E4770(v_cc);
-        float* c1 = ext_007E51F0(const_cast<float*>(Pz), v_128, v_cc);
+        float* c1 = (ext_007E51F0(reinterpret_cast<const float*>(const_cast<float*>(Pz)), v_128, v_cc), static_cast<float*>(nullptr));
         v_128[0] = c1[0]; v_128[1] = c1[1]; v_128[2] = c1[2];
         if (v_128[0] * v_128[0] + v_128[1] * v_128[1] + v_128[2] * v_128[2] > epsSq) {
             ext_007E4770(v_128);
-            float* c2 = ext_007E51F0(v_128, v_14c, Pz);
+            float* c2 = (ext_007E51F0(reinterpret_cast<const float*>(v_128), v_14c, Pz), static_cast<float*>(nullptr));
             v_14c[0] = c2[0]; v_14c[1] = c2[1]; v_14c[2] = c2[2];
         }
     }
@@ -6555,12 +6315,12 @@ uint8_t fn_007EA220(
     if (v_104[0] * v_104[0] + v_104[1] * v_104[1] > epsSq) {
         ext_007E4770(v_104);
         float v_b8[3] = { 0.0f, 0.0f, 0.0f };
-        float* sw1 = ext_007E5280(v_b8, 2, v_104);
+        float* sw1 = ((static_cast<void>(v_104), ext_007E5280(v_b8, 2)), static_cast<float*>(nullptr));
         float v_ac[3] = { sw1[0], sw1[1], sw1[2] };
         if (v_ac[0] * v_ac[0] + v_ac[1] * v_ac[1] + v_ac[2] * v_ac[2] > epsSq) {
             ext_007E4770(v_ac);
             float v_74[3] = { 0.0f, 0.0f, 0.0f };
-            float* sw2 = ext_007E5240(v_74, v_ac, 2);
+            float* sw2 = (ext_007E5240(v_74, v_ac, 2), static_cast<float*>(nullptr));
             float dot9 = ext_007CA790(Ppos, v_104);
             float sep9 = std::fabs(dot9) - (std::fabs(sw2[0] * v_104[0] + sw2[1] * v_104[1] + sw2[2] * v_104[2]) * radius + s7);
             if (bestSep <= sep9) {
@@ -6607,14 +6367,14 @@ uint8_t fn_007EA220(
         *out_flags = 0x0301;
     } else if (bestAxis == 0x03) {
         float v_48[3] = { 0.0f, 0.0f, 0.0f };
-        ext_007E5280(v_48, 2, v_cc);
+        (static_cast<void>(v_cc), ext_007E5280(v_48, 2));
         out_normal[0] = v_cc[0] * bestSign;
         out_normal[1] = v_cc[1] * bestSign;
         out_normal[2] = v_cc[2] * bestSign;
         *out_flags = 0x0303;
     } else if (bestAxis == 0x02) {
         ext_007CA2F0(dirA, v_104);
-        ext_007E51F0(const_cast<float*>(Pz), dirB, v_104);
+        ext_007E51F0(reinterpret_cast<const float*>(const_cast<float*>(Pz)), dirB, v_104);
         ext_007CA310(tmp, bestSign, v_104);
         ext_007CA2F0(out_normal, tmp);
         *out_flags = 0x0303;
@@ -6643,25 +6403,6 @@ uint8_t fn_007EA220(
 
 // [0x007EC400] sub_007EC400 (658 bytes)
 namespace lift_007EC400 {
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern float ext_007C6F30(void* self); // readFloatAt1C
-extern uint32_t ext_007C7000(uint32_t self); // call_loadDwordFromPtrArg
-extern float ext_007CB970(void* self); // readFloatAt10
-extern float ext_007CAFC0(void* self); // getFloatField14
-extern void ext_007E48D0(float* self, const float* a, const float* b); // Matrix4x4::setRelativeRigid
-extern uint8_t ext_007EA220(
-    float* out_depth,
-    float* out_normal,
-    float* out_sep,
-    float** out_points_cursor,
-    uint16_t* out_flags,
-    float margin,
-    float radius,
-    float halfHeight,
-    float s7,
-    float s8,
-    const float* P,
-    float scale);
 
 extern double mem_0092A280; // 0.009999999776
 
@@ -6689,8 +6430,8 @@ extern uint8_t fn_007EC400(void* self, void* dst)
     const float r2 = ext_007C6F30(P(p0));
     const float margin = static_cast<float>(static_cast<double>(r2) + d1);
 
-    const uint32_t g1 = ext_007C7000(p0);
-    const uint32_t g2 = ext_007C7000(p4);
+    const uint32_t g1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(p0)));
+    const uint32_t g2 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(p4)));
     const uint32_t p0Head = lift_field<uint32_t>(P(p0), 0x00);
 
     lift_field<int32_t>(dst, 0x1c) = 0;
@@ -6784,21 +6525,6 @@ namespace lift_007E97C0 {
 // @field ContactResult +0x04 float time
 
 
-extern uint32_t ext_007C7000(uint32_t obj); // call_loadDwordFromPtrArg
-extern uint32_t ext_007C6FA0(uint32_t obj); // get_field_0x10
-extern float ext_007CB970(uint32_t shape); // readFloatAt10
-extern float ext_007CAFC0(uint32_t shape); // getFloatField14
-extern uint32_t ext_007C6F70(uint32_t obj); // GetField_0x44Thunk
-extern int ext_007F88F0(
-    const float* box0,
-    uint32_t vel0,
-    uint32_t xform0,
-    const float* box1,
-    uint32_t vel1,
-    uint32_t xform1,
-    float dt,
-    float* outTime,
-    float* outScratch);
 
 extern double mem_0092C510; // 2.0
 extern double mem_0092A270; // 1.0
@@ -6808,23 +6534,23 @@ void fn_007E97C0(void* pair, float dt, void* outResult) {
     lift_field<void*>(outResult, 0x0) = pair;
 
     uint32_t obj0 = lift_field<uint32_t>(pair, 0x0);
-    uint32_t shape0 = ext_007C7000(obj0);
+    uint32_t shape0 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(obj0)));
 
     uint32_t obj1 = lift_field<uint32_t>(pair, 0x4);
-    (void)ext_007C7000(obj1);
+    (void)ext_007C7000(static_cast<DWORD>(obj1));
 
-    uint32_t xform0 = ext_007C6FA0(lift_field<uint32_t>(pair, 0x0));
-    uint32_t xform1 = ext_007C6FA0(lift_field<uint32_t>(pair, 0x4));
+    uint32_t xform0 = ext_007C6FA0(reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x0))));
+    uint32_t xform1 = ext_007C6FA0(reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x4))));
 
-    float r0 = ext_007CB970(shape0);
-    float h0 = ext_007CAFC0(shape0);
+    float r0 = ext_007CB970(reinterpret_cast<void*>(static_cast<uintptr_t>(shape0)));
+    float h0 = ext_007CAFC0(reinterpret_cast<void*>(static_cast<uintptr_t>(shape0)));
 
     float sqrt2 = static_cast<float>(std::sqrt(mem_0092C510));
     double scale = mem_0092C510 / (static_cast<double>(sqrt2) + mem_0092A270);
     float scaledR0 = static_cast<float>(scale * static_cast<double>(r0));
 
-    float r1 = ext_007CB970(shape0);
-    float h1 = ext_007CAFC0(shape0);
+    float r1 = ext_007CB970(reinterpret_cast<void*>(static_cast<uintptr_t>(shape0)));
+    float h1 = ext_007CAFC0(reinterpret_cast<void*>(static_cast<uintptr_t>(shape0)));
     float scaledR1 = static_cast<float>(static_cast<double>(r1) * scale);
 
     uint32_t vel0 = ext_007C6F70(lift_field<uint32_t>(pair, 0x0));
@@ -6846,21 +6572,6 @@ void fn_007E97C0(void* pair, float dt, void* outResult) {
 
 // [0x007ED6A0]
 namespace lift_007ED6A0 {
-uint32_t ext_007C7000(uint32_t body);
-uint32_t ext_007C6FA0(const void* body);
-float ext_007CB970(void* shape);
-float ext_007CAFC0(void* shape);
-uint32_t ext_007C6F70(uint32_t body);
-uint32_t ext_007CA8D0(uint32_t shape);
-int32_t ext_007F88F0(uint32_t extentsA,
-                     uint32_t transformA,
-                     uint32_t velA,
-                     const float* extentsB,
-                     uint32_t transformB,
-                     uint32_t velB,
-                     float dt,
-                     float* outTime,
-                     void* outExtra);
 
 extern const double mem_0092C510; // 2.0
 extern const double mem_0092A270; // 1.0
@@ -6876,10 +6587,10 @@ void fn_007ED6A0(void* pair, float dt, void* outResult) {
     lift_field<void*>(outResult, 0x00) = pair;
 
     uint32_t bodyA = lift_field<uint32_t>(pair, 0x00);
-    uint32_t shapeA = ext_007C7000(bodyA);
+    uint32_t shapeA = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(bodyA)));
 
     uint32_t bodyB = lift_field<uint32_t>(pair, 0x04);
-    uint32_t shapeB = ext_007C7000(bodyB);
+    uint32_t shapeB = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(bodyB)));
 
     uint32_t velA = ext_007C6FA0(reinterpret_cast<const void*>(
         static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x00))));
@@ -6901,15 +6612,7 @@ void fn_007ED6A0(void* pair, float dt, void* outResult) {
     float outTime = 0.0f;
     float outExtra[3] = {0.0f, 0.0f, 0.0f};
 
-    int32_t hit = ext_007F88F0(extentsA,
-                               transformA,
-                               velA,
-                               extentsB,
-                               transformB,
-                               velB,
-                               dt,
-                               &outTime,
-                               outExtra);
+    int32_t hit = static_cast<int32_t>(ext_007F88F0(reinterpret_cast<const float*>(static_cast<uintptr_t>(extentsA)), transformA, velA, extentsB, transformB, velB, dt, &outTime, reinterpret_cast<float*>(outExtra)));
 
     if (hit != 0) {
         lift_field<float>(outResult, 0x04) = outTime;
@@ -6928,21 +6631,6 @@ namespace lift_007EC9F0 {
 // @field ContactResult +0x00 void* pair
 // @field ContactResult +0x04 float time
 
-extern uint32_t ext_007C7000(uint32_t obj); // call_loadDwordFromPtrArg
-extern uint32_t ext_007C6FA0(uint32_t obj); // get_field_0x10
-extern float ext_007CB970(uint32_t shape); // readFloatAt10
-extern float ext_007CAFC0(uint32_t shape); // getFloatField14
-extern uint32_t ext_007C6F70(uint32_t obj); // GetField_0x44Thunk
-extern int ext_007F88F0(
-    const float* box0,
-    uint32_t vel0,
-    uint32_t xform0,
-    const float* box1,
-    uint32_t vel1,
-    uint32_t xform1,
-    float dt,
-    float* outTime,
-    float* outScratch);
 
 extern double mem_0092C510; // 2.0
 extern double mem_0092A270; // 1.0
@@ -6952,22 +6640,22 @@ void fn_007EC9F0(void* pair, float dt, void* outResult) {
     lift_field<void*>(outResult, 0x0) = pair;
 
     uint32_t obj0 = lift_field<uint32_t>(pair, 0x0);
-    uint32_t shape0 = ext_007C7000(obj0);
+    uint32_t shape0 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(obj0)));
 
     uint32_t obj1 = lift_field<uint32_t>(pair, 0x4);
-    uint32_t shape1 = ext_007C7000(obj1);
+    uint32_t shape1 = static_cast<uint32_t>(ext_007C7000(static_cast<DWORD>(obj1)));
 
-    uint32_t xform0 = ext_007C6FA0(lift_field<uint32_t>(pair, 0x0));
-    uint32_t xform1 = ext_007C6FA0(lift_field<uint32_t>(pair, 0x4));
+    uint32_t xform0 = ext_007C6FA0(reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x0))));
+    uint32_t xform1 = ext_007C6FA0(reinterpret_cast<const void*>(static_cast<uintptr_t>(lift_field<uint32_t>(pair, 0x4))));
 
-    float r0 = ext_007CB970(shape0);
-    float h0 = ext_007CAFC0(shape0);
+    float r0 = ext_007CB970(reinterpret_cast<void*>(static_cast<uintptr_t>(shape0)));
+    float h0 = ext_007CAFC0(reinterpret_cast<void*>(static_cast<uintptr_t>(shape0)));
 
     float sqrt2 = static_cast<float>(std::sqrt(mem_0092C510));
     double scale = mem_0092C510 / (static_cast<double>(sqrt2) + mem_0092A270);
     float scaledR0 = static_cast<float>(scale * static_cast<double>(r0));
 
-    float r1 = ext_007CB970(shape1);
+    float r1 = ext_007CB970(reinterpret_cast<void*>(static_cast<uintptr_t>(shape1)));
     float scaledR1 = static_cast<float>(static_cast<double>(r1) * scale);
 
     uint32_t vel0 = ext_007C6F70(lift_field<uint32_t>(pair, 0x0));

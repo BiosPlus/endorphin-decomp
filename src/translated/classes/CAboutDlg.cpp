@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CAboutDlg.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CAboutDlg.h"
 
 // [0x00464670] CAboutDlg::vfunc_7_off_74 (40 bytes)
@@ -26,14 +27,6 @@ void* fn_00464670(void* self) {
 
 // [0x00464E30]
 namespace lift_00464E30 {
-extern void ext_006A6244(void); // thunk_MFC80_ord_4579
-extern void __thiscall ext_0040F230(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // setRectAndInvalidate
-extern void* ext_006A5EDE(void); // thunk_MFC80_ord_1084
-extern void* __thiscall ext_006A4010(void* self); // getStaticInstance
-extern void* __thiscall ext_006A4040(void* self, void* out, int arg); // HaspLicense::readStringEntry
-extern void __thiscall ext_006A5F50(void* self, const void* arg); // thunk_MFC80_ord_6067
-extern void __thiscall ext_006A5E72(void* self, uint32_t arg); // thunk_MFC80_ord_6090
-extern void* ext_00430E20(void* out, void* str1, const void* psz2); // CString_concat_cstr
 
 extern uint32_t mem_0093A0C8; // "MOV"
 extern uint32_t mem_0093A0CC;
@@ -97,10 +90,10 @@ int __thiscall fn_00464E30(void* self) {
     auto loadIcon = reinterpret_cast<LoadIconFn>(static_cast<uintptr_t>(mem_0092565C));
     auto sendMessage = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
 
-    void* ex = ext_006A5EDE();
+    void* ex = ext_006A5EDE(static_cast<void*>(nullptr));
     void* icon1 = loadIcon(lift_field<void*>(ex, 0x8), reinterpret_cast<const char*>(uintptr_t{0xFC}));
 
-    ex = ext_006A5EDE();
+    ex = ext_006A5EDE(static_cast<void*>(nullptr));
     void* icon2 = loadIcon(lift_field<void*>(ex, 0x8), reinterpret_cast<const char*>(uintptr_t{0xFD}));
 
     sendMessage(lift_field<void*>(self, lifted_layout::CAboutDlg_Fields::kOffset_hwnd), 0x80, 1, reinterpret_cast<intptr_t>(icon1));
@@ -111,11 +104,11 @@ int __thiscall fn_00464E30(void* self) {
         ord911(cs18, lit_92ab78);
         ord911(cs18, lit_9399a8);
         void* s876 = ord876(cs18);
-        ext_006A5F50(static_cast<uint8_t*>(self) + 0x11c, s876);
+        ext_006A5F50(static_cast<uint8_t*>(self) + 0x11c, reinterpret_cast<const char*>(s876));
 
         ord310(cs14);
         void* p4010 = ext_006A4010(cs14);
-        void* p4040 = ext_006A4040(p4010, str44, -1);
+        void* p4040 = ext_006A4040(p4010, reinterpret_cast<std::string*>(str44), static_cast<int32_t>(-1));
         void* cstr = cStrFn(p4040);
         ord784(cs14, cstr);
         strDtor(str44);
@@ -131,9 +124,9 @@ int __thiscall fn_00464E30(void* self) {
 
     void* s876b = ord876(cs14);
     void* edi = static_cast<uint8_t*>(self) + 0x170;
-    ext_006A5F50(edi, s876b);
-    ext_006A5E72(static_cast<uint8_t*>(self) + 0x1c4, 0);
-    ext_006A5E72(edi, 0);
+    ext_006A5F50(edi, reinterpret_cast<const char*>(s876b));
+    ext_006A5E72(static_cast<uint8_t*>(self) + 0x1c4, static_cast<int32_t>(0));
+    ext_006A5E72(edi, static_cast<int32_t>(0));
     ord578(cs14);
     ord578(cs18);
     return 1;

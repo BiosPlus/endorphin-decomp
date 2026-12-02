@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CalibrationManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0065F8E0]
 namespace lift_0065F8E0 {
@@ -14,7 +15,6 @@ extern const char mem_00987724[]; // "unnamed"
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00921410;
 
-extern void ext_006A6C87(void* fn);
 
 uint32_t __thiscall fn_0065F8E0(void* self) {
     (void)self;

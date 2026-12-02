@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/ObjectType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006990C0]
 namespace lift_006990C0 {
@@ -36,18 +37,15 @@ namespace lift_00699650 {
 // @field arg1 +0x4c void* field_0x4c
 
 
-void* __cdecl ext_006993A0(void* a0, uint32_t a1, uint32_t a2);
-uint32_t __thiscall ext_006992E0(void* self, void* out, void* obj);
-void __cdecl ext_00671F30(void* out);
 
 void* __thiscall fn_00699650(void* self, void* out, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
     (void)arg2;
     (void)arg3;
     (void)arg4;
 
-    void* esi = ext_006993A0(static_cast<uint8_t*>(arg1) + 0x2c, 0, 0);
+    void* esi = (ext_006993A0(static_cast<uint8_t*>(arg1) + 0x2c, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), ((0) != 0)), static_cast<void*>(nullptr));
     if (esi == nullptr) {
-        ext_00671F30(out);
+        ext_00671F30(reinterpret_cast<uint32_t*>(out));
         return out;
     }
 
@@ -62,7 +60,7 @@ void* __thiscall fn_00699650(void* self, void* out, void* arg1, uint32_t arg2, u
     auto esi_fn = reinterpret_cast<EsiVfunc>(esi_vtable[0x28 / sizeof(void*)]);
     esi_fn(esi, val);
 
-    ext_006992E0(self, out, esi);
+    ext_006992E0(self, out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
     return out;
 }
 } // namespace lift_00699650

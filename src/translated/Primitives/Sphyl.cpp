@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/Primitives/Sphyl.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Known callee 0x0053A610: Primitives::Plane::vfunc_25 (If global mem_00AEE8A8 is set, stores ext_00661A80(global, self+0x14 or null) into +0x30; then sets +0x08 = arg3, +0x20 = 0, and +0x04 = 1.)
-extern "C" void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 // std::string::operator[](size_t) const (MSVCP80), reached through the IAT slot mem_00924FFC whose .rdata value is 0x0062B156.
-extern "C" const char& ext_0062B156(const void* self, uint32_t pos);
 
 // [0x0053DA40]
 namespace lift_0053DA40 {
@@ -25,7 +24,6 @@ namespace lift_0053DA40 {
 
 
 // Plane::vfunc_25 (0x0053A610): (this, arg1, arg2, arg3)
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
 
 // IAT slot holding MSVCP80 std::string::operator[](size_type) const
 extern const uint32_t mem_00924FFC;
@@ -63,10 +61,6 @@ namespace lift_0053B8A0 {
 // @field Primitives::Sphyl +0x4C uint32_t field_0x4C
 
 
-extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
-extern void __stdcall ext_0063E036(uintptr_t quadric, double radius, int32_t slices, int32_t stacks); // thunk_GLU32_gluSphere
-extern void __stdcall ext_0063E01E(uintptr_t quadric, uint32_t orientation); // thunk_GLU32_gluQuadricOrientation
-extern void __stdcall ext_0063E02A(uintptr_t quadric, double baseRadius, double topRadius, double height, int32_t slices, int32_t stacks); // thunk_GLU32_gluCylinder
 
 extern void (__stdcall *mem_00925414)(void); // ":tb"
 extern void (__stdcall *mem_009253D0)(float x, float y, float z); // 9.04122e-39f
@@ -84,9 +78,9 @@ void __thiscall fn_0053B8A0(void* self, uint32_t /*unused*/) {
     int32_t slices = lift_field<int32_t>(self, 0x3C);
     int32_t stacks_sphere = lift_field<int32_t>(self, 0x44);
     uintptr_t quadric = lift_field<uint32_t>(self, 0x4C);
-    ext_0063E036(quadric, static_cast<double>(radius), slices, stacks_sphere);
+    ext_0063E036(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<double>(radius), slices, stacks_sphere);
 
-    ext_0063E01E(lift_field<uint32_t>(self, 0x4C), 0x186B4);
+    ext_0063E01E(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x4C))), static_cast<GLenum>(0x186B4));
 
     const float* height_ptr = reinterpret_cast<const float*>(ext_005B11D0(params, 1));
     const float* top_radius_ptr = reinterpret_cast<const float*>(ext_005B11D0(params, 0));
@@ -94,14 +88,7 @@ void __thiscall fn_0053B8A0(void* self, uint32_t /*unused*/) {
     int32_t stacks_cyl = lift_field<int32_t>(self, 0x40);
     slices = lift_field<int32_t>(self, 0x3C);
     quadric = lift_field<uint32_t>(self, 0x4C);
-    ext_0063E02A(
-        quadric,
-        static_cast<double>(*base_radius_ptr),
-        static_cast<double>(*top_radius_ptr),
-        static_cast<double>(*height_ptr),
-        slices,
-        stacks_cyl
-    );
+    ext_0063E02A(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<double>(*base_radius_ptr), static_cast<double>(*top_radius_ptr), static_cast<double>(*height_ptr), slices, stacks_cyl);
 
     float length = *reinterpret_cast<const float*>(ext_005B11D0(params, 1));
     mem_009253D0(0.0f, 0.0f, length);
@@ -110,7 +97,7 @@ void __thiscall fn_0053B8A0(void* self, uint32_t /*unused*/) {
     slices = lift_field<int32_t>(self, 0x3C);
     stacks_sphere = lift_field<int32_t>(self, 0x44);
     quadric = lift_field<uint32_t>(self, 0x4C);
-    ext_0063E036(quadric, static_cast<double>(radius), slices, stacks_sphere);
+    ext_0063E036(reinterpret_cast<void*>(static_cast<uintptr_t>(quadric)), static_cast<double>(radius), slices, stacks_sphere);
 
     mem_00925404();
 }

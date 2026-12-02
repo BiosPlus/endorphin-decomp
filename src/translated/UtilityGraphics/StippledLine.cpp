@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/StippledLine.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00538E90]
 namespace lift_00538E90 {
@@ -9,7 +10,6 @@ extern void (__stdcall *mem_00925418)(uint32_t cap);        // glEnable
 extern void (__stdcall *mem_00925438)(uint32_t cap);        // glDisable
 extern void (__stdcall *mem_0092552C)(void);                // glPopAttrib
 
-extern void __thiscall ext_00538E40(void* this_ptr, uint32_t arg); // UtilityGraphics::Line::vfunc_22
 
 // @name UtilityGraphics::StippledLine::vfunc_22
 // @class UtilityGraphics::StippledLine

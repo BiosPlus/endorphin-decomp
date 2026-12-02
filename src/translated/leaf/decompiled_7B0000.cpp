@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_7B0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -47,7 +48,6 @@ extern const unsigned char mem_007B8A48[24] = {
 // [0x007BEA10] sub_007BEA10 (28 bytes)
 namespace lift_007BEA10 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 
 // @name ForwardObjectFieldsToOptionalHook
 // @summary Reads two 32-bit fields from the object at self and forwards them with a constant tag to DispatchThreeArgsToOptionalHook.
@@ -67,7 +67,6 @@ void fn_007BEA10(void* self) {
 
 // [0x007B0680] sub_007B0680 (32 bytes)
 namespace lift_007B0680 {
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 
 // @name DispatchSelfFirstDwordWithTag
 // @class <none>
@@ -125,14 +124,13 @@ uint32_t sub_007B7044(uint32_t eax, uint32_t ebx, uint32_t ecx, uint32_t edx) {
 // [0x007B1FA0] sub_007B1FA0 (22 bytes)
 namespace lift_007B1FA0 {
 // Known callee 0x006D2130: sub_006D2130 (Initializes a 20-byte struct with zeroed fields, a clamped minimum-1 count at +0x08, and arg2 at +0x0C, returning this.)
-extern uint32_t ext_006D2130(uint32_t self, int32_t arg1, uint32_t arg2); // InitClampedMin1
 
 // @name initWithTailPointer
 // @class Self
 // @summary Calls ext_006D2130(this, 0x10, 4), stores this+0x10 at this+0x14, and returns this.
 // @field Self +0x14 void* field_0x14
 uint8_t* fn_007B1FA0(uint8_t* self) {
-    ext_006D2130(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0x10, 4);
+    ext_006D2130(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)))), 0x10, static_cast<int32_t>(4));
     *reinterpret_cast<uint32_t*>(self + 0x14) =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self + 0x10));
     return self;
@@ -184,7 +182,6 @@ void fn_007B2E20(void* self, void* value) {
 
 // [0x007BD640] sub_007BD640 (48 bytes)
 namespace lift_007BD640 {
-extern int ext_007BFDF0(void* arg); // resetBufferState
 
 // @name SwitchCaseIndexTable_007B7084
 // @summary Copies two fields from self into the subobject at self->+0x1cc and returns 1 if ext_007BFDF0 yields 0, else 0.
@@ -290,7 +287,6 @@ namespace lift_007BD340 {
 // @field Unknown +0x1cc void* field_0x1cc (pointer to a handle-holder object; freed via GlobalFree)
 // @field Unknown +0x0c HGLOBAL field_0x0c (inner handle of the holder object; freed via GlobalFree if non-null)
 
-HGLOBAL ext_0079AF50(HGLOBAL hMem);
 
 namespace {
 
@@ -311,9 +307,9 @@ void ReleaseOwnedHandlePair(void* self) {
     if (holder != nullptr) {
         void* inner = load_ptr(holder, 0x0c);
         if (inner != nullptr) {
-            ext_0079AF50(static_cast<HGLOBAL>(inner));
+            ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<HGLOBAL>(inner))));
         }
-        ext_0079AF50(static_cast<HGLOBAL>(holder));
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<HGLOBAL>(holder))));
         store_ptr(self, 0x1cc, nullptr);
     }
 }
@@ -393,10 +389,8 @@ DWORD fn_007BFD40(void* a1, DWORD a2, void* a3) {
 // [0x007BEDA0] sub_007BEDA0 (59 bytes)
 namespace lift_007BEDA0 {
 // Known callee 0x0079AF40: GlobalAllocZeroFlags (Allocates a global block of the requested size with uFlags = 0 (GMEM_FIXED); returns the handle.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (Calls the global hook mem_00AAFC2C if non-null.)
 // Call site pushes only two arguments, so the prototype here matches the call site.
-extern void ext_0079B140(uint32_t a1, uint32_t a2); // DispatchThreeArgsToOptionalHook
 
 // @name AllocBuffer11948IntoSelfField5C
 // @summary Allocates a 0x11948-byte global block, stores its handle at +0x5C of the object referenced by self+0x1CC, and returns 1 on success or 0 after dispatching the failure hook.
@@ -409,7 +403,7 @@ uint32_t fn_007BEDA0(void* self) {
     if (handle != 0) {
         return 1;
     }
-    ext_0079B140(0x999C2C, 0xAB2528);
+    ext_0079B140(0x999C2C, 0xAB2528, static_cast<uint32_t>(0));
     return 0;
 }
 } // namespace lift_007BEDA0
@@ -441,7 +435,6 @@ namespace lift_007B7970 {
 // @name ProcessByteBufferUntilStop
 // @summary Passes each byte of a buffer to ext_007B7720, stopping early when mem_00B61218 is set and mem_00B61219 is clear.
 
-extern void ext_007B7720(uint8_t value);
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -475,7 +468,6 @@ char* fn_007B2480(const char* src) {
 // [0x007B79B0] sub_007B79B0 (64 bytes)
 namespace lift_007B79B0 {
 // Known callee 0x007B7750: ext_007B7750 (returns a byte from an external source)
-extern uint8_t ext_007B7750();
 // Global flags at 0x00B61218 / 0x00B61219
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -497,8 +489,6 @@ namespace lift_007B04C0 {
 // @name AllocZeroOrNotifyHook
 // @summary Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.
 
-uint32_t ext_0079AF40(uint32_t size);
-void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
 
 uint32_t fn_007B04C0(uint32_t* out, uint32_t size, uint32_t arg3) {
     uint32_t handle = ext_0079AF40(size);
@@ -511,16 +501,15 @@ uint32_t fn_007B04C0(uint32_t* out, uint32_t size, uint32_t arg3) {
 
 // [0x007B79F0] sub_007B79F0 (64 bytes)
 namespace lift_007B79F0 {
-extern void ext_007B7720(int ch);
 
 // @name EmitStringBytes
 // @summary Passes each byte of a NUL-terminated string to ext_007B7720, then passes a terminating 0.
 void fn_007B79F0(const char* str) {
     const size_t len = std::strlen(str);
     for (size_t i = 0; i < len; ++i) {
-        ext_007B7720(static_cast<unsigned char>(str[i]));
+        ext_007B7720(static_cast<uint8_t>(static_cast<unsigned char>(str[i])));
     }
-    ext_007B7720(0);
+    ext_007B7720(static_cast<uint8_t>(0));
 }
 } // namespace lift_007B79F0
 
@@ -578,8 +567,6 @@ namespace lift_007BE010 {
 // @field Unknown +0x0c uint32_t field_0x0c
 // @field Unknown +0x1cc uint32_t field_0x1cc
 
-extern uint32_t ext_007AF200(const void* self); // ComputeRowByteCount
-extern uint32_t ext_00798840(uint8_t* self); // computeRowByteSize
 
 uint32_t fn_007BE010(uint8_t* self) {
     uint32_t flags;
@@ -603,7 +590,6 @@ namespace lift_007BBBE0 {
 // @summary Walks a byte range in steps of one row size, calling the row callback stored at self+0x1a4 for each row; returns 1 if the range is fully consumed, 0 if a callback reports failure.
 // @field UnknownClass +0x1a4 void* field_0x1a4
 
-extern uint32_t ext_00798840(uint8_t* self); // computeRowByteSize
 
 uint32_t fn_007BBBE0(uint8_t* self, uint8_t* base, uint32_t remaining, uint32_t arg4) {
     using RowFn = uint32_t (*)(uint8_t*, uint8_t*, uint32_t, uint32_t);
@@ -628,7 +614,6 @@ namespace lift_007BBC30 {
 // @summary Steps through rows of ComputeRowByteCount bytes from cursor, calling the callback at +0x1a4 per row; returns 1 if all rows were consumed with the callback returning 0, else 0.
 // @field Unknown +0x1a4 void* field_0x1a4 (callback: uint32_t(void* self, uint32_t cursor, uint32_t rowBytes, uint32_t arg))
 
-extern uint32_t ext_007AF200(const void* self); // ComputeRowByteCount
 
 typedef uint32_t (*RowCallback)(void* self, uint32_t cursor, uint32_t rowBytes, uint32_t arg);
 
@@ -656,7 +641,6 @@ uint32_t fn_007BBC30(void* self, uint32_t cursor, uint32_t rows, uint32_t arg) {
 // [0x007BBB90] sub_007BBB90 (70 bytes)
 namespace lift_007BBB90 {
 // Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
-extern uint32_t ext_007AF200(const void* self); // ComputeRowByteCount
 
 // @name ForEachRow
 // @summary Walks a byte span in row-sized steps, invoking the callback at +0x1a0 per row; returns 1 if the span was fully consumed.
@@ -685,7 +669,6 @@ uint32_t fn_007BBB90(void* self, uint32_t cursor, uint32_t remaining, uint32_t a
 // [0x007BF2F0] sub_007BF2F0 (74 bytes)
 namespace lift_007BF2F0 {
 // Known callee 0x0079AF50: GlobalFreeWrapper (Frees a global memory handle via KERNEL32!GlobalFree and returns its result.)
-extern HGLOBAL ext_0079AF50(HGLOBAL hMem); // FreeGlobalMemory
 
 // Little-endian 32-bit guest memory access (the original is 32-bit x86 code).
 static inline uint32_t rd32(uintptr_t addr) {
@@ -715,10 +698,10 @@ void fn_007BF2F0(void* self) {
     const uint32_t inner = (rd32(holder + 0x40) != 0) ? rd32(holder + 0x5C)
                                                       : rd32(holder + 0x64);
     if (inner != 0) {
-        ext_0079AF50(reinterpret_cast<HGLOBAL>(static_cast<uintptr_t>(inner)));
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<HGLOBAL>(static_cast<uintptr_t>(inner)))));
     }
 
-    ext_0079AF50(reinterpret_cast<HGLOBAL>(holder));
+    ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<HGLOBAL>(holder))));
     wr32(base + 0x1CC, 0);
 }
 } // namespace lift_007BF2F0
@@ -814,9 +797,7 @@ void sub_007B8D80(void** out) {
 // [0x007BADF0] sub_007BADF0 (38 bytes)
 namespace lift_007BADF0 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // Known callee 0x007AF8F0: FindRecordByKey16 (Looks up a 16-bit key in the node list first, then the static table; returns the match or null.)
-extern uint8_t* ext_007AF8F0(uint16_t key); // FindRecordByKey16
 
 // @name DispatchFirstWordOfRecordByKey44
 // @summary Looks up the record keyed by the word at self+0x44, then forwards self's first dword, a constant 0x00AB19FC, and the record's first dword to ext_0079B140. Always returns 0.
@@ -873,7 +854,6 @@ double sub_007BAE40(std::uint32_t arg) {
 // [0x007BC120] sub_007BC120 (55 bytes)
 namespace lift_007BC120 {
 // Known callee 0x007BAE40: DecodeSignedLogScale16 (Decodes a 16-bit sign-magnitude code (bit 15 sign, bits 0-14 magnitude) to 2^((m+0.5)/256 - 64), negated when the sign bit is set; magnitude 0 returns mem_0092A278.)
-extern double __cdecl ext_007BAE40(std::uint32_t arg); // DecodeSignedLogScale16
 
 // @name DecodeSignedLogScale16Array
 // @summary Decodes `count` 16-bit log-scale codes from the buffer at self+0x0C into floats written to `out`.
@@ -935,10 +915,8 @@ static inline uint32_t& field_u32(void* base, uintptr_t off) {
     return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(base) + off);
 }
 
-extern int32_t ext_007BFF20(uint32_t a1, uint32_t a2, uint32_t a3); // call_inflateInit2
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
 // Caller pushes four stack words: (0x999B80, 0xAB2244, edx, ecx); the hook receives &a3 and reads the trailing word.
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 
 // @name ProcessSubobjectFlag6C
 // @class UnknownObject
@@ -951,10 +929,10 @@ extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); //
 uint32_t fn_007BD5E0(void* self) {
     uint32_t sub = field_u32(self, 0x1CC);
 
-    if (ext_007BFF20(sub + 0x30, 0xAB224C, 0x38) != 0) {
+    if ((ext_007BFF20(reinterpret_cast<void*>(static_cast<uintptr_t>(sub + 0x30)), 0xAB224C, 0x38), static_cast<int32_t>(0)) != 0) {
         uint32_t ecx = guest_u32(sub + 0x48);
         uint32_t edx = field_u32(self, 0x00);
-        ext_0079B140(0x999B80, 0xAB2244, edx, ecx);
+        (static_cast<void>(ecx), ext_0079B140(0x999B80, 0xAB2244, edx));
         return 0;
     }
 
@@ -1021,7 +999,6 @@ int fn_007BFA10(void* a1, uint8_t* a2, int a3, void* a4, void* a5) {
 // [0x007BEDE0] sub_007BEDE0 (95 bytes)
 namespace lift_007BEDE0 {
 // Known callee 0x007BF2B0: Unknown::FillMinusOneTable (Fills 1125 blocks of 8 dwords (stride 8, walking backward 0x40 per block) plus one trailing dword in a table at self->+0x5c+0x11940 with -1.)
-extern void __cdecl ext_007BF2B0(void* self); // FillMinusOneTable
 
 // @name InitMinusOneTableState_007BEDE0
 // @summary Initializes the state block at self->+0x1cc (rates/limits/counters), sets +0x58 from self->+0x1d8/+0x1dc, fills its -1 table via FillMinusOneTable, and returns 1.
@@ -1069,12 +1046,11 @@ extern int __cdecl fn_007BEDE0(void* self) {
 // [0x007B2210] sub_007B2210 (16 bytes)
 namespace lift_007B2210 {
 // Known callee 0x006BA780: Unknown::InitAndReturnSelf (Zero-inits the object's fields, sets its vtable, and returns the same object pointer.)
-extern void* ext_006BA780(void* self); // InitAndReturnSelf
 
 // @name initAndReturnArg
 // @summary Forwards its single stack argument to ext_006BA780 (Unknown::InitAndReturnSelf) and returns that callee's result (stdcall, 4 bytes of args).
 extern void* fn_007B2210(void* arg) {
-    return ext_006BA780(arg);
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006BA780(arg, static_cast<void*>(nullptr))));
 }
 } // namespace lift_007B2210
 
@@ -1084,7 +1060,6 @@ namespace lift_007B1920 {
 // @summary Parses a file mode string ('r', 'r+', 'w', or 'a') into open flags, reporting an error on invalid modes.
 
 
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 extern char mem_00AB15B8[];
 
 int32_t fn_007B1920(const char* mode, uint32_t a2) {
@@ -1105,7 +1080,6 @@ int32_t fn_007B1920(const char* mode, uint32_t a2) {
 
 // [0x007B7A30]
 namespace lift_007B7A30 {
-extern void ext_007B7720(uint32_t ch);
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -1118,11 +1092,11 @@ void sub_007B7A30(const char* str, uint32_t max_len) {
     }
 
     for (uint32_t i = 0; i < len; ++i) {
-        ext_007B7720(static_cast<uint8_t>(str[i]));
+        ext_007B7720(static_cast<uint8_t>(static_cast<uint8_t>(str[i])));
     }
 
     while (len < max_len) {
-        ext_007B7720(0);
+        ext_007B7720(static_cast<uint8_t>(0));
         if (mem_00B61218 != 0 && mem_00B61219 == 0) {
             break;
         }
@@ -1134,9 +1108,7 @@ void sub_007B7A30(const char* str, uint32_t max_len) {
 // [0x007BF430] sub_007BF430 (107 bytes)
 namespace lift_007BF430 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (cdecl, 3 args).
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // Known callee 0x0079B010: CopyMemoryForward (cdecl, dst/src/count).
-extern void ext_0079B010(uint32_t dst, uint32_t src, uint32_t count); // CopyMemoryForward
 // Format string "DumpModeDecode: Not enough data for scanline %d" at guest VA 0x00AB2544.
 extern const char mem_00AB2544[];
 
@@ -1160,7 +1132,7 @@ uint32_t fn_007BF430(void* self, uint32_t dst, uint32_t count) {
 
     uint32_t cursor = lift_field<uint32_t>(self, 0x1E0);
     if (cursor != dst) {
-        ext_0079B010(dst, cursor, count);
+        ext_0079B010(reinterpret_cast<void*>(static_cast<uintptr_t>(dst)), reinterpret_cast<const void*>(static_cast<uintptr_t>(cursor)), count);
     }
 
     lift_field<uint32_t>(self, 0x1E0) = cursor + count;
@@ -1172,7 +1144,6 @@ uint32_t fn_007BF430(void* self, uint32_t dst, uint32_t count) {
 // [0x007BC160] sub_007BC160 (107 bytes)
 namespace lift_007BC160 {
 // Known callee 0x007BAE40: DecodeSignedLogScale16 (Decodes a 16-bit sign-magnitude code (bit 15 sign, bits 0-14 magnitude) to 2^((m+0.5)/256 - 64), negated when the sign bit is set; magnitude 0 returns mem_0092A278.)
-extern double ext_007BAE40(std::uint32_t arg); // DecodeSignedLogScale16
 
 extern const double mem_0092A278; // 0.0 (returned for zero magnitude)
 extern const double mem_0092A270; // 1.0
@@ -1210,9 +1181,7 @@ void fn_007BC160(const SampleLog16Source* arg0, std::uint8_t* out, std::int32_t 
 // [0x007B06A0] sub_007B06A0 (80 bytes)
 namespace lift_007B06A0 {
 // Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
-extern void* ext_007AF5E0(void* a1, uint32_t a2); // LookupEntryByKeyWithFallback
 // Known callee 0x007AF620: ForwardToCallbackWithArgPtr (If the global callback pointer is set, call it cdecl with (a1, a2, &a3) and return.)
-extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3); // ForwardToCallbackWithArgPtr
 
 // @name CheckKeyOrForwardToCallback
 // @class TIFFReadDirectoryEntryUniformDouble
@@ -1224,7 +1193,7 @@ uint32_t fn_007B06A0(void* a1, void* a2, uint32_t a3) {
         return 1;
     }
     uint16_t key = lift_field<uint16_t>(a2, 0x00);
-    void* entry = ext_007AF5E0(a1, static_cast<uint32_t>(key));
+    void* entry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007AF5E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)), static_cast<uint32_t>(key))));
     uint32_t value = lift_field<uint32_t>(entry, 0x10);
     uint32_t target = lift_field<uint32_t>(a1, 0x00);
     ext_007AF620(target, 0x00AB1430u, value);
@@ -1264,13 +1233,12 @@ namespace lift_007BBB40 {
 // @name ForEachRow
 // @summary Auto-lifted identical-shape clone of 0x007BBB90 (Unknown::ForEachRow).
 // Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
-extern uint32_t ext_00798840(const void* self); // computeRowByteSize
 
 // @field Unknown +0x1a0 RowFn callback
 uint32_t fn_007BBB40(void* self, uint32_t cursor, uint32_t remaining, uint32_t arg4) {
     using RowFn = uint32_t (*)(void* self, uint32_t cursor, uint32_t rowBytes, uint32_t arg4);
 
-    const uint32_t rowBytes = ext_00798840(self);
+    const uint32_t rowBytes = ext_00798840(reinterpret_cast<uint8_t*>(const_cast<void*>(static_cast<const void*>(self))));
     if (remaining != 0) {
         const RowFn callback = lift_field<RowFn>(self, 0x1a0);
         for (;;) {
@@ -1802,7 +1770,6 @@ void fn_007BFBD0(void* self, int16_t* buf, int32_t byteLen) {
 // [0x007BF890] sub_007BF890 (129 bytes)
 namespace lift_007BF890 {
 // Known callee 0x007AF010: swapBytePairsInBuffer (Swaps the two bytes of each 16-bit pair in a buffer, for `count` pairs (cdecl, args: buffer, count).)
-extern void ext_007AF010(uint8_t* buffer, uint32_t count); // swapBytePairsInBuffer
 
 // @name AccumulateStridedWords
 // @summary Byte-swaps n = a/2 16-bit words via ext_007AF010, then runs a stride-d prefix accumulation (buf[k+d] += buf[k]) where d = *(self->+0x1CC)->+4.
@@ -1862,8 +1829,6 @@ namespace lift_007B0F30 {
 // @field Entry +0x10 uint32_t field_0x10
 
 
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 
 uint32_t fn_007B0F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
     auto* p_a2 = reinterpret_cast<void*>(static_cast<uintptr_t>(a2));
@@ -1893,9 +1858,7 @@ uint32_t fn_007B0F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_
 // [0x007B2090] sub_007B2090 (96 bytes)
 namespace lift_007B2090 {
 // Known callee 0x006B9D10: Unknown::InitAndReturnSelf (Calls sub_006B9910 on the object (zero-inits fields, sets vtable) and returns the same object pointer.)
-extern void* ext_006B9D10(void* self); // InitAndReturnSelf
 // Known callee 0x006B9E60: Unknown::conditionalAllocAndCopy_006B9E60 (If the argument's type tag check passes, copies its getter values into this object's allocator; otherwise calls sub_006B9920 on this. Returns this.)
-extern void* ext_006B9E60(void* self, void* arg); // conditionalAllocAndCopy_006B9E60
 
 // @name initFromArgAndFlag_007B2090
 // @summary Initializes this object via ext_006B9D10, runs ext_006B9E60 with the first argument, then stores the low byte of the second argument at +0x4C; returns this.
@@ -1911,7 +1874,6 @@ void* fn_007B2090(void* self, void* arg, uint32_t flag) {
 // [0x007BF4E0] sub_007BF4E0 (144 bytes)
 namespace lift_007BF4E0 {
 // Known callee 0x007AF420: AppendAndSortPtrArray (Appends pointers to 0x14-byte elements into a GlobalAlloc pointer array and sorts it if previously non-empty.)
-extern void ext_007AF420(void* obj, uintptr_t base, int32_t count); // AppendAndSortPtrArray
 
 // @name InitSnapshotRecordAndSwapCallbacks
 // @summary Appends self to the 0x999c40 pointer array, then copies four callback-slot pairs from self into the sub-record at self+0x1cc and installs new callback pointers in self.
@@ -1963,7 +1925,6 @@ int32_t fn_007BF4E0(void* self) {
 // [0x007B2430] sub_007B2430 (80 bytes)
 namespace lift_007B2430 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern int mem_00B61219;
 
 // @name boundedStrnlen
@@ -2009,9 +1970,6 @@ namespace lift_007B78D0 {
 // @name writeUInt32ToStream
 // @summary Copies its uint32 argument into a local, fetches a FILE* via ext_0079EBE0, fwrite()s the local (4 bytes) to it, and reports 0x11 via ext_007AA510 on short write.
 
-extern int32_t ext_0079EBE0(void); // call_getGlobal
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
-extern void ext_007BAE20(uint32_t* src, uint32_t* dst); // copyDword
 
 extern uint32_t mem_00999790; // .rdata u32 0x00000004 (fwrite element size)
 extern void* mem_00925268;    // IAT slot for MSVCR80!fwrite (replaced by direct fwrite call)
@@ -2032,9 +1990,7 @@ extern void sub_007B78D0(uint32_t value) {
 
 // [0x007B7A90] sub_007B7A90 (96 bytes)
 namespace lift_007B7A90 {
-extern uint8_t ext_007B7750();
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -2068,11 +2024,8 @@ void fn_007B7A90(uint8_t* buf, uint32_t n) {
 // [0x007B7890] sub_007B7890 (64 bytes)
 namespace lift_007B7890 {
 // Known callee 0x0079EBE0: sub_0079EBE0 (Calls ext_0079EBD0 to get a pointer-sized address and returns the int32 stored at it.)
-extern int32_t ext_0079EBE0(void); // call_getGlobal
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007BAE20: copyDword (Copies a 32-bit value from the address in arg1 to the address in arg2 (cdecl, no stack cleanup).)
-extern void ext_007BAE20(uint32_t* src, uint32_t* dst); // copyDword
 extern int mem_0099978C;
 // IAT slot for MSVCR80!fwrite (the original did `call [0x925268]`); replaced by a direct fwrite() call.
 extern int mem_00925268;
@@ -2096,11 +2049,8 @@ void fn_007B7890(uint32_t arg1) {
 // [0x007B7830] sub_007B7830 (96 bytes)
 namespace lift_007B7830 {
 // Known callee 0x0079EBE0: sub_0079EBE0 (Calls ext_0079EBD0 to get a pointer-sized address and returns the int32 stored at it.)
-extern int32_t ext_0079EBE0(void); // call_getGlobal
 // Known callee 0x007BAE20: copyDword (Copies a 32-bit value from the address in arg1 to the address in arg2 (cdecl, no stack cleanup).)
-extern void ext_007BAE20(uint32_t* src, uint32_t* dst); // copyDword
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // IAT slot holding MSVCR80 fread (original asm: call dword ptr [0x9252ac]).
 extern uint32_t mem_009252AC;
 // .rdata constant 0x0099978C: element size passed to fread.
@@ -2135,11 +2085,8 @@ int32_t fn_007B7830(void) {
 // [0x007B7910] sub_007B7910 (96 bytes)
 namespace lift_007B7910 {
 // Known callee 0x0079EBE0: sub_0079EBE0 (Calls ext_0079EBD0 to get a pointer-sized address and returns the int32 stored at it.)
-extern int32_t ext_0079EBE0(void); // call_getGlobal
 // Known callee 0x007BAE20: copyDword (Copies a 32-bit value from the address in arg1 to the address in arg2 (cdecl, no stack cleanup).)
-extern void ext_007BAE20(uint32_t* src, uint32_t* dst); // copyDword
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern int mem_00999790;
 extern int mem_009252AC;
 extern int mem_00993838;
@@ -2171,7 +2118,6 @@ namespace lift_007B2D80 {
 static void* const kNoBase = nullptr;
 
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 
 // Global flag at 0x00B61219
 extern uint8_t mem_00B61219;
@@ -2218,9 +2164,7 @@ void fn_007B2D80(uint32_t root, uint32_t key, uint32_t out) {
 
 // [0x007B7C50] sub_007B7C50 (144 bytes)
 namespace lift_007B7C50 {
-extern uint8_t ext_007B7750();
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -2281,7 +2225,6 @@ void fn_007B7C50(uint8_t* buf, uint32_t n) {
 // [0x007B2C20] sub_007B2C20 (128 bytes)
 namespace lift_007B2C20 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint32_t mem_009996FC;   // .rdata u32 0x000000FF; read as a byte
 extern uint8_t mem_00B61219;    // global byte flag
 extern int mem_00925208;        // IAT slot for MSVCR80!malloc; replaced by std::malloc
@@ -2386,7 +2329,6 @@ namespace lift_007B7D90 {
 // @field Args +0x04 uint32_t field_0x04 (second value, passed to ext_007B78D0)
 // @field Args +0x08 uint32_t field_0x08 (third value, passed to ext_007B78D0)
 
-extern void ext_007B78D0(uint32_t value); // writeUInt32ToStream
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -2408,7 +2350,6 @@ extern void fn_007B7D90(void* arg) {
 // [0x007B2CA0] sub_007B2CA0 (48 bytes)
 namespace lift_007B2CA0 {
 // Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -2425,7 +2366,6 @@ void fn_007B2CA0(void** slot, DWORD value) {
 // [0x007B7E70] sub_007B7E70 (64 bytes)
 namespace lift_007B7E70 {
 // Known callee 0x007B7910: sub_007B7910 (Reads one 4-byte value from the stream returned by ext_0079EBE0 and returns its bits as a float; on a short read it reports via ext_007AA510(13) and returns 0.0f unless the global flag mem_00B61219 is set.)
-extern float ext_007B7910(); // ReadFloatFromStream
 extern uint32_t mem_00999748;
 extern uint32_t mem_0099974C;
 extern uint8_t mem_00B61218;
@@ -2453,7 +2393,6 @@ void fn_007B7E70(void* dst) {
 // [0x007B7DE0] sub_007B7DE0 (96 bytes)
 namespace lift_007B7DE0 {
 // Known callee 0x007B7910: ReadFloatFromStream (Reads one 4-byte value from the stream returned by ext_0079EBE0 and returns its bits as a float; on a short read it reports via ext_007AA510(13) and returns 0.0f unless the global flag mem_00B61219 is set.)
-extern float ext_007B7910(void); // ReadFloatFromStream
 extern int mem_00999738;
 extern int mem_0099973C;
 extern int mem_00999740;
@@ -2486,9 +2425,7 @@ void fn_007B7DE0(float* out) {
 // [0x007B7AF0] sub_007B7AF0 (176 bytes)
 namespace lift_007B7AF0 {
 // Known callee 0x007B7A90: FillFlagBytesUntilZero (Fills buf[0..n] with ext_007B7750() results until a zero byte is produced (or n bytes are written); buf[0] is cleared first. If all n bytes are nonzero and mem_00B61218/mem_00B61219 gating allows, calls fn_007AA510(13).)
-extern void ext_007B7A90(uint8_t* buf, uint32_t n); // FillFlagBytesUntilZero
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // IAT slots: malloc (0x925208) and free (0x9251D8), read as function pointers.
 extern uint32_t mem_009251D8; // "&|b"
 extern uint32_t mem_00925208;
@@ -2536,9 +2473,7 @@ namespace lift_007B7BA0 {
 // @name fillAndDupString
 // @summary Auto-lifted identical-shape clone of 0x007B7AF0 (fillAndDupString).
 // Known callee 0x007B7A90: FillFlagBytesUntilZero (Fills buf[0..n] with ext_007B7750() results until a zero byte is produced (or n bytes are written); buf[0] is cleared first. If all n bytes are nonzero and mem_00B61218/mem_00B61219 gating allows, calls fn_007AA510(13).)
-extern void ext_007B7C50(uint8_t* buf, uint32_t n); // FillFlaggedByteBuffer
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // IAT slots: malloc (0x925208) and free (0x9251D8), read as function pointers.
 extern uint32_t mem_009251D8; // "&|b"
 extern uint32_t mem_00925208;
@@ -2582,7 +2517,6 @@ void fn_007B7BA0(char** out, uint32_t n) {
 // [0x007BCFF0] sub_007BCFF0 (58 bytes)
 namespace lift_007BCFF0 {
 // Known callee 0x007BB700: sub_007BB700 (240B, cdecl, two stack arguments; returns a dword; semantics not yet identified).
-extern int32_t ext_007BB700(void* elem, int32_t value); // encodeColorLuv
 
 // @name fillCallResults_007BCFF0
 // @summary Cdecl loop: for i in [0,count), stores ext_007BB700(src + i*12, self->+0x04) into the dword array at self->+0x0C.
@@ -2597,7 +2531,7 @@ void fn_007BCFF0(void* self, void* src, int32_t count) {
     for (int32_t i = 0; i < count; ++i) {
         // The original reloads [self+0x04] on every iteration.
         int32_t value = lift_field<int32_t>(self, 0x04);
-        out[i] = ext_007BB700(in + static_cast<size_t>(i) * 12, value);
+        out[i] = ext_007BB700(reinterpret_cast<const float*>(in + static_cast<size_t>(i) * 12), value);
     }
 }
 } // namespace lift_007BCFF0
@@ -2607,7 +2541,6 @@ namespace lift_007BD160 {
 // @name fillCallResults
 // @summary Auto-lifted identical-shape clone of 0x007BCFF0 (fillCallResults_007BCFF0).
 // Known callee 0x007BB700: sub_007BB700 (240B, cdecl, two stack arguments; returns a dword; semantics not yet identified).
-extern int32_t ext_007BB8E0(void* elem, int32_t value); // EncodeColorLuv
 
 // @field self +0x04 int32_t field_0x04
 // @field self +0x0C uint32_t field_0x0C
@@ -2620,15 +2553,13 @@ void fn_007BD160(void* self, void* src, int32_t count) {
     for (int32_t i = 0; i < count; ++i) {
         // The original reloads [self+0x04] on every iteration.
         int32_t value = lift_field<int32_t>(self, 0x04);
-        out[i] = ext_007BB8E0(in + static_cast<size_t>(i) * 12, value);
+        out[i] = static_cast<int32_t>(ext_007BB8E0(reinterpret_cast<const float*>(in + static_cast<size_t>(i) * 12), static_cast<int>(value)));
     }
 }
 } // namespace lift_007BD160
 
 // [0x007BC2D0]
 namespace lift_007BC2D0 {
-extern void ext_007BB610(void* src, void* out); // packedColorToXYZ
-extern void ext_007BAFC0(void* in, void* dst); // encodeVec3ToRgbBytes_007BAFC0
 
 // @name convertColorArray
 // @summary Converts count entries from a pointer table into 3-byte records via two helper calls.
@@ -2637,9 +2568,9 @@ extern void sub_007BC2D0(void* self, unsigned char* dst, int count)
     void** table = *(void***)((char*)self + 0xc);
     for (int i = 0; i < count; ++i) {
         float tmp[3];
-        ext_007BB610(*table, tmp);
+        ext_007BB610(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*table)), reinterpret_cast<float*>(tmp));
         ++table;
-        ext_007BAFC0(tmp, dst);
+        ext_007BAFC0(reinterpret_cast<const float*>(tmp), reinterpret_cast<uint8_t*>(dst));
         dst += 3;
     }
 }
@@ -2648,11 +2579,8 @@ extern void sub_007BC2D0(void* self, unsigned char* dst, int count)
 // [0x007B25C0] sub_007B25C0 (208 bytes)
 namespace lift_007B25C0 {
 // Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
 // Known callee 0x007B2E50: sub_007B2E50 (159B), two stack args (a7, recsA).
-extern void ext_007B2E50(uint32_t a7, const void* recsA); // SortedList::insertNode
 // Known callee 0x007B3380: sub_007B3380 (1440B), one stack arg (out), returns the allocated object in EAX.
-extern void* ext_007B3380(void** out); // alloc3dsChunkData
 // IAT slot for MSVCR80!malloc (call site: call dword ptr [0x925208]).
 // Portable port calls std::malloc; the slot is only referenced for traceability.
 extern int mem_00925208;
@@ -2699,7 +2627,7 @@ void fn_007B25C0(uint32_t count, void** out, const void* recordsA, uint32_t flag
     lift_field<void*>(obj, 0x14) = bufB;
     std::memcpy(bufB, recordsB, bytesB);
 
-    ext_007B2E50(a7, recordsA);
+    ext_007B2E50(reinterpret_cast<void*>(static_cast<uintptr_t>(a7)), const_cast<void*>(recordsA));
 }
 } // namespace lift_007B25C0
 
@@ -2708,11 +2636,8 @@ namespace lift_007B2690 {
 // @name AllocRecordTable
 // @summary Auto-lifted identical-shape clone of 0x007B25C0 (AllocRecordTable_007B25C0).
 // Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
 // Known callee 0x007B2E50: sub_007B2E50 (159B), two stack args (a7, recsA).
-extern void ext_007B2E50(uint32_t a7, const void* recsA); // SortedList::insertNode
 // Known callee 0x007B3380: sub_007B3380 (1440B), one stack arg (out), returns the allocated object in EAX.
-extern void* ext_007B3380(void** out); // alloc3dsChunkData
 // IAT slot for MSVCR80!malloc (call site: call dword ptr [0x925208]).
 // Portable port calls std::malloc; the slot is only referenced for traceability.
 extern int mem_00925208;
@@ -2757,15 +2682,13 @@ void fn_007B2690(uint32_t count, void** out, const void* recordsA, uint32_t flag
     lift_field<void*>(obj, 0x14) = bufB;
     std::memcpy(bufB, recordsB, bytesB);
 
-    ext_007B2E50(a7, recordsA);
+    ext_007B2E50(reinterpret_cast<void*>(static_cast<uintptr_t>(a7)), const_cast<void*>(recordsA));
 }
 } // namespace lift_007B2690
 
 // [0x007B2E50] sub_007B2E50 (159 bytes)
 namespace lift_007B2E50 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
-extern uint32_t ext_007B7490(uint32_t key);
 extern uint8_t mem_00B61219;
 
 // @name SortedList::insertNode
@@ -2824,7 +2747,6 @@ void fn_007B2E50(void* list, void* node) {
 // [0x007BC360] sub_007BC360 (159 bytes)
 namespace lift_007BC360 {
 // Known callee 0x00872828: thunk_MSVCR80__ftol (IAT jump thunk forwarding to MSVCR80!_ftol.)
-extern void ext_00872828(); // thunk_MSVCR80__ftol
 extern const double mem_00999B50; // 0.00243902439
 extern const double mem_00999B60; // 32768
 extern const double mem_00993828; // 0.5
@@ -2855,11 +2777,8 @@ void fn_007BC360(void* self, uint16_t* out, int32_t count) {
 // [0x007BC450] sub_007BC450 (159 bytes)
 namespace lift_007BC450 {
 // Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(...); // DispatchThreeArgsToOptionalHook
 // Known callee 0x007BC4F0: ClassifyKey (descriptive; packs three WORD fields into a 0x..-style key and maps it to a result code) (Packs WORD fields +0x28, +0x36, +0x2a into key=(a<<6)|(b<<3)|c, then maps key to 3/1/0/-1.)
-extern int32_t ext_007BC4F0(void* self); // ClassifyKey (descriptive; packs three WORD fields into a 0x..-style key and maps it to a result code)
 
 // @name classifyAndAllocateBuffer
 // @summary Lazily classifies the key at this+0x18 into the slot pointed to by this+0x1cc, selects a mode (4/2/1) from the slot state, and allocates a 2-byte-per-element buffer of count*elemSize bytes; returns 1 on success, 0 otherwise (after calling the optional hook on failure).
@@ -2872,7 +2791,7 @@ int32_t fn_007BC450(void* self) {
     void* slot = lift_field<void*>(self, 0x1cc);
 
     if (lift_field<int32_t>(slot, 0x00) == -1) {
-        lift_field<int32_t>(slot, 0x00) = ext_007BC4F0(sub);
+        lift_field<int32_t>(slot, 0x00) = static_cast<int32_t>(ext_007BC4F0(sub));
     }
 
     int32_t state = lift_field<int32_t>(slot, 0x00);
@@ -2883,7 +2802,7 @@ int32_t fn_007BC450(void* self) {
     } else if (state == 3) {
         lift_field<int32_t>(slot, 0x08) = 1;
     } else {
-        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB20CCu);
+        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB20CCu, static_cast<uint32_t>(0));
         return 0;
     }
 
@@ -2904,11 +2823,8 @@ int32_t fn_007BC450(void* self) {
 // [0x007BF630] sub_007BF630 (159 bytes)
 namespace lift_007BF630 {
 // Known callee 0x00798840: UnknownClass::computeRowByteSize (Returns the byte size of a row: (u16 +0x40 * u32 +0x24, times u16 +0x4e when word +0x72 == 1), rounded up to whole bytes.)
-extern uint32_t ext_00798840(void* self); // computeRowByteSize
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // Known callee 0x007AF200: Unknown::ComputeRowByteCount (Returns byte count (bits rounded up to bytes) of a row from fields at +0x30/+0x40, optionally scaled by +0x4e when the mode at +0x72 equals 1; returns 0 if +0x34 or +0x30 is zero.)
-extern uint32_t ext_007AF200(const void* self); // ComputeRowByteCount
 // Format strings (rdata)
 extern const char mem_00AB25C8[];
 extern const char mem_00AB2580[];
@@ -2959,7 +2875,7 @@ uint32_t fn_007BF630(void* self) {
     if ((flags & 0x400u) != 0) {
         rowBytes = ext_007AF200(self);
     } else {
-        rowBytes = ext_00798840(self);
+        rowBytes = ext_00798840(reinterpret_cast<uint8_t*>(self));
     }
     lift_field<uint32_t>(out, 8) = rowBytes;
     return 1;
@@ -2969,9 +2885,7 @@ uint32_t fn_007BF630(void* self) {
 // [0x007B2570] sub_007B2570 (80 bytes)
 namespace lift_007B2570 {
 // Known callee 0x007B2C20: AllocBlock1C_CacheOnNull (If *slot is unset, allocates a 0x1C-byte block into it, zeroes the leading dwords and seeds two flag bytes from 0x009996FC; caches index 2 or 1 via ext_007AA510 when slot is NULL, gated by byte 0x00B61219.)
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
 // Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -2998,7 +2912,6 @@ void* fn_007B2570(uint32_t value, void* list) {
 // [0x007BF6D0] sub_007BF6D0 (140 bytes)
 namespace lift_007BF6D0 {
 // Known callee 0x007BF630: ConfigureRowDecoder (Validates the row's sample mode at +0x1cc->+0x00 and fills the output record (+0x04 multiplier, +0x08 row byte size); reports bad modes via the hook and returns 0, else returns 1.)
-extern uint32_t ext_007BF630(void* self); // ConfigureRowDecoder
 
 // @name bindRowSampleMode_007BF6D0
 // @summary Calls the sub-object's vtable check at +0x2c, validates the row via ConfigureRowDecoder, then selects the sub-object's mode handler (0x8 or 0x10 pointer) and swaps the row's +0x1a4/+0x1ac/+0x1b4 handler slots.
@@ -3049,9 +2962,7 @@ uint32_t fn_007BF6D0(void* self) {
 // [0x007B2B10] sub_007B2B10 (80 bytes)
 namespace lift_007B2B10 {
 // Known callee 0x007B2570: AllocNodeAndInsert_007B2570 (Allocates a 0x1C-byte node via AllocBlock1C_CacheOnNull, stores value in its first dword, inserts it into the sorted list at list; returns the node, or NULL when the gate globals reject the call.)
-extern void* ext_007B2570(uint32_t value, void* list); // AllocNodeAndInsert_007B2570
 // Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
 
 // @name findOrAllocByKey_007B2B10
 // @summary Looks up the node with key 0xB000 in the list headed at self+0x14; if none is found, allocates and inserts a new node with that value; the result is stored through out.
@@ -3071,10 +2982,6 @@ void fn_007B2B10(void* self, uint32_t* out) {
 
 // [0x007B2340]
 namespace lift_007B2340 {
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem); // DynamicArray::InsertAt
-extern void* __thiscall ext_007B2090(void* self, void* arg, uint32_t flag); // initFromArgAndFlag_007B2090
-extern uint8_t __thiscall ext_007B2210(void* self, void* arg); // initAndReturnArg
 
 // @name addIfAbsent_007B2340
 // @summary Searches the dynamic array at +0x8 for an element matching arg; if none matches, allocates a 0x50-byte object, initializes it with (arg, flag), and appends it.
@@ -3085,7 +2992,7 @@ void __thiscall fn_007B2340(void* self, void* arg, uint32_t flag) {
     int32_t count = *countPtr;
     for (int32_t i = 0; i < count; ++i) {
         void** items = lift_field<void**>(self, 0x18);
-        if (ext_007B2210(items[i], arg) != 0) {
+        if (static_cast<uint8_t>(reinterpret_cast<uintptr_t>((static_cast<void>(arg), ext_007B2210(items[i])))) != 0) {
             return;
         }
         count = *countPtr;
@@ -3103,9 +3010,7 @@ void __thiscall fn_007B2340(void* self, void* arg, uint32_t flag) {
 // [0x007B2220] sub_007B2220 (107 bytes)
 namespace lift_007B2220 {
 // Known callee 0x006D2130: Unknown::InitClampedMin1 (Zeroes fields +0x00, +0x04, +0x10; stores arg2 at +0x0C and max(arg1, 1) (signed) at +0x08.)
-extern void ext_006D2130(void* self, int32_t arg1, int32_t arg2); // InitClampedMin1
 // Known callee 0x0079E8C0: dispatchSingletonEvent_0079E8C0 (Gets singleton at 0x00B61144, invokes vtable[0](3, 0), and calls vtable[2] on the returned object with (0x34538402, arg1, arg2, 0x7fffffff).)
-extern void ext_0079E8C0(void* arg1, uint32_t arg2); // dispatchSingletonEvent_0079E8C0
 
 // @name initSubobjectAndDispatch
 // @summary Sets vtable/flag, initializes the embedded sub-object at +0x08 with (0x10, 4), links its self-pointer at +0x1C to +0x18, then re-sets the vtable and dispatches to the singleton event handler with this and SEH-handler arg 0x007B2320. Returns this.
@@ -3126,7 +3031,7 @@ void* fn_007B2220(void* self) {
 
     // Final vtable (0x009994E4), then dispatch.
     lift_field<uint32_t>(self, 0x00) = 0x009994E4u;
-    ext_0079E8C0(self, 0x007B2320u);
+    ext_0079E8C0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), 0x007B2320u);
 
     return self;
 }
@@ -3134,9 +3039,7 @@ void* fn_007B2220(void* self) {
 
 // [0x007B2040] sub_007B2040 (51 bytes)
 namespace lift_007B2040 {
-extern void ext_006A6C87(void* arg);
 // Known callee 0x007B2220: initSubobjectAndDispatch (Sets vtable/flag, initializes the embedded sub-object at +0x08 with (0x10, 4), links its self-pointer at +0x1C to +0x18, then re-sets the vtable and dispatches to the singleton event handler with this and SEH-handler arg 0x007B2320. Returns this.)
-extern void* ext_007B2220(void* self); // initSubobjectAndDispatch
 extern int mem_00B61D90;
 extern int mem_00B61D98;
 
@@ -3205,7 +3108,6 @@ int sub_007BB560(double* out1, double* out2, int v)
 // [0x007BC210] sub_007BC210 (183 bytes)
 namespace lift_007BC210 {
 // Known callee 0x007BB560: lookupTableInterpolate (Binary-searches a table by int16 key and writes two interpolated doubles for the input value; returns 0, or -1 if out of range.)
-extern int ext_007BB560(double* out1, double* out2, int v); // lookupTableInterpolate
 // ext_00872828 (MSVCR80!_ftol thunk) is CRT boilerplate: replaced by a truncating int64 cast.
 extern const double mem_00999B60; // 32768.0
 
@@ -3236,7 +3138,6 @@ void fn_007BC210(void* self, int16_t* out, int count) {
 
 // [0x007BBF10]
 namespace lift_007BBF10 {
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 
 // @name Reader::readRgb24Samples
 // @class Reader
@@ -3271,7 +3172,7 @@ extern int fn_007BBF10(uint8_t* self, uint32_t* out, int total)
     *(uint8_t**)(base + 0x1e0) = src;
 
     if (i != count) {
-        ext_0079B140(*(uint32_t*)base, 0x00AB2028, *(uint32_t*)(base + 0x164), (uint32_t)(count - i));
+        (static_cast<void>((uint32_t)(count - i)), ext_0079B140(*(uint32_t*)base, 0x00AB2028, *(uint32_t*)(base + 0x164)));
         return 0;
     }
 
@@ -3283,9 +3184,6 @@ extern int fn_007BBF10(uint8_t* self, uint32_t* out, int total)
 
 // [0x007BD910]
 namespace lift_007BD910 {
-extern uint32_t ext_0079AF50(void* hMem); // FreeGlobalMemory
-extern int32_t ext_007C15A0(void* self); // ReleaseOwnedCallbackHandle
-extern int32_t ext_007C2010(void* arg); // Stream::release_current
 
 // @name Stream::free_state
 // @class Stream
@@ -3303,7 +3201,7 @@ int32_t fn_007BD910(void* self) {
                 ext_007C2010(state + 0x30);
             }
         }
-        ext_0079AF50(state);
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state)));
         *reinterpret_cast<uint32_t*>(obj + 0x1cc) = 0;
     }
     return 0;
@@ -3313,9 +3211,7 @@ int32_t fn_007BD910(void* self) {
 // [0x007B1EC0] sub_007B1EC0 (117 bytes)
 namespace lift_007B1EC0 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // Known callee 0x00783AF0: Unknown::releaseEntryGuarded (Runs releaseEntry on this object inside its SEH scope, then calls the thunk ext_006B9D70 on exit.)
-extern void ext_00783AF0(void* self); // releaseEntryGuarded
 extern int mem_009994DC;
 
 // @name releaseSubobjects
@@ -3348,16 +3244,12 @@ void fn_007B1EC0(void* self) {
 namespace lift_007B1FC0 {
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // cdecl, one pointer argument (pushed, then caller pops).
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x006D2160: sub_006D2160 (Pure jump thunk forwarding to sub_006D2250.)
 // thiscall: this in ecx.
-extern void ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
 // Known callee 0x006D2250: Unknown::ResetAndFreeBuffer156 (Frees the pointer stored at +0x10 (via the imported CRT free) if non-null, then zeroes +0x10, +0x00 and +0x04.)
 // thiscall: this in ecx.
-extern void ext_006D2250(void* self); // ResetAndFreeBuffer156
 // Known callee 0x007B1EC0: Unknown::releaseSubobjects (Stamps the vtable, passes the +0x4 handle to thunk ext_006A5C5C, then for each non-null child at +0x8/+0xC/+0x10/+0x14 runs releaseEntryGuarded and passes the child to thunk ext_006A5C5C.)
 // thiscall: this (child) in ecx.
-extern void ext_007B1EC0(void* self); // releaseSubobjects
 
 // @name releasePointerArray_007B1FC0
 // @summary Walks the pointer array at +0x10 backwards (count at +0x00), releasing each non-null entry, then calls ResetAndFreeBuffer156 and thunk 0x006D2160 on this.
@@ -3387,11 +3279,8 @@ void fn_007B1FC0(void* self) {
 // [0x007BC550] sub_007BC550 (198 bytes)
 namespace lift_007BC550 {
 // Known callee 0x007BC630: sub_007BC630 (Maps three 16-bit type/mode fields (+0x28, +0x2a, +0x36) to a status code or -1)
-extern int32_t ext_007BC630(void* self); // mapModeFieldsToStatusCode
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 
 // @name initBufferState_007BC550
 // @summary If mode word +0x72 is 1, lazily resolves the state word at *(+0x1cc) via sub_007BC630, picks an element-size code from the state (0..3, else dispatch-error), and allocates count*4 bytes via GlobalAlloc; returns 1 on success, 0 otherwise (after calling the optional hook on error paths).
@@ -3446,7 +3335,6 @@ extern int32_t fn_007BC550(void* self) {
 
 // [0x007B3060]
 namespace lift_007B3060 {
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61219;
 extern void* (__cdecl* mem_00925208)(uint32_t);            // malloc
 extern void* (__cdecl* mem_0092522C)(uint32_t, uint32_t);  // calloc
@@ -3493,7 +3381,6 @@ void sub_007B3060(uint32_t** out, uint32_t count) {
 
 // [0x007B3190] sub_007B3190 (192 bytes)
 namespace lift_007B3190 {
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern void* (*mem_00925208)(uint32_t);            // malloc import
 extern void* (*mem_0092522C)(uint32_t, uint32_t);  // calloc import
 extern uint32_t mem_00999700;                      // default capacity (5)
@@ -3539,8 +3426,6 @@ extern void fn_007B3190(PtrArray** pp, uint32_t cap) {
 
 // [0x007B32C0]
 namespace lift_007B32C0 {
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
-extern char* ext_007B2480(const char* src); // StrDup
 extern uint32_t mem_00999700;
 extern uint8_t mem_00B61219;
 extern void (*mem_009251D8)(void*); // "&|b"
@@ -3590,7 +3475,6 @@ void fn_007B32C0(StrVec** pvec, const char* str)
 
 // [0x007BF570]
 namespace lift_007BF570 {
-extern uint32_t ext_007BF630(void* self); // ConfigureRowDecoder
 
 // @name RowDecoder::InstallDecoders
 // @class RowDecoder
@@ -3642,7 +3526,6 @@ uint32_t fn_007BF570(void* self)
 
 // [0x007BFE40]
 namespace lift_007BFE40 {
-extern int32_t ext_007BFDF0(void* strm); // resetBufferState
 extern const char mem_00AB224C[];
 
 // @name inflateInit2_
@@ -3703,7 +3586,7 @@ int32_t sub_007BFE40(void* strm, int32_t windowBits, const char* version, int32_
 
     lift_field<int32_t>(state, 0x1c) = windowBits;
     lift_field<uint32_t>(state, 0x2c) = 0;
-    return ext_007BFDF0(strm);
+    return static_cast<int32_t>(ext_007BFDF0(strm));
 }
 } // namespace lift_007BFE40
 
@@ -3725,11 +3608,6 @@ namespace lift_007BAA40 {
 extern uint32_t mem_009993C8[];
 extern uint8_t mem_00AB17E0[];
 
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
-extern void ext_007AF010(uint8_t* buffer, uint32_t count); // swapBytePairsInBuffer
-extern void ext_007AF040(uint8_t* data, uint32_t count); // ByteSwapDwordArray
-extern void ext_007AF080(uint8_t* data, uint32_t count); // SwapDwordPairs
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
 
 uint32_t fn_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3) {
     uint8_t* ctx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1));
@@ -3800,7 +3678,6 @@ namespace lift_007BA3E0 {
 // @field TIFFDirEntry +0x08 uint32_t tdir_offset
 
 
-extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryData
 
 uint32_t fn_007BA3E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5) {
     void* tif = reinterpret_cast<void*>(static_cast<uintptr_t>(a1));
@@ -3839,7 +3716,6 @@ namespace lift_007BA4B0 {
 // @field TIFFDirEntry +0x08 uint32_t tdir_offset
 
 
-extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryData
 
 uint32_t fn_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6) {
     void* dir = reinterpret_cast<void*>(static_cast<uintptr_t>(a4));
@@ -3879,8 +3755,6 @@ namespace lift_007BA470 {
 // @field TIFFDirEntry +0x08 uint32_t tdir_offset
 
 
-extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryData
-extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
 
 uint32_t fn_007BA470(uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t count = lift_field<uint32_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(a2)), 0x4);
@@ -3897,8 +3771,6 @@ uint32_t fn_007BA470(uint32_t a1, uint32_t a2, uint32_t a3) {
 
 // [0x007BA980]
 namespace lift_007BA980 {
-extern int32_t ext_0079B030(uint32_t arg1, uint32_t arg2, uint32_t count); // memcmp_0079B030
-extern uint32_t ext_007BA3E0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // TIFFWriteDirectoryTagShortPerSample
 
 // @name TIFFWriteDirectoryTagColormap
 // @summary Writes the TIFF ColorMap directory tag, checking whether all 3 color channels are identical.
@@ -3944,10 +3816,6 @@ namespace lift_007BA270 {
 // @field TIFF +0x4e uint16_t td_samplesperpixel
 
 
-extern uint32_t ext_007990D0(uint32_t a1, uint32_t a2, uint32_t a3); // call_dispatchIfKeyEnabled
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
-extern uint32_t ext_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6); // TIFFWriteDirectoryTagCheckedShortArray
 
 uint32_t fn_007BA270(uint32_t a1, uint32_t a2, uint32_t a3) {
     uint16_t local_buf[10];
@@ -3979,20 +3847,16 @@ namespace lift_007BA3A0 {
 // @name TIFFWriteDirectoryTagShortPair_007BA3A0
 // @summary Reads two 16-bit fields via TIFFGetField and writes them as a 2-element SHORT TIFF directory tag.
 
-extern int32_t __cdecl ext_007990D0(uint32_t a1, uint32_t a2, uint16_t* a3, uint16_t* a4); // call_dispatchIfKeyEnabled
-extern uint32_t __cdecl ext_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint16_t* a6); // TIFFWriteDirectoryTagCheckedShortArray
 
 uint32_t __cdecl fn_007BA3A0(uint32_t a1, uint32_t a2, uint32_t a3) {
     uint16_t buf[2] = {0, 0};
-    ext_007990D0(a1, a2, &buf[0], &buf[1]);
-    return ext_007BA4B0(a1, 3u, a2, a3, 2u, buf);
+    (static_cast<void>(&buf[1]), ext_007990D0(a1, a2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&buf[0]))));
+    return ext_007BA4B0(a1, 3u, a2, a3, 2u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
 }
 } // namespace lift_007BA3A0
 
 // [0x007BB610]
 namespace lift_007BB610 {
-double ext_007BB100(int index);
-int ext_007BB560(double* out1, double* out2, int v);
 extern double mem_0092A278; // 0
 extern double mem_00999B20; // 0.473684211
 extern double mem_00999B40; // 6
@@ -4037,7 +3901,6 @@ namespace lift_007BB7F0 {
 
 
 
-double ext_007BAE40(std::uint32_t arg);
 extern const double mem_0092A278; // 0
 extern const double mem_00993828; // 0.5
 extern const double mem_00999B50; // 0.00243902439
@@ -4080,7 +3943,6 @@ namespace lift_007B7E40 {
 // @field Args +0x00 uint32_t field_0x00
 // @field Args +0x04 uint32_t field_0x04
 
-extern void ext_007B78D0(uint32_t value); // writeUInt32ToStream
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -4097,7 +3959,6 @@ extern void fn_007B7E40(void* arg) {
 
 // [0x007BA6D0] sub_007BA6D0 (48 bytes)
 namespace lift_007BA6D0 {
-extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryData
 
 // @name TIFFWriteDirectoryEntryChecked
 // @summary Populates a TIFF directory entry's tag, type, and count fields, then writes its out-of-line data via TIFFWriteDirectoryEntryData.
@@ -4111,7 +3972,6 @@ uint32_t fn_007BA6D0(uint32_t a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a
 
 // [0x007BC1D0]
 namespace lift_007BC1D0 {
-extern void ext_007BB610(uint32_t packedColor, float* outXYZ); // packedColorToXYZ
 
 // @name packedColorArrayToXYZ
 // @summary Converts count packed colors from a table at self+0xc into CIE XYZ float3 records.
@@ -4128,7 +3988,6 @@ extern void sub_007BC1D0(void* self, float* dst, int count)
 
 // [0x007BC320] sub_007BC320 (53 bytes)
 namespace lift_007BC320 {
-extern void __cdecl ext_007BB7F0(std::uint32_t packed, float* out); // DecodePackedUvYToXYZ
 
 // @name DecodePackedUvYToXYZArray
 // @summary Decodes `count` packed 32-bit (Y16, u8, v8) colors from the buffer at self+0x0C into CIE XYZ float[3] triples written to `out`.
@@ -4157,8 +4016,6 @@ extern uint32_t mem_009252C4; // .rdata IAT slot: MSVCR80!fseek
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-extern int32_t __cdecl ext_0079EBE0(void); // call_getGlobal
-void ext_007B7890(uint32_t arg1);
 
 namespace {
 
@@ -4188,7 +4045,6 @@ void fn_007B7D40(int32_t arg1, int32_t arg2) {
 
 // [0x007B3250] sub_007B3250 (111 bytes)
 namespace lift_007B3250 {
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern uint8_t mem_00B61219;
 extern int mem_009251D8; // "&|b"
 
@@ -4238,9 +4094,6 @@ void fn_007B3250(void* self) {
 
 // [0x007B7790] sub_007B7790 (64 bytes)
 namespace lift_007B7790 {
-extern void ext_007BAE30(const uint16_t* src, uint16_t* dst); // copyU16
-extern int32_t ext_0079EBE0(void); // call_getGlobal
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 extern int mem_00999788;
 extern int mem_00925268;
 
@@ -4263,11 +4116,8 @@ void fn_007B7790(uint16_t arg1) {
 // [0x007B77D0] sub_007B77D0 (96 bytes)
 namespace lift_007B77D0 {
 // Known callee 0x0079EBE0: sub_0079EBE0 (Calls ext_0079EBD0 to get a pointer-sized address and returns the int32 stored at it.)
-extern int32_t ext_0079EBE0(void); // call_getGlobal
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007BAE30: copyU16 (Copies a 16-bit value from src to dst.)
-extern void ext_007BAE30(const uint16_t* src, uint16_t* dst); // copyU16
 // IAT slot holding MSVCR80 fread (original asm: call dword ptr [0x9252ac]).
 extern uint32_t mem_009252AC;
 // .rdata constant 0x00999788: element size passed to fread (2).
@@ -4305,8 +4155,6 @@ namespace lift_007B7CE0 {
 // @name writeWordAndOptionalDword
 // @summary Writes a 16-bit word via ext_007B7790, then writes a 32-bit dword via ext_007B7890 if (!mem_00B61218 || mem_00B61219).
 
-extern void ext_007B7790(uint16_t arg1); // writeWordToStream
-extern void ext_007B7890(uint32_t arg1); // writeDwordToStream
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -4328,7 +4176,6 @@ namespace lift_007B7EB0 {
 // @field Args +0x04 uint16_t field_0x04
 // @field Args +0x06 uint16_t field_0x06
 
-extern void ext_007B7790(uint16_t value); // writeWordToStream
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -4361,8 +4208,6 @@ namespace lift_007B7F90 {
 // @field Args +0x08 uint32_t field_0x08
 // @field Args +0x0C uint32_t field_0x0C
 
-extern void ext_007B7790(uint16_t value); // writeWordToStream
-extern void ext_007B7890(uint32_t value); // writeDwordToStream
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -4392,8 +4237,6 @@ namespace lift_007B7D10 {
 // @summary Reads a 16-bit word into the first output pointer, then reads a 32-bit dword into the second output pointer unless mem_00B61218 is set without mem_00B61219.
 
 
-extern uint16_t ext_007B77D0(void); // readStreamWordOrFail
-extern int32_t ext_007B7830(void); // readStreamDwordOrFail
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -4414,7 +4257,6 @@ namespace lift_007B7F20 {
 // @field Unknown +0x04 uint32_t field_0x04
 // @field Unknown +0x06 uint16_t field_0x06
 
-extern uint16_t ext_007B77D0(void); // readStreamWordOrFail
 extern uint32_t mem_00999750;
 extern uint32_t mem_00999754;
 extern uint8_t mem_00B61218;
@@ -4442,8 +4284,6 @@ namespace lift_007B8000 {
 // @field Unknown +0x08 int32_t field_0x08
 // @field Unknown +0x0c int32_t field_0x0c
 
-extern uint16_t ext_007B77D0(void); // readStreamWordOrFail
-extern int32_t ext_007B7830(void); // readStreamDwordOrFail
 
 extern uint32_t mem_00999758;
 extern uint32_t mem_0099975C;
@@ -4496,10 +4336,6 @@ namespace lift_007BBA50 {
 // @field Context +0x220 uint32_t field_0x220
 
 
-uint32_t ext_0079AF40(uint32_t size);
-void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
-uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size);
-void ext_007AF420(void* obj, uintptr_t base, int32_t count);
 
 extern uint8_t mem_00AB1F60[];
 extern uint8_t mem_00999A38[]; // "TIFFInitSGILog"
@@ -4570,10 +4406,6 @@ namespace lift_007BD4E0 {
 // @field CodecContext +0x220 uint32_t field_0x220
 
 
-    uint32_t ext_0079AF40(uint32_t size);
-    void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
-    void ext_007AF420(void* obj, uintptr_t base, int32_t count);
-    int32_t ext_007BF4E0(void* self);
 
 int32_t fn_007BD4E0(void* self) {
     uint32_t state_addr = ext_0079AF40(0x78);
@@ -4650,10 +4482,6 @@ namespace lift_007BD380 {
 extern uint8_t mem_00AB21BC;
 extern uint8_t mem_00AB21EC;
 
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
-extern void ext_00798FF0(void* self, uint32_t a2, uint32_t a3); // forwardWithArgAddress
-extern uint32_t ext_007AF2F0(const void* self); // ComputeImageByteSizeFromHeightField
-extern uint32_t ext_00798840(uint8_t* self); // computeRowByteSize
 
 // @name setImageFormatOrCompression
 // @summary Handles property commands 0x10018 (pixel format) and 0x10019 (compression), forwarding other commands to a vtable callback.
@@ -4754,8 +4582,6 @@ namespace lift_007BF390 {
 // @field Stream +0x1e4 int32_t bufferPos
 
 
-extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
-extern uint32_t __cdecl ext_0079B850(void* stream); // flushStreamBuffer
 
 extern int32_t __cdecl fn_007BF390(void* stream, const uint8_t* src, int32_t count) {
     if (count <= 0) {
@@ -4797,7 +4623,6 @@ extern int32_t __cdecl fn_007BF390(void* stream, const uint8_t* src, int32_t cou
 
 // [0x007BCBC0]
 namespace lift_007BCBC0 {
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
 
 // @name writeStreamRgb24
 // @summary Converts and writes 32-bit pixel data as 24-bit big-endian RGB bytes into a buffered stream.
@@ -4854,7 +4679,6 @@ extern int32_t fn_007BCBC0(void* a1, void* a2, int32_t a3) {
 
 // [0x007BF1D0]
 namespace lift_007BF1D0 {
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
 
 // @name LzwStream::flushEndOfStream
 // @class LzwStream
@@ -4962,12 +4786,6 @@ namespace lift_007B06F0 {
 
 extern uint32_t mem_009993C8[];
 
-extern void ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
-extern void ext_007AF010(uint8_t* buffer, uint32_t count); // swapBytePairsInBuffer
-extern void ext_007AF040(uint8_t* data, uint32_t count); // ByteSwapDwordArray
-extern void ext_007AF080(uint8_t* data, uint32_t count); // SwapDwordPairs
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
 
 namespace {
 
@@ -5056,8 +4874,6 @@ namespace lift_007B0ED0 {
 // @name ComputeNormalizedRatio
 // @summary Reads a TIFF directory entry value into a 2-dword buffer, then divides buf[0] by buf[1] into a float; returns 1.0f if either step fails.
 
-uint32_t ext_007B06F0(uint32_t a1, uint32_t a2, uint32_t a3);
-uint32_t ext_007B0F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, float* a5);
 extern uint8_t mem_00993860[];
 
 float fn_007B0ED0(uint32_t a1, uint32_t a2) {
@@ -5068,7 +4884,7 @@ float fn_007B0ED0(uint32_t a1, uint32_t a2) {
     if (ext_007B06F0(a1, a2, (uint32_t)(uintptr_t)buf) == 0) {
         return one;
     }
-    if (ext_007B0F30(a1, a2, buf[0], buf[1], &result) == 0) {
+    if (ext_007B0F30(a1, a2, buf[0], buf[1], static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&result))) == 0) {
         return one;
     }
     return result;
@@ -5077,7 +4893,6 @@ float fn_007B0ED0(uint32_t a1, uint32_t a2) {
 
 // [0x007B10D0]
 namespace lift_007B10D0 {
-extern uint32_t ext_007B06F0(uint32_t ctx, uint32_t entry, uint32_t out); // TIFFWriteDirectoryEntryValue
 
 // @name tiffDirEntryGetOrWriteValue
 // @summary If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.
@@ -5099,11 +4914,8 @@ extern uint32_t fn_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out) {
 // [0x007B0E55] sub_007B0E55 (123 bytes)
 namespace lift_007B0E55 {
 // Known callee 0x007AEFF0: ByteSwap32InPlace (Reverses the four bytes at the given pointer in place (32-bit endian byte swap).)
-extern void ext_007AEFF0(void* ptr); // ByteSwap32InPlace
 // Known callee 0x0079B010: CopyMemoryForward (Forward copy of n bytes from src to dst (cdecl, 3 stack args, ret 0): copies n/4 dwords, then the n%4 trailing bytes (rep movsd + rep movsb).)
-extern void ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
 // Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
-extern uint32_t ext_007B06F0(void* ctx, void* desc, void* dst); // TIFFWriteDirectoryEntryValue
 
 // @name TIFFWriteEntryValueInlineOrDelegate
 // @class TIFFContext (optional)
@@ -5120,14 +4932,13 @@ uint32_t fn_007B0E55(void* ctx, void* desc, void* dst) {
         ext_0079B010(dst, &value, lift_field<uint32_t>(desc, 0x04));
         return 1;
     }
-    return ext_007B06F0(ctx, desc, dst);
+    return ext_007B06F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(desc)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)));
 }
 } // namespace lift_007B0E55
 
 // [0x007B09C0] sub_007B09C0 (128 bytes)
 namespace lift_007B09C0 {
 // Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
-extern uint32_t ext_007B06F0(void* ctx, void* entry, void* out); // TIFFWriteDirectoryEntryValue
 
 // @name TIFFWriteDirectoryEntryInline
 // @summary For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.
@@ -5138,7 +4949,7 @@ uint32_t fn_007B09C0(void* ctx, void* entry, void* out) {
     const uint32_t kind = lift_field<uint32_t>(entry, 0x04);
 
     if (kind > 2) {
-        return ext_007B06F0(ctx, entry, out) != 0 ? 1u : 0u;
+        return ext_007B06F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out))) != 0 ? 1u : 0u;
     }
 
     const bool bigEndian = lift_field<uint16_t>(ctx, 0x150) == 0x4d4d;
@@ -5173,13 +4984,9 @@ uint32_t fn_007B09C0(void* ctx, void* entry, void* out) {
 // [0x007B1030] sub_007B1030 (160 bytes)
 namespace lift_007B1030 {
 // Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
-extern uint32_t ext_007B04C0(uint32_t out, uint32_t size, uint32_t arg3); // AllocZeroOrNotifyHook
 // Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
-extern uint32_t ext_007B06F0(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryValue
 // Known callee 0x007B0F30: ComputeNormalizedRatioOrError (Divides a3 by a4 into *a5 as float (unsigned a3 if a2->field_0x02 == 5, else signed), or reports an error if a4 == 0.)
-extern uint32_t ext_007B0F30(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // ComputeNormalizedRatioOrError
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 // Per-type element size table (indexed by TIFF type field).
 extern const uint32_t mem_009993C8[];
 
@@ -5196,7 +5003,7 @@ uint32_t fn_007B1030(uint32_t arg1, uint32_t entry, uint32_t arg3) {
     const uint32_t type = lift_field<uint16_t>(ent, 0x02);
     const uint32_t size = mem_009993C8[type] * lift_field<uint32_t>(ent, 0x04);
 
-    const uint32_t buf = ext_007B04C0(arg1, size, 0x00AB14C8);
+    const uint32_t buf = ext_007B04C0(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(arg1)), size, 0x00AB14C8);
     if (buf == 0) {
         return 0;
     }
@@ -5237,7 +5044,6 @@ uint32_t fn_007B1030(uint32_t arg1, uint32_t entry, uint32_t arg3) {
 // [0x007B08E0] sub_007B08E0 (183 bytes)
 namespace lift_007B08E0 {
 // Known callee 0x007B06F0: TIFFWriteDirectoryEntryValue (Writes a TIFF directory entry's value: copies from the in-memory buffer (flag 0x08 in byte +0x0d) or seeks and writes via the context callbacks, optionally byte-swaps the data per type (flag 0x80 in byte +0x0c), and returns the byte size (0 on failure).)
-extern uint32_t ext_007B06F0(void* ctx, void* entry, void* buf); // TIFFWriteDirectoryEntryValue
 
 // @name TIFFPackEntryValueWords
 // @summary Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf (order chosen by file byte order at ctx+0x150); other types fall back to TIFFWriteDirectoryEntryValue.
@@ -5250,7 +5056,7 @@ extern uint32_t ext_007B06F0(void* ctx, void* entry, void* buf); // TIFFWriteDir
 uint32_t fn_007B08E0(void* ctx, void* entry, void* buf) {
     const uint32_t type = lift_field<uint32_t>(entry, 0x04);
     if (type > 4u) {
-        return ext_007B06F0(ctx, entry, buf) != 0 ? 1u : 0u;
+        return ext_007B06F0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf))) != 0 ? 1u : 0u;
     }
 
     const bool bigEndianFile = lift_field<uint16_t>(ctx, 0x150) == 0x4D4D;
@@ -5283,15 +5089,10 @@ uint32_t fn_007B08E0(void* ctx, void* entry, void* buf) {
 // [0x007B1590] sub_007B1590 (200 bytes)
 namespace lift_007B1590 {
 // Known callee 0x007B06A0: CheckKeyOrForwardToCallback (Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.)
-extern uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3); // CheckKeyOrForwardToCallback
 // Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
-extern uint32_t ext_007B04C0(void* out, uint32_t size, uint32_t arg3); // AllocZeroOrNotifyHook
 // Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
-extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out); // TIFFWriteDirectoryEntryInline
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 // Known callee 0x007B10D0: tiffDirEntryGetOrWriteValue (If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.)
-extern uint32_t ext_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out); // tiffDirEntryGetOrWriteValue
 
 // @name TIFFWriteDirectoryEntryWordArray
 // @summary Validates/prepares a directory entry's output buffer, then writes its value either as 16-bit words widened to 32-bit (type 3) or via the generic entry-value writer.
@@ -5303,7 +5104,7 @@ uint32_t fn_007B1590(void* a1, void* a2, uint32_t a3, uint32_t* out) {
     }
 
     if (*out == 0) {
-        *out = ext_007B04C0(a1, 4u * a3, 0x00AB1560u);
+        *out = ext_007B04C0(reinterpret_cast<uint32_t*>(a1), 4u * a3, 0x00AB1560u);
         if (*out == 0) {
             return 0;
         }
@@ -5316,7 +5117,7 @@ uint32_t fn_007B1590(void* a1, void* a2, uint32_t a3, uint32_t* out) {
     }
 
     uint32_t count = lift_field<uint32_t>(a2, 0x04);
-    uint32_t buf = ext_007B04C0(a1, count << 1, 0x00AB154Cu);
+    uint32_t buf = ext_007B04C0(reinterpret_cast<uint32_t*>(a1), count << 1, 0x00AB154Cu);
     if (buf == 0) {
         return 0;
     }
@@ -5337,17 +5138,11 @@ uint32_t fn_007B1590(void* a1, void* a2, uint32_t a3, uint32_t* out) {
 // [0x007B1130] sub_007B1130 (208 bytes)
 namespace lift_007B1130 {
 // Known callee 0x007B06A0: CheckKeyOrForwardToCallback (Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.)
-extern uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3); // CheckKeyOrForwardToCallback
 // Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 // Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
-extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out); // TIFFWriteDirectoryEntryInline
 // Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 extern int mem_00AB14E4;
 
 // @name TIFFReadDirectoryEntryUniformWord
@@ -5405,10 +5200,7 @@ uint32_t fn_007B1130(void* a1, void* a2, uint32_t* out) {
 // [0x007B0840] sub_007B0840 (119 bytes)
 namespace lift_007B0840 {
 // Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
-extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out); // TIFFWriteDirectoryEntryInline
 // Known callee 0x007B08E0: TIFFPackEntryValueWords (Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf (order chosen by file byte order at ctx+0x150); other types fall back to TIFFWriteDirectoryEntryValue.)
-extern uint32_t ext_007B08E0(void* ctx, void* entry, void* buf); // TIFFPackEntryValueWords
-extern void ext_00798FF0(void* ctx, uint32_t tag, uint32_t w0, uint32_t w1); // forwardWithArgAddress
 
 // @name TIFFWriteDirectoryEntryDispatch
 // @summary Dispatches an entry write by TIFF type (type-1 in 0..7), then forwards the two packed 16-bit words to sub_00798FF0; returns the writer's success flag.
@@ -5432,7 +5224,7 @@ uint32_t fn_007B0840(void* ctx, void* entry) {
 
     if (ok != 0) {
         uint16_t tag = lift_field<uint16_t>(entry, 0x00);
-        ext_00798FF0(ctx, tag, words[0], words[1]);
+        (static_cast<void>(words[1]), ext_00798FF0(ctx, tag, words[0]));
     }
     return ok;
 }
@@ -5441,15 +5233,10 @@ uint32_t fn_007B0840(void* ctx, void* entry) {
 // [0x007B1660] sub_007B1660 (128 bytes)
 namespace lift_007B1660 {
 // Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 // Known callee 0x007B08E0: TIFFPackEntryValueWords (Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf; other types fall back to TIFFWriteDirectoryEntryValue.)
-extern uint32_t ext_007B08E0(void* ctx, void* entry, void* buf); // TIFFPackEntryValueWords
 // Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (Writes the inline 32-bit value as 0, 1 or 2 16-bit words into out, honoring byte order; otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
-extern uint32_t ext_007B09C0(void* ctx, void* entry, void* out); // TIFFWriteDirectoryEntryInline
 // Unnamed callee 0x00798FF0 (32B). Argument meaning inferred from the push sequence (ctx, tag word, count dword, buf).
-extern uint32_t ext_00798FF0(void* ctx, uint32_t tag, uint32_t count, void* buf); // forwardWithArgAddress
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 
 static inline void* AddrToPtr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
@@ -5483,7 +5270,7 @@ uint32_t fn_007B1660(uint32_t arg1, uint32_t entry) {
     if (result != 0) {
         const uint32_t tag = lift_field<uint16_t>(ent, 0x00);
         const uint32_t count = lift_field<uint32_t>(ent, 0x04);
-        result = ext_00798FF0(ctx, tag, count, buf);
+        result = ((static_cast<void>(buf), ext_00798FF0(ctx, tag, count)), static_cast<uint32_t>(0));
     }
 
     if (useHeap) {
@@ -5496,11 +5283,8 @@ uint32_t fn_007B1660(uint32_t arg1, uint32_t entry) {
 // [0x007B81C0] sub_007B81C0 (288 bytes)
 namespace lift_007B81C0 {
 // Known callee 0x007B7830: readStreamDwordOrFail (Gets a stream handle from ext_0079EBE0, attempts a 4-byte fread into a local, and returns the stream value copied via copyDword; on read failure reports via ext_007AA510(13) and returns 0 unless mem_00B61219 is set.)
-extern int32_t ext_007B7830(void); // readStreamDwordOrFail
 // Known callee 0x007B77D0: readStreamWordOrFail (Gets a stream handle from ext_0079EBE0, attempts a 2-byte fread into a local, and returns the 16-bit value copied via copyU16; on read failure reports via ext_007AA510(13) and returns 0 unless mem_00B61219 is set.)
-extern uint16_t ext_007B77D0(void); // readStreamWordOrFail
 // Known callee 0x007B7910: ReadFloatFromStream (Reads one 4-byte value from the stream returned by ext_0079EBE0 and returns its bits as a float; on a short read it reports via ext_007AA510(13) and returns 0.0f unless the global flag mem_00B61219 is set.)
-extern float ext_007B7910(void); // ReadFloatFromStream
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -5570,7 +5354,6 @@ void fn_007B81C0(void* self) {
 // [0x007B91B0] sub_007B91B0 (288 bytes)
 namespace lift_007B91B0 {
 // Known callee 0x007B2480: StrDup (Heap-duplicates a NUL-terminated string (strlen + 1 bytes via malloc) and returns the copy.)
-extern char* ext_007B2480(const char* src); // StrDup
 // Global head of the NamedEntry linked list.
 extern uint32_t mem_00B61DB8;
 // CRT import slots (MSVCR80!strchr, MSVCR80!free), read as call targets.
@@ -5633,11 +5416,8 @@ extern void* fn_007B91B0(const char* name) {
 // [0x007B8090] sub_007B8090 (304 bytes)
 namespace lift_007B8090 {
 // Known callee 0x007B7890: writeDwordToStream (Copies its uint32 argument into a local via copyDword, then fwrite()s it to the stream from ext_0079EBE0(); on short write reports error 0x11 via ext_007AA510.)
-extern void ext_007B7890(uint32_t arg1); // writeDwordToStream
 // Known callee 0x007B7790: writeWordToStream (Copies its uint16 argument into a local via copyU16, then fwrite()s it to the stream from ext_0079EBE0(); on short write reports error 0x11 via ext_007AA510.)
-extern void ext_007B7790(uint16_t arg1); // writeWordToStream
 // Known callee 0x007B78D0: sub_007B78D0 (Copies its uint32 argument into a local, fetches a FILE* via ext_0079EBE0, fwrite()s the local (4 bytes) to it, and reports 0x11 via ext_007AA510 on short write.)
-extern void ext_007B78D0(uint32_t value); // writeUInt32ToStream
 
 // Runtime flags (byte globals).
 extern uint8_t mem_00B61218;
@@ -5812,7 +5592,6 @@ std::int32_t fn_007BAE90(double x, std::int32_t n) {
 // [0x007BCF90] sub_007BCF90 (91 bytes)
 namespace lift_007BCF90 {
 // Known callee 0x007BAE90: ComputeLogWithOptionalRandom (Maps a double x and flag n to a 16-bit-style int: returns 0x7FFF/0xFFFF/0 for out-of-range x, otherwise scales log2(|x|) by 256 with an offset; when n != 0 adds rand()/32767-scaled jitter and subtracts 0.5 before truncation.)
-extern uint16_t ext_007BAE90(double x, int32_t n); // ComputeLogWithOptionalRandom
 
 // @name ConvertFloatsToScaledWords_007BCF90
 // @summary For each of count floats read from src, computes a 16-bit scaled log value via ext_007BAE90 (using the flag at self+0x04) and stores it sequentially into the buffer at self+0x0C.
@@ -5825,7 +5604,7 @@ void fn_007BCF90(void* self, const float* src, int32_t count) {
 
     for (int32_t i = 0; i < count; ++i) {
         const double x = static_cast<double>(src[i]);
-        *out++ = ext_007BAE90(x, flag);
+        *out++ = static_cast<uint16_t>(ext_007BAE90(x, flag));
     }
 }
 } // namespace lift_007BCF90
@@ -5833,11 +5612,8 @@ void fn_007BCF90(void* self, const float* src, int32_t count) {
 // [0x007BBC80] sub_007BBC80 (310 bytes)
 namespace lift_007BBC80 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 // Known callee 0x007BC550: Unknown::initBufferState_007BC550
-extern int32_t ext_007BC550(void* self); // initBufferState_007BC550
 // Known callee 0x007BC450: Unknown::classifyAndAllocateBuffer
-extern int32_t ext_007BC450(void* self); // classifyAndAllocateBuffer
 
 // @name selectBufferModeAndDispatch_007BBC80
 // @summary Dispatches on the mode word at +0x46 (0x804C: classify+allocate, 0x804D: init buffer state, else: forward to hook) and stores per-slot handler pointers into the slot at +0x1cc.
@@ -5899,7 +5675,7 @@ int32_t fn_007BBC80(void* self) {
     }
 
     // Any other mode: forward to the optional hook and fail.
-    ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB1F84u, mode, 0x00AB1FCCu);
+    (static_cast<void>(0x00AB1FCCu), ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB1F84u, mode));
     return 0;
 }
 } // namespace lift_007BBC80
@@ -5957,17 +5733,11 @@ void fn_007BAFC0(const float* v, uint8_t* out) {
 // [0x007BA550] sub_007BA550 (320 bytes)
 namespace lift_007BA550 {
 // Known callee 0x0079AF40: AllocGlobalMemory (KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) via IAT; returns HGLOBAL.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 // Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (cached entry lookup by (a1, a2); fallback hook on miss.)
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
 // Known callee 0x007AF620: ForwardToCallbackWithArgPtr (calls global callback cdecl with (a1, a2, a3) if set.)
-extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3); // ForwardToCallbackWithArgPtr
 // Known callee 0x00872828: thunk_MSVCR80__ftol (IAT jump thunk forwarding to MSVCR80!_ftol.)
-extern void ext_00872828(); // thunk_MSVCR80__ftol
 // Known callee 0x007BAA40: TIFFWriteDirectoryEntryData (byte-swaps, seeks, writes out-of-line entry data; returns new offset.)
-extern uint32_t ext_007BAA40(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryData
 // Known callee 0x0079AF50: FreeGlobalMemory (GlobalFree(hMem); returns its result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 extern const float mem_00993838; // 0f
 extern const float mem_009999EC; // 2.684355e+08f
 extern const float mem_009518D8; // 8f
@@ -6026,8 +5796,6 @@ uint32_t fn_007BA550(void* a1, uint32_t a2, uint32_t a3, void* out, uint32_t n, 
 
 // [0x007BC400]
 namespace lift_007BC400 {
-extern void ext_007BB7F0(std::uint32_t packed, float* out); // DecodePackedUvYToXYZ
-extern void ext_007BAFC0(float* in, unsigned char* dst); // encodeVec3ToRgbBytes_007BAFC0
 
 // @name convertPackedColorsToRgbBytes_007BC400
 // @summary Decodes count packed 32-bit colors from a table at self+0xc into XYZ and encodes each as 3 RGB bytes into dst.
@@ -6038,7 +5806,7 @@ extern void sub_007BC400(void* self, unsigned char* dst, int count)
         float tmp[3];
         ext_007BB7F0(*table, tmp);
         ++table;
-        ext_007BAFC0(tmp, dst);
+        ext_007BAFC0(tmp, reinterpret_cast<uint8_t*>(dst));
         dst += 3;
     }
 }
@@ -6092,9 +5860,7 @@ void fn_007BFA70(void* self, int8_t* buf, int32_t n) {
 // [0x007BBDC0] sub_007BBDC0 (329 bytes)
 namespace lift_007BBDC0 {
 // Known callee 0x0079AFE0: memset_impl (Fills a memory buffer with a byte value.)
-extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size); // memset_impl
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (a3 and the trailing args are varargs, read from &a3.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...); // DispatchThreeArgsToOptionalHook
 extern int mem_00AB1FEC;
 
 // @name decodeL16Rle_007BBDC0
@@ -6176,10 +5942,7 @@ uint32_t fn_007BBDC0(void* self, uint32_t a2, int32_t a3) {
         if (pix != q) {
             // Not enough data for this row: report via hook (a3 = row, then short count).
             int32_t shortBy = q - pix;
-            ext_0079B140(lift_field<uint32_t>(self, 0x00),
-                         as_u32(&mem_00AB1FEC),
-                         static_cast<uint32_t>(lift_field<int32_t>(self, 0x164)),
-                         shortBy);
+            (static_cast<void>(shortBy), ext_0079B140(lift_field<uint32_t>(self, 0x00), as_u32(&mem_00AB1FEC), static_cast<uint32_t>(lift_field<int32_t>(self, 0x164))));
             lift_field<uint32_t>(self, 0x1E0) = as_u32(src);
             lift_field<int32_t>(self, 0x1E4) = rem;
             return 0u;
@@ -6201,9 +5964,7 @@ uint32_t fn_007BBDC0(void* self, uint32_t a2, int32_t a3) {
 // [0x007BBFD0] sub_007BBFD0 (335 bytes)
 namespace lift_007BBFD0 {
 // Known callee 0x0079AFE0: memset_impl (Fills a memory buffer with a byte value.)
-extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size); // memset_impl
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (a3 and the trailing args are varargs, read from &a3.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, ...); // DispatchThreeArgsToOptionalHook
 extern int mem_00AB2064;
 
 // @name decodeL16Rle_007BBFD0
@@ -6279,8 +6040,7 @@ uint32_t fn_007BBFD0(void* self, uint32_t a2, int32_t a3) {
             // Short data: report via hook, save cursor, return 0.
             uint32_t row = lift_field<uint32_t>(self, 0x164);
             uint32_t ctx = lift_field<uint32_t>(self, 0x00);
-            ext_0079B140(ctx, as_u32(&mem_00AB2064), row,
-                         static_cast<int32_t>(q - pix));
+            (static_cast<void>(static_cast<int32_t>(q - pix)), ext_0079B140(ctx, as_u32(&mem_00AB2064), row));
             put_u32(self, 0x1E0, as_u32(src));
             put_u32(self, 0x1E4, static_cast<uint32_t>(rem));
             return 0;
@@ -6301,12 +6061,8 @@ uint32_t fn_007BBFD0(void* self, uint32_t a2, int32_t a3) {
 // [0x007B17C0] sub_007B17C0 (352 bytes)
 namespace lift_007B17C0 {
 // Known callee 0x007AF240: Unknown::ComputeImageByteSize (Computes total byte size of an image/surface (row bytes * height * depth), with padded block-aligned path for mode 1 / format 6.)
-extern uint32_t ext_007AF240(const void* self, uint32_t height); // ComputeImageByteSize
 // Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
-extern uint32_t* ext_007B04C0(void* out, uint32_t size, uint32_t arg3); // AllocZeroOrNotifyHook
-extern void ext_00798FF0(void* self, uint32_t arg1, uint32_t arg2); // forwardWithArgAddress
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(void* hMem); // FreeGlobalMemory
 
 // @name rebuildBlockTables_007B17C0
 // @summary Splits a byte total into fixed-size chunks and rebuilds the size/offset tables stored at +0xd0/+0xd4, freeing the previous tables.
@@ -6342,17 +6098,17 @@ void fn_007B17C0(void* self) {
     const uint32_t blockCount = (chunk + remaining - 1) / chunk;
     const uint32_t arraySize = blockCount * 4u;
 
-    uint32_t* sizes = ext_007B04C0(self, arraySize, 0x00AB1594);
-    uint32_t* offsets = ext_007B04C0(self, arraySize, 0x00AB1570);
+    uint32_t* sizes = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(self), arraySize, 0x00AB1594)));
+    uint32_t* offsets = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(self), arraySize, 0x00AB1570)));
 
     if (sizes == nullptr) {
         if (offsets != nullptr) {
-            ext_0079AF50(offsets);
+            ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(offsets)));
         }
         return;
     }
     if (offsets == nullptr) {
-        ext_0079AF50(sizes);
+        ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sizes)));
         return;
     }
 
@@ -6377,8 +6133,8 @@ void fn_007B17C0(void* self) {
 
     ext_00798FF0(self, 0x116, perBlock);
 
-    ext_0079AF50(sizeTable);
-    ext_0079AF50(offsetTable);
+    ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sizeTable)));
+    ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(offsetTable)));
 
     sizeTable = sizes;
     offsetTable = offsets;
@@ -6484,7 +6240,6 @@ void fn_007BD1A0(void* self, const void* src_raw, int count) {
 
 // [0x007BB8E0]
 namespace lift_007BB8E0 {
-extern int ext_007BAE90(double x, int dither); // ComputeLogWithOptionalRandom
 extern int (*mem_009252B4)(void); // MSVCR80!rand
 
 // @name EncodeColorLuv
@@ -6493,7 +6248,7 @@ extern int (*mem_009252B4)(void); // MSVCR80!rand
 // @field ColorVec +0x04 float y
 // @field ColorVec +0x08 float z
 extern uint32_t fn_007BB8E0(const float* xyz, int dither) {
-    int l_val = ext_007BAE90((double)xyz[1], dither);
+    int l_val = static_cast<int>(ext_007BAE90((double)xyz[1], static_cast<int32_t>(dither)));
     double denom = (double)xyz[2] * 3.0 + (double)xyz[1] * 15.0 + (double)xyz[0];
 
     double u, v;
@@ -6529,9 +6284,6 @@ extern uint32_t fn_007BB8E0(const float* xyz, int dither) {
 
 // [0x007B0500]
 namespace lift_007B0500 {
-uint32_t ext_0079AF50(uint32_t hMem);
-    uint32_t ext_007B04C0(void* out, uint32_t size, uint32_t arg3);
-    uint32_t ext_00798840(uint8_t* self);
     extern uint32_t mem_009993C8[];
 
 // @name computeStripByteCounts
@@ -6555,7 +6307,7 @@ void fn_007B0500(uint8_t* self, uint32_t /*arg2*/, uint32_t tagCount) {
     }
 
     uint32_t stripCount = lift_field<uint32_t>(self, 0xcc);
-    uint32_t newCounts = ext_007B04C0(self, stripCount << 2, 0x00AB13E4);
+    uint32_t newCounts = ext_007B04C0(reinterpret_cast<uint32_t*>(self), stripCount << 2, 0x00AB13E4);
     lift_field<uint32_t>(self, 0xd4) = newCounts;
 
     if (lift_field<uint16_t>(self, 0x44) == 1) {
@@ -6630,8 +6382,6 @@ void fn_007B0500(uint8_t* self, uint32_t /*arg2*/, uint32_t tagCount) {
 
 // [0x007BDA50]
 namespace lift_007BDA50 {
-extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
-void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
 
 // @name Decode2BppRleScanlines
 // @summary Decodes 2-bit-per-pixel RLE-compressed scanlines from an input stream into a destination buffer.
@@ -6724,11 +6474,8 @@ int32_t __cdecl fn_007BDA50(void* ctx, uint8_t* dst, int32_t size) {
 // [0x007BC6B0] sub_007BC6B0 (500 bytes)
 namespace lift_007BC6B0 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4 = 0); // DispatchThreeArgsToOptionalHook
 // Known callee 0x007BC550: Unknown::initBufferState_007BC550
-extern int32_t ext_007BC550(void* self); // initBufferState_007BC550
 // Known callee 0x007BC450: Unknown::classifyAndAllocateBuffer
-extern int32_t ext_007BC450(void* self); // classifyAndAllocateBuffer
 
 // @name selectBufferModeAndDispatch_007BC6B0
 // @summary Dispatches on the mode word at +0x46 (0x804C: classify+allocate, 0x804D: init buffer state, else: forward to hook) and stores per-slot handler pointers into the slot at +0x1cc.
@@ -6791,7 +6538,7 @@ int32_t fn_007BC6B0(void* self) {
             }
         }
     } else {
-        ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB1F84u, static_cast<uint32_t>(mode), 0x00AB1FCCu);
+        (static_cast<void>(0x00AB1FCCu), ext_0079B140(lift_field<uint32_t>(self, 0x00), 0x00AB1F84u, static_cast<uint32_t>(mode)));
         return 1;
     }
 
@@ -6893,7 +6640,6 @@ namespace lift_007BB1D0 {
 // @name lookupAngleTableDithered
 // @summary Looks up an angular table index for (a1, a2) with optional stochastic dithering, falling back to lookupAngleTable when out of range.
 
-extern int32_t ext_007BB330(double a1, double a2); // lookupAngleTable
 
 extern int32_t (__cdecl *mem_009252B4)(void);
 extern const double mem_00999B08; // 0.01694
@@ -6948,8 +6694,6 @@ extern int32_t fn_007BB1D0(double a1, double a2, int32_t useDither) {
 
 // [0x007BB700]
 namespace lift_007BB700 {
-extern int32_t ext_007BB140(double x, uint32_t y); // call_thunk_MSVCR80__ftol
-extern int32_t ext_007BB1D0(double a1, double a2, int32_t useDither); // lookupAngleTableDithered
 
 extern const double mem_00993840; // 3.0
 extern const double mem_00999B48; // 15.0
@@ -6988,7 +6732,6 @@ int32_t fn_007BB700(const float* rgb, int32_t useDither) {
 
 // [0x007BD030]
 namespace lift_007BD030 {
-extern int32_t ext_007BB1D0(double a1, double a2, int32_t useDither); // lookupAngleTableDithered
 extern uint32_t mem_009252B4;
 extern double mem_00999A60; // 3.051850948e-05
 extern double mem_00999B70; // 3314
@@ -7046,12 +6789,6 @@ void fn_007BD030(void* ctx, const uint8_t* src, int32_t count) {
 namespace lift_007BA700 {
 extern uint32_t mem_009993c8[];
 
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
-extern uint32_t ext_007BA470(uint32_t a1, uint32_t a2, uint32_t a3); // TIFFWriteDirectoryEntryByteArray
-extern uint32_t ext_007BA4B0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6); // TIFFWriteDirectoryTagCheckedShortArray
-extern uint32_t ext_007BA690(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6); // writeTiffDirectoryEntry
-extern uint32_t ext_007BA6D0(uint32_t a1, uint32_t a2, uint32_t a3, void* a4, uint32_t a5, uint32_t a6); // TIFFWriteDirectoryEntryChecked
 
 // @name TIFFWriteDirectoryTagCheckedDoubleArray
 // @summary Converts a double array to the target TIFF data type and writes it as a directory entry.
@@ -7133,10 +6870,6 @@ namespace lift_007BA300 {
 // @summary Writes a DOUBLE array TIFF directory tag with one value per sample, using a stack buffer for <= 10 samples or GlobalAlloc otherwise.
 // @field TIFF +0x4e uint16_t td_samplesperpixel
 
-extern uint32_t ext_007990D0(uint32_t a1, uint32_t a2, uint32_t a3); // call_dispatchIfKeyEnabled
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
-extern uint32_t ext_007BA700(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, int32_t a5, double* a6); // TIFFWriteDirectoryTagCheckedDoubleArray
 
 uint32_t fn_007BA300(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     double local_buf[10];
@@ -7178,9 +6911,6 @@ namespace lift_007BAB60 {
 // @field TIFF +0x204 void* field_0x204
 
 
-void ext_007AEFF0(void* ptr);
-void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3);
-void ext_007AEFD0(uint8_t* p);
 
 using TiffReadWriteFn = int32_t(__cdecl*)(void* stream, void* buf, uint32_t size);
 using TiffSeekFn = uint32_t(__cdecl*)(void* stream, uint32_t offset, int32_t whence);
@@ -7275,7 +7005,6 @@ extern uint32_t fn_007BAB60(void* self) {
 namespace lift_007BDC70 {
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
 // The caller pushes six stack arguments (cdecl, add esp,0x18), so the stub is declared with those.
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6); // DispatchThreeArgsToOptionalHook
 
 // Delta tables used by the pixel decoder (4-entry and 8-entry dword tables).
 extern const uint32_t mem_00999BEC[4];
@@ -7406,12 +7135,7 @@ exit_block:
     }
     {
         const uint32_t which = (n < limit) ? 0xAB234Cu : 0xAB2340u;
-        ext_0079B140(lift_field<uint32_t>(self, 0x000),
-                     0xAB230Cu,
-                     which,
-                     lift_field<uint32_t>(self, 0x164),
-                     static_cast<uint32_t>(n),
-                     static_cast<uint32_t>(limit));
+        (static_cast<void>(lift_field<uint32_t>(self, 0x164)), static_cast<void>(static_cast<uint32_t>(n)), static_cast<void>(static_cast<uint32_t>(limit)), ext_0079B140(lift_field<uint32_t>(self, 0x000), 0xAB230Cu, which));
     }
     return 0u;
 }
@@ -7424,7 +7148,6 @@ namespace lift_007BDC20 {
 // @field Unknown +0x24 uint32_t field_0x24 (per-call limit passed to decoder)
 // @field Unknown +0x1d0 int32_t field_0x1d0 (per-step dst advance and count decrement)
 
-uint32_t ext_007BDC70(void* self, uint32_t dst_addr, uint32_t limit_arg);
 
 int fn_007BDC20(void* self, uint32_t dst_addr, int32_t count) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -7444,18 +7167,11 @@ int fn_007BDC20(void* self, uint32_t dst_addr, int32_t count) {
 // [0x007B12E0] sub_007B12E0 (640 bytes)
 namespace lift_007B12E0 {
 // Known callee 0x007B08E0: TIFFPackEntryValueWords (Fast path for TIFF entry types 1..4: packs the 4 value bytes at entry+0x08 into four 16-bit slots in buf (order chosen by file byte order at ctx+0x150); other types fall back to TIFFWriteDirectoryEntryValue.)
-extern uint32_t ext_007B08E0(uint32_t ctx, uint32_t entry, uint32_t buf); // TIFFPackEntryValueWords
 // Known callee 0x007B09C0: TIFFWriteDirectoryEntryInline (For entries whose field_0x04 is 0..2, writes the inline 32-bit value (field_0x08) as 0, 1 or 2 16-bit words into out, honoring the context byte order (0x4d4d = big-endian); otherwise delegates to TIFFWriteDirectoryEntryValue. Returns 1 on success, 0 on failure.)
-extern uint32_t ext_007B09C0(uint32_t ctx, uint32_t entry, uint32_t out); // TIFFWriteDirectoryEntryInline
 // Known callee 0x007B10D0: tiffDirEntryGetOrWriteValue (If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.)
-extern uint32_t ext_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out); // tiffDirEntryGetOrWriteValue
 // Known callee 0x007B1030: TiffDirEntryComputeRatioArray (Allocates a buffer of count*elemSize(type) bytes, writes the entry value through ext_007B06F0, then computes one normalized ratio per 8-byte buffer element into the array at arg3; frees the buffer and returns the last ratio result (0 on any failure or zero count).)
-extern uint32_t ext_007B1030(uint32_t ctx, uint32_t entry, uint32_t out); // TiffDirEntryComputeRatioArray
-extern uint32_t ext_007B1110(uint32_t ctx, uint32_t entry, uint32_t out); // call_TIFFWriteDirectoryEntryValue
 // Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 
 namespace {
 
@@ -7527,14 +7243,14 @@ uint32_t fn_007B12E0(uint32_t entry, uint32_t unusedA2, uint32_t buf) {
     switch (type) {
     case 1:   // BYTE: 16-bit slots, unsigned
     case 6: { // SBYTE: 16-bit slots, signed
-        if (ext_007B08E0(entry, entry, buf) == 0) return 0;
+        if (ext_007B08E0(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), reinterpret_cast<void*>(static_cast<uintptr_t>(buf))) == 0) return 0;
         const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
         ExpandU16ToDouble(GuestPtr(buf), n, type != 1);
         return 1;
     }
     case 3:   // SHORT: unsigned
     case 8: { // SSHORT: signed
-        if (ext_007B09C0(entry, entry, buf) == 0) return 0;
+        if (ext_007B09C0(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), reinterpret_cast<void*>(static_cast<uintptr_t>(buf))) == 0) return 0;
         const int32_t n = static_cast<int32_t>(lift_field<uint32_t>(GuestPtr(entry), 4));
         ExpandU16ToDouble(GuestPtr(buf), n, type != 3);
         return 1;
@@ -7577,17 +7293,11 @@ uint32_t fn_007B12E0(uint32_t entry, uint32_t unusedA2, uint32_t buf) {
 // [0x007B1200] sub_007B1200 (224 bytes)
 namespace lift_007B1200 {
 // Known callee 0x007B06A0: CheckKeyOrForwardToCallback (Returns 1 if a3 equals a2->field_0x04; otherwise looks up an entry for (a1, a2->field_0x00), forwards (a1->field_0x00, 0xAB1430, entry->field_0x10) to the callback, and returns 0.)
-extern uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3); // CheckKeyOrForwardToCallback
 // Known callee 0x0079AF40: AllocGlobalMemory (Calls KERNEL32!GlobalAlloc(uFlags=0, dwBytes=size) through the IAT slot and returns the HGLOBAL. Cdecl caller cleans up the argument.)
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
 // Known callee 0x007B12E0: TiffDirEntryExpandValuesToDouble (Dispatches on a TIFF directory entry's type, fetches its values into buf via a per-type helper, then expands them in place into count doubles; unknown types go through a cached-entry lookup and the optional hook.)
-extern uint32_t ext_007B12E0(void* a1, void* a2, void* buf); // TiffDirEntryExpandValuesToDouble
 // Known callee 0x007AF5E0: LookupEntryByKeyWithFallback (Looks up a cached entry by (a1, a2) with key2 = 0; if not found, dispatches a fallback hook with a2 and returns the (null) result.)
-extern uint32_t ext_007AF5E0(uint32_t a1, uint32_t a2); // LookupEntryByKeyWithFallback
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 extern int mem_00AB14E4;
 
 // @name TIFFReadDirectoryEntryUniformDouble
@@ -7612,7 +7322,7 @@ uint32_t fn_007B1200(void* a1, void* a2, double* out) {
     }
 
     uint32_t result = count;
-    if (ext_007B12E0(a1, a2, values) != 0) {
+    if (ext_007B12E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(values))) != 0) {
         bool uniform = true;
         for (uint32_t i = 1; i < count; ++i) {
             // x87 fcomp leaves C3 set for both equal and unordered operands.
@@ -7645,7 +7355,6 @@ uint32_t fn_007B1200(void* a1, void* a2, double* out) {
 // [0x007BCCA0] sub_007BCCA0 (744 bytes)
 namespace lift_007BCCA0 {
 // Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
 
 // @name encodeBitPlaneRle_007BCCA0
 // @summary Encodes a dword array into the stream buffer one byte-plane at a time (shifts 24/16/8/0), emitting RLE runs of >=4 equal masked values and literal chunks; flushes via 0x0079B850 when the buffer runs low and returns 0xFFFFFFFF if that flush fails.
@@ -7794,7 +7503,6 @@ uint32_t fn_007BCCA0(void* a1, void* a2, int32_t a3) {
 // [0x007BC8B0] sub_007BC8B0 (782 bytes)
 namespace lift_007BC8B0 {
 // Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
 
 // @name encodeWordBitPlaneRle_007BC8B0
 // @summary Encodes a 16-bit word array into the stream buffer as two byte planes (high byte, then low byte), emitting RLE runs of 4..129 equal masked values (header = runLen+126), short equal pairs/triples as run headers, and literal chunks of up to 127; flushes via 0x0079B850 when the buffer runs low and returns 0xFFFFFFFF if that flush fails.
@@ -7963,9 +7671,7 @@ namespace lift_007BEA30 {
 
 
 // Known callee 0x007AF620: ForwardToCallbackWithArgPtr (If the global callback pointer is set, call it cdecl with (a1, a2, &a3) and return.)
-extern void ext_007AF620(); // ForwardToCallbackWithArgPtr
 // Known callee 0x0079B140: DispatchThreeArgsToOptionalHook (If the global hook pointer mem_00AAFC2C is non-null, call it with (a1, a2, &a3); otherwise do nothing.)
-extern void ext_0079B140(); // DispatchThreeArgsToOptionalHook
 // Pushed constant addresses passed as the second argument to the callees.
 extern int mem_00AB2470;
 extern int mem_00AB24E4;
@@ -8214,9 +7920,7 @@ L_end:
 // [0x007BEE40] sub_007BEE40 (902 bytes)
 namespace lift_007BEE40 {
 // Known callee 0x0079B850: flushStreamBuffer (Flushes the stream write buffer, optionally applying byte lookup encoding, and resets buffer state.)
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
 // Known callee 0x007BF2B0: Unknown::FillMinusOneTable (Fills 1125 blocks of 8 dwords (stride 8, walking backward 0x40 per block) plus one trailing dword in a table at self->+0x5c+0x11940 with -1.)
-extern void ext_007BF2B0(void* self); // FillMinusOneTable
 
 // 32-bit guest addresses are carried as uint32_t and converted only at the access.
 static inline uint8_t* lift_addr(uint32_t a) {
@@ -8446,9 +8150,6 @@ namespace lift_007BE660 {
 // @field LzwEntry +0x07 BYTE first
 
 
-extern void ext_007AF620(uint32_t a1, void* a2, uint32_t a3); // ForwardToCallbackWithArgPtr
-extern void ext_007BEA10(void* self); // ForwardObjectFieldsToOptionalHook
-extern void ext_0079B140(uint32_t a1, void* a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 
 extern int mem_00AB2470;
 extern int mem_00AB2434;
@@ -8512,7 +8213,7 @@ int fn_007BE660(void* self, uint8_t* dst, int32_t count) {
     while (rem > 0) {
         int32_t avail = lift_field<int32_t>(ctx, 0x4C);
         if (avail < width) {
-            ext_007AF620(lift_field<uint32_t>(S, 0x00), &mem_00AB2470, lift_field<uint32_t>(S, 0x16C));
+            ext_007AF620(lift_field<uint32_t>(S, 0x00), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB2470)), lift_field<uint32_t>(S, 0x16C));
             break;
         }
 
@@ -8540,7 +8241,7 @@ int fn_007BE660(void* self, uint8_t* dst, int32_t count) {
             nextFree = base + 0x810;
             limit = base + 0xFF0;
             if (avail2 < 9) {
-                ext_007AF620(lift_field<uint32_t>(S, 0x00), &mem_00AB2470, lift_field<uint32_t>(S, 0x16C));
+                ext_007AF620(lift_field<uint32_t>(S, 0x00), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB2470)), lift_field<uint32_t>(S, 0x16C));
                 break;
             }
 
@@ -8640,7 +8341,7 @@ int fn_007BE660(void* self, uint8_t* dst, int32_t count) {
         return 1;
     }
 
-    ext_0079B140(lift_field<uint32_t>(S, 0x00), &mem_00AB2434, lift_field<uint32_t>(S, 0x164), static_cast<uint32_t>(rem));
+    (static_cast<void>(static_cast<uint32_t>(rem)), ext_0079B140(lift_field<uint32_t>(S, 0x00), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AB2434)), lift_field<uint32_t>(S, 0x164)));
     return 0;
 }
 
@@ -8661,23 +8362,10 @@ namespace lift_007B0A40 {
 // @field TiffFieldInfo +0x0f uint8_t pass_count
 
 
-void* ext_007AF5E0(void* a1, uint32_t a2);
-void* ext_007B04C0(void* a1, uint32_t size, uint32_t arg3);
-uint32_t ext_007B08E0(void* ctx, void* entry, void* buf);
-uint32_t ext_007B09C0(void* ctx, void* entry, void* out);
-uint32_t ext_007B10D0(void* ctx, void* entry, void* out);
-uint32_t ext_007B1030(void* ctx, void* entry, void* out);
-uint32_t ext_007B1110(void* ctx, void* entry, void* out);
-uint32_t ext_007B0E70(void* ctx, void* entry, void* out);
-uint32_t ext_00798FF0(void* ctx, ...);
-uint32_t ext_0079AF50(void* hMem);
-uint32_t ext_007B06A0(void* a1, void* a2, uint32_t a3);
-float ext_007B0FC0(void* a, void* b);
-float ext_007B0ED0(void* a1, void* a2);
 
 uint32_t fn_007B0A40(void* ctx, void* entry) {
     uint16_t tag = lift_field<uint16_t>(entry, 0x00);
-    void* field_info = ext_007AF5E0(ctx, tag);
+    void* field_info = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007AF5E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), tag)));
     uint32_t count = lift_field<uint32_t>(entry, 0x04);
     uint32_t result = 0;
 
@@ -8689,13 +8377,13 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
         switch (type) {
             case 1:  // BYTE
             case 6:  // SBYTE
-                buf = ext_007B04C0(ctx, count * 2, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count * 2, 0x009993FC)));
                 if (buf != nullptr) {
                     ok = ext_007B08E0(ctx, entry, buf);
                 }
                 break;
             case 2:  // ASCII
-                buf = ext_007B04C0(ctx, count + 1, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count + 1, 0x009993FC)));
                 if (buf != nullptr) {
                     ok = ext_007B0E70(ctx, entry, buf);
                     if (ok != 0) {
@@ -8705,35 +8393,35 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
                 break;
             case 3:  // SHORT
             case 8:  // SSHORT
-                buf = ext_007B04C0(ctx, count * 2, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count * 2, 0x009993FC)));
                 if (buf != nullptr) {
                     ok = ext_007B09C0(ctx, entry, buf);
                 }
                 break;
             case 4:  // LONG
             case 9:  // SLONG
-                buf = ext_007B04C0(ctx, count << 2, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count << 2, 0x009993FC)));
                 if (buf != nullptr) {
-                    ok = ext_007B10D0(ctx, entry, buf);
+                    ok = ext_007B10D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
                 }
                 break;
             case 5:   // RATIONAL
             case 10:  // SRATIONAL
-                buf = ext_007B04C0(ctx, count * 4, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count * 4, 0x009993FC)));
                 if (buf != nullptr) {
-                    ok = ext_007B1030(ctx, entry, buf);
+                    ok = ext_007B1030(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
                 }
                 break;
             case 11:  // FLOAT
-                buf = ext_007B04C0(ctx, count * 4, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count * 4, 0x009993FC)));
                 if (buf != nullptr) {
-                    ok = ext_007B10D0(ctx, entry, buf);
+                    ok = ext_007B10D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
                 }
                 break;
             case 12:  // DOUBLE
-                buf = ext_007B04C0(ctx, count << 3, 0x009993FC);
+                buf = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007B04C0(reinterpret_cast<uint32_t*>(ctx), count << 3, 0x009993FC)));
                 if (buf != nullptr) {
-                    ok = ext_007B1110(ctx, entry, buf);
+                    ok = ext_007B1110(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
                 }
                 break;
             default:
@@ -8743,14 +8431,14 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
         if (ok != 0) {
             uint8_t pass_count = lift_field<uint8_t>(field_info, 0x0F);
             if (pass_count != 0) {
-                result = ext_00798FF0(ctx, tag, lift_field<uint32_t>(entry, 0x04), buf);
+                result = ((static_cast<void>(buf), ext_00798FF0(ctx, tag, lift_field<uint32_t>(entry, 0x04))), static_cast<uint32_t>(0));
             } else {
-                result = ext_00798FF0(ctx, tag, buf);
+                result = (ext_00798FF0(ctx, tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf))), static_cast<uint32_t>(0));
             }
         }
 
         if (buf != nullptr) {
-            ext_0079AF50(buf);
+            ext_0079AF50(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)));
         }
         return result;
     }
@@ -8781,9 +8469,9 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
                     val = mask_table[type] & lift_field<uint32_t>(entry, 0x08);
                 }
                 if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
-                    return ext_00798FF0(ctx, tag, 1, &val);
+                    return ((static_cast<void>(&val), ext_00798FF0(ctx, tag, 1u)), static_cast<uint32_t>(0));
                 }
-                return ext_00798FF0(ctx, tag, val);
+                return (ext_00798FF0(ctx, tag, val), static_cast<uint32_t>(0));
             } else {
                 if (byte_order == 0x4D4D) {
                     uint32_t* shift_table = lift_field<uint32_t*>(ctx, 0x15C);
@@ -8797,9 +8485,9 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
                     val = masked;
                 }
                 if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
-                    return ext_00798FF0(ctx, tag, 1, &val);
+                    return ((static_cast<void>(&val), ext_00798FF0(ctx, tag, 1u)), static_cast<uint32_t>(0));
                 }
-                return ext_00798FF0(ctx, tag, val & 0xFFFF);
+                return (ext_00798FF0(ctx, tag, val & 0xFFFFu), static_cast<uint32_t>(0));
             }
         }
         case 2:  // ASCII
@@ -8807,7 +8495,7 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
             uint32_t buf_val = 0;
             if (ext_007B0E70(ctx, entry, &buf_val) != 0) {
                 reinterpret_cast<uint8_t*>(&buf_val)[1] = 0;
-                return ext_00798FF0(ctx, tag, &buf_val);
+                return (ext_00798FF0(ctx, tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&buf_val))), static_cast<uint32_t>(0));
             }
             return 0;
         }
@@ -8815,21 +8503,24 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
         case 10:  // SRATIONAL
         case 11:  // FLOAT
         {
-            float fval = (type == 11) ? ext_007B0FC0(ctx, entry) : ext_007B0ED0(ctx, entry);
+            float fval = (type == 11) ? ext_007B0FC0(ctx, entry) : ext_007B0ED0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)));
             if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
-                return ext_00798FF0(ctx, tag, 1, &fval);
+                return ((static_cast<void>(&fval), ext_00798FF0(ctx, tag, 1u)), static_cast<uint32_t>(0));
             }
-            return ext_00798FF0(ctx, tag, static_cast<double>(fval));
+            double dval = static_cast<double>(fval);
+            uint32_t dlo = 0;
+            std::memcpy(&dlo, &dval, sizeof(dlo));
+            return (ext_00798FF0(ctx, tag, dlo), static_cast<uint32_t>(0));
         }
         case 12:  // DOUBLE
         {
             uint32_t dwords[2] = {0, 0};
-            if (ext_007B1110(ctx, entry, dwords) != 0) {
+            if (ext_007B1110(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dwords))) != 0) {
                 uint32_t set_ok;
                 if (lift_field<uint8_t>(field_info, 0x0F) != 0) {
-                    set_ok = ext_00798FF0(ctx, tag, 1, dwords);
+                    set_ok = ((static_cast<void>(dwords), ext_00798FF0(ctx, tag, 1u)), static_cast<uint32_t>(0));
                 } else {
-                    set_ok = ext_00798FF0(ctx, tag, dwords[0], dwords[1]);
+                    set_ok = ((static_cast<void>(dwords[1]), ext_00798FF0(ctx, tag, dwords[0])), static_cast<uint32_t>(0));
                 }
                 return set_ok != 0 ? 1 : 0;
             }
@@ -8844,15 +8535,10 @@ uint32_t fn_007B0A40(void* ctx, void* entry) {
 // [0x007B16E0] sub_007B16E0 (224 bytes)
 namespace lift_007B16E0 {
 // Known callee 0x007B0A40: TIFFFetchNormalTag (Fetches a normal TIFF directory tag entry and sets the corresponding field on the TIFF context.)
-extern uint32_t ext_007B0A40(void* ctx, void* entry); // TIFFFetchNormalTag
 // Known callee 0x007B04C0: AllocZeroOrNotifyHook (Allocates a zeroed global block of the given size; on failure, dispatches (*out, 0x00AB13D8, arg3) to the optional hook and returns 0.)
-extern uint32_t ext_007B04C0(uint32_t* out, uint32_t size, uint32_t arg3); // AllocZeroOrNotifyHook
 // Known callee 0x007B10D0: tiffDirEntryGetOrWriteValue (If entry->field_04 == 1, store inline entry->field_08 to *out and return 1; otherwise call ext_007B06F0 and return 1 on success, 0 on failure.)
-extern uint32_t ext_007B10D0(uint32_t ctx, uint32_t entry, uint32_t out); // tiffDirEntryGetOrWriteValue
 // Callee 0x00798FF0: sub_00798FF0 (32B), called as (ctx, tag, buf)
-extern uint32_t ext_00798FF0(void* ctx, uint32_t tag, uint32_t buf); // forwardWithArgAddress
 // Known callee 0x0079AF50: FreeGlobalMemory (Frees the global memory handle passed as its single stack argument via GlobalFree and returns GlobalFree's result.)
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
 // .rdata string "for \"ReferenceBlackWhite\" array"
 extern int mem_00999410; // "for \"ReferenceBlackWhite\" array"
 
@@ -8883,7 +8569,7 @@ uint32_t fn_007B16E0(void* ctx, void* entry) {
             for (uint32_t i = 0; i < count; ++i) {
                 dst[i] = static_cast<float>(static_cast<int64_t>(src[i]));
             }
-            result = ext_00798FF0(ctx, tag, second);
+            result = (ext_00798FF0(ctx, tag, second), static_cast<uint32_t>(0));
             ext_0079AF50(second);
         }
     }
@@ -8897,9 +8583,6 @@ uint32_t fn_007B16E0(void* ctx, void* entry) {
 
 // [0x007BD7D0]
 namespace lift_007BD7D0 {
-extern int32_t ext_007C1B00(void* strm_ptr, int32_t flush); // deflate
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
-extern void ext_0079B140(uint32_t a1, uint32_t a2, ...); // DispatchThreeArgsToOptionalHook
 
 extern uint32_t mem_00AB22C4;
 extern uint32_t mem_00999BAC; // "ZIPEncode"
@@ -8927,7 +8610,7 @@ extern uint32_t fn_007BD7D0(void* a1, uint32_t a2, uint32_t a3) {
     if (ext_007C1B00(strm, 0) != 0) {
         uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
         uint32_t name = *reinterpret_cast<uint32_t*>(tif);
-        ext_0079B140(mem_00999BAC, mem_00AB22C4, name, msg);
+        (static_cast<void>(msg), ext_0079B140(mem_00999BAC, mem_00AB22C4, name));
         return 0;
     }
 
@@ -8947,7 +8630,7 @@ extern uint32_t fn_007BD7D0(void* a1, uint32_t a2, uint32_t a3) {
         if (ext_007C1B00(strm, 0) != 0) {
             uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
             uint32_t name = *reinterpret_cast<uint32_t*>(tif);
-            ext_0079B140(mem_00999BAC, mem_00AB22C4, name, msg);
+            (static_cast<void>(msg), ext_0079B140(mem_00999BAC, mem_00AB22C4, name));
             return 0;
         }
     }
@@ -8956,9 +8639,6 @@ extern uint32_t fn_007BD7D0(void* a1, uint32_t a2, uint32_t a3) {
 
 // [0x007BD870]
 namespace lift_007BD870 {
-int32_t ext_007C1B00(void* strm_ptr, int32_t flush);
-    uint32_t ext_0079B850(void* a1);
-    void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 
 // @name finishDeflateStream
 // @summary Finishes zlib deflate compression on a stream, flushing output buffers and reporting errors on failure.
@@ -8995,7 +8675,7 @@ extern int32_t fn_007BD870(void* stream) {
 
     uint32_t msg = lift_field<uint32_t>(state, 0x48);
     uint32_t stream_id = lift_field<uint32_t>(stream, 0x0);
-    ext_0079B140(0x00999bb8, 0x00ab2254, stream_id, msg);
+    (static_cast<void>(msg), ext_0079B140(0x00999bb8, 0x00ab2254, stream_id));
     return 0;
 }
 } // namespace lift_007BD870
@@ -9016,12 +8696,6 @@ namespace lift_007B9D00 {
 // @field TIFF +0x160 uint32_t* tif_typemask
 
 
-extern uint32_t ext_007990D0(uint32_t, ...); // call_dispatchIfKeyEnabled
-extern uint32_t ext_007BA4B0(uint32_t, uint32_t, uint32_t, void*, uint32_t, uint32_t); // TIFFWriteDirectoryTagCheckedShortArray
-extern uint32_t ext_007BA690(uint32_t, uint32_t, uint32_t, void*, uint32_t, uint32_t); // writeTiffDirectoryEntry
-extern uint32_t ext_007BA550(void*, uint32_t, uint32_t, void*, uint32_t, const void*); // TiffWriteRationalDirectoryEntry
-extern uint32_t ext_007BA6D0(uint32_t, uint32_t, uint32_t, void*, uint32_t, uint32_t); // TIFFWriteDirectoryEntryChecked
-extern uint32_t ext_007BA470(void*, void*, uint32_t); // TIFFWriteDirectoryEntryByteArray
 
 uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
     uint16_t tag = lift_field<uint16_t>(fip, 0x00);
@@ -9041,16 +8715,16 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
             uint32_t ptr = 0;
             uint32_t wc = writecount;
             if (writecount == 0xFFFF) {
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             } else {
-                ext_007990D0(tif, field_tag, &ptr);
+                ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
             }
-            if (!ext_007BA4B0(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+            if (!ext_007BA4B0(tif, field_type, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), wc & 0xFFFF, ptr)) {
                 return 0;
             }
         } else {
             uint32_t val = 0;
-            ext_007990D0(tif, field_tag, &val);
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
             uint32_t type_idx = lift_field<uint16_t>(dir, 0x02);
             const uint32_t* typemask = lift_field<const uint32_t*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(tif)), 0x160);
             uint32_t masked = typemask[type_idx] & (val & 0xFFFF);
@@ -9069,15 +8743,15 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
             uint32_t ptr = 0;
             uint32_t wc = writecount;
             if (writecount == 0xFFFF) {
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             } else {
-                ext_007990D0(tif, field_tag, &ptr);
+                ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
             }
-            if (!ext_007BA690(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+            if (!ext_007BA690(tif, field_type, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), wc & 0xFFFF, ptr)) {
                 return 0;
             }
         } else {
-            ext_007990D0(tif, field_tag, reinterpret_cast<uint8_t*>(dir) + 0x08);
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(dir) + 0x08)));
         }
         return 1;
     }
@@ -9088,16 +8762,16 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
             uint32_t ptr = 0;
             uint32_t wc = writecount;
             if (writecount == 0xFFFF) {
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             } else {
-                ext_007990D0(tif, field_tag, &ptr);
+                ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
             }
             if (!ext_007BA550(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), field_type, field_tag, dir, wc & 0xFFFF, reinterpret_cast<const void*>(static_cast<uintptr_t>(ptr)))) {
                 return 0;
             }
         } else {
             uint32_t val = 0;
-            ext_007990D0(tif, field_tag, &val);
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
             if (!ext_007BA550(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), field_type, field_tag, dir, writecount, &val)) {
                 return 0;
             }
@@ -9110,17 +8784,17 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
             uint32_t ptr = 0;
             uint32_t wc = writecount;
             if (writecount == 0xFFFF) {
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             } else {
-                ext_007990D0(tif, field_tag, &ptr);
+                ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
             }
-            if (!ext_007BA690(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
+            if (!ext_007BA690(tif, field_type, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), wc & 0xFFFF, ptr)) {
                 return 0;
             }
         } else {
             uint32_t val = 0;
-            ext_007990D0(tif, field_tag, &val);
-            if (!ext_007BA690(tif, field_type, field_tag, dir, writecount, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+            if (!ext_007BA690(tif, field_type, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), writecount, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
                 return 0;
             }
         }
@@ -9132,16 +8806,16 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
             uint32_t ptr = 0;
             uint32_t wc = writecount;
             if (writecount == 0xFFFF) {
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             } else {
-                ext_007990D0(tif, field_tag, &ptr);
+                ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
             }
             if (!ext_007BA6D0(tif, field_type, field_tag, dir, wc & 0xFFFF, ptr)) {
                 return 0;
             }
         } else {
             double val = 0.0;
-            ext_007990D0(tif, field_tag, &val);
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
             if (!ext_007BA6D0(tif, field_type, field_tag, dir, writecount, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
                 return 0;
             }
@@ -9151,14 +8825,14 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
 
     case 2: { // TIFF_ASCII
         uint32_t str_ptr = 0;
-        ext_007990D0(tif, field_tag, &str_ptr);
+        ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&str_ptr)));
         const char* s = reinterpret_cast<const char*>(static_cast<uintptr_t>(str_ptr));
         uint32_t len = 0;
         while (s[len] != '\0') {
             len++;
         }
         lift_field<uint32_t>(dir, 0x04) = len + 1;
-        if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, str_ptr)) {
+        if (!ext_007BA470(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), str_ptr)) {
             return 0;
         }
         return 1;
@@ -9170,22 +8844,22 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
             uint32_t ptr = 0;
             if (writecount == 0xFFFF) {
                 uint32_t wc = 0;
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
                 lift_field<uint32_t>(dir, 0x04) = wc & 0xFFFF;
             } else if (writecount == 0xFFFD) {
                 uint32_t wc = 0;
-                ext_007990D0(tif, field_tag, &wc, &ptr);
+                (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
                 lift_field<uint32_t>(dir, 0x04) = wc;
             } else {
-                ext_007990D0(tif, field_tag, &ptr);
+                ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
             }
-            if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, ptr)) {
+            if (!ext_007BA470(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), ptr)) {
                 return 0;
             }
         } else {
             uint32_t val = 0;
-            ext_007990D0(tif, field_tag, &val);
-            if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
+            if (!ext_007BA470(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)))) {
                 return 0;
             }
         }
@@ -9196,16 +8870,16 @@ uint32_t fn_007B9D00(uint32_t tif, void* dir, const void* fip) {
         uint32_t ptr = 0;
         if (writecount == 0xFFFF) {
             uint32_t wc = 0;
-            ext_007990D0(tif, field_tag, &wc, &ptr);
+            (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             lift_field<uint32_t>(dir, 0x04) = wc & 0xFFFF;
         } else if (writecount == 0xFFFD) {
             uint32_t wc = 0;
-            ext_007990D0(tif, field_tag, &wc, &ptr);
+            (static_cast<void>(&ptr), ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&wc))));
             lift_field<uint32_t>(dir, 0x04) = wc;
         } else {
-            ext_007990D0(tif, field_tag, &ptr);
+            ext_007990D0(tif, field_tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&ptr)));
         }
-        if (!ext_007BA470(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)), dir, ptr)) {
+        if (!ext_007BA470(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(tif)))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), ptr)) {
             return 0;
         }
         return 1;
@@ -9231,8 +8905,6 @@ static inline uint32_t& field_u32(void* base, uintptr_t off) {
     return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(base) + off);
 }
 
-extern int32_t ext_007C1A30(void* strm_ptr, int32_t level, int32_t strategy); // deflateParams
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 
 // @name ZIPVSetField
 // @class TIFFZipState
@@ -9262,7 +8934,7 @@ uint32_t fn_007BD960(void* self, uint32_t field, void* args) {
         if (ext_007C1A30(strm, level, 0) != 0) {
             uint32_t msg = guest_u32(sub + 0x48);
             uint32_t name = field_u32(self, 0x00);
-            ext_0079B140(0x00999BC8u, 0x00AB2254u, name, msg);
+            (static_cast<void>(msg), ext_0079B140(0x00999BC8u, 0x00AB2254u, name));
             return 0;
         }
     }
@@ -9278,15 +8950,6 @@ namespace lift_007B20F0 {
 // @summary Deletes a temporary file and removes its parent directory if empty, then cleans up the path object.
 // @field TempFileDeleter +0x4c uint8_t shouldDelete
 
-extern void* ext_006B9D20(void* self, void* obj); // initOrCopy_006B9D20
-extern int32_t ext_00783700(void* arg0); // removeUtf8File
-extern void ext_00788D00(void* self); // resetCounters
-extern int32_t ext_006BA2F0(void* self, int8_t c); // StrLastIndexOfChar_006BA2F0
-extern int32_t ext_006E7460(void* self); // getField_0x0
-extern bool ext_00789120(const char* path); // isDirectoryEmpty
-extern void ext_00788F40(void* self, const char* dirPath); // DeleteDirectoryContents
-extern void ext_00788D10(void* self); // FileFindCursor::closeFindIfOpen
-extern void ext_006B9D70(void* self); // FbxImporter::thunk_detachAndRelease
 
 void fn_007B20F0(void* self) {
     if (lift_field<uint8_t>(self, 0x4c) != 0) {
@@ -9297,8 +8960,8 @@ void fn_007B20F0(void* self) {
         uint8_t cursor[0x658];
         ext_00788D00(cursor);
 
-        int32_t lastSlash = ext_006BA2F0(self, '/');
-        int32_t lastBackslash = ext_006BA2F0(self, '\\');
+        int32_t lastSlash = static_cast<int32_t>(ext_006BA2F0(self, '/'));
+        int32_t lastBackslash = static_cast<int32_t>(ext_006BA2F0(self, '\\'));
         int32_t lastSep = std::max(lastSlash, lastBackslash);
 
         const char* fullPath = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(self)));
@@ -9319,9 +8982,6 @@ void fn_007B20F0(void* self) {
 
 // [0x007B23E0]
 namespace lift_007B23E0 {
-extern void ext_007B20F0(void* self); // TempFileDeleter::destroy
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_006D2250(void* self); // ResetAndFreeBuffer156
 
 // @name TempFileDeleterList::clear
 // @class TempFileDeleterList
@@ -9356,9 +9016,6 @@ void fn_007B23E0(void* self) {
 
 // [0x007B22B0]
 namespace lift_007B22B0 {
-extern uint32_t __cdecl ext_0079E900(uint32_t arg1, uint32_t arg2); // dispatchSingletonAction_0079E900
-extern void __thiscall ext_007B23E0(void* self); // TempFileDeleterList::clear
-extern void __thiscall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
 
 // @name TempFileDeleterList::~TempFileDeleterList
 // @class TempFileDeleterList
@@ -9376,11 +9033,6 @@ void __thiscall sub_007B22B0(void* self) {
 
 // [0x007B82E0]
 namespace lift_007B82E0 {
-void ext_007B7A90(uint8_t* buf, uint32_t n);
-uint16_t ext_007B77D0(void);
-int32_t ext_007B7830(void);
-int32_t ext_0079EEC0(void);
-void ext_0079EED0(int32_t offset);
 
 extern uint32_t mem_0099982C;
 extern uint32_t mem_00999830;
@@ -9836,13 +9488,6 @@ namespace lift_007BE050 {
 // @field Stream +0x1e4 int32_t field_0x1e4
 
 
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
-extern void ext_007AF620(uint32_t a1, uint32_t a2, uint32_t a3); // ForwardToCallbackWithArgPtr
-extern void __cdecl ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
-extern int32_t ext_007BF4E0(void* self); // InitSnapshotRecordAndSwapCallbacks
-extern uint32_t __cdecl ext_0079AFE0(void* dst, uint32_t val, uint32_t size); // memset_impl
 
 int32_t __cdecl fn_007BE050(void* self, const uint8_t* src, int32_t len) {
     uint8_t* base = lift_field<uint8_t*>(self, 0x1d8);
@@ -10120,29 +9765,6 @@ namespace lift_007B9660 {
 // @field TiffContext +0x214 uint32_t* fieldinfo
 // @field TiffContext +0x218 int32_t nfields
 
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
-extern uint32_t ext_0079B850(void* a1); // flushStreamBuffer
-extern uint32_t ext_0079AF50(uint32_t hMem); // FreeGlobalMemory
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
-extern uint32_t ext_007BAB60(void* self); // TIFFLinkDirectory
-extern void ext_0079B010(void* dst, const void* src, uint32_t count); // CopyMemoryForward
-extern uint32_t ext_007BA690(void* tif, uint32_t type, uint32_t tag, void* dir, uint32_t n, uint32_t val); // writeTiffDirectoryEntry
-extern void ext_007BA200(void* self, uint16_t tag, void* out, uint32_t val); // BuildMaskedValueResult
-extern uint32_t ext_007BA3E0(void* tif, uint32_t tag, void* dir, uint32_t type, void* val); // TIFFWriteDirectoryTagShortPerSample
-extern uint32_t ext_007BA550(void* a1, uint32_t a2, uint32_t a3, void* out, uint32_t n, const void* src); // TiffWriteRationalDirectoryEntry
-extern uint32_t ext_007BA270(void* tif, uint32_t tag, void* dir); // TIFFWriteDirectoryTagShortPerSample
-extern int32_t ext_007AF500(void* self); // computeSizeClass (descriptive; owner class not yet identified)
-extern uint32_t ext_007BA300(void* tif, int32_t size_class, uint32_t tag, void* dir); // TIFFWriteDirectoryTagDoublePerSample
-extern uint32_t ext_007BA3A0(void* tif, uint32_t tag, void* dir); // TIFFWriteDirectoryTagShortPair_007BA3A0
-extern uint32_t ext_007BAA10(void* tif, void* dir); // call_TIFFWriteDirectoryEntryByteArray
-extern uint32_t ext_007BA980(void* tif, void* dir); // TIFFWriteDirectoryTagColormap
-extern uint32_t ext_007B9D00(void* tif, void* dir, const void* fip); // TIFFWriteNormalTag
-extern void ext_007AF010(uint8_t* buffer, uint32_t count); // swapBytePairsInBuffer
-extern void ext_007AF040(uint8_t* data, uint32_t count); // ByteSwapDwordArray
-extern void ext_007AEFD0(uint8_t* p); // SwapFirstTwoBytes
-extern void ext_007AEFF0(void* ptr); // ByteSwap32InPlace
-extern void ext_00799150(void* self); // freeGlobalHandleFields_00799150
-extern uint32_t ext_007994A0(void* self); // DecoderContext::ResetAndInit
 
 uint32_t fn_007B9660(void* tif_ptr) {
     uint8_t* tif = static_cast<uint8_t*>(tif_ptr);
@@ -10249,7 +9871,7 @@ uint32_t fn_007B9660(void* tif_ptr) {
             case 25: {
                 uint32_t tag = (lift_field<uint32_t>(tif, 0x0C) & 0x400) ? 0x144u : 0x111u;
                 if (tag == lift_field<uint32_t>(fip, 0x00)) {
-                    if (!ext_007BA690(tif, 4, tag, dir, lift_field<uint32_t>(td, 0xB4), lift_field<uint32_t>(td, 0xB8))) {
+                    if (!ext_007BA690(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), 4, tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), lift_field<uint32_t>(td, 0xB4), lift_field<uint32_t>(td, 0xB8))) {
                         ext_0079AF50(data_hmem);
                         return 0;
                     }
@@ -10261,7 +9883,7 @@ uint32_t fn_007B9660(void* tif_ptr) {
             case 26: {
                 uint32_t tag = (lift_field<uint32_t>(tif, 0x0C) & 0x400) ? 0x145u : 0x117u;
                 if (tag == lift_field<uint32_t>(fip, 0x00)) {
-                    if (!ext_007BA690(tif, 4, tag, dir, lift_field<uint32_t>(td, 0xB4), lift_field<uint32_t>(td, 0xBC))) {
+                    if (!ext_007BA690(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), 4, tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), lift_field<uint32_t>(td, 0xB4), lift_field<uint32_t>(td, 0xBC))) {
                         ext_0079AF50(data_hmem);
                         return 0;
                     }
@@ -10274,7 +9896,7 @@ uint32_t fn_007B9660(void* tif_ptr) {
                 ext_007BA200(tif, 0x116, dir, lift_field<uint32_t>(td, 0x38));
                 break;
             case 49:
-                if (!ext_007BA3E0(tif, 0x140, dir, 3, td + 0x68)) {
+                if (!ext_007BA3E0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), 0x140, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)), 3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(td + 0x68)))) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
@@ -10316,19 +9938,19 @@ uint32_t fn_007B9660(void* tif_ptr) {
                 dir_next += 12;
                 break;
             case 32:
-                if (!ext_007BA270(tif, lift_field<uint32_t>(fip, 0x00), dir)) {
+                if (!ext_007BA270(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), lift_field<uint32_t>(fip, 0x00), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)))) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
                 break;
             case 33:
-                if (!ext_007BA300(tif, ext_007AF500(tif), lift_field<uint32_t>(fip, 0x00), dir)) {
+                if (!ext_007BA300(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), static_cast<uint32_t>(ext_007AF500(tif)), lift_field<uint32_t>(fip, 0x00), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)))) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
                 break;
             case 37:
-                if (!ext_007BA3A0(tif, lift_field<uint32_t>(fip, 0x00), dir)) {
+                if (!ext_007BA3A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), lift_field<uint32_t>(fip, 0x00), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)))) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
@@ -10340,13 +9962,13 @@ uint32_t fn_007B9660(void* tif_ptr) {
                 }
                 break;
             case 27:
-                if (!ext_007BA980(tif, dir)) {
+                if (!ext_007BA980(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dir)))) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
                 break;
             case 46: {
-                if (!ext_007B9D00(tif, dir, fip)) {
+                if (!ext_007B9D00(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), dir, fip)) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
@@ -10364,7 +9986,7 @@ uint32_t fn_007B9660(void* tif_ptr) {
                 break;
             }
             default:
-                if (!ext_007B9D00(tif, dir, fip)) {
+                if (!ext_007B9D00(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tif)), dir, fip)) {
                     ext_0079AF50(data_hmem);
                     return 0;
                 }
@@ -10442,8 +10064,6 @@ extern void* mem_009252AC;
 extern uint32_t mem_00999784;
 extern uint8_t mem_00B61219;
 
-extern int32_t __cdecl ext_0079EBE0(void); // call_getGlobal
-extern void __cdecl ext_007AA510(uint32_t idx); // cacheSlotEntry
 
 [[maybe_unused]] static void __cdecl writeByte_007B7720(uint8_t val) {
     using FwriteFn = size_t(__cdecl*)(const void*, size_t, size_t, void*);
@@ -10568,8 +10188,6 @@ void __cdecl fn_007B7130(void* chunk) {
 
 // [0x007B3CB0] sub_007B3CB0 (64 bytes)
 namespace lift_007B3CB0 {
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
-extern void* ext_007B3380(void* chunk); // alloc3dsChunkData
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -10587,9 +10205,6 @@ void* fn_007B3CB0(void** slot, uint32_t value) {
 
 // [0x007B2530]
 namespace lift_007B2530 {
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
-extern void* ext_007B3380(void* node); // alloc3dsChunkData
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 
 // @name insert3dsNodeB030
 // @summary Allocates a 0xB030 3DS chunk node, initializes its data word to 0xFFFF, and inserts it into a sorted list.
@@ -10605,10 +10220,6 @@ void fn_007B2530(void* list) {
 
 // [0x007B2BD0]
 namespace lift_007B2BD0 {
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
-extern void* ext_007B3380(void* chunk); // alloc3dsChunkData
-extern char* ext_007B2480(const char* src); // StrDup
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 
 // @name add3dsChunk0x80F0
 // @summary Sets chunk ID 0x80F0 on a 3DS chunk, allocates its data buffer, duplicates the name string into it, and inserts it into a sorted list.
@@ -10630,9 +10241,6 @@ void fn_007B2BD0(void* list, void* chunk) {
 
 // [0x007B2910] sub_007B2910 (176 bytes)
 namespace lift_007B2910 {
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
-extern void* ext_007B3380(void* slot); // alloc3dsChunkData
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 extern int mem_00925208;
 
 // @name AllocRecordTable_007B2910
@@ -10678,8 +10286,6 @@ namespace lift_007B70E8 {
 // @field Chunk3ds +0x18 uint8_t field_0x18
 
 
-extern uint32_t ext_0079EB80(uint32_t arg); // resolveGlobalTableFlag
-extern void ext_007B7130(void* chunk); // free3dsChunkData
 
 void __cdecl fn_007B70E8(void* chunk) {
     uint8_t flag = lift_field<uint8_t>(chunk, 0x18);
@@ -10692,7 +10298,6 @@ void __cdecl fn_007B70E8(void* chunk) {
 // [0x007B2CD0]
 namespace lift_007B2CD0 {
 extern uint32_t mem_009251D8; // "&|b"
-extern void __cdecl ext_007B7130(void* chunk); // free3dsChunkData
 
 // @name free3dsChunkTree
 // @summary Recursively frees a 3DS chunk's payload data, sibling/child chunk pointers at +0x14 and +0x10, the chunk itself, and nulls *chunkPtr.
@@ -10723,11 +10328,6 @@ void __cdecl fn_007B2CD0(void** chunkPtr) {
 
 // [0x007B24C0]
 namespace lift_007B24C0 {
-extern void ext_007B2C20(void** slot); // AllocBlock1C_CacheOnNull
-extern void* ext_007B3380(void* node); // alloc3dsChunkData
-extern char* ext_007B2480(const char* src); // StrDup
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
-extern void ext_007B2BD0(void* list, const char* name); // add3dsChunk0x80F0
 
 // @name insert3dsNodeB010
 // @class Scene3ds
@@ -10742,14 +10342,12 @@ void fn_007B24C0(const char* name, uint16_t field4, uint16_t field6, const char*
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + 6) = field6;
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(data) + 8) = 0xFFFF;
     ext_007B2E50(list, node);
-    ext_007B2BD0(node, childName);
+    ext_007B2BD0(node, const_cast<void*>(static_cast<const void*>(childName)));
 }
 } // namespace lift_007B24C0
 
 // [0x007B2D20]
 namespace lift_007B2D20 {
-extern void __cdecl ext_007B2CD0(void** chunkPtr); // free3dsChunkTree
-extern void __cdecl ext_007B7130(void* chunk); // free3dsChunkData
 extern uint32_t mem_009996FC;
 
 // @name clear3dsChunk
@@ -10789,10 +10387,6 @@ void __cdecl fn_007B2D20(void* chunk) {
 
 // [0x007B2760]
 namespace lift_007B2760 {
-extern void* __cdecl ext_007B2570(uint32_t value, void* list); // AllocNodeAndInsert_007B2570
-extern void __cdecl ext_007B2530(void* list); // insert3dsNodeB030
-extern void __cdecl ext_007B24C0(const char* name, uint16_t field4, uint16_t field6, const char* childName, void* list); // insert3dsNodeB010
-extern void __cdecl ext_007B25C0(uint32_t count, void* out, const void* recordsA, uint32_t flag32, void* node); // AllocRecordTable_007B25C0
 
 // @name insert3dsObjectChunk_007B2760
 // @summary Allocates a 0xB004 or 0xB006 3DS chunk node, inserts it into a list, adds 0xB030 and 0xB010 child chunks, and clones record tables into it.
@@ -10813,7 +10407,7 @@ extern void* __cdecl sub_007B2760(
     void* node = ext_007B2570(chunkId, list);
     ext_007B2530(node);
     ext_007B24C0(name, field4, field6, childName, node);
-    ext_007B25C0(count, out, recordsA, flag32, node);
+    ext_007B25C0(count, reinterpret_cast<void**>(out), recordsA, flag32, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), static_cast<const void*>(nullptr), static_cast<uint32_t>(0));
     return node;
 }
 } // namespace lift_007B2760
@@ -10821,15 +10415,10 @@ extern void* __cdecl sub_007B2760(
 // [0x007B2EF0] sub_007B2EF0 (128 bytes)
 namespace lift_007B2EF0 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007B2DF0: ListFindFirstByKey (Walks a singly linked list from head and stores the first node whose dword key matches, or 0 if none.)
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
 // Known callee 0x007B2D20: clear3dsChunk (Recursively frees a 3DS chunk's child/payload data and resets its header fields.)
-extern void ext_007B2D20(void* chunk); // clear3dsChunk
 // Known callee 0x007B2CA0: StoreDwordThroughSlotGated (Ensures slot is allocated via AllocBlock1C_CacheOnNull, then writes value as a DWORD through *slot when gate bytes allow it.)
-extern void ext_007B2CA0(void** slot, DWORD value); // StoreDwordThroughSlotGated
 // Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -10866,11 +10455,8 @@ void fn_007B2EF0(void* list, uint32_t key, uint32_t* out) {
 // [0x007B9310] sub_007B9310 (181 bytes)
 namespace lift_007B9310 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
-extern void ext_007B2EF0(void* list, uint32_t key, uint32_t* out); // SortedList::findOrStoreByKey
 // Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
-extern void* ext_007B3380(uint32_t size); // alloc3dsChunkData
 extern uint8_t mem_00B61219;
 extern uint8_t mem_00B61218;
 
@@ -10905,7 +10491,7 @@ void fn_007B9310(void* arg1, uint32_t mode) {
         return;
     }
 
-    void* buf = ext_007B3380(slot);
+    void* buf = ext_007B3380(reinterpret_cast<void*>(static_cast<uintptr_t>(slot)));
 
     if (mem_00B61218 != 0 && mem_00B61219 == 0) {
         return;
@@ -10921,17 +10507,11 @@ void fn_007B9310(void* arg1, uint32_t mode) {
 // [0x007B93E0] sub_007B93E0 (228 bytes)
 namespace lift_007B93E0 {
 // Known callee 0x007AA510: sub_007AA510 (Caches idx in the first free 8-byte slot of table 0x00B61170 (storing ext_007AA5A0(idx) as its value); if no slot is free, stores idx/ext_007AA5A0(0x16) in the overflow globals. Idx 0 is a no-op.)
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
 // Known callee 0x007B2D80: search_tree (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
-extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
 // Known callee 0x007B2CA0: StoreDwordThroughSlotGated (Ensures slot is allocated via AllocBlock1C_CacheOnNull, then writes value as a DWORD through *slot when gate bytes allow it.)
-extern void ext_007B2CA0(void** slot, DWORD value); // StoreDwordThroughSlotGated
 // Known callee 0x007B2E50: SortedList::insertNode (Inserts node into the sorted singly linked list whose head pointer is at list+0x14, ordering by ext_007B7490(*node) and linking via node+0x10; if list or node is null, first calls ext_007AA510(2) and returns unless mem_00B61219 is set.)
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
 // Known callee 0x007B2EF0: SortedList::findOrStoreByKey (Looks up the first node with the given key in the list head; if found, frees it and overwrites its key, otherwise stores a new node via the out slot and inserts it into the sorted list when the gate globals allow.)
-extern void ext_007B2EF0(void* list, uint32_t key, uint32_t* out); // SortedList::findOrStoreByKey
 // Known callee 0x007B3380: alloc3dsChunkData (Allocates data buffer for a 3DS chunk based on its chunk ID and size)
-extern void* ext_007B3380(uint32_t size); // alloc3dsChunkData
 extern uint8_t mem_00B61219;
 
 // @name Chunk3DS::handleChunkRecord
@@ -10962,7 +10542,7 @@ void fn_007B93E0(void* slot, uint32_t mode) {
     }
 
     // search_tree writes its result through &slot (the local copy of the argument).
-    ext_007B2D80(node, 0x3D3D, &slot);
+    ext_007B2D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), 0x3D3D, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&slot)));
 
     if (slot == nullptr) {
         ext_007B2CA0(&slot, 0x3D3D);
@@ -10971,7 +10551,7 @@ void fn_007B93E0(void* slot, uint32_t mode) {
 
     uint32_t out = 0;
     ext_007B2EF0(slot, 0x3D3E, &out);
-    void* data = ext_007B3380(out);
+    void* data = ext_007B3380(reinterpret_cast<void*>(static_cast<uintptr_t>(out)));
 
     switch (mode) {
     case 0:
@@ -10994,7 +10574,6 @@ void fn_007B93E0(void* slot, uint32_t mode) {
 
 // [0x007B6210]
 namespace lift_007B6210 {
-extern char* ext_007B2480(const char* src); // StrDup
 extern void* (*mem_00925208)(size_t);
 extern void* (*mem_0092522C)(size_t, size_t); // "\n}b"
 
@@ -11342,19 +10921,6 @@ namespace lift_007B52A0 {
 // @field Chunk +0x19 uint8_t field_0x19
 
 
-extern void ext_0079EA90(uint32_t a1); // dispatchEntryByByteIndex
-extern void ext_007B7720(uint8_t val);
-extern void ext_007B7790(uint16_t val); // writeWordToStream
-extern void ext_007B7890(uint32_t val); // writeDwordToStream
-extern void ext_007B78D0(uint32_t val); // writeUInt32ToStream
-extern void ext_007B7970(uint32_t count, const uint8_t* data); // ProcessByteBufferUntilStop
-extern void ext_007B79F0(const char* str); // EmitStringBytes
-extern void ext_007B7A30(const char* str, uint32_t max_len); // writePaddedString
-extern void ext_007B7D90(void* arg); // writeThreeUInt32s
-extern void ext_007B7E40(void* arg); // writeTwoDwordsGated
-extern void ext_007B7EB0(void* arg); // call_writeWordToStream
-extern void ext_007B7F90(void* arg); // writeWordAndThreeDwords
-extern void ext_007B8090(void* arg); // writeMaskedRecordToStream
 
 static void writeDwordArray(void* data, int count, int startOffset = 0) {
     for (int i = 0; i < count; ++i) {
@@ -11703,9 +11269,6 @@ namespace lift_007B2F70 {
 // @field ChunkNode +0x18 uint8_t flags_0x18
 // @field ChunkNode +0x19 uint8_t flags_0x19
 
-    void ext_007AA510(uint32_t idx);
-    void ext_007B2C20(void** slot);
-    void ext_007B6210(void* src, void* dst);
 
     extern uint8_t mem_00B61218;
     extern uint8_t mem_00B61219;
@@ -11797,17 +11360,6 @@ namespace lift_007B1980 {
 // @field TIFF +0x208 void* tif_closeproc
 // @field TIFF +0x20C void* tif_sizeproc
 
-extern int32_t ext_007B1920(const char* mode, uint32_t a2); // ParseFileModeFlags
-extern uint32_t ext_0079AF40(uint32_t size); // AllocGlobalMemory
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3); // DispatchThreeArgsToOptionalHook
-extern uint32_t ext_0079AFE0(void* dst, uint32_t val, uint32_t size); // memset_impl
-extern void ext_007AF800(void* self); // VTableObject::installCallbacks
-extern void ext_00798870(void* tif); // TIFFClose
-extern void ext_007AEFD0(uint8_t* p); // SwapFirstTwoBytes
-extern void ext_007B1E20(void* self, uint32_t mode, uint32_t flag); // SetModeFlagsAndVtblSlots
-extern uint32_t ext_007994D0(void* self); // InitDecoderContext
-extern void ext_007AEFF0(void* ptr); // ByteSwap32InPlace
-extern uint32_t ext_007AF940(void* self); // TIFFReadDirectory
 
 void* fn_007B1980(
     const char* name,
@@ -11931,7 +11483,7 @@ void* fn_007B1980(
             return nullptr;
         }
 
-        ext_007B1E20(tif, static_cast<uint32_t>(lift_field<uint16_t>(hdr, 0)), 0);
+        ext_007B1E20(tif, static_cast<DWORD>(static_cast<uint32_t>(lift_field<uint16_t>(hdr, 0))), static_cast<DWORD>(0));
         if (ext_007994D0(tif) == 0) {
             lift_field<uint32_t>(tif, 0x08) = 0;
             ext_00798870(tif);
@@ -11949,7 +11501,7 @@ void* fn_007B1980(
         return nullptr;
     }
 
-    ext_007B1E20(tif, magic, 0);
+    ext_007B1E20(tif, static_cast<DWORD>(magic), static_cast<DWORD>(0));
     if ((lift_field<uint8_t>(tif, 0x0C) & 0x80u) != 0) {
         ext_007AEFD0(tif + 0x152);
         ext_007AEFF0(tif + 0x154);
@@ -12042,13 +11594,6 @@ namespace lift_007BFF40 {
 // @field inflate_state +0x2E8 uint16_t work[288]
 // @field inflate_state +0x528 uint32_t codes[]
 
-uint32_t __cdecl ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len);
-uint32_t __cdecl ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len);
-void __cdecl ext_007C1450(void* state);
-int32_t __cdecl ext_007C3320(int32_t type, const uint16_t* lens, uint32_t codes,
-                             uint32_t** table, uint32_t* bits, uint16_t* work);
-void __cdecl ext_007C2E80(uint8_t* strm, uint32_t start);
-int32_t __cdecl ext_007C1480(void* strm, uint32_t out);
 
 extern const uint16_t mem_0099A4D8[19];
 extern const char mem_00AB27D0[];
@@ -12923,7 +12468,7 @@ inf_leave:
 
     if (lift_field<uint32_t>(state, 0x20) != 0 ||
         (lift_field<int32_t>(state, 0x00) < MODE_CHECK && out != lift_field<uint32_t>(strm, 0x10))) {
-        if (ext_007C1480(strm, out)) {
+        if (static_cast<int32_t>(ext_007C1480(strm, out))) {
             lift_field<int32_t>(state, 0x00) = MODE_MEM;
             return -4;
         }
@@ -12937,8 +12482,8 @@ inf_leave:
 
     if (lift_field<int32_t>(state, 0x08) && out) {
         uint32_t chk = lift_field<int32_t>(state, 0x10)
-            ? ext_007C38C0(lift_field<uint32_t>(state, 0x14), lift_field<uint8_t*>(strm, 0x0C) - out, out)
-            : ext_007C3790(lift_field<uint32_t>(state, 0x14), lift_field<uint8_t*>(strm, 0x0C) - out, out);
+            ? ext_007C38C0(lift_field<uint32_t>(state, 0x14), put - out, out)
+            : ext_007C3790(lift_field<uint32_t>(state, 0x14), put - out, out);
         lift_field<uint32_t>(state, 0x14) = chk;
         lift_field<uint32_t>(strm, 0x30) = chk;
     }
@@ -12966,22 +12511,6 @@ namespace lift_007B3CF0 {
 // @field Chunk3ds +0x18 uint8_t fileIndex
 
 
-extern void __cdecl ext_0079EA90(uint32_t a1); // dispatchEntryByByteIndex
-extern void __cdecl ext_0079EED0(int32_t offset); // FileSeekToOffset
-extern void* __cdecl ext_007B3380(void* chunk); // alloc3dsChunkData
-extern uint8_t __cdecl ext_007B7750(void);
-extern uint16_t __cdecl ext_007B77D0(void); // readStreamWordOrFail
-extern int32_t __cdecl ext_007B7830(void); // readStreamDwordOrFail
-extern float __cdecl ext_007B7910(void); // ReadFloatFromStream
-extern void __cdecl ext_007B79B0(uint32_t count, uint8_t* buf); // FillByteBufferUntilFlag
-extern void __cdecl ext_007B7A90(uint8_t* buf, uint32_t n); // FillFlagBytesUntilZero
-extern void __cdecl ext_007B7AF0(char** out, uint32_t n); // fillAndDupString
-extern void __cdecl ext_007B7BA0(char** out, uint32_t n); // fillAndDupString
-extern void __cdecl ext_007B7DE0(float* out); // ReadVector3FromStream
-extern void __cdecl ext_007B7E70(void* dst); // ReadFloatPairToBuffer
-extern void __cdecl ext_007B7F20(void* dst); // readStreamQuadWordOrFail
-extern void __cdecl ext_007B8000(void* dst); // readStreamStruct16
-extern void __cdecl ext_007B81C0(void* dst); // readFlaggedStreamRecord
 
 using MallocFn = void* (__cdecl*)(uint32_t);
 using CallocFn = void* (__cdecl*)(uint32_t, uint32_t);
@@ -13640,9 +13169,6 @@ extern void* __cdecl fn_007B3CF0(void* chunk) {
 
 // [0x007B8DD0]
 namespace lift_007B8DD0 {
-extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
-extern uint32_t ext_007B3CF0(uint32_t node); // read3dsChunkData
-extern uint32_t ext_007B7110(uint32_t node);
 extern uint32_t mem_009998FE;
 
 // @name findKeyAndReadChunkTag_007B8DD0
@@ -13652,10 +13178,10 @@ uint16_t fn_007B8DD0(uint32_t root) {
 
     // out-pointer aliases the stack argument slot, so the search result overwrites it
     uint32_t found = root;
-    ext_007B2D80(root, 0xB030, &found);
+    ext_007B2D80(root, 0xB030, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&found)));
 
     if (found != 0) {
-        uint32_t ptr = ext_007B3CF0(found);
+        uint32_t ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(found)))));
         if (ptr != 0) {
             si = *reinterpret_cast<const uint16_t*>(static_cast<uintptr_t>(ptr));
         }
@@ -13669,11 +13195,8 @@ uint16_t fn_007B8DD0(uint32_t root) {
 // [0x007B2B60] sub_007B2B60 (111 bytes)
 namespace lift_007B2B60 {
 // Known callee 0x007B2D80: sub_007B2D80 (Searches the key tree rooted at root for key and stores the matching node address (0 if not found) into *out; with out==NULL it first reports idx 2 via ext_007AA510 and only proceeds if mem_00B61219 is set.)
-extern uint32_t ext_007B2D80(uint32_t node, uint32_t key, uint32_t* out); // searchKeyTree
 // Known callee 0x007B3CF0: read3dsChunkData (Reads and parses the payload of a 3DS chunk from the active stream into a newly allocated buffer based on its chunk tag.)
-extern uint32_t ext_007B3CF0(uint32_t node); // read3dsChunkData
 // External callee 0x007B7110 (takes the matched node, returns uint32_t in eax)
-extern uint32_t ext_007B7110(uint32_t node);
 
 // @name lookupTreeStringIntoBuffer
 // @summary Clears the out buffer, looks up key 0x80F0 in the tree at root; if a node matches and its 3DS chunk has a non-empty string at +0x0, copies that string (with NUL) into out, then calls ext_007B7110 on the node.
@@ -13683,12 +13206,12 @@ uint32_t fn_007B2B60(uint32_t root, uint32_t out_va) {
     *out = '\0';
 
     uint32_t match = 0;
-    ext_007B2D80(root, 0x80F0, &match);
+    ext_007B2D80(root, 0x80F0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&match)));
     if (match == 0) {
         return 0;
     }
 
-    uint32_t chunk = ext_007B3CF0(match);
+    uint32_t chunk = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(match)))));
     if (chunk == 0) {
         return 0;
     }
@@ -13701,15 +13224,12 @@ uint32_t fn_007B2B60(uint32_t root, uint32_t out_va) {
         }
     }
 
-    return ext_007B7110(match);
+    return (ext_007B7110(match), static_cast<uint32_t>(0));
 }
 } // namespace lift_007B2B60
 
 // [0x007BD670]
 namespace lift_007BD670 {
-extern int32_t ext_007BFF40(void* strm, int32_t flush); // inflate
-extern int32_t ext_007C15F0(void* strm); // inflateSync
-extern void ext_0079B140(uint32_t a1, uint32_t a2, ...); // DispatchThreeArgsToOptionalHook
 
 // @name ZIPDecode
 // @summary Decodes zlib-compressed TIFF data into the caller's output buffer by driving inflate, resyncing on Z_DATA_ERROR via inflateSync and reporting failures through the error hook.
@@ -13727,26 +13247,26 @@ extern uint32_t fn_007BD670(void* a1, uint32_t a2, uint32_t a3) {
     *reinterpret_cast<uint32_t*>(sp + 0x3c) = a2;
     *reinterpret_cast<uint32_t*>(sp + 0x40) = a3;
 
-    int32_t r = ext_007BFF40(strm, 1);
+    int32_t r = static_cast<int32_t>(ext_007BFF40(strm, static_cast<int>(1)));
     while (r != 1) {
         if (r == -3) {
             uint32_t name = *reinterpret_cast<uint32_t*>(tif);
             uint32_t cfg = *reinterpret_cast<uint32_t*>(tif + 0x164);
             uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
-            ext_0079B140(0x00999B90u, 0x00AB229Cu, name, cfg, msg);
+            (static_cast<void>(cfg), static_cast<void>(msg), ext_0079B140(0x00999B90u, 0x00AB229Cu, name));
             if (ext_007C15F0(strm) != 0) {
                 return 0;
             }
         } else if (r != 0) {
             uint32_t name = *reinterpret_cast<uint32_t*>(tif);
             uint32_t msg = *reinterpret_cast<uint32_t*>(sp + 0x48);
-            ext_0079B140(0x00999B90u, 0x00AB2254u, name, msg);
+            (static_cast<void>(msg), ext_0079B140(0x00999B90u, 0x00AB2254u, name));
             return 0;
         }
         if (*reinterpret_cast<uint32_t*>(sp + 0x40) == 0) {
             break;
         }
-        r = ext_007BFF40(strm, 1);
+        r = static_cast<int32_t>(ext_007BFF40(strm, static_cast<int>(1)));
     }
 
     uint32_t avail = *reinterpret_cast<uint32_t*>(sp + 0x40);
@@ -13755,18 +13275,13 @@ extern uint32_t fn_007BD670(void* a1, uint32_t a2, uint32_t a3) {
     }
     uint32_t name = *reinterpret_cast<uint32_t*>(tif);
     uint32_t cfg = *reinterpret_cast<uint32_t*>(tif + 0x164);
-    ext_0079B140(0x00999B90u, 0x00AB2268u, name, cfg, avail);
+    (static_cast<void>(cfg), static_cast<void>(avail), ext_0079B140(0x00999B90u, 0x00AB2268u, name));
     return 0;
 }
 } // namespace lift_007BD670
 
 // [0x007B8E60]
 namespace lift_007B8E60 {
-extern uint32_t ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
-extern void* ext_007B3CF0(uint32_t chunk); // read3dsChunkData
-extern uint32_t ext_007B9050(uint16_t key); // FindNodeByKey_007B9050
-extern void ext_007B2BD0(uint32_t list, const char* name); // add3dsChunk0x80F0
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
 
 extern uint32_t mem_00AB16BC[];
 extern void* (*mem_00925208)(size_t);
@@ -13784,7 +13299,7 @@ void fn_007B8E60(uint32_t* root_ptr) {
     const char* name_a = nullptr;
     const char* name_b = nullptr;
 
-    ext_007B2D80(*root_ptr, 0xB000, &node_b000);
+    ext_007B2D80(*root_ptr, 0xB000, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&node_b000)));
     if (!node_b000) {
         return;
     }
@@ -13796,16 +13311,16 @@ void fn_007B8E60(uint32_t* root_ptr) {
 
     while (*tag_ptr != 0) {
         uint32_t cur_node = 0;
-        ext_007B2D80(node_b000, *tag_ptr, &cur_node);
+        ext_007B2D80(node_b000, *tag_ptr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&cur_node)));
 
         while (cur_node != 0) {
             uint32_t node_b010 = 0;
-            ext_007B2D80(cur_node, 0xB010, &node_b010);
+            ext_007B2D80(cur_node, 0xB010, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&node_b010)));
             if (node_b010 != 0) {
                 uint32_t node_b030 = 0;
-                ext_007B2D80(cur_node, 0xB030, &node_b030);
+                ext_007B2D80(cur_node, 0xB030, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&node_b030)));
                 if (node_b030 != 0) {
-                    uint16_t* data = (uint16_t*)ext_007B3CF0(node_b030);
+                    uint16_t* data = (uint16_t*)ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(node_b030)));
                     if (data != nullptr) {
                         uint32_t node1 = ext_007B9050(*data);
                         if (node1 != 0) {
@@ -13827,14 +13342,14 @@ void fn_007B8E60(uint32_t* root_ptr) {
                                     }
 
                                     uint32_t node_80f0 = 0;
-                                    ext_007B2D80(node_b010, 0x80F0, &node_80f0);
+                                    ext_007B2D80(node_b010, 0x80F0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&node_80f0)));
                                     if (node_80f0 != 0) {
-                                        char** pstr = (char**)ext_007B3CF0(node_80f0);
+                                        char** pstr = (char**)ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(node_80f0)));
                                         if (pstr != nullptr) {
                                             std::strcpy(*pstr, final_name);
                                         }
                                     } else {
-                                        ext_007B2BD0(node_b010, final_name);
+                                        ext_007B2BD0(reinterpret_cast<void*>(static_cast<uintptr_t>(node_b010)), const_cast<void*>(static_cast<const void*>(final_name)));
                                     }
 
                                     if (name_b != nullptr) {
@@ -13858,7 +13373,6 @@ void fn_007B8E60(uint32_t* root_ptr) {
 
 // [0x007B2A10]
 namespace lift_007B2A10 {
-extern void ext_007A9950(void* self); // Build3dsObjectTable
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
@@ -13902,7 +13416,6 @@ namespace lift_007BD7A0 {
 // @field SubObj +0x40 uint32_t field_0x40
 
 
-extern int32_t __cdecl ext_007C19A0(void* arg0); // deflateReset
 
 extern int32_t __cdecl sub_007BD7A0(void* arg0) {
     uint8_t* base = static_cast<uint8_t*>(arg0);
@@ -13918,11 +13431,6 @@ extern int32_t __cdecl sub_007BD7A0(void* arg0) {
 
 // [0x007B27D0] sub_007B27D0 (320 bytes)
 namespace lift_007B27D0 {
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
-extern void ext_007B2DF0(uint32_t head, uint32_t key, uint32_t* out); // ListFindFirstByKey
-extern void ext_007B3CF0(uint32_t chunk); // read3dsChunkData
-extern void ext_007B7110(uint32_t chunk);
 
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
@@ -13941,20 +13449,20 @@ extern void fn_007B27D0(uint32_t* db, const char* name, uint32_t tag, uint32_t* 
     }
 
     uint32_t kfdata = 0;
-    ext_007B2D80(*db, 0xB000, &kfdata);
+    ext_007B2D80(*db, 0xB000, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&kfdata)));
     if (mem_00B61218 != 0 && mem_00B61219 == 0) {
         return;
     }
 
     *out = 0;
     uint32_t node = 0;
-    ext_007B2D80(kfdata, tag, &node);
+    ext_007B2D80(kfdata, tag, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&node)));
     while (node != 0) {
         uint32_t child = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), 0x14);
         uint32_t hdr = 0;
         ext_007B2DF0(child, 0xB010, &hdr);
         if (hdr != 0) {
-            ext_007B3CF0(hdr);
+            ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(hdr)));
             uint32_t data = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(hdr)), 0x0C);
             const char* hdr_name = reinterpret_cast<const char*>(
                 static_cast<uintptr_t>(lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(data)), 0x00)));
@@ -13981,11 +13489,6 @@ namespace lift_007B2A60 {
 extern uint8_t mem_00B61218;
 extern uint8_t mem_00B61219;
 
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
-extern void ext_007A9950(void* self); // Build3dsObjectTable
-extern uint32_t ext_007B2A10(void* self, uint32_t nodeType); // Count3dsNodesByType
-extern void ext_007B3190(void* pp, uint32_t cap); // PtrArray::init
-extern char* ext_007B2480(const char* src); // StrDup
 
 void fn_007B2A60(void* self, uint32_t nodeType, void* outArray) {
     if (!self || !outArray) {
@@ -14027,10 +13530,6 @@ namespace lift_007B29C0 {
 // @class Scene3ds
 // @summary Looks up a 3DS node by name and type, or searches for a 0x8000 chunk, clones it into dst_slot, and clears temporary chunk data.
 
-extern uint32_t ext_007A9BE0(uint32_t arg1, uint32_t arg2, uint32_t arg3); // Scene3ds::FindNodeByNameAndType
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
-extern void ext_007B2F70(uint32_t src, uint32_t dst_slot); // CloneChunkTree
-extern void ext_007B2D20(uint32_t chunk); // clear3dsChunk
 
 uint32_t __cdecl fn_007B29C0(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
     uint32_t res = ext_007A9BE0(arg1, arg2, arg3);
@@ -14039,11 +13538,11 @@ uint32_t __cdecl fn_007B29C0(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32
     }
 
     uint32_t node = arg3;
-    ext_007B2D80(0, 0x8000, &node);
+    ext_007B2D80(0, 0x8000, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&node)));
     if (node != 0) {
-        ext_007B2F70(node, arg4);
+        ext_007B2F70(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<void**>(static_cast<uintptr_t>(arg4)));
     }
-    ext_007B2D20(0);
+    ext_007B2D20(reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     return 0;
 }
 } // namespace lift_007B29C0
@@ -14053,12 +13552,6 @@ namespace lift_007B8C70 {
 // @name parse3dsKeyframeObjectNode
 // @summary Allocates a keyframe list node and populates it from 0xB010, 0xB030, and optional 0xB011 (for 0xB002) 3DS chunks.
 
-extern void ext_007B8D80(void** out); // ListAppendAlloc
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
-extern void* ext_007B3CF0(uint32_t node); // read3dsChunkData
-extern char* ext_007B2480(const char* src); // StrDup
-extern uint16_t ext_007B8DD0(uint32_t root); // findKeyAndReadChunkTag_007B8DD0
-extern void ext_007B7110(uint32_t node);
 
 void fn_007B8C70(uint32_t root) {
     void* node = nullptr;
@@ -14068,12 +13561,12 @@ void fn_007B8C70(uint32_t root) {
     }
 
     uint32_t foundNode = 0;
-    ext_007B2D80(root, 0xB010, &foundNode);
+    ext_007B2D80(root, 0xB010, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&foundNode)));
     if (!foundNode) {
         return;
     }
 
-    void* chunkData = ext_007B3CF0(foundNode);
+    void* chunkData = ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(foundNode)));
     if (!chunkData) {
         return;
     }
@@ -14092,9 +13585,9 @@ void fn_007B8C70(uint32_t root) {
 
     if (rootType == 0xB002) {
         uint32_t dummyNode = 0;
-        ext_007B2D80(root, 0xB011, &dummyNode);
+        ext_007B2D80(root, 0xB011, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dummyNode)));
         if (dummyNode) {
-            void* dummyData = ext_007B3CF0(dummyNode);
+            void* dummyData = ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(dummyNode)));
             if (dummyData) {
                 const char* dummyName = *reinterpret_cast<const char**>(dummyData);
                 if (dummyName) {
@@ -14111,13 +13604,6 @@ void fn_007B8C70(uint32_t root) {
 
 // [0x007B94E0] sub_007B94E0 (290 bytes)
 namespace lift_007B94E0 {
-extern void ext_007AA510(uint32_t idx); // cacheSlotEntry
-extern void ext_007B2D80(void* root, uint32_t key, void** out); // searchKeyTree
-extern void ext_007B2CA0(void** slot, DWORD value); // StoreDwordThroughSlotGated
-extern void ext_007B2E50(void* list, void* node); // SortedList::insertNode
-extern void* ext_007B3CB0(void** slot, uint32_t value); // alloc3dsChunkIntoSlot
-extern char* ext_007B2480(const char* src); // StrDup
-extern void* ext_007B3CF0(void* chunk); // read3dsChunkData
 
 extern uint8_t mem_00B61219;
 extern const char mem_00B5D2C0[];
@@ -14152,14 +13638,14 @@ void fn_007B94E0(void* slot, uint32_t mode) {
         return;
     }
 
-    ext_007B2D80(node, 0xB000, &slot);
+    ext_007B2D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), 0xB000, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&slot)));
     if (slot == nullptr) {
         ext_007B2CA0(&slot, 0xB000);
         ext_007B2E50(*static_cast<void**>(ctx), slot);
     }
 
     void* hdrChunk = nullptr;
-    ext_007B2D80(slot, 0xB00A, &hdrChunk);
+    ext_007B2D80(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(slot)), 0xB00A, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&hdrChunk)));
 
     void* data = nullptr;
     if (hdrChunk == nullptr) {
@@ -14200,15 +13686,11 @@ namespace lift_007B8C10 {
 // @field ChunkNode +0x14 uint32_t firstChild
 
 
-extern void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out); // searchKeyTree
-extern uint16_t ext_007B8B60(uint32_t chunkId); // isIn3dsChunkTable
-extern void ext_007B8C70(uint32_t node); // parse3dsKeyframeObjectNode
-extern void ext_007B8E30(void); // ListRenumberByKey
 extern const uint8_t mem_00999858;
 
 void fn_007B8C10(void* rootPtr) {
     uint32_t found = 0;
-    ext_007B2D80(lift_field<uint32_t>(rootPtr, 0), 0xB000, &found);
+    ext_007B2D80(lift_field<uint32_t>(rootPtr, 0), 0xB000, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&found)));
     if (!found) {
         return;
     }
@@ -14225,7 +13707,7 @@ void fn_007B8C10(void* rootPtr) {
         child = lift_field<uint32_t>(childPtr, 0x10);
     }
 
-    ext_007B8E30();
+    ext_007B8E30(static_cast<void*>(nullptr));
 }
 } // namespace lift_007B8C10
 
@@ -14240,14 +13722,6 @@ namespace lift_007B9070 {
 extern uint8_t mem_00999858;
 extern uint8_t mem_00999859;
 
-void ext_007B8BA0();
-void ext_007B2D80(uint32_t root, uint32_t key, uint32_t* out);
-void ext_007B92D0(uint32_t node, int32_t index);
-uint32_t ext_007B8B60(uint32_t tag);
-void ext_007B8C70(uint32_t root);
-uint32_t ext_007B3CF0(uint32_t node);
-uint32_t ext_007B91B0(uint32_t namePtr);
-void ext_007B7110(uint32_t ptr);
 
 static inline void* as_ptr(uint32_t addr) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
@@ -14258,7 +13732,7 @@ void sub_007B9070(uint32_t* arg0) {
     ext_007B8BA0();
 
     uint32_t kfdataNode = 0;
-    ext_007B2D80(*arg0, 0xB000u, &kfdataNode);
+    ext_007B2D80(*arg0, 0xB000u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&kfdataNode)));
     if (!kfdataNode) {
         return;
     }
@@ -14270,7 +13744,7 @@ void sub_007B9070(uint32_t* arg0) {
             if (tag == 0xB001u) {
                 ext_007B92D0(esi, -1);
             } else {
-                int16_t typeCode = static_cast<int16_t>(ext_007B8B60(tag));
+                int16_t typeCode = static_cast<int16_t>(static_cast<uint32_t>(ext_007B8B60(tag)));
                 int16_t expected = static_cast<int16_t>(static_cast<int8_t>(mem_00999858));
                 if (typeCode == expected) {
                     ext_007B92D0(esi, static_cast<int32_t>(idx));
@@ -14289,23 +13763,23 @@ void sub_007B9070(uint32_t* arg0) {
 
     do {
         uint32_t tag = *reinterpret_cast<uint32_t*>(as_ptr(esi));
-        int16_t typeCode = static_cast<int16_t>(ext_007B8B60(tag));
+        int16_t typeCode = static_cast<int16_t>(static_cast<uint32_t>(ext_007B8B60(tag)));
         int16_t skipCode = static_cast<int16_t>(static_cast<int8_t>(mem_00999859));
         if (typeCode != skipCode) {
             uint32_t objHdrNode = 0;
-            ext_007B2D80(esi, 0xB010u, &objHdrNode);
+            ext_007B2D80(esi, 0xB010u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&objHdrNode)));
             if (objHdrNode) {
-                uint32_t hdrData = ext_007B3CF0(objHdrNode);
+                uint32_t hdrData = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(objHdrNode)))));
                 if (hdrData) {
                     uint32_t parentChunk = 0;
-                    ext_007B2D80(objHdrNode, 0x80F0u, &parentChunk);
+                    ext_007B2D80(objHdrNode, 0x80F0u, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&parentChunk)));
                     if (!parentChunk) {
                         lift_field<int16_t>(as_ptr(hdrData), 0x08) = -1;
                     } else {
-                        uint32_t parentData = ext_007B3CF0(parentChunk);
+                        uint32_t parentData = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007B3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(parentChunk)))));
                         if (parentData) {
                             uint32_t namePtr = *reinterpret_cast<uint32_t*>(as_ptr(parentData));
-                            uint32_t entry = ext_007B91B0(namePtr);
+                            uint32_t entry = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_007B91B0(reinterpret_cast<const char*>(static_cast<uintptr_t>(namePtr)))));
                             int16_t parentIdx = entry
                                 ? *reinterpret_cast<int16_t*>(as_ptr(entry))
                                 : -1;
@@ -14328,10 +13802,6 @@ namespace lift_007B9620 {
 // @summary Dispatches on the double-indirect tag of a 3DS chunk slot to initialize main, editor, and keyframe chunks for the given mode.
 
 
-extern int32_t ext_007AA3D0(const void* const* pp); // descriptiveName: ClassifyDoubleIndirectTag
-extern void ext_007B9310(void* arg1, uint32_t mode); // ChunkMain3DS_Resolve_007B9310
-extern void ext_007B93E0(void* slot, uint32_t mode); // Chunk3DS::handleChunkRecord
-extern void ext_007B94E0(void* slot, uint32_t mode); // Chunk3DS::setKeyframeRevision
 
 void fn_007B9620(void* slot, uint32_t mode) {
     int32_t tag = ext_007AA3D0(static_cast<const void* const*>(slot));
@@ -14352,11 +13822,6 @@ namespace lift_007B8AE0 {
 
 
 extern uint8_t mem_00B61219;
-void ext_007AA510(uint32_t idx);
-void ext_007B8BA0();
-void ext_007B8C10(void* rootPtr);
-void ext_007B8E60(void* rootPtr);
-void ext_007B8BB0();
 
 void fn_007B8AE0(void* rootPtr) {
     if (!rootPtr) {
@@ -14368,7 +13833,7 @@ void fn_007B8AE0(void* rootPtr) {
 
     ext_007B8BA0();
     ext_007B8C10(rootPtr);
-    ext_007B8E60(rootPtr);
+    ext_007B8E60(reinterpret_cast<uint32_t*>(rootPtr));
     ext_007B8BB0();
 }
 } // namespace lift_007B8AE0
@@ -14380,10 +13845,6 @@ namespace lift_007B8B20 {
 
 
 extern uint8_t mem_00B61219;
-void ext_007AA510(uint32_t idx);
-void ext_007B8BA0();
-void ext_007B9070(void* rootPtr);
-void ext_007B8BB0();
 
 void fn_007B8B20(void* rootPtr) {
     if (!rootPtr) {
@@ -14409,8 +13870,6 @@ static inline uint32_t& field_u32(void* base, uintptr_t off) {
     return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(base) + off);
 }
 
-extern uint32_t ext_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // call_deflateInit2
-extern void ext_0079B140(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // DispatchThreeArgsToOptionalHook
 
 // @name ZIPSetupEncode
 // @class UnknownObject
@@ -14428,7 +13887,7 @@ uint32_t fn_007BD740(void* self) {
     if (ext_007C1750(sub + 0x30, level, 0x00AB224Cu, 0x38u) != 0) {
         uint32_t msg = guest_u32(sub + 0x48);
         uint32_t ctx = field_u32(self, 0x00);
-        ext_0079B140(0x00999B9Cu, 0x00AB2244u, ctx, msg);
+        (static_cast<void>(msg), ext_0079B140(0x00999B9Cu, 0x00AB2244u, ctx));
         return 0;
     }
 

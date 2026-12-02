@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/Primitives/Mesh.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // External callee (OglRenderer::vfunc_118): returns pointer to a float[3] scale vector.
-extern "C" const float* ext_005B11F0(const void* self); // OglRenderer::vfunc_118
 // GL entry points, reached through their import-address-table slots.
 extern "C" void (*mem_00925418)(GLenum);                     // glEnable
 extern "C" void (*mem_00925414)(void);                       // glPushMatrix
@@ -49,7 +49,6 @@ namespace lift_0053E2E0 {
 // @field Primitives::Mesh +0x20 OglRenderer* field_0x20
 
 
-void* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 extern void (__stdcall *mem_00925418)(uint32_t cap);            // glEnable
 extern void (__stdcall *mem_00925414)();                        // glPushMatrix

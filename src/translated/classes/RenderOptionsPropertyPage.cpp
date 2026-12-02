@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/classes/RenderOptionsPropertyPage.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0044AF40]
 namespace lift_0044AF40 {
 // Direct callees.
-extern void ext_006A6226(); // thunk_MFC80_ord_4867
-extern void ext_0044A900(void* self); // RenderOptionsPropertyPage::updateSelectedColorControls
 
 // IAT slots.
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA

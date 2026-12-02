@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/leaf/tiny_6A0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
 extern "C" int mem_0098FB84;
-extern "C" void __fastcall ext_00401BB0(void* self); // DIBException::~DIBException
 
-extern "C" void __fastcall ext_00401BB0(void* self); // DIBException::~DIBException
 // @name incrementCounterAt38
 // @class UnknownObject
 // @summary Increments the 32-bit counter at offset +0x38 of the object passed in ecx.
@@ -494,7 +493,6 @@ void fn_006AFDC0(void* self) {
 
 // [0x006AEC70]
 namespace lift_006AEC70 {
-extern void __thiscall ext_006ABE30(void* self, void* item); // TreeListView::expandOrCollapseItem
 
 // @name TreeListItem::setExpanded
 // @class TreeListItem

@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/Geometry/CylinderType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
 
-extern "C" float __thiscall ext_005B11E0(void* this_, int index); // ReadFloatArrayElement
-extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, const float* other); // Vector4Subtract_0047FFA0
 
 // [0x005B1740]
 // @name Geometry::CylinderType::vfunc_5
@@ -16,13 +15,12 @@ extern "C" void __thiscall ext_0047FFA0(const float* this_, float* out_diff, con
 // @field Vec3 +0x08 float z
 
 
-extern float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
 extern double mem_009576E8; // 3.141592741
 
 float __thiscall fn_005B1740(void* self, void* geom, const float* dir) {
     (void)self;
-    float r = ext_005B11E0(geom, 0);
-    float h = ext_005B11E0(geom, 1);
+    float r = ext_005B11E0(geom, static_cast<int32_t>(0));
+    float h = ext_005B11E0(geom, static_cast<int32_t>(1));
 
     float sideArea = (r + r) * h;
     float capArea = static_cast<float>((mem_009576E8 * r) * r);
@@ -38,18 +36,15 @@ float __thiscall fn_005B1740(void* self, void* geom, const float* dir) {
 
 
 extern "C" {
-void ext_005B3FF0(uint32_t, uint32_t);
-void ext_005B4010(uint32_t, uint32_t);
-void ext_00671F30(uint32_t);
 }
 
 uint32_t __thiscall fn_005B4210(void* /*self*/, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     if (arg1 == 0x29e) {
-        ext_005B4010(arg0, arg2);
+        ext_005B4010(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(arg0)), arg2);
     } else if (arg1 == 0x2f7) {
-        ext_005B3FF0(arg0, arg2);
+        ext_005B3FF0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg0)), static_cast<DWORD>(arg2));
     } else {
-        ext_00671F30(arg0);
+        ext_00671F30(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(arg0)));
     }
     return arg0;
 }
@@ -60,15 +55,15 @@ extern "C" float __stdcall fn_005B1420(float* out_pt, void* cyl, const float* in
     out_pt[0] = in_pt[0];
     out_pt[1] = in_pt[1];
 
-    float half_height = static_cast<float>(ext_005B11E0(cyl, 1) * 0.5);
+    float half_height = static_cast<float>(ext_005B11E0(cyl, static_cast<int32_t>(1)) * 0.5);
     out_pt[2] = std::clamp(in_pt[2], -half_height, half_height);
     out_pt[3] = 1.0f;
 
     float r = std::sqrt(in_pt[0] * in_pt[0] + in_pt[1] * in_pt[1]);
-    float radius = ext_005B11E0(cyl, 0);
+    float radius = ext_005B11E0(cyl, static_cast<int32_t>(0));
     if (radius < r) {
-        out_pt[0] = (in_pt[0] / r) * ext_005B11E0(cyl, 0);
-        out_pt[1] = (in_pt[1] / r) * ext_005B11E0(cyl, 0);
+        out_pt[0] = (in_pt[0] / r) * ext_005B11E0(cyl, static_cast<int32_t>(0));
+        out_pt[1] = (in_pt[1] / r) * ext_005B11E0(cyl, static_cast<int32_t>(0));
     }
 
     float diff[4];
@@ -78,7 +73,6 @@ extern "C" float __stdcall fn_005B1420(float* out_pt, void* cyl, const float* in
 
 // [0x005B19F0] Geometry::CylinderType::vfunc_3 (49 bytes)
 namespace lift_005B19F0 {
-extern float __stdcall ext_005B11E0(int32_t index); // ReadFloatArrayElement
 extern const double mem_009576E8; // 3.141592741
 
 // @name Geometry::CylinderType::getVolume
@@ -88,8 +82,8 @@ extern const double mem_009576E8; // 3.141592741
 float __stdcall fn_005B19F0(int32_t unused) {
     (void)unused;
     // Original order of operations: r0 = f(0), r1 = f(1), result = pi * r0 * r0 * r1.
-    const float r0 = ext_005B11E0(0);
-    const float r1 = ext_005B11E0(1);
+    const float r0 = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(0));
+    const float r1 = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(1)), static_cast<int32_t>(0));
     double t = mem_009576E8 * static_cast<double>(r0);
     t = static_cast<double>(r0) * t;
     t = static_cast<double>(r1) * t;
@@ -99,7 +93,6 @@ float __stdcall fn_005B19F0(int32_t unused) {
 
 // [0x005B1050] Geometry::CylinderType::vfunc_2 (17 bytes)
 namespace lift_005B1050 {
-extern uint32_t __thiscall ext_00648490(uint32_t self, uint32_t arg); // forwardMember_0x5C
 
 // @name Geometry::CylinderType::vfunc_2
 // @class Geometry::CylinderType
@@ -110,14 +103,13 @@ uint32_t __stdcall fn_005B1050(uint32_t first, uint32_t second) {
     // push eax          -> argument pushed for the callee
     // call ext_006720C0 -> result left in eax
     // ret 8             -> callee-cleans-two-arguments (stdcall)
-    return ext_00648490(first, second);
+    return ((static_cast<void>(second), ext_00648490(reinterpret_cast<void*>(static_cast<uintptr_t>(first)))), static_cast<uint32_t>(0));
 }
 } // namespace lift_005B1050
 
 // [0x005B1170] Geometry::CylinderType::vfunc_1 (12 bytes)
 namespace lift_005B1170 {
 // Known callee 0x00647C50: sub_00647C50 (Auto-lifted identical-shape clone of 0x00647BF0 (Unknown::ForwardFloat68ToSubobjectA4).)
-extern void ext_00647C50(void* self); // Geometry::CylinderType::ForwardFloat68ToSubobjectA4
 
 // @name Geometry::CylinderType::vfunc_1
 // @class Geometry::CylinderType
@@ -141,18 +133,15 @@ struct CheckedFloat3Iter {
     float* ptr;
 };
 
-extern float __thiscall ext_005B11E0(void* self, int index); // ReadFloatArrayElement
-extern CheckedFloat3Iter* __thiscall ext_00539AA0(void* self, CheckedFloat3Iter* out_iter, void* first_container, float* first_ptr, void* last_container, float* last_ptr); // Float3Vector::erase
-extern void __thiscall ext_00539FB0(void* self, const float* value); // VectorVec3::push_back
 extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer
 extern double mem_00955090;  // 2*pi (double)
 
 void __stdcall fn_005B4BA0(void* params, void* points, int32_t stacks, int32_t slices) {
-    const float radius = ext_005B11E0(params, 0);
+    const float radius = ext_005B11E0(params, static_cast<int32_t>(0));
     // The asm also reads params[1] and divides by `stacks` into a value that is
     // only ever stored to the z slot and then overwritten before use, so the
     // read is kept for call-order fidelity and the result is discarded.
-    (void)ext_005B11E0(params, 1);
+    (void)ext_005B11E0(params, static_cast<int32_t>(1));
 
     float* begin = lift_field<float*>(points, 0x04);
     float* end = lift_field<float*>(points, 0x08);
@@ -162,7 +151,7 @@ void __stdcall fn_005B4BA0(void* params, void* points, int32_t stacks, int32_t s
     }
 
     CheckedFloat3Iter out_iter{};
-    ext_00539AA0(points, &out_iter, points, begin, points, end);
+    ext_00539AA0(points, reinterpret_cast<uint32_t*>(&out_iter), points, begin, points, end);
 
     int32_t remaining = stacks + 1;
     if (remaining <= 0) {
@@ -179,7 +168,7 @@ void __stdcall fn_005B4BA0(void* params, void* points, int32_t stacks, int32_t s
                 p[0] = c * radius;
                 p[1] = 0.0f;
                 p[2] = s * radius;
-                ext_00539FB0(points, p);
+                ext_00539FB0(points, static_cast<const void*>(p));
             }
         }
     } while (--remaining != 0);

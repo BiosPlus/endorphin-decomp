@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_7C0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cmath>
 #include <cstdint>
@@ -13,7 +14,6 @@ namespace lift_007C97A0 {
 // @field Unknown +0x44 uint32_t field_0x44
 
 
-extern uint32_t ext_007C9260(void* self); // getField9CBit0
 
 void fn_007C97A0(void* self, uint32_t value) {
     if (ext_007C9260(self) == 0) {
@@ -28,7 +28,6 @@ namespace lift_007C9930 {
 // @summary Calls ext_007C98C0 on the argument, then calls the indirect target in mem_00AB28C8 with (this+0x40+0x15C, this, this).
 // @field Unknown +0x40 DWORD field_0x40
 
-extern void ext_007C98C0(void* self); // unlinkAndRemoveFromTree
 extern DWORD mem_00AB28C8;
 
 extern void __cdecl sub_007C9930(void* self) {
@@ -43,7 +42,6 @@ extern void __cdecl sub_007C9930(void* self) {
 // [0x007C9370] sub_007C9370 (34 bytes)
 namespace lift_007C9370 {
 // Known callee 0x007CA120: sub_007CA120 (121 bytes), cdecl, 4 stack args.
-extern uint32_t ext_007CA120(void* a0, void* a1, uint32_t a2, uint32_t a3); // transformPointBetweenBodies
 
 // @name forwardWithSubobject
 // @summary Calls ext_007CA120 with this->+0x98 as first argument, this+0x12C as second, 0 as third, and arg2 as fourth; returns its result.
@@ -60,7 +58,6 @@ uint32_t fn_007C9370(void* self, uint32_t arg2) {
 namespace lift_007C5950 {
 // Known callee 0x006A7256: thunk_MSVCR80__CIacos (IAT jump thunk forwarding to MSVCR80!_CIacos.)
 // The CRT helper takes its operand and returns its result on the x87 stack; modelled here as float in/out.
-extern float ext_006A7256(float x); // thunk_MSVCR80__CIacos
 
 // @name doubleAcosOfField1B0
 // @summary Returns 2 * acos(field at +0x1B0), with float rounding at each intermediate step.
@@ -69,7 +66,7 @@ float fn_007C5950(void* self) {
     const auto* base = static_cast<const unsigned char*>(self);
     float a;
     std::memcpy(&a, base + 0x1B0, sizeof(a));
-    float r = ext_006A7256(a);   // acos
+    float r = static_cast<float>(ext_006A7256(static_cast<double>(a)));   // acos
     r = r + r;                   // 2 * acos
     return r;
 }
@@ -122,7 +119,6 @@ namespace lift_007C6DB0 {
 // @field Object +0x17c uint32_t field_0x17c
 
 
-extern void ext_007C6C60(uint32_t); // destroyAndUnlinkNode
 extern uint32_t mem_00AB28C8;
 
 void sub_007C6DB0(uint32_t arg0) {
@@ -172,8 +168,6 @@ void scaleVec3Store(float* dst, float s, const float* src) {
 
 // [0x007CD550] sub_007CD550 (37 bytes)
 namespace lift_007CD550 {
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern void ext_007C9930(void* self); // CallHelperThenDispatchAt15C
 
 // @name TakeField18ThenDispatchAt15C
 // @summary Clears the pointer-sized slot at +0x18, and if it was non-null, passes it through ext_007D8700 and tail-dispatches the result to ext_007C9930; otherwise returns.
@@ -201,7 +195,6 @@ namespace lift_007C97C0 {
 // @field Unknown +0x98 uint32_t field_0x98
 
 
-extern uint32_t ext_007C9260(void* self); // getField9CBit0
 
 void fn_007C97C0(void* self, uint32_t val94, uint32_t val98) {
     if (ext_007C9260(self) != 0) {
@@ -215,14 +208,13 @@ void fn_007C97C0(void* self, uint32_t val94, uint32_t val98) {
 
 // [0x007C8850]
 namespace lift_007C8850 {
-extern uint32_t __cdecl ext_007C8820(uint32_t obj, int32_t index); // hasItemAtIndex
 
 // @name GetArrayEntryFieldIfValid
 // @summary Returns the dword at +0x20 of the 40-byte entry at index in the array held at obj+0x20, if the entry is valid; otherwise returns the constant 0x0099D280.
 // @field <Owner> +0x20 uint32_t field_0x20
 // @field Entry +0x20 uint32_t field_0x20
 uint32_t fn_007C8850(uint32_t obj, int32_t index) {
-    if (ext_007C8820(obj, index) == 0) {
+    if (ext_007C8820(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), index) == 0) {
         return 0x0099D280u;
     }
 
@@ -457,11 +449,8 @@ float sign_float(float x) {
 // [0x007CC180] sub_007CC180 (57 bytes)
 namespace lift_007CC180 {
 // Known callee 0x007CB940: setNonNegativeFloat_0x10 (Clamps a float to >= 0.0f and stores it at offset +0x10)
-extern void ext_007CB940(void* self, float value); // setNonNegativeFloat_0x10
 // Known callee 0x007CB980: ObjectField::SetHalfOrZeroFloat14 (Stores x*0.5 at self+0x14 as float, or 0.0f when x < 0 (NaN takes the x*0.5 path).)
-extern void ext_007CB980(void* self, float x); // ObjectField::SetHalfOrZeroFloat14
 // Unlifted callee 0x007CC8E0 (68 bytes); called as (self, a2, 5) with cdecl-style pushes.
-extern void ext_007CC8E0(void* self, void* a2, int32_t mode); // insertNodeIntoCircularList
 
 // @name ObjectField::InitFloatsFromArgs
 // @class ObjectField
@@ -479,11 +468,8 @@ namespace lift_007CB5F0 {
 // @name ObjectField::InitFloatsFromArgs
 // @summary Auto-lifted identical-shape clone of 0x007CC180 (ObjectField::InitFloatsFromArgs).
 // Known callee 0x007CB940: setNonNegativeFloat_0x10 (Clamps a float to >= 0.0f and stores it at offset +0x10)
-extern void ext_007CAFD0(void* self, float value); // setXYAndComputeLength
 // Known callee 0x007CB980: ObjectField::SetHalfOrZeroFloat14 (Stores x*0.5 at self+0x14 as float, or 0.0f when x < 0 (NaN takes the x*0.5 path).)
-extern void ext_007CB010(void* self, float x); // ScaleHalfAndSetHypotenuse
 // Unlifted callee 0x007CC8E0 (68 bytes); called as (self, a2, 5) with cdecl-style pushes.
-extern void ext_007CC8E0(void* self, void* a2, int32_t mode); // insertNodeIntoCircularList
 
 // @class ObjectField
 void* fn_007CB5F0(void* self, void* a2, float a3, float a4) {
@@ -497,7 +483,6 @@ void* fn_007CB5F0(void* self, void* a2, float a3, float a4) {
 // [0x007CB890] sub_007CB890 (61 bytes)
 namespace lift_007CB890 {
 // Known callee 0x007CB5F0: sub_007CB5F0 (Auto-lifted identical-shape clone of 0x007CC180 (ObjectField::InitFloatsFromArgs).)
-extern void* ext_007CB5F0(void* self, void* a2, float a3, float a4); // ObjectField::InitFloatsFromArgs
 
 // Factory slot: cdecl(uint32 size, uint32 arg) -> void*, read from object+8.
 using AllocFn = void* (__cdecl*)(uint32_t, uint32_t);
@@ -523,7 +508,6 @@ void* fn_007CB890(void* self, float a2, float a3) {
 // [0x007CC1C0] sub_007CC1C0 (61 bytes)
 namespace lift_007CC1C0 {
 // Known callee 0x007CC180: ObjectField::InitFloatsFromArgs (Runs the mode-5 setup helper on (self, a2), then forwards a3 to setNonNegativeFloat_0x10 and a4 to SetHalfOrZeroFloat14; returns self.)
-extern void* ext_007CC180(void* self, void* a2, float a3, float a4); // ObjectField::InitFloatsFromArgs
 
 // @name InitFloatsIfSubobjectReady
 // @summary Calls the function pointer at sub-object +0x08 with (0x18, 0x10); if it returns non-null, forwards (sub-object, self, x, y) to ext_007CC180, otherwise returns null.
@@ -585,7 +569,6 @@ void fn_007CB010(void* self, float x) {
 
 // [0x007C93A0] sub_007C93A0 (64 bytes)
 namespace lift_007C93A0 {
-extern void ext_007CA120(DWORD value, void* target); // transformPointBetweenBodies
 
 // @name DispatchSelectedSubobject
 // @summary Calls ext_007CA120 with a DWORD field and the address of a subobject; flag selects the 0x94/0xEC pair (zero) or the 0x98/0x12C pair (non-zero).
@@ -597,10 +580,10 @@ void fn_007C93A0(void* self, DWORD flag, [[maybe_unused]] DWORD unused_arg) {
     auto* base = static_cast<uint8_t*>(self);
     if (flag == 0) {
         DWORD v = *reinterpret_cast<DWORD*>(base + 0x94);
-        ext_007CA120(v, base + 0xEC);
+        ext_007CA120(reinterpret_cast<void*>(static_cast<uintptr_t>(v)), base + 0xEC, static_cast<uint32_t>(0), static_cast<uint32_t>(0));
     } else {
         DWORD v = *reinterpret_cast<DWORD*>(base + 0x98);
-        ext_007CA120(v, base + 0x12C);
+        ext_007CA120(reinterpret_cast<void*>(static_cast<uintptr_t>(v)), base + 0x12C, static_cast<uint32_t>(0), static_cast<uint32_t>(0));
     }
 }
 } // namespace lift_007C93A0
@@ -625,7 +608,6 @@ void __cdecl sub_007C9E80(void* self, float val1, float val2) {
 // [0x007C8490]
 namespace lift_007C8490 {
 // Known callee 0x007C7330: sub_007C7330 (857 bytes). Caller cleans up (cdecl).
-extern void ext_007C7330(void* obj, uint32_t a1, uint32_t a2, float a3, float a4); // initSolverSubsystem
 
 // @name setField44IfBit0Clear
 // @summary Calls vtable slot 0 of self with 0x5F4; if it returns non-null, stores self at obj+0x5F0 and forwards to sub_007C7330.
@@ -825,7 +807,6 @@ void __cdecl sub_007CCAB0(void* self) {
 // [0x007C9D80]
 namespace lift_007C9D80 {
 extern const uint32_t mem_0099D148;
-extern void ext_007C9C90(void* out); // InitFloat4ZeroMaxMaxOne
 
 // @name InitStruct
 // @summary Initializes struct fields to zero, sets +0x2C to FLT_MAX, and initializes float4 blocks at +0x30 and +0x40.
@@ -1122,11 +1103,8 @@ void fn_007CD900(const void* src, void* dst) {
 // [0x007C8690] sub_007C8690 (102 bytes)
 namespace lift_007C8690 {
 // Known callee 0x007CC9C0: getShiftedField0 (Dereferences a 32-bit pointer and shifts the value right by 8 bits.)
-extern uint32_t ext_007CC9C0(const uint32_t* ptr); // getShiftedField0
 // Known callee 0x007CC970: DispatchReleaseByType (Reports if the node's high flag bits are set, then invokes the owner's type-indexed handler for this node.)
-extern void ext_007CC970(void* self); // dispatchByLowByteAndFinalize_007CC970
 // Callee 0x007D58E0: unnamed error reporter (level, owner, format, message); cdecl, 4 args.
-extern void ext_007D58E0(int level, uint32_t owner, const char* fmt, const char* msg); // logFormattedLevel1
 extern const char mem_0099D228[]; // "Failed to destroy all geometries because reference counts cou..."
 extern const char mem_009548E8[]; // "%s"
 
@@ -1152,8 +1130,7 @@ void fn_007C8690(void* self) {
         head = lift_field<void*>(self, 0x0C);
         if (next == head) {
             if (counter > 100) {
-                ext_007D58E0(1, lift_field<uint32_t>(self, 0xB0), mem_009548E8,
-                             mem_0099D228);
+                (static_cast<void>(mem_0099D228), ext_007D58E0(static_cast<int32_t>(1), reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xB0))), mem_009548E8));
                 return;
             }
             ++counter;
@@ -1180,7 +1157,6 @@ void vec3_ComponentwiseMax(const float* a, const float* b, float* out)
 
 // [0x007C9490]
 namespace lift_007C9490 {
-extern void ext_007CA120(int32_t mode, float* vec, int32_t value, uint8_t* sub); // transformPointBetweenBodies
 
 // @name forwardVectorWithSelection
 // @summary Copies a 3-float vector and forwards it with a selected per-object value and subobject to ext_007CA120.
@@ -1193,10 +1169,10 @@ void fn_007C9490(uint8_t* self, int32_t flag, float x, float y, float z) {
     float vec[3] = {x, y, z};
     if (flag == 0) {
         int32_t value = *reinterpret_cast<int32_t*>(self + 0x94);
-        ext_007CA120(0, vec, value, self + 0xEC);
+        ext_007CA120(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), vec, static_cast<uint32_t>(value), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self + 0xEC)));
     } else {
         int32_t value = *reinterpret_cast<int32_t*>(self + 0x98);
-        ext_007CA120(0, vec, value, self + 0x12C);
+        ext_007CA120(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), vec, static_cast<uint32_t>(value), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self + 0x12C)));
     }
 }
 } // namespace lift_007C9490
@@ -1324,14 +1300,12 @@ void fn_007CFEC0(const float* m, const float* v, float* linear, float* point) {
 // [0x007CAF30] sub_007CAF30 (54 bytes)
 namespace lift_007CAF30 {
 // Known callee 0x007CA830: sub_007CA830 (Stores half of a, x, y into out[+0x10..+0x18] and writes half the Euclidean length of (a,x,y) to out[+0x1c].)
-extern void ext_007CA830(unsigned char* out, float a, float x, float y); // call_thunk_MSVCR80__CIsqrt
 // Unlifted callee 0x007CC8E0 (68 bytes); signature inferred from call site: (out, arg2, 2).
-extern void ext_007CC8E0(unsigned char* out, uint32_t arg2, int32_t count); // insertNodeIntoCircularList
 
 // @name storeHalfLengthVectorAfterSetup
 // @summary Runs the 0x007CC8E0 setup with the second argument and count 2, then stores the (a,x,y) vector and half its length into out; returns out.
 unsigned char* fn_007CAF30(unsigned char* out, uint32_t arg2, float a, float x, float y) {
-    ext_007CC8E0(out, arg2, 2);
+    ext_007CC8E0(out, reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), 2);
     ext_007CA830(out, a, x, y);
     return out;
 }
@@ -1340,7 +1314,6 @@ unsigned char* fn_007CAF30(unsigned char* out, uint32_t arg2, float a, float x, 
 // [0x007CAF70] sub_007CAF70 (69 bytes)
 namespace lift_007CAF70 {
 // Known callee 0x007CAF30: storeHalfLengthVectorAfterSetup (Runs the 0x007CC8E0 setup with the second argument and count 2, then stores the (a,x,y) vector and half its length into out; returns out.)
-extern unsigned char* ext_007CAF30(unsigned char* out, uint32_t arg2, float a, float x, float y); // storeHalfLengthVectorAfterSetup
 
 // @name setField44IfBit0Clear
 // @summary Requests a 0x20-byte block (count 0x10) via the function pointer at obj+0x08, where obj = self+0xB0; if it returns non-null, stores (a,x,y) and its half-length into it and returns nothing.
@@ -1365,7 +1338,6 @@ void fn_007CAF70(void* self, float a, float x, float y) {
 // [0x007C8C50] sub_007C8C50 (28 bytes)
 namespace lift_007C8C50 {
 // Callee 0x007DD160 (Unknown::pairFlagIsClear_007DD160): tests the packed pair flag.
-extern bool ext_007DD160(void* self, int32_t a, int32_t b); // pairFlagIsClear_007DD160
 
 // @name pairFlagIsClearForObjects_007C8C50
 // @summary Returns whether the pair flag between the +0x20 ids of two objects is clear, using the first object's +0x0c table.
@@ -1518,7 +1490,6 @@ void sub_007C9E50(void* self, int32_t flag) {
 // [0x007CC5D0] sub_007CC5D0 (43 bytes)
 namespace lift_007CC5D0 {
 // Known callee 0x007CC200: sub_007CC200 (cdecl, 25 bytes). Called as (result, self).
-extern uint32_t ext_007CC200(uint32_t result, void* self); // initWithMode3
 
 // @name callAllocAndInit_007CC5D0
 // @summary Calls the function pointer at obj+0x08 (obj = self+0xB0) with (0x10, 0x10); if it returns non-null, forwards that result and self to ext_007CC200 and returns its result, otherwise returns 0.
@@ -1553,7 +1524,6 @@ namespace lift_007CA750 {
 // @summary Allocates a 20-byte 16-byte-aligned object via field_0xb0 and initializes it with ext_007CA340
 // @field Unknown +0xb0 void* field_0xb0
 
-extern void* ext_007CA340(void* mem, void* obj, float val); // initObjectWithFloat
 
 extern void* sub_007CA750(void* obj, float val) {
     using AllocFn = void* (*)(uint32_t size, uint32_t align);
@@ -1625,9 +1595,7 @@ void sub_007CDBC0(void* arg0) {
 
 // [0x007C6810] sub_007C6810 (64 bytes)
 namespace lift_007C6810 {
-extern std::uint32_t ext_007D4A70(std::uint32_t head); // findListTail
 // Known callee 0x007D4AA0: Unknown::FindLinkPredecessor (Searches a link structure rooted at the head node (+0x04 chain, then +0x08 chain with back-link checks) for the given key; returns the predecessor node, the matching child, or 0.)
-extern std::uint32_t ext_007D4AA0(std::uint32_t head, std::uint32_t node); // FindLinkPredecessor
 
 // @name ForEachLinkMatch
 // @summary Gets the first node of the link chain at this+0x1D4, then for each node found by ext_007D4AA0 calls callback(node+0x14, context) until no further match; always returns 0.
@@ -1753,7 +1721,6 @@ void fn_007C54F0(void* self) {
 
 // [0x007CC510] sub_007CC510 (123 bytes)
 namespace lift_007CC510 {
-extern void __cdecl ext_007CC4E0(void* a, void* b, float* out); // getVec3OrDefaultZ
 
 // @name dotWithOffsetDifference
 // @summary Calls ext_007CC4E0(a, b, tmp); copies v[0..2] into a local, subtracts b's
@@ -1806,7 +1773,6 @@ void fn_007CD880(const float* a, const float* b, float* out) {
 namespace lift_007C8E30 {
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt).
 // Lifted as std::sqrt below; the thunk is retained as a declaration for differential reference.
-extern void ext_006A7250(); // thunk_MSVCR80__CIsqrt
 // .rdata constant at 0x0092A278 (read as a qword by the original fadd).
 extern double mem_0092A278; // 0
 
@@ -1918,7 +1884,6 @@ void fn_007C1F90(void* self) {
 // [0x007C4660] sub_007C4660 (128 bytes)
 namespace lift_007C4660 {
 // Known callee 0x007C5440: BitReverseLowBits (Returns the low n bits of x in reversed order (bit 0 -> bit n-1); n <= 0 is treated as one pass.)
-extern uint32_t ext_007C5440(uint32_t x, int32_t n); // BitReverseLowBits
 
 // @name ApplyBitReverseRemap
 // @class PairTable
@@ -1954,9 +1919,7 @@ void fn_007C4660(uint16_t* table, int32_t n, const uint16_t* src) {
 namespace lift_007C7010 {
 // Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
 // The original pushes (self + 0x44) as an argument before the call; the callee ignores it, the caller cleans it up.
-uint16_t ext_007D48A0(void* unused);
 // Known callee 0x007D5BA0: setField04_007D5BA0 (Stores the second stack argument as a 32-bit value at offset 0x04 of the object pointed to by the first argument.)
-void ext_007D5BA0(void* self, uint32_t value);
 
 // @name SetValueAndUpdateFlag
 // @summary Stores two values at +0x34/+0x38 and, depending on a flag bit at +0x40 and the arguments, forwards a value to a sub-object at +0x44 and updates the flag bit.
@@ -1984,7 +1947,7 @@ void fn_007C7010(void* self, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
         // which only clears the low 16 bits of the value left in eax by the previous call.
         void* obj2 = lift_field<void*>(lift_field<void*>(self, 0x00), 0xb0);
         void* sub44 = static_cast<uint8_t*>(self) + 0x44;
-        uint32_t r = (eax1 & 0xFFFF0000u) | static_cast<uint32_t>(ext_007D48A0(sub44));
+        uint32_t r = (eax1 & 0xFFFF0000u) | static_cast<uint32_t>(static_cast<uint16_t>(ext_007D48A0(sub44)));
         reinterpret_cast<VMethodVoid>(lift_field<uintptr_t>(obj2, 0x10))(obj2, r);
 
         flags &= ~1u;
@@ -2014,8 +1977,6 @@ namespace lift_007CA080 {
 // @field Object +0x110 float[16] worldMatrix
 
 
-extern void ext_007DB640(const float* src, const float* m, float* out); // Mat4::TransformPointRelative
-extern void ext_007FC440(const float* src, const float* m, float* out); // transformPoint3ByMatrix
 
 void fn_007CA080(const void* fromObj, const float* src, const void* toObj, float* out) {
     if (fromObj != nullptr) {
@@ -2048,8 +2009,6 @@ void fn_007CA080(const void* fromObj, const float* src, const void* toObj, float
 
 // [0x007CA460]
 namespace lift_007CA460 {
-extern uint32_t ext_007D5AE0(void* p); // loadDwordFromPtrArg
-extern uint32_t ext_007D48A0(void* p); // ReturnZeroWord
 
 // @name computeScaledOffsetPosition
 // @summary Computes out = basePos + dir * scale using positions/scale from two helper lookups.
@@ -2080,9 +2039,7 @@ void* sub_007CA460(void* arg1, const float* dir, float* out) {
 // [0x007C79E0] sub_007C79E0 (141 bytes)
 namespace lift_007C79E0 {
 // Known callee 0x007C7900: sub_007C7900 (109B). Called once per element of a range; returns a status in eax that gates further calls.
-extern uint32_t ext_007C7900(uint32_t arg); // hasInvalidFloat3x4
 // Known callee 0x007C7970: sub_007C7970 (103B). Same protocol as ext_007C7900, applied to the second range.
-extern uint32_t ext_007C7970(uint32_t arg); // hasNonFiniteMat3x4
 
 // Helper: read a 32-bit pointer slot stored at base+off and return it as a typed pointer.
 template <typename T>
@@ -2148,7 +2105,6 @@ void fn_007C79E0(void* self, uint32_t status, void* owner, uint32_t i) {
 
 // [0x007CC3F0]
 namespace lift_007CC3F0 {
-extern const void* ext_007D48A0(void*); // ReturnZeroWord
 extern double mem_0099DCA0; // 0.9999995232
 extern double mem_0092C180; // 3.402823466e+38
 
@@ -2161,7 +2117,7 @@ extern double mem_0092C180; // 3.402823466e+38
 // @field Obj +0x34 float field_0x34
 // @field Obj +0x38 float field_0x38
 extern float* sub_007CC3F0(void* arg0, const float* in_vec, float* out_vec) {
-    const void* obj = ext_007D48A0(arg0);
+    const void* obj = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_007D48A0(arg0)));
     float dot = lift_field<float>(obj, 0x24) * in_vec[1]
               + in_vec[0] * lift_field<float>(obj, 0x20)
               + lift_field<float>(obj, 0x28) * in_vec[2];
@@ -2183,7 +2139,6 @@ extern float* sub_007CC3F0(void* arg0, const float* in_vec, float* out_vec) {
 // [0x007C5570] ByteBufferWriter::writeWordAndBytes (145 bytes)
 namespace lift_007C5570 {
 // Known callee 0x007C54F0: ByteBufferWriter::flushPendingBytes (Flushes up to two pending bytes into the output buffer at the write cursor, advances the cursor, then clears the pending bytes and counter.)
-extern void ext_007C54F0(void* self); // ByteBufferWriter::flushPendingBytes
 
 // @name ByteBufferWriter::writeWordAndBytes
 // @class ByteBufferWriter
@@ -2260,7 +2215,6 @@ void __cdecl sub_007C5460(void* self) {
 // [0x007C8B30] sub_007C8B30 (22 bytes)
 namespace lift_007C8B30 {
 // Known callee 0x007DD0A0: setItemFlagAndLink (Validates an item index and sets or clears bit 0 of its flags, linking or unlinking it from the list at +0xC0.)
-extern uint8_t ext_007DD0A0(void* self, int32_t index, uint8_t enable); // setItemFlagAndLink
 
 // @name clearItemFlagLink_007C8B30
 // @summary Forwards the index at +0x20 and the pointer at +0x0C of the argument to ext_007DD0A0 with enable=0, returning its result as uint8_t.
@@ -2278,7 +2232,6 @@ uint8_t fn_007C8B30(void* obj) {
 // [0x007C8B50] sub_007C8B50 (22 bytes)
 namespace lift_007C8B50 {
 // Known callee 0x007DD0A0: setItemFlagAndLink (Validates an item index and sets or clears bit 0 of its flags, linking or unlinking it from the list at +0xC0.)
-extern uint8_t __thiscall ext_007DD0A0(void* self, int32_t index, uint8_t enable); // setItemFlagAndLink
 
 // @name setItemFlagAndLink_Wrapper_007C8B50
 // @summary Calls setItemFlagAndLink on the sub-object at +0x0C with index taken from +0x20 and enable=1, returning its result as uint8.
@@ -2383,7 +2336,6 @@ namespace lift_007C71C0 {
 // @name GlobalFreeForwarder
 // @summary Auto-lifted identical-shape clone of 0x0080CA10 (GlobalFreeForwarder).
 // Known callee 0x00859730: sub_00859730 (Auto-lifted identical-shape clone of 0x0079AF50 (GlobalFreeWrapper).)
-extern void* ext_007C7150(void* hMem); // updateAndExpandBounds
 
 void* fn_007C71C0(void* hMem) {
     return ext_007C7150(hMem);
@@ -2392,7 +2344,6 @@ void* fn_007C71C0(void* hMem) {
 
 // [0x007C5D00] sub_007C5D00 (46 bytes)
 namespace lift_007C5D00 {
-extern void ext_007C5760(void* p, void* self); // initObject2
 extern void* mem_00AB28C4;
 
 // @name call_initObject2
@@ -2417,7 +2368,6 @@ void* fn_007C5D00(void* self) {
 namespace lift_007C9BC0 {
 // @name call_initObject2
 // @summary Auto-lifted identical-shape clone of 0x007C5D00 (sub_007C5D00).
-extern void ext_007C9950(void* p, void* self); // initDerivedObject
 extern void* mem_00AB28C4;
 
 // @field Unknown +0x15C uint8_t field_0x15C
@@ -2440,7 +2390,6 @@ void* fn_007C9BC0(void* self) {
 namespace lift_007C9C60 {
 // @name call_initObject2
 // @summary Auto-lifted identical-shape clone of 0x007C5D00 (sub_007C5D00).
-extern void ext_007C9BF0(void* p, void* self); // initObjectWithStruct
 extern void* mem_00AB28C4;
 
 // @field Unknown +0x15C uint8_t field_0x15C
@@ -2511,7 +2460,6 @@ namespace lift_007C3CB0 {
 // @field ByteBufferWriter +0x16b4 int32_t bitCount
 
 
-extern void ext_007C5570(void* self, const uint8_t* src, uint32_t v, uint32_t flag); // ByteBufferWriter::writeWordAndBytes
 
 extern void fn_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bits) {
     int32_t bitCount = lift_field<int32_t>(self, 0x16B4);
@@ -2651,13 +2599,6 @@ int fn_007CB3B0(void* shape, float* identity4x4, float* inertia3x3, float* outVa
 
 // [0x007CD050]
 namespace lift_007CD050 {
-extern uint16_t ext_007C70E0(const void* obj); // getWordAt24
-extern uint32_t ext_007CC600(const void* self); // readDwordAt0x28
-extern void ext_007D86F0(void* self, uint32_t value); // setField20
-extern void ext_007D8860(void* self, uint32_t a1, uint32_t a2); // setPairIfFlagClear
-extern void* ext_007D8940(void* ctx); // allocAndInitSubObject
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
 
 // @name linkPairNode
 // @summary Builds a packed key from two sub-objects' words, registers the node and links it into this (esi implicit).
@@ -2671,10 +2612,10 @@ extern void* fn_007CD050(void* esi, void* ctx)
     void* first = *reinterpret_cast<void**>(self + 0x00);
     void* second = *reinterpret_cast<void**>(self + 0x04);
 
-    int32_t w0 = static_cast<int16_t>(ext_007C70E0(first));
-    int32_t w1 = static_cast<int16_t>(ext_007C70E0(second));
-    uint32_t d0 = ext_007CC600(first);
-    uint32_t d1 = ext_007CC600(second);
+    int32_t w0 = static_cast<int16_t>(static_cast<uint16_t>(ext_007C70E0(first)));
+    int32_t w1 = static_cast<int16_t>(static_cast<uint16_t>(ext_007C70E0(second)));
+    uint32_t d0 = static_cast<uint32_t>(ext_007CC600(first));
+    uint32_t d1 = static_cast<uint32_t>(ext_007CC600(second));
 
     if (d0 == 0 && d1 == 0)
         return nullptr;
@@ -2694,7 +2635,7 @@ extern void* fn_007CD050(void* esi, void* ctx)
     uint32_t n = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)));
     (void)n;
     ext_007C97A0(node, key);
-    ext_007D86F0(node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
+    ext_007D86F0(node, static_cast<DWORD>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi))));
     *reinterpret_cast<void**>(self + 0x18) = node;
     return node;
 }
@@ -2779,7 +2720,6 @@ namespace lift_007C6CF0 {
 // @field Transform3x4 +0xc4 float field_0xc4
 // @field Transform3x4 +0xc8 float field_0xc8
 
-void ext_007C6150(void* self, float* out);
 
 void fn_007C6CF0(void* self, float* in, float* out)
 {
@@ -2907,13 +2847,9 @@ uint32_t fn_007C2930(void* self, uint32_t arg1) {
 // [0x007CA360] sub_007CA360 (201 bytes)
 namespace lift_007CA360 {
 // Known callee 0x007CA280: Vec3ComponentMinNanToA (Componentwise select of three floats: out[i] = (a[i] > b[i]) ? b[i] : a[i]; ties and unordered (NaN) pick a.)
-extern void ext_007CA280(const float* a, const float* b, float* out); // Vec3ComponentMinNanToA
 // Known callee 0x007CB8D0: vec3_ComponentwiseMax (Stores componentwise max of two float[3] vectors (a at edx, b at ecx) into out (esi); NaN in b yields b.)
-extern void ext_007CB8D0(const float* a, const float* b, float* out); // vec3_ComponentwiseMax
 // Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
-extern uint16_t ext_007D48A0(); // ReturnZeroWord
 // Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
-extern uint32_t ext_007D5AE0(void* p); // loadDwordFromPtrArg
 
 // @name applyOffsetBlendVec3
 // @summary Loads obj = *(self); copies obj->+0x10 float into a temp, sets self+0x08/+0x14 from base->+0x30..+0x38 (base = low-16-cleared obj), optionally applies select/max with q->+0x30, subtracts the temp from self+0x08..+0x10 and adds it to self+0x14..+0x1c; always returns 1.
@@ -2929,7 +2865,7 @@ int fn_007CA360(void* self, void* q) {
     // edi = dword stored at self+0 (pointer to object "obj").
     const uint32_t objWord = ext_007D5AE0(self);
     // eax after ReturnZeroWord: low 16 bits cleared, upper bits kept.
-    const uint32_t baseWord = (objWord & 0xFFFF0000u) | static_cast<uint32_t>(ext_007D48A0());
+    const uint32_t baseWord = (objWord & 0xFFFF0000u) | static_cast<uint32_t>(static_cast<uint16_t>(ext_007D48A0(static_cast<void*>(nullptr))));
 
     auto* obj  = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(objWord));
     auto* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(baseWord));
@@ -2977,17 +2913,11 @@ static inline void* lift_guest_ptr(std::uint32_t addr) {
 
 // Known callees (direct calls, cdecl, one or two stack args).
 // Known callee 0x007D4A70: sub_007D4A70 (single-key lookup, returns first link node or 0)
-extern std::uint32_t ext_007D4A70(std::uint32_t key); // findListTail
 // Known callee 0x007D4AA0: Unknown::FindLinkPredecessor (Searches a link structure rooted at the head node (+0x04 chain, then +0x08 chain with back-link checks) for the given key; returns the predecessor node, the matching child, or 0.)
-extern std::uint32_t ext_007D4AA0(std::uint32_t key, std::uint32_t head); // FindLinkPredecessor
 // Known callee 0x007C9930: Unknown::CallHelperThenDispatchAt15C (Calls ext_007C98C0 on the argument, then calls the indirect target in mem_00AB28C8 with (this+0x40+0x15C, this, this).)
-extern void ext_007C9930(std::uint32_t self); // CallHelperThenDispatchAt15C
 // Known callee 0x007C6DB0: sub_007C6DB0 (Initializes object via sub_007C6C60 and invokes callback at 0x00AB28C8 with field_0x17c + 0x114 and object)
-extern void ext_007C6DB0(std::uint32_t arg0); // initAndInvokeCallback
 // Known callee 0x007D6260: sub_007D6260_freeBuffer (Frees an allocated buffer via a callback at +0x1c/+0x10 and clears pointer and size fields.)
-extern void ext_007D6260(std::uint32_t self); // freeBufferAndReset
 // Known callee 0x007D5DD0: terminateWorkerThreads (Terminates active worker threads in the thread pool and resets thread pool state.)
-extern void ext_007D5DD0(std::uint32_t self); // terminateWorkerThreads
 
 // Function pointer stored in the data word at 0x00AB28BC; called indirectly (cdecl, one arg).
 extern uintptr_t mem_00AB28BC;
@@ -3014,7 +2944,7 @@ void fn_007C7240(void* self) {
     while (cur != 0) {
         const std::uint32_t payload = lift_field<std::uint32_t>(lift_guest_ptr(cur), 0x14);
         const std::uint32_t pred = ext_007D4AA0(key_base, cur);
-        ext_007C9930(payload);
+        ext_007C9930(reinterpret_cast<void*>(static_cast<uintptr_t>(payload)));
         cur = pred;
     }
 
@@ -3044,7 +2974,6 @@ void fn_007C7240(void* self) {
 // [0x007C7310] sub_007C7310 (28 bytes)
 namespace lift_007C7310 {
 // Known callee 0x007C7240: Unknown::ProcessLinkChainsAndResetSlots (Walks two link chains (keyed on self+0x38 and on self) invoking helpers per node, then runs the free/callback cleanup on the fixed sub-slots and terminates worker threads.)
-extern void ext_007C7240(std::uint32_t self); // ProcessLinkChainsAndResetSlots
 
 // Guest addresses are 32-bit values; pointers are carried as uint32_t and
 // converted only at the point of dereference.
@@ -3059,7 +2988,7 @@ static inline void* lift_guest_ptr(std::uint32_t addr) {
 void fn_007C7310(void* self) {
     const std::uint32_t self_addr = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(self));
 
-    ext_007C7240(self_addr);
+    ext_007C7240(reinterpret_cast<void*>(static_cast<uintptr_t>(self_addr)));
 
     const std::uint32_t owner_addr = lift_field<std::uint32_t>(self, 0x5f0);
     void* owner = lift_guest_ptr(owner_addr);
@@ -3072,7 +3001,6 @@ void fn_007C7310(void* self) {
 // [0x007C8EB0] sub_007C8EB0 (207 bytes)
 namespace lift_007C8EB0 {
 // Known callee 0x006A7250: IAT jump thunk forwarding to MSVCR80!_CIsqrt (sqrt).
-extern double ext_006A7250(double x); // thunk_MSVCR80__CIsqrt
 
 // @name Vec3::orthoBasisFromDirection
 // @summary Given a 3-float vector at src, writes two orthogonal vectors (out0, out1) built from its components, normalizing via 1/sqrt of the squared length of the two components not dominated by the larger of |x| and |y|.
@@ -3114,10 +3042,8 @@ void fn_007C8EB0(const float* src, float* out0, float* out1) {
 namespace lift_007CBB80 {
 // Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
 // The returned value is used as a record pointer (+0x10, +0x14 accesses in the asm), so it is treated as a pointer.
-extern uint32_t __cdecl ext_007D5AE0(void* p); // loadDwordFromPtrArg
 // Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
 // The asm pushes the same first argument before calling it and uses eax as a record pointer (+0x20..+0x38), so it is treated as a pointer.
-extern void* __cdecl ext_007D48A0(void* p); // ReturnZeroWord
 extern const double mem_009453D8; //  9.999999747378752e-05
 extern const double mem_0099D8B8; // -9.999999747378752e-05
 
@@ -3134,7 +3060,7 @@ extern const double mem_0099D8B8; // -9.999999747378752e-05
 // Note: +0x10/+0x14 belong to the record P returned by loadDwordFromPtrArg; +0x20..+0x38 belong to the record R returned by ReturnZeroWord.
 void fn_007CBB80(void* a, const float* b, float* out) {
     auto* p = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(a)));
-    auto* r = static_cast<uint8_t*>(ext_007D48A0(a));
+    auto* r = static_cast<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0(a))));
 
     // dot = R.+0x20*b[0] + R.+0x24*b[1] + R.+0x28*b[2]
     float dot = (lift_field<float>(r, 0x24) * b[1] + b[0] * lift_field<float>(r, 0x20))
@@ -3269,7 +3195,6 @@ namespace lift_007C69B0 {
 // @field PhysicsBody +0x1c4 uint32_t flags
 
 
-extern void ext_007C6150(void* self, float* out); // Transform3x4::MultiplyVec3Affine
 
 void fn_007C69B0(void* self, float fx, float fy, float fz, float px, float py, float pz) {
     float com[3];
@@ -3297,7 +3222,6 @@ void fn_007C69B0(void* self, float fx, float fy, float fz, float px, float py, f
 
 // [0x007CD690]
 namespace lift_007CD690 {
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
 
 // @name computeOrthonormalBasis
 // @class ContactConstraint
@@ -3440,13 +3364,10 @@ namespace lift_007C6DE0 {
 // @field Node +0x7C uint32_t field_0x7C
 
 
-extern void* ext_007CC9F0(void* self); // readDwordAt0x0C
-extern void ext_007D59C0(void* self); // InitExtentBounds
-extern void ext_007D5CB0(void* self, void* data); // TreeNode::setData
 
 void* fn_007C6DE0(void* self, void* data) {
     uint8_t* node = static_cast<uint8_t*>(self);
-    uint8_t* parent = static_cast<uint8_t*>(ext_007CC9F0(data));
+    uint8_t* parent = static_cast<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007CC9F0(data))));
 
     void* head = lift_field<void*>(parent, 0x08);
     lift_field<uint32_t>(parent, 0x18) += 1;
@@ -3497,8 +3418,6 @@ namespace lift_007C7100 {
 // @summary Allocates a list node with extra payload size from ext_007CC9F0 and initializes it via ext_007C6DE0.
 
 
-extern uint32_t ext_007CC9F0(void* self); // readDwordAt0x0C
-extern void* ext_007C6DE0(void* self, void* data); // initListNodeAndExtent
 extern void* (*mem_00AB28C4)(uint32_t size);
 
 void* fn_007C7100(void* data) {
@@ -3570,8 +3489,6 @@ namespace lift_007C97F0 {
 // @field Unknown +0x9C uint32_t flags
 
 
-uint32_t ext_007C9260(void* self);
-void ext_007D4970(void* tree, void* node, void* key);
 
 void fn_007C97F0(void* self) {
     uint8_t* obj = static_cast<uint8_t*>(self);
@@ -3666,8 +3583,6 @@ namespace lift_007C15F0 {
 // @field inflate_state +0x34 uint32_t bits
 // @field inflate_state +0x60 uint32_t have
 
-extern uint32_t __cdecl ext_007C16F0(uint32_t* statePtr, const uint8_t* data, uint32_t length); // scanSyncMarker0000FFFF
-extern int32_t __cdecl ext_007BFDF0(void* strm); // resetBufferState
 
 int32_t __cdecl sub_007C15F0(void* strm) {
     if (strm == nullptr) {
@@ -3735,9 +3650,6 @@ int32_t __cdecl sub_007C15F0(void* strm) {
 
 // [0x007CAB80]
 namespace lift_007CAB80 {
-uint32_t ext_007D5AE0(void*);
-uint32_t ext_007D48A0(void*);
-float ext_007CAB40(float);
 
 // @name transformSignedHalfExtents
 // @summary Transforms a 3D direction into local space, takes signed half-extents, and transforms back to world space.
@@ -3999,11 +3911,8 @@ int fn_007C1480(void* self, uint32_t n) {
 // [0x007C9130] sub_007C9130 (296 bytes)
 namespace lift_007C9130 {
 // Known callee 0x007C8E30: Vec3::normalizeLengthF (Computes the length of the 3-float vector at this; if length > 0 normalizes it in place and returns the length, otherwise sets it to (1,0,0) and returns 0.)
-extern float ext_007C8E30(void* self); // Vec3::normalizeLengthF
 // Known callee 0x007C8EB0: Vec3::orthoBasisFromDirection (Given a 3-float vector at src, writes two orthogonal vectors (out0, out1) built from its components, normalizing via 1/sqrt of the squared length of the two components not dominated by the larger of |x| and |y|.)
-extern void ext_007C8EB0(const float* src, float* out0, float* out1); // Vec3::orthoBasisFromDirection
 // Known callee 0x007CA110: sub_007CA110 (Pure jump thunk forwarding to sub_007C9F60.) Signature inferred from the cdecl call sites: (0, vec*, int, vec*).
-extern void ext_007CA110(int32_t flag, float* vec, int32_t count, float* out); // thunk_transformVec3ThroughMatrixPair_007C9F60
 extern int mem_0092A278;
 extern int mem_0092A270;
 extern int mem_00968ED8;
@@ -4097,8 +4006,6 @@ namespace lift_007C8C10 {
 // @field Unknown +0x20 uint32_t slotId
 // @field Unknown +0x2C uint32_t flushListHead
 
-extern uint8_t ext_007DD1D0(void* self, uint32_t a, uint32_t b, uint8_t flag); // PairTable::updatePairState
-extern void ext_007DCED0(void* self); // flushHashedEntries_007DCED0
 
 extern uint32_t fn_007C8C10(void* selfA, void* selfB) {
     uint8_t* a = static_cast<uint8_t*>(selfA);
@@ -4121,10 +4028,7 @@ extern uint32_t fn_007C8C10(void* selfA, void* selfB) {
 // [0x007C8890] sub_007C8890 (199 bytes)
 namespace lift_007C8890 {
 // Callee 0x007DC8F0: ReportMcdError (Formats "Mcd function %s (in file %s at line %d): %s%s" into a 512-byte local buffer)
-extern void ext_007DC8F0(int32_t arg1, const char* arg2, const char* arg3, int32_t arg4,
-                         uint8_t* arg5, int32_t arg6, void* arg7);
 // Callee 0x007D58E0: error reporter (level, owner, format, message); cdecl, 4 args.
-extern void ext_007D58E0(int32_t level, uint32_t owner, const char* fmt, const char* msg); // logFormattedLevel1
 
 extern const char mem_00AB29F8[];
 extern const char mem_0099D320[]; // ".\\Mcd\\src\\frame\\McdFrame.cpp"
@@ -4168,7 +4072,7 @@ void fn_007C8890(void* self, int16_t index, uint32_t arg3, uint32_t arg4, uint32
     uint8_t* entry = base + static_cast<ptrdiff_t>(idx) * 0x28;
 
     if (lift_field<uint32_t>(entry, 0x24) != 0) {
-        ext_007D58E0(3, lift_field<uint32_t>(self, 0xB0), mem_0099D29C, mem_0099D2C4);
+        (static_cast<void>(mem_0099D2C4), ext_007D58E0(3, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0xB0))), mem_0099D29C));
         return;
     }
 
@@ -4272,7 +4176,6 @@ void fn_007CE490(int32_t row, void* self, const void* src) {
 // [0x007CA5A0] sub_007CA5A0 (356 bytes)
 namespace lift_007CA5A0 {
 // Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
-extern float ext_007CB970(void* self); // readFloatAt10
 // Table of 24 entries, 24 bytes each: { float a[3]; float b[3]; } starting at 0x0099D340.
 extern float mem_0099D340[144]; // 0f
 
@@ -4387,22 +4290,6 @@ namespace lift_007CC770 {
 // @field Unknown +0x210 uint32_t field_0x210
 
 
-extern uint32_t ext_007CC9F0(void* self); // readDwordAt0x0C
-extern uint32_t ext_007C6810(uint32_t self, uint32_t callback, uint32_t context); // ForEachLinkMatch
-extern uint32_t ext_007C5F80(uint32_t arg0); // getOffset0x110
-extern void ext_007C6F80(void* self, uint32_t value); // call_setField04
-extern uint32_t ext_007C6060(uint32_t a1); // addOffset0xB0
-extern void ext_007C6F90(void* self, uint32_t value); // setField10
-extern uint32_t ext_007C60A0(uint32_t arg0); // addOffset0xC0
-extern void ext_007C6FB0(void* self, uint32_t value); // storeArgToField14
-extern void ext_007C6FD0(void* self, uint32_t value); // setField18_007C6FD0
-extern int ext_007C6780(void* self); // getFlag1C4Bit0
-extern uint8_t ext_007C8B50(void* self); // setItemFlagAndLink_Wrapper_007C8B50
-extern uint8_t ext_007C8B30(void* obj); // clearItemFlagLink_007C8B30
-extern uint32_t ext_007C6F70(uint32_t arg0); // GetField_0x44Thunk
-extern uint32_t ext_007C6FA0(const void* ptr); // get_field_0x10
-extern uint32_t ext_007C6FC0(const void* self); // readDwordAt0x14
-extern uint32_t ext_007DB720(void* self); // readDwordAt0x0C
 
 void fn_007CC770(uint8_t* self, uint8_t* target) {
     uint8_t* prev = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x28)));
@@ -4458,10 +4345,6 @@ void fn_007CC770(uint8_t* self, uint8_t* target) {
 
 // [0x007CB9E0]
 namespace lift_007CB9E0 {
-void* ext_007D5AE0(void* p);
-void* ext_007D48A0(void* p);
-void ext_007CA280(const float* a, const float* b, float* out);
-void ext_007CB8D0(const float* a, const float* b, float* out);
 
 // @name computeBoundsFromObjects
 // @summary Computes an axis-aligned bounding box from one or two objects using scaled extents and centers.
@@ -4472,11 +4355,11 @@ void ext_007CB8D0(const float* a, const float* b, float* out);
 // @field Object +0x20 float[3] halfExtents
 // @field Object +0x30 float[3] center
 int sub_007CB9E0(void* bounds, const void* secondObj) {
-    const uint8_t* ctx = static_cast<const uint8_t*>(ext_007D5AE0(bounds));
+    const uint8_t* ctx = static_cast<const uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D5AE0(bounds))));
     const float offset = lift_field<float>(ctx, 0x10);
     const float scale = lift_field<float>(ctx, 0x14);
 
-    const uint8_t* firstObj = static_cast<const uint8_t*>(ext_007D48A0(bounds));
+    const uint8_t* firstObj = static_cast<const uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0(bounds))));
     float* minOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x08);
     float* maxOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x14);
 
@@ -4590,7 +4473,6 @@ extern uint32_t __cdecl fn_007C27C0(uint8_t* s, uint32_t cur_match) {
 
 // [0x007C6490]
 namespace lift_007C6490 {
-extern void ext_007C63B0(const float* mat, float* row0, float* row1, float* row2); // invertSymmetricMatrix3x3
 
 // @name call_invertSymmetricMatrix3x3
 // @summary Clamps the diagonal of a 3x3 matrix, stores it as 3 padded rows, and computes its symmetric inverse.
@@ -4651,8 +4533,6 @@ void sub_007C6490(uint8_t* self, const float* mat) {
 
 // [0x007CB470] sub_007CB470 (374 bytes)
 namespace lift_007CB470 {
-extern float ext_007CB970(void* self); // readFloatAt10
-extern float ext_007CB9C0(void* self); // descriptiveName_007CB9C0 (doubleFloatField14)
 extern double mem_00993828; // 0.5
 // Table of 20 entries, 24 bytes each: { float a[3]; float b[3]; } starting at 0x0099D6C8.
 extern float mem_0099D6C8[120]; // 0f
@@ -4707,7 +4587,6 @@ namespace lift_007C61F0 {
 // @field Unknown +0x110 float[16] field_0x110
 
 
-extern void __cdecl ext_007D5170(float* out, const float* mat); // Matrix4x4::toQuaternion
 
 void __cdecl fn_007C61F0(void* self, const float* mat) {
     auto* base = static_cast<uint8_t*>(self);
@@ -4726,7 +4605,6 @@ namespace lift_007C6250 {
 // @field unknown +0x110 float[16] field_0x110
 
 
-extern void __cdecl ext_007D5170(float* out, const float* mat); // Matrix4x4::toQuaternion
 
 void __cdecl fn_007C6250(void* self, const float* mat3x3) {
     float* quat = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0xd0);
@@ -4847,7 +4725,6 @@ bool sub_007CDDE0(void* ecx_ptr, uint32_t edx_idx, void* edi_ptr, void* ebx_ptr,
 
 // [0x007CDF70]
 namespace lift_007CDF70 {
-extern bool ext_007CDDE0(void* ecx_ptr, uint32_t edx_idx, void* edi_ptr, void* ebx_ptr, float* arg0); // computeConstraintStepValues
 extern const uint32_t mem_0099D148;
 extern const uint32_t mem_0093C1A8;
 
@@ -4899,7 +4776,6 @@ bool sub_007CDF70(void* eax_ptr, void* esi_ptr, float* ecx_arg, uint32_t idx) {
 
 // [0x007CAD50] sub_007CAD50 (414 bytes)
 namespace lift_007CAD50 {
-extern void ext_007CA8A0(const void* self, float* outX, float* outY, float* outZ); // getDoubledVec3
 // Table of 12 entries, 24 bytes each: { float a[3]; float b[3]; } starting at 0x0099D598 (edi starts at 0x0099D5A0).
 extern float mem_0099D598[72]; // 1f
 
@@ -4953,9 +4829,6 @@ void fn_007CAD50(void* self, const void* xform) {
 
 // [0x007CC220]
 namespace lift_007CC220 {
-extern void* ext_007D48A0(void*); // ReturnZeroWord
-extern void ext_007CA280(const float* a, const float* b, float* out); // Vec3ComponentMinNanToA
-extern void ext_007CB8D0(const float* a, const float* b, float* out); // vec3_ComponentwiseMax
 
 extern uint32_t mem_0093C1A8;
 extern uint32_t mem_0099D148;
@@ -4977,7 +4850,7 @@ int32_t sub_007CC220(void* out_bounds, void* plane_b) {
     float* min_out = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(out_bounds) + 0x8);
     float* max_out = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(out_bounds) + 0x14);
 
-    void* plane_a = ext_007D48A0(out_bounds);
+    void* plane_a = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0(out_bounds)));
 
     min_out[0] = neg_max;
     min_out[1] = neg_max;
@@ -5029,13 +4902,6 @@ namespace lift_007C7750 {
 // @field CallbackCtx +0x20 void* fn
 // @field CallbackCtx +0x24 void* userData
 
-extern void* ext_007D8710(void* self); // ReturnSelfIfFieldB0IsNine
-extern void ext_007D8450(const void* self, float* out); // CopyVec3FromOffset40
-extern uint16_t ext_007D8470(void* self, float* out); // ReturnZeroWord
-extern float ext_007D8490(void* self); // readFloatAt10
-extern uint32_t ext_007D8700(void* arg0); // identityUint32
-extern uint32_t ext_007C9300(const void* self, uint32_t idx); // getIndexedField94
-extern void ext_007D8570(void* self, uint32_t flag, float* out); // getVec3FromStride32
 
 static constexpr double mem_00957450 = 50.0;
 static constexpr double mem_0092A270 = 1.0;
@@ -5073,8 +4939,8 @@ void fn_007C7750(void* listPtr, int32_t listIdx, uint32_t flags, void* cbCtx) {
             }
 
             if (flags & 2) {
-                void* selfPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(obj)));
-                uint32_t idxVal = ext_007C9300(selfPtr, 0);
+                void* selfPtr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)))));
+                uint32_t idxVal = ext_007C9300(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(selfPtr)), 0);
                 float vec[3];
                 ext_007D8570(node, idxVal == 0 ? 1u : 0u, vec);
                 vec[0] += pos[0];
@@ -5097,8 +4963,6 @@ void fn_007C7750(void* listPtr, int32_t listIdx, uint32_t flags, void* cbCtx) {
 
 // [0x007C8F80]
 namespace lift_007C8F80 {
-extern void ext_007D4B30(void* self, uint32_t value); // InitFieldsAndStoreValue
-extern void ext_007D4970(void* tree, void* node, uint32_t key); // RBTree::insert
 
 // @name initObject
 // @summary Initializes object fields, two 4x4 identity matrices, three embedded nodes, and inserts the primary node into arg2's RBTree.
@@ -5154,14 +5018,12 @@ void sub_007C8F80(uint8_t* self, uint8_t* arg2) {
     uint8_t* node = self + 0x48;
     ext_007D4B30(node, lift_field<uint32_t>(self, 0x44));
     lift_field<uint8_t*>(self, 0x5c) = self;
-    ext_007D4970(arg2 + 0x38, node, lift_field<uint32_t>(self, 0x44));
+    ext_007D4970(arg2 + 0x38, node, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x44))));
 }
 } // namespace lift_007C8F80
 
 // [0x007C9860]
 namespace lift_007C9860 {
-uint32_t ext_007C9260(void* self);
-    void* ext_007D4B90(void* tree, void* node);
 
 // @name removeFromTrees
 // @summary Clears bit 0 of field_0x9C, decrements a counter at field_0x40+0x158, and removes two embedded nodes from their respective red-black trees if present.
@@ -5202,8 +5064,6 @@ namespace lift_007C6610 {
 // @field Object +0x1c4 uint8_t field_0x1c4
 
 
-extern void* ext_007D4B90(void* tree, void* node); // RBTree::remove
-extern void ext_007D4970(void* tree, void* node, void* key); // RBTree::insert
 
 void sub_007C6610(void* self, void* key) {
     uint8_t* treeBase = lift_field<uint8_t*>(self, 0x17c);
@@ -5230,8 +5090,6 @@ void sub_007C6610(void* self, void* key) {
 
 // [0x007C9BF0]
 namespace lift_007C9BF0 {
-extern void ext_007C8F80(uint8_t* self, uint8_t* arg2); // initObject
-extern void ext_007C9D80(void* obj); // InitStruct
 
 // @name initObjectWithStruct
 // @summary Initializes object via ext_007C8F80, sets fields at +0xA0..+0xB0, initializes sub-struct at +0x160 via ext_007C9D80, and returns self.
@@ -5294,7 +5152,6 @@ namespace lift_007C9950 {
 // @field Unknown +0x1d4 float field_0x1d4
 
 
-extern void ext_007C8F80(uint8_t* self, uint8_t* arg2); // initObject
 extern const uint32_t mem_0099D148;
 
 uint8_t* sub_007C9950(uint8_t* self, uint8_t* arg2) {
@@ -5398,8 +5255,6 @@ namespace lift_007C5760 {
 // @field Unknown +0x20c float field_0x20c
 
 
-extern void ext_007C8F80(uint8_t* self, uint8_t* arg2); // initObject
-extern void ext_006A6EAA(void); // thunk_MSVCR80__CIcos
 
 extern const double mem_0099D150; // 0.3926990926
 extern const uint32_t mem_0099D148;
@@ -5467,18 +5322,6 @@ namespace lift_007CC610 {
 // @field PairDescriptor +0x0C uint32_t field_0x0C
 
 
-void* ext_007D8710(void* self);
-uint32_t ext_007D8740(void* self);
-uint32_t ext_007CC9F0(void* self);
-DWORD ext_007CC600(const void* self);
-bool ext_007C8C50(void* first, void* second);
-void ext_007D5950(uint32_t a1, uint32_t a2, uint32_t a3);
-void* ext_007D8700(void* arg0);
-uint32_t ext_007C9300(const void* self, uint32_t idx);
-void ext_007C9860(void* self);
-void ext_007C9930(void* self);
-void ext_007D8860(void* self, uint32_t a1, uint32_t a2);
-void ext_007C97F0(void* self);
 
 extern void __cdecl fn_007CC610(void* arg0, void* arg1) {
     void* edi = ext_007D8710(arg0);
@@ -5503,8 +5346,8 @@ extern void __cdecl fn_007CC610(void* arg0, void* arg1) {
     uint32_t esi_04 = *reinterpret_cast<uint32_t*>(esi + 0x4);
     uint32_t esi_0C = *reinterpret_cast<uint32_t*>(esi + 0xC);
     if (esi_04 == 0 || esi_0C == 0) {
-        ext_007C9860(ext_007D8700(edi));
-        ext_007C9930(ext_007D8700(edi));
+        ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
+        ext_007C9930(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
         return;
     }
 
@@ -5513,15 +5356,15 @@ extern void __cdecl fn_007CC610(void* arg0, void* arg1) {
     }
 
     if (ext_007CC9F0(reinterpret_cast<void*>(ebx)) != esi_0C) {
-        ext_007C9860(ext_007D8700(edi));
-        ext_007C9930(ext_007D8700(edi));
+        ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
+        ext_007C9930(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
         return;
     }
 
     if (ext_007CC600(reinterpret_cast<const void*>(ebx)) == esi_04) {
         if (!ext_007C8C50(reinterpret_cast<void*>(ecx), reinterpret_cast<void*>(ebx))) {
-            ext_007C9860(ext_007D8700(edi));
-            ext_007C9930(ext_007D8700(edi));
+            ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
+            ext_007C9930(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
             return;
         }
         uint32_t edx = *reinterpret_cast<uint32_t*>(esi + 0x8);
@@ -5530,24 +5373,22 @@ extern void __cdecl fn_007CC610(void* arg0, void* arg1) {
         ext_007D5950(1, v1, 0x0099DCC0);
     }
 
-    uint32_t val0 = ext_007C9300(ext_007D8700(edi), 0);
-    uint32_t ebp = ext_007C9300(ext_007D8700(edi), 1);
-    ext_007C9860(ext_007D8700(edi));
+    uint32_t val0 = ext_007C9300(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))))), 0);
+    uint32_t ebp = ext_007C9300(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))))), 1);
+    ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
 
-    if (ext_007C9300(ext_007D8700(edi), 0) == *reinterpret_cast<uint32_t*>(esi)) {
+    if (ext_007C9300(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))))), 0) == *reinterpret_cast<uint32_t*>(esi)) {
         ext_007D8860(edi, esi_04, ebp);
     } else {
         ext_007D8860(edi, val0, esi_04);
     }
 
-    ext_007C97F0(ext_007D8700(edi));
+    ext_007C97F0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi))))));
 }
 } // namespace lift_007CC610
 
 // [0x007C9550]
 namespace lift_007C9550 {
-extern float ext_007C8E30(void* self); // Vec3::normalizeLengthF
-extern void ext_007CA110(int arg0, float* vec, uint32_t field, void* out); // thunk_transformVec3ThroughMatrixPair_007C9F60
 
     extern const uint32_t mem_0092A278;
     extern const double mem_0092A270; // 1
@@ -5587,23 +5428,20 @@ extern void fn_007C9550(void* self, int flag, float x1, float /*unused*/, float 
     auto* base = static_cast<uint8_t*>(self);
     if (flag == 0) {
         uint32_t f94 = lift_field<uint32_t>(base, 0x94);
-        ext_007CA110(0, v1, f94, base + 0xbc);
-        ext_007CA110(0, v2, lift_field<uint32_t>(base, 0x94), base + 0xcc);
-        ext_007CA110(0, v3, lift_field<uint32_t>(base, 0x94), base + 0xdc);
+        ext_007CA110(static_cast<int32_t>(0), v1, static_cast<int32_t>(f94), reinterpret_cast<float*>(base + 0xbc));
+        ext_007CA110(static_cast<int32_t>(0), v2, static_cast<int32_t>(lift_field<uint32_t>(base, 0x94)), reinterpret_cast<float*>(base + 0xcc));
+        ext_007CA110(static_cast<int32_t>(0), v3, static_cast<int32_t>(lift_field<uint32_t>(base, 0x94)), reinterpret_cast<float*>(base + 0xdc));
     } else {
         uint32_t f98 = lift_field<uint32_t>(base, 0x98);
-        ext_007CA110(0, v1, f98, base + 0xfc);
-        ext_007CA110(0, v2, lift_field<uint32_t>(base, 0x98), base + 0x10c);
-        ext_007CA110(0, v3, lift_field<uint32_t>(base, 0x98), base + 0x11c);
+        ext_007CA110(static_cast<int32_t>(0), v1, static_cast<int32_t>(f98), reinterpret_cast<float*>(base + 0xfc));
+        ext_007CA110(static_cast<int32_t>(0), v2, static_cast<int32_t>(lift_field<uint32_t>(base, 0x98)), reinterpret_cast<float*>(base + 0x10c));
+        ext_007CA110(static_cast<int32_t>(0), v3, static_cast<int32_t>(lift_field<uint32_t>(base, 0x98)), reinterpret_cast<float*>(base + 0x11c));
     }
 }
 } // namespace lift_007C9550
 
 // [0x007C8A80]
 namespace lift_007C8A80 {
-extern void* __cdecl ext_007DE040(void* owner, uint32_t axis_mask, int32_t count, int32_t arg3); // createSpatialSweepStruct
-extern void __cdecl ext_00493D90(); // AddCharacterDialog::vfunc_3
-extern void __cdecl ext_007DCFF0(void* self, uintptr_t value); // setField20
 
 // @name createSweepStructure_007C8A80
 // @summary Allocates a 0xD0-byte spatial/sweep structure, sets its callback at +0xC8, and configures its sub-object at +0x2C.
@@ -5614,7 +5452,7 @@ extern void* __cdecl sub_007C8A80(void* owner, uint32_t axis_mask, int32_t count
     void* obj = ext_007DE040(owner, axis_mask, count, arg3);
     void* sub = lift_field<void*>(obj, 0x2C);
     lift_field<uint32_t>(obj, 0xC8) = 0x007C71C0u;
-    ext_007DCFF0(sub, reinterpret_cast<uintptr_t>(ext_00493D90));
+    ext_007DCFF0(sub, static_cast<DWORD>(reinterpret_cast<uintptr_t>(ext_00493D90)));
     return obj;
 }
 } // namespace lift_007C8A80
@@ -5737,13 +5575,6 @@ namespace lift_007CE160 {
 // @field Constraint +0x40 float* upperLimit
 // @field Constraint +0x44 int32_t upperLimitOffset
 
-extern void ext_007CE060(
-    void** bodies,
-    void* constraint,
-    const int32_t* indices,
-    const float* linearDir,
-    const float* angularDir0,
-    const float* angularDir1);
 
 bool sub_007CE160(
     void* limitParams,
@@ -5816,8 +5647,6 @@ namespace lift_007CE340 {
 // @name updateConstraintAndAddRow
 // @summary Updates constraint bounds and, if valid, adds a constraint Jacobian row.
 
-extern bool ext_007CDF70(void* eax_ptr, void* esi_ptr, float* ecx_arg, uint32_t idx); // updateConstraintBounds
-extern bool ext_007CE160(void* limitParams, void* constraint, const float* linearDir, const float* angularDir0, const int32_t* indices, const float* angularDir1, void** bodies, int32_t rowOffset); // addConstraintRow
 
 bool fn_007CE340(
     void* limitParams,
@@ -5846,16 +5675,6 @@ namespace lift_007C84E0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Allocates and initializes a 0xB4-byte collision/solver context structure, its buffers, triangle geometry, and sub-objects.
 
-    void* __cdecl ext_007D7A20(void);
-    void __cdecl ext_006A6E8C(void* dst, int val, uint32_t size);
-    void __cdecl ext_007DC880(void* self);
-    void __cdecl ext_007DC860(void* self);
-    void __cdecl ext_007DAE10(void* self);
-    void __cdecl ext_007DB520(void* self);
-    void __cdecl ext_007DB0B0(void* geom, void* alloc);
-    void __cdecl ext_007DB190(void* geom, const float* v0, const float* v1, const float* v2);
-    uint32_t __cdecl ext_007DB4C0(void* self, void* geom, float a2);
-    void* __cdecl ext_007DAE50(void* self);
 
     extern uint32_t mem_00AB28B8;
     extern double mem_0099D220; // 0.004999999888
@@ -5878,7 +5697,7 @@ extern void* __cdecl fn_007C84E0(int32_t count, void* src1, void* src2, float sc
     uint32_t buf1_size = n * 40;
     void* buf1 = reinterpret_cast<AllocFn_t>(*alloc)(buf1_size);
     *reinterpret_cast<void**>(self + 0x20) = buf1;
-    ext_006A6E8C(buf1, 0, (*reinterpret_cast<uint32_t*>(self + 0x00)) * 40);
+    ext_006A6E8C(buf1, 0, static_cast<size_t>((*reinterpret_cast<uint32_t*>(self + 0x00)) * 40));
 
     SubInitFn_t sub_init = reinterpret_cast<SubInitFn_t>(static_cast<uintptr_t>(mem_00AB28B8));
     sub_init(self + 0x4C, src1, 0x80, 0, alloc);
@@ -5889,7 +5708,7 @@ extern void* __cdecl fn_007C84E0(int32_t count, void* src1, void* src2, float sc
     void* buf2 = reinterpret_cast<AllocFn_t>(*alloc)(buf2_size);
     *reinterpret_cast<void**>(self + 0x28) = buf2;
     uint32_t n_cur2 = *reinterpret_cast<uint32_t*>(self + 0x00);
-    ext_006A6E8C(buf2, 0, n_cur2 * n_cur2 * 24);
+    ext_006A6E8C(buf2, 0, static_cast<size_t>(n_cur2 * n_cur2 * 24));
     *reinterpret_cast<uint32_t*>(self + 0x2C) = 0;
 
     uint32_t* pair = static_cast<uint32_t*>(reinterpret_cast<AllocFn_t>(*alloc)(0x08));
@@ -5921,7 +5740,7 @@ extern void* __cdecl fn_007C84E0(int32_t count, void* src1, void* src2, float sc
     ext_007DB0B0(geom, *reinterpret_cast<void**>(self + 0xB0));
     ext_007DB190(geom, zero_vec, zero_vec, zero_vec);
 
-    *reinterpret_cast<uint32_t*>(self + 0x14) = ext_007DB4C0(self, geom, 0.0f);
+    *reinterpret_cast<uint32_t*>(self + 0x14) = static_cast<uint32_t>(ext_007DB4C0(self, static_cast<DWORD>(reinterpret_cast<uintptr_t>(geom)), 0.0f));
     *reinterpret_cast<void**>(self + 0x10) = ext_007DAE50(self);
 
     *reinterpret_cast<uint32_t*>(self + 0x90) = 0;
@@ -5935,7 +5754,6 @@ extern void* __cdecl fn_007C84E0(int32_t count, void* src1, void* src2, float sc
 
 // [0x007C3D50]
 namespace lift_007C3D50 {
-extern void ext_007C5460(void* self); // BitWriter::flushBytes
 
 namespace {
 
@@ -6095,9 +5913,6 @@ void sub_007C4450(void* arg1, void* arg2) {
 
 // [0x007CB630]
 namespace lift_007CB630 {
-extern uint32_t ext_007D5AE0(void*); // loadDwordFromPtrArg
-extern uint16_t ext_007D48A0(void*); // ReturnZeroWord
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
 
 extern const double mem_009453D8; // 9.999999747e-05
 extern const uint32_t mem_0099D8A8;
@@ -6106,7 +5921,7 @@ extern const uint32_t mem_0099D8A8;
 // @summary Projects a direction onto a plane normal, offsets the origin along the normal, and advances by a scaled vector.
 void __cdecl fn_007CB630(void* arg0, const float* arg1, float* arg2) {
     uint8_t* edi = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D5AE0(arg0)));
-    uint8_t* ecx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_007D48A0(arg0)));
+    uint8_t* ecx = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(static_cast<uint16_t>(ext_007D48A0(arg0))));
 
     float vx = arg1[0];
     float vy = arg1[1];
@@ -6163,9 +5978,6 @@ namespace lift_007C5D30 {
 extern uint32_t mem_0099D148;
 extern double mem_009552D0; // 0.400000006
 
-extern void ext_007D4B30(uint8_t* self, uint32_t value); // InitFieldsAndStoreValue
-extern void ext_007D4B50(uint8_t* self, uint32_t arg1, uint32_t arg2); // unimplementedStub
-extern void ext_007D4AE0(void* self); // setFlag30_007D4AE0
 
 // @name initRigidBody
 // @summary Initializes a 0x110-byte rigid body / physics object, sets inertia tensor and identity transforms, and links it to the parent object.
@@ -6288,7 +6100,6 @@ namespace lift_007C6C30 {
 // @summary Allocates a rigid body object with extra payload size and initializes it via ext_007C5D30.
 
 
-extern uint8_t* ext_007C5D30(uint8_t* self, uint8_t* parent); // initRigidBody
 extern void* (*mem_00AB28C4)(uint32_t size);
 
 uint8_t* fn_007C6C30(uint32_t extra_size) {
@@ -6313,9 +6124,6 @@ namespace lift_007C4150 {
 // @field DeflateState +0x16a0 int32_t opt_len
 // @field DeflateState +0x16a4 int32_t static_len
 
-extern void ext_007C4370(void* state, void* tree, int32_t k); // pqdownheap
-extern void ext_007C4450(void* state, void* desc); // DeflateState::gen_bitlen
-extern void ext_007C4660(uint16_t* tree, int32_t max_code, const uint16_t* bl_count); // ApplyBitReverseRemap
 
 void sub_007C4150(void* arg1, void* arg2) {
     uint8_t* s = static_cast<uint8_t*>(arg1);
@@ -6410,8 +6218,6 @@ void sub_007C4150(void* arg1, void* arg2) {
 
 // [0x007C46E0]
 namespace lift_007C46E0 {
-void ext_007C4750(void* s, void* tree, int32_t max_code);
-void ext_007C4150(void* s, void* desc);
 extern const uint8_t mem_0099C84C[];
 
 // @name DeflateState::build_bl_tree
@@ -6446,10 +6252,6 @@ int32_t __cdecl sub_007C46E0(void* s) {
 
 // [0x007CA8E0]
 namespace lift_007CA8E0 {
-void* ext_007D5AE0(void* p);
-void* ext_007D48A0(void* p);
-void ext_007CA280(const float* a, const float* b, float* out);
-void ext_007CB8D0(const float* a, const float* b, float* out);
 
 // @name computeOrientedBoundsFromMatrices
 // @summary Computes an axis-aligned bounding box from one or two transform matrices and box half-extents.
@@ -6461,12 +6263,12 @@ void ext_007CB8D0(const float* a, const float* b, float* out);
 // @field Matrix +0x20 float[3] basisZ
 // @field Matrix +0x30 float[3] center
 int sub_007CA8E0(void* bounds, const void* secondMatrix) {
-    const uint8_t* ctx = static_cast<const uint8_t*>(ext_007D5AE0(bounds));
+    const uint8_t* ctx = static_cast<const uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D5AE0(bounds))));
     const float hx = lift_field<float>(ctx, 0x10);
     const float hy = lift_field<float>(ctx, 0x14);
     const float hz = lift_field<float>(ctx, 0x18);
 
-    const uint8_t* mat1 = static_cast<const uint8_t*>(ext_007D48A0(bounds));
+    const uint8_t* mat1 = static_cast<const uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0(bounds))));
     float* minOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x08);
     float* maxOut = reinterpret_cast<float*>(static_cast<uint8_t*>(bounds) + 0x14);
 
@@ -6502,9 +6304,7 @@ int sub_007CA8E0(void* bounds, const void* secondMatrix) {
 // [0x007C8BC0] sub_007C8BC0 (70 bytes)
 namespace lift_007C8BC0 {
 // Known callee 0x007DE8C0: ItemPairSet::releaseItemPairs (Validates index, resets the item's six list blocks, clears its pair-state nibbles against every other item (calling PairTable_RemoveOrMarkEntry on matches), unlinks it if flagged, then pushes its id onto the free-id array and marks the slot free.)
-extern uint8_t ext_007DE8C0(uint32_t id); // ItemPairSet::releaseItemPairs
 // Known callee 0x007DCED0: Unknown::flushHashedEntries_007DCED0 (Drains hash-indexed list A (removing each node from its bucket chain and notifying callbacks), then rebuilds list B into a MemoryChunk-backed buffer and resets both lists.)
-extern void ext_007DCED0(void* self); // flushHashedEntries_007DCED0
 
 // @name ItemPairHolder::releaseAndReset
 // @class ItemPairHolder
@@ -6518,7 +6318,7 @@ uint32_t fn_007C8BC0(void* self) {
         return 0;
     }
 
-    uint8_t released = ext_007DE8C0(lift_field<uint32_t>(self, 0x20));
+    uint8_t released = ext_007DE8C0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x20))), static_cast<int32_t>(0));
 
     // The original re-reads the pair-set pointer after the first call.
     set = lift_field<void*>(self, 0x0C);
@@ -6542,11 +6342,6 @@ namespace lift_007C8D00 {
 // @field SlotTable +0x2c void* field_0x2c
 
 
-extern uint32_t* ext_007C8C70(uint32_t arg0_unused, uint32_t* p); // descriptiveName_007C8C70
-extern int32_t ext_007C8C90(void* self, int32_t* cursor, int32_t* out); // SlotTable::nextValidSlot
-extern uint32_t ext_007C8BC0(void* self); // ItemPairHolder::releaseAndReset
-extern void ext_007DCED0(void* self); // flushHashedEntries_007DCED0
-extern void ext_007DD040(void* self); // NotifyAndResetPair
 
 void fn_007C8D00(void* self) {
     uint32_t cursor[2];
@@ -6576,9 +6371,6 @@ namespace lift_007C6E80 {
 // @field ItemPairHolder +0x44 uint8_t field_0x44
 
 
-extern uint32_t ext_007C8BC0(void* self); // ItemPairHolder::releaseAndReset
-extern uint16_t ext_007D48A0(); // ReturnZeroWord
-extern void ext_007D5A00(void* owner, void* field_0x44); // processListAndReleaseHead
 
 void fn_007C6E80(void* self) {
     if (lift_field<uint32_t>(self, 0x0c) != 0) {
@@ -6593,7 +6385,7 @@ void fn_007C6E80(void* self) {
 
         owner = lift_field<void*>(self, 0x00);
         alloc = lift_field<void*>(owner, 0xb0);
-        uint16_t zero_word = ext_007D48A0();
+        uint16_t zero_word = static_cast<uint16_t>(ext_007D48A0(static_cast<void*>(nullptr)));
         auto free_fn2 = lift_field<void (*)(uint32_t, void*)>(alloc, 0x10);
         free_fn2(static_cast<uint32_t>(zero_word), static_cast<uint8_t*>(self) + 0x44);
 
@@ -6625,7 +6417,6 @@ void fn_007C6E80(void* self) {
 // [0x007C7130] sub_007C7130 (29 bytes)
 namespace lift_007C7130 {
 // Known callee 0x007C6E80: ItemPairHolder::destroyAndUnlink (Releases item pairs, frees optional buffer, unlinks from owner's circular list, and decrements owner count.)
-extern void ext_007C6E80(void* self); // ItemPairHolder::destroyAndUnlink
 extern uint32_t mem_00AB28C8;
 
 // @name ItemPairHolder::destroyAndUnlinkThenNotify
@@ -6711,7 +6502,6 @@ uint32_t fn_007C38E0(uint32_t crc, const uint8_t* buf, uint32_t len) {
 // [0x007C38C0] sub_007C38C0 (18 bytes)
 namespace lift_007C38C0 {
 // Known callee 0x007C38E0: crc32Update (Table-driven CRC-32 update over a byte buffer (byte head, 32-byte and 4-byte slicing blocks, byte tail); returns the finalized CRC.)
-extern uint32_t ext_007C38E0(uint32_t crc, const uint8_t* buf, uint32_t len); // crc32Update
 
 // @name crc32UpdateGuarded
 // @class <none>
@@ -6727,9 +6517,7 @@ uint32_t fn_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len) {
 // [0x007C23C0] sub_007C23C0 (130 bytes)
 namespace lift_007C23C0 {
 // Known callee 0x007C3790: adler32Update (Adler-32 checksum update over a byte buffer (NMAX=5552 blocks, mod 65521); NULL buf returns 1)
-extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len); // adler32Update
 // Known callee 0x007C38C0: crc32UpdateGuarded (Returns 0 for a null buffer; otherwise tail-calls crc32Update with the same arguments.)
-extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len); // crc32UpdateGuarded
 
 // @name readChecksummedChunk_007C23C0 (descriptive; owner class not identified)
 // @summary Copies min(remaining, want) bytes from the source cursor at +0x00 to dst, advancing the cursor, the position counter at +0x08 and decrementing remaining at +0x04; when the checksum mode at config->+0x18 is 1 (Adler-32) or 2 (CRC-32) the running checksum at +0x30 is updated over the copied bytes. Returns the byte count copied (0 if none).
@@ -6790,7 +6578,6 @@ namespace lift_007C22B0 {
 // @field DeflateState +0x6c uint32_t lookahead
 
 
-extern uint32_t ext_007C23C0(void* self, uint8_t* dst, uint32_t want); // readChecksummedChunk_007C23C0 (descriptive; owner class not identified)
 
 void fn_007C22B0(void* self) {
     uint32_t wsize = lift_field<uint32_t>(self, 0x24);
@@ -6872,7 +6659,6 @@ extern const double mem_00993830;    // -1.0 (double)
 extern const uint32_t mem_0093C1A8;  // 0xFF7FFFFF (-FLT_MAX)
 extern const uint32_t mem_0099D148;  // 0x7F7FFFFF (+FLT_MAX)
 
-void ext_007CE490(int32_t row, void* self, const void* src);  // Unknown::fillStridedTables_007CE490
 
 void fn_007CE5E0(void* self,
                  [[maybe_unused]] int32_t arg_08,
@@ -6965,13 +6751,9 @@ void fn_007CE5E0(void* self,
 // [0x007CB050] sub_007CB050 (809 bytes)
 namespace lift_007CB050 {
 // Known callee 0x007D5AE0: loadDwordFromPtrArg (Returns the 32-bit value stored at the address passed as the first (cdecl) argument.)
-extern uint32_t ext_007D5AE0(void* p); // loadDwordFromPtrArg
 // Known callee 0x007D48A0: ReturnZeroWord (Returns zero in the low 16 bits of the result register (xor ax, ax; ret).)
-extern uint32_t ext_007D48A0(); // ReturnZeroWord
 // Known callee 0x007CA280: Vec3ComponentMinNanToA (Componentwise select of three floats: out[i] = (a[i] > b[i]) ? b[i] : a[i]; ties and unordered (NaN) pick a.)
-extern void ext_007CA280(void* a, void* b, void* out); // Vec3ComponentMinNanToA
 // Known callee 0x007CB8D0: vec3_ComponentwiseMax (Stores componentwise max of two float[3] vectors (a at edx, b at ecx) into out (esi); NaN in b yields b.)
-extern void ext_007CB8D0(void* a, void* b, void* out); // vec3_ComponentwiseMax
 
 // @name computeAxisProjectionPair_007CB050
 // @summary Writes two 3-float vector results into self+0x08 and self+0x14 from a pointer chain (ext_007D5AE0/ext_007D48A0) and an optional second vec3 triple c; returns 1.
@@ -6987,7 +6769,7 @@ int fn_007CB050(void* self, void* c) {
 
     // edi = 32-bit value from ext_007D5AE0(self); ebx = eax from ext_007D48A0().
     void* q = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D5AE0(self)));
-    void* b = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0()));
+    void* b = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D48A0(static_cast<void*>(nullptr))));
 
     const float q10 = lift_field<float>(q, 0x10);
     const float q14 = lift_field<float>(q, 0x14);
@@ -7036,9 +6818,9 @@ int fn_007CB050(void* self, void* c) {
         float f[3] = {e0 + c30, e1 + c34, e2 + c38};
 
         // a = edx = self+0x08, b = ecx = g, out = esi = self+0x08
-        ext_007CA280(static_cast<uint8_t*>(self) + 0x08, g, static_cast<uint8_t*>(self) + 0x08);
+        ext_007CA280(reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x08), reinterpret_cast<const float*>(g), reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x08));
         // a = edx = self+0x14, b = ecx = f, out = esi = self+0x14
-        ext_007CB8D0(static_cast<uint8_t*>(self) + 0x14, f, static_cast<uint8_t*>(self) + 0x14);
+        ext_007CB8D0(reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x14), reinterpret_cast<const float*>(f), reinterpret_cast<float*>(static_cast<uint8_t*>(self) + 0x14));
     }
 
     return 1;
@@ -7152,9 +6934,7 @@ void fn_007C4FB0(void* self, const lift_007C4FB0::BitCode* lenTab, const lift_00
 // [0x007CBD10] sub_007CBD10 (1062 bytes)
 namespace lift_007CBD10 {
 // Known callee 0x007CB970: readFloatAt10 (Returns the float stored at offset 0x10 of the object passed as the first argument.)
-extern float ext_007CB970(void* self); // readFloatAt10
 // Known callee 0x007CB9C0: descriptiveName_007CB9C0 (doubleFloatField14) (Returns twice the float at offset +0x14 of the object passed in (self + 0x14) * 2.)
-extern float ext_007CB9C0(void* self); // descriptiveName_007CB9C0 (doubleFloatField14)
 // .rdata double 0.5
 extern const double mem_00993828; // 0.5
 // Record table in .data: 6-float records at 0x18 stride, read in three batches (0x0099D8C8 is the lowest byte touched).
@@ -7302,12 +7082,6 @@ namespace lift_007C1B00 {
 // @field deflate_state +0x80 int32_t strategy
 
 
-extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len); // crc32UpdateGuarded
-extern void ext_007C1F60(void* self, uint32_t value); // writeU16BE
-extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len); // adler32Update
-extern void ext_007C1F90(void* self); // DeflateState::TransferFromSourceStream
-extern void ext_007C3D50(void* self); // BitWriter::writeSyncPadding
-extern void ext_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bits); // ByteBufferWriter::write3BitsAndBlock
 
 extern uint32_t mem_0099A5D4;
 extern uint8_t mem_0099A540[]; // "`!|"
@@ -7733,7 +7507,6 @@ namespace lift_007C1A30 {
 // @field deflate_state +0x88 uint32_t max_lazy_match
 
 
-extern int32_t __cdecl ext_007C1B00(void* strm_ptr, int32_t flush); // deflate
 extern uint8_t mem_0099A538[];
 
 extern int32_t __cdecl sub_007C1A30(void* strm_ptr, int32_t level, int32_t strategy) {
@@ -8006,8 +7779,6 @@ namespace lift_007C8B90 {
 // @field Unknown +0x2C void* field_0x2c
 
 
-extern bool __thiscall ext_007DDEE0(void* this_ptr, float arg1); // SweepTable::UpdateAllObjectBounds
-extern void __cdecl ext_007DCED0(void* self); // flushHashedEntries_007DCED0
 
 extern void __cdecl fn_007C8B90(void* self) {
     ext_007DDEE0(self, 0.0f);
@@ -8130,7 +7901,6 @@ namespace lift_007C4840 {
 
 
 extern const uint8_t mem_0099C84C[];
-extern void ext_007C4A90(uint8_t* s, uint8_t* tree, int32_t max_code); // Deflate::send_tree
 
 static inline void send_bits(uint8_t* s, uint16_t value, int32_t length) {
     int32_t bi_valid = lift_field<int32_t>(s, 0x16b4);
@@ -8196,21 +7966,6 @@ extern const double mem_00993828;   // 0.5
 extern const uint32_t mem_0093C1A8; // 0xFF7FFFFF (-FLT_MAX)
 extern const uint32_t mem_0099D148; // 0x7F7FFFFF (+FLT_MAX)
 
-extern void ext_007CE490(int32_t row, void* self, const void* src); // fillStridedTables_007CE490
-extern void ext_007DEB50(float* out, const float* a, const float* b); // mat4MulColumnMajor_007DEB50
-extern void ext_007FC4E0(const float* src, float* dst); // copy16Floats
-extern void ext_006A6EA4(void); // thunk_MSVCR80__CIatan2
-extern void ext_007CE390(void* self, int32_t arg); // updateWrappedAngleDelta_007CE390
-extern void ext_007CE5E0(void* self, int32_t arg_08, int32_t arg_0c, int32_t arg_10,
-                             int32_t arg_14, int32_t arg_18, int32_t arg_1c, int32_t arg_20,
-                             const void* src, int32_t arg_28, const float* a, const float* d,
-                             const float* b, const float* c, int32_t flag);
-extern void ext_007D5170(float* out, const float* mat); // Matrix4x4::toQuaternion
-extern bool ext_007CE340(void* limitParams, void* constraint, const float* linearDir,
-                             const float* angularDir0, const int32_t* indices,
-                             const float* angularDir1, void** bodies, int32_t rowOffset,
-                             float* boundsArg);
-extern void ext_007CDC00(void* self_ptr, uint32_t count); // zeroPadAlignedBuffers
 
 static inline int32_t align4Index(int32_t idx) {
     int32_t q = idx >> 2;
@@ -8377,28 +8132,6 @@ namespace lift_007CD110 {
 // @field Arg3 +0x14 uint32_t field_0x14
 // @field Arg3 +0x1c void* field_0x1c
 
-    uint32_t* ext_007DFB50(uint32_t* ptr);
-    int32_t ext_007DFC20(void* self, void* arg1, void* arg2, int32_t* arg3, int32_t arg4, void* arg5, int32_t* arg6, int32_t arg7);
-    void ext_007D58E0(int32_t arg0, void* arg1, const char* msg);
-    uint32_t ext_007C70D0(uint32_t arg0);
-    uint32_t ext_007CCFE0(void* self, uint32_t x, uint32_t y);
-    void* ext_007CD050(void* esi, void* ctx);
-    uint32_t ext_007D8730(void* self);
-    uint32_t ext_007CCEC0(const uint32_t* self, uint32_t a, uint32_t b);
-    uint32_t ext_007CCF80(const void* table, uint32_t a, uint32_t b);
-    uint32_t ext_007D8840(void* self);
-    void ext_007D85B0(void* self, float x, float y, float z);
-    void ext_007D8590(void* self, float x, float y, float z);
-    void ext_007D85D0(void* self, float value);
-    void ext_007D85E0(void* dst, const void* src);
-    void ext_007D8600(void* self, float a, float b, float c);
-    uint32_t ext_007D8750(void* obj, uint32_t val);
-    uint32_t ext_007D8850(void* obj, uint32_t val);
-    uint32_t ext_007CCF20(void* self, int32_t a, int32_t b);
-    uint32_t ext_007D8700(void* arg0);
-    uint32_t ext_007C9260(uint32_t self);
-    void ext_007C97F0(uint32_t self);
-    void ext_007C9860(uint32_t self);
 
     extern uint32_t mem_0099DD70;
     extern const char mem_0099DDD0[]; // "Max model pairs exceeded! Retrieval of contact information wi..."
@@ -8537,12 +8270,12 @@ void fn_007CD110(void* arg0, void* /*arg1*/, void* arg2, void* arg3) {
             }
 
             if (lift_field<int32_t>(link_node, 0x164) > 0) {
-                if (ext_007C9260(ext_007D8700(link_node)) == 0) {
-                    ext_007C97F0(ext_007D8700(link_node));
+                if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(link_node)))))) == 0) {
+                    ext_007C97F0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(link_node))))));
                 }
             } else {
-                if (ext_007C9260(ext_007D8700(link_node)) != 0) {
-                    ext_007C9860(ext_007D8700(link_node));
+                if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(link_node)))))) != 0) {
+                    ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(link_node))))));
                 }
             }
         }
@@ -8552,7 +8285,6 @@ void fn_007CD110(void* arg0, void* /*arg1*/, void* arg2, void* arg3) {
 
 // [0x007C8AC0]
 namespace lift_007C8AC0 {
-extern int32_t __thiscall ext_007DE210(void* self, void* item, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a2); // Broadphase::allocItem_007DE210
 
 // @name Broadphase::addItem_007C8AC0
 // @class Broadphase
@@ -8565,7 +8297,7 @@ uint32_t __cdecl fn_007C8AC0(void* broadphase, void* item, uint32_t a2, uint32_t
         return existingBroadphase == broadphase ? 1u : 0u;
     }
 
-    int32_t id = ext_007DE210(broadphase, item, a3, a4, a5, a2);
+    int32_t id = ext_007DE210(broadphase, item, a3, a4, a5, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)));
     if (id < 0 || id >= lift_field<int32_t>(broadphase, 0xc)) {
         return 0u;
     }
@@ -8582,15 +8314,10 @@ uint32_t __cdecl fn_007C8AC0(void* broadphase, void* item, uint32_t a2, uint32_t
 // [0x007CCE40] sub_007CCE40 (123 bytes)
 namespace lift_007CCE40 {
 // Known callee 0x007DD000: initPairMinusOne_007DD000 (Sets the first dword of the target to -1 and the second dword to 0.)
-extern void ext_007DD000(void* target); // initPairMinusOne_007DD000
 // Known callee 0x007DFDB0: sub_007DFDB0 (Auto-lifted identical-shape clone of 0x007D4AE0 (setFlag30_007D4AE0).)
-extern void ext_007DFDB0(void* self); // setFlag30
 // Known callee 0x007C8BB0: forwardBucketMapFromOwner_007C8BB0 (Forwards the bucket map stored at +0x2C of the owner to fillValuesFromBucketCursor with the caller's cursor and output buffer; tail-calls it.)
-extern uint32_t ext_007C8BB0(void* self, void* cur, void* out); // forwardBucketMapFromOwner_007C8BB0
 // Known callee 0x007CD110: MstHandleCollisions (Processes collision cells, updates contact pairs and contact data, and manages pair tree registration.)
-extern void ext_007CD110(void* arg0, void* arg1, void* arg2, void* arg3); // MstHandleCollisions
 // Unlifted callee 0x007D5870 (105B); signature inferred from call site.
-extern void ext_007D5870(uint32_t flag, uint32_t value, const char* tag, uint32_t count); // logFormattedLevel0
 
 // @name processCollisionBuckets_007CCE40
 // @summary Initializes a pair, repeatedly fills and processes collision buckets from self+0x18 while the fill call returns nonzero, then reports the pass count via ext_007D5870 when more than one pass ran.
@@ -8604,7 +8331,7 @@ void fn_007CCE40(void* self, void* arg2, void* arg3) {
     uint32_t r = 0;
     do {
         ext_007DFDB0(lift_field<void*>(self, 0x18));
-        r = ext_007C8BB0(arg2, pair, lift_field<void*>(self, 0x18));
+        r = static_cast<uint32_t>(ext_007C8BB0(arg2, pair, lift_field<void*>(self, 0x18)));
         ext_007CD110(lift_field<void*>(self, 0x18), arg2, arg3, self);
         ++iterations;
     } while (r != 0);
@@ -8677,26 +8404,6 @@ struct Buf52 {
     uint32_t words[13];
 };
 
-void* ext_007D62D0(void* self, int32_t new_size);
-void* ext_007D6DD0(void* self, int32_t count, int32_t a3, int32_t a4);
-uint32_t ext_007D66B0(void* obj, int32_t startIdx, int32_t endIdx, float dt, void* vec, const float* params, void* outTransforms, void* solverCtx, void* arg8, void* arg9);
-int32_t ext_007DA220(Vec3U32 v, int32_t a4, int32_t a5, int32_t a6);
-void ext_007D71D0(void* outDesc, void* outPtr, void* chunk, int32_t a4, int32_t a5, int32_t a6, void* a7);
-void ext_007D7700(void* outDesc1, void* outDesc2, void* outPtr1, void* chunk, int32_t a5, int32_t a6, int32_t a7, int32_t a8, void* a9);
-void ext_007D6AA0(void* a1, void* a2, void* a3, int32_t a4);
-void ext_007D6B00(void* outList, void* a2, void* a3, void* a4, void* a5);
-void ext_007DA2D0(void* a1, void* a2, void* a3, void* a4, int32_t count, float dt);
-void ext_00493D90(int32_t zero);
-void ext_007D7A50(Buf48 a1, int32_t zero, Buf56 a3, void* a4, void* a5);
-void ext_007D7990(Vec3U32 a1, uint32_t a2, uint32_t a3, Vec3U32 a4, uint32_t a5, void* a6);
-void ext_007D8F60(Buf48 a1, Buf184 a2, Buf56 a3, void* a4, void* a5);
-void ext_007D8EB0(void* a1, Vec3U32 a2, int32_t count);
-void ext_007C79E0(void* owner, int32_t idx);
-void ext_007D8E80(void* bodies, void* out_matrices, uint32_t count, Buf52 params);
-void ext_007D6360(void* chunk, void* ptr);
-void ext_007D6980(const void* srcMatrices, int32_t idx, void* ctx);
-int32_t ext_007D6CF0(int32_t idx, void* obj, Vec4U32 v4, Vec3U32 v3, void* w, void* flag);
-void ext_007C7750(void* listPtr, int32_t listIdx, uint32_t flags, void* cbCtx);
 
 void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, float dt) {
     int32_t totalSum = 0;
@@ -8730,17 +8437,7 @@ void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, f
 
     void* f5F0 = lift_field<void*>(owner, 0x5F0);
     int32_t solverMode = lift_field<int32_t>(owner, 0x5D0);
-    ext_007D66B0(
-        listPtr,
-        startIdx,
-        endIdx,
-        dt,
-        byte_off(owner, 0x1DC),
-        static_cast<float*>(byte_off(owner, 0x260)),
-        solverBuf,
-        chunk134Ptr,
-        f5F0,
-        nullptr);
+    ext_007D66B0(listPtr, startIdx, endIdx, dt, byte_off(owner, 0x1DC), static_cast<float*>(byte_off(owner, 0x260)), reinterpret_cast<uint8_t*>(solverBuf), chunk134Ptr, f5F0, nullptr);
 
     lift_field<float>(owner, 0x268) = lift_field<float>(owner, 0x208);
     lift_field<float>(owner, 0x260) = dt;
@@ -8778,12 +8475,12 @@ void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, f
             lift_field<uint32_t>(solverBuf, 0x80),
             lift_field<uint32_t>(solverBuf, 0x84)
         };
-        int32_t wsSize = ext_007DA220(v3, arg2C, totalSum, lift_field<int32_t>(owner, 0x29C));
+        int32_t wsSize = ext_007DA220(&v3, arg2C, totalSum, lift_field<int32_t>(owner, 0x29C));
         void* wsPtr = ext_007D62D0(byte_off(owner, 0xA8), wsSize);
         lift_field<void*>(owner, 0x288) = wsPtr;
         lift_field<int32_t>(owner, 0x28C) = wsSize;
     } else if (solverMode == 1) {
-        ext_007D71D0(&buf184, &outPtrC, byte_off(owner, 0xC8), arg2C, totalSum, arg1C, f5F0);
+        ext_007D71D0(&buf184, reinterpret_cast<void**>(&outPtrC), byte_off(owner, 0xC8), arg2C, totalSum, arg1C, static_cast<int32_t>(reinterpret_cast<uintptr_t>(f5F0)));
     }
 
     ext_007D7700(
@@ -8816,10 +8513,10 @@ void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, f
     int32_t* arr1C = lift_field<int32_t*>(listPtr, 0x1C);
     lift_field<int32_t*>(solverBuf, 0x94) = arr1C + startIdx;
     lift_field<int32_t>(solverBuf, 0x98) = sum08;
-    ext_00493D90(0);
+    ext_00493D90(reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
 
     if (solverMode == 0) {
-        ext_007D7A50(buf48, 0, buf56, byte_off(owner, 0x294), f5F0);
+        ext_007D7A50(&buf48, 0, &buf56, byte_off(owner, 0x294), f5F0);
     } else if (solverMode == 1) {
         Vec3U32 v3a{
             lift_field<uint32_t>(solverBuf, 0x7C),
@@ -8827,30 +8524,26 @@ void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, f
             lift_field<uint32_t>(solverBuf, 0x84)
         };
         Vec3U32 v3b{0, 0, 0};
-        ext_007D7990(
-            v3b,
-            0,
-            lift_field<uint32_t>(solverBuf, 0xB0),
-            v3a,
-            lift_field<uint32_t>(solverBuf, 0xA8),
-            f5F0);
-        ext_007D8F60(buf48, buf184, buf56, byte_off(owner, 0x294), f5F0);
+        ext_007D7990(&v3b.a, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(solverBuf, 0xB0))), &v3a, lift_field<uint32_t>(solverBuf, 0xA8), reinterpret_cast<const uint32_t*>(f5F0), static_cast<void*>(nullptr), static_cast<void*>(nullptr), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
+        ext_007D8F60(&buf48, &buf184, &buf56, byte_off(owner, 0x294), f5F0);
     }
 
     Vec3U32 v3_eb0{0, 0, 0};
-    ext_007D8EB0(ptr14, v3_eb0, totalSum);
+    ext_007D8EB0(reinterpret_cast<void**>(ptr14), &v3_eb0, static_cast<int>(totalSum), static_cast<int>(0), static_cast<int>(0));
 
     if (lift_field<int32_t>(owner, 0x5C8) != 0) {
         for (int32_t i = startIdx; i < endIdx; ++i) {
             if (arr08[i] > 0) {
-                ext_007C79E0(owner, i);
+                ext_007C79E0(owner, static_cast<uint32_t>(i), static_cast<void*>(nullptr), static_cast<uint32_t>(0));
             }
         }
     }
 
     Buf52 params52{};
     std::memcpy(&params52, byte_off(owner, 0x260), sizeof(params52));
-    ext_007D8E80(outPtrA, outPtrB, static_cast<uint32_t>(totalSum), params52);
+    float dtParam = 0.0f;
+    std::memcpy(&dtParam, &params52, sizeof(dtParam));
+    ext_007D8E80(reinterpret_cast<void**>(outPtrA), outPtrB, static_cast<uint32_t>(totalSum), dtParam);
 
     if (lift_field<int32_t>(owner, 0x5D0) == 0) {
         ext_007D6360(byte_off(owner, 0xA8), lift_field<void*>(owner, 0x288));
@@ -8882,7 +8575,7 @@ void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, f
     for (int32_t i = startIdx; i < endIdx; ++i) {
         if (arr08[i] > 0) {
             Vec3U32 v3_cf0{static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p64)), p68, p6C};
-            ext_007D6CF0(i, listPtr, v4_cf0, v3_cf0, wPtr, lift_field<void*>(owner, 0x5D4));
+            ext_007D6CF0(i, listPtr, reinterpret_cast<uint8_t*>(&v4_cf0), reinterpret_cast<uintptr_t>(&v3_cf0), static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(wPtr)), static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(owner, 0x5D4))), static_cast<int32_t*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0), static_cast<float*>(nullptr), static_cast<int32_t>(0));
             int32_t idx88 = lift_field<int32_t*>(solverBuf, 0x88)[j];
             int32_t idx70 = lift_field<int32_t*>(solverBuf, 0x70)[j];
             wPtr += idx88 * 4;
@@ -8918,14 +8611,6 @@ namespace lift_007CEA00 {
 // @field ContactConstraint +0x168 uint8_t* firstContact
 
 
-    float ext_007E46B0(float* vec);
-    void ext_007C6150(void* self, float* out);
-    void ext_007D84A0(void* contact, void* bodyA, void* bodyB, float* out);
-    void ext_007CE490(int32_t row, void* buf, const void* src);
-    float ext_007C7690(uintptr_t a1);
-    void ext_007CE900(const float* eax_vec, void* ecx_this, int32_t edx_offset, const float* edi_vec, const float* arg1, int32_t arg2, int32_t arg3);
-    void ext_007CD690(const float* esi, float* edi, float* ebx);
-    void ext_007CDC00(void* self_ptr, uint32_t count);
 
     extern double mem_00993868; // 0.001
     extern double mem_00993840; // 3
@@ -9272,17 +8957,6 @@ namespace lift_007C8140 {
 // @field Unknown +0x5f0 void* field_0x5f0
 
 
-extern void* ext_007DA850(void* self, int32_t n, int32_t m); // allocateSplitArrayChunk
-extern void ext_007DA920(void* root, void* self, void* cb, void* arg3, void* arg4); // rebuildLinkSetsAndWalk_007DA920
-extern int32_t ext_007C9280(int32_t val); // countJointConstraints
-extern void ext_007D5950(int32_t a, void* b, const char* fmt, int32_t bodies, int32_t constraints, int32_t rows); // formatAndLogMessage
-extern void ext_007C7A70(void* chunk, void* self, int32_t startIdx, int32_t endIdx, float dt); // stepRigidBodyPhysicsAndSolveConstraints
-extern void ext_007D6360(void* self, void* chunk); // flushAndResetState
-extern void* ext_007D4A70(void* head); // findListTail
-extern void ext_007C6790(void* obj); // zeroFourVec4Fields
-extern void* ext_007D4AA0(void* head, void* node); // FindLinkPredecessor
-extern void ext_007C93A0(void* obj, uint32_t flag, void* out); // DispatchSelectedSubobject
-extern void ext_007C9460(void* obj, void* outA, void* outB); // dispatchWithFlag1
 
 extern void* mem_007D63A0;
 extern const char mem_0099D188[];
@@ -9292,15 +8966,9 @@ void fn_007C8140(void* self, float dt) {
 
     int32_t m = *reinterpret_cast<int32_t*>(base + 0x158);
     int32_t n = *reinterpret_cast<int32_t*>(base + 0x10c);
-    void* chunk = ext_007DA850(base + 0x1bc, n, m);
+    void* chunk = (ext_007DA850(base + 0x1bc, n, m), static_cast<void*>(nullptr));
 
-    ext_007DA920(
-        base + 0x70,
-        chunk,
-        &mem_007D63A0,
-        base + 0x210,
-        *reinterpret_cast<void**>(base + 0x5f0)
-    );
+    (static_cast<void>(*reinterpret_cast<void**>(base + 0x5f0)), ext_007DA920(base + 0x70, chunk, reinterpret_cast<void (*)(void*, void*)>(&mem_007D63A0), base + 0x210));
 
     auto* chunkBytes = static_cast<uint8_t*>(chunk);
     int32_t groupCount = *reinterpret_cast<int32_t*>(chunkBytes + 0x2c);
@@ -9347,7 +9015,7 @@ void fn_007C8140(void* self, float dt) {
                     int32_t* indicesArr = *reinterpret_cast<int32_t**>(chunkBytes + 0x00);
                     int32_t baseIdx = startsArr[endIdx];
                     for (int32_t j = 0; j < cnt; ++j) {
-                        constraintSum += ext_007C9280(indicesArr[baseIdx + j]);
+                        constraintSum += static_cast<int32_t>(ext_007C9280(reinterpret_cast<void*>(static_cast<uintptr_t>(indicesArr[baseIdx + j]))));
                     }
                 }
 
@@ -9370,14 +9038,7 @@ void fn_007C8140(void* self, float dt) {
         }
 
         if (endIdx == startIdx) {
-            ext_007D5950(
-                0,
-                *reinterpret_cast<void**>(base + 0x5f0),
-                mem_0099D188,
-                bodySum,
-                constraintSum,
-                rowSum
-            );
+            (static_cast<void>(bodySum), static_cast<void>(constraintSum), static_cast<void>(rowSum), ext_007D5950(static_cast<uint32_t>(0), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(*reinterpret_cast<void**>(base + 0x5f0))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_0099D188))));
         }
 
         ext_007C7A70(chunk, self, startIdx, endIdx, dt);
@@ -9389,15 +9050,15 @@ void fn_007C8140(void* self, float dt) {
     ext_007D6360(base + 0x1bc, chunk);
 
     void* head70 = base + 0x70;
-    void* node = ext_007D4A70(head70);
+    void* node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D4A70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head70)))));
     while (node != nullptr) {
         ext_007C6790(*reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 0x14));
-        node = ext_007D4AA0(head70, node);
+        node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D4AA0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head70)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)))));
     }
 
     if ((*(base + 0x248) & 0x04) != 0) {
         void* head38 = base + 0x38;
-        void* dbgNode = ext_007D4A70(head38);
+        void* dbgNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D4A70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head38)))));
         while (dbgNode != nullptr) {
             void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(dbgNode) + 0x14);
             float buf30[6];
@@ -9426,7 +9087,7 @@ void fn_007C8140(void* self, float dt) {
             void* ctx2 = *reinterpret_cast<void**>(cbObj2 + 0x24);
             fn2(2, buf48, buf6c + 3, ctx2);
 
-            dbgNode = ext_007D4AA0(head38, dbgNode);
+            dbgNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D4AA0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head38)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dbgNode)))));
         }
     }
 }
@@ -9434,17 +9095,6 @@ void fn_007C8140(void* self, float dt) {
 
 // [0x007CFF30]
 namespace lift_007CFF30 {
-void ext_007D5170(float* out, const float* mat);
-void ext_007CD880(const float* a, const float* b, float* out);
-void ext_007FC2D0(float* dst, const float* src);
-void ext_007CFEC0(const float* m, const float* v, float* linear, float* point);
-void ext_007FC440(const float* m, const float* v, float* out);
-void ext_007FC4E0(const float* src, float* dst);
-void ext_007CD780(float* dst, const float* src);
-void ext_007CE490(int32_t row, void* self, const void* src);
-float ext_007E46B0(float* vec);
-void ext_007D5870(int32_t level, void* logger, const char* msg);
-void ext_007CDC00(void* self_ptr, uint32_t count);
 
 extern const double mem_00993828; // 0.5
 extern const float mem_0093C1A8; // -3.402823e+38f
@@ -9825,7 +9475,7 @@ void fn_007CFF30(
     const double q0Sq = static_cast<double>(qRel[0]) * static_cast<double>(qRel[0]);
     if (std::fabs(static_cast<float>(q0Sq)) <= mem_0094CE80 &&
         std::fabs(qRel[1] * qRel[1]) <= mem_0094CE80) {
-        ext_007D5870(0, logger, mem_0099DE30);
+        ext_007D5870(static_cast<uint32_t>(0), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(logger)), mem_0099DE30, static_cast<uint32_t>(0));
         goto epilogue;
     }
 
@@ -10151,13 +9801,11 @@ epilogue:
 
 // [0x007C1750] sub_007C1750 (48 bytes)
 namespace lift_007C1750 {
-extern uint32_t ext_007C1780(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
-                             uint32_t a5, uint32_t a6, uint32_t a7, uint32_t a8);
 
 // @name call_deflateInit2
 // @summary Forwards four stack arguments with default constants (8, 15, 8, 0) to sub_007C1780 (0x007C1780) and returns its result.
 uint32_t fn_007C1750(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
-    return ext_007C1780(a1, a2, 8, 15, 8, 0, a3, a4);
+    return static_cast<uint32_t>(ext_007C1780(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<int32_t>(a2), static_cast<int32_t>(8), static_cast<int32_t>(15), static_cast<int32_t>(8), static_cast<int32_t>(0), reinterpret_cast<const char*>(static_cast<uintptr_t>(a3)), static_cast<int32_t>(a4)));
 }
 } // namespace lift_007C1750
 
@@ -10176,8 +9824,6 @@ namespace lift_007C3BD0 {
 // @field Object +0x16B4 uint32_t field_0x16B4
 
 
-extern void __cdecl ext_006D80A0(void); // noop
-extern void __cdecl ext_007C3C40(void* obj); // zlib::init_block
 
 extern void __cdecl fn_007C3BD0(void* obj) {
     ext_006D80A0();
@@ -10219,10 +9865,6 @@ namespace lift_007C19A0 {
 // @field deflate_state +0x20 int32_t last_flush
 
 
-extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len); // crc32UpdateGuarded
-extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len); // adler32Update
-extern void ext_007C3BD0(void* state); // initObjectPointersAndFields
-extern uint32_t ext_007C20C0(void* state); // initBitReaderState
 
 extern int32_t __cdecl fn_007C19A0(void* strm) {
     if (!strm) {
@@ -10292,10 +9934,6 @@ namespace lift_007C1780 {
 // @field deflate_state +0x169c void* d_buf
 
 
-extern void* __cdecl ext_007C2E50(void* opaque, uint32_t items, uint32_t size); // readFloatPtr
-extern void __cdecl ext_007C2E70(void* opaque, void* address); // CRT_free_thunk
-extern int32_t __cdecl ext_007C19A0(void* strm); // deflateReset
-extern int32_t __cdecl ext_007C2010(void* strm); // Stream::release_current
 extern const uint32_t mem_0099A5D0;
 
 using zalloc_fn = void*(__cdecl*)(void* opaque, uint32_t items, uint32_t size);
@@ -10417,9 +10055,6 @@ namespace lift_007C2160 {
 // @field DeflateState +0x64 uint32_t strstart
 // @field DeflateState +0x6C uint32_t lookahead
 
-extern void ext_007C22B0(void* self); // DeflateState::fillWindow
-extern void ext_007C3F60(void* self, void* buf, uint32_t stored_len, int32_t last); // DeflateState::flush_block
-extern void ext_007C1F90(void* strm); // DeflateState::TransferFromSourceStream
 
 int32_t fn_007C2160(void* self, int32_t flush) {
     uint32_t max_block_size = 0xffffu;
@@ -10448,7 +10083,7 @@ int32_t fn_007C2160(void* self, int32_t flush) {
             lift_field<uint32_t>(self, 0x64) = max_start;
             lift_field<uint32_t>(self, 0x6C) = strstart - max_start;
             void* buf = (block_start >= 0) ? (lift_field<uint8_t*>(self, 0x30) + block_start) : nullptr;
-            ext_007C3F60(self, buf, max_start - static_cast<uint32_t>(block_start), 0);
+            ext_007C3F60(self, reinterpret_cast<const uint8_t*>(buf), max_start - static_cast<uint32_t>(block_start), 0);
             lift_field<int32_t>(self, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(self, 0x64));
             ext_007C1F90(lift_field<void*>(self, 0x00));
             void* strm = lift_field<void*>(self, 0x00);
@@ -10462,7 +10097,7 @@ int32_t fn_007C2160(void* self, int32_t flush) {
         uint32_t limit = lift_field<uint32_t>(self, 0x24) - 0x106u;
         if (flushed_len >= limit) {
             void* buf = (block_start >= 0) ? (lift_field<uint8_t*>(self, 0x30) + block_start) : nullptr;
-            ext_007C3F60(self, buf, flushed_len, 0);
+            ext_007C3F60(self, reinterpret_cast<const uint8_t*>(buf), flushed_len, 0);
             lift_field<int32_t>(self, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(self, 0x64));
             ext_007C1F90(lift_field<void*>(self, 0x00));
             void* strm = lift_field<void*>(self, 0x00);
@@ -10480,7 +10115,7 @@ int32_t fn_007C2160(void* self, int32_t flush) {
     void* buf = (block_start >= 0) ? (lift_field<uint8_t*>(self, 0x30) + block_start) : nullptr;
     int32_t last = (flush == 4) ? 1 : 0;
     uint32_t stored_len = lift_field<uint32_t>(self, 0x64) - static_cast<uint32_t>(block_start);
-    ext_007C3F60(self, buf, stored_len, last);
+    ext_007C3F60(self, reinterpret_cast<const uint8_t*>(buf), stored_len, last);
     lift_field<int32_t>(self, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(self, 0x64));
     ext_007C1F90(lift_field<void*>(self, 0x00));
     void* strm = lift_field<void*>(self, 0x00);
@@ -10512,14 +10147,6 @@ namespace lift_007C3F60 {
 // @field DeflateState +0x16b4 int32_t bi_valid
 
 
-void ext_007C53C0(void* self);
-void ext_007C4150(void* arg1, void* arg2);
-int32_t ext_007C46E0(void* s);
-void ext_007C3CB0(void* self, const uint8_t* src, uint32_t v, uint32_t bits);
-void ext_007C4FB0(void* self, void* ltree, void* dtree);
-void ext_007C4840(void* s, int32_t lcodes, int32_t dcodes, int32_t blcodes);
-void ext_007C3C40(void* s);
-void ext_007C54F0(void* self);
 
 static inline void send_3bits(uint8_t* base, uint32_t val) {
     int32_t bi_valid = *reinterpret_cast<int32_t*>(base + 0x16b4);
@@ -10570,11 +10197,7 @@ void fn_007C3F60(void* s, const uint8_t* buf, uint32_t stored_len, int32_t last)
         ext_007C4FB0(s, reinterpret_cast<void*>(0x99c860), reinterpret_cast<void*>(0x99cce0));
     } else {
         send_3bits(base, static_cast<uint32_t>(last + 4));
-        ext_007C4840(
-            s,
-            *reinterpret_cast<int32_t*>(base + 0xb14) + 1,
-            *reinterpret_cast<int32_t*>(base + 0xb20) + 1,
-            max_blindex + 1);
+        ext_007C4840(reinterpret_cast<uint8_t*>(s), *reinterpret_cast<int32_t*>(base + 0xb14) + 1, *reinterpret_cast<int32_t*>(base + 0xb20) + 1, max_blindex + 1);
         ext_007C4FB0(s, base + 0x8c, base + 0x980);
     }
 
@@ -10587,11 +10210,6 @@ void fn_007C3F60(void* s, const uint8_t* buf, uint32_t stored_len, int32_t last)
 
 // [0x007C2450]
 namespace lift_007C2450 {
-extern void __cdecl ext_007C22B0(void* self); // DeflateState::fillWindow
-extern uint32_t __cdecl ext_007C27C0(void* s, uint32_t cur_match); // deflate_longest_match
-extern uint32_t __cdecl ext_007C2930(void* self, uint32_t arg1); // matchLengthAt
-extern void __cdecl ext_007C3F60(void* s, uint8_t* buf, uint32_t stored_len, uint32_t eof); // DeflateState::flush_block
-extern void __cdecl ext_007C1F90(void* self); // DeflateState::TransferFromSourceStream
 
 extern const uint8_t mem_0099CF58[];
 extern const uint8_t mem_0099CD58[];
@@ -10664,7 +10282,7 @@ uint32_t __cdecl fn_007C2450(void* s, int32_t flush) {
             if (strstart - hash_head <= w_size - 0x106) {
                 int32_t strategy = lift_field<int32_t>(s, 0x80);
                 if (strategy < 2) {
-                    lift_field<uint32_t>(s, 0x58) = ext_007C27C0(s, hash_head);
+                    lift_field<uint32_t>(s, 0x58) = ext_007C27C0(reinterpret_cast<uint8_t*>(s), hash_head);
                 } else if (strategy == 3 && (strstart - hash_head) == 1) {
                     lift_field<uint32_t>(s, 0x58) = ext_007C2930(s, hash_head);
                 }
@@ -10758,7 +10376,7 @@ uint32_t __cdecl fn_007C2450(void* s, int32_t flush) {
             int32_t block_start = lift_field<int32_t>(s, 0x54);
             uint8_t* buf = (block_start >= 0) ? (lift_field<uint8_t*>(s, 0x30) + block_start) : nullptr;
             uint32_t strstart = lift_field<uint32_t>(s, 0x64);
-            ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), 0);
+            ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), static_cast<int32_t>(0));
             lift_field<int32_t>(s, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(s, 0x64));
             void* strm = lift_field<void*>(s, 0x00);
             ext_007C1F90(strm);
@@ -10772,7 +10390,7 @@ uint32_t __cdecl fn_007C2450(void* s, int32_t flush) {
     uint8_t* buf = (block_start >= 0) ? (lift_field<uint8_t*>(s, 0x30) + block_start) : nullptr;
     uint32_t strstart = lift_field<uint32_t>(s, 0x64);
     uint32_t eof = (flush == 4) ? 1 : 0;
-    ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), eof);
+    ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), static_cast<int32_t>(eof));
     lift_field<int32_t>(s, 0x54) = static_cast<int32_t>(lift_field<uint32_t>(s, 0x64));
     void* strm = lift_field<void*>(s, 0x00);
     ext_007C1F90(strm);
@@ -10785,11 +10403,6 @@ uint32_t __cdecl fn_007C2450(void* s, int32_t flush) {
 
 // [0x007C2A00]
 namespace lift_007C2A00 {
-extern void __cdecl ext_007C22B0(void* self); // DeflateState::fillWindow
-extern uint32_t __cdecl ext_007C27C0(void* s, uint32_t cur_match); // deflate_longest_match
-extern uint32_t __cdecl ext_007C2930(void* self, uint32_t arg1); // matchLengthAt
-extern void __cdecl ext_007C3F60(void* s, uint8_t* buf, uint32_t stored_len, uint32_t eof); // DeflateState::flush_block
-extern void __cdecl ext_007C1F90(void* self); // DeflateState::TransferFromSourceStream
 
 extern const uint8_t mem_0099CF58[];
 extern const uint8_t mem_0099CD58[];
@@ -10848,7 +10461,7 @@ uint32_t __cdecl fn_007C2A00(void* s, int32_t flush) {
         int32_t block_start = lift_field<int32_t>(s, 0x54);
         uint8_t* buf = (block_start >= 0) ? (lift_field<uint8_t*>(s, 0x30) + block_start) : nullptr;
         uint32_t strstart = lift_field<uint32_t>(s, 0x64);
-        ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), eof);
+        ext_007C3F60(s, buf, strstart - static_cast<uint32_t>(block_start), static_cast<int32_t>(eof));
         lift_field<int32_t>(s, 0x54) = static_cast<int32_t>(strstart);
         void* strm = lift_field<void*>(s, 0x00);
         ext_007C1F90(strm);
@@ -10883,7 +10496,7 @@ uint32_t __cdecl fn_007C2A00(void* s, int32_t flush) {
             if (strstart - hash_head <= max_dist) {
                 int32_t strategy = lift_field<int32_t>(s, 0x80);
                 if (strategy < 2) {
-                    lift_field<uint32_t>(s, 0x58) = ext_007C27C0(s, hash_head);
+                    lift_field<uint32_t>(s, 0x58) = ext_007C27C0(reinterpret_cast<uint8_t*>(s), hash_head);
                 } else if (strategy == 3 && (strstart - hash_head) == 1) {
                     lift_field<uint32_t>(s, 0x58) = ext_007C2930(s, hash_head);
                 }
@@ -11032,7 +10645,6 @@ void fn_007C3C40(void* self) {
 
 // [0x007CC970] sub_007CC970 (80 bytes)
 namespace lift_007CC970 {
-extern void ext_007D58E0(uint32_t arg0, void* ctx, const char* fmt); // logFormattedLevel1
 extern int mem_0099DD3C; // "Destroying geometry with non-zero reference count!"
 
 // @name dispatchByLowByteAndFinalize_007CC970
@@ -11050,7 +10662,7 @@ void fn_007CC970(void* self) {
     if ((flags & 0xFFFFFF00u) != 0) {
         void* ctx = lift_field<void*>(self, 0x0C);
         void* log_ctx = lift_field<void*>(ctx, 0xB0);
-        ext_007D58E0(0, log_ctx, reinterpret_cast<const char*>(&mem_0099DD3C));
+        ext_007D58E0(static_cast<int32_t>(0), log_ctx, reinterpret_cast<const char*>(&mem_0099DD3C));
     }
 
     uint32_t index = lift_field<uint32_t>(self, 0x00) & 0xFFu;

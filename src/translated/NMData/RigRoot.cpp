@@ -1,16 +1,15 @@
 // Translated C++20 unit: src/translated/NMData/RigRoot.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 extern "C" uint32_t mem_00A9F288;
-extern "C" void* ext_006404E0(void* arg, uint32_t value); // createChild_006404E0
-extern "C" void ext_005AA6C0(void* self, void* arg); // NMData::RigNode::vfunc_22
 
 // [0x005AAA40] NMData::RigRoot::vfunc_22 (36 bytes)
 // @name NMData::RigRoot::vfunc_22
 // @class NMData::RigRoot
 // @summary Auto-lifted identical-shape clone of 0x005AAA70 (NMData::Characterization::vfunc_22).
 void* fn_005AAA40(void* self, void* arg) {
-    void* result = ext_006404E0(arg, mem_00A9F288);
+    void* result = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F288)));
     ext_005AA6C0(self, result);
     return result;
 }
@@ -27,9 +26,7 @@ namespace lift_005ABE20 {
 // @field NMData::RigRoot +0x150 void* field_0x150
 
 // Allocator thunk (IAT forward to MFC80 ord_762); cdecl, takes the byte count.
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Base-class initializer sub_005ABA70; __thiscall with one stack argument.
-extern void ext_005ABA70(void* self, void* outer); // AnimatableTransformDerived::AnimatableTransformDerived
 
 void* fn_005ABE20(void* self) {
     // Caller's this points at the RigRoot sub-object at +0x0C; recover the outer pointer.

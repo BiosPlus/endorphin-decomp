@@ -1,40 +1,37 @@
 // Translated C++20 unit: src/translated/classes/IdentityNode.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
 namespace lift_0059CC60 {
-extern void ext_00480920(uint32_t arg); // getStaticMatrix4x4
 
 // @name IdentityNode::vfunc_2_off_4
 // @class IdentityNode
 // @summary Auto-lifted identical-shape clone of 0x00551A10 (NMCamera::Orthogonal::vfunc_5).
 void fn_0059CC60(uint32_t arg) {
-    ext_00480920(arg);
+    ext_00480920(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0));
 }
 } // namespace lift_0059CC60
 
 // [0x00620EF0] IdentityNode::vfunc_17_off_C (99 bytes)
 namespace lift_00620EF0 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_00620EB0(void* self, void* owner); // IdentityNode::constructWithVtables
 
 // @name IdentityNode::vfunc_17_off_C
 // @class IdentityNode
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_00620EF0(void* self) {
-    void* mem = ext_006A5C62(0xE8);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0xE8));
     if (mem == nullptr) {
         return nullptr;
     }
     void* owner = static_cast<unsigned char*>(self) - 0xC;
-    return ext_00620EB0(mem, owner);
+    return ext_00620EB0(mem, static_cast<int>(reinterpret_cast<uintptr_t>(owner)), static_cast<uint32_t>(0));
 }
 } // namespace lift_00620EF0
 
 // [0x00593D90] IdentityNode::vfunc_10_off_4 (138 bytes)
 namespace lift_00593D90 {
-extern void ext_006A6C87(const void* arg);
 extern const char mem_0091D540;
 extern int mem_00B40CB8;
 extern float mem_00B40C78;
@@ -92,7 +89,6 @@ namespace lift_00593E20 {
 // @name IdentityNode::vfunc_9_off_4
 // @class IdentityNode
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-extern void ext_006A6C87(const void* arg);
 extern const char mem_0091D550;
 extern int mem_00B40D00;
 extern float mem_00B40CC0;
@@ -147,7 +143,6 @@ namespace lift_0059CBD0 {
 // @name IdentityNode::vfunc_3_off_4
 // @class IdentityNode
 // @summary Auto-lifted identical-shape clone of 0x006265C0 (TransformRefNode::vfunc_3_off_4).
-extern void ext_006A6C87(uint32_t arg);
 
 extern uint32_t mem_00B41458;
 extern float mem_00B41418;
@@ -190,7 +185,7 @@ void* fn_0059CBD0(void* self) {
         mem_00B41450 = 0.0f;
         mem_00B41454 = 1.0f;
 
-        ext_006A6C87(0x91D650u);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x91D650u)));
     }
 
     return static_cast<void*>(&mem_00B41418);
@@ -199,9 +194,6 @@ void* fn_0059CBD0(void* self) {
 
 // [0x00587880] IdentityNode::vfunc_33 (125 bytes)
 namespace lift_00587880 {
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
-extern void ext_0050BE20(void* self); // Vector_eraseTailChecked
-extern void ext_00586D00(void* self); // markSubtreeFlag
 extern void* mem_00925134; // "P{b"
 extern void* mem_00924EA8;
 
@@ -269,10 +261,6 @@ extern uint32_t mem_00A9F700;
 extern uint32_t mem_00A9F908;
 extern uint32_t mem_00A9FAD4;
 
-void __cdecl ext_00662810(void* self, const void* arg, void* name_obj);
-void* __thiscall ext_00640110(void* self, uint32_t key);
-void __cdecl ext_00640A80(void* node, uint32_t flag);
-void* __thiscall ext_00585FF0(void* self, void* arg0);
 
 void* __thiscall fn_00586C70(void* self, void* arg0) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -281,11 +269,11 @@ void* __thiscall fn_00586C70(void* self, void* arg0) {
     ext_00662810(arg0, mem_0095A9A4, base + 0x30);
     ext_00662810(arg0, reinterpret_cast<const void*>(mem_00A9F700), base + 0x4C);
 
-    void* node1 = ext_00640110(arg0, mem_00A9F908);
-    ext_00640A80(node1, static_cast<uint32_t>(lift_field<uint8_t>(base, 0x8C)));
+    void* node1 = ext_00640110(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F908)));
+    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, 0x8C))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node1))));
 
-    void* node2 = ext_00640110(arg0, mem_00A9FAD4);
-    ext_00640A80(node2, static_cast<uint32_t>(lift_field<uint8_t>(base, 0x68)));
+    void* node2 = ext_00640110(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAD4)));
+    (static_cast<void>(static_cast<uint32_t>(lift_field<uint8_t>(base, 0x68))), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(node2))));
 
     ext_00585FF0(self, arg0);
 
@@ -302,11 +290,6 @@ extern int mem_00A9F908;
 extern int mem_00A9FAD4;
 extern int mem_00A9EDAC;
 
-extern uint32_t ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern void ext_00427640(void* out, void* slot); // checkStringEqualsConst
-extern uint32_t ext_0063F530(uint8_t* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern void ext_00589D40(uint8_t* self, uint32_t arg); // Node::addChildrenFromRange_00589D40
 
 static inline const char* rdata_str(int raw) {
     return reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(raw)));
@@ -349,18 +332,18 @@ void __thiscall fn_00589E30(uint8_t* self, uint8_t* container) {
 
     if (!is_sentinel(ext_0063EFE0(container, rdata_str(mem_00A9F908)))) {
         uint32_t slot = ext_0063EFE0(container, rdata_str(mem_00A9F908));
-        ext_00427640(self + 0x8C, &slot);
+        ext_00427640(self + 0x8C, &slot, static_cast<uint8_t*>(nullptr));
     }
 
     if (!is_sentinel(ext_0063EFE0(container, rdata_str(mem_00A9FAD4)))) {
         uint32_t slot = ext_0063EFE0(container, rdata_str(mem_00A9FAD4));
-        ext_00427640(self + 0x68, &slot);
+        ext_00427640(self + 0x68, &slot, static_cast<uint8_t*>(nullptr));
     }
 
-    uint32_t child_arg = ext_0063F530(container, rdata_str(mem_00A9EDAC), 0, 1);
+    uint32_t child_arg = ext_0063F530(container, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rdata_str(mem_00A9EDAC))), 0, 1);
     if (is_sentinel(child_arg)) {
         child_arg = 0x00B53B30u;
     }
-    ext_00589D40(self, child_arg);
+    ext_00589D40(self, reinterpret_cast<void*>(static_cast<uintptr_t>(child_arg)));
 }
 } // namespace lift_00589E30

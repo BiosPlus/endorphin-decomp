@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/SelectionBuffer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "SelectionBuffer.h"
 
 // [0x004E87F0] SelectionBuffer::vfunc_12 (24 bytes)
 namespace lift_004E87F0 {
-extern DWORD ext_004E8570(DWORD arg, DWORD result); // copyObjectNamesToStringVector
 
 // @name SelectionBuffer::vfunc_12
 // @class SelectionBuffer
@@ -18,13 +18,12 @@ DWORD __thiscall fn_004E87F0(void* self, DWORD arg) {
     DWORD value = reinterpret_cast<VirtFn>(vtable[3])(self);
     // push eax; push [esp+8] (original arg); call sub_004E8570; add esp,8; ret 4
     // eax from the callee is the return value.
-    return ext_004E8570(arg, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(arg)), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<DWORD>(0));
 }
 } // namespace lift_004E87F0
 
 // [0x004E8810]
 namespace lift_004E8810 {
-extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @name SelectionBuffer::vfunc_13
 // @class SelectionBuffer
@@ -34,7 +33,7 @@ int32_t fn_004E8810(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x14 / sizeof(void*)])(self);
-    return ext_004E8570(a1, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8810
 
@@ -44,14 +43,13 @@ namespace lift_004E8830 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8830(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x18 / sizeof(void*)])(self);
-    return ext_004E8570(a1, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8830
 
@@ -61,14 +59,13 @@ namespace lift_004E8850 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E84A0(void* a1, int32_t value); // StringRangeCopyAppend
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8850(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x1C / sizeof(void*)])(self);
-    return ext_004E84A0(a1, value);
+    return (ext_004E84A0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8850
 
@@ -78,14 +75,13 @@ namespace lift_004E8870 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8870(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x20 / sizeof(void*)])(self);
-    return ext_004E8570(a1, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8870
 
@@ -95,14 +91,13 @@ namespace lift_004E8890 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E8890(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x24 / sizeof(void*)])(self);
-    return ext_004E8570(a1, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8890
 
@@ -112,14 +107,13 @@ namespace lift_004E88B0 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E88B0(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x28 / sizeof(void*)])(self);
-    return ext_004E8570(a1, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E88B0
 
@@ -129,23 +123,20 @@ namespace lift_004E88D0 {
 // @class SelectionBuffer
 // @summary Auto-lifted identical-shape clone of 0x004E8810 (SelectionBuffer::vfunc_13).
 // @field SelectionBuffer +0x0 void* vtable
-extern int32_t ext_004E8570(void* a1, int32_t value); // copyObjectNamesToStringVector
 
 // @field SelectionBuffer +0x00 void* vtable
 int32_t fn_004E88D0(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
     int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x2C / sizeof(void*)])(self);
-    return ext_004E8570(a1, value);
+    return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E88D0
 
 // [0x004E8710] SelectionBuffer::vfunc_23 (127 bytes)
 namespace lift_004E8710 {
 // Known callee 0x0041A920: Unknown::push_back_0041A920 (Vector-style push_back of a 4-byte element: appends in place when capacity allows, otherwise delegates to the range-insert helper.)
-void __thiscall ext_0041A920(void* self, void* item);
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-void ext_006A5C5C(void* ptr);
 
 // @name SelectionBuffer::vfunc_23
 // @class SelectionBuffer
@@ -159,7 +150,7 @@ void fn_004E8710(void* self, uint32_t item, uint32_t a2, uint32_t a3) {
     // Local vector { begin, end, cap }, zero-initialised.
     void* vec[3] = {nullptr, nullptr, nullptr};
 
-    ext_0041A920(vec, &item);
+    ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&item)));
 
     void** vtbl = *static_cast<void***>(self);
     using vfunc24_fn = void(__thiscall*)(void*, void**, uint32_t, uint32_t, int32_t);
@@ -175,7 +166,6 @@ void fn_004E8710(void* self, uint32_t item, uint32_t a2, uint32_t a3) {
 // [0x004E8790] SelectionBuffer::vfunc_4 (50 bytes)
 namespace lift_004E8790 {
 // Known callee 0x004E8380: Unknown::eraseAndRequeueOrphans (Erases [begin,end) from vec, then re-appends to vec every element of the returned range whose +0x94 parent chain has no member in that range.)
-extern void ext_004E8380(void* vec, uint32_t value); // SelectionBuffer::eraseAndRequeueOrphans
 
 // @name SelectionBuffer::vfunc_4
 // @class SelectionBuffer
@@ -191,7 +181,7 @@ void* __thiscall fn_004E8790(void* self) {
         void** vtable = lift_field<void**>(self, lifted_layout::SelectionBuffer_Fields::kOffset_vtable);
         uint32_t value = reinterpret_cast<VirtFn>(vtable[3])(self);
         // push eax; lea eax,[esi+0xd8]; push eax; call sub_004E8380; add esp,8
-        ext_004E8380(static_cast<char*>(self) + 0xd8, value);
+        (static_cast<void>(value), ext_004E8380(static_cast<char*>(self) + 0xd8));
         // mov byte ptr [esi+0xe8], 0
         *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0xe8) = 0;
     }
@@ -202,10 +192,6 @@ void* __thiscall fn_004E8790(void* self) {
 
 // [0x004E9910] SelectionBuffer::vfunc_28 (135 bytes)
 namespace lift_004E9910 {
-extern void* ext_00660A50(); // getSymbolResolver
-extern void __fastcall ext_004E89E0(void* self, int edx_unused, void* arg1, void* arg2, int arg3); // SelectionBuffer::castRangeInsert
-extern void __fastcall ext_004E91E0(void* self, int edx_unused, void* buf, int zero1, int a2, int a3, int a3b, int a4, int zero2); // SelectionBuffer::updateSelection_004E91E0
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name SelectionBuffer::vfunc_28
 // @class SelectionBuffer
@@ -215,8 +201,8 @@ extern void __fastcall fn_004E9910(void* self, int edx_unused, void* a1, int a2,
     void* tmp = nullptr;
     void* buf[3] = {nullptr, nullptr, nullptr};
     void* resolver = ext_00660A50();
-    ext_004E89E0(resolver, 0, a1, &tmp, 0);
-    ext_004E91E0(self, 0, buf, 0, a2, a3, a3, a4, 0);
+    (static_cast<void>(0), ext_004E89E0(resolver, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), a1, &tmp));
+    (static_cast<void>(0), ext_004E91E0(self, reinterpret_cast<const void*>(static_cast<uintptr_t>(0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(buf)), static_cast<uint32_t>(0), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), reinterpret_cast<void*>(static_cast<uintptr_t>(a3)), static_cast<uint8_t>(a3), static_cast<uint8_t>(a4)));
     if (buf[0] != nullptr) {
         ext_006A5C5C(buf[0]);
     }

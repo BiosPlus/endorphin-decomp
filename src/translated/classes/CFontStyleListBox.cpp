@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CFontStyleListBox.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CFontStyleListBox.h"
 
 // [0x006B9670]
@@ -19,13 +20,6 @@ extern uint32_t mem_0092A23C;
 extern uint32_t mem_0092A5D4;
 extern uint32_t mem_0092F1B4;
 
-void* __stdcall ext_006A5C68(void* hFont);
-void* __stdcall ext_006A6004(void* hDC);
-void __thiscall ext_006A6010(void* self, int32_t mode);
-void __thiscall ext_006A6172(void* self, void* rect, uint32_t color);
-void __thiscall ext_006A60E8(void* self, int32_t index, void* str);
-void __thiscall ext_006A5FFE(void* self, void* hObj);
-void __thiscall ext_006A5FF2(void* self);
 
 // @name CFontStyleListBox::vfunc_80
 // @class CFontStyleListBox
@@ -50,7 +44,7 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
     uint32_t rc[4];
     reinterpret_cast<int32_t(__stdcall*)(void*, void*)>(static_cast<uintptr_t>(mem_00925670))(rc, static_cast<uint8_t*>(lpDrawItemStruct) + 0x1c);
 
-    ext_006A6010(dc, 1);
+    ext_006A6010(dc, static_cast<uint32_t>(1));
 
     typedef uint32_t(__stdcall* GetSysColorFn)(int32_t);
     GetSysColorFn getSysColor = reinterpret_cast<GetSysColorFn>(static_cast<uintptr_t>(mem_00925680));
@@ -58,12 +52,12 @@ void __thiscall fn_006B9670(void* self, void* lpDrawItemStruct) {
 
     if ((lift_field<uint8_t>(lpDrawItemStruct, 0x10) & 1) != 0) {
         uint32_t bg = getSysColor(0xd);
-        ext_006A6172(dc, rc, bg);
+        ext_006A6172(dc, reinterpret_cast<const RECT*>(rc), bg);
         uint32_t fg = getSysColor(0xe);
         ((void(__thiscall*)(void*, uint32_t))dcVtbl[0x38 / 4])(dc, fg);
     } else {
         uint32_t bg = getSysColor(0x5);
-        ext_006A6172(dc, rc, bg);
+        ext_006A6172(dc, reinterpret_cast<const RECT*>(rc), bg);
         uint32_t fg = (itemData == 0) ? getSysColor(0x8) : 0x00FF0000;
         ((void(__thiscall*)(void*, uint32_t))dcVtbl[0x38 / 4])(dc, fg);
     }

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/TriggeredEventMarkers/IncarnationMarker.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00459A90]
 namespace lift_00459A90 {
@@ -13,15 +14,6 @@ namespace lift_00459A90 {
 // @field TriggeredEventMarkers::IncarnationMarker +0x8b uint8_t field_0x8b
 
 
-void __thiscall ext_0066A310(void* self);
-void __thiscall ext_00669E40(void* self, float a0, float a1, float a2, float a3);
-uint32_t __thiscall ext_0066A180(void* self);
-void __thiscall ext_006A61AE(void* self, uint32_t color);
-void __thiscall ext_006A6148(void* self, int style, int width, uint32_t color);
-void* __thiscall ext_006A61A8(void* self, void* obj);
-void* __thiscall ext_006A610C(void* self, void* obj);
-void __thiscall ext_006A5FF2(void* self);
-void __thiscall ext_00493D90(void* self);
 
 extern float mem_009324A4; // 0.5f
 extern float mem_00932478; // 0.4f

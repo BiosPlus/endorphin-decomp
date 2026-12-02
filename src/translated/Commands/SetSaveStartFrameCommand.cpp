@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/SetSaveStartFrameCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x0048E0B0] Commands::SetSaveStartFrameCommand::vfunc_1 (13 bytes)
@@ -7,14 +8,13 @@ namespace lift_0048E0B0 {
 // @name Commands::SetSaveStartFrameCommand::vfunc_1
 // @class Commands::SetSaveStartFrameCommand
 // @summary Auto-lifted identical-shape clone of 0x0048E070 (Commands::SetPlaybackStartFrameCommand::vfunc_1).
-extern void ext_0046FDA0(void* ecxArg, uint32_t stackArg); // setSubobject1E0Value
 
 // @field SetPlaybackStartFrameCommand +0x10 uint32_t field_0x10
 // @field SetPlaybackStartFrameCommand +0x14 uint32_t field_0x14
 void fn_0048E0B0(void* self) {
     uint32_t field14 = lift_field<uint32_t>(self, 0x14);
     void* field10 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x10)));
-    ext_0046FDA0(field10, field14);
+    ext_0046FDA0(field10, static_cast<int32_t>(field14));
 }
 } // namespace lift_0048E0B0
 
@@ -23,14 +23,13 @@ namespace lift_0048E0C0 {
 // @name Commands::SetSaveStartFrameCommand::vfunc_2
 // @class Commands::SetSaveStartFrameCommand
 // @summary Auto-lifted identical-shape clone of 0x0048E070 (Commands::SetPlaybackStartFrameCommand::vfunc_1).
-extern void ext_0046FDA0(void* ecxArg, uint32_t stackArg); // setSubobject1E0Value
 
 // @field SetPlaybackStartFrameCommand +0x10 uint32_t field_0x10
 // @field SetPlaybackStartFrameCommand +0x14 uint32_t field_0x14
 void fn_0048E0C0(void* self) {
     uint32_t field14 = lift_field<uint32_t>(self, 0x18);
     void* field10 = reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x10)));
-    ext_0046FDA0(field10, field14);
+    ext_0046FDA0(field10, static_cast<int32_t>(field14));
 }
 } // namespace lift_0048E0C0
 
@@ -43,7 +42,6 @@ namespace lift_0048E630 {
 // @field Commands::SetPlaybackStartFrameCommand +0x14 int32_t field_0x14
 
 
-extern void* ext_00435D00(void*, const char*); // ostreamInsertCString
 extern void* (__thiscall *mem_00924E4C)(void*, int, int);
 extern void* (__thiscall *mem_00924E5C)(void*, int32_t);
 extern void* (__thiscall *mem_00924E54)(void*, void*);

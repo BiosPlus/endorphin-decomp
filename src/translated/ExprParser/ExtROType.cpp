@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/ExtROType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_ExtROType.h"
 
 // Forwards its single argument (this) to ext_00672000; no fields accessed here.
-extern "C" void ext_00672000(void* self); // ExprParser::ExtROType::call_initStaticObjectTable
 // Virtual-call forwarder: reads the wrapped object pointer at +0x04, replaces the
 // this-argument with the pointer at +0x00, and tail-calls vtable slot 21 (0x54) of
 // the wrapped object. Modeled portably as an indirect call returning the callee's
@@ -17,9 +17,7 @@ void fn_0066BA30(void* self) {
     ext_00672000(self);
 }
 // Callee sub_004ECB40 receives (this-like object, 0) and cleans its own stack (stdcall-style, no caller cleanup).
-extern "C" void ext_004ECB40(void* obj, int flag); // cloneAndQueryHandlePair
 
-extern "C" void ext_004ECB40(void* obj, int flag); // cloneAndQueryHandlePair
 // @name ExprParser::ExtROType::vfunc_2
 // @class ExprParser::ExtROType
 // @summary Tail-forwards to vtable slot 2 of the object at (*this)->+0x04, passing (*this) as the this/arg.
@@ -37,8 +35,6 @@ void* ExprParser_ExtROType_vfunc_2(void* self) {
     ExtROForwardFn target = reinterpret_cast<ExtROForwardFn>(vtbl[2]);
     return target(inner);
 }
-extern "C" void ext_0066BA00(void* self); // resolveViaVtableSlot1C
-extern "C" void ext_0041CEB0(void* obj, int flag); // forwardToSubobjectSlot4
 
 // [0x0066AFA0] ExprParser::ExtROType::vfunc_21 (20 bytes)
 // @name ExprParser::ExtROType::vfunc_21
@@ -158,10 +154,9 @@ uint32_t fn_0066B9E0(void* self) {
 // @field ExprParser::ExtROType +0x04 void* field_0x04
 
 
-void __cdecl ext_0066BA00(void* arg);
 
 void __stdcall fn_0066BB50(void* esi) {
-    ext_0066BA00(esi);
+    ext_0066BA00(reinterpret_cast<uint32_t*>(esi));
 
     void* inner = lift_field<void*>(esi, 4);
     void** vtbl = *reinterpret_cast<void***>(inner);
@@ -175,7 +170,7 @@ void __stdcall fn_0066BB50(void* esi) {
 // @class ExprParser::ExtROType
 // @summary Calls ext_004ECB40(self, 0) and returns self; second argument is read but unused.
 void* fn_0066CDF0(void* self, void* /*arg2*/) {
-    ext_004ECB40(self, 0);
+    ext_004ECB40(self, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     return self;
 }
 
@@ -185,7 +180,7 @@ void* fn_0066CDF0(void* self, void* /*arg2*/) {
 // @summary Calls the base-class helper on self, then forwards (self, arg) to vtable slot 41 of the object at self+0x04.
 // @field ExprParser::ExtROType +0x04 void* field_0x04 // object pointer; its vtable slot 41 (+0xA4) is dispatched
 void fn_0066BA40(void* self, void* arg) {
-    ext_0066BA00(self);
+    ext_0066BA00(reinterpret_cast<uint32_t*>(self));
 
     auto* obj = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x04);
     void** vtbl = *reinterpret_cast<void***>(obj);
@@ -200,7 +195,7 @@ void fn_0066BA40(void* self, void* arg) {
 // @summary Calls the base-class helper on self, then forwards (self, arg) to vtable slot 44 of the object at self+0x04.
 // @field ExprParser::ExtROType +0x04 void* field_0x04 // object pointer; its vtable slot 44 (+0xB0) is dispatched
 void fn_0066BAC0(void* self, void* arg) {
-    ext_0066BA00(self);
+    ext_0066BA00(reinterpret_cast<uint32_t*>(self));
 
     auto* obj = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x04);
     void** vtbl = *reinterpret_cast<void***>(obj);
@@ -215,13 +210,12 @@ void fn_0066BAC0(void* self, void* arg) {
 // @summary Calls ext_0066BA00 on the wrapper object, then forwards (obj, arg2) to vtable slot 43 (+0xAC) of the object held at +0x04.
 // @field ExprParser::ExtROType +0x04 void* field_0x04
 
-extern "C" void ext_0066BA00(void* self); // resolveViaVtableSlot1C
 
 // Callee is a virtual method taking (this, arg1, arg2); the vtable slot is read at +0xAC.
 typedef uint32_t (*VFunc43)(void* self, void* arg1, void* arg2);
 
 uint32_t ExprParser_ExtROType_vfunc_43(void* self, void* arg2) {
-    ext_0066BA00(self);
+    ext_0066BA00(reinterpret_cast<uint32_t*>(self));
 
     // ecx = [self + 0x04]  -> wrapped object
     void* inner = lift_field<void*>(self, lifted_layout::ExprParser_ExtROType_Fields::kOffset_established);
@@ -239,13 +233,12 @@ uint32_t ExprParser_ExtROType_vfunc_43(void* self, void* arg2) {
 // @summary Calls ext_0066BA00 on the wrapper object, then forwards (obj, arg2) to vtable slot 45 (+0xB4) of the object held at +0x04.
 // @field ExprParser::ExtROType +0x04 void* field_0x04
 
-extern "C" void ext_0066BA00(void* self); // resolveViaVtableSlot1C
 
 // Callee is a virtual method taking (this, arg1, arg2); the vtable slot is read at +0xB4.
 typedef uint32_t (*VFunc45)(void* self, void* arg1, void* arg2);
 
 uint32_t ExprParser_ExtROType_vfunc_45(void* self, void* arg2) {
-    ext_0066BA00(self);
+    ext_0066BA00(reinterpret_cast<uint32_t*>(self));
 
     // ecx = [self + 0x04]  -> wrapped object
     void* inner = lift_field<void*>(self, lifted_layout::ExprParser_ExtROType_Fields::kOffset_established);
@@ -303,27 +296,25 @@ uint32_t fn_0066AFE0(void* self) {
 
 // [0x0066B000] ExprParser::ExtROType::vfunc_4 (33 bytes)
 namespace lift_0066B000 {
-extern void ext_0041CEB0(void* obj, int flag); // forwardToSubobjectSlot4
 
 // @name ExprParser::ExtROType::vfunc_4
 // @class ExprParser::ExtROType
 // @summary Auto-lifted identical-shape clone of 0x0066CDF0 (ExprParser::ExtROType::vfunc_0).
 void* fn_0066B000(void* self, void* /*arg2*/) {
-    ext_0041CEB0(self, 0);
+    ext_0041CEB0(self, static_cast<uint32_t>(0));
     return self;
 }
 } // namespace lift_0066B000
 
 // [0x0066BB20] ExprParser::ExtROType::vfunc_46 (34 bytes)
 namespace lift_0066BB20 {
-extern void ext_0066BA00(void* self); // resolveViaVtableSlot1C
 
 // @name ExprParser::ExtROType::vfunc_46
 // @class ExprParser::ExtROType
 // @summary Calls the base-class helper on self, then forwards (self, arg) to vtable slot 46 of the object at self+0x04.
 // @field ExprParser::ExtROType +0x04 void* field_0x04 // object pointer; its vtable slot 46 (+0xB8) is dispatched
 void fn_0066BB20(void* self, void* arg) {
-    ext_0066BA00(self);
+    ext_0066BA00(reinterpret_cast<uint32_t*>(self));
 
     auto* obj = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x04);
     void** vtbl = *reinterpret_cast<void***>(obj);

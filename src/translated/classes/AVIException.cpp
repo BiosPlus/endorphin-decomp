@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/classes/AVIException.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x00401DB0] AVIException::vfunc_0 (36 bytes)
 namespace lift_00401DB0 {
-extern void ext_00401BB0(void* self); // DIBException::~DIBException
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern char mem_00928F28[];
 
 // @name AVIException::vfunc_0

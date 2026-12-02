@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/TargetSelectionProxy.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004EF4A0]
 namespace lift_004EF4A0 {
@@ -90,7 +91,6 @@ uint32_t __thiscall fn_004EF460(uint32_t self, uint32_t a0, uint32_t a1, uint32_
 
 // [0x004F0620]
 namespace lift_004F0620 {
-extern int32_t ext_004F01A0(uint32_t a, uint32_t b); // StringRangeContainerEqualsChecked
 extern uint32_t mem_00925134; // "P{b"
 
 // @name Properties::TargetSelectionProxy::vfunc_2
@@ -120,7 +120,7 @@ uintptr_t TargetSelectionProxy_vfunc_2(void* self) {
         end = *reinterpret_cast<uint32_t*>(base + 0x14);
         if (i >= ((end - begin) >> 2)) break;
         uint32_t r = call2(*reinterpret_cast<uint32_t*>(begin + 4 * i));
-        if ((uint8_t)ext_004F01A0(first, r) == 0) return (uint32_t)fallback;
+        if ((uint8_t)static_cast<int32_t>(ext_004F01A0(reinterpret_cast<void*>(static_cast<uintptr_t>(first)), reinterpret_cast<void*>(static_cast<uintptr_t>(r)))) == 0) return (uint32_t)fallback;
     }
     return first;
 }

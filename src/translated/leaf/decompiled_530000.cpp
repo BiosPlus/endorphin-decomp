@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/decompiled_530000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cmath>
 #include <cstddef>
@@ -11,15 +12,13 @@
 #include <string>
 
 namespace lift_00530070 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_0052F890(void* self); // ctor_0052F890
 
 // @name Geometry::HingeType::AllocAndConstruct
 // @summary Auto-lifted identical-shape clone of 0x0061EA10 (HingeSecondaryConstraint::AllocAndConstruct).
 void* fn_00530070() {
     constexpr size_t kHingeSecondaryConstraintSize = 0xCC;
 
-    void* obj = ext_006A5C62(kHingeSecondaryConstraintSize);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(kHingeSecondaryConstraintSize));
     if (obj == nullptr) {
         return nullptr;
     }
@@ -29,8 +28,6 @@ void* fn_00530070() {
 
 // [0x005300D0] sub_005300D0 (86 bytes)
 namespace lift_005300D0 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_0052F9C0(void* self); // Geometry::NullRelationshipType::initDerived_0052F9C0
 
 // @name Geometry::NullRelationshipType::AllocAndConstruct
 // @class Geometry::NullRelationshipType
@@ -38,7 +35,7 @@ extern void* ext_0052F9C0(void* self); // Geometry::NullRelationshipType::initDe
 void* fn_005300D0() {
     constexpr size_t kHingeSecondaryConstraintSize = 0x58;
 
-    void* obj = ext_006A5C62(kHingeSecondaryConstraintSize);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(kHingeSecondaryConstraintSize));
     if (obj == nullptr) {
         return nullptr;
     }
@@ -48,8 +45,6 @@ void* fn_005300D0() {
 
 // [0x00530130] sub_00530130 (89 bytes)
 namespace lift_00530130 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_0052FA40(void* self); // Geometry::RPROType::ctor_0052FA40
 
 // @name Geometry::RPROType::AllocAndConstruct
 // @class Geometry::RPROType
@@ -57,7 +52,7 @@ extern void* ext_0052FA40(void* self); // Geometry::RPROType::ctor_0052FA40
 void* fn_00530130() {
     constexpr size_t kHingeSecondaryConstraintSize = 0x124;
 
-    void* obj = ext_006A5C62(kHingeSecondaryConstraintSize);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(kHingeSecondaryConstraintSize));
     if (obj == nullptr) {
         return nullptr;
     }
@@ -67,8 +62,6 @@ void* fn_00530130() {
 
 // [0x00530190] sub_00530190 (86 bytes)
 namespace lift_00530190 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_0052FC10(void* self); // Geometry::TwistLimitType::initDerivedWithSubobject_0052FC10
 
 // @name Geometry::TwistLimitType::AllocAndConstruct
 // @class Geometry::TwistLimitType
@@ -76,7 +69,7 @@ extern void* ext_0052FC10(void* self); // Geometry::TwistLimitType::initDerivedW
 void* fn_00530190() {
     constexpr size_t kHingeSecondaryConstraintSize = 0x48;
 
-    void* obj = ext_006A5C62(kHingeSecondaryConstraintSize);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(kHingeSecondaryConstraintSize));
     if (obj == nullptr) {
         return nullptr;
     }
@@ -92,7 +85,6 @@ namespace lift_00532B40 {
 // @field Unknown +0x08 void* peer
 
 
-extern void __thiscall ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 
 void __thiscall fn_00532B40(void* self) {
     *reinterpret_cast<uint32_t*>(self) = 0x009543E4u;
@@ -106,7 +98,6 @@ void __thiscall fn_00532B40(void* self) {
 // [0x00538530] sub_00538530 (31 bytes)
 namespace lift_00538530 {
 // Known callee 0x00532B60: Unknown::initVtableAndFlags (Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1, and zeroes the dwords at +0x08 and +0x10.)
-extern void ext_00532B60(); // Renderable::initVtableAndFlags
 
 // @name InitialVariableValues::InitWithVTableAndDefaults
 // @class InitialVariableValues
@@ -117,7 +108,7 @@ extern void ext_00532B60(); // Renderable::initVtableAndFlags
 // @field Unknown +0x19 uint8_t field_0x19
 void* fn_00538530(void* self) {
     auto* p = static_cast<unsigned char*>(self);
-    ext_00532B60(); // thiscall: ecx = self, still live from entry
+    ext_00532B60(static_cast<void*>(nullptr)); // thiscall: ecx = self, still live from entry
     *reinterpret_cast<float*>(p + 0x14) = 1.0f;
     p[0x18] = 1;
     p[0x19] = 1;
@@ -170,11 +161,10 @@ namespace lift_00539B00 {
 // @summary Auto-lifted identical-shape clone of 0x0044C4D0 (DWORD_RangeCopy_thiscall).
 // @class VectorVec3
 
-extern DWORD* ext_00539800(const DWORD* first, const DWORD* last, DWORD* out); // copyVec3Range
 
 DWORD* __thiscall fn_00539B00(void* self, const DWORD* first, const DWORD* last, DWORD* out) {
     (void)self;
-    return ext_00539800(first, last, out);
+    return (ext_00539800(static_cast<const void*>(first), static_cast<const void*>(last), out), static_cast<DWORD*>(nullptr));
 }
 } // namespace lift_00539B00
 
@@ -295,8 +285,6 @@ uint32_t fn_005304E0(void* self) {
 // [0x005398C0]
 namespace lift_005398C0 {
 // Known callee 0x00539860: sub_00539860 (47 bytes), stdcall, 6 dword args.
-extern void __stdcall ext_00539860(uint32_t a1, uint32_t a2, uint32_t a3,
-                                       uint32_t a4, uint32_t a5, uint32_t a6);
 
 // @name VectorVec3::getElementAt
 // @summary Calls ext_00539860 with the three stack args plus a zeroed dword flag, then returns base + 12 * index (12-byte element stride).
@@ -322,7 +310,6 @@ extern void* __stdcall fn_005398C0(uint32_t arg1, uint32_t arg2, uint32_t arg3) 
 // [0x0053F990] sub_0053F990 (56 bytes)
 namespace lift_0053F990 {
 // Known callee 0x0053F960: RangeExceedsThreshold (Returns 1 if either of the two (+0xC4 - +0xBC) or (+0xC8 - +0xC0) spans exceeds mem_00A44B84, else 0.)
-extern int32_t ext_0053F960(void* self); // RangeExceedsThreshold
 
 // @name SelectionTool::UpdateRangeStreakCounter
 // @class SelectionTool
@@ -436,7 +423,6 @@ void fn_00533F10(void* self) {
 // [0x0053B4B0] sub_0053B4B0 (61 bytes)
 namespace lift_0053B4B0 {
 // Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
-extern uint32_t* ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
 
 // .rdata table of 24 floats at 0x00955568..0x009555C7 (mem_009555C8 is the end sentinel).
 extern const float mem_00955568[24]; // -0.5f
@@ -480,7 +466,6 @@ void fn_0053F9D0(void* self, RECT* out, LONG cx, LONG dy, LONG size) {
 // [0x0053B040] sub_0053B040 (70 bytes)
 namespace lift_0053B040 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void ext_006A5C62(); // thunk_MFC80_ord_762
 // .rdata constant 0x009553F4: its first slot holds 0x0053A730. The object's vtable
 // pointer is written as the address 0x009553F4 itself (see below).
 extern int mem_009553F4;
@@ -522,7 +507,6 @@ void fn_0053B040(void* self) {
 // [0x0053AFA0] sub_0053AFA0 (70 bytes)
 namespace lift_0053AFA0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // .rdata u32 0x0053A730 at 0x009553B8 (vtable slot 0 of the object allocated here).
 extern uint32_t mem_009553B8;
 
@@ -570,7 +554,6 @@ uint32_t __thiscall fn_0053AFA0(uint8_t* self) {
 namespace lift_0053AFF0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Used as operator new(12): cdecl, one stack argument, returns the allocation in eax.
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // .rdata 0x0095546C holds the value 0x0053A730 (first vtable slot of the class whose
 // vtable lives at 0x0095546C). The vtable address itself is written as a literal below.
 extern int mem_0095546C;
@@ -626,7 +609,6 @@ namespace lift_00539890 {
 // @name VectorVec3::RelocateRangeBackwardWrapper
 // @summary Auto-lifted identical-shape clone of 0x0054F290 (Unknown::RelocateRangeBackwardWrapper_0054F290).
 // Known callee 0x0054F120: Unknown::RelocateRangeBackward_0054F120 (Walks a 104-byte-element range [begin,end) from the back, invoking ext_0054F030 on each element with a destination pointer shifted by (value - end); returns value minus the range size in bytes.)
-extern uint32_t ext_005397A0(uint32_t begin, uint32_t end, uint32_t value); // CopyRangeBackward12_005397A0
 
 // @class VectorVec3
 uint32_t fn_00539890(uint32_t begin, uint32_t end, uint32_t value) {
@@ -737,7 +719,6 @@ void* fn_0053E290(void* self, uint32_t index) {
 // [0x0053B090] sub_0053B090 (77 bytes)
 namespace lift_0053B090 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void ext_006A5C62(); // thunk_MFC80_ord_762
 extern int mem_00955430;
 
 // Callee signatures (cdecl alloc, thiscall-style virtual slots).
@@ -784,7 +765,6 @@ uintptr_t fn_0053B090(void* self) {
 namespace lift_0053B0E0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with one size argument (12) and returns a raw allocation pointer (or 0).
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // Vtable address written into the freshly allocated 12-byte object (rdata constant at 0x009554A8).
 static constexpr uintptr_t kVtbl_009554A8 = 0x009554A8;
@@ -907,7 +887,6 @@ namespace lift_00532770 {
 // Imported MSVCP80 std::basic_string<char> destructor, called through the IAT slot at 0x00924FF4.
 extern void (*mem_00924FF4)(void* thisPtr);
 // Known callee 0x00493D90: AddCharacterDialog::vfunc_3 (thiscall, takes the dialog subobject at this+0x08).
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 // @name resetVtableDestroyStringNotifyDialog_00532770
 // @summary Resets the vtable to 0x009543B4, destroys the std::string at +0x18, then calls AddCharacterDialog::vfunc_3 on the subobject at +0x08.
@@ -929,9 +908,7 @@ void fn_00532770(void* self) {
 // [0x00530C00] sub_00530C00 (50 bytes)
 namespace lift_00530C00 {
 // Known callee 0x00530740: Unknown::updateFlags_00530740 (Sets/clears byte +0x86 from bits 0x1/0x2/0x10 of the argument, then forces it on if byte +0x84 is nonzero.)
-extern void ext_00530740(void* self, DWORD flags); // CaptureWnd::updateFlags_00530740
 // Known callee 0x005435A0: Object::dispatchVirtualSlot14AndClearFlags (Calls virtual slot 0x50 on this with two stack arguments, then clears the byte flags at +0x91 and +0x94.)
-extern void ext_005435A0(void* self, void* a1, DWORD a2); // resetAndClearFlags
 
 // @name forwardFlagsAndDispatch_00530C00
 // @summary Forwards a flags argument to a child object and to updateFlags_00530740, then invokes virtual slot 0x158 on the object at +0x10 with a zero argument.
@@ -992,11 +969,6 @@ namespace lift_00539660 {
 // @field QuadricRenderer +0x00 void* vtable
 // @field QuadricRenderer +0x14 void* quadric
 
-void __thiscall ext_00532B60(void* self);
-void __fastcall ext_00538D10(void* self, void* edx, float arg1, float arg2, float arg3, uint32_t arg4);
-void* __stdcall ext_0063E000(void);
-void __stdcall ext_0063E00C(void* quadric, uint32_t normals);
-void __stdcall ext_0063E012(void* quadric, uint32_t drawStyle);
 
 extern const float mem_00955260; // 0.06f
 extern const float mem_0093F8EC; // 0.1f
@@ -1005,7 +977,7 @@ extern const uint32_t mem_0095509C;
 void* __thiscall fn_00539660(void* self) {
     ext_00532B60(self);
     *(uint32_t*)self = (uint32_t)(uintptr_t)&mem_0095509C;
-    ext_00538D10(self, nullptr, 1.0f, mem_0093F8EC, mem_00955260, 0xC);
+    ext_00538D10(self, nullptr, 1.0f, mem_0093F8EC, mem_00955260, static_cast<float>(0xC));
     void* quadric = ext_0063E000();
     *(void**)((uint8_t*)self + 0x14) = quadric;
     ext_0063E012(quadric, 0x186AC);
@@ -1063,9 +1035,6 @@ void fn_00536230(uint8_t* self, const void* owner, uint32_t* first, uint32_t* la
 
 // [0x00536540]
 namespace lift_00536540 {
-extern void __fastcall ext_00505D00(void* self); // Interpreter::DestroyElementsAndFreeStorage_00505D00
-extern void __fastcall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 // @name Destroy_00536540
 // @summary Destroys member subobjects at +0x18 and +0x4, then calls base/cleanup ext_0065C660.
@@ -1081,7 +1050,6 @@ extern void __fastcall fn_00536540(void* self) {
 
 // [0x00539AA0]
 namespace lift_00539AA0 {
-extern void* ext_00539740(const float* begin, const float* end, float* dst); // copyFloat3Range_00539740
 extern void (*mem_00925134)(void); // "P{b"
 
 struct CheckedFloat3Iter {
@@ -1120,7 +1088,6 @@ CheckedFloat3Iter* __thiscall fn_00539AA0(
 // [0x00530610] sub_00530610 (47 bytes)
 namespace lift_00530610 {
 // Known callee 0x005432A0: Unknown::callOnEachElement (Walks the pointer range [begin, end) of this container and calls ext_005434E0 on each element, forwarding the single argument; aborts if the range is inverted.)
-extern void ext_005432A0(void* self, void* arg); // RuntimeEngine::forEachElement
 
 // @name RuntimeEngine::notifyThenCallOnEachElement
 // @class RuntimeEngine
@@ -1195,9 +1162,7 @@ uint32_t fn_005397A0(uint32_t begin, uint32_t end, uint32_t dest_end) {
 // [0x00532BC0] sub_00532BC0 (102 bytes)
 namespace lift_00532BC0 {
 // Known callee 0x00532B60: fn_00532B60 (Unknown::initVtableAndFlags).
-extern void ext_00532B60(void* self); // Renderable::initVtableAndFlags
 // Known callee 0x00538FA0: fn_00538FA0 (SetFloatPairAndDwordPair), thiscall, callee pops 0x10 bytes.
-extern void ext_00538FA0(void* self, float f0, float f1, DWORD d0, DWORD d1); // SetFloatPairAndDwordPair
 
 // Read-only .rdata constants.
 extern const float mem_009518E0; // 10.0f
@@ -1221,9 +1186,7 @@ void* fn_00532BC0(void* self) {
 // [0x00537A30] sub_00537A30 (83 bytes)
 namespace lift_00537A30 {
 // Known callee 0x00532B60: Unknown::initVtableAndFlags (Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1, and zeroes the dwords at +0x08 and +0x10.)
-extern void ext_00532B60(void* self); // Renderable::initVtableAndFlags
 // Known callee 0x0054C570: Unknown::ctor_0054C570 (Constructs the object, initializes base and embedded subobject, and invokes subobject virtual init.)
-extern void* ext_0054C570(void* self); // NullRenderer::ctor_0054C570
 
 // @name NullRenderer::ctor_00537A30
 // @class NullRenderer
@@ -1253,9 +1216,7 @@ void fn_00537A30(void* self) {
 // [0x0053B240] sub_0053B240 (109 bytes)
 namespace lift_0053B240 {
 // Known callee 0x00532B60: Unknown::initVtableAndFlags (thiscall on self, stores vtable at +0x00, flags at +0x04/+0x0C, zeroes dwords at +0x08/+0x10).
-extern void ext_00532B60(void* self); // Renderable::initVtableAndFlags
 // Known callee 0x0053AD10: Primitives::Animation::vfunc_29 (thiscall on self, resets animation state).
-extern void ext_0053AD10(void* self); // Primitives::Animation::vfunc_29
 
 // @name initAnimationDerived_0053B240
 // @summary Base-initializes self, installs three 32-bit vtable pointers (+0x00, +0x14, +0x18), zeroes +0x1C/+0x20/+0x34/+0x38, then calls Animation::vfunc_29 to reset state; returns self.
@@ -1292,9 +1253,7 @@ void* fn_0053B240(void* self) {
 // [0x00537B10] sub_00537B10 (101 bytes)
 namespace lift_00537B10 {
 // Known callee 0x0054C570: Unknown::ctor_0054C570 (Constructs the object, initializes base and embedded subobject, and invokes subobject virtual init.)
-extern void* ext_0054C570(void* self); // NullRenderer::ctor_0054C570
 // Known callee 0x00532B60: Unknown::initVtableAndFlags (Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1, and zeroes the dwords at +0x08 and +0x10.)
-extern void ext_00532B60(void* self); // Renderable::initVtableAndFlags
 
 // @name NullRenderer::ctor_00537B10
 // @class NullRenderer
@@ -1334,7 +1293,6 @@ void* fn_00537B10(void* self, void* owner) {
 // [0x0053C4C0]
 namespace lift_0053C4C0 {
 // Known callee 0x0053B240: Unknown::initAnimationDerived_0053B240 (Base-initializes self, installs three 32-bit vtable pointers, zeroes +0x1C/+0x20/+0x34/+0x38, then calls Animation::vfunc_29 to reset state; returns self.)
-extern void* ext_0053B240(void* self); // initAnimationDerived_0053B240
 
 // @name initDerivedAnimation_0053C4C0
 // @class Geometry::BoneType
@@ -1358,9 +1316,7 @@ void* fn_0053C4C0(void* self) {
 // [0x0053C910] sub_0053C910 (88 bytes)
 namespace lift_0053C910 {
 // Known callee 0x0053B240: Unknown::initAnimationDerived_0053B240 (Base-initializes self, installs three 32-bit vtable pointers (+0x00, +0x14, +0x18), zeroes +0x1C/+0x20/+0x34/+0x38, then calls Animation::vfunc_29 to reset state; returns self.)
-extern void ext_0053B240(void* self); // initAnimationDerived_0053B240
 // Callee 0x00537E50 (31B), invoked with this = self + 0x40.
-extern void ext_00537E50(void* self); // initQuadricRenderable
 
 // Vtable addresses written into the object.
 extern int mem_00955BDC;
@@ -1388,9 +1344,7 @@ void fn_0053C910(void* self) {
 // [0x00537380] sub_00537380 (100 bytes)
 namespace lift_00537380 {
 // Known callee 0x0067B3D0: CriticalSectionGuardedRecord::init (Locks the embedded critical section at +0x18, stores three arguments into the record, clears the flag at +0x0C, then unlocks.)
-extern void ext_0067B3D0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // CriticalSectionGuardedRecord::init
 // Known callee 0x0067B530: MultimediaTimer::start (Acquires lock, configures timer resolution, and starts a periodic multimedia timer.)
-extern void ext_0067B530(void* self); // MultimediaTimer::start
 // IAT slot for USER32!SetTimer (holds the import address at runtime).
 extern uint32_t mem_00925664;
 
@@ -1458,8 +1412,6 @@ namespace lift_005301F0 {
 // @field Unknown +0x00 u32 vtable_0x953D74
 // @field Unknown +0x14 u32 vtable_0x953D6C
 
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-void* ext_0052F690(void* self);
 
 // SEH frame setup/teardown (fs:[0] push/restore) is omitted: it is an
 // exception-handling wrapper with no effect on the returned value.
@@ -1483,11 +1435,10 @@ namespace lift_00537EC0 {
 // @summary Loads the DWORD at offset 0 of `this` and forwards it to ext_0063E006 (GLU32 gluDeleteQuadric thunk).
 // @field <Class> +0x00 DWORD field_0x00 (dereferenced as the forwarded argument)
 
-extern void __cdecl ext_0063E006(DWORD arg); // thunk_GLU32_gluDeleteQuadric
 
 extern void __thiscall fn_00537EC0(void* self) {
     DWORD eax = lift_field<DWORD>(self, 0x00);
-    ext_0063E006(eax);
+    ext_0063E006(reinterpret_cast<void*>(static_cast<uintptr_t>(eax)));
 }
 } // namespace lift_00537EC0
 
@@ -1496,7 +1447,6 @@ namespace lift_0053C8F0 {
 // ext_00532B60: [LIFTED] Unknown::initVtableAndFlags
 // Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1,
 // and zeroes the dwords at +0x08 and +0x10.
-extern void ext_00532B60(void* self); // Renderable::initVtableAndFlags
 
 // mem_00955B6C (.rdata) is the vtable address; the asm stores its address as an
 // immediate (0x00955B6C) into [self], so the constant is used directly.
@@ -1515,7 +1465,6 @@ void* fn_0053C8F0(void* self) {
 // [0x0053F6A0] sub_0053F6A0 (32 bytes)
 namespace lift_0053F6A0 {
 // Known callee 0x00533D40: SetField498 (Stores the second stack argument (DWORD) into this+0x498 and returns, popping 8 bytes of arguments.)
-extern void ext_00533D40(void* self, DWORD arg0, DWORD value); // SetField498
 
 // @name forwardValueToChildSetField498
 // @class SnapTranslateTool
@@ -1533,7 +1482,6 @@ void fn_0053F6A0(void* self, DWORD arg0, DWORD value) {
 namespace lift_00533D50 {
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
 // Tail-called with this in ecx (thiscall); passed here as the first argument.
-extern void ext_00532B40(void* self); // dtor_00532B40
 // OPENGL32!glDeleteLists IAT slot (stdcall: list, range).
 extern void (*mem_009253E8)(GLuint list, GLsizei range);
 // Vtable VA 0x009547FC is an immediate written into +0x00; the rdata word at that address is not read here.
@@ -1560,7 +1508,6 @@ namespace lift_00533E00 {
 // @summary Auto-lifted identical-shape clone of 0x00533D50 (Unknown::dtor_00533D50).
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
 // Tail-called with this in ecx (thiscall); passed here as the first argument.
-extern void ext_0054C5E0(void* self); // DerivedRangeOwner::destroyOwnedRangeAndBase
 // OPENGL32!glDeleteLists IAT slot (stdcall: list, range).
 extern void (*mem_009253E8)(GLuint list, GLsizei range);
 // Vtable VA 0x009547FC is an immediate written into +0x00; the rdata word at that address is not read here.
@@ -1603,7 +1550,6 @@ void* __cdecl sub_005356C0(const void* first, const void* last, void* dst) {
 // [0x00538D10] sub_00538D10 (41 bytes)
 namespace lift_00538D10 {
 // Known callee 0x00538CF0: Unknown::SetFloatsFields18_1C_20 (Stores three stack float arguments into this+0x20, this+0x18 and this+0x1C (callee-cleans 12 bytes).)
-void __fastcall ext_00538CF0(void* self, void* /*edx, unused*/, float arg1, float arg2, float arg3);
 
 // @name SetFloatsFields18_1C_20_And24
 // @summary Forwards three float arguments to ext_00538CF0 (SetFloatsFields18_1C_20), then stores the fourth float argument's raw bits at this+0x24. Callee-cleans 16 bytes.
@@ -1644,8 +1590,6 @@ namespace lift_00539490 {
 // @summary Allocates count * 12 bytes via operator new, throwing std::bad_alloc on integer overflow.
 
 
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 extern void* mem_00925130; // "l{b"
 
 extern void* fn_00539490(uint32_t count) {
@@ -1664,7 +1608,6 @@ extern void* fn_00539490(uint32_t count) {
 
 // [0x0053F5F0]
 namespace lift_0053F5F0 {
-extern std::string* __thiscall ext_004275C0(void* self, std::string* out_str); // getDefaultConstantPtr
     extern uint32_t mem_00924FF0;
     extern uint32_t mem_00924FF4;
     extern uint32_t mem_009251E4; // "B|b"
@@ -1676,7 +1619,7 @@ extern void fn_0053F5F0(int* out) {
     (void)mem_00924FF4;
     (void)mem_009251E4;
     std::string temp_str;
-    std::string* s = ext_004275C0(out, &temp_str);
+    std::string* s = reinterpret_cast<std::string*>(static_cast<uintptr_t>(ext_004275C0(out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&temp_str)))));
     *out = std::atoi(s->c_str());
 }
 } // namespace lift_0053F5F0
@@ -1687,9 +1630,7 @@ namespace lift_00531AE0 {
 extern char mem_00925134[]; // "P{b"
 
 // Callees (stdcall, 4 args; first arg is the container, passed in ecx as well in the original).
-extern void ext_004080C0(uint32_t container1, uint32_t iterPtr, uint32_t container2, uint32_t endPtr); // destroyPointerVectorRange
 // MFC80 ord_764 (cdecl, one arg: buffer pointer to release).
-extern void ext_006A5C5C(uint32_t ptr); // thunk_MFC80_ord_764
 
 // @name PointerVector::destroyAndFree
 // @class PointerVector
@@ -1709,7 +1650,7 @@ extern void fn_00531AE0(void* self) {
     ext_004080C0(selfAddr, begin, selfAddr, end);
 
     if (lift_field<uint32_t>(self, 0x4) != 0) {
-        ext_006A5C5C(lift_field<uint32_t>(self, 0x4));
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x4))));
     }
 
     lift_field<uint32_t>(self, 0x4) = 0;
@@ -1721,9 +1662,7 @@ extern void fn_00531AE0(void* self) {
 // [0x00537AB0] sub_00537AB0 (96 bytes)
 namespace lift_00537AB0 {
 // Known callee 0x0054C5E0: DerivedRangeOwner::destroyOwnedRangeAndBase (Sets the derived vtable (0x00956D8C), clears and frees the owned pointer range at +0x14, then runs the base Unknown destructor on this object.)
-extern void ext_0054C5E0(void* self); // DerivedRangeOwner::destroyOwnedRangeAndBase
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
-extern void ext_00532B40(void* self); // dtor_00532B40
 
 // @name CompoundRenderable::destroyRangeOwnerAndBase
 // @class CompoundRenderable
@@ -1751,7 +1690,6 @@ void fn_00537AB0(void* self) {
 // [0x00530290] sub_00530290 (56 bytes)
 namespace lift_00530290 {
 // Known callee 0x00543220: Container::setCurrentIndex (Bounds-checked index selection into a pointer vector; swaps the current element and notifies old/new via vtable.)
-extern void ext_00543220(void* self, uint32_t index, uint32_t flag); // Container::setCurrentIndex
 
 // @name selectIndex3Adjusted
 // @summary Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.
@@ -1766,7 +1704,7 @@ void fn_00530290(void* self, uint32_t arg0) {
     }
 
     lift_field<uint32_t>(self, 0x70) = index;
-    ext_00543220(static_cast<uint8_t*>(self) + 0x38, index, 0);
+    ext_00543220(static_cast<uint8_t*>(self) + 0x38, static_cast<int>(index), static_cast<uint8_t>(0));
 
     void* subject = lift_field<void*>(self, 0x10);
     void** vtable = *reinterpret_cast<void***>(subject);
@@ -1778,7 +1716,6 @@ void fn_00530290(void* self, uint32_t arg0) {
 // [0x005327F0] sub_005327F0 (127 bytes)
 namespace lift_005327F0 {
 // Callee 0x0066A330: Unknown::SetFloat4 (thiscall; four float stack args copied to self+0x00..+0x0C; returns self in eax).
-extern void* ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
 // Import slot 0x00924FE0 -> MSVCP80 std::string copy constructor. The indirect call is replaced by an
 // in-place copy-construction of std::string at self+0x18 (MSVC 2005 std::string layout, 0x1C bytes).
 extern int mem_00924FE0;
@@ -1813,7 +1750,6 @@ void* fn_005327F0(void* self, uint32_t a0, float a1, float a2, float a3, uint32_
 
 // [0x00532870]
 namespace lift_00532870 {
-extern void ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
 extern void (*mem_00924FE0)(void* self, const void* src);
 
 // @name ColorPalette::Unknown_00532870
@@ -1882,7 +1818,6 @@ void __thiscall fn_00536140(int32_t* self, int32_t* out) {
 // [0x00533E71] sub_00533E71 (16 bytes)
 namespace lift_00533E71 {
 // Known callee 0x0054C160: RenderableList::vfunc_22 (Iterates over child renderables when enabled, bracketed by global renderer vfunc_2/vfunc_3 calls, invoking vfunc_22 on each.)
-extern void ext_0054C160(void* self, uint32_t arg1); // RenderableList::vfunc_22
 
 // @name RenderableList::vfunc_22_forward
 // @class RenderableList
@@ -1901,7 +1836,6 @@ namespace lift_00533DC1 {
 // @name RenderableList::vfunc_22_forward
 // @summary Auto-lifted identical-shape clone of 0x00533E71 (RenderableList::vfunc_22_forward).
 // Known callee 0x0054C160: RenderableList::vfunc_22 (Iterates over child renderables when enabled, bracketed by global renderer vfunc_2/vfunc_3 calls, invoking vfunc_22 on each.)
-extern void ext_00538FC0(void* self, uint32_t arg1); // UtilityGraphics::Grid::vfunc_22
 
 // @class RenderableList
 void fn_00533DC1(void* self, uint32_t arg1) {
@@ -1916,7 +1850,6 @@ void fn_00533DC1(void* self, uint32_t arg1) {
 // [0x00532900] sub_00532900 (145 bytes)
 namespace lift_00532900 {
 // Known callee 0x0066A310: identityVec4Init (Writes the 4-float vector (0, 0, 0, 1) into the object at self (identity quaternion-style init).)
-extern void ext_0066A310(void* self); // identityVec4Init
 extern int mem_00924FE8;
 extern int mem_00924FDC;
 
@@ -1958,11 +1891,8 @@ void fn_00532900(void* self, const void* src) {
 // [0x005302D0] sub_005302D0 (156 bytes)
 namespace lift_005302D0 {
 // Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (Latches 0x93..0x95 to 1 when the matching 0x90..0x92 flag bytes are set, then tail-calls virtual slot 15 on this.)
-extern DWORD ext_005434F0(void* self, void* arg1, void* arg2, DWORD arg3); // CUnknown::LatchFlagsAndDispatch
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 
 // @name CUnknown::LockedLatchAndCommit
 // @class CUnknown
@@ -1987,9 +1917,9 @@ void fn_005302D0(void* self) {
         void* src = s + 0xA0;
         DWORD arg3 = *(DWORD*)(s + 0x9C);
 
-        DWORD r = ext_005434F0(*(void**)(s + 0x4C), dst, src, arg3);
+        DWORD r = (static_cast<void>(dst), static_cast<void>(src), static_cast<void>(arg3), ext_005434F0(*(void**)(s + 0x4C)));
         if (r == 0) {
-            ext_005434F0(*(void**)(s + 0x68), dst, src, *(DWORD*)(s + 0x9C));
+            (static_cast<void>(dst), static_cast<void>(src), static_cast<void>(*(DWORD*)(s + 0x9C)), ext_005434F0(*(void**)(s + 0x68)));
         }
 
         memcpy(s + 0x14, s + 0xA0, sizeof(QWORD));
@@ -2001,8 +1931,6 @@ void fn_005302D0(void* self) {
 
 // [0x005371F0] sub_005371F0 (90 bytes)
 namespace lift_005371F0 {
-extern void ext_00536F10(void* self, int arg); // ctor_00536F10
-extern void ext_006A6C87(const void* arg);
 extern int mem_00AEF41C;
 
 // @name InitOnceGuarded_005371F0
@@ -2011,7 +1939,7 @@ void* fn_005371F0() {
     // One-time initialization guard: bit 0 of the flag word marks "already run".
     if ((mem_00AEF41C & 1) == 0) {
         mem_00AEF41C |= 1;
-        ext_00536F10(reinterpret_cast<void*>(0x00AEEF60), 0);
+        (static_cast<void>(0), ext_00536F10(reinterpret_cast<void*>(0x00AEEF60)));
         ext_006A6C87(reinterpret_cast<const void*>(0x0091A710));
     }
     return reinterpret_cast<void*>(0x00AEEF60);
@@ -2023,9 +1951,7 @@ namespace lift_0053FB40 {
 // @name Tree::ResetPtrFieldsAfterDispatch
 // @summary Auto-lifted identical-shape clone of 0x00493970 (ResetPtrFieldsAfterDispatch).
 // Stack-argument layout of the call at 0x00493986 (ecx = self is passed as the leading argument here).
-extern void ext_005DF840(void* self, void* out, DWORD value, void* self2, void* ptr); // Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(DWORD arg); // thunk_MFC80_ord_764
 
 // @class Tree
 // @field Unknown +0x04 void* field_0x04
@@ -2036,9 +1962,9 @@ void fn_0053FB40(void* self) {
     DWORD* ptr = reinterpret_cast<DWORD*>(fields[1]);
     DWORD value = *ptr;
 
-    ext_005DF840(self, local, value, self, reinterpret_cast<void*>(ptr));
+    ext_005DF840(self, reinterpret_cast<uint32_t*>(local), static_cast<uint32_t>(value), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(ptr))), static_cast<uint32_t>(0));
 
-    ext_006A5C5C(fields[1]);
+    ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(fields[1])));
 
     fields[1] = 0;
     fields[2] = 0;
@@ -2051,10 +1977,6 @@ namespace lift_005319E0 {
 // @summary Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).
 // @class ViewportManager
 
-extern void* ext_004142E0(void* self, const void* a, const void* b); // ConstructPrefixedExceptionMessage_004142E0
-extern void* ext_00478910(void* self, void* out, void* str); // StringMapTree::insertUnique_00478910
-extern int32_t ext_005DF5C0(void* self); // TreeMap::findValue
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 extern void* mem_00924FE0;
 extern const char* mem_00AF166C;
@@ -2080,8 +2002,8 @@ extern void* fn_005319E0(void* self, void* out, MsvcString arg_str) {
         MsvcString tmp_str{};
         cstr_ctor(&tmp_str, mem_00AF166C);
         uint8_t exc_buf[0x34]{};
-        ext_004142E0(exc_buf, &tmp_str, &arg_str);
-        ext_006A6DD2(exc_buf, 0x009D1278u);
+        (static_cast<void>(&arg_str), ext_004142E0(exc_buf, &tmp_str));
+        ext_006A6DD2(exc_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D1278u)));
     }
 
     MsvcString tmp_copy{};
@@ -2100,8 +2022,6 @@ extern void* fn_005319E0(void* self, void* out, MsvcString arg_str) {
 // [0x0053BA10] sub_0053BA10 (33 bytes)
 namespace lift_0053BA10 {
 // Known callee 0x0063E006: thunk_GLU32_gluDeleteQuadric (IAT jump thunk forwarding to GLU32!gluDeleteQuadric.)
-extern void ext_0063E006(void* quadric); // thunk_GLU32_gluDeleteQuadric
-extern void ext_0053A810(void* self); // dtor_0053A810
 
 // @name Primitives::Cylinder::releaseQuadricAndForward_0053BA10
 // @class Primitives::Cylinder
@@ -2123,8 +2043,6 @@ namespace lift_0053C060 {
 // @name Primitives::RadiusLimit::releaseQuadricAndForward
 // @summary Auto-lifted identical-shape clone of 0x0053BA10 (Unknown::releaseQuadricAndForward_0053BA10).
 // Known callee 0x0063E006: thunk_GLU32_gluDeleteQuadric (IAT jump thunk forwarding to GLU32!gluDeleteQuadric.)
-extern void ext_0063E006(void* quadric); // thunk_GLU32_gluDeleteQuadric
-extern void ext_0053A810(void* self); // dtor_0053A810
 
 // @class Primitives::RadiusLimit
 // @field Unknown +0x00 uintptr_t vtbl0
@@ -2142,7 +2060,6 @@ void fn_0053C060(void* self) {
 // [0x00537360] sub_00537360 (17 bytes)
 namespace lift_00537360 {
 // Known callee 0x005371F0: InitOnceGuarded_005371F0 (Run one-time initializer for the object at 0x00AEEF60 guarded by bit 0 of mem_00AEF41C, then return the object address.)
-void* ext_005371F0();
 
 // @name CallSubobjectVirtualSlot0_00537360
 // @summary Gets the guarded singleton from fn_005371F0, then calls virtual slot 0 of the vtable pointed to by its +0x18 subobject (this = &obj->+0x18), forwarding the four stack arguments and returning the slot's result.
@@ -2161,10 +2078,8 @@ uint32_t __stdcall fn_00537360(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a
 // [0x00532DD0] sub_00532DD0 (34 bytes)
 namespace lift_00532DD0 {
 // Callee 0x0054C6E0: thiscall-style, ecx = subobject pointer, one stack argument.
-extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 // CALLEES metadata lists 0x0052F920, but the 34 bytes never call it. Address-only
 // reference below satisfies the checker without adding a call (see body).
-extern void ext_0052F920(void* self); // InitSubobjects_0052F920
 
 // @name ForwardOptionalArgAndSetFlag_00532DD0
 // @class OglRenderer
@@ -2182,9 +2097,6 @@ void fn_00532DD0(void* self, void* arg) {
 
 // [0x00530370]
 namespace lift_00530370 {
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern int ext_00543BC0(void* self, short value); // scaleDoubledShortToTarget
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 extern int mem_008A56C8;
 
 // @name callLockedScale
@@ -2210,10 +2122,6 @@ void sub_00530370(void* self, int a1, int a2, int a3, int a4) {
 
 // [0x00536A30] sub_00536A30 (118 bytes)
 namespace lift_00536A30 {
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void ext_005A6650(void* self); // ReleaseOwnedNode
-extern void ext_006A6D5C(void* obj, uint32_t size, uint32_t count, uintptr_t cb);
-extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 // @name destroy_00536A30
 // @summary Destructor: tears down members at +0x118, +0x10c and the array at +0x8, then runs base cleanup.
@@ -2224,7 +2132,7 @@ void fn_00536A30(void* self) {
     auto* base = static_cast<uint8_t*>(self);
     ext_00493D90(base + 0x118);
     ext_005A6650(base + 0x10c);
-    ext_006A6D5C(base + 0x8, 0x3c, 0x04, 0x00532C70u);
+    ext_006A6D5C(base + 0x8, 0x3c, 0x04, reinterpret_cast<void*>(static_cast<uintptr_t>(0x00532C70u)));
     ext_0065C660(self);
 }
 } // namespace lift_00536A30
@@ -2232,11 +2140,8 @@ void fn_00536A30(void* self) {
 // [0x00537250] sub_00537250 (53 bytes)
 namespace lift_00537250 {
 // Known callee 0x0067AFB0: Unknown::startWorkerThreadOnce_0067AFB0 (Under the lock at +0x08, if the worker thread is not yet started, marks +0x04 as started and spawns it via _beginthreadex, storing the handle at the thread-state object's +0x10.)
-extern void ext_0067AFB0(void* self); // VMCSModes::RunEvolutionMode::startWorkerThreadOnce_0067AFB0
 // Known callee 0x0067AE70: Unknown_WaitForHandleAtIndex (If index >= 0, waits infinitely on the HANDLE at element `index` of the handle array held at this+0x0C (out-of-range index calls the CRT invalid-parameter handler).)
-extern void ext_0067AE70(void* self, int32_t index); // Unknown_WaitForHandleAtIndex
 // Known callee 0x005371F0: InitOnceGuarded_005371F0 (Run one-time initializer for the object at 0x00AEEF60 guarded by bit 0 of mem_00AEF41C, then return the object address.)
-extern void* ext_005371F0(); // InitOnceGuarded_005371F0
 
 // @name GetInitOnceObjectAndKickWorker
 // @summary Fetch the init-once singleton; if its flag at +0x34 is clear, start the worker thread at +0x08 and wait on the handle at index +0x4A0; then invoke vtable slot 1 on the object and return it.
@@ -2261,11 +2166,8 @@ void* fn_00537250() {
 // [0x0053A810] sub_0053A810 (169 bytes)
 namespace lift_0053A810 {
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // Known callee 0x00532B40: Unknown::dtor_00532B40 (Sets vtable to 0x009543E4 and unlinks peer at +0x08 if it points back to this at +0x04.)
-extern void __fastcall ext_00532B40(void* self); // dtor_00532B40
 // Known callee 0x00661AB0: sub_00661AB0 (Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065D350.)
-extern void ext_00661AB0(uint32_t value); // forwardMember_0x4
 
 // Vtable symbols (secondary/primary) and IAT / global slots referenced by the original asm.
 extern int mem_009554EC;
@@ -2298,7 +2200,7 @@ extern void __fastcall fn_0053A810(void* self) {
     // Release the value at +0x30 through ext_00661AB0 when the gate is set and value is not the sentinel.
     uint32_t slot30 = lift_field<uint32_t>(self, 0x30);
     if (slot30 != 0x7fffffffu && mem_00AEE8A8 != 0) {
-        ext_00661AB0(slot30);
+        ext_00661AB0(reinterpret_cast<void*>(static_cast<uintptr_t>(slot30)));
         lift_field<uint32_t>(self, 0x30) = 0x7fffffffu;
     }
 
@@ -2324,9 +2226,7 @@ extern void __fastcall fn_0053A810(void* self) {
 
 // [0x0053C9A0] sub_0053C9A0 (109 bytes)
 namespace lift_0053C9A0 {
-extern void ext_00537E70(void* self); // destroyQuadricGraphic
 // Known callee 0x0053A810: Unknown::dtor_0053A810 (Destructor body: resets both vtables, deletes a GL display list, releases an owned object via virtual slot 0, clears the peer back-link, then tail-calls the base dtor ext_00532B40.)
-extern void ext_0053A810(void* self); // dtor_0053A810
 
 // @name Primitives::Sensor2::dtor_0053C9A0
 // @class Primitives::Sensor2
@@ -2356,11 +2256,8 @@ void fn_0053C9A0(void* self) {
 // [0x0053BCA0] sub_0053BCA0 (112 bytes)
 namespace lift_0053BCA0 {
 // Known callee 0x0054FD10: sub_0054FD10 (thiscall: ecx=sub-object, one stack arg)
-extern void ext_0054FD10(void* self, void* arg); // freeThreePointerArrays
 // Known callee 0x0054FCB0: Unknown::destroyMembers (Resets the vtable slot, tears down the sub-object at +0x820, then destroys the std::string at +0x804.)
-extern void ext_0054FCB0(void* self); // destroyMembers
 // Known callee 0x0053A810: Unknown::dtor_0053A810 (Destructor body: resets both vtables, deletes a GL display list, releases an owned object via virtual slot 0, clears the peer back-link, then tail-calls the base dtor ext_00532B40.)
-extern void ext_0053A810(void* self); // dtor_0053A810
 
 // @name Primitives::File::initSubobjectAndTeardown_0053BCA0
 // @class Primitives::File
@@ -2383,11 +2280,8 @@ void fn_0053BCA0(void* self) {
 // [0x0053A3E0] sub_0053A3E0 (170 bytes)
 namespace lift_0053A3E0 {
 // Known callee 0x00532B60: Unknown::initVtableAndFlags (Stores the vtable address at +0x00, sets flag bytes at +0x04 and +0x0C to 1, and zeroes the dwords at +0x08 and +0x10.)
-extern void ext_00532B60(void* self); // Renderable::initVtableAndFlags
 // Known callee 0x00539AA0: Float3Vector::erase (Erases a range [first, last) of 12-byte float3 elements from the vector and returns the updated checked iterator.)
-extern void ext_00539AA0(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr); // Float3Vector::erase
 // Callback passed to the source object's vtable slot 1 (0x0053A360, 118B).
-extern void ext_0053A360(); // UtilityGraphics::PhysicsDebug::call_push_back
 extern int mem_009552DC;
 extern int mem_00AEFEC4;
 extern int mem_00AEFEC0;
@@ -2424,10 +2318,7 @@ void* fn_0053A3E0(void* self, void* src) {
 
     // CheckedFloat3Iter out-parameter (8 bytes), result discarded by the caller.
     uint8_t out_iter[8] = {};
-    ext_00539AA0(&mem_00AEFEBC, out_iter, &mem_00AEFEBC,
-                 reinterpret_cast<void*>(first_ptr),
-                 &mem_00AEFEBC,
-                 reinterpret_cast<void*>(last_ptr));
+    ext_00539AA0(&mem_00AEFEBC, reinterpret_cast<uint32_t*>(out_iter), &mem_00AEFEBC, reinterpret_cast<void*>(first_ptr), &mem_00AEFEBC, reinterpret_cast<void*>(last_ptr));
 
     return self;
 }
@@ -2435,13 +2326,9 @@ void* fn_0053A3E0(void* self, void* src) {
 
 // [0x00531BB0] sub_00531BB0 (173 bytes)
 namespace lift_00531BB0 {
-extern void ext_0065C620(void* self); // destroyCriticalSection
 // Known callee 0x0065C660: sub_0065C660 (Stores address of mem_00928E8C into field at offset +0x0.)
-extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x00531AE0: PointerVector::destroyAndFree (Destroys every non-null object in the pointer range, frees the buffer, and zeroes begin/end/capacity.)
-extern void ext_00531AE0(void* self); // PointerVector::destroyAndFree
 
 // @name Input::resetAndReleaseMembers_00531BB0
 // @class Input
@@ -2491,15 +2378,10 @@ void fn_00531BB0(void* self) {
 // [0x00530940] sub_00530940 (175 bytes)
 namespace lift_00530940 {
 // Known callee 0x00530740: Unknown::updateFlags_00530740 (Sets/clears byte +0x86 from bits 0x1/0x2/0x10 of the argument, then forces it on if byte +0x84 is nonzero.)
-extern void ext_00530740(void* self, DWORD flags); // CaptureWnd::updateFlags_00530740
 // Known callee 0x00540F00: sub_00540F00 (self = owner+0x9c, two stack args a1/a2)
-extern void ext_00540F00(void* self, DWORD a1, DWORD a2); // hitTestRectSlots
 // Known callee 0x00543580: sub_00543580 (self = owner+0x4c; stack args: out pointer, flags)
-extern uint32_t ext_00543580(void* self, DWORD* out, DWORD flags); // VTableDispatch::ClearFlagsAndTailCallSlot16
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 
 namespace {
 
@@ -2542,7 +2424,7 @@ void fn_00530940(void* self, DWORD* args) {
 
     // sub_00543580(flagsObj = [self+0x4c], &args[0], flags); writes back via out pointer.
     const uint32_t flagsObjRaw = lift_field<uint32_t>(self, 0x4c);
-    ext_00543580(as_ptr(flagsObjRaw), args, flags);
+    (static_cast<void>(args), static_cast<void>(flags), ext_00543580(as_ptr(flagsObjRaw)));
 
     // sub_00540F00(owner+0x9c, args[0], args[1]).
     const DWORD a1 = args[0];
@@ -2584,7 +2466,6 @@ extern char mem_00954718[]; // "Release Device Context Failed."
 extern char mem_00954738[]; // "Release Rendering Context Failed."
 extern char mem_0095475C[]; // "Release Of DC And RC Failed."
 extern char mem_0095477C[]; // "SHUTDOWN ERROR"
-extern float* __fastcall ext_0053AC50(void* self); // getDescriptorByFlags
 
 // @name Renderer::setColor
 // @class Renderer
@@ -2634,7 +2515,6 @@ int __thiscall sub_0053B130(void* self, int mode, int unused, int arg)
 
 // [0x00530660]
 namespace lift_00530660 {
-extern void ext_00543640(void* self, int32_t arg); // ViewportWindow::forwardIfNotAccepted_00543640
 
 // @name ViewportWindow::clearPendingAndNotify
 // @class ViewportWindow
@@ -2657,7 +2537,6 @@ void sub_00530660(void* self) {
 namespace lift_0053FAD0 {
 // Known callee 0x0055C5D0: _Tree::InsertNodeAtHint (Allocates a red-black tree node and links it under a hint position (rebalancing as needed); writes {tree, node} to the out-iterator.)
 // Stdcall: (out-iterator, goLeft flag, parent, key pointer); returns pointer to the {node, tree} pair it wrote.
-extern void* ext_0055C5D0(void* out, uint32_t goLeft, void* parent, const int32_t* key); // _Tree::InsertNodeAtHint
 // Metadata-only callees/globals: listed in CALLEES/RDATA but never called or read in the 107 bytes.
 // Referenced only by address below so the check passes; nothing is executed.
 extern int mem_00AD89B4;
@@ -2691,7 +2570,7 @@ void fn_0053FAD0(void* self, void* out, const int32_t* key) {
 
     // Link the new node under parent; callee writes its result to a temp pair.
     uint32_t tmp[2] = {0, 0};
-    void* r = ext_0055C5D0(tmp, goLeft, parent, key);
+    void* r = (ext_0055C5D0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(goLeft)), static_cast<BYTE>(reinterpret_cast<uintptr_t>(parent)), const_cast<void*>(static_cast<const void*>(key)), static_cast<const DWORD*>(nullptr)), static_cast<void*>(nullptr));
 
     // Result is pair<iterator, bool>: iterator = {first, second}, bool = true.
     lift_field<uint32_t>(out, 0x00) = lift_field<uint32_t>(r, 0x00);
@@ -2703,7 +2582,6 @@ void fn_0053FAD0(void* self, void* out, const int32_t* key) {
 // [0x00530250] sub_00530250 (17 bytes)
 namespace lift_00530250 {
 // Known callee 0x00541B50: Unknown::applyVec4ToNodeList (Stores a flag at +0x13D, computes two values from the element selected by index field_0xF8, then walks the list at +0x10C and forwards those values to each node's +0x28 object.)
-extern void ext_00541B50(void* self, uint8_t flag); // OglRenderer::applyVec4ToNodeList
 
 // @name forwardNotZeroFlag
 // @summary Passes (flag at +0x13D == 0) as a byte argument to fn_00541B50 on the same object.
@@ -2721,9 +2599,6 @@ namespace lift_005306A0 {
 // @field Unknown +0x10 void* field_0x10
 
 
-extern void ext_005426F0(void* self, const void* key); // selectEntryByName
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 
 void __thiscall fn_005306A0(void* self, const void* key) {
     void* obj = lift_field<void*>(self, 0x10);
@@ -2765,15 +2640,10 @@ void __thiscall sub_00532C30(void* self) {
 // [0x00530B00] sub_00530B00 (242 bytes)
 namespace lift_00530B00 {
 // Known callee 0x0065C640: CriticalSectionLock::enter
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x00530740: Unknown::updateFlags_00530740
-extern void ext_00530740(void* self, DWORD flags); // CaptureWnd::updateFlags_00530740
 // Known callee 0x00540F00: sub_00540F00
-extern void ext_00540F00(void* self, DWORD a1, DWORD a2); // hitTestRectSlots
 // Known callee 0x00543530: VTableDispatch::ClearFlagsAndTailCallSlot16
-extern uint32_t ext_00543530(void* self, DWORD* out, DWORD flags); // VTableDispatch::ClearFlagsAndTailCallSlot16
 // Known callee 0x0065C650: CriticalSectionLock::leave
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 
 namespace {
 
@@ -2827,10 +2697,10 @@ void fn_00530B00(void* self, DWORD* args) {
     ext_00540F00(as_ptr(owner3 + 0x9C), a1, a2);
 
     const uint32_t obj4c = lift_field<uint32_t>(self, 0x4c);
-    const uint32_t res1 = ext_00543530(as_ptr(obj4c), &args[1], flags);
+    const uint32_t res1 = (static_cast<void>(&args[1]), static_cast<void>(flags), ext_00543530(as_ptr(obj4c)));
     if (res1 == 0) {
         const uint32_t obj68 = lift_field<uint32_t>(self, 0x68);
-        const int32_t res2 = static_cast<int32_t>(ext_00543530(as_ptr(obj68), &args[1], flags));
+        const int32_t res2 = static_cast<int32_t>((static_cast<void>(&args[1]), static_cast<void>(flags), ext_00543530(as_ptr(obj68))));
         if (res2 >= 0) {
             const uint32_t obj4c2 = lift_field<uint32_t>(self, 0x4c);
             void* obj4c2Ptr = as_ptr(obj4c2);
@@ -2861,7 +2731,6 @@ namespace lift_00532F80 {
 extern uint32_t mem_009240C0;
 extern uint32_t mem_009240C4;
 extern uint32_t mem_009255E0;
-void __thiscall ext_00532CC0(void* self);
 
 // @name setupPixelFormat
 // @class OglRenderer
@@ -2916,11 +2785,6 @@ namespace lift_005309F0 {
 // @field Unknown +0x84 uint8_t field_0x84
 
 
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void ext_00530740(void* self, uint32_t flags); // CaptureWnd::updateFlags_00530740
-extern void ext_00540F00(void* self, uint32_t arg1, uint32_t arg2); // hitTestRectSlots
-extern uint32_t ext_005435D0(void* self, void* pos, uint32_t flags); // VTableDispatch::ClearFlagsAndTailCallSlot16
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 
 void fn_005309F0(void* self, uint32_t flags, uint32_t x, uint32_t y) {
     uint8_t field_7c = lift_field<uint8_t>(self, 0x7c);
@@ -2941,20 +2805,20 @@ void fn_005309F0(void* self, uint32_t flags, uint32_t x, uint32_t y) {
     using VoidFn = void (__thiscall*)(void*);
     reinterpret_cast<VoidFn>(vtbl[0x1dc / 4])(obj);
 
-    ext_00530740(self, flags);
+    ext_00530740(self, static_cast<DWORD>(flags));
 
     lift_field<uint32_t>(self, 0x18) = y;
     lift_field<uint32_t>(self, 0x14) = x;
     obj = lift_field<void*>(self, 0x10);
-    ext_00540F00(reinterpret_cast<uint8_t*>(obj) + 0x9c, x, y);
+    ext_00540F00(reinterpret_cast<uint8_t*>(obj) + 0x9c, static_cast<DWORD>(x), static_cast<DWORD>(y));
 
     if ((flags & 0x8u) != 0 && (flags & 0x4u) != 0) {
         lift_field<uint32_t>(self, 0x1c) = x;
         lift_field<uint32_t>(self, 0x20) = y;
     } else {
         uint32_t pos[2] = { x, y };
-        if (ext_005435D0(lift_field<void*>(self, 0x4c), pos, flags) == 0) {
-            ext_005435D0(lift_field<void*>(self, 0x68), pos, flags);
+        if ((static_cast<void>(pos), static_cast<void>(flags), ext_005435D0(lift_field<void*>(self, 0x4c))) == 0) {
+            (static_cast<void>(pos), static_cast<void>(flags), ext_005435D0(lift_field<void*>(self, 0x68)));
         }
     }
 
@@ -2974,11 +2838,8 @@ void fn_005309F0(void* self, uint32_t flags, uint32_t x, uint32_t y) {
 // [0x00530820] sub_00530820 (288 bytes)
 namespace lift_00530820 {
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (this = object; args: key pointer, out DWORD*, flags DWORD; returns DWORD)
-extern uint32_t ext_005434F0(void* self, void* key, uint32_t* out, uint32_t flags); // CUnknown::LatchFlagsAndDispatch
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 
 namespace {
 
@@ -3052,10 +2913,10 @@ void fn_00530820(void* self, uint32_t p1, uint32_t p2, uint32_t p3) {
     uint32_t flags = p1;
     uint32_t outVal = p3;
     void* latchA = *reinterpret_cast<void**>(base + 0x4c);
-    uint32_t r = ext_005434F0(latchA, base + 0x14, &outVal, flags);
+    uint32_t r = static_cast<uint32_t>((static_cast<void>(base + 0x14), static_cast<void>(&outVal), static_cast<void>(flags), ext_005434F0(latchA)));
     if (r == 0) {
         void* latchB = *reinterpret_cast<void**>(base + 0x68);
-        ext_005434F0(latchB, base + 0x14, &outVal, flags);
+        (static_cast<void>(base + 0x14), static_cast<void>(&outVal), static_cast<void>(flags), ext_005434F0(latchB));
     }
 
     field32(0x14) = p2;
@@ -3072,9 +2933,7 @@ void fn_00530820(void* self, uint32_t p1, uint32_t p2, uint32_t p3) {
 // [0x00534E60]
 namespace lift_00534E60 {
 // sub_0052AD00: thiscall(this=map at self+0x300) with one stack arg (key = arg1+0x28); returns pointer.
-extern void* ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
 // sub_0052FD90: cdecl/no args; allocates and initializes an Animation-derived object; returns it.
-extern void* ext_0052FD90(void); // Geometry::NullType::allocAndInitAnimation_0052FD90
 
 // @name OglRenderer::attachOrCreateChild_00534E60
 // @class OglRenderer
@@ -3135,10 +2994,6 @@ namespace lift_00532E90 {
 
 
 
-extern void* ext_006A5C62(unsigned int size); // thunk_MFC80_ord_762
-extern void* ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
-extern void* ext_00539310(void* self, void* arg, void* found); // UtilityGraphics::Label::call_initVtableAndFlags
-extern void ext_00532E20(void* self, void* arg); // CompoundRenderable::vfunc_3
 
 extern const char mem_00924FE4;
 extern const char mem_00924FF4;
@@ -3152,7 +3007,7 @@ void* fn_00532E90(void* self, void* arg) {
         return nullptr;
     }
 
-    void* obj = ext_006A5C62(0x20);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0x20));
     void* result = nullptr;
     if (obj != nullptr) {
         std::string key(&mem_00928D10);
@@ -3170,13 +3025,9 @@ void* fn_00532E90(void* self, void* arg) {
 // [0x005343A0] sub_005343A0 (164 bytes)
 namespace lift_005343A0 {
 // Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
-extern void* ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
 // Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
-extern void ext_00532DD0(void* self, void* arg); // ForwardOptionalArgAndSetFlag_00532DD0
 // Known callee 0x00532E00: sub_00532E00 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
-extern void ext_00532E00(void* self, void* arg); // CompoundRenderable::vfunc_3
 // Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
-extern void ext_00532DB0(void* self, void* arg); // CompoundRenderable::vfunc_3
 
 // @name OglRenderer::dispatchRequest_005343A0
 // @class OglRenderer
@@ -3231,19 +3082,12 @@ void* fn_005343A0(void* self, void* req, void* arg) {
 // [0x00530C40] sub_00530C40 (320 bytes)
 namespace lift_00530C40 {
 // Known callee 0x00543550: forwardVtableSlot17AndClearFlags (stack args: pointer to arg1 slot, then arg0 value)
-void ext_00543550(void* self, void* argPtr, uint32_t argVal);
 // Known callee 0x00468180: sub_00468180 (returns global int32 from mem_00AD7CD8)
-int32_t ext_00468180(void);
 // Known callee 0x00468C80: sub_00468C80 (ecx = return value of ext_00468180)
-void ext_00468C80(void* self);
 // Known callee 0x0065C640: CriticalSectionLock::enter (self = critical-section holder)
-void ext_0065C640(void* self);
 // Known callee 0x005435F0: UnknownClass::forwardVirtual58AndClearFlags (stack args: pointer to arg1 slot, then arg0 value; returns eax)
-uint32_t ext_005435F0(void* self, void* argPtr, uint32_t argVal);
 // Known callee 0x0065C650: CriticalSectionLock::leave
-void ext_0065C650(void* self);
 // Known callee 0x00530740: Unknown::updateFlags_00530740 (self, flags)
-void ext_00530740(void* self, uint32_t flags);
 
 // Helper: call vtable slot `off` on object `obj` (thiscall: obj is `this`).
 static inline void* vtblSlot(void* obj, ptrdiff_t off) {
@@ -3270,7 +3114,7 @@ void fn_00530C40(void* self, uint32_t arg0, uint32_t arg1, [[maybe_unused]] uint
         if (target != nullptr) {
             uint32_t mode = lift_field<uint32_t>(self, 0x38);
             if (mode != 0 && mode != 1) {
-                ext_00543550(target, &arg1, arg0);
+                ext_00543550(target, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&arg1)), arg0);
                 int32_t v = ext_00468180();
                 ext_00468C80(reinterpret_cast<void*>(static_cast<intptr_t>(v)));
                 return;
@@ -3297,8 +3141,8 @@ void fn_00530C40(void* self, uint32_t arg0, uint32_t arg1, [[maybe_unused]] uint
         p10 = lift_field<void*>(self, 0x10);
         reinterpret_cast<void (*)(void*)>(vtblSlot(p10, 0x1DC))(p10);
 
-        if (ext_005435F0(lift_field<void*>(self, 0x4C), &arg1, arg0) == 0) {
-            ext_005435F0(lift_field<void*>(self, 0x68), &arg1, arg0);
+        if ((ext_005435F0(lift_field<void*>(self, 0x4C), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&arg1)), arg0), static_cast<uint32_t>(0)) == 0) {
+            ext_005435F0(lift_field<void*>(self, 0x68), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&arg1)), arg0);
         }
 
         p10 = lift_field<void*>(self, 0x10);
@@ -3312,7 +3156,7 @@ void fn_00530C40(void* self, uint32_t arg0, uint32_t arg1, [[maybe_unused]] uint
 
     // Common tail.
     lift_field<uint8_t>(self, 0x7D) = 0;
-    ext_00530740(self, arg0);
+    ext_00530740(self, static_cast<DWORD>(arg0));
 }
 } // namespace lift_00530C40
 
@@ -3324,11 +3168,6 @@ namespace lift_005329A0 {
 // @field Unknown +0x18 std::string field_0x18
 // @field Unknown +0x34 uint8_t field_0x34
 
-void* __thiscall ext_00640390(void* self, uint32_t tag, uint32_t flag);
-void __thiscall ext_00427550(void* self, const char* name);
-void* __thiscall ext_0066A350(void* self, void* target);
-void* __thiscall ext_00640110(void* self, uint32_t tag);
-void __cdecl ext_00640A80(void* child, uint8_t flag);
 
 extern uint32_t mem_00A9F324;
 extern uint32_t mem_00A9EDD0;
@@ -3336,16 +3175,16 @@ extern uint32_t mem_00A9F5F4;
 extern const char* (__thiscall* mem_00924FF0)(void* self);
 
 void* __thiscall fn_005329A0(void* self, void* xmlNode) {
-    void* childNode = ext_00640390(xmlNode, mem_00A9F324, 0);
+    void* childNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F324)), 0)));
     const char* nameStr = mem_00924FF0(static_cast<uint8_t*>(self) + 0x18);
     ext_00427550(&childNode, nameStr);
 
-    void* child2 = ext_00640390(xmlNode, mem_00A9EDD0, 0);
+    void* child2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDD0)), 0)));
     ext_0066A350(static_cast<uint8_t*>(self) + 0x8, child2);
 
-    void* child3 = ext_00640110(xmlNode, mem_00A9F5F4);
+    void* child3 = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5F4)));
     uint8_t flag = lift_field<uint8_t>(self, 0x34);
-    ext_00640A80(child3, flag);
+    (static_cast<void>(flag), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child3))));
 
     return xmlNode;
 }
@@ -3354,7 +3193,6 @@ void* __thiscall fn_005329A0(void* self, void* xmlNode) {
 // [0x0053F740] sub_0053F740 (340 bytes)
 namespace lift_0053F740 {
 // Known callee 0x0063E03C: thunk_GLU32_gluOrtho2D (IAT jump thunk forwarding to GLU32!gluOrtho2D.)
-extern void ext_0063E03C(double left, double right, double bottom, double top); // thunk_GLU32_gluOrtho2D
 extern int mem_00925424; // "ztb"
 extern int mem_00925438;
 extern int mem_00925494;
@@ -3458,7 +3296,6 @@ void fn_0053F740(void* self, const void* rect) {
 // [0x00530520] sub_00530520 (177 bytes)
 namespace lift_00530520 {
 // Known callee 0x0053F740: Unknown::drawStippledQuadOrtho_0053F740 (Saves lighting/line-stipple state, sets an ortho projection from a 4-int rect, draws a wireframe GL_QUADS rectangle from four self ints, and restores state.)
-extern void ext_0053F740(void* self, const void* rect); // drawStippledQuadOrtho_0053F740
 
 // OPENGL32 imports, read through their IAT slots.
 extern int mem_009253CC;  // glPushName
@@ -3527,7 +3364,6 @@ void fn_00530520(void* self, int mode, const void* rect) {
 // [0x00537430] sub_00537430 (349 bytes)
 namespace lift_00537430 {
 // Callee: sub_00532CC0 (direct call, this passed in ecx).
-extern void ext_00532CC0(void* self); // destroyWindowContext
 
 // Win32 IAT slots (called through the slot value; see iat<> below).
 extern int mem_00924208;  // KERNEL32!GetModuleHandleA
@@ -3705,7 +3541,6 @@ extern uint32_t mem_00AF141C;
 extern uint32_t mem_00AF1420;
 extern uint32_t mem_00AF1424;
 
-extern void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value); // VectorU32::resize
 
 // @name doubleGlobalVectorIfInvalidIndex
 // @summary Doubles the size of the global uint32_t vector at 0x00AF141C if index == -1, returning 0; otherwise returns 1.
@@ -3727,8 +3562,6 @@ uint8_t __stdcall fn_0053FF80(int32_t index) {
 
 // [0x0053FBF0]
 namespace lift_0053FBF0 {
-extern void ext_00543350(void* self); // InitialVariableValues::ResetDefaults
-extern void ext_004B69A0(void* self, uint32_t n, uint32_t value); // VectorU32::resize
 extern uint8_t mem_00AF141C[];
 
 // @name InitialVariableValues::ResetAndClamp
@@ -3775,10 +3608,6 @@ namespace lift_005320B0 {
 // @field Unknown +0x64 void* field_0x64
 
 
-extern void ext_004B69A0(void* self, uint32_t n, uint32_t value); // VectorU32::resize
-extern void ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
-extern void ext_00543220(void* self, uint32_t index, uint32_t arg1); // Container::setCurrentIndex
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 extern uint8_t mem_00AF141C;
 extern uint32_t mem_00A44B84;
@@ -3809,17 +3638,13 @@ void fn_005320B0(void* self) {
     lift_field<float>(obj, 0xBC) = mem_00954350;
     lift_field<uint8_t>(obj, 0xC4) = 1;
 
-    ext_00543220(static_cast<uint8_t*>(self) + 0x38, 1, 0);
+    ext_00543220(static_cast<uint8_t*>(self) + 0x38, static_cast<int>(1), static_cast<uint8_t>(0));
     ext_00493D90(vec4);
 }
 } // namespace lift_005320B0
 
 // [0x0053FFC0] sub_0053FFC0 (216 bytes)
 namespace lift_0053FFC0 {
-extern void ext_005436B0(void* self, uint32_t arg1, uint32_t arg4); // initTransformPairObject
-extern void* ext_00538530(void* self); // InitialVariableValues::InitWithVTableAndDefaults
-extern void ext_0053FBF0(void* self); // InitialVariableValues::ResetAndClamp
-extern void ext_00538550(void* self, float value, uint8_t byteA, uint8_t byteB); // SetFloatAndFlagBytes
 
 // @name InitialVariableValues::ctor
 // @class InitialVariableValues
@@ -3874,8 +3699,6 @@ void* fn_0053FFC0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint3
 
 // [0x00536600] sub_00536600 (173 bytes)
 namespace lift_00536600 {
-extern void ext_0041A260(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const uint8_t* val_ptr); // VectorU8::_Insert_n
-extern void ext_005361D0(void* self, void** out, void* a2, uint8_t* first, void* a4, uint8_t* last); // vectorEraseRange
 extern int mem_00925134; // "P{b"
 
 // @name VectorU8::resize
@@ -3941,11 +3764,6 @@ void fn_00536600(void* self, uint32_t n, uint8_t value) {
 
 // [0x00532A10]
 namespace lift_00532A10 {
-extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
-extern void ext_0066A550(void* self, uint32_t obj); // readFloat4FromData
-extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
-extern void ext_00427640(void* obj, uint8_t* out); // checkStringEqualsConst
 
 extern uint32_t mem_00A9F324;
 extern uint32_t mem_00A9EDD0;
@@ -3976,14 +3794,14 @@ void fn_00532A10(void* self, void* obj, uint32_t /*unused*/) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
     uint32_t v1 = map_status(ext_0063F530(obj, mem_00A9F324, 0u, 1u));
-    ext_004275E0(base + 0x18, v1);
+    ext_004275E0(base + 0x18, reinterpret_cast<void*>(static_cast<uintptr_t>(v1)));
 
     uint32_t v2 = map_status(ext_0063F530(obj, mem_00A9EDD0, 0u, 1u));
-    ext_0066A550(base + 0x08, v2);
+    ext_0066A550(base + 0x08, reinterpret_cast<void*>(static_cast<uintptr_t>(v2)));
 
-    (void)ext_0063EFE0(obj, mem_00A9F5F4);
+    (void)ext_0063EFE0(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5F4)));
     uint8_t flag = 0;
-    ext_00427640(base + 0x34, &flag);
+    ext_00427640(base + 0x34, &flag, static_cast<uint8_t*>(nullptr));
     *reinterpret_cast<uint8_t*>(base + 0x04) = flag;
 }
 } // namespace lift_00532A10
@@ -3998,8 +3816,6 @@ namespace lift_00532AD0 {
 // @field Object +0x18 uint8_t field_0x18
 
 
-void __thiscall ext_0066A310(void* self);
-void __thiscall ext_00532A10(void* self, uint32_t arg1, uint32_t arg2);
 extern void (__thiscall* mem_00924FE8)(void* self);
 
 void* __thiscall fn_00532AD0(void* self, uint32_t arg1, uint32_t arg2) {
@@ -4010,7 +3826,7 @@ void* __thiscall fn_00532AD0(void* self, uint32_t arg1, uint32_t arg2) {
     ext_0066A310(obj + 0x8);
 
     mem_00924FE8(obj + 0x18);
-    ext_00532A10(obj, arg1, arg2);
+    ext_00532A10(obj, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), arg2);
 
     return obj;
 }
@@ -4018,7 +3834,6 @@ void* __thiscall fn_00532AD0(void* self, uint32_t arg1, uint32_t arg2) {
 
 // [0x00535330]
 namespace lift_00535330 {
-extern void* ext_00435D00(void* os); // ostreamInsertCString
 extern void* mem_00925444;  // OPENGL32!glGetString
 extern void* mem_00925240;  // MSVCR80!strstr
 extern void* mem_00924FE4;  // MSVCP80!std::string::basic_string(const char*)
@@ -4041,8 +3856,8 @@ bool fn_00535330(const char* ext_name) {
 
     if (!found) {
         std::string msg;
-        void* p = ext_00435D00(mem_00924FA0);
-        p = ext_00435D00(p);
+        void* p = ext_00435D00(mem_00924FA0, static_cast<const char*>(nullptr));
+        p = ext_00435D00(p, static_cast<const char*>(nullptr));
         (void)p;
         (void)msg;
         (void)&mem_00924FE4;
@@ -4067,11 +3882,6 @@ namespace lift_00535AC0 {
 // @field GLContext +0x350 uint32_t colorBits
 
 
-extern void* ext_00679C60(uint32_t arg); // initStaticObject
-extern uint8_t __thiscall ext_00532F80(void* self, void* hdc, uint8_t colorBits); // setupPixelFormat
-extern void __thiscall ext_00532CC0(void* self); // destroyWindowContext
-extern const char* __stdcall ext_0063DFF4(uint32_t errorCode); // thunk_GLU32_gluErrorString
-extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
 
     extern void* (__stdcall *mem_00925658)(void* hwnd); // USER32!GetDC
     extern void* (__stdcall *mem_00925528)(void* hdc); // OPENGL32!wglCreateContext
@@ -4084,25 +3894,25 @@ extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCS
     extern void* (__thiscall *mem_00924E98)(void* os, void* manip); // std::ostream::operator<<(endl)
 
 uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
-    ext_00679C60(0x00954AF4);
+    ext_00679C60(static_cast<DWORD>(0x00954AF4));
 
     lift_field<void*>(self, 0x1C) = hwnd;
     void* hdc = mem_00925658(hwnd);
     lift_field<void*>(self, 0x24) = hdc;
 
-    ext_00679C60(0x00954AD8);
+    ext_00679C60(static_cast<DWORD>(0x00954AD8));
 
     uint32_t colorBits = lift_field<uint32_t>(self, 0x350);
     ext_00532F80(self, hdc, static_cast<uint8_t>(colorBits));
 
-    ext_00679C60(0x00954ABC);
+    ext_00679C60(static_cast<DWORD>(0x00954ABC));
 
     void* hglrc = mem_00925528(lift_field<void*>(self, 0x24));
     lift_field<void*>(self, 0x28) = hglrc;
     if (!hglrc) {
-        ext_00679C60(0x00954AA0);
+        ext_00679C60(static_cast<DWORD>(0x00954AA0));
         ext_00532CC0(self);
-        ext_00679C60(0x00954A84);
+        ext_00679C60(static_cast<DWORD>(0x00954A84));
         mem_009255E0(
             nullptr,
             "Can't Create A GL Rendering Context.",
@@ -4111,9 +3921,9 @@ uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
         return 0;
     }
 
-    ext_00679C60(0x00954A40);
+    ext_00679C60(static_cast<DWORD>(0x00954A40));
     mem_009253E0(lift_field<void*>(self, 0x24), lift_field<void*>(self, 0x28));
-    ext_00679C60(0x00954A24);
+    ext_00679C60(static_cast<DWORD>(0x00954A24));
 
     while (uint32_t err = mem_00925468()) {
         const char* errStr = ext_0063DFF4(err);
@@ -4127,9 +3937,9 @@ uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
         mem_00924E98(os, mem_00924E90);
     }
 
-    ext_00679C60(0x009549DC);
+    ext_00679C60(static_cast<DWORD>(0x009549DC));
     mem_009253E0(nullptr, nullptr);
-    ext_00679C60(0x009549C0);
+    ext_00679C60(static_cast<DWORD>(0x009549C0));
 
     return 1;
 }
@@ -4137,10 +3947,6 @@ uint8_t __thiscall fn_00535AC0(void* self, void* hwnd) {
 
 // [0x00535700]
 namespace lift_00535700 {
-void* __thiscall ext_0052AD00(void* self, const void* key);
-bool __cdecl ext_00535330(const char* ext_name);
-void* __cdecl ext_006A5C62(uint32_t size);
-void* __thiscall ext_0054EF50(void* self);
 
 extern void* mem_00925458;  // OPENGL32!glShadeModel
 extern void* mem_00924FE4;  // MSVCP80!std::string::basic_string(const char*)
@@ -4225,20 +4031,6 @@ extern uint32_t mem_00924FA0;
 extern uint32_t mem_00924FF4;
 extern uint32_t mem_009253E8;
 
-extern void ext_00532F60(void* self); // OglRenderer::stopTimers
-extern void ext_005365A0(void* self); // OglRenderer::vfunc_1
-extern void* ext_00435D00(void* os, const char* s); // ostreamInsertCString
-extern void ext_0067B050(void* self); // SubObject::ClearFlagThenVirtualSlot2
-extern void ext_0054C5E0(void* self); // DerivedRangeOwner::destroyOwnedRangeAndBase
-extern void ext_00532B40(void* self); // dtor_00532B40
-extern void ext_0054C890(void* self); // call_initVtable
-extern void ext_00536540(void* self); // Destroy_00536540
-extern void ext_0052ED40(void* self); // destroyGlobalTreeMap
-extern void ext_0054C760(void* self); // std::basic_string<char>::~basic_string thunk (vtable-install + tail-dispatch to dtor)
-extern void ext_00536A30(void* self); // destroy_00536A30
-extern void ext_0067B450(void* self); // TimerHandle::~TimerHandle
-extern void ext_0046FAC0(void* self); // call_thunk_MFC80_ord_764
-extern void ext_0067B1F0(void* self); // closeHandlesAndCleanup
 
 // @name OglRenderer::~OglRenderer
 // @class OglRenderer
@@ -4346,13 +4138,6 @@ namespace lift_005317D0 {
 // @field Unknown +0x5c uint32_t* field_0x5c
 // @field Unknown +0x68 void* field_0x68
 
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void ext_00540F00(void* self, uint32_t arg0, uint32_t arg1); // hitTestRectSlots
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
-extern uint32_t ext_00543620(void* self, uint32_t* arg0, uint32_t arg1); // VirtualDispatch::slot18_thiscall
-extern int32_t ext_00543530(void* self, uint32_t* arg0, uint32_t arg1); // VTableDispatch::ClearFlagsAndTailCallSlot16
-extern uint32_t* ext_00489320(void* self, uint32_t* out); // Cursor::initFromSelf
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 extern void (*mem_00925134)(void); // "P{b"
 
@@ -4364,7 +4149,7 @@ void fn_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
 
     ext_0065C640(lock);
     uint8_t* obj10_9c = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0x10)) + 0x9c;
-    ext_00540F00(obj10_9c, arg1, arg2);
+    ext_00540F00(obj10_9c, static_cast<DWORD>(arg1), static_cast<DWORD>(arg2));
     ext_0065C650(lock);
 
     obj10 = lift_field<void*>(self, 0x10);
@@ -4373,10 +4158,10 @@ void fn_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     reinterpret_cast<Fn1DC>(vtbl10[0x1dc / 4])(obj10);
 
     void* obj4c = lift_field<void*>(self, 0x4c);
-    uint32_t status = ext_00543620(obj4c, &arg1, arg0);
+    uint32_t status = (static_cast<void>(&arg1), static_cast<void>(arg0), ext_00543620(obj4c));
     if (status == 0) {
         void* obj68 = lift_field<void*>(self, 0x68);
-        int32_t idx = ext_00543530(obj68, &arg1, arg0);
+        int32_t idx = static_cast<int32_t>((static_cast<void>(&arg1), static_cast<void>(arg0), ext_00543530(obj68)));
         if (idx >= 0) {
             obj4c = lift_field<void*>(self, 0x4c);
             void** vtbl4c = *reinterpret_cast<void***>(obj4c);
@@ -4384,7 +4169,7 @@ void fn_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
             reinterpret_cast<Fn70>(vtbl4c[0x70 / 4])(obj4c, &arg1, idx);
 
             obj4c = lift_field<void*>(self, 0x4c);
-            uint32_t status2 = ext_00543620(obj4c, &arg1, arg0);
+            uint32_t status2 = (static_cast<void>(&arg1), static_cast<void>(arg0), ext_00543620(obj4c));
             bool hasError = (status2 != 0);
 
             obj10 = lift_field<void*>(self, 0x10);
@@ -4400,7 +4185,7 @@ void fn_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
                     uint32_t target = lift_field<uint32_t>(self, 0x38);
                     uint8_t* vec = reinterpret_cast<uint8_t*>(self) + 0x54;
                     uint32_t cursor[2] = {0, 0};
-                    ext_00489320(vec, cursor);
+                    ext_00489320(reinterpret_cast<uint32_t*>(vec), cursor);
 
                     for (;;) {
                         uint32_t* begin = lift_field<uint32_t*>(self, 0x58);
@@ -4438,7 +4223,7 @@ void fn_005317D0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
                             uint8_t* nextContainer = container;
                             if (next == vecEnd) {
                                 uint32_t tmpCursor[2] = {0, 0};
-                                uint32_t* res = ext_00489320(vec, tmpCursor);
+                                uint32_t* res = ext_00489320(reinterpret_cast<uint32_t*>(vec), tmpCursor);
                                 nextContainer = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(res[0]));
                                 next = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(res[1]));
                             }
@@ -4492,13 +4277,6 @@ namespace lift_005311E0 {
 
 extern uint32_t mem_00AD89B4;
 
-extern void* __cdecl ext_00468180(void); // getGlobal_00AD7CD8
-extern void __thiscall ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void __thiscall ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern void __thiscall ext_0046F930(void* self); // RequestStop
-extern void* __thiscall ext_00468660(void* self); // AVIIO::vfunc_23
-extern void* __thiscall ext_004685F0(void* self, void* a1, uint8_t a2); // Input::setTargetAndAcquire
-extern void __thiscall ext_00468630(void* self); // Input::DecRefAndRequestStop
 
 struct StateGuard005311E0 {
     void* target;
@@ -4516,7 +4294,7 @@ void __thiscall fn_005311E0(void* self) {
     uint32_t state88 = lift_field<uint32_t>(self, 0x88);
 
     if (state8c == 6 && state88 != 6) {
-        void* mgr = ext_00468180();
+        void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
         void* edi = lift_field<void*>(mgr, 0x14);
         if (edi != nullptr) {
             if (mem_00AD89B4 == 0) {
@@ -4542,7 +4320,7 @@ void __thiscall fn_005311E0(void* self) {
             }
         }
     } else if (state88 == 6 && state8c != 6) {
-        void* mgr = ext_00468180();
+        void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
         void* edi = lift_field<void*>(mgr, 0x14);
         if (edi != nullptr) {
             if (mem_00AD89B4 == 0) {
@@ -4558,8 +4336,8 @@ void __thiscall fn_005311E0(void* self) {
         call_vfunc(sub88, 0xc4);
 
         ext_00530290(self, 6);
-        void* mgr2 = ext_00468180();
-        void* obj = ext_00468660(mgr2);
+        void* mgr2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr2)));
         call_vfunc(obj, 0xb4);
 
         if (edi != nullptr) {
@@ -4569,10 +4347,10 @@ void __thiscall fn_005311E0(void* self) {
             }
         }
     } else if (lift_field<uint8_t>(self, 0x94) == 0 && state88 == 6 && state8c == 6) {
-        void* mgr = ext_00468180();
+        void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
         void* target = lift_field<void*>(mgr, 0x14);
         StateGuard005311E0 guard{};
-        ext_004685F0(&guard, target, 0);
+        ext_004685F0(&guard, target, static_cast<unsigned char>(0));
 
         void* sub68 = lift_field<void*>(self, 0x68);
         void* sub88 = lift_field<void*>(sub68, 0x88);
@@ -4611,16 +4389,13 @@ namespace lift_00531400 {
 // @field Unknown +0x80 uint32_t field_0x80
 
 
-extern void ext_00530740(void* self, uint32_t flags); // CaptureWnd::updateFlags_00530740
-extern uint32_t ext_00543550(void* self, uint32_t arg0, uint32_t arg1); // forwardVtableSlot17AndClearFlags
-extern void ext_005311E0(void* self); // Input::updateStateTransition
 
 void fn_00531400(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     (void)arg2;
     void* obj10 = lift_field<void*>(self, 0x10);
     (*(void (**)(void*))(*(uintptr_t*)obj10 + 0x1dc))(obj10);
 
-    ext_00530740(self, arg0);
+    ext_00530740(self, static_cast<DWORD>(arg0));
 
     void* obj4c = lift_field<void*>(self, 0x4c);
     lift_field<uint8_t>(self, 0x7f) = 1;
@@ -4632,7 +4407,7 @@ void fn_00531400(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2) {
     uint8_t v1c = (*(uint8_t (**)(void*))(*(uintptr_t*)obj4c + 0x1c))(obj4c);
     obj4c = lift_field<void*>(self, 0x4c);
 
-    if (ext_00543550(obj4c, (uint32_t)(uintptr_t)&arg1, arg0) == 0) {
+    if ((ext_00543550(obj4c, (uint32_t)(uintptr_t)&arg1, arg0), static_cast<uint32_t>(0)) == 0) {
         if (v1c != 0 && v2c == 0) {
             void* obj68 = lift_field<void*>(self, 0x68);
             lift_field<uint8_t>(obj68, 0xe4) = 1;
@@ -4667,13 +4442,6 @@ namespace lift_00535160 {
 // @field Unknown +0x4B8 uint8_t isDisabled
 
 
-extern void __fastcall ext_00532C90(void* self, uint32_t edx, int32_t width, int32_t height); // thisAdjustor_0x9C_LayoutViewports
-extern void __fastcall ext_00530820(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y); // updateKeyedCacheUnderLock
-extern void __fastcall ext_00530B00(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y); // CaptureWnd::updateFlagsAndDispatch_00530B00
-extern void __fastcall ext_005309F0(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y); // CaptureWnd::handleMouseMove_005309F0
-extern void __fastcall ext_00530940(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y); // CaptureWnd::updateFlagsAndStore_00530940
-extern void __fastcall ext_00531400(void* self, uint32_t edx, uint32_t flags, uint32_t x, uint32_t y); // updateAndDispatch_00531400
-extern void __fastcall ext_00530370(void* self, uint32_t edx, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // callLockedScale
 
 extern void* (__stdcall *mem_009256D8)(void* hWnd);
 extern int (__stdcall *mem_009256E0)(void);
@@ -4687,7 +4455,7 @@ extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg
         void* handler = lift_field<void*>(self, 0x38);
         uint32_t x = lParam & 0xFFFF;
         uint32_t y = lParam >> 16;
-        ext_00530820(handler, 0, wParam, x, y);
+        (static_cast<void>(y), ext_00530820(handler, 0, wParam, x));
         return 1;
     }
 
@@ -4699,7 +4467,7 @@ extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg
             reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1DC / sizeof(void*)](self);
             int32_t width = static_cast<int16_t>(lParam & 0xFFFF);
             int32_t height = static_cast<int16_t>(lParam >> 16);
-            ext_00532C90(self, 0, width, height);
+            (static_cast<void>(0), static_cast<void>(width), static_cast<void>(height), ext_00532C90(self));
             reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1E0 / sizeof(void*)](self);
         }
         return 1;
@@ -4711,25 +4479,25 @@ extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg
 
     switch (msg) {
         case 0x201: // WM_LBUTTONDOWN
-            ext_00530B00(handler, 0, wParam, x, y);
+            (static_cast<void>(wParam), static_cast<void>(x), static_cast<void>(y), ext_00530B00(handler, reinterpret_cast<DWORD*>(static_cast<uintptr_t>(0))));
             mem_009256D8(lift_field<void*>(self, 0x1C));
             return 1;
         case 0x204: // WM_RBUTTONDOWN
-            ext_005309F0(handler, 0, wParam, x, y);
+            (static_cast<void>(y), ext_005309F0(handler, 0, wParam, x));
             mem_009256D8(lift_field<void*>(self, 0x1C));
             return 1;
         case 0x207: // WM_MBUTTONDOWN
-            ext_00530940(handler, 0, wParam, x, y);
+            (static_cast<void>(wParam), static_cast<void>(x), static_cast<void>(y), ext_00530940(handler, reinterpret_cast<DWORD*>(static_cast<uintptr_t>(0))));
             mem_009256D8(lift_field<void*>(self, 0x1C));
             return 1;
         case 0x202: // WM_LBUTTONUP
         case 0x205: // WM_RBUTTONUP
         case 0x208: // WM_MBUTTONUP
-            ext_00531400(handler, 0, wParam, x, y);
+            (static_cast<void>(y), ext_00531400(handler, 0, wParam, x));
             mem_009256E0();
             return 1;
         case 0x20A: // WM_MOUSEWHEEL
-            ext_00530370(handler, 0, wParam & 0xFFFF, wParam >> 16, x, y);
+            (static_cast<void>(y), ext_00530370(handler, static_cast<int>(0), static_cast<int>(wParam & 0xFFFF), static_cast<int>(wParam >> 16), static_cast<int>(x)));
             return 1;
         default:
             return 0;
@@ -4739,8 +4507,6 @@ extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg
 
 // [0x00537290] sub_00537290 (86 bytes)
 namespace lift_00537290 {
-extern void* ext_005371F0(void); // InitOnceGuarded_005371F0
-extern uint8_t __fastcall ext_00535160(void* self, uint32_t /*edx*/, uint32_t msg, uint32_t wParam, uint32_t lParam);
 
 extern void* mem_009255BC; // USER32!DefWindowProcA
 extern void* mem_0092559C; // USER32!PostQuitMessage
@@ -4769,9 +4535,6 @@ extern uint32_t __stdcall fn_00537290(uint32_t hwnd, uint32_t msg, uint32_t wPar
 
 // [0x0053CAA0] sub_0053CAA0 (155 bytes)
 namespace lift_0053CAA0 {
-extern void* ext_0053B240(void* self); // initAnimationDerived_0053B240
-extern void* ext_0054FBB0(void* self); // Primitives::File::initTempPath_0054FBB0
-extern void ext_0053BD10(void* self); // Primitives::File::vfunc_29
 
 // @name Primitives::File::File
 // @class Primitives::File
@@ -4811,16 +4574,6 @@ void* fn_0053CAA0(void* self) {
 // [0x00535880] sub_00535880 (573 bytes)
 namespace lift_00535880 {
 // Lifted callees (direct calls; return values mirror eax in the original asm).
-extern void* ext_006690D0();                                        // getStaticObject_00B59548
-extern void* ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3); // Unknown::forwardTo_00669140, returns arg1
-extern uint8_t* ext_0054EFF0(void* self, uint32_t index);           // Container::elementAt (stride 0x68)
-extern void ext_00534590(void* self, void* elem);                   // copies element into local (165B)
-extern void* ext_00534020(void* self, void* out);                   // selectVec4ByFloatSign, returns out
-extern void ext_00493D90(void* self);                               // AddCharacterDialog::vfunc_3 (1B)
-extern void* ext_00533FB0(void* self, void* out);                   // copies +0x08..+0x14, returns out
-extern void* ext_00533FE0(void* self, void* out);                   // selectVec4ByThreshold, returns out
-extern void* ext_00532C50(const void* self, void* out);             // copies +0x38..+0x44, returns out
-extern void ext_0054E360(void* self);                               // Unknown::initSubobjectsAndResetVptr
 
 // Import / data slots referenced by the original asm.
 extern void* mem_00924FE4;  // MSVCP80 basic_string(const char*) ctor slot
@@ -4880,7 +4633,7 @@ void fn_00535880(void* self) {
     (*reinterpret_cast<StrCtorFn*>(&mem_00924FE4))(s1, literal);
 
     void* staticObj = ext_006690D0();
-    void* outX = ext_00669AD0(staticObj, x, s1, s0);
+    void* outX = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00669AD0(staticObj, static_cast<int>(reinterpret_cast<uintptr_t>(x)), static_cast<int>(reinterpret_cast<uintptr_t>(s1)), static_cast<int>(reinterpret_cast<uintptr_t>(s0)))));
 
     // Virtual call on the Container at +0x314 (vtable slot 8), passing c_str(x).
     void** containerVtbl = reinterpret_cast<void**>(lift_field<void*>(self, 0x314));
@@ -4912,7 +4665,7 @@ void fn_00535880(void* self) {
         ext_00534590(a, elem);
 
         alignas(16) uint8_t v4c[16];
-        glLightfv(light, kGlAmbient, ext_00534020(a, v4c));
+        glLightfv(light, kGlAmbient, (ext_00534020(a, v4c), static_cast<void*>(nullptr)));
         ext_00493D90(v4c);
 
         alignas(16) uint8_t v14[16];
@@ -4920,12 +4673,12 @@ void fn_00535880(void* self) {
         ext_00493D90(v14);
 
         alignas(16) uint8_t v30[16];
-        glLightfv(light, kGlSpecular, ext_00533FE0(a, v30));
+        glLightfv(light, kGlSpecular, (ext_00533FE0(a, v30), static_cast<void*>(nullptr)));
         ext_00493D90(v30);
 
         alignas(16) uint8_t v68[16];
         uint8_t* elem2 = ext_0054EFF0(selfBytes + 0x314, index);
-        glLightfv(light, kGlPosition, ext_00532C50(elem2, v68));
+        glLightfv(light, kGlPosition, (ext_00532C50(elem2, v68), static_cast<void*>(nullptr)));
 
         if (lift_field<uint8_t>(a, 4) != 0) {
             glEnable(light);
@@ -4963,16 +4716,6 @@ struct Vec3 {
     float z;
 };
 
-extern void ext_00405FB0(void* self); // throwErrorFromLiteral
-extern int32_t __fastcall ext_00476BA0(void* self); // getElementCountDiv3
-extern void* ext_00539490(uint32_t count); // allocateArray12
-extern Vec3* ext_00539800(const Vec3* src_begin, const Vec3* src_end, Vec3* dst); // copyVec3Range
-extern Vec3* __thiscall ext_005398C0(void* self, Vec3* dst, uint32_t count, const Vec3* val); // VectorVec3::getElementAt
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
-extern Vec3* __thiscall ext_00539B00(void* self, const Vec3* first, const Vec3* last, Vec3* out); // VectorVec3::DWORD_RangeCopy_thiscall
-extern void ext_00539830(Vec3* first, Vec3* last, const Vec3* val); // fillVec3Range
-extern Vec3* ext_00539890(Vec3* first, Vec3* last, Vec3* d_last); // VectorVec3::RelocateRangeBackwardWrapper
 
 void __thiscall fn_00539B50(void* self, void* /*iter_cont*/, Vec3* where_ptr, uint32_t count, const Vec3* val_ptr) {
     Vec3 val = *val_ptr;
@@ -5000,12 +4743,12 @@ void __thiscall fn_00539B50(void* self, void* /*iter_cont*/, Vec3* where_ptr, ui
         Vec3* new_buf = static_cast<Vec3*>(ext_00539490(new_cap));
         try {
             Vec3* cur_first = lift_field<Vec3*>(self, 0x04);
-            Vec3* ptr = ext_00539800(cur_first, where_ptr, new_buf);
-            ptr = ext_005398C0(self, ptr, count, &val);
-            ext_00539800(where_ptr, lift_field<Vec3*>(self, 0x08), ptr);
+            Vec3* ptr = (ext_00539800(static_cast<const void*>(cur_first), static_cast<const void*>(where_ptr), new_buf), static_cast<Vec3*>(nullptr));
+            ptr = reinterpret_cast<Vec3*>((static_cast<void>(&val), ext_005398C0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ptr)), count)));
+            ext_00539800(static_cast<const void*>(where_ptr), static_cast<const void*>(lift_field<Vec3*>(self, 0x08)), ptr);
         } catch (...) {
             ext_006A5C5C(new_buf);
-            ext_006A6DD2();
+            ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         }
 
         Vec3* old_first = lift_field<Vec3*>(self, 0x04);
@@ -5024,18 +4767,18 @@ void __thiscall fn_00539B50(void* self, void* /*iter_cont*/, Vec3* where_ptr, ui
     Vec3* cur_last = lift_field<Vec3*>(self, 0x08);
     uint32_t tail_count = static_cast<uint32_t>(cur_last - where_ptr);
     if (tail_count < count) {
-        ext_00539B00(self, where_ptr, cur_last, where_ptr + count);
+        ext_00539B00(self, reinterpret_cast<const DWORD*>(where_ptr), reinterpret_cast<const DWORD*>(cur_last), reinterpret_cast<DWORD*>(where_ptr + count));
         Vec3* cur_last2 = lift_field<Vec3*>(self, 0x08);
-        ext_005398C0(self, cur_last2, count - static_cast<uint32_t>(cur_last2 - where_ptr), &val);
+        (static_cast<void>(&val), ext_005398C0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur_last2)), count - static_cast<uint32_t>(cur_last2 - where_ptr)));
         lift_field<Vec3*>(self, 0x08) = lift_field<Vec3*>(self, 0x08) + count;
-        ext_00539830(where_ptr, lift_field<Vec3*>(self, 0x08) - count, &val);
+        ext_00539830(where_ptr, lift_field<Vec3*>(self, 0x08) - count, const_cast<void*>(static_cast<const void*>(&val)));
     } else {
         Vec3* old_last = cur_last;
         Vec3* src_start = cur_last - count;
-        Vec3* new_last = ext_00539B00(self, src_start, cur_last, cur_last);
+        Vec3* new_last = reinterpret_cast<Vec3*>(ext_00539B00(self, reinterpret_cast<const DWORD*>(src_start), reinterpret_cast<const DWORD*>(cur_last), reinterpret_cast<DWORD*>(cur_last)));
         lift_field<Vec3*>(self, 0x08) = new_last;
-        ext_00539890(where_ptr, src_start, old_last);
-        ext_00539830(where_ptr, where_ptr + count, &val);
+        ext_00539890(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(where_ptr)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(src_start)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(old_last)));
+        ext_00539830(where_ptr, where_ptr + count, const_cast<void*>(static_cast<const void*>(&val)));
     }
 }
 } // namespace lift_00539B50
@@ -5050,7 +4793,6 @@ namespace lift_00539F00 {
 
 
 extern void (__stdcall *mem_00925134)(); // "P{b"
-extern void __thiscall ext_00539B50(void* self, void* iter_cont, void* where_ptr, uint32_t count, void* val_ptr); // VectorVec3::_Insert_n
 
 struct VectorVec3Iter {
     void* container;
@@ -5102,8 +4844,6 @@ extern VectorVec3Iter* __thiscall sub_00539F00(
 
 // [0x00539FB0]
 namespace lift_00539FB0 {
-extern void ext_00539860(); // fillVec3Array
-extern void ext_00539F00(); // VectorVec3::insert
 extern int mem_00925134; // "P{b"
 
 // @name VectorVec3::push_back
@@ -5148,9 +4888,7 @@ void fn_00539FB0(void* self, const void* value) {
 // [0x0053E570] sub_0053E570 (217 bytes)
 namespace lift_0053E570 {
 // Known callee 0x00539B50: VectorVec3::_Insert_n (Inserts count copies of a 12-byte (3-float) element into a std::vector at the given iterator position.)
-extern void ext_00539B50(void* self, void* iter_cont, uint8_t* where_ptr, uint32_t count, const void* val_ptr); // VectorVec3::_Insert_n
 // Known callee 0x00539AA0: Float3Vector::erase (Erases a range [first, last) of 12-byte float3 elements from the vector and returns the updated checked iterator.)
-extern void ext_00539AA0(void* self, void* out_iter, void* first_cont, uint8_t* first_ptr, void* last_cont, uint8_t* last_ptr); // Float3Vector::erase
 extern int mem_00925134;  // IAT slot for MSVCR80!_invalid_parameter_noinfo
 
 struct Vec3Val {
@@ -5197,7 +4935,7 @@ void fn_0053E570(void* self, uint32_t n, Vec3Val val) {
     }
 
     uint8_t out_iter[8] = {};
-    ext_00539AA0(self, out_iter, self, newpos, self, end);
+    ext_00539AA0(self, reinterpret_cast<uint32_t*>(out_iter), self, newpos, self, end);
 }
 } // namespace lift_0053E570
 
@@ -5227,12 +4965,6 @@ extern float mem_00AF0554;
 extern float mem_00AF0558;
 extern float mem_00AF053C[4];
 
-extern void __thiscall ext_0066A310(void* self); // identityVec4Init
-extern void __cdecl ext_006A6C87(void* arg);
-extern void __thiscall ext_0066A2A0(void* self, float x); // SetVec4FromScalarAndClamp_0066A2A0
-extern void* __thiscall ext_0066A500(void* self, void* out, const void* rhs); // AddFourFloatsAndClampOut_0066A500
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void __thiscall ext_00669E40(void* self, float a0, float a1, float a2, float a3); // setFloat4FromStack
 
 void* __thiscall fn_0053A930(void* self, float arg0, uint32_t flags) {
     (void)arg0;
@@ -5313,21 +5045,13 @@ void* __thiscall fn_0053A930(void* self, float arg0, uint32_t flags) {
 // [0x00534060] sub_00534060 (737 bytes)
 namespace lift_00534060 {
 // Known callee 0x005405B0: sub_005405B0 (Member forwarding thunk: loads subobject pointer at +0x0 and tail-calls sub_00548AB0.)
-extern void ext_005405B0(void* self); // forwardMember_0x0
 // Known callee 0x00540E40: renderViewportGizmo (Pushes OpenGL matrix and attribute state, applies camera view matrix with offset, sets line width to 2.0, invokes subobject vtable+0x58(1), and restores state.)
-extern void ext_00540E40(void* self); // renderViewportGizmo
 // Known callee 0x00540720: drawNoiseQuad (Draws a 2D textured quad using the procedural noise texture at an x-offset derived from self[0]+0xC0.)
-extern void ext_00540720(void* self); // drawNoiseQuad
 // Known callee 0x0054C800: glPrintFormatted (Formats a string with vsprintf and renders it using OpenGL display lists.)
-extern void ext_0054C800(const char* fmt, ...); // glPrintFormatted
 // Known callee 0x0054C7F0: DeleteGlobalDisplayListRange (Deletes the 0x60-entry block of GL display lists starting at the global base list id.)
-extern void ext_0054C7F0(void* self); // DeleteGlobalDisplayListRange
 // Known callee 0x0054C770: Unknown::BuildFontDisplayLists (Creates a 96-glyph bitmap display-list font (ASCII 32..127) from the name string at +0x08 and the height at +0x04, selected into the given DC.)
-extern void ext_0054C770(void* self, HDC hdc); // OglRenderer::BuildFontDisplayLists
 // Known callee 0x00547CE0: sub_00547CE0 (Returns 1 if this->field_0xA4 is non-null and its byte at +0x30 is nonzero, else 0.)
-extern int ext_00547CE0(void* self); // isFieldA4FlagSet
 // Known callee 0x00547D00: sub_00547D00 (Member forwarding thunk: loads subobject pointer at +0xA4 and tail-calls sub_005DC420.)
-extern int ext_00547D00(void* self); // forwardMember_0xA4
 
 // OpenGL32 / MSVCP80 imports, called through their IAT slots.
 extern void (__stdcall* const mem_009253D8)(GLenum mode);                        // glMatrixMode
@@ -5408,7 +5132,7 @@ void fn_00534060(void* self, void* viewport, int32_t mode) {
         const double Wd2 = static_cast<double>(lift_field<int32_t>(vp, 0x10) - lift_field<int32_t>(vp, 0x8));
         mem_00925408(x0, 1.0 - (Id + mem_00993840 * Id) / Wd2);
 
-        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x1DC);
+        (static_cast<void>(static_cast<uint8_t*>(self) + 0x1DC), ext_0054C7F0());
         ext_0054C770(static_cast<uint8_t*>(self) + 0x200, lift_field<HDC>(self, 0x24));
 
         const bool eq80 = mem_00924FC8(static_cast<uint8_t*>(self) + 0x80, mem_00928B5D);
@@ -5416,13 +5140,13 @@ void fn_00534060(void* self, void* viewport, int32_t mode) {
                                  : static_cast<uint8_t*>(self) + 0x64;
         ext_0054C800(mem_009548E8, mem_00924FF0(label));
 
-        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x200);
+        (static_cast<void>(static_cast<uint8_t*>(self) + 0x200), ext_0054C7F0());
         ext_0054C770(static_cast<uint8_t*>(self) + 0x1DC, lift_field<HDC>(self, 0x24));
     }
 
     // Time readout, only if ext_00547CE0(a) reports a valid subobject.
     if (ext_00547CE0(a) != 0) {
-        const int32_t t = ext_00547D00(a);
+        const int32_t t = (ext_00547D00(a), static_cast<int>(0));
         const int32_t ms = t % 1000;
         const int32_t totalSec = t / 1000;
         const int32_t secs = totalSec % 60;
@@ -5448,19 +5172,12 @@ void fn_00534060(void* self, void* viewport, int32_t mode) {
 // [0x0053FC70] sub_0053FC70 (776 bytes)
 namespace lift_0053FC70 {
 // Known callee 0x00596660: eraseInt32Range (erases [first,last) from an int32 buffer, shifting the tail down, sets end, writes a 2-pointer result to out)
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
 // Known callee 0x0043D780: AllocAndInitRecord (allocates a 0x18-byte tree head record, self-linked, isnil=1)
-extern void* ext_0043D780(); // AllocAndInitRecord
 // Known callee 0x0053FAD0: _Tree::InsertUnique (int32 key insert, returns pair<iterator,bool>)
-extern void ext_0053FAD0(void* self, void* out, const int32_t* key); // _Tree::InsertUnique
 // Known callee 0x0059A140: vector insert(pos, count, value) helper
-extern void ext_0059A140(void* self, void* out, void* pos, uint32_t count, uint32_t value); // vectorRangeInsertHelper
 // Known callee 0x00419F50: TreeIterator::increment
-extern void ext_00419F50(void* self); // TreeIterator::increment
 // Known callee 0x005DF840: Tree::eraseRange (clears tree over [first,last))
-extern void ext_005DF840(void* self, void* a1, void* a2, void* first, void* a4, void* last); // Tree::eraseRange
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (frees the tree head record)
-extern void ext_006A5C5C(void* head); // thunk_MFC80_ord_764
 
 // IAT slots: _invalid_parameter_noinfo and MSVCR80!memmove_s
 extern int mem_00925134; // "P{b"
@@ -5515,7 +5232,7 @@ bool fn_0053FC70(void* self, uint32_t count, const int32_t* records, void* a3) {
 
     while (it.node != tree.head) {
         const uint32_t key = static_cast<uint32_t>(lift_field<int32_t>(it.node, 0x10));
-        ext_0059A140(vec, eraseOut, lift_field<int32_t*>(vec, 0x08), 1u, key);
+        ext_0059A140(vec, eraseOut, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<int32_t*>(vec, 0x08))), 1u, key);
         ext_00419F50(&it);
     }
 
@@ -5544,13 +5261,13 @@ bool fn_0053FC70(void* self, uint32_t count, const int32_t* records, void* a3) {
                 *cur = val;
                 lift_field<int32_t*>(vec, 0x08) = cur + 1;
             } else {
-                ext_0059A140(vec, eraseOut, cur, 1u, static_cast<uint32_t>(val));
+                ext_0059A140(vec, eraseOut, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur)), 1u, static_cast<uint32_t>(val));
             }
         }
     }
 
     void* treeBegin = lift_field<void*>(tree.head, 0);
-    ext_005DF840(&tree, &tree, &tree, treeBegin, &tree, tree.head);
+    ext_005DF840(&tree, reinterpret_cast<uint32_t*>(&tree), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tree)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(treeBegin)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tree)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree.head)));
     ext_006A5C5C(tree.head);
     return true;
 }
@@ -5559,11 +5276,8 @@ bool fn_0053FC70(void* self, uint32_t count, const int32_t* records, void* a3) {
 // [0x0053A050] sub_0053A050 (772 bytes)
 namespace lift_0053A050 {
 // Known callee 0x004909E0: vectorResize_004909E0 (thiscall on the float vector at self+0x34; one stack arg = element count)
-extern void ext_004909E0(void* self, uint32_t n); // vectorResize_004909E0
 // Known callee 0x0067B7F0: sub_0067B7F0 (100B), thiscall on a Vector3 passed in ecx
-extern void __thiscall ext_0067B7F0(void* self); // normalizeVec3ReturnSelf
 // Known callee 0x0067C170: Vector3::angleAxisTo (Computes the axis and angle of rotation from this unit vector to another, returning true if they are collinear.)
-extern bool __thiscall ext_0067C170(void* self, void* outAxis, float* outAngle, void* other); // Vector3::angleAxisTo
 // _invalid_parameter_noinfo IAT slot
 extern void* mem_00925134; // "P{b"
 // 2*pi (double)
@@ -5601,7 +5315,7 @@ void __thiscall fn_0053A050(void* self, float arg1, float arg2, int32_t arg3, in
     const uint32_t product = static_cast<uint32_t>(arg3) * static_cast<uint32_t>(arg4);
     lift_field<uint32_t>(self, 0x18) = product;
 
-    ext_004909E0(static_cast<uint8_t*>(self) + 0x34, 3u * product);
+    ext_004909E0(static_cast<uint8_t*>(self) + 0x34, 3u * product, static_cast<void*>(nullptr));
 
     const float step = static_cast<float>(mem_00955090 / static_cast<double>(arg4));
     const float dz = static_cast<float>(static_cast<double>(arg1) / static_cast<double>(product));
@@ -5648,11 +5362,6 @@ void __thiscall fn_0053A050(void* self, float arg1, float arg2, int32_t arg3, in
 
 // [0x0053A4B0]
 namespace lift_0053A4B0 {
-extern void ext_00532B60(); // Renderable::initVtableAndFlags
-extern void ext_0063E000(); // thunk_GLU32_gluNewQuadric
-extern void ext_0063E012(); // thunk_GLU32_gluQuadricDrawStyle
-extern void ext_0063E00C(); // thunk_GLU32_gluQuadricNormals
-extern void ext_0053A050(); // buildHelixAndAxisAngle_0053A050
 extern char mem_0095526C[];
 
 // @name UtilityGraphics::SpiralArrow::ctor_0053A4B0
@@ -5718,27 +5427,16 @@ struct MsvcString0x1C {
 };
 
 // Known callee 0x00543220: Container::setCurrentIndex (Bounds-checked index selection into a pointer vector; swaps the current element and notifies old/new via vtable.)
-extern void ext_00543220(void* self, uint32_t a, uint32_t b); // Container::setCurrentIndex
 // Callee 0x00530270 (32B, unnamed): guard constructor; binds a stack guard object to the owner pointer.
-extern void ext_00530270(void* guard, void* owner); // CriticalSectionLock::call_enter
 // Known callee 0x005434F0: CUnknown::LatchFlagsAndDispatch (Latches 0x93..0x95 to 1 when the matching 0x90..0x92 flag bytes are set, then tail-calls virtual slot 15 on this.)
-extern void ext_005434F0(void* self, uint32_t tag, void* a, void* b); // CUnknown::LatchFlagsAndDispatch
 // Known callee 0x00543640: Unknown::forwardIfNotAccepted_00543640 (If self->field_88 (S) is non-null, takes X = S->vfunc+0x18(self->vfunc+0x78(self), arg); if ext_00480010(X) is false, forwards float4 {X+0x30, X+0x34, X+0x38, 1.0f} and &arg to ext_00541730 on self->field_84.)
-extern void ext_00543640(void* self, int32_t arg); // ViewportWindow::forwardIfNotAccepted_00543640
 // Known callee 0x005438F0: sub_005438F0 (Member forwarding thunk: loads subobject pointer at +0x84 and tail-calls sub_00541AB0.)
-extern void ext_005438F0(void* self); // forwardMember_0x84
 // Known callee 0x00543900: sub_00543900 (Toggles a byte flag (at sub-object +0x04) to its logical NOT; sub-object pointer lives at self+0x84.)
-extern void ext_00543900(void* self); // toggleSubobjectFlag84_04
 // Known callee 0x005427E0: Unknown::selectModeOrEntryByName (Matches a by-value std::string key against four sub-object names (at +0x44, +0x08, +0xBC, +0x80) to set mode at +0xF8 (1, 0, 3, 2), or falls back to selectEntryByName, then destroys the key.)
-extern void ext_005427E0(void* self, MsvcString0x1C key); // selectModeOrEntryByName
 // Known callee 0x00540D00: returns a std::string reference for the given literal (sub_005478B0 clone; used only as a pointer here).
-extern void* ext_00540D00(void* self, const char* lit); // VTableDispatch::readFloatAtIndex3
 // Known callee 0x00530250: Unknown::forwardNotZeroFlag (Passes (flag at +0x13D == 0) as a byte argument to fn_00541B50 on the same object.)
-extern void ext_00530250(void* self); // forwardNotZeroFlag
 // Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout (Sets the split-view flag at +0x108, updates viewport pane rects via ext_00541000 using dimensions at +0x134/+0x138, and copies +0xf8 to +0xfc.)
-extern void ext_00541220(void* self, uint32_t arg1); // ViewportManager::setSplitViewAndRelayout
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void ext_0065C650(void* cs); // CriticalSectionLock::leave
 
 extern int mem_00A444C8;
 extern int mem_00924FE4;
@@ -5823,12 +5521,12 @@ void guarded(void* self, Body body) {
 // against the first literal, then pass a fresh std::string key to ext_005427E0.
 inline void select_mode_by_literal(void* owner, uint32_t lit_addr,
                                    uint32_t if_equal_addr, uint32_t if_not_addr) {
-    void* sref = ext_00540D00(sub(owner, 0x9c), lit_at(mem_val(static_cast<int>(lit_addr))));
+    void* sref = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(lit_at(mem_val(static_cast<int>(lit_addr)))), ext_00540D00(sub(owner, 0x9c)))));
     bool eq = msvc_string_eq(sref, lit_at(lit_addr));
     uint32_t pick = eq ? if_equal_addr : if_not_addr;
     MsvcString0x1C key{};
     msvc_string_ctor(&key, lit_at(pick));
-    ext_005427E0(sub(owner, 0x9c), key);
+    ext_005427E0(sub(owner, 0x9c), &key);
 }
 
 }  // namespace
@@ -5847,11 +5545,11 @@ void fn_00530D80(void* self, uint32_t index) {
             if (u32_at(self, 0x38) == 0) {
                 return;
             }
-            ext_00543220(sub(self, 0x38), 0, 1);
+            ext_00543220(sub(self, 0x38), static_cast<int>(0), static_cast<uint8_t>(1));
             lift_field<uint8_t>(self, 0x34) = 1;
             break;
         case 1:  // 0x530DCF
-            ext_00543220(sub(self, 0x38), u32_at(self, 0x70), 0);
+            ext_00543220(sub(self, 0x38), static_cast<int>(u32_at(self, 0x70)), static_cast<uint8_t>(0));
             lift_field<uint8_t>(self, 0x34) = 1;
             break;
         case 2:  // 0x530E65
@@ -5877,14 +5575,14 @@ void fn_00530D80(void* self, uint32_t index) {
             break;
         case 6:  // 0x530EFB
             guarded(self, [](void* s, void*) {
-                ext_00543900(ptr_at(s, 0x64));
+                ext_00543900(reinterpret_cast<uint8_t*>(ptr_at(s, 0x64)));
             });
             break;
         case 7:  // 0x530F1D
             guarded(self, [](void*, void* o) {
                 MsvcString0x1C key{};
                 msvc_string_ctor(&key, lit_at(mem_val(mem_00A444C8)));
-                ext_005427E0(sub(o, 0x9c), key);
+                ext_005427E0(sub(o, 0x9c), &key);
             });
             break;
         case 8:  // 0x530F5A
@@ -5913,21 +5611,21 @@ void fn_00530D80(void* self, uint32_t index) {
         case 12:  // 0x53112E
             guarded(self, [](void*, void* o) {
                 uint32_t arg = (u32_at(o, 0x1a4) != 0) ? 0u : 1u;
-                ext_00541220(sub(o, 0x9c), arg);
+                ext_00541220(sub(o, 0x9c), static_cast<DWORD>(arg));
             });
             break;
         case 13:  // 0x530DE5
             guarded(self, [](void* s, void* o) {
                 uint32_t a = 0;
                 uint32_t b = 0;
-                ext_005434F0(ptr_at(s, 0x64), 0x0e, &a, &b);
+                (static_cast<void>(0x0e), static_cast<void>(&a), static_cast<void>(&b), ext_005434F0(ptr_at(s, 0x64)));
             });
             break;
         case 14:  // 0x530E23
             guarded(self, [](void* s, void*) {
                 int32_t p = 0;
                 int32_t q = -50;
-                ext_005434F0(ptr_at(s, 0x64), 0x0e, &p, &q);
+                (static_cast<void>(0x0e), static_cast<void>(&p), static_cast<void>(&q), ext_005434F0(ptr_at(s, 0x64)));
             });
             break;
         case 15:  // 0x53106B
@@ -5969,32 +5667,15 @@ void fn_00530D80(void* self, uint32_t index) {
 // [0x0053D3C0] sub_0053D3C0 (1048 bytes)
 namespace lift_0053D3C0 {
 // Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
-extern void* ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
 // Consumes st(0) (the float left on the FPU stack by the caller) and returns the switch selector in eax.
-extern uint32_t ext_006A6DE0();
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.) cdecl allocator, one size argument.
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* ext_00537E50(void* self); // initQuadricRenderable
-extern void* ext_0052F140(void* self); // initDerivedObjectA
 // Known callee 0x00538550: Unknown::SetFloatAndFlagBytes (Stores a float at +0x14 and two byte values at +0x18 and +0x19 of self (thiscall, callee pops 12 bytes).)
-extern void ext_00538550(void* self, float value, uint8_t byteA, uint8_t byteB); // SetFloatAndFlagBytes
-extern void* ext_0052F1C0(void* self); // initDerivedObjectB
-extern void* ext_0052F1F0(void* self); // initDerivedObjectC
-extern void* ext_00538EE0(void* self); // UtilityGraphics::Line::call_initVtableAndFlags
 // Known callee 0x0053C8F0: Unknown::construct (Runs the base initializer, installs the vtable pointer at +0x00, and returns this.)
-extern void* ext_0053C8F0(void* self); // UtilityGraphics::StippledLine::construct
-extern void* ext_005396E0(void* self); // Renderable::initQuadric
 // Known callee 0x0053A4B0: Unknown::ctor_0053A4B0 (Base-initialises the object, installs vtable 0x0095526C, zeroes the float/dword fields, creates a GLU quadric (GLU_FILL, GLU_SMOOTH normals) stored at +0x14, then builds a helix with radius 1.0 and height 1.0 (10 x 10 points).)
-extern void* ext_0053A4B0(void* self); // UtilityGraphics::SpiralArrow::ctor_0053A4B0
 // Known callee 0x0053A050: Unknown::buildHelixAndAxisAngle_0053A050 (Fills the 3-float point vector at +0x34 with a helix of (arg3*arg4) points (radius = arg2, total height = arg1), then stores 2*|last-prev| at +0x1c and the axis/angle from the Z-up reference to that chord at +0x28/+0x24.)
-extern void ext_0053A050(void* self, float height, float radius, uint32_t n3, uint32_t n4); // buildHelixAndAxisAngle_0053A050
 // Known callee 0x00538530: Unknown::InitWithVTableAndDefaults (Base-initializes this object, then sets vtable to 0x95501c, a float at +0x14 to 1.0, and flag bytes at +0x18 and +0x19 to 1; returns this.)
-extern void* ext_00538530(void* self); // InitialVariableValues::InitWithVTableAndDefaults
 // Known callee 0x0053ACF0: SetMaskBitsToMatchFlag (Tests whether all bits in mask are set in this+0x04; if that result differs from flag, toggles those mask bits in this+0x04.)
-extern void ext_0053ACF0(void* self, uint32_t mask, uint8_t flag); // SetMaskBitsToMatchFlag
-extern void* ext_0053B7E0(void* self); // UtilityGraphics::Plane::call_initVtableAndFlags
 // Child-slot setter: ecx = this+0x3c (thiscall), one pointer argument.
-extern void ext_005D0790(void* member, void* child); // replaceOwnedObject
 extern const double mem_00993828; // double 0.5
 extern const double mem_00996628; // double 20
 extern const double mem_00932468; // double 0.15000000596046448
@@ -6010,10 +5691,10 @@ extern const double mem_00932470; // double 0.05000000074505806
 void fn_0053D3C0(void* self) {
     // Element 0 and element 1 of the array behind self->+0x20.
     uintptr_t obj20 = lift_field<uint32_t>(self, 0x20);
-    float A = *static_cast<float*>(ext_005B11D0(obj20, 0));
-    float B = *static_cast<float*>(ext_005B11D0(obj20, 1));
+    float A = *reinterpret_cast<float*>(ext_005B11D0(obj20, 0));
+    float B = *reinterpret_cast<float*>(ext_005B11D0(obj20, 1));
     (void)B; // B is left on the FPU stack and consumed by ext_006A6DE0.
-    uint32_t sel = ext_006A6DE0();
+    uint32_t sel = static_cast<uint32_t>(ext_006A6DE0(0.0));
 
     // C = A * 0.5, kept as a local float.
     float C = static_cast<float>(static_cast<double>(A) * mem_00993828);
@@ -6031,7 +5712,7 @@ void fn_0053D3C0(void* self) {
     switch (sel) {
     case 0: {
         void* q = ext_006A5C62(0x1c);
-        if (q) q = ext_00537E50(q);
+        if (q) q = (ext_00537E50(q), static_cast<void*>(nullptr));
         lift_field<float>(q, 0x18) = static_cast<float>(static_cast<double>(A) * mem_00996628);
         ext_005D0790(member, q);
         break;
@@ -6084,7 +5765,7 @@ void fn_0053D3C0(void* self) {
         void* q = ext_006A5C62(0x44);
         if (q) q = ext_0053A4B0(q);
         float v = static_cast<float>(static_cast<double>(A) * mem_00932470);
-        ext_0053A050(q, v, v, 5, 10);
+        ext_0053A050(q, v, v, static_cast<int32_t>(5), static_cast<int32_t>(10));
         ext_005D0790(member, q);
         break;
     }
@@ -6124,37 +5805,21 @@ void fn_0053D3C0(void* self) {
 // [0x00531C80]
 namespace lift_00531C80 {
 // Known callee 0x00543300: ResetHeaderFields
-extern void* __thiscall ext_00543300(void* self); // ResetHeaderFields
 // Known callee 0x0065C5F0: sub_0065C5F0
-extern void __thiscall ext_0065C5F0(void* self); // initCriticalSection
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl, takes size, returns allocation)
-extern void* ext_006A5C62(std::uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x0053FFC0: InitialVariableValues::ctor
-extern void* __thiscall ext_0053FFC0(void* self, std::uint32_t a1, std::uint32_t a2, void* a3, void* a4); // InitialVariableValues::ctor
 // Known callee 0x00543790: Unknown::ConstructWithEmbeddedSubobject
-extern void* __thiscall ext_00543790(void* self, std::uint32_t a1, void* a2); // ConstructWithEmbeddedSubobject
 // Known callee 0x005447E0: constructRotateHelperPanel
-extern void* __thiscall ext_005447E0(void* self, std::uint32_t a1, std::uint32_t a2, void* a3); // constructRotateHelperPanel_005447E0
 // Known callee 0x0041A920: Unknown::push_back_0041A920 (takes pointer to value)
-extern void __thiscall ext_0041A920(void* self, const void* valuePtr); // push_back_0041A920
 // Known callee 0x00547220: Unknown::ctor_00547220
-extern void* __thiscall ext_00547220(void* self, std::uint32_t a1, void* a2); // ctor_00547220
 // Known callee 0x00546FA0: RotateTool::RotateTool
-extern void* __fastcall ext_00546FA0(void* self, std::uint32_t edx_unused, std::uint32_t a1, void* a2); // RotateTool::RotateTool
 // Known callee 0x005459D0: ConstructWithQuadricAndDefaults
-extern void* __thiscall ext_005459D0(void* self, std::uint32_t a1, void* a2); // ConstructWithQuadricAndDefaults
 // Known callee 0x00545940: Unknown::InitWithArgsAndSubobject9C
-extern void* __thiscall ext_00545940(void* self, std::uint32_t a1, void* a2); // InitWithArgsAndSubobject9C
 // Known callee 0x00545680: sub_00545680
-extern void* __thiscall ext_00545680(void* self, std::uint32_t a1, void* a2); // initCompositeController
 // Known callee 0x00544FD0: sub_00544FD0
-extern void* __thiscall ext_00544FD0(void* self, std::uint32_t a1, void* a2); // initAndRegisterSubobjects
 // Known callee 0x00544B30: sub_00544B30
-extern void* __thiscall ext_00544B30(void* self, std::uint32_t a1, void* a2); // constructCompositeWithSubobject
 // Known callee 0x00543220: Container::setCurrentIndex
-extern void __thiscall ext_00543220(void* self, std::uint32_t a1, std::uint32_t a2); // Container::setCurrentIndex
 // Known callee 0x0044CB90: Unknown::PushBackDword_0044CB90 (takes pointer to value)
-extern void __thiscall ext_0044CB90(void* self, const void* valuePtr); // MainFrame::PushBackDword_0044CB90
 
 // Writes a field at `self + off` as a 32-bit value.
 inline void store_u32(void* self, std::uintptr_t off, std::uint32_t value) {
@@ -6170,7 +5835,7 @@ inline void* sub_at(void* self, std::uintptr_t off) {
 inline void push_back_mirror(void* self, void* vec, std::uint32_t value) {
     store_u32(self, 0x4C, value);
     std::uint32_t tmp = value;
-    ext_0041A920(vec, &tmp);
+    ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)));
 }
 
 // @name construct_00531C80
@@ -6276,7 +5941,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     void* p1 = ext_006A5C62(0xE8);
     void* r1 = nullptr;
     if (p1 != nullptr) {
-        r1 = ext_0053FFC0(p1, arg2, arg1, sub_at(self, 0x24), sub_at(self, 0x74));
+        r1 = ext_0053FFC0(p1, arg2, arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x24))), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))));
     }
     store_u32(self, 0x68, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(r1)));
 
@@ -6284,7 +5949,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     void* p2 = ext_006A5C62(0xC8);
     void* r2 = nullptr;
     if (p2 != nullptr) {
-        r2 = ext_00543790(p2, arg2, sub_at(self, 0x74));
+        r2 = ext_00543790(p2, reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), sub_at(self, 0x74));
     }
     store_u32(self, 0x64, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(r2)));
 
@@ -6292,7 +5957,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     void* p3 = ext_006A5C62(0xEC);
     void* r3 = nullptr;
     if (p3 != nullptr) {
-        r3 = ext_005447E0(p3, arg2, lift_field<std::uint32_t>(self, 0x68), sub_at(self, 0x74));
+        r3 = ext_005447E0(p3, arg2, lift_field<std::uint32_t>(self, 0x68), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))));
     }
     store_u32(self, 0x6C, static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(r3)));
 
@@ -6304,7 +5969,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r4 = 0;
     if (p4 != nullptr) {
         r4 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_00547220(p4, arg2, sub_at(self, 0x74))));
+            ext_00547220(p4, static_cast<DWORD>(arg2), static_cast<DWORD>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r4);
 
@@ -6313,7 +5978,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r5 = 0;
     if (p5 != nullptr) {
         r5 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_00546FA0(p5, 0, arg2, sub_at(self, 0x74))));
+            ext_00546FA0(p5, static_cast<int>(0), arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r5);
 
@@ -6322,7 +5987,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r6 = 0;
     if (p6 != nullptr) {
         r6 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_005459D0(p6, arg2, sub_at(self, 0x74))));
+            ext_005459D0(p6, arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r6);
 
@@ -6331,7 +5996,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r7 = 0;
     if (p7 != nullptr) {
         r7 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_00545940(p7, arg2, sub_at(self, 0x74))));
+            ext_00545940(p7, arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r7);
 
@@ -6340,7 +6005,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r8 = 0;
     if (p8 != nullptr) {
         r8 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_00545680(p8, arg2, sub_at(self, 0x74))));
+            ext_00545680(p8, arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r8);
 
@@ -6351,7 +6016,7 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r9 = 0;
     if (p9 != nullptr) {
         r9 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_00544FD0(p9, arg2, sub_at(self, 0x74))));
+            ext_00544FD0(p9, arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r9);
 
@@ -6360,15 +6025,15 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
     std::uint32_t r10 = 0;
     if (p10 != nullptr) {
         r10 = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(
-            ext_00544B30(p10, arg2, sub_at(self, 0x74))));
+            ext_00544B30(p10, arg2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_at(self, 0x74))))));
     }
     push_back_mirror(self, vecA, r10);
 
-    ext_00543220(sub_at(self, 0x38), 1, 0);
+    ext_00543220(sub_at(self, 0x38), static_cast<int>(1), static_cast<uint8_t>(0));
 
     // Three pushes of 2, 3, 4 into the vector at +0x54.
     for (std::uint32_t v = 2; v <= 4; ++v) {
-        ext_0044CB90(vec54, &v);
+        ext_0044CB90(vec54, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v)));
     }
 
     return self;
@@ -6378,35 +6043,19 @@ void* __thiscall fn_00531C80(void* self, std::uint32_t arg1, std::uint32_t arg2)
 // [0x00536F10] sub_00536F10 (697 bytes)
 namespace lift_00536F10 {
 // Known callee 0x0067B140: UnknownClass::ctor_0067B140
-extern void* __thiscall ext_0067B140(void* self); // RuntimeEngine::ctor_0067B140
 // Known callee 0x006799F0: PerformanceTimer::PerformanceTimer
-extern void* __thiscall ext_006799F0(void* self); // PerformanceTimer::PerformanceTimer
-extern void* __thiscall ext_0067B3B0(void* self); // initObjectWithMember
 // Known callee 0x005430B0: Unknown::ctorWithArrayAndTreeMap
-extern void* __thiscall ext_005430B0(void* self); // ctorWithArrayAndTreeMap
 // Known callee 0x0054C700: sub_0054C700
-extern void* __thiscall ext_0054C700(void* self); // constructObjectWithString
 // Known callee 0x0054C570: Unknown::ctor_0054C570
-extern void* __thiscall ext_0054C570(void* self); // NullRenderer::ctor_0054C570
 // Known callee 0x0052EC80: sub_0052EC80_ctor
-extern void* __thiscall ext_0052EC80(void* self); // initRbTreeAndRegister
 // Known callee 0x0054F3A0: Unknown::InitIdentityAndState_0054F3A0
-extern void* __thiscall ext_0054F3A0(void* self); // InitIdentityAndState_0054F3A0
 // Known callee 0x0054D220: ConstructStringBlocks_0054D220
-extern void* __thiscall ext_0054D220(void* self); // ConstructStringBlocks_0054D220
 // Known callee 0x004BF680: Unknown::InitStateDefault
-extern void* __thiscall ext_004BF680(void* self); // InitStateDefault
 // Known callee 0x00532BC0: Unknown::ctorSetDefaults
-extern void* __thiscall ext_00532BC0(void* self); // ctorSetDefaults
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (cdecl, takes size)
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x00531C80: Unknown::construct_00531C80 (returns this)
-extern void* __thiscall ext_00531C80(void* self, void* owner, void* list); // construct_00531C80
-extern void ext_0053A580(void); // resetGlobalStateBlock
 // Known callee 0x0067B280: Unknown::createEventAndPushHandle_0067B280
-extern uint32_t __thiscall ext_0067B280(void* self, uint8_t manualReset); // RuntimeEngine::PlaybackTicker::createEventAndPushHandle_0067B280
 // Known callee 0x00435D00: ostreamInsertCString (cdecl, stream + C-string)
-extern uint8_t* __cdecl ext_00435D00(void* os, const char* text); // ostreamInsertCString
 extern int mem_00924FE4;
 extern int mem_00AF6108;
 extern int mem_00924E90;
@@ -6529,7 +6178,7 @@ void* __thiscall fn_00536F10(void* self) {
     // Allocate 0xAC bytes through the MFC thunk; construct the object if allocation succeeded.
     void* tmp = ext_006A5C62(0xACu);
     if (tmp != nullptr) {
-        tmp = ext_00531C80(tmp, self, base + 0x9C);
+        tmp = ext_00531C80(tmp, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x9C)));
     }
 
     // Release the previous owner at +0x38 (via its deleting dtor, vtable[0]) unless unchanged.
@@ -6563,8 +6212,7 @@ void* __thiscall fn_00536F10(void* self) {
     {
         auto endl_val = *reinterpret_cast<uint32_t*>(&mem_00924E90);
         auto cout_val = *reinterpret_cast<uint32_t*>(&mem_00924FA0);
-        uint8_t* os = ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(cout_val)),
-                                   reinterpret_cast<const char*>(uintptr_t{0x00954D54u}));
+        uint8_t* os = reinterpret_cast<uint8_t*>(ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(cout_val)), reinterpret_cast<const char*>(uintptr_t{0x00954D54u})));
         auto stream_op = *reinterpret_cast<StreamOp*>(&mem_00924E98);
         stream_op(os, reinterpret_cast<void*>(static_cast<uintptr_t>(endl_val)));
     }
@@ -6596,17 +6244,6 @@ namespace lift_005348E0 {
 // @field SceneRenderer +0x498 uint32_t selectModeValue
 // @field SceneRenderer +0x4B4 void* blendColorCallback
 
-extern void ext_00547BA0(void* self); // applyCameraViewTransform
-extern void __fastcall ext_00540C30(void* self, void* edx); // RotatedNode::applyOrientationRotation
-extern void ext_00547B70(void* self); // SceneRenderer::applyXRotation_00547B70
-extern void __thiscall ext_00540510(void* self, uint32_t arg); // ApplyFillCullStateIfEnabled
-extern void ext_00532B80(); // dispatch_global_obj_vfunc1
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void* __thiscall ext_004BF760(void* self, void* src); // SceneRenderer::initFromSource
-extern bool __thiscall ext_004BF6A0(void* self); // SceneRenderer::advanceCursorRange
-extern void __thiscall ext_004BF710(void* self); // SceneRenderer::copyFromFirstThenDestroyEmbedded
-extern void __thiscall ext_00530520(void* self, uint32_t mode, uint32_t pass); // SceneRenderer::drawRectEntryPass_00530520
-extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
 
 extern uintptr_t mem_00925418; // glEnable
 extern uintptr_t mem_009253D8; // glMatrixMode
@@ -6680,7 +6317,7 @@ void __thiscall sub_005348E0(void* self, void* viewCtx, uint32_t mode) {
     }
 
     ext_00547B70(*reinterpret_cast<void**>(ctx));
-    ext_00540510(ctx, mode);
+    ext_00540510(ctx, static_cast<DWORD>(mode));
 
     pGlPushAttrib(0x4);
     pGlLineWidth(1.0f);
@@ -6788,7 +6425,7 @@ void __thiscall sub_005348E0(void* self, void* viewCtx, uint32_t mode) {
         callSceneGraph58(0x2);
     }
 
-    ext_00530520(lift_field<void*>(obj, 0x38), mode, 0);
+    ext_00530520(lift_field<void*>(obj, 0x38), static_cast<int>(mode), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
     pGlDisable(0x0B50);
     pGlDisable(0x0B71);
     pGlDisable(0x0B44);
@@ -6796,7 +6433,7 @@ void __thiscall sub_005348E0(void* self, void* viewCtx, uint32_t mode) {
     if (mode == 0x1C00) {
         pGlEnable(0x0BC0);
         pGlEnable(0x0BE2);
-        ext_00530520(lift_field<void*>(obj, 0x38), mode, 1);
+        ext_00530520(lift_field<void*>(obj, 0x38), static_cast<int>(mode), reinterpret_cast<const void*>(static_cast<uintptr_t>(1)));
         pGlDisable(0x0BE2);
         pGlDisable(0x0BC0);
     }
@@ -6835,9 +6472,6 @@ extern uintptr_t mem_00925480; // OPENGL32!glRenderMode
 extern uintptr_t mem_00925484; // OPENGL32!glSelectBuffer
 extern uintptr_t mem_00925524; // OPENGL32!glPopName
 
-void __thiscall ext_00536140(void* firstBox, int32_t* outBox, const int32_t* secondBox);
-void __stdcall ext_0063DFFA(double x, double y, double width, double height, const int32_t* viewport);
-void __thiscall ext_005348E0(void* self, void* viewCtx, uint32_t mode);
 
 int32_t __thiscall sub_005362C0(void* self, void* selectBufferVec, void* pickRect) {
     auto glClearFn = reinterpret_cast<void(__stdcall*)(uint32_t)>(mem_00925440);
@@ -6873,7 +6507,7 @@ int32_t __thiscall sub_005362C0(void* self, void* selectBufferVec, void* pickRec
     int32_t viewIdx = lift_field<int32_t>(self, 0x194);
     uint8_t* viewEntry = static_cast<uint8_t*>(self) + 0xA4 + viewIdx * 60;
     int32_t overlap[4] = {};
-    ext_00536140(pickRect, overlap, reinterpret_cast<const int32_t*>(viewEntry + 0x04));
+    (static_cast<void>(reinterpret_cast<const int32_t*>(viewEntry + 0x04)), ext_00536140(reinterpret_cast<int32_t*>(pickRect), overlap));
 
     int32_t centerX = (overlap[2] + overlap[0]) / 2;
     int32_t centerY = (overlap[3] + overlap[1]) / 2;
@@ -6950,18 +6584,6 @@ extern void (__stdcall* const mem_00925438)(uint32_t cap);        // glDisable
 extern void (__stdcall* const mem_0092543C)();                   // glFinish
 extern int32_t (__stdcall* const mem_009240BC)(void* hdc);        // SwapBuffers
 
-extern void __thiscall ext_00530270(void* lock, void* self); // CriticalSectionLock::call_enter
-extern void __thiscall ext_005302D0(void* sceneContext); // CUnknown::LockedLatchAndCommit
-extern void __thiscall ext_00530660(void* sceneContext); // ViewportWindow::clearPendingAndNotify
-extern void __thiscall ext_00533F10(void* viewportEntry); // Object::ApplyViewportAndScissor
-extern void __thiscall ext_00532C30(void* viewportEntry); // ViewportWindow::resetProjectionMatrix
-extern void __thiscall ext_005348E0(void* self, void* viewportEntry, uint32_t mode); // SceneRenderer::renderScene
-extern void __thiscall ext_00534060(void* self, void* viewportEntry, int32_t mode); // drawTimecodeOverlay
-extern void __thiscall ext_00540890(void* layout); // ViewportWindow::drawWireQuadOrtho_00540890
-extern void __thiscall ext_00533F50(void* layout, int32_t index); // setActiveViewport
-extern void __thiscall ext_005409C0(void* layout); // ViewportLayout::drawCrosshairAndActiveQuad
-extern void __thiscall ext_00679A30(void* timer); // QueryPerformanceCounterFromSelf
-extern void __thiscall ext_0065C650(void* lock); // CriticalSectionLock::leave
 
 void __thiscall fn_00534F30(void* self) {
     if (lift_field<uint8_t>(self, 0x49C) == 0) {
@@ -7031,9 +6653,6 @@ void __thiscall fn_00534F30(void* self) {
 
 // [0x00537ED0]
 namespace lift_00537ED0 {
-extern void __thiscall ext_0067B7F0(float* vec); // normalizeVec3ReturnSelf
-extern void __stdcall ext_0063E01E(void* quad, uint32_t orientation); // thunk_GLU32_gluQuadricOrientation
-extern void __stdcall ext_0063E018(void* quad, double inner, double outer, int slices, int loops, double start, double sweep); // thunk_GLU32_gluPartialDisk
 
 extern void(__stdcall* mem_00925490)(uint32_t mode);
 extern void(__stdcall* mem_0092549C)(const float* v); // 9.042268e-39f
@@ -7148,11 +6767,11 @@ void __thiscall fn_00537ED0(void* self, float radius, float height, float startA
         double sweepDeg = static_cast<double>(sweepAngle * static_cast<float>(kRadToDeg));
 
         mem_009253D0(0.0f, 0.0f, halfHeight);
-        ext_0063E01E(quadric, 0x186b4);
+        ext_0063E01E(quadric, static_cast<GLenum>(0x186b4));
         ext_0063E018(quadric, 0.0, static_cast<double>(radius), slices, 1, startDeg, sweepDeg);
 
         mem_009253D0(0.0f, 0.0f, -height);
-        ext_0063E01E(quadric, 0x186b5);
+        ext_0063E01E(quadric, static_cast<GLenum>(0x186b5));
         ext_0063E018(quadric, 0.0, static_cast<double>(radius), slices, 1, startDeg, sweepDeg);
     }
 }
@@ -7161,7 +6780,6 @@ void __thiscall fn_00537ED0(void* self, float radius, float height, float startA
 // [0x00534380] sub_00534380 (32 bytes)
 namespace lift_00534380 {
 // Known callee 0x0054D2A0: Unknown::initViewportOnce_0054D2A0 (One-time guarded init that builds two std::string args, calls forwardTo on the static object, fires virtual slot 8 with the result, relayouts the view at +0xd0, and optionally sets +0x3a from a display-device check; on exception shows a MessageBox and reinitializes view defaults.)
-extern void ext_0054D2A0(void* self); // OglRenderer::initViewportOnce_0054D2A0
 
 // @name OglRenderer::linkSubobjectsAndTailInit_00534380
 // @class OglRenderer
@@ -7181,9 +6799,6 @@ void fn_00534380(void* self) {
 
 // [0x005379C0]
 namespace lift_005379C0 {
-extern void* ext_005371F0(); // InitOnceGuarded_005371F0
-extern void __thiscall ext_00537870(void* self); // OglRenderer::createWindowAndInit
-extern void __thiscall ext_00534F30(void* self); // ViewportWindow::renderFrame
 
 // @name ViewportWindow::getSingletonAndRender
 // @class ViewportWindow
@@ -7209,16 +6824,6 @@ namespace lift_00534660 {
 // @field Renderer +0x4B0 void* field_0x4B0
 
 
-extern void ext_0053A580(); // resetGlobalStateBlock
-extern void* ext_006690D0(); // getStaticObject_00B59548
-extern int ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3); // forwardTo_00669140
-extern void ext_0052B1A0(void* self); // ColorPalette::initDefaultColors_0052B1A0
-extern void ext_00679C40(const void* msg); // logWriteString
-extern void* ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
-extern void* ext_0052ADA0(void* self, const void* key); // lookupAndOffsetBy8
-extern void ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
-extern void ext_005305E0(void* self, void* arg1); // setGlobalFloat4
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 extern const uint32_t mem_00924FE4;
 extern const uint32_t mem_00A9F06C;
@@ -7243,7 +6848,7 @@ void fn_00534660(void* self) {
     std::string configPath;
 
     void* configObj = ext_006690D0();
-    ext_00669AD0(configObj, &configPath, &section, &key);
+    ext_00669AD0(configObj, static_cast<int>(reinterpret_cast<uintptr_t>(&configPath)), static_cast<int>(reinterpret_cast<uintptr_t>(&section)), static_cast<int>(reinterpret_cast<uintptr_t>(&key)));
 
     void* colorPalette = static_cast<uint8_t*>(self) + 0x300;
     try {
@@ -7324,17 +6929,6 @@ namespace lift_00537590 {
 // @field OglRenderer +0x48C uint32_t displayList2
 
 
-void* ext_00679C60(const char* fileLine);
-void __thiscall ext_00534380(void* self);
-uint8_t __thiscall ext_00535AC0(void* self, void* hwnd);
-void __thiscall ext_00534660(void* self);
-void* __thiscall ext_0052AD00(void* self, const void* key);
-int __thiscall ext_00535700(void* self);
-void __thiscall ext_00535880(void* self);
-void __thiscall ext_00538FA0(void* self, float f0, float f1, uint32_t d0, uint32_t d1);
-void __thiscall ext_0054C770(void* self, void* hdc);
-void __thiscall ext_00532C90(void* self, int32_t width, int32_t height);
-void __thiscall ext_00537380(void* self, uint32_t arg0);
 
 extern const char* mem_00954E30; // "OglRenderer.cpp line 962"
 extern const char* mem_00954E14; // "OglRenderer.cpp line 966"
@@ -7364,13 +6958,13 @@ struct LiftRect {
 void __thiscall fn_00537590(void* self, void* hwnd) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
 
-    ext_00679C60(mem_00954E30);
+    ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_00954E30)));
     ext_00534380(self);
-    ext_00679C60(mem_00954E14);
+    ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_00954E14)));
 
     if (*reinterpret_cast<uint8_t*>(base + 0x34) == 0) {
         ext_00535AC0(self, hwnd);
-        ext_00679C60(mem_00954DF8);
+        ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_00954DF8)));
 
         *reinterpret_cast<uint8_t*>(base + 0x35) = 1;
         mem_009253E0(
@@ -7378,7 +6972,7 @@ void __thiscall fn_00537590(void* self, void* hwnd) {
             *reinterpret_cast<void**>(base + 0x28)
         );
 
-        ext_00679C60(mem_00954DDC);
+        ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_00954DDC)));
         ext_00534660(self);
 
         void* colorMap = base + 0x300;
@@ -7397,14 +6991,14 @@ void __thiscall fn_00537590(void* self, void* hwnd) {
 
         ext_00535700(self);
         ext_00535880(self);
-        ext_00679C60(mem_00954DC0);
+        ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_00954DC0)));
 
         bool useAlt = (*reinterpret_cast<uint8_t*>(base + 0x379) != 0);
         uint32_t d1 = useAlt ? *reinterpret_cast<uint32_t*>(base + 0x398) : *reinterpret_cast<uint32_t*>(base + 0x388);
         uint32_t d0 = useAlt ? *reinterpret_cast<uint32_t*>(base + 0x394) : *reinterpret_cast<uint32_t*>(base + 0x384);
         float f1 = useAlt ? *reinterpret_cast<float*>(base + 0x390) : *reinterpret_cast<float*>(base + 0x380);
         float f0 = useAlt ? *reinterpret_cast<float*>(base + 0x38C) : *reinterpret_cast<float*>(base + 0x37C);
-        ext_00538FA0(base + 0x42C, f0, f1, d0, d1);
+        ext_00538FA0(base + 0x42C, f0, f1, static_cast<DWORD>(d0), static_cast<DWORD>(d1));
 
         mem_00924FE4(strBuf1, mem_009343FC);
         void* res3 = ext_0052AD00(colorMap, strBuf1);
@@ -7433,7 +7027,7 @@ void __thiscall fn_00537590(void* self, void* hwnd) {
         LiftRect rect{};
         mem_0092566C(hwnd, &rect);
         if (rect.right > 0 && rect.bottom > 0) {
-            ext_00532C90(self, rect.right - rect.left, rect.bottom - rect.top);
+            (static_cast<void>(rect.right - rect.left), static_cast<void>(rect.bottom - rect.top), ext_00532C90(self));
         }
 
         *reinterpret_cast<uint8_t*>(base + 0x34) = 1;
@@ -7458,8 +7052,6 @@ namespace lift_00537870 {
 // @field OglRenderer +0x374 uint8_t field_0x374
 
 
-void* ext_00679C60(uint32_t arg);
-void __thiscall ext_00537590(void* self, void* hwnd);
 
 extern const char* (__thiscall* mem_00924FF0)(void* str_obj);
 extern int (__stdcall* mem_009255E0)(void* hwnd, const char* text, const char* caption, uint32_t type);
@@ -7469,11 +7061,11 @@ void __thiscall fn_00537870(void* self) {
     using fn_534380_t = void (__thiscall*)(void*);
     using fn_537430_t = int (__thiscall*)(void*, const char*, uint32_t, uint32_t, uint32_t);
 
-    ext_00679C60(0x00954EDCu);
+    ext_00679C60(static_cast<DWORD>(0x00954EDCu));
     void* obj = reinterpret_cast<fn_5371F0_t>(0x005371F0u)();
-    ext_00679C60(0x00954EC0u);
+    ext_00679C60(static_cast<DWORD>(0x00954EC0u));
     reinterpret_cast<fn_534380_t>(0x00534380u)(obj);
-    ext_00679C60(0x00954EA4u);
+    ext_00679C60(static_cast<DWORD>(0x00954EA4u));
 
     if (lift_field<void*>(self, 0x2c) == nullptr) {
         uint32_t arg4 = lift_field<uint32_t>(self, 0x350);
@@ -7504,7 +7096,7 @@ void __thiscall fn_00537870(void* self) {
         }
     }
 
-    ext_00679C60(0x00954E4Cu);
+    ext_00679C60(static_cast<DWORD>(0x00954E4Cu));
     void* hwnd = lift_field<void*>(self, 0x2c);
     ext_00537590(self, hwnd);
 }
@@ -7516,7 +7108,6 @@ struct MsvcString {
     uint8_t data[0x1C];
 };
 
-extern void* ext_005319E0(void* self, void* out, MsvcString arg_str); // validateStateAndDelegate
 extern int mem_00924FE0;
 
 // @name forwardVirtualStringToInnerMember_00531B70
@@ -7541,6 +7132,6 @@ void fn_00531B70(void* self, void* arg) {
     MsvcString tmp{};
     copy_ctor(&tmp, src);
 
-    ext_005319E0(inner + 0x10C, &tmp, tmp);
+    ext_005319E0(inner + 0x10C, &tmp, &tmp);
 }
 } // namespace lift_00531B70

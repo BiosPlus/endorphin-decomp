@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/classes/Transform.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00593630]
 namespace lift_00593630 {
-extern void ext_00587880(void* self); // IdentityNode::vfunc_33
 
 // @name Transform::vfunc_33
 // @class Transform
@@ -36,16 +36,10 @@ void fn_00593630(void* self) {
 // [0x00593AE0] Transform::vfunc_22 (299 bytes)
 namespace lift_00593AE0 {
 // Known callee 0x00582A70: Matrix4x4::isIdentity (Checks whether a 4x4 float matrix is the identity matrix within 1e-6 tolerance.)
-extern bool ext_00582A70(void* self, float tolerance); // Matrix4x4::isIdentity
 // Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
-extern void* ext_006404E0(void* self, const char* name); // createChild_006404E0
 // Known callee 0x005937B0: nameForKind (Builds a std::string into out from a kind index (0..3 pick global C strings, 3 delegates to kind 2, else empty).)
-extern void* ext_005937B0(void* out, uint32_t kind); // nameForKind
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-extern void* ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void ext_0067F040(void* dst, void* value); // setNamedVec3Children
 extern int mem_00B40640;
 extern int mem_0094CE80;
 extern int mem_00A9F34C;
@@ -80,7 +74,7 @@ void fn_00593AE0(void* self, void* parent) {
 
     // Kind 2 with an identity matrix (tolerance 1e-6) needs no further work.
     if (kind == 2 &&
-        ext_00582A70(matrix, std::bit_cast<float>(static_cast<uint32_t>(mem_0094CE80)))) {
+        ext_00582A70(matrix, static_cast<uint32_t>(std::bit_cast<float>(static_cast<uint32_t>(mem_0094CE80))))) {
         return;
     }
 
@@ -88,7 +82,7 @@ void fn_00593AE0(void* self, void* parent) {
 
     // Name string (MSVC std::string layout, 0x18 bytes).
     alignas(8) unsigned char name_str[0x18];
-    ext_005937B0(name_str, kind);
+    ext_005937B0(reinterpret_cast<std::string*>(name_str), kind);
 
     if (kind != 2) {
         void* slot = ext_00640110(child, lift_slot<const char*>(mem_00A9F8D8));
@@ -105,7 +99,7 @@ void fn_00593AE0(void* self, void* parent) {
     };
     for (int i = 0; i < 4; ++i) {
         void* const item = ext_006404E0(child, names[i]);
-        ext_0067F040(static_cast<unsigned char*>(matrix) + 0x10 * i, item);
+        (static_cast<void>(item), ext_0067F040(static_cast<unsigned char*>(matrix) + 0x10 * i));
     }
 
     // Destroy the name string.
@@ -131,10 +125,6 @@ extern uint32_t mem_00A9F3F0;
 extern uint32_t mem_00A9F3F4;
 extern uint32_t mem_00A9F8D8;
 
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t key, uint32_t a2, uint32_t a3); // findNamedEntryValue_0063F530
-extern float* __cdecl ext_0067EFD0(void* out_buf, uint32_t node); // lookupVec3ByKey
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
-extern uint32_t __cdecl ext_00593710(uint8_t str_val[28]); // ClassifyStringToken
 
 static bool is_sentinel_00593910(uint32_t ptr) {
     return ptr == 0x00B53A34u || ptr == 0x00B53B30u || ptr == 0x00B53AB0u ||
@@ -192,7 +182,7 @@ void __thiscall fn_00593910(void* self, void* arg0) {
         row += 4;
     }
 
-    uint32_t item = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), mem_00A9F8D8);
+    uint32_t item = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8D8)));
     void* item_ptr = reinterpret_cast<void*>(static_cast<uintptr_t>(item));
     void** item_vtbl = *reinterpret_cast<void***>(item_ptr);
     using GetStrFn = void (__thiscall*)(void*, void*);
@@ -202,6 +192,6 @@ void __thiscall fn_00593910(void* self, void* arg0) {
         uint8_t data[28];
     } str_val;
     get_str(item_ptr, &str_val);
-    lift_field<uint32_t>(self, 0xEC) = ext_00593710(str_val.data);
+    lift_field<uint32_t>(self, 0xEC) = static_cast<uint32_t>(ext_00593710(str_val.data));
 }
 } // namespace lift_00593910

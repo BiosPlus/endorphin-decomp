@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_860000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00864AF0] sub_00864AF0 (144 bytes)
 namespace lift_00864AF0 {
-extern int32_t ext_00864430(uint32_t, uint32_t, uint32_t, uint32_t,
-                                uint32_t, uint32_t, uint32_t, uint32_t);
 extern int mem_00AB98EC;
 
 // @name chunkedRangeDispatch
@@ -29,10 +28,7 @@ int32_t fn_00864AF0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
         }
         uint16_t half = static_cast<uint16_t>(chunk >> 1);
 
-        int32_t rc = ext_00864430(a0, a1, a2, a3,
-                                  static_cast<uint32_t>(offset),
-                                  static_cast<uint32_t>(half),
-                                  cursor, a7);
+        int32_t rc = ext_00864430(a0, a1, a2, a3, static_cast<uint16_t>(static_cast<uint32_t>(offset)), static_cast<uint16_t>(static_cast<uint32_t>(half)), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cursor)), a7);
         if (rc != 0) {
             return rc;
         }

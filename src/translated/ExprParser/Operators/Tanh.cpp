@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Tanh.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // Known callee 0x006A73DE: thunk_MSVCR80__CItanh (IAT jump thunk forwarding to MSVCR80!_CItanh.)
 // The lift uses std::tanh directly, so this extern is kept only for reference.
-extern "C" void ext_006A73DE(); // thunk_MSVCR80__CItanh
 
 // [0x006A1C90] ExprParser::Operators::Tanh::vfunc_3 (56 bytes)
 // @name ExprParser::Operators::Tanh::vfunc_3

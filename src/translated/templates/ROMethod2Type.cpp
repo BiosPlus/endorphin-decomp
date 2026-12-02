@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/templates/ROMethod2Type.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void ext_00671F30(uint32_t); // initOutputBufferWithGlobal
 
 // [0x006922F0]
 // @name ExprParser::ROMethod2Type::vfunc_49
@@ -12,6 +12,6 @@ uint32_t __stdcall fn_006922F0(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint
     (void)arg2;
     (void)arg3;
     (void)arg4;
-    ext_00671F30(arg1);
+    ext_00671F30(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(arg1)));
     return arg1;
 }

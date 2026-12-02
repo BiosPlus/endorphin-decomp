@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/Effector.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Effector.h"
 #include <cstddef>
 #include <cstdint>
@@ -57,8 +58,6 @@ extern char mem_00A93768;
 extern char mem_00A93790;
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* obj, std::ptrdiff_t vfdelta, const void* srcType,
-                              const void* dstType, int isReference);
 
 // Known callee 0x00603230: ClampedRateDispatch (not called from this function's disassembly; kept for reference.)
 
@@ -85,7 +84,7 @@ inline std::uint32_t& slot32(void* base, std::size_t off) {
 // @field Effector +0x58 float field_0x58
 // @field Effector +0x5C uint32_t field_0x5c
 void fn_00603020(void* self, void* src) {
-    void* s = ext_006A6E9E(src, 0, &mem_00A93768, &mem_00A93790, 1);
+    void* s = ext_006A6E9E(src, static_cast<int32_t>(0), &mem_00A93768, &mem_00A93790, static_cast<int32_t>(1));
 
     slot32(self, 0x34) = slot32(s, 0x44);
     slot32(self, 0x4C) = slot32(s, 0x48);
@@ -104,10 +103,8 @@ void fn_00603020(void* self, void* src) {
 // [0x00603720] Effector::vfunc_33 (72 bytes)
 namespace lift_00603720 {
 // Known callee 0x00603230: ClampedRateDispatch (Calls vtbl[8] on the object at self+0x04 (arg self+0x34) and computes x = result - self+0x2C, stores x to self+0x30, then clamps -x*self+0x4C into [-self+0x50, self+0x50] and dispatches it through vtbl[4]; then dispatches self+0x2C through vtbl[5].)
-void ext_00603230(void* self);
 
 // Known callee 0x00603130: Unknown::blendVirtualSamplesWithEpsilon_00603130 (metadata-only; not called from this function's disassembly.)
-void ext_00603130(void* self, float t);
 
 // @name Effector::vfunc_33
 // @class Effector
@@ -201,7 +198,6 @@ namespace lift_006032F0 {
 // @field Effector +0x54 float field_0x54
 
 
-extern uint32_t __thiscall ext_005DFAD0(void* self, uint32_t key, const void* name); // NestedTreeMap::lowerBoundValue
 
 void __thiscall fn_006032F0(void* self, uint32_t key) {
     uint32_t lookupKey = lift_field<uint32_t>(self, 0x08);
@@ -223,8 +219,6 @@ void __thiscall fn_006032F0(void* self, uint32_t key) {
 
 // [0x00603830]
 namespace lift_00603830 {
-extern void __thiscall ext_0067DAD0(void* self, float* mat); // extractMat3FromMat4
-extern void __thiscall ext_00694B60(void* self, int index, float* outVec); // EulerAnglesFromHMatrixReordered
 
 extern const double mem_0092C528; // 0.001000000047
 extern const double mem_0092A270; // 1
@@ -248,7 +242,7 @@ void __thiscall Effector_vfunc_31(void* self, float* outVec, void* arg1) {
     };
 
     ext_0067DAD0(arg1, mat);
-    ext_00694B60(mat, 0, vec3);
+    ext_00694B60(reinterpret_cast<const float*>(mat), 0, vec3);
 
     float val = -vec3[0];
 

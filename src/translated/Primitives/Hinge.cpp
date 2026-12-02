@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/Hinge.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // glPushAttrib (OPENGL32, stdcall).
 extern "C" void (*mem_0092546C)(unsigned int mask);
@@ -35,7 +36,6 @@ extern "C" const double mem_00955C68; // 0.133
 extern "C" const double mem_00955C70; // 0.116
 extern "C" const double mem_00955C78; // 0.033
 extern "C" const double mem_0092C528; // 0.001
-extern "C" void ext_0053A930(); // GetColorForFlags_0053A930
 extern "C" int mem_009553B0;
 
 extern "C" int mem_009553B0;
@@ -160,8 +160,6 @@ void fn_0053BED0(void* self, uint32_t value) {
 
 // [0x0053BE10] Primitives::Hinge::vfunc_13 (105 bytes)
 namespace lift_0053BE10 {
-extern void ext_00538550(void* self, float a, int32_t b, int32_t c); // SetFloatAndFlagBytes
-extern void ext_0053A050(void* self, float a, float b, int32_t c, int32_t d); // buildHelixAndAxisAngle_0053A050
 
 // @name Primitives::Hinge::vfunc_13
 // @class Primitives::Hinge
@@ -177,7 +175,7 @@ void fn_0053BE10(void* self) {
 
     // The original multiplies by the double constant 0.1 (mem_0092C508) and rounds to float.
     const float a = static_cast<float>(static_cast<double>(f) * 0.1);
-    ext_00538550(static_cast<uint8_t*>(self) + 0xA0, a, 0, 0);
+    ext_00538550(static_cast<uint8_t*>(self) + 0xA0, a, static_cast<uint8_t>(0), static_cast<uint8_t>(0));
 
     // Second call: scale by 0.05 (mem_00932470) and 2.0 (mem_009559A0, float 2.0),
     // then pass the integer literals 5 and 10.
@@ -198,10 +196,6 @@ namespace lift_0053DC50 {
 // @field Primitives::Hinge +0xa0 subobject field_0xa0
 // @field Primitives::Hinge +0xbc subobject field_0xbc
 
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
-extern void ext_00538550(void* self, float arg1, uint32_t arg2, uint32_t arg3); // SetFloatAndFlagBytes
-extern void ext_0053A050(void* self, float arg1, float arg2, uint32_t arg3, uint32_t arg4); // buildHelixAndAxisAngle_0053A050
-extern void* ext_005371F0(); // InitOnceGuarded_005371F0
 
 extern double mem_0092C508; // 0.1000000015
 extern double mem_00932470; // 0.05000000075
@@ -238,12 +232,12 @@ void fn_0053DC50(void* self, uint32_t arg1, void* arg2, uint32_t arg3) {
     *reinterpret_cast<float*>(s + 0x3c) = val;
 
     float scaled_a0 = static_cast<float>(static_cast<double>(val) * mem_0092C508);
-    ext_00538550(s + 0xa0, scaled_a0, 0, 0);
+    ext_00538550(s + 0xa0, scaled_a0, static_cast<uint8_t>(0), static_cast<uint8_t>(0));
 
     float v3c = *reinterpret_cast<float*>(s + 0x3c);
     float scaled_5c_1 = static_cast<float>(static_cast<double>(v3c) * mem_00932470);
     float scaled_5c_2 = static_cast<float>(static_cast<double>(v3c) * mem_009559A0);
-    ext_0053A050(s + 0x5c, scaled_5c_2, scaled_5c_1, 5, 10);
+    ext_0053A050(s + 0x5c, scaled_5c_2, scaled_5c_1, static_cast<int32_t>(5), static_cast<int32_t>(10));
 
     uint8_t str_buf[32]{};
     reinterpret_cast<void(*)(void*, uint32_t)>(static_cast<uintptr_t>(mem_00924FE4))(str_buf, 0x9349fc);

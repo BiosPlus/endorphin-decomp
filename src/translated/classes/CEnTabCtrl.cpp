@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CEnTabCtrl.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CEnTabCtrl.h"
 
 // [0x00416010] CEnTabCtrl::vfunc_85 (46 bytes)
@@ -39,9 +40,7 @@ extern DWORD fn_00416010(void* self, int arg) {
 // [0x00415F00] CEnTabCtrl::vfunc_84 (151 bytes)
 namespace lift_00415F00 {
 // Tail-jump target outside the 151-byte body (je/jne at 0x415F1E).
-extern uint32_t ext_00415FDA();
 // Lifted callee 0x00415E30: ScaleRgbBytesClamped(packed, scale).
-extern uint32_t ext_00415E30(uint32_t packed, float scale_in); // ScaleRgbBytesClamped
 extern int mem_00AC9CD8;     // global flag word
 extern void* mem_00925680;   // IAT slot holding USER32!GetSysColor
 extern float mem_0092C8C0;   // 1.4f scale constant
@@ -86,15 +85,10 @@ uint32_t fn_00415F00(void* self, uint32_t arg) {
 // [0x00416680] CEnTabCtrl::vfunc_82 (126 bytes)
 namespace lift_00416680 {
 // Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
-extern uint32_t ext_006A6004(uint32_t arg); // thunk_MFC80_ord_2367
 // Known callee 0x006A6172: thunk_MFC80_ord_2264 (IAT jump thunk forwarding to MFC80!ord_2264.)
-extern void ext_006A6172(void* self, RECT* rc, uint32_t value); // thunk_MFC80_ord_2264
 // Known callee 0x00415D50: ScaleRgbByFactor_00415D50
-extern uint32_t ext_00415D50(uint32_t packed, float factor); // ScaleRgbByFactor_00415D50
 // Known callee 0x00415E30: ScaleRgbBytesClamped
-extern uint32_t ext_00415E30(uint32_t packed, float scale_in); // ScaleRgbBytesClamped
 // Known callee 0x006A61C6: thunk_MFC80_ord_2075 (IAT jump thunk forwarding to MFC80!ord_2075.)
-extern void ext_006A61C6(void* self, RECT* rc, uint32_t value); // thunk_MFC80_ord_2075
 // IAT slot holding USER32!CopyRect.
 extern int mem_00925670;
 
@@ -109,7 +103,7 @@ void fn_00416680(void* self, uint8_t* arg) {
     auto pCopyRect = reinterpret_cast<CopyRectFn>(static_cast<uintptr_t>(mem_00925670));
     pCopyRect(&rc, reinterpret_cast<const RECT*>(arg + 0x1c));
 
-    const uint32_t obj = ext_006A6004(*reinterpret_cast<uint32_t*>(arg + 0x18));
+    const uint32_t obj = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A6004(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(arg + 0x18))))));
 
     // Virtual call: vtable slot 84 (offset 0x150) on self, one argument of 0.
     using VFn = uint32_t(__thiscall*)(void*, uint32_t);
@@ -129,13 +123,9 @@ void fn_00416680(void* self, uint8_t* arg) {
 // [0x00416520] CEnTabCtrl::vfunc_83 (340 bytes)
 namespace lift_00416520 {
 // Lifted callee 0x006A6004: thunk_MFC80_ord_2367 (CDC::FromHandle-style: HDC -> CDC*).
-extern void* ext_006A6004(uint32_t hdc); // thunk_MFC80_ord_2367
 // Lifted callee 0x00415E30: ScaleRgbBytesClamped(packed, scale).
-extern uint32_t ext_00415E30(uint32_t packed, float scale_in); // ScaleRgbBytesClamped
 // Lifted callee 0x00415D50: ScaleRgbByFactor_00415D50(packed, factor).
-extern uint32_t ext_00415D50(uint32_t packed, float factor); // ScaleRgbByFactor_00415D50
 // Lifted callee 0x006A6172: thunk_MFC80_ord_2264 (CDC::FillSolidRect(const RECT*, COLORREF), thiscall on the CDC).
-extern void ext_006A6172(void* self, RECT* rc, uint32_t value); // thunk_MFC80_ord_2264
 // IAT slots (USER32 imports) and globals.
 extern int mem_00925694;   // IAT slot: USER32!SendMessageA
 extern int mem_00925670;   // IAT slot: USER32!CopyRect
@@ -166,7 +156,7 @@ void fn_00416520(void* self, void* item) {
     reinterpret_cast<CopyRectFn>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925670)))(
         &rc, &lift_field<RECT>(item, 0x1c));
 
-    void* dc = ext_006A6004(lift_field<uint32_t>(item, 0x18));
+    void* dc = ext_006A6004(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(item, 0x18))));
 
     // Virtual slot at byte offset 0x150 (method index 84) on self's vtable.
     void** vtbl = lift_field<void**>(self, 0);
@@ -231,11 +221,6 @@ struct TCITEMA32 {
     int32_t lParam;
 };
 
-void* ext_006A6004(void* hdc); // CDC::FromHandle
-uint32_t ext_00415D50(uint32_t packed, float factor);
-void ext_006A6172(void* pDC, const RECT32* lpRect, uint32_t crColor); // CDC::FillSolidRect
-void ext_006A6010(void* pDC, int32_t nIndex); // CDC::SetBkMode
-Size32* __cdecl ext_004160F0(Size32* out_size, void* str, void* dc, int32_t right);
 
 extern uint32_t mem_00925694; // USER32!SendMessageA
 extern uint32_t mem_00AC9CD8; // global flags
@@ -341,7 +326,7 @@ void __thiscall fn_004161B0(void* self, void* lpDrawItemStruct) {
                 uint32_t bandColor = (static_cast<uint32_t>(static_cast<uint8_t>(b)) << 16) |
                                      (static_cast<uint32_t>(static_cast<uint8_t>(g)) << 8) |
                                      static_cast<uint32_t>(static_cast<uint8_t>(r));
-                ext_006A6172(pDC, &rcBand, bandColor);
+                ext_006A6172(pDC, reinterpret_cast<const RECT*>(&rcBand), bandColor);
 
                 accR += stepR;
                 accG += stepG;
@@ -349,12 +334,12 @@ void __thiscall fn_004161B0(void* self, void* lpDrawItemStruct) {
             }
         }
     } else {
-        ext_006A6172(pDC, &rect, crFrom);
+        ext_006A6172(pDC, reinterpret_cast<const RECT*>(&rect), crFrom);
     }
 
     rect.left += 3;
     rect.top += (bSelected ? 1 : 0) + 3;
-    ext_006A6010(pDC, 1);
+    ext_006A6010(pDC, static_cast<uint32_t>(1));
 
     uint8_t cstrBuf[16];
     reinterpret_cast<CStringCtor_t>(mem_009242FC)(cstrBuf);

@@ -1,11 +1,7 @@
 // Translated C++20 unit: src/translated/ToolGraphics/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_005498E0(void* self); // QuadricRenderer::destroy
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void __fastcall ext_00549920(void* self); // HandleGraphic::destroyQuadric
-extern "C" void __fastcall ext_005499E0(void* self); // destroyHandleGraphicQuadrics
-extern "C" void __fastcall ext_0054A0E0(void* self); // dtor_0054A0E0
 
 // [0x0054A3B0] ToolGraphics::RotateHandleGraphic::vfunc_0 (30 bytes)
 // @name ToolGraphics::RotateHandleGraphic::vfunc_0

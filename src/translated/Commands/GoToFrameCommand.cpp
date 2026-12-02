@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/GoToFrameCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Commands_GoToFrameCommand.h"
 #include <ios>
 #include <new>
@@ -8,7 +9,6 @@
 
 // [0x0048E420] Commands::GoToFrameCommand::vfunc_3 (163 bytes)
 namespace lift_0048E420 {
-extern void* ext_00435D00(void* os, const char* text); // ostreamInsertCString
 // MSVCP80 import slots used by the original (ostringstream ctor/<</str()/dtor, and ostream::operator<<(int)).
 // Replaced here by std::ostringstream; the slot addresses are kept as references for differential mapping.
 extern int mem_00924E4C;

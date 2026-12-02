@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_5E0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x005E1360] sub_005E1360 (13 bytes)

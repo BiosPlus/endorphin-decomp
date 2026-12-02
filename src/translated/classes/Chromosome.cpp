@@ -1,13 +1,10 @@
 // Translated C++20 unit: src/translated/classes/Chromosome.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005141D0] Chromosome::vfunc_13 (189 bytes)
 namespace lift_005141D0 {
 // Callees
-extern DWORD ext_00512950(); // getStaticObject_00AEBE14
-extern void ext_0055DA20(DWORD self, DWORD a, DWORD b); // initDwordPair
-extern void ext_00661650(DWORD self, DWORD a); // call_DispatchSubcallByIndex
-extern void ext_0046F7D0(DWORD a); // initAndReturnObject
 
 // IAT slot for MSVCP80 operator==(const std::string&, const char*)
 extern bool (*mem_00924FC0)(DWORD str, const char* s);
@@ -32,17 +29,17 @@ DWORD fn_005141D0(void* self, DWORD arg1, DWORD arg2) {
             mem_00AEBE20 |= 1;
             mem_00AEBE1C = ext_00512950();
         }
-        ext_0055DA20(arg1, mem_00AEBE1C, static_cast<DWORD>(base + 0x04));
+        ext_0055DA20(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(arg1)), mem_00AEBE1C, static_cast<DWORD>(base + 0x04));
         return arg1;
     }
 
     if (mem_00924FC0(arg2, mem_009518E4)) {
         DWORD addr = (base + 0x14 != 0) ? static_cast<DWORD>(base + 0x18) : 0u;
-        ext_00661650(arg1, addr);
+        ext_00661650(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), reinterpret_cast<const void*>(static_cast<uintptr_t>(addr)));
         return arg1;
     }
 
-    ext_0046F7D0(arg1);
+    ext_0046F7D0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
     return arg1;
 }
 } // namespace lift_005141D0

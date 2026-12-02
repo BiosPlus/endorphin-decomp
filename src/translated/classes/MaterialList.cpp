@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/MaterialList.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -32,13 +33,6 @@ namespace lift_0052A940 {
 
 
 
-extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void __thiscall ext_0063F8D0(void* self); // clearOwnedObjects
-extern void __thiscall ext_00640270(void* self, void* name); // assignOrCreateChild
-extern void* __thiscall ext_005329A0(void* self, void* xmlNode); // saveNameColorAndFlagToXML_005329A0
-extern void __thiscall ext_0052A1C0(void* self); // TreeIterator::increment
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9F06C;
 extern const char* (__thiscall* mem_00924FF0)(void* self);
@@ -61,7 +55,7 @@ struct StdStringStorage {
 void* __thiscall fn_0052A940(void* self, void* arg) {
     char* base = static_cast<char*>(self);
 
-    void* r1 = ext_00640110(arg, mem_00A9F838);
+    void* r1 = ext_00640110(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
     ext_00427550(&r1, "NaturalMotion");
 
     ListIter it;
@@ -83,7 +77,7 @@ void* __thiscall fn_0052A940(void* self, void* arg) {
         }
 
         char* node = static_cast<char*>(it.node);
-        void* r2 = ext_00640110(child, mem_00A9F838);
+        void* r2 = ext_00640110(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         const char* s = mem_00924FF0(node + 0x0C);
         ext_0063F8D0(r2);
 

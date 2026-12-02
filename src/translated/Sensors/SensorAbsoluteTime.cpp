@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/Sensors/SensorAbsoluteTime.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // Base-class destructor body (0x005FF040), invoked with `this` in ECX.
-extern "C" void ext_005FF040(void* self); // destroyObjectAndFreeField
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // Used as the heap-free step of the scalar deleting destructor; takes one pointer argument.
-extern "C" void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Vtable installed at the start of the destructor (intermediate class vtable, 0x00976C34).
 extern "C" char mem_00976C34[];
 

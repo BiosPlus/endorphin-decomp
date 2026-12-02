@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RenderProperties.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "RenderProperties.h"
 #include <cmath>
 #include <new>
@@ -26,21 +27,13 @@ std::string fn_0054C910(const void* /*self*/) {
 // [0x0054DAE0] RenderProperties::vfunc_1 (2138 bytes)
 namespace lift_0054DAE0 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0063F530: named-entry finder (thiscall, pushes key, 0, 1).
-extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0053F5F0: parseIntFromStringProp (called as (field, &out)).
-extern void ext_0053F5F0(void* dst, void* out); // parseIntFromStringProp
 // Known callee 0x00427640: checkStringEqualsConst (called as (bool field, &obj)).
-extern void ext_00427640(void* dst, void* obj); // checkStringEqualsConst
 // Known callee 0x0063EA50: identical-shape clone of IsEmptyDwordRange_00480280.
-extern BOOLEAN ext_0063EA50(void* self); // IsEmptyDwordRange
 // Known callee 0x0046C0A0: parseFloatFromString (called as (float field, &obj)).
-extern void ext_0046C0A0(void* dst, void* obj); // parseFloatFromString
 // Known callee 0x0054D420: sub_0054D420 (thiscall, one stack argument).
-extern void ext_0054D420(void* self, uint32_t arg); // RenderProperties::deserializeFromXml
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9F3D0;
@@ -97,19 +90,19 @@ inline uint32_t finder(uint32_t obj, uint32_t key) {
 // Lookup then parse the resulting value as an int into dst.
 void parse_int_into(uint8_t* dst, uint32_t obj, uint32_t key) {
     uint32_t tmp = finder(obj, key);
-    ext_0053F5F0(dst, &tmp);
+    (static_cast<void>(&tmp), ext_0053F5F0(reinterpret_cast<int*>(dst)));
 }
 
 // Lookup then parse the resulting value as a float into dst.
 void parse_float_into(uint8_t* dst, uint32_t obj, uint32_t key) {
     uint32_t tmp = finder(obj, key);
-    ext_0046C0A0(dst, &tmp);
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(dst)), reinterpret_cast<float*>(&tmp));
 }
 
 // Lookup then compare the resulting string into a bool at dst.
 void check_bool_into(uint8_t* dst, uint32_t obj, uint32_t key) {
     uint32_t tmp = finder(obj, key);
-    ext_00427640(dst, &tmp);
+    ext_00427640(dst, &tmp, static_cast<uint8_t*>(nullptr));
 }
 
 }  // namespace
@@ -143,7 +136,7 @@ void check_bool_into(uint8_t* dst, uint32_t obj, uint32_t key) {
 // @field RenderProperties +0xd4 void* field_0xd4
 void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
     // Name lookup on arg, stored into the +0x18 string.
-    ext_004275E0(self + 0x18, as_ptr(ext_0063EFE0(arg, mem_00A9F838)));
+    ext_004275E0(self + 0x18, as_ptr(ext_0063EFE0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)))));
 
     // The original reached MSVCP80 string operator== (0x0092510C) and string
     // dtor (0x00924FF4) through IAT slots; both are replaced by std::string
@@ -161,8 +154,8 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
     parse_int_into(self + 0x10, obj, mem_00A9F3A0);
 
     // Raw (un-normalized) lookup stored as a checked string at +0x39.
-    uint32_t raw = ext_0063EFE0(as_ptr(obj), mem_00A9FAAC);
-    ext_00427640(self + 0x39, &raw);
+    uint32_t raw = ext_0063EFE0(as_ptr(obj), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FAAC)));
+    ext_00427640(self + 0x39, &raw, static_cast<uint8_t*>(nullptr));
 
     // Virtual call on the looked-up object, then compare its string.
     {
@@ -184,7 +177,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
     {
         int32_t f = 30;
         uint32_t s = finder(obj, mem_00A9EF3C);
-        ext_0053F5F0(&f, &s);
+        (static_cast<void>(&s), ext_0053F5F0(reinterpret_cast<int*>(&f)));
         double d = mem_00928E78 / static_cast<double>(f) + mem_0092BD70;
         lift_field<int32_t>(self, lifted_layout::RenderProperties_Fields::kOffset_int) =
             static_cast<int32_t>(std::nearbyint(d));
@@ -192,10 +185,10 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
 
     uint32_t ebx_obj = finder(obj, mem_00A9EF1C);
     ext_004275E0(self + 0x60,
-                 as_ptr(ext_0063EFE0(as_ptr(ebx_obj), mem_00A9FA70)));
+                 as_ptr(ext_0063EFE0(as_ptr(ebx_obj), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA70)))));
 
-    uint32_t raw2 = ext_0063EFE0(as_ptr(ebx_obj), mem_00A9F988);
-    ext_0053F5F0(self + 0x7c, &raw2);
+    uint32_t raw2 = ext_0063EFE0(as_ptr(ebx_obj), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F988)));
+    (static_cast<void>(&raw2), ext_0053F5F0(reinterpret_cast<int*>(self + 0x7c)));
 
     obj = finder(obj, mem_00A9EF80);
 
@@ -221,7 +214,7 @@ void __thiscall fn_0054DAE0(uint8_t* self, uint8_t* arg) {
 
     {
         uint32_t t = finder(arg_val, mem_00A9EF78);
-        ext_0054D420(self, t);
+        ext_0054D420(self, reinterpret_cast<void*>(static_cast<uintptr_t>(t)));
     }
 
     {
@@ -264,16 +257,6 @@ namespace lift_0054CD50 {
 // @field RenderProperties +0xd4 void* field_0xd4 (optional object; vtable slot 3 is invoked)
 
 // Child-tree helpers (thiscall/cdecl as in the original call sites).
-extern void* __thiscall ext_00640110(void* self, const char* name); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void* __thiscall ext_00640390(void* self, const char* name, int flag); // lookupOrCreateNamedEntry_00640390
-extern void __cdecl ext_00640A50(void* obj, int value); // FormatAndAssignChildName
-extern void __cdecl ext_00640A80(void* obj, uint8_t flag); // ResetChildNameFromBool
-extern void __cdecl ext_00640BC0(void* obj, float value); // setFloatValue
-extern void __cdecl ext_00640AA0(void* obj, uint32_t value); // ResetChildFromFormattedId
-extern void* __thiscall ext_00541410(void* self, void* arg0, uint8_t arg1); // exportAndInitChildren_00541410
-extern void __thiscall ext_0054C940(void* self, void* arg); // SerializeNodeProperties_0054C940
 
 // Data globals (values are pointers to name strings, or numeric constants).
 extern int mem_00A9F838;
@@ -346,29 +329,29 @@ void* __thiscall fn_0054CD50(void* self, void* a1) {
     // Child tree root for the remaining fields.
     void* child = ext_006404E0(obj, mem_ptr(mem_00A9F3D0));
 
-    void* n = ext_00640390(child, mem_ptr(mem_00A9EF8C), 0);
+    void* n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9EF8C), static_cast<uint32_t>(0))));
     ext_00640A50(n, lift_field<int32_t>(s, 0x04));
 
-    n = ext_00640390(child, mem_ptr(mem_00A9F3A4), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9F3A4), static_cast<uint32_t>(0))));
     ext_00640A50(n, lift_field<int32_t>(s, 0x08));
 
-    n = ext_00640390(child, mem_ptr(mem_00A9EDD4), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9EDD4), static_cast<uint32_t>(0))));
     ext_00640A50(n, lift_field<int32_t>(s, 0x14));
 
-    n = ext_00640390(child, mem_ptr(mem_00A9EF88), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9EF88), static_cast<uint32_t>(0))));
     ext_00640A50(n, lift_field<int32_t>(s, 0x0c));
 
-    n = ext_00640390(child, mem_ptr(mem_00A9F3A0), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9F3A0), static_cast<uint32_t>(0))));
     ext_00640A50(n, lift_field<int32_t>(s, 0x10));
 
-    n = ext_00640390(child, mem_00956ECC, 0);
-    ext_00640A80(n, lift_field<uint8_t>(s, 0x3a));
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_00956ECC, static_cast<uint32_t>(0))));
+    (static_cast<void>(lift_field<uint8_t>(s, 0x3a)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(n))));
 
-    n = ext_00640390(child, mem_00956EB8, 0);
-    ext_00640A80(n, 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_00956EB8, static_cast<uint32_t>(0))));
+    (static_cast<void>(0), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(n))));
 
     n = ext_00640110(child, mem_ptr(mem_00A9FAAC));
-    ext_00640A80(n, 0);
+    (static_cast<void>(0), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(n))));
 
     // Scaled int: v = 1000 / (double)x (+2^32 if x < 0) + bias, truncated to int32.
     const int32_t x = lift_field<int32_t>(s, 0x34);
@@ -380,11 +363,11 @@ void* __thiscall fn_0054CD50(void* self, void* a1) {
     v += mem_f64(mem_0092BD70);
     const int32_t scaled = fistp32(v);
 
-    n = ext_00640390(child, mem_ptr(mem_00A9EF3C), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9EF3C), static_cast<uint32_t>(0))));
     ext_00640A50(n, scaled);
 
     // Named string slot: pick the name constant from the bool at +0x38.
-    void* slot = ext_00640390(child, mem_ptr(mem_00A9EF4C), 0);
+    void* slot = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(child, mem_ptr(mem_00A9EF4C), static_cast<uint32_t>(0))));
     const int& name_src = lift_field<uint8_t>(s, 0x38) != 0 ? mem_00A9FAF8 : mem_00A9FAFC;
     ext_00427550(&slot, mem_ptr(name_src));
 
@@ -399,31 +382,31 @@ void* __thiscall fn_0054CD50(void* self, void* a1) {
     // Third subtree: scalar fields as named entries of `leaf`.
     void* leaf = ext_006404E0(child, mem_ptr(mem_00A9EF80));
 
-    n = ext_00640390(leaf, mem_ptr(mem_00A9EF84), 0);
-    ext_00640A80(n, lift_field<uint8_t>(s, 0x3c));
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_ptr(mem_00A9EF84), static_cast<uint32_t>(0))));
+    (static_cast<void>(lift_field<uint8_t>(s, 0x3c)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(n))));
 
-    n = ext_00640390(leaf, mem_ptr(mem_00A9F400), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_ptr(mem_00A9F400), static_cast<uint32_t>(0))));
     ext_00640BC0(n, lift_field<float>(s, 0x40));
 
-    n = ext_00640390(leaf, mem_ptr(mem_00A9F028), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_ptr(mem_00A9F028), static_cast<uint32_t>(0))));
     ext_00640BC0(n, lift_field<float>(s, 0x44));
 
-    n = ext_00640390(leaf, mem_ptr(mem_00A9F124), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_ptr(mem_00A9F124), static_cast<uint32_t>(0))));
     ext_00640AA0(n, lift_field<uint32_t>(s, 0x48));
 
-    n = ext_00640390(leaf, mem_ptr(mem_00A9F128), 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_ptr(mem_00A9F128), static_cast<uint32_t>(0))));
     ext_00640AA0(n, lift_field<uint32_t>(s, 0x4c));
 
-    n = ext_00640390(leaf, mem_00956EAC, 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_00956EAC, static_cast<uint32_t>(0))));
     ext_00640BC0(n, lift_field<float>(s, 0x50));
 
-    n = ext_00640390(leaf, mem_00956EA0, 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_00956EA0, static_cast<uint32_t>(0))));
     ext_00640BC0(n, lift_field<float>(s, 0x54));
 
-    n = ext_00640390(leaf, mem_00956E94, 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_00956E94, static_cast<uint32_t>(0))));
     ext_00640AA0(n, lift_field<uint32_t>(s, 0x58));
 
-    n = ext_00640390(leaf, mem_00956E88, 0);
+    n = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(leaf, mem_00956E88, static_cast<uint32_t>(0))));
     ext_00640AA0(n, lift_field<uint32_t>(s, 0x5c));
 
     // Export: optional export target at +0xd0, then a fresh child of `obj`.

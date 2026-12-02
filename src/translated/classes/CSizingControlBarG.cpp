@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/CSizingControlBarG.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00454DB0] CSizingControlBarG::vfunc_81 (187 bytes)
 namespace lift_00454DB0 {
 // Known callee 0x00454D10: Unknown::hitTestWindowRectWithEdgeBox_00454D10 (Hit-tests (arg1, arg2) against the window rect of the object's window; if the base hit code is 1 and the virtual check at vtable+0x1a0 passes, tests a box of size (field_0x114+11, field_0x118+11) offset by the window origin and returns 20 on a hit, else 1.)
-extern int32_t ext_00454D10(void* self, int32_t arg1, int32_t arg2); // CSizingControlBarG::hitTestWindowRectWithEdgeBox_00454D10
 extern void* mem_00925718;  // USER32!GetCursorPos IAT slot
 extern void* mem_009255F4;  // USER32!GetKeyState IAT slot
 extern void* mem_00925694;  // USER32!SendMessageA IAT slot

@@ -1,15 +1,9 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyFontFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B20F0] GWCPropertyFontFeel::vfunc_5 (312 bytes)
 namespace lift_006B20F0 {
-void* ext_006A5C62(size_t size);
-void* ext_006B6070(void* self);
-void* ext_006A7BF0(void* self);
-void ext_006A5FFE(void* self, DWORD arg);
-void ext_006A5E5A(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
-void ext_006B5AE0(void* self, DWORD a5);
-void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5);
 
 extern void* mem_00925694;
 extern DWORD mem_00B5D20C;
@@ -29,14 +23,14 @@ void fn_006B20F0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
 
     void* obj = lift_field<void*>(self, 0x04);
     if (obj == nullptr) {
-        obj = ext_006A5C62(0xE4);
+        obj = ext_006A5C62(static_cast<uint32_t>(0xE4));
         if (obj != nullptr) {
             obj = ext_006B6070(obj);
         }
 
         void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
-        ext_006A5FFE(reinterpret_cast<uint8_t*>(obj) + 0x5C, arg);
+        ext_006A5FFE(reinterpret_cast<uint8_t*>(obj) + 0x5C, reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
 
         DWORD out[4] = {0, 0, 0, 0};
         void** vtbl = *reinterpret_cast<void***>(obj);
@@ -60,8 +54,8 @@ void fn_006B20F0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
     send_msg(hwnd, mem_00B5D20C, reinterpret_cast<WPARAM>(cur), 0);
 
     DWORD adj_a4 = a4 - 1;
-    ext_006A5E5A(obj, a1, a2, a3 - a1, adj_a4 - a2, 1);
-    ext_006B5AE0(obj, a5);
-    ext_006B0C10(self, a1, a2, a3, adj_a4, a5);
+    ext_006A5E5A(obj, static_cast<int32_t>(a1), static_cast<int32_t>(a2), static_cast<int32_t>(a3 - a1), static_cast<int32_t>(adj_a4 - a2), static_cast<int32_t>(1));
+    ext_006B5AE0(obj, static_cast<uint32_t>(a5));
+    (static_cast<void>(a1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(adj_a4), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_006B20F0

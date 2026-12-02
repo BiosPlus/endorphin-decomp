@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/templates/TerminalParentType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004B6530] Properties::TerminalParentType<NMData::GraphEntryData>::vfunc_0 (38 bytes)
 namespace lift_004B6530 {
 // Known callee 0x004B64C0: ConstructBySelector_004B64C0 (Dispatches on selector (arg2 - 0x386): 0/1/2 call the matching StoreValueAndSingleton-style initializer; any other value calls sub_00671F30 on dst. Returns dst.)
-extern DWORD* ext_004B64C0(DWORD* dst, DWORD selector); // ConstructBySelector_004B64C0
 
 // @name Properties::TerminalParentType<NMData::GraphEntryData>::vfunc_0
 // @class Properties::TerminalParentType<NMData::GraphEntryData>
@@ -19,14 +19,13 @@ DWORD* fn_004B6530(DWORD* dst, DWORD selector, DWORD /*arg3*/) {
 namespace lift_00511930 {
 // Known callee 0x00695E20: sub_00695E20 (Auto-lifted identical-shape clone of 0x0051AED0 (NMData::RealChannel::vfunc_8).)
 // Real call shape from asm: ecx = *arg1 (this), stack args = (arg0, arg2, 0), callee cleans up (ret 0xc).
-extern void* ext_00695E20(void* obj, void* arg0, DWORD arg2, DWORD arg3); // Properties::TerminalParentType<DoubleWithProperties>::vfunc_8
 
 // @name Properties::TerminalParentType<DoubleWithProperties>::vfunc_0
 // @class Properties::TerminalParentType<DoubleWithProperties>
 // @summary Calls ext_00695E20 on the object pointed to by the second argument, passing (self, arg2, 0), and returns self.
 void* fn_00511930(void* self, void** ptr_to_obj, DWORD arg2) {
     void* obj = *ptr_to_obj;
-    ext_00695E20(obj, self, arg2, 0);
+    (static_cast<void>(arg2), static_cast<void>(0), ext_00695E20(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))));
     return self;
 }
 } // namespace lift_00511930
@@ -37,10 +36,9 @@ namespace lift_004BBBF0 {
 // @class Properties::TerminalParentType<NMData::MaterialInteraction>
 // @summary Auto-lifted identical-shape clone of 0x004B6530 (Properties::TerminalParentType<NMData::GraphEntryData>::vfunc_0).
 // Known callee 0x004B64C0: ConstructBySelector_004B64C0 (Dispatches on selector (arg2 - 0x386): 0/1/2 call the matching StoreValueAndSingleton-style initializer; any other value calls sub_00671F30 on dst. Returns dst.)
-extern DWORD* ext_004BA950(DWORD* dst, DWORD selector); // Properties::TerminalParentType<NMData::MaterialInteraction>::getMemberPairByKey
 
 DWORD* fn_004BBBF0(DWORD* dst, DWORD selector, DWORD /*arg3*/) {
-    ext_004BA950(dst, selector);
+    ext_004BA950(dst, reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(selector)), static_cast<uint32_t>(0));
     return dst;
 }
 } // namespace lift_004BBBF0
@@ -51,10 +49,9 @@ namespace lift_004C5560 {
 // @class Properties::TerminalParentType<MatrixWithProperties>
 // @summary Auto-lifted identical-shape clone of 0x004B6530 (Properties::TerminalParentType<NMData::GraphEntryData>::vfunc_0).
 // Known callee 0x004B64C0: ConstructBySelector_004B64C0 (Dispatches on selector (arg2 - 0x386): 0/1/2 call the matching StoreValueAndSingleton-style initializer; any other value calls sub_00671F30 on dst. Returns dst.)
-extern DWORD* ext_004F9610(DWORD* dst, DWORD selector); // dispatchInterfaceQuery
 
 DWORD* fn_004C5560(DWORD* dst, DWORD selector, DWORD /*arg3*/) {
-    ext_004F9610(dst, selector);
+    ext_004F9610(dst, reinterpret_cast<DWORD*>(static_cast<uintptr_t>(selector)), static_cast<DWORD>(0));
     return dst;
 }
 } // namespace lift_004C5560

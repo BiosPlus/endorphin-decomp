@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/DisabledCollisionPairList.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0060A640]
 namespace lift_0060A640 {
@@ -10,20 +11,17 @@ namespace lift_0060A640 {
 // @field NMData::DisabledCollisionPairList +0x20 uint32_t field_0x20
 
 extern uint32_t mem_00924FC0;
-extern uint32_t __cdecl ext_0060A520(uint32_t); // getStaticObject_00B478D4
-extern uint32_t __cdecl ext_004C1BF0(uint32_t); // getStaticObject_00AE304C
-extern void __thiscall ext_0055DA20(uint32_t, uint32_t); // initDwordPair
 
 uint32_t __thiscall fn_0060A640(uint32_t self, uint32_t out, uint32_t key) {
     using EqFn = uint8_t (__cdecl*)(uint32_t, uint32_t);
     uint8_t eq = reinterpret_cast<EqFn>(mem_00924FC0)(key, 0x00971FDCu);
     if (eq != 0) {
         uint32_t val = ext_0060A520(self + 0x10u);
-        ext_0055DA20(out, val);
+        ext_0055DA20(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(out)), static_cast<DWORD>(val), static_cast<DWORD>(0));
         return out;
     }
     uint32_t val = ext_004C1BF0(self + 0x20u);
-    ext_0055DA20(out, val);
+    ext_0055DA20(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(out)), static_cast<DWORD>(val), static_cast<DWORD>(0));
     return out;
 }
 } // namespace lift_0060A640
@@ -31,13 +29,9 @@ uint32_t __thiscall fn_0060A640(uint32_t self, uint32_t out, uint32_t key) {
 // [0x0060B550] NMData::DisabledCollisionPairList::vfunc_1_off_8 (195 bytes)
 namespace lift_0060B550 {
 // Known callee 0x00596660: eraseInt32Range (Validates self-pointer args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, writes a 2-pointer result to out.)
-extern void ext_00596660(void* self, void** out, void* a2, uintptr_t first, void* a4, uintptr_t last); // eraseInt32Range
 // Known callee 0x0060B460 (225B): sub_0060B460
-extern void ext_0060B460(void* scratch, int32_t count); // dispatchPtrVecDynamicCast
 // Known callee 0x004E8570 (200B): sub_004E8570
-extern void ext_004E8570(void* sub18, uintptr_t* endSlot); // copyObjectNamesToStringVector
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern int mem_00925134; // "P{b"
 
 // @name NMData::DisabledCollisionPairList::vfunc_1_off_8
@@ -63,12 +57,12 @@ void fn_0060B550(void* self, void* src) {
     (void)&mem_00925134; // _invalid_parameter_noinfo IAT slot (guard omitted)
 
     // Erase [first,last) from the buffer owned by the scratch object.
-    ext_00596660(&scratch, out, &scratch, first, &scratch, last);
+    ext_00596660(&scratch, out, &scratch, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(first)), &scratch, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(last)));
 
-    ext_0060B460(&scratch, count);
+    ext_0060B460(&scratch, reinterpret_cast<void*>(static_cast<uintptr_t>(count)));
 
     // Sub-object at this+0x18 is handed to the helper with the end slot.
-    ext_004E8570(static_cast<uint8_t*>(self) + 0x18, &end);
+    ext_004E8570(reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(self) + 0x18), reinterpret_cast<uint32_t*>(&end));
 
     // Release the resulting pointer if present.
     if (end != 0) {
@@ -79,8 +73,6 @@ void fn_0060B550(void* self, void* src) {
 
 // [0x0060B320]
 namespace lift_0060B320 {
-extern void ext_0060B0F0(uint32_t* first, uint32_t* last, int32_t depth, uint32_t pred); // IntrosortLoop
-extern void ext_0060A240(uint32_t* first, uint32_t* last, uint32_t pred); // uniqueStringPairPtrs
 extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo (import slot)
 
 // @name NMData::DisabledCollisionPairList::sortAndUnique

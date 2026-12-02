@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ExportUnavailableDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00419770] ExportUnavailableDialog::vfunc_7_off_74 (40 bytes)
 namespace lift_00419770 {
@@ -26,7 +27,6 @@ void* fn_00419770(void* self) {
 // [0x00461630] ExportUnavailableDialog::vfunc_63 (22 bytes)
 namespace lift_00461630 {
 // Known callee 0x006A5F44: thunk_MFC80_ord_1794 (IAT jump thunk forwarding to MFC80!ord_1794.)
-extern void ext_006A5F44(void* a, int b, void* c); // thunk_MFC80_ord_1794
 
 // Data referenced by the containing module near this function; not touched by these instructions.
 extern int mem_00ACB004;

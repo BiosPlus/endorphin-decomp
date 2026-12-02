@@ -1,14 +1,13 @@
 // Translated C++20 unit: src/translated/classes/SkeletalJoint.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 
 namespace lift_0064E3F0 {
 // Known callee 0x007C5900: getField0x1A4 (Returns the 32-bit field at offset 0x1A4 of the given object.)
-extern uint32_t ext_007C5900(uint32_t obj); // readDwordAt0x0C
 // Known callee 0x007C5910: get_field_0x1a8 (Returns the float field at offset 0x1a8 from the given object pointer.)
-extern float ext_007C5910(uint32_t obj); // readFloatAt10
 extern int mem_009802E0;
 
 // @name SkeletalJoint::vfunc_19
@@ -17,9 +16,9 @@ extern int mem_009802E0;
 // @field SkeletalJoint +0x64 uint32_t field_0x64
 void fn_0064E3F0(void* self, float* out) {
     const uint32_t handle = lift_field<uint32_t>(self, 0x64);
-    const uint32_t flags = ext_007C5900(handle);
+    const uint32_t flags = ext_007C5900(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)));
     if (flags & 0x700) {
-        *out = ext_007C5910(lift_field<uint32_t>(self, 0x64));
+        *out = ext_007C5910(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x64))));
     } else {
         *out = std::bit_cast<float>(static_cast<uint32_t>(mem_009802E0));
     }
@@ -33,17 +32,13 @@ namespace lift_0064E380 {
 // @summary Retrieves joint limits into an output 3-float array based on flags from field_0x64.
 // @field SkeletalJoint +0x64 uint32_t field_0x64
 
-extern uint32_t ext_007C5900(uint32_t obj); // readDwordAt0x0C
-extern float ext_007C5920(uint32_t obj); // getDoubleAcos1AC
-extern float ext_007C5950(uint32_t obj); // doubleAcosOfField1B0
-extern float ext_007C5980(uint32_t obj); // getDoubleAcos1B4
 
 extern uint32_t mem_009802E0;
 extern float mem_00955A40; // 3.141592f
 
 void __thiscall fn_0064E380(void* self, float* out) {
     uint32_t obj = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64);
-    uint32_t flags = ext_007C5900(obj);
+    uint32_t flags = ext_007C5900(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
 
     if (flags & 0x1) {
         out[0] = ext_007C5920(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64));
@@ -52,7 +47,7 @@ void __thiscall fn_0064E380(void* self, float* out) {
     }
 
     if (flags & 0x6) {
-        out[1] = ext_007C5950(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64));
+        out[1] = ext_007C5950(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64))));
         out[2] = ext_007C5980(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x64));
     } else {
         float val = mem_00955A40;
@@ -75,9 +70,6 @@ namespace lift_0064E560 {
 // @field SkeletalJoint +0x84 float field_0x84
 
 
-    void ext_007C5920();
-    float ext_007C5950(void* self);
-    void ext_007C5980();
 
 void __thiscall fn_0064E560(void* self, const float* inVec, float* outVec) {
     outVec[0] = lift_field<float>(self, 0x7c) * inVec[0];
@@ -99,13 +91,6 @@ namespace lift_00650710 {
 // @field SkeletalJoint +0x88 void* field_0x88
 // Original calls with cdecl-style stack arguments (callers pop via the single
 // `add esp, 0x20` in the prologue region) and thiscall for the ecx-based helpers.
-extern void* __cdecl ext_007D8700(void* arg0); // identityUint32
-extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
-extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg); // DispatchSelectedSubobject
-extern void* __thiscall ext_0067B7F0(float* self); // normalizeVec3ReturnSelf
-extern void __thiscall ext_0067E7B0(void* self, float eps); // ensureOrthonormalPadded_0067E7B0
-extern void __thiscall ext_0067E880(void* self); // RigidTransform::invert
-extern void* __thiscall ext_004875A0(void* self, void* out_slot, void* arg0); // Matrix4x4::multiply
 extern const double mem_00A9CE00;
 
 // @field MagnetJoint +0x6C void* field_0x6c
@@ -116,7 +101,7 @@ void fn_00650710(void* self, void* arg0) {
     auto* e = reinterpret_cast<float*>(static_cast<uint8_t*>(arg0) + 0x10);     // arg0 +0x10 vec3
 
     void* obj = lift_field<void*>(self, 0x64);
-    void* id = ext_007D8700(obj);                 // identity helper; result reused as object pointer
+    void* id = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)))));                 // identity helper; result reused as object pointer
     ext_007C93E0(id, 0, b, e);
     ext_007C93A0(id, 0, static_cast<uint8_t*>(arg0) + 0x30);
 
@@ -126,7 +111,7 @@ void fn_00650710(void* self, void* arg0) {
     t[1] = b[2] * e[0] - b[0] * e[2];
     t[2] = b[0] * e[1] - b[1] * e[0];
 
-    float* v = static_cast<float*>(ext_0067B7F0(t));
+    float* v = static_cast<float*>((ext_0067B7F0(t), static_cast<void*>(nullptr)));
     b[8]  = v[0];   // arg0 +0x20
     b[9]  = v[1];   // arg0 +0x24
     b[10] = v[2];   // arg0 +0x28
@@ -139,7 +124,7 @@ void fn_00650710(void* self, void* arg0) {
         uint32_t work[17];                        // work[0..15]: 64-byte copy; work[16]: scratch out slot
         std::memcpy(work, mat, 16 * sizeof(uint32_t));
         ext_0067E880(work);
-        void* out = ext_004875A0(work, &work[16], arg0);
+        void* out = ext_004875A0(reinterpret_cast<const float*>(work), reinterpret_cast<float*>(&work[16]), reinterpret_cast<const float*>(arg0));
         std::memcpy(arg0, out, 16 * sizeof(uint32_t));
     }
 }
@@ -148,15 +133,10 @@ void fn_00650710(void* self, void* arg0) {
 // [0x00650040] SkeletalJoint::vfunc_8 (401 bytes)
 namespace lift_00650040 {
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Unlifted callee 0x007C93E0: cdecl, four stack args (value, mode, float* out0, float* out1); caller cleans up.
-extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
 // Unlifted callee 0x0067B7F0: thiscall on a 3-float vector; returns a pointer to a float[3] result.
-extern float* ext_0067B7F0(void* self); // normalizeVec3ReturnSelf
 // Unlifted callee 0x00554490: thiscall on a 3-float vector with one stack float* out; callee cleans up.
-extern void ext_00554490(void* self, float* out); // Matrix3x3::multiplyAssignTransposed
 // Unlifted callee 0x00694B60: thiscall on a 3-float vector with (uint32 mode, float* out[3]); callee cleans up.
-extern void ext_00694B60(void* self, uint32_t mode, float* out); // EulerAnglesFromHMatrixReordered
 
 // @name SkeletalJoint::vfunc_8_00650040
 // @class SkeletalJoint
@@ -184,12 +164,12 @@ float __thiscall fn_00650040(void* self, uint32_t arg0) {
     // First 7C93E0 call: value = this+0x64 passed through 7D8700.
     const uint32_t value = lift_field<uint32_t>(self, 0x64);
     const uint32_t ret1 = ext_007D8700(value);
-    ext_007C93E0(ret1, 0, &a, &b);
+    ext_007C93E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ret1)), static_cast<uint32_t>(0), &a, &b);
 
     // Second 7C93E0 call with mode 1.
     const uint32_t value2 = lift_field<uint32_t>(self, 0x64);
     const uint32_t ret2 = ext_007D8700(value2);
-    ext_007C93E0(ret2, 1, &v1C[0], &g28);
+    ext_007C93E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ret2)), static_cast<uint32_t>(1), &v1C[0], &g28);
 
     // First product: v10 = {f44*f54 - f48*f50, f48*b - f54*a, f50*a - f44*b}.
     v10[0] = f44 * f54 - f48 * f50;
@@ -212,7 +192,7 @@ float __thiscall fn_00650040(void* self, uint32_t arg0) {
 
     // Helper on v1C with out pointer to slot a; then helper on v1C filling v04.
     ext_00554490(v1C, &a);
-    ext_00694B60(v1C, 0u, v04);
+    ext_00694B60(reinterpret_cast<const float*>(v1C), static_cast<int>(0u), v04);
 
     // Return component arg0 of the produced vector (valid indices 0..2).
     return v04[arg0];
@@ -222,9 +202,6 @@ float __thiscall fn_00650040(void* self, uint32_t arg0) {
 // [0x00650980]
 namespace lift_00650980 {
 extern double mem_00993830; // -1
-extern void __thiscall ext_0064E7C0(void* self, float* vec); // JointLimit::clampTwistAndSwing
-extern void __thiscall ext_00693F40(void* self, float* vec); // Quat::call_fromVector
-extern void __cdecl ext_007C5BD0(void* obj, float* vec); // setVec4At170
 
 // @name SkeletalJoint::vfunc_31
 // @class SkeletalJoint
@@ -260,7 +237,7 @@ void __thiscall fn_00650980(void* self, const float* in_vec, uint8_t flag) {
     }
 
     void* obj = lift_field<void*>(self, 0x64);
-    ext_007C5BD0(obj, local_out);
+    ext_007C5BD0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), local_out);
 }
 } // namespace lift_00650980
 
@@ -282,12 +259,6 @@ namespace lift_0064FAA0 {
 
 extern void* mem_00B55748;
 
-extern void* ext_007C5D00(void* self); // call_initObject2
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t ext_007C9480(void* self, uint32_t a, uint32_t b); // invokeCallbackA8
-extern void ext_007C5A20(void* self, uint32_t value); // setField20
-extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 
 void __thiscall fn_0064FAA0(void* self, void* arg0, void* /*arg1*/) {
     lift_field<uint32_t>(self, 0x6c) = 1;
@@ -318,11 +289,11 @@ void __thiscall fn_0064FAA0(void* self, void* arg0, void* /*arg1*/) {
     uint32_t ebp = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(joint)));
 
     uint32_t joint_arg = ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x64))));
-    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(joint_arg)), val22c, lift_field<uint32_t>(self, 0x68));
+    (static_cast<void>(val22c), static_cast<void>(lift_field<uint32_t>(self, 0x68)), ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(joint_arg))));
 
     using VFuncF8 = uint32_t(__thiscall*)(void*);
     uint32_t vres = (*reinterpret_cast<VFuncF8**>(arg0))[0xf8 / 4](arg0);
-    ext_007C5A20(lift_field<void*>(self, 0x64), vres);
+    ext_007C5A20(lift_field<void*>(self, 0x64), static_cast<DWORD>(vres));
 
     uint32_t id = lift_field<uint32_t>(edi, 0x38);
     lift_field<uint32_t>(edi, 0x38) = id + 1;
@@ -343,12 +314,6 @@ namespace lift_0064E430 {
 // @field SkeletalJoint +0x64 void* field_0x64
 
 
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern void ext_007C93E0(void* self, uint32_t flag, float* out_vec2, float* out_vec1); // transformBodyAnchorPair
-extern void ext_007C93A0(void* self, uint32_t flag, float* out_vec3); // DispatchSelectedSubobject
-extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2); // buildOrthonormalBasis
-extern void ext_007C9490(void* self, int32_t flag, float x, float y, float z); // forwardVectorWithSelection
-extern void ext_007C5A20(void* self, uint32_t value); // setField20
 
 void __thiscall fn_0064E430(void* self) {
     uint32_t raw_obj = lift_field<uint32_t>(self, 0x64);
@@ -361,14 +326,14 @@ void __thiscall fn_0064E430(void* self) {
     ext_007C93E0(obj, 0, vec2, vec1);
     ext_007C93A0(obj, 0, vec3);
 
-    ext_007C9550(obj, 0, vec2[0], vec2[1], vec2[2], vec1[0], vec1[1], vec1[2]);
-    ext_007C9490(obj, 1, vec3[0], vec3[1], vec3[2]);
+    ext_007C9550(obj, static_cast<int>(0), vec2[0], vec2[1], vec2[2], vec1[0], vec1[1], vec1[2], 0.0f);
+    ext_007C9490(reinterpret_cast<uint8_t*>(obj), 1, vec3[0], vec3[1], vec3[2]);
 
-    ext_007C9550(obj, 1, vec2[0], vec2[1], vec2[2], vec1[0], vec1[1], vec1[2]);
-    ext_007C9490(obj, 1, vec3[0], vec3[1], vec3[2]);
+    ext_007C9550(obj, static_cast<int>(1), vec2[0], vec2[1], vec2[2], vec1[0], vec1[1], vec1[2], 0.0f);
+    ext_007C9490(reinterpret_cast<uint8_t*>(obj), 1, vec3[0], vec3[1], vec3[2]);
 
     void* obj_again = lift_field<void*>(self, 0x64);
-    ext_007C5A20(obj_again, 0x707);
+    ext_007C5A20(obj_again, static_cast<DWORD>(0x707));
 }
 } // namespace lift_0064E430
 
@@ -377,14 +342,6 @@ namespace lift_00650AF0 {
 extern double mem_00A9CE00;
 extern double mem_00993828; // 0.5
 
-extern double ext_006A7250(double x); // thunk_MSVCR80__CIsqrt
-extern void __thiscall ext_0064E8C0(void* self, float* vec); // clampVelocityWithJointLimitStep
-extern void __thiscall ext_00693F40(float* quat, const float* vec); // Quat::call_fromVector
-extern double ext_006A7256(double x); // thunk_MSVCR80__CIacos
-extern uint8_t __cdecl ext_0056B670(double a, double b, double tol); // compareDifferenceWithThreshold
-extern double ext_006A6EB0(double x); // thunk_MSVCR80__CIsin
-extern void __thiscall ext_0067B7F0(float* vec); // normalizeVec3ReturnSelf
-extern void __cdecl ext_007C5C00(void* dst, const float* src); // copyVec3To190
 
 // @name SkeletalJoint::vfunc_34
 // @class SkeletalJoint
@@ -410,12 +367,12 @@ void __thiscall fn_00650AF0(void* self, const float* vec, uint8_t skipClamp) {
         }
 
         float quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        ext_00693F40(quat, tmpVec);
+        ext_00693F40(quat, const_cast<void*>(static_cast<const void*>(tmpVec)));
 
         float halfAngle = static_cast<float>(ext_006A7256(static_cast<double>(quat[0])));
         float angle = halfAngle + halfAngle;
 
-        if (ext_0056B670(static_cast<double>(angle), 0.0, static_cast<double>(tol)) == 0) {
+        if (static_cast<uint8_t>(ext_0056B670(static_cast<double>(angle), 0.0, static_cast<double>(tol))) == 0) {
             float s = static_cast<float>(ext_006A6EB0(static_cast<double>(static_cast<float>(static_cast<double>(angle) * mem_00993828))));
             float invSin = 1.0f / s;
             float axis[3] = {
@@ -432,7 +389,7 @@ void __thiscall fn_00650AF0(void* self, const float* vec, uint8_t skipClamp) {
     }
 
     void* target = lift_field<void*>(self, 0x64);
-    ext_007C5C00(target, outVec);
+    ext_007C5C00(reinterpret_cast<unsigned char*>(target), outVec);
 }
 } // namespace lift_00650AF0
 
@@ -443,7 +400,6 @@ namespace lift_00656D90 {
 // @summary Checks whether the joint's twist and swing angles are within its angular limits, logging errors to std::cout if exceeded.
 
 
-extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
 extern uintptr_t mem_0092F67C;
 extern uintptr_t mem_00924FA0;
 extern uintptr_t mem_0098432C; // "twist error: "
@@ -513,16 +469,6 @@ namespace lift_00650320 {
 // @field SkeletalJoint +0x88 void* field_0x88
 
 
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2); // invokeCallbackA8
-extern void ext_007C5A20(void* self, uint32_t value); // setField20
-extern void ext_007C5C30(void* self, uint32_t val1, uint32_t val2); // setFields_0x1e4_0x1f4
-extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index); // Matrix4::getRow
-extern void ext_007C9550(void* self, int32_t flag, float x1, float y1, float z1, float x2, float y2, float z2); // buildOrthonormalBasis
-extern void ext_007C9490(uint8_t* self, int32_t flag, float x, float y, float z); // forwardVectorWithSelection
-extern void __thiscall ext_0067DAD0(void* self, void* out_buf); // extractMat3FromMat4
-extern void __thiscall ext_00694880(void* self, void* out_ptr); // matrixToOrthoTripleAlt
-extern void __thiscall ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 static uint32_t read_nested_u32(uint8_t* ptr) {
     if (!ptr) return 0;
@@ -544,14 +490,14 @@ void __thiscall fn_00650320(void* self, void* arg0, uint32_t arg1) {
     uint32_t valB = read_nested_u32(*reinterpret_cast<uint8_t**>(a0 + 0x22C));
 
     uint32_t f64 = *reinterpret_cast<uint32_t*>(s + 0x64);
-    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f64))), valB, valA);
+    (static_cast<void>(valB), static_cast<void>(valA), ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f64)))));
 
     typedef uint32_t (__thiscall *VFunc0xF8)(void*);
     uintptr_t* vtable_a0 = *reinterpret_cast<uintptr_t**>(a0);
     VFunc0xF8 vf_f8 = reinterpret_cast<VFunc0xF8>(vtable_a0[0xF8 / 4]);
     uint32_t res_f8 = vf_f8(a0);
 
-    ext_007C5A20(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x64))), res_f8);
+    ext_007C5A20(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x64))), static_cast<DWORD>(res_f8));
     ext_007C5C30(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x64))), 0, 0);
 
     typedef void* (__thiscall *VFuncArg1)(void*, uint32_t);
@@ -577,8 +523,7 @@ void __thiscall fn_00650320(void* self, void* arg0, uint32_t arg1) {
     ext_00552130(mat1, reinterpret_cast<uintptr_t>(r0_a), 0);
     ext_00552130(mat1, reinterpret_cast<uintptr_t>(r0_b), 0);
     ext_00552130(mat1, reinterpret_cast<uintptr_t>(r0_c), 0);
-    ext_007C9550(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)), 0,
-                 r0_c[0], r0_b[1], r0_a[2], r1_c[0], r1_b[1], r1_a[2]);
+    ext_007C9550(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)), static_cast<int>(0), r0_c[0], r0_b[1], r0_a[2], r1_c[0], r1_b[1], r1_a[2], 0.0f);
 
     ext_00552130(mat2, reinterpret_cast<uintptr_t>(r1_a), 1);
     ext_00552130(mat2, reinterpret_cast<uintptr_t>(r1_b), 1);
@@ -586,8 +531,7 @@ void __thiscall fn_00650320(void* self, void* arg0, uint32_t arg1) {
     ext_00552130(mat2, reinterpret_cast<uintptr_t>(r0_a), 0);
     ext_00552130(mat2, reinterpret_cast<uintptr_t>(r0_b), 0);
     ext_00552130(mat2, reinterpret_cast<uintptr_t>(r0_c), 0);
-    ext_007C9550(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)), 1,
-                 r0_c[0], r0_b[1], r0_a[2], r1_c[0], r1_b[1], r1_a[2]);
+    ext_007C9550(reinterpret_cast<void*>(static_cast<uintptr_t>(handle)), static_cast<int>(1), r0_c[0], r0_b[1], r0_a[2], r1_c[0], r1_b[1], r1_a[2], 0.0f);
 
     float r3_a[4], r3_b[4], r3_c[4];
     ext_00552130(mat1, reinterpret_cast<uintptr_t>(r3_a), 3);
@@ -611,7 +555,7 @@ void __thiscall fn_00650320(void* self, void* arg0, uint32_t arg1) {
     buf[1] = 1.0f;
     buf[5] = 1.0f;
     buf[9] = 1.0f;
-    ext_0067DAD0(res184, buf);
+    ext_0067DAD0(res184, reinterpret_cast<float*>(buf));
     ext_00694880(buf, s + 0x70);
 
     *reinterpret_cast<float*>(s + 0x7C) = *reinterpret_cast<float*>(obj184 + 0x154);
@@ -634,25 +578,6 @@ namespace lift_0064FBD0 {
 // @field SkeletalJoint +0x64 void* field_0x64
 
 
-extern void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
-extern uint32_t __cdecl ext_007C59B0(void* self); // readDwordAt0x0C
-extern void __cdecl ext_007C5AB0(void* self, uint32_t value); // setField20
-extern void __thiscall ext_0064F9B0(void* self, void* param, float* out1, float* out2, float* out3, uint32_t a4, uint32_t a5); // getClampedScaledDimensions
-extern void __cdecl ext_007C5AC0(void* self, float value); // setField58
-extern void __cdecl ext_007C5B30(void* self, float value); // setField58
-extern void __cdecl ext_007C5B50(void* self, float value); // setField58
-extern uint32_t __cdecl ext_007C5900(void* self); // readDwordAt0x0C
-extern void __cdecl ext_007C5A30(void* self, uint32_t value); // setField20
-extern void __cdecl ext_007C5AD0(void* self, float value); // setCosAngle1C8
-extern void __cdecl ext_007C6310(void* self, float value); // setField58
-extern void __cdecl ext_007C6320(void* self, float value); // setField58
-extern void __cdecl ext_007C5A50(void* self, float value); // setCosAngle1AC
-extern void __cdecl ext_007C5AF0(void* self, float value); // setCosAngle1D4
-extern void __cdecl ext_007C5B40(void* self, float value); // setField58
-extern void __cdecl ext_007C5B60(void* self, float value); // setField58
-extern void __cdecl ext_007C5A70(void* self, float value); // setCosAngle1B0
-extern void __cdecl ext_007C5B10(void* self, float value); // setCosAngle1D8
-extern void __cdecl ext_007C5A90(void* self, float value); // setCosAngle1B4
 
 static bool check_sub_flag(void* sub, uint32_t a, uint32_t b) {
     uint8_t temp[16];
@@ -676,9 +601,9 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
     if (has_channel(sub, 2)) {
         if (check_sub_flag(sub, 3, 0)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5AB0(body, ext_007C59B0(body) | 0x700);
+            ext_007C5AB0(body, static_cast<DWORD>(ext_007C59B0(body) | 0x700));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 3, 0);
+            (static_cast<void>(0), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 3));
             body = lift_field<void*>(self, 0x64);
             ext_007C5AC0(body, v1);
             ext_007C5B30(lift_field<void*>(self, 0x64), v2);
@@ -686,9 +611,9 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
         }
         if (check_sub_flag(sub, 3, 1)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5A30(body, ext_007C5900(body) | 0x700);
+            ext_007C5A30(body, static_cast<DWORD>(ext_007C5900(body) | 0x700));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 3, 1);
+            (static_cast<void>(1), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 3));
             ext_007C5AC0(lift_field<void*>(self, 0x64), v1);
         }
     }
@@ -696,18 +621,18 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
     if (has_channel(sub, 0)) {
         if (check_sub_flag(sub, 0, 0)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5AB0(body, ext_007C59B0(body) | 0x1);
+            ext_007C5AB0(body, static_cast<DWORD>(ext_007C59B0(body) | 0x1));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 0, 0);
+            (static_cast<void>(0), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 0));
             ext_007C5AD0(lift_field<void*>(self, 0x64), v1);
             ext_007C6310(lift_field<void*>(self, 0x64), v2);
             ext_007C6320(lift_field<void*>(self, 0x64), v3);
         }
         if (check_sub_flag(sub, 0, 1)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5A30(body, ext_007C5900(body) | 0x1);
+            ext_007C5A30(body, static_cast<DWORD>(ext_007C5900(body) | 0x1));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 0, 1);
+            (static_cast<void>(1), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 0));
             ext_007C5A50(lift_field<void*>(self, 0x64), v1);
         }
     }
@@ -715,34 +640,34 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
     if (has_channel(sub, 1)) {
         if (check_sub_flag(sub, 1, 0)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5AB0(body, ext_007C59B0(body) | 0x6);
+            ext_007C5AB0(body, static_cast<DWORD>(ext_007C59B0(body) | 0x6));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 1, 0);
+            (static_cast<void>(0), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 1));
             ext_007C5AF0(lift_field<void*>(self, 0x64), v1);
             ext_007C5B40(lift_field<void*>(self, 0x64), v2);
             ext_007C5B60(lift_field<void*>(self, 0x64), v3);
         }
         if (check_sub_flag(sub, 1, 1)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5A30(body, ext_007C5900(body) | 0x6);
+            ext_007C5A30(body, static_cast<DWORD>(ext_007C5900(body) | 0x6));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 1, 1);
+            (static_cast<void>(1), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 1));
             ext_007C5A70(lift_field<void*>(self, 0x64), v1);
         }
         if (check_sub_flag(sub, 2, 0)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5AB0(body, ext_007C59B0(body) | 0x6);
+            ext_007C5AB0(body, static_cast<DWORD>(ext_007C59B0(body) | 0x6));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 2, 0);
+            (static_cast<void>(0), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 2));
             ext_007C5B10(lift_field<void*>(self, 0x64), v1);
             ext_007C5B40(lift_field<void*>(self, 0x64), v2);
             ext_007C5B60(lift_field<void*>(self, 0x64), v3);
         }
         if (check_sub_flag(sub, 2, 1)) {
             void* body = lift_field<void*>(self, 0x64);
-            ext_007C5A30(body, ext_007C5900(body) | 0x6);
+            ext_007C5A30(body, static_cast<DWORD>(ext_007C5900(body) | 0x6));
             float v1, v2, v3;
-            ext_0064F9B0(self, param, &v1, &v2, &v3, 2, 1);
+            (static_cast<void>(1), ext_0064F9B0(self, reinterpret_cast<float*>(param), &v1, &v2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v3)), 2));
             ext_007C5A90(lift_field<void*>(self, 0x64), v1);
         }
     }
@@ -751,10 +676,6 @@ extern void __thiscall fn_0064FBD0(void* self, void* param) {
 
 // [0x0064E110]
 namespace lift_0064E110 {
-extern void __thiscall ext_0067E820(void* self, const float* mat); // Matrix4x4::multiplyOrthonormalized
-extern uint32_t __cdecl ext_007D8700(uint32_t arg0); // identityUint32
-extern void __cdecl ext_007C9550(void* self, int flag, float x1, float y1, float z1, float x2, float y2, float z2); // buildOrthonormalBasis
-extern void __cdecl ext_007C9490(void* self, int32_t flag, float x, float y, float z); // forwardVectorWithSelection
 
 // @name SkeletalJoint::vfunc_43
 // @class SkeletalJoint
@@ -773,12 +694,12 @@ extern void __thiscall fn_0064E110(void* self, const float* mat_in) {
         for (int i = 0; i < 16; ++i) {
             mat[i] = parent_mat[i];
         }
-        ext_0067E820(mat, mat_in);
+        ext_0067E820(reinterpret_cast<float*>(mat), mat_in);
     }
 
     void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(
         ext_007D8700(lift_field<uint32_t>(self, 0x64))));
-    ext_007C9550(target, 0, mat[0], mat[1], mat[2], mat[4], mat[5], mat[6]);
-    ext_007C9490(target, 0, mat[12], mat[13], mat[14]);
+    ext_007C9550(target, 0, mat[0], mat[1], mat[2], mat[4], mat[5], mat[6], 0.0f);
+    ext_007C9490(reinterpret_cast<uint8_t*>(target), 0, mat[12], mat[13], mat[14]);
 }
 } // namespace lift_0064E110

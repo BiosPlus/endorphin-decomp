@@ -1,12 +1,10 @@
 // Translated C++20 unit: src/translated/classes/GWCPropInPlaceEdit.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "GWCPropInPlaceEdit.h"
 
 // [0x006B0D30]
 namespace lift_006B0D30 {
-extern int __thiscall ext_006A5DA0(void* self, void* pMsg); // thunk_MFC80_ord_5214
-extern void* __stdcall ext_006A5E00(void* hWnd); // thunk_MFC80_ord_2372
-extern void* __thiscall ext_006A60D0(void* self); // thunk_MFC80_ord_5833
 
 extern uintptr_t mem_009255A0;
 extern uintptr_t mem_00925650;
@@ -50,6 +48,6 @@ extern int __thiscall fn_006B0D30(void* self, void* pMsg) {
                 break;
         }
     }
-    return ext_006A5DA0(self, pMsg);
+    return static_cast<int>(ext_006A5DA0(self, pMsg));
 }
 } // namespace lift_006B0D30

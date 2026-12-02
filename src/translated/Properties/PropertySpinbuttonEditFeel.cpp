@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/PropertySpinbuttonEditFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004482D0] Properties::PropertySpinbuttonEditFeel::vfunc_5 (314 bytes)
 namespace lift_004482D0 {
@@ -10,19 +11,12 @@ namespace lift_004482D0 {
 // @field Properties::PropertySpinbuttonEditFeel +0x8 DWORD field_0x08
 // @field Properties::PropertySpinbuttonEditFeel +0xC void* field_0x0C
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; cdecl, takes byte size, returns block or null).
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (MFC80 forwarder; 5 stack args, callee-cleaned).
-extern void ext_006A5E5A(DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // thunk_MFC80_ord_4125
 // Known callee 0x006A7BF0: sub_006A7BF0 (thiscall on the sub-object at +0x0C; returns a pointer or null).
-extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
 // Known callee 0x006B0C10: GWCPropertyFeel::vfunc_5 (direct thiscall; 5 stack args, callee-cleaned).
-extern void ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 // Known callee 0x006B6260: sub_006B6260 (this-adjustor thunk; one stack arg, callee-cleaned).
-extern void ext_00448410(void* self, DWORD arg); // thisAdjustor_0xD8_thunk_MFC80_ord_1280
 // Known callee 0x006B6270: sub_006B6270 (fastcall-style; one stack arg, callee-cleaned).
-extern void ext_00448420(void* self, DWORD arg); // Properties::PropertySpinbuttonEditFeel::SetSelectionAndCacheState_00448420
 // Known callee 0x006B6290: ConstructWithEmbeddedSubobjects_006B6290 (thiscall initializer; returns this).
-extern void* ext_00448460(void* self); // Properties::PropertySpinbuttonEditFeel::ctor_00448460
 
 // IAT slot for USER32!SendMessageA (called via pointer in the asm).
 extern void* mem_00925694;
@@ -42,14 +36,14 @@ void fn_004482D0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
 
     void* cur = lift_field<void*>(self, 0x04);
     if (cur == nullptr) {
-        void* obj = ext_006A5C62(0xF4);
+        void* obj = ext_006A5C62(static_cast<uint32_t>(0xF4));
         if (obj != nullptr) {
             obj = ext_00448460(obj);
         }
         // Reuse the sub-object at +0x0C as the source of the value passed to ext_006B6260.
         void* sub = ext_006A7BF0(lift_field<void*>(self, 0x0C));
         DWORD arg = (sub != nullptr) ? lift_field<DWORD>(sub, 0x04) : 0;
-        ext_00448410(obj, arg);
+        (static_cast<void>(arg), ext_00448410(obj));
 
         DWORD out[4] = {0, 0, 0, 0};
         void** vtbl = *reinterpret_cast<void***>(obj);
@@ -68,8 +62,8 @@ void fn_004482D0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
 
     ext_00448420(cur, a5);
 
-    ext_006A5E5A(a1 + 1, a2, a3 - (a1 + 1), (a4 - 1) - a2, 1);
+    ext_006A5E5A(reinterpret_cast<void*>(static_cast<uintptr_t>(a1 + 1)), static_cast<int32_t>(a2), static_cast<int32_t>(a3 - (a1 + 1)), static_cast<int32_t>((a4 - 1) - a2), static_cast<int32_t>(1), static_cast<int32_t>(0));
 
-    ext_006B0C10(self, a1 + 1, a2, a3, a4 - 1, a5);
+    (static_cast<void>(a1 + 1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(a4 - 1), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_004482D0

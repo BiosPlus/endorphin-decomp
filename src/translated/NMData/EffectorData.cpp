@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/NMData/EffectorData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern "C" void* ext_00622750(void* self); // InitTaggedZeroFloatTriple
 
 // [0x0060BEA0] NMData::EffectorData::vfunc_18 (86 bytes)
 // @name NMData::EffectorData::vfunc_18
@@ -13,7 +12,7 @@ extern "C" void* ext_00622750(void* self); // InitTaggedZeroFloatTriple
 void* fn_0060BEA0() {
     constexpr size_t kHingeSecondaryConstraintSize = 0x10;
 
-    void* obj = ext_006A5C62(kHingeSecondaryConstraintSize);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(kHingeSecondaryConstraintSize));
     if (obj == nullptr) {
         return nullptr;
     }
@@ -24,10 +23,8 @@ void* fn_0060BEA0() {
 namespace lift_0060BE10 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with a 0x10-byte size; returns the allocated block in eax (0 on failure).
-extern void* ext_006A5C62(std::size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00622750: InitTaggedZeroFloatTriple
 // Stores the tag mem_0097707C at +0x00, zeroes floats at +0x04/+0x08/+0x0C, returns self.
-extern void* ext_00622750(void* self); // InitTaggedZeroFloatTriple
 // .rdata float constants read by this function.
 extern const float mem_00956EE0; // 20.0f
 extern const float mem_00993858; // 3.0f
@@ -43,7 +40,7 @@ void* fn_0060BE10(void* self) {
     (void)self; // this is unused by the original code
 
     // Allocate and initialize. obj stays null if the allocation fails.
-    void* mem = ext_006A5C62(0x10);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0x10));
     void* obj = nullptr;
     if (mem != nullptr) {
         obj = ext_00622750(mem);
@@ -64,19 +61,17 @@ void* fn_0060BE10(void* self) {
 // [0x0060BDF0] NMData::EffectorData::vfunc_19 (24 bytes)
 namespace lift_0060BDF0 {
 // Base-class vfunc_19 (0x0060BB50), called with the same this pointer.
-extern void ext_0060BB50(); // NMData::EffectorBaseData::vfunc_19
 // Known callee 0x0060BCD0: descriptiveName (unknown class; initializes a 0x11-byte record) (Sets floats at +0x0 (1.0), +0x4 (1.0), +0x8 (mem_009518E0 = 10.0), +0xC (0.0) and byte at +0x10 (1); thiscall, this in ecx.)
-extern void ext_0060BCD0(); // descriptiveName (unknown class; initializes a 0x11-byte record)
 
 // @name NMData::EffectorData::vfunc_19
 // @class NMData::EffectorData
 // @summary Runs the base-class vfunc_19, clears the dword at +0x44, then tail-calls the sub-object initializer at this+0x48.
 // @field NMData::EffectorData +0x44 uint32_t field_0x44
 void fn_0060BDF0(void* self) {
-    ext_0060BB50();
+    ext_0060BB50(static_cast<void*>(nullptr));
     lift_field<uint32_t>(self, 0x44) = 0;
     // Tail-call 0x0060BCD0 with this = self + 0x48 (thiscall, this in ecx).
-    ext_0060BCD0();
+    ext_0060BCD0(static_cast<void*>(nullptr));
 }
 } // namespace lift_0060BDF0
 
@@ -113,8 +108,6 @@ namespace lift_0060C5A0 {
 // @field NMData::EffectorData +0x58 uint8_t field_0x58
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_0060C570(void* self); // constructWithRecord
 extern void* (__thiscall *mem_00924FDC)(void* self, const void* other);
 
 void* __thiscall fn_0060C5A0(void* self) {
@@ -143,12 +136,9 @@ void* __thiscall fn_0060C5A0(void* self) {
 // [0x0060CDE0] NMData::EffectorData::vfunc_15 (156 bytes)
 namespace lift_0060CDE0 {
 // sub_005A0FF0: thiscall(arg1 in ecx) with one stack arg (pointer to this->field_0x20); returns object pointer.
-extern void* ext_005A0FF0(void* self, void* arg); // lookupOrResolveMapEntry
 // Known callee 0x00602F70: Unknown::ctor_00602F70 (Runs the base ctor (sub_00602EC0), sets vtable to 0x0096F8A4, zeroes floats at +0x2c/+0x30 and int at +0x34, initializes sub-records at +0x38 and +0x4c via sub_0060BCD0; returns this.)
-extern void* ext_00602F70(void* self); // NMData::EffectorData::ctor_00602F70
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl, one stack arg (allocation size 0x60), returns allocated pointer in eax.
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 // @name NMData::EffectorData::vfunc_15
 // @class NMData::EffectorData
@@ -181,17 +171,11 @@ void* fn_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3) {
 // [0x0060C640] NMData::EffectorData::vfunc_13 (475 bytes)
 namespace lift_0060C640 {
 // Known callee 0x0060BA80: NMData::EffectorBaseData::vfunc_13 (thiscall, one stack arg)
-extern void __thiscall ext_0060BA80(void* self, void* arg1); // NMData::EffectorBaseData::vfunc_13
 // Known callee 0x0063EFE0: sub_0063EFE0 (thiscall; searches item vector at +0x3c by name, returns item or sentinel)
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x0063F530: sub_0063F530 (thiscall; 3 stack args: name, a, b; returns a found value or sentinel)
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0053F5F0: parseIntFromStringProp (cdecl; stores an int at *out; second arg is a pointer to the item slot)
-extern void ext_0053F5F0(void* out, const uint32_t* slot); // parseIntFromStringProp
 // Known callee 0x0046C0A0: parseFloatFromString (cdecl; stores a float at *out; second arg is a pointer to the item slot)
-extern void ext_0046C0A0(float* out, const uint32_t* slot); // parseFloatFromString
 // Known callee 0x00427640: checkStringEqualsConst (cdecl; stores a bool at *out; second arg is a pointer to the item slot)
-extern void ext_00427640(uint8_t* out, const uint32_t* slot); // checkStringEqualsConst
 
 // .data pointer-valued globals (C-string addresses used as lookup keys).
 extern const uint32_t mem_00A9F5CC;
@@ -235,19 +219,19 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
     using lift_0060C640::is_sentinel;
 
     // Base initialization (m_name / m_jointName) from arg1.
-    ext_0060BA80(self, arg1);
+    ext_0060BA80(reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(arg1));
 
     // Integer attribute -> self+0x44.
     {
-        uint32_t item = ext_0063EFE0(arg1, mem_00A9F5CC);
-        ext_0053F5F0(&lift_field<uint32_t>(self, 0x44), &item);
+        uint32_t item = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5CC)));
+        (static_cast<void>(&item), ext_0053F5F0(reinterpret_cast<int*>(&lift_field<uint32_t>(self, 0x44))));
     }
 
     // Float attribute -> self+0x48.
     {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9EF5C, 0, 1));
         float value = 0.0f;
-        ext_0046C0A0(&value, &found);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
         lift_field<float>(self, 0x48) = value;
     }
 
@@ -255,7 +239,7 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
     {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9EF60, 0, 1));
         float value = 0.0f;
-        ext_0046C0A0(&value, &found);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
         lift_field<float>(self, 0x4C) = value;
     }
 
@@ -263,23 +247,23 @@ void __thiscall fn_0060C640(uint8_t* self, uint8_t* arg1) {
     {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9ED5C, 0, 1));
         float value = 0.0f;
-        ext_0046C0A0(&value, &found);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
         lift_field<float>(self, 0x50) = value;
     }
 
     // String-equality flag -> self+0x58, only when the item is present.
     {
-        uint32_t item = ext_0063EFE0(arg1, mem_00A9F43C);
+        uint32_t item = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
         if (!is_sentinel(item)) {
-            item = ext_0063EFE0(arg1, mem_00A9F43C);
-            ext_00427640(&lift_field<uint8_t>(self, 0x58), &item);
+            item = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
+            ext_00427640(&lift_field<uint8_t>(self, 0x58), const_cast<void*>(static_cast<const void*>(&item)), static_cast<uint8_t*>(nullptr));
         }
     }
 
     // Float attribute -> self+0x54 (written directly through the out pointer).
     {
         uint32_t found = normalize_sentinel(ext_0063F530(arg1, mem_00A9EE38, 0, 1));
-        ext_0046C0A0(&lift_field<float>(self, 0x54), &found);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0x54))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&found))));
     }
 }
 } // namespace lift_0060C640
@@ -295,14 +279,6 @@ extern uint32_t mem_00A9EE38;
 extern uint32_t mem_00A9EF60;
 extern uint32_t mem_00A9ED5C;
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t a); // createChild_006404E0
-extern void __thiscall ext_0060BAD0(void* self, void* node); // NMData::EffectorBaseData::vfunc_14
-extern void* __thiscall ext_00640110(void* self, uint32_t a); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void __cdecl ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
-extern void __cdecl ext_00640A80(void* a, uint8_t flag); // ResetChildNameFromBool
-extern void* __thiscall ext_00640390(void* self, uint32_t a, uint32_t b); // lookupOrCreateNamedEntry_00640390
-extern void __cdecl ext_00640BC0(void* a, float val); // setFloatValue
 
 // @name NMData::EffectorData::vfunc_14
 // @class NMData::EffectorData
@@ -314,28 +290,28 @@ extern void __cdecl ext_00640BC0(void* a, float val); // setFloatValue
 // @field NMData::EffectorData +0x54 float field_0x54
 // @field NMData::EffectorData +0x58 uint8_t field_0x58
 void* __thiscall fn_0060BCF0(void* self, void* parent) {
-    void* node = ext_006404E0(parent, mem_00A9EE64);
+    void* node = ext_006404E0(parent, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE64)));
     ext_0060BAD0(self, node);
 
-    void* child = ext_00640110(node, mem_00A9FA6C);
+    void* child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
     ext_00427550(&child, "Standard");
 
-    void* id_child = ext_00640110(node, mem_00A9F5CC);
+    void* id_child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5CC)));
     ext_00640AA0(id_child, lift_field<uint32_t>(self, 0x44));
 
-    void* bool_child = ext_00640110(node, mem_00A9F43C);
-    ext_00640A80(bool_child, lift_field<uint8_t>(self, 0x58));
+    void* bool_child = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F43C)));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x58)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(bool_child))));
 
-    void* f1_child = ext_00640390(node, mem_00A9EF5C, 0);
+    void* f1_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF5C)), 0)));
     ext_00640BC0(f1_child, lift_field<float>(self, 0x48));
 
-    void* f2_child = ext_00640390(node, mem_00A9EE38, 0);
+    void* f2_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE38)), 0)));
     ext_00640BC0(f2_child, lift_field<float>(self, 0x54));
 
-    void* f3_child = ext_00640390(node, mem_00A9EF60, 0);
+    void* f3_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF60)), 0)));
     ext_00640BC0(f3_child, lift_field<float>(self, 0x4C));
 
-    void* f4_child = ext_00640390(node, mem_00A9ED5C, 0);
+    void* f4_child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED5C)), 0)));
     ext_00640BC0(f4_child, lift_field<float>(self, 0x50));
 
     return node;

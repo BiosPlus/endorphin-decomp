@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RigEditorAddRenameDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cmath>
 #include <cstddef>
@@ -23,9 +24,7 @@ namespace lift_0044FE30 {
 // @field RigEditorAddRenameDialog +0x78 uint32_t field_0x78
 // @field RigEditorAddRenameDialog +0x80 uint32_t field_0x80
 // Known callee 0x006A6010: thunk_MFC80_ord_5731 (IAT jump thunk forwarding to MFC80!ord_5731.)
-extern void ext_006A6010(); // thunk_MFC80_ord_5731
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void ext_006A6E9E(); // thunk_MSVCR80___RTDynamicCast
 extern int mem_0093A0CC;
 extern int mem_0093A0C8; // "MOV"
 extern int mem_0093A0C4; // "bfu"

@@ -1,18 +1,14 @@
 // Translated C++20 unit: src/translated/leaf/tiny_790000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_00792900(void* self); // releaseChildRefs_00792900
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 extern "C" int32_t mem_00B60F58;
 extern "C" int32_t mem_00B60FB8;
 extern "C" int mem_00B60FB0;
-extern "C" void __fastcall ext_0079BA90(void* self); // destructor
 extern "C" int mem_00997530;
-extern "C" void __fastcall ext_00705450(void* self); // Node::destroy_00705450
 
-extern "C" void __fastcall ext_00705450(void* self); // Node::destroy_00705450
 // @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00792900 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_007928E0(void* self, int edx_unused, unsigned int flags) {
@@ -23,32 +19,19 @@ extern "C" void* __fastcall fn_007928E0(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-extern "C" void __fastcall ext_0079C1F0(void* self); // callSubobjectSlot0
-extern "C" void __fastcall ext_0079D8B0(void* self); // SubObject::~SubObject
-extern "C" void __fastcall ext_006E7460(void* self); // getField_0x0
-extern "C" void __fastcall ext_0079D730(void* self); // dispatchVirtualSlot4IfNonNull
-extern "C" void __fastcall ext_0079DB20(void* self); // destructor
 extern "C" int mem_009976F8;
-extern "C" void __fastcall ext_00785430(void* self); // InitZeroAndDelegate
 
-extern "C" void __fastcall ext_00785430(void* self); // InitZeroAndDelegate
 // @name getGlobal_00B60F58
 // @summary Returns global int32 value from mem_00B60F58.
 extern "C" int32_t __cdecl fn_0079BA40(void) {
     return mem_00B60F58;
 }
-extern "C" void __fastcall ext_0079E670(void* self); // call_DestroyEntriesAndBase
-extern "C" void __fastcall ext_006D2160(void* self); // thunk_ResetAndFreeBuffer156
-extern "C" void __fastcall ext_0079E610(void* self); // callVirtualSlot2IfNonNull
 extern "C" int32_t mem_00B61148;
 extern "C" int32_t mem_00B61168;
 extern "C" int32_t mem_00B61160;
 extern "C" int mem_00B61158;
-extern "C" void __fastcall ext_0079F380(void* self); // destructor
 extern "C" int mem_009977F0;
-extern "C" void __fastcall ext_007AA880(void* self); // ConstructWithCallbackTable
 
-extern "C" void __fastcall ext_007AA880(void* self); // ConstructWithCallbackTable
 // @name getGlobal_00B60FB8
 // @summary Returns global int32 value from mem_00B60FB8.
 extern "C" int32_t __cdecl fn_0079BA50(void) {
@@ -128,7 +111,7 @@ extern "C" void __fastcall fn_0079D990(void* self) {
 // @name call_dispatchVirtualSlot4IfNonNull
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_0079D730.
 extern "C" void __fastcall fn_0079DAB0(void* self) {
-    ext_0079D730(static_cast<char*>(self) - 0x4);
+    ext_0079D730(static_cast<char*>(self) - 0x4, static_cast<uint32_t>(0));
 }
 
 // [0x0079DB00] sub_0079DB00 (30 bytes)
@@ -174,7 +157,7 @@ extern "C" void __fastcall fn_0079E7F0(void* self) {
 // @name call_callVirtualSlot2IfNonNull
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_0079E610.
 extern "C" void __fastcall fn_0079E940(void* self) {
-    ext_0079E610(static_cast<char*>(self) - 0x4);
+    ext_0079E610(static_cast<char*>(self) - 0x4, static_cast<int32_t>(0));
 }
 
 // [0x0079EBD0] sub_0079EBD0 (16 bytes)
@@ -470,7 +453,6 @@ extern void __cdecl fn_0079B010(void* dst, const void* src, uint32_t count) {
 // [0x0079E670] sub_0079E670 (21 bytes)
 namespace lift_0079E670 {
 // Known callee 0x00783880: DestroyEntriesAndBase (Releases entries via sub_007839B0, resets the +0x18 chain if non-null, and calls sub_006D2160.)
-extern void ext_00783880(void* self); // DestroyEntriesAndBase
 extern int mem_0099773C;
 extern int mem_0099772C;
 
@@ -488,7 +470,6 @@ void fn_0079E670(void* self) {
 // [0x0079F380] sub_0079F380 (16 bytes)
 namespace lift_0079F380 {
 extern int mem_009977F0;
-extern void __fastcall ext_007AA880(void* self); // ConstructWithCallbackTable
 
 // @name destructor
 // @summary Destructor tail-call: restores vtable mem_009977F0 and tail-calls base destructor sub_007AA880.
@@ -532,7 +513,6 @@ uint32_t fn_0079AF50(uint32_t hMem) {
 
 // [0x0079D6D0]
 namespace lift_0079D6D0 {
-extern uint32_t ext_0079C1B0(uint32_t ecxValue, uint32_t selector, uint32_t unusedArg); // codeSelectOrZero
 
 // @name getFlag0xF88
 // @summary Reads a byte flag at offset 0xF88 from the object in ecx.

@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/Individual.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Individual.h"
 
 // [0x00517140]
 namespace lift_00517140 {
-extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
 extern void (__cdecl* mem_00925134)(); // "P{b"
 extern const char* mem_00A9EFF4;
 
@@ -53,7 +53,6 @@ void* __thiscall fn_00517140(void* self, void* arg0) {
 // [0x00517C80] Individual::vfunc_1 (120 bytes)
 namespace lift_00517C80 {
 // Known callee 0x00517B60: appendMappedVectorElements_00517B60 (Walks the vector at arg0+0x24 with a checked iterator pair, maps each element through ext_00506E20, and appends the result to self's vector (fast push when capacity allows, otherwise via ext_0059A140).)
-extern void ext_00517B60(void* arg0, void* self); // appendMappedVectorElements_00517B60
 
 // Import slot holding _invalid_parameter_noinfo (MSVCR80); only reached on an
 // out-of-range path that the loop guard already excludes.

@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/NMData/MetaBodySensorData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_MetaBodySensorData.h"
 
-extern "C" void ext_006105E0(void* a, void* b, uint32_t c); // GetSingletonStringOrEmpty
 
 // [0x00610780] NMData::MetaBodySensorData::vfunc_8 (37 bytes)
 // @name NMData::MetaBodySensorData::vfunc_8
@@ -12,19 +12,15 @@ extern "C" void ext_006105E0(void* a, void* b, uint32_t c); // GetSingletonStrin
 void* fn_00610780(void* self, void* arg)
 {
     void* sub = static_cast<uint8_t*>(self) + 0x154;
-    ext_006105E0(arg, sub, 0u);
+    (static_cast<void>(0u), ext_006105E0(arg, static_cast<DWORD>(reinterpret_cast<uintptr_t>(sub))));
     return arg;
 }
 
 // [0x0060EA90] NMData::MetaBodySensorData::vfunc_21 (157 bytes)
 namespace lift_0060EA90 {
-extern void ext_0060E890(void* self, void* arg); // NMData::SensorData::vfunc_21
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 // Known callee 0x0053F5F0: parseIntFromStringProp (Calls ext_004275C0 to get a string, converts it with atoi, and stores the integer at *out.)
-extern void ext_0053F5F0(void* obj, int32_t* out); // parseIntFromStringProp
 extern uint32_t mem_00A9F7F4;
 extern uint32_t mem_00A9F7FC;
 extern uint32_t mem_00A9F554;
@@ -44,35 +40,30 @@ void fn_0060EA90(void* self, void* arg) {
     void (*vfunc)(void*) = lift_field<void (*)(void*)>(vtbl, 0xF8);
     vfunc(self);
 
-    ext_0060E890(self, arg);
+    ext_0060E890(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
 
     uint8_t* base = static_cast<uint8_t*>(self);
 
-    uint32_t v0 = ext_0063EFE0(arg, mem_00A9F7F4);
-    ext_004275E0(base + 0x180, v0);
+    uint32_t v0 = ext_0063EFE0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7F4)));
+    ext_004275E0(base + 0x180, reinterpret_cast<void*>(static_cast<uintptr_t>(v0)));
 
-    uint32_t v1 = ext_0063EFE0(arg, mem_00A9F7FC);
-    ext_004275E0(base + 0x19c, v1);
+    uint32_t v1 = ext_0063EFE0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7FC)));
+    ext_004275E0(base + 0x19c, reinterpret_cast<void*>(static_cast<uintptr_t>(v1)));
 
-    uint32_t v2 = ext_0063EFE0(arg, mem_00A9F554);
-    ext_004275E0(base + 0x1bc, v2);
+    uint32_t v2 = ext_0063EFE0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F554)));
+    ext_004275E0(base + 0x1bc, reinterpret_cast<void*>(static_cast<uintptr_t>(v2)));
 
-    uint32_t v3 = ext_0063EFE0(arg, mem_00A9F6D4);
+    uint32_t v3 = ext_0063EFE0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6D4)));
     // The original reuses its stack argument slot as the out-parameter here.
     int32_t out = static_cast<int32_t>(v3);
-    ext_0053F5F0(base + 0x1b8, &out);
+    (static_cast<void>(&out), ext_0053F5F0(reinterpret_cast<int*>(base + 0x1b8)));
 }
 } // namespace lift_0060EA90
 
 // [0x0060E6C0] NMData::MetaBodySensorData::vfunc_22 (228 bytes)
 namespace lift_0060E6C0 {
-extern void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
-extern void __thiscall ext_0060E590(void* self, void* arg); // NMData::SensorData::vfunc_22
-extern void* __thiscall ext_00640110(void* self, void* arg); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
-extern void ext_00640A50(void* unused, int a1); // FormatAndAssignChildName
 extern uint32_t mem_00A9F268;
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FEC;
@@ -99,12 +90,12 @@ void* fn_0060E6C0(void* self, void* a1) {
         return (*reinterpret_cast<EmptyFn*>(&mem_00924FEC))(s);
     };
 
-    void* const cfg = ext_006404E0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F268)));
+    void* const cfg = ext_006404E0(a1, reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F268))));
     ext_0060E590(self, cfg);
 
     // Sets the child name of the object returned by ext_00640110(cfg, src) to the string at str_obj.
     auto set_child_name = [&](void* str_obj, uint32_t src) {
-        void* obj = ext_00640110(cfg, reinterpret_cast<void*>(static_cast<uintptr_t>(src)));
+        void* obj = ext_00640110(cfg, reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(src))));
         const char* name = str_c_str(str_obj);
         ext_00427550(&obj, name);
     };
@@ -120,7 +111,7 @@ void* fn_0060E6C0(void* self, void* a1) {
     }
 
     if (lift_field<int32_t>(self, 0x1b8) != 0) {
-        void* obj = ext_00640110(cfg, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F6D4)));
+        void* obj = ext_00640110(cfg, reinterpret_cast<const char*>(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F6D4))));
         ext_00640A50(obj, lift_field<int32_t>(self, 0x1b8));
     }
 
@@ -131,17 +122,11 @@ void* fn_0060E6C0(void* self, void* a1) {
 // [0x006107B0] NMData::MetaBodySensorData::vfunc_59 (313 bytes)
 namespace lift_006107B0 {
 // Known callee 0x0040C010: CArray::GetAt (thiscall, element at index from a begin/end-pointer array)
-extern uint32_t ext_0040C010(void* self, uint32_t index); // CArray::GetAt
 // Known callee 0x00594000: sub_00594000 (cdecl, returns global int32 from mem_00B40D08)
-extern int32_t ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00594620: sub_00594620 (member forwarding thunk, loads subobject at +0x26C)
-extern uint32_t ext_00594620(void* self); // forwardMember_0x26C
 // Known callee 0x005DF5C0: sub_005DF5C0 (thiscall lookup, returns object or 0)
-extern uint32_t ext_005DF5C0(void* self); // TreeMap::findValue
 // Known callee 0x005ED5D0: sub_005ED5D0 (thiscall lookup, returns object)
-extern uint32_t ext_005ED5D0(void* self); // ResolveOrThrowMissing
 // Known callee 0x006104E0: sub_006104E0 (takes subobject pointer and a 4-word argument block, returns object)
-extern uint32_t ext_006104E0(void* subobj, uint32_t* args); // findAndInvokeFactory_006104E0
 // MSVCP80 std::string::empty import slot (used via function pointer)
 extern int mem_00924FEC;
 // MSVCP80 std::string copy-ctor import slot: only feeds unused temporaries; metadata reference only.
@@ -178,17 +163,17 @@ void* fn_006107B0(void* self, void* a1, uint32_t a2) {
     uint8_t* arg = static_cast<uint8_t*>(a1);
     uint8_t* me = static_cast<uint8_t*>(self);
 
-    uint32_t edi = ext_005ED5D0(arg + 0x598);
+    uint32_t edi = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005ED5D0(arg + 0x598, static_cast<const void*>(nullptr))));
 
     uint32_t ebx;
     if (string_empty(me + 0x19C)) {
         ebx = edi;
     } else {
-        ebx = ext_005DF5C0(arg + 0x598);
+        ebx = static_cast<uint32_t>(ext_005DF5C0(arg + 0x598));
         if (ebx == 0) {
             int32_t g = ext_00594000();
             uint32_t elem = ext_0040C010(addr(static_cast<uint32_t>(g)), 0);
-            ebx = ext_005ED5D0(addr(elem + 0x598));
+            ebx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005ED5D0(addr(elem + 0x598), static_cast<const void*>(nullptr))));
         }
     }
 
@@ -196,7 +181,7 @@ void* fn_006107B0(void* self, void* a1, uint32_t a2) {
     uint32_t s = 0;
     if (!string_empty(me + 0x1BC)) {
         int32_t g = ext_00594000();
-        s = ext_00594620(addr(static_cast<uint32_t>(g)));
+        s = (ext_00594620(addr(static_cast<uint32_t>(g))), static_cast<uint32_t>(0));
     }
 
     uint32_t ebp = lift_field<uint32_t>(me, 0x1B8);

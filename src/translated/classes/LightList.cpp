@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/LightList.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "LightList.h"
 
 // [0x0054F850]
@@ -13,16 +14,6 @@ namespace lift_0054F850 {
 // @field LightList +0x16 uint8_t field_0x16
 // @field LightList +0x18 uint8_t[12] field_0x18
 
-extern void ext_0054F300(void* self); // LightList::InitStateAndCopyTail_0054F300
-extern void* ext_004275C0(void* self, void* out_str); // getDefaultConstantPtr
-extern void ext_00427640(void* out, void* obj); // checkStringEqualsConst
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
-extern uint32_t ext_0063F530(void* self, uint32_t name, uint32_t arg1, uint32_t arg2); // findNamedEntryValue_0063F530
-extern void ext_0066A550(void* self, uint32_t value); // readFloat4FromData
-extern void* ext_0054E7F0(void* self, uint32_t a1); // ctorFromXmlNode
-extern void ext_0054F7A0(void* self, const void* value); // LightList::emplaceBack_0054F7A0
-extern void ext_0054E360(void* self); // initSubobjectsAndResetVptr
 
 // IAT slots (MSVCP80 / MSVCR80 imports), called through the slot value.
 extern void* mem_00924FC0;   // basic_string operator==(const string&, const char*)
@@ -87,13 +78,13 @@ void __thiscall fn_0054F850(uint8_t* self, uint8_t* src) {
         uint8_t tmp[0x1C];
 
         if (str_eq(addr(item + 4), mem_00A9F604)) {
-            void* s = ext_004275C0(&slot, tmp);
+            void* s = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004275C0(&slot, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)))));
             lift_field<uint8_t>(self, lifted_layout::LightList_Fields::kOffset_flag14) = str_eq(s, gaddr(&mem_0092F10C));
             str_dtor(tmp);
         } else if (str_eq(addr(item + 4), mem_00A9FA60)) {
-            ext_00427640(self + 0x15, &slot);
+            ext_00427640(self + 0x15, &slot, static_cast<uint8_t*>(nullptr));
         } else if (str_eq(addr(item + 4), mem_00A9F784)) {
-            ext_00427640(self + 0x16, &slot);
+            ext_00427640(self + 0x16, &slot, static_cast<uint8_t*>(nullptr));
         }
     }
 
@@ -111,11 +102,11 @@ void __thiscall fn_0054F850(uint8_t* self, uint8_t* src) {
 
         if (str_eq(key, mem_00A9EE48) || str_eq(key, mem_00A9F2AC)) {
             uint8_t light[0x68];
-            void* obj = ext_0054E7F0(light, item);
+            void* obj = ext_0054E7F0(light, static_cast<int>(item), static_cast<uint32_t>(0));
             ext_0054F7A0(self + 0x18, obj);
             ext_0054E360(light);
         } else if (str_eq(key, mem_00A9ED08)) {
-            uint8_t* found = addr(ext_0063EFE0(addr(item), mem_00A9F604));
+            uint8_t* found = addr(ext_0063EFE0(addr(item), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604))));
             uint8_t s6c[0x1C];
             uint32_t vtbl = lift_field<uint32_t>(found, 0);
             uint32_t vfn = lift_field<uint32_t>(addr(vtbl), 8);
@@ -126,7 +117,7 @@ void __thiscall fn_0054F850(uint8_t* self, uint8_t* src) {
             if (bl) {
                 uint32_t v = ext_0063F530(addr(item), mem_00A9EDD0, 0, 1);
                 v = normalize_light_color_container(v);
-                ext_0066A550(self + 4, v);
+                ext_0066A550(self + 4, reinterpret_cast<void*>(static_cast<uintptr_t>(v)));
             }
         }
 

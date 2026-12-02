@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyCheckboxLook.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B32D0]
 namespace lift_006B32D0 {
@@ -31,12 +32,6 @@ extern uint32_t* __stdcall fn_006B32D0(uint32_t* out, uint32_t, uint32_t, const 
 
 // [0x006B0060] GWCPropertyCheckboxLook::vfunc_1 (541 bytes)
 namespace lift_006B0060 {
-extern int __stdcall ext_006A6DE0(void);
-extern void __thiscall ext_006A6148(void* self, int nPenStyle, int nWidth, uint32_t crColor); // thunk_MFC80_ord_502
-extern void* __thiscall ext_006A610C(void* self, void* pPen); // thunk_MFC80_ord_5641
-extern void* __thiscall ext_006A6106(void* self, void* sret, int x, int y); // thunk_MFC80_ord_4123
-extern int __thiscall ext_006A6100(void* self, int x, int y); // thunk_MFC80_ord_4001
-extern void __thiscall ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 
 extern int (__stdcall* mem_0092563C)(int nIndex);
 extern double mem_009324A8; // -0.5
@@ -68,7 +63,7 @@ extern void __thiscall fn_006B0060(
     // Simulate FILD [sum]; FMUL [-0.5]; call __ftol2_sse
     double scaled = static_cast<double>(sum) * mem_009324A8;
     int negHalfSum = static_cast<int>(scaled);
-    (void)ext_006A6DE0();
+    (void)ext_006A6DE0(0.0);
 
     int edi = -(cxCheck / 2) - negHalfSum;
     int edx = cxCheck + edi;
@@ -88,13 +83,13 @@ extern void __thiscall fn_006B0060(
     int x2 = arg1 + cxCheck - 2;
 
     uint8_t ptBuf[8]{};
-    ext_006A6106(pDC, ptBuf, x1, y1);
+    ext_006A6106(pDC, ptBuf, static_cast<int32_t>(x1), static_cast<int32_t>(y1));
 
     int y2 = arg4 - 2;
-    ext_006A6100(pDC, sum, y2);
-    ext_006A6100(pDC, x2, y2);
-    ext_006A6100(pDC, x2, y1);
-    ext_006A6100(pDC, sum, y1);
+    ext_006A6100(pDC, static_cast<int32_t>(sum), static_cast<int32_t>(y2));
+    ext_006A6100(pDC, static_cast<int32_t>(x2), static_cast<int32_t>(y2));
+    ext_006A6100(pDC, static_cast<int32_t>(x2), static_cast<int32_t>(y1));
+    ext_006A6100(pDC, static_cast<int32_t>(sum), static_cast<int32_t>(y1));
 
     mem_00924070(lift_field<void*>(pDC, 0x4), &oldPen);
 
@@ -118,9 +113,9 @@ extern void __thiscall fn_006B0060(
         int endX = halfCheckMinus3 + x2;
 
         uint8_t ptBuf2[8]{};
-        ext_006A6106(pDC, ptBuf2, startX, midY);
-        ext_006A6100(pDC, midX, endY);
-        ext_006A6100(pDC, endX, topY);
+        ext_006A6106(pDC, ptBuf2, static_cast<int32_t>(startX), static_cast<int32_t>(midY));
+        ext_006A6100(pDC, static_cast<int32_t>(midX), static_cast<int32_t>(endY));
+        ext_006A6100(pDC, static_cast<int32_t>(endX), static_cast<int32_t>(topY));
 
         mem_00924070(lift_field<void*>(pDC, 0x4), &oldPen);
         ext_006A5FF2(pen2);

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/HingeCalibrationVariables.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -16,8 +17,6 @@ namespace lift_006228E0 {
 // @field NMData::HingeCalibrationVariables +0x0C float field_0x0C
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_00622750(void* self); // InitTaggedZeroFloatTriple
 
 void* __thiscall fn_006228E0(uint8_t* self) {
     void* obj = ext_006A5C62(0x10);
@@ -48,7 +47,6 @@ namespace lift_00622940 {
 // @field NMData::HingeCalibrationVariables +0x0C float field_0x0C
 
 
-extern void __thiscall ext_00487A30(void* ctx, float val, float expected); // checkRangeOrThrow
 
 void __thiscall fn_00622940(void* self, void* serializer, uint32_t arg1, uint32_t arg2) {
     (void)arg1;
@@ -59,15 +57,15 @@ void __thiscall fn_00622940(void* self, void* serializer, uint32_t arg1, uint32_
     using VFunc2 = float(__thiscall*)(void*, uint32_t);
 
     float r0 = reinterpret_cast<VFunc0>(vtable[0])(serializer, 0x00977130u);
-    ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x04), r0);
+    ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x04), r0, static_cast<const char*>(nullptr));
 
     vtable = *reinterpret_cast<uint32_t**>(serializer);
     float r1 = reinterpret_cast<VFunc1>(vtable[1])(serializer, 0x00977120u);
-    ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x08), r1);
+    ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x08), r1, static_cast<const char*>(nullptr));
 
     vtable = *reinterpret_cast<uint32_t**>(serializer);
     float r2 = reinterpret_cast<VFunc2>(vtable[2])(serializer, 0x00977110u);
-    ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x0C), r2);
+    ext_00487A30(&arg2, *reinterpret_cast<const float*>(reinterpret_cast<const uint8_t*>(self) + 0x0C), r2, static_cast<const char*>(nullptr));
 }
 } // namespace lift_00622940
 
@@ -91,9 +89,7 @@ void fn_006227B0(std::string* out, void* unused) {
 // [0x006227E0] NMData::HingeCalibrationVariables::vfunc_25 (247 bytes)
 namespace lift_006227E0 {
 // Known callee 0x0063F530: sub_0063F530 (197B). Thiscall-style: ecx = obj, three stack args (value, 0, 1).
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x0046C0A0: fn_0046C0A0 (parseFloatFromString). Stack args: (uint32 unused, float* out_val).
-extern void ext_0046C0A0(uint32_t unused, float* out_val); // parseFloatFromString
 
 extern uint32_t mem_00A9ED5C;
 extern uint32_t mem_00A9EF5C;
@@ -145,9 +141,6 @@ void fn_006227E0(void* self, void* obj) {
 namespace lift_00622210 {
 // Callees: thiscall-style (this passed as first arg; ext_006404E0 takes one stack arg,
 // ext_00640390 takes two stack args and cleans them up), ext_00640BC0 is cdecl.
-extern uint32_t ext_006404E0(uint32_t self, uint32_t a); // createChild_006404E0
-extern uint32_t ext_00640390(uint32_t self, uint32_t a, uint32_t b); // lookupOrCreateNamedEntry_00640390
-extern void ext_00640BC0(uint32_t a, float b); // setFloatValue
 
 extern uint32_t mem_00A9EE6C;
 extern uint32_t mem_00A9ED5C;
@@ -161,16 +154,16 @@ extern uint32_t mem_00A9EF60;
 // @field NMData::HingeCalibrationVariables +0x08 float field_0x08
 // @field NMData::HingeCalibrationVariables +0x0C float field_0x0C
 uint32_t fn_00622210(void* self, uint32_t arg) {
-    uint32_t obj = ext_006404E0(arg, mem_00A9EE6C);
+    uint32_t obj = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006404E0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE6C)))));
 
-    uint32_t r = ext_00640390(obj, mem_00A9ED5C, 0);
-    ext_00640BC0(r, lift_field<float>(self, 0x0C));
+    uint32_t r = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED5C)), 0);
+    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, 0x0C));
 
-    r = ext_00640390(obj, mem_00A9EF5C, 0);
-    ext_00640BC0(r, lift_field<float>(self, 0x04));
+    r = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF5C)), 0);
+    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, 0x04));
 
-    r = ext_00640390(obj, mem_00A9EF60, 0);
-    ext_00640BC0(r, lift_field<float>(self, 0x08));
+    r = ext_00640390(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EF60)), 0);
+    ext_00640BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(r)), lift_field<float>(self, 0x08));
 
     return obj;
 }

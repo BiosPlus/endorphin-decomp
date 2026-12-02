@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMCSingleLineLook.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstring>
 
 // [0x006AFF20] NMCSingleLineLook::vfunc_2 (280 bytes)

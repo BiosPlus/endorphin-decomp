@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/CollisionSelection.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004EC860] CollisionSelection::vfunc_0_off_18 (159 bytes)
 namespace lift_004EC860 {
 // Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (Tests whether any bit in mask is set in the dword at [this]; if that boolean differs from the byte flag argument, XORs mask into the dword.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name CollisionSelection::vfunc_0_off_18
 // @class CollisionSelection
@@ -44,7 +43,6 @@ namespace lift_004EE030 {
 // @class CollisionSelection
 // @summary Auto-lifted identical-shape clone of 0x004EE010 (MetaBodySelection::vfunc_1_off_18).
 // @field CollisionSelection +0x24 uint8_t field_0x24
-extern void ext_004EDC90(void* self); // rebindVector8FromRecords
 
 // @field MetaBodySelection +0x24 uint8_t field_0x24
 void fn_004EE030(void* self, void* a1) {

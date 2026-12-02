@@ -1,18 +1,9 @@
 // Translated C++20 unit: src/translated/templates/WriteOnlyMethod0Type.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void ext_0050F180(void* self); // ForwardToSubobject158
-extern "C" void __fastcall ext_0050F180(void* self); // ForwardToSubobject158
-extern "C" void ext_00516890(void* self); // ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::printCurrentIndividual(void)>::LogIndexedObjectInfo_00516890
-extern "C" void __fastcall ext_00516890(void* self); // ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::printCurrentIndividual(void)>::LogIndexedObjectInfo_00516890
 
-extern "C" void __fastcall ext_00516890(void* self); // ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::printCurrentIndividual(void)>::LogIndexedObjectInfo_00516890
-extern "C" void ext_00516980(void* self); // ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::evaluateCurrentIndividual(void)>::LogIndexedObjectSummary_00516980
-extern "C" void __fastcall ext_00516980(void* self); // ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::evaluateCurrentIndividual(void)>::LogIndexedObjectSummary_00516980
 
-extern "C" void __fastcall ext_00516980(void* self); // ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::evaluateCurrentIndividual(void)>::LogIndexedObjectSummary_00516980
-extern "C" void ext_0050DBE0(void* thisPtr); // ExprParser::WriteOnlyMethod0Type<NMData::TaskManager, {public: void __thiscall NMData::TaskManager::randomizeTasks(void), 0}>::rebuildAndAssignEntries_0050DBE0
-extern "C" void ext_0050F180(void* thisPtr); // ForwardToSubobject158
 
 // [0x00516B20] ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::evaluateCurrentIndividual(void)>::vfunc_41 (14 bytes)
 // @name ExprParser::WriteOnlyMethod0Type<NMData::EvolverRuntimeOptions, &public: void __thiscall NMData::EvolverRuntimeOptions::evaluateCurrentIndividual(void)>::vfunc_41

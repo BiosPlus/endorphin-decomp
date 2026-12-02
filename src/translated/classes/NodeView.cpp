@@ -1,14 +1,12 @@
 // Translated C++20 unit: src/translated/classes/NodeView.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <string>
 
 namespace lift_00444520 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x00430310: sub_00430310 (Auto-lifted identical-shape clone of 0x00433B70 (forwardToChildAt114IfPresent).)
-extern void __thiscall ext_00430310(void* self, int32_t stackArg); // NodeView::forwardToChildAt114IfPresent
-extern void __thiscall ext_00584C00(void* self); // getByteField68
 extern int mem_00ACDB40;
 
 // @name NodeView::vfunc_2_off_150
@@ -28,8 +26,7 @@ uint8_t fn_00444520(void* self, int32_t arg) {
 
     // RTTI classification chain. The source type is the same for every probe.
     auto is_a = [self](uintptr_t target) -> bool {
-        return ext_006A6E9E(self, 0, reinterpret_cast<void*>(uintptr_t{0x00A2E2BC}),
-                            reinterpret_cast<void*>(target), 0) != nullptr;
+        return ext_006A6E9E(self, 0, reinterpret_cast<void*>(uintptr_t{0x00A2E2BC}), reinterpret_cast<void*>(target), 0) != nullptr;
     };
 
     int32_t code;
@@ -69,11 +66,6 @@ uint8_t fn_00444520(void* self, int32_t arg) {
 namespace lift_00445F80 {
 extern int (__stdcall *mem_009256CC)(void* hWnd);
     extern void (__cdecl *mem_00925134)(void); // "P{b"
-    void __thiscall ext_0045C1C0(void* self);
-    void* __cdecl ext_006A6E9E(void* inptr, int vf_delta, void* src_type, void* dst_type, int is_ref);
-    void __thiscall ext_0045CA40(void* self, void* obj);
-    void __thiscall ext_0045C980(void* self, void* obj);
-    void __thiscall ext_004447E0(void* self);
 
 // @name NodeView::onSelectionChanged
 // @class NodeView
@@ -101,13 +93,7 @@ void __thiscall fn_00445F80(void* self, void* selection) {
             mem_00925134();
         }
         for (void** it = begin; it != end; ++it) {
-            void* casted = ext_006A6E9E(
-                *it,
-                0,
-                reinterpret_cast<void*>(0x00A2E2D8),
-                reinterpret_cast<void*>(0x00A2E2BC),
-                0
-            );
+            void* casted = ext_006A6E9E(*it, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E2D8), reinterpret_cast<void*>(0x00A2E2BC), static_cast<int32_t>(0));
             if (casted != nullptr) {
                 ext_0045CA40(treeCtrl, casted);
                 lastMatched = casted;
@@ -144,18 +130,6 @@ struct CMenu_LIFT {
     void* hMenu;
 };
 
-extern void* __thiscall ext_00584A10(void* self); // getStringFieldOrFallback_00584A10
-extern void __thiscall ext_006A616C(void* self, void* hMenu); // thunk_MFC80_ord_1283
-extern uint8_t __thiscall ext_00584C00(void* self); // getByteField68
-extern uint8_t __thiscall ext_00584C20(void* self); // getByteField69
-extern int32_t __thiscall ext_006A65E0(void* self, uint32_t flags, int32_t x, int32_t y, void* pWnd, void* lpRect); // thunk_MFC80_ord_6144
-extern void __thiscall ext_0045C240(void* self); // NodeView::call_WalkAndNotifyItems
-extern void __thiscall ext_005867A0(void* self, uint32_t arg0); // dispatchToRangeElements_005867A0
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
-extern void __thiscall ext_00430310(void* self, int32_t stackArg); // NodeView::forwardToChildAt114IfPresent
-extern void __thiscall ext_00446790(void* this_ptr, void* node, int32_t action); // dispatchNodeActionByType
-extern void __thiscall ext_004444C0(void* this_ptr, void* obj); // updateField0x69FromSub00584C20
-extern void __thiscall ext_006A6166(void* self); // thunk_MFC80_ord_1955
 
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FC0;
@@ -314,7 +288,7 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
             ext_0045C240(self_plus_c);
             break;
         case 4:
-            ext_005867A0(node, 0);
+            ext_005867A0(node, static_cast<DWORD>(0));
             dispatch_rtdynamic_cast_chain(node, self_plus_c);
             break;
         case 5:
@@ -332,11 +306,11 @@ int32_t __thiscall fn_00446990(void* self, void* node, POINT_LIFT* pt) {
         case 6: case 7: case 8: case 9: case 10: case 11:
         case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
             ext_00446790(node_view, node, cmd);
-            ext_004444C0(node_view, node);
+            (static_cast<void>(node), ext_004444C0(node_view));
             break;
         case 0x1B:
             ext_00446790(node_view, node, cmd);
-            ext_004444C0(node_view, node);
+            (static_cast<void>(node), ext_004444C0(node_view));
             break;
         default:
             break;

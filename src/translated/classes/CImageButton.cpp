@@ -1,11 +1,11 @@
 // Translated C++20 unit: src/translated/classes/CImageButton.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00422BC0] CImageButton::vfunc_69 (49 bytes)
 namespace lift_00422BC0 {
 // Known callee 0x006A5DB2: thunk_MFC80_ord_5073 (IAT jump thunk forwarding to MFC80!ord_5073.)
 // Tail-jumped with the original stack arguments, so it receives the same args as this function.
-extern LRESULT ext_006A5DB2(void* self, UINT msg, WPARAM wParam, LPARAM lParam, LRESULT* pResult); // thunk_MFC80_ord_5073
 // IAT slot holding USER32!InvalidateRect.
 extern void* mem_00925688;
 
@@ -49,19 +49,6 @@ namespace lift_004226E0 {
 // @field CImageButton +0x8e uint8_t field_0x8e
 
 
-void* __stdcall ext_006A6004(void* hdc);
-void __thiscall ext_006A61AE(void* brush, uint32_t color);
-void* __thiscall ext_006A61A8(void* dc, void* brush);
-void __stdcall ext_006A6196(void* hdc, void* obj);
-void __thiscall ext_006A5FF2(void* brush);
-void* __cdecl ext_006A5EDE(void);
-void __thiscall ext_006A61A2(void* dc);
-int32_t __thiscall ext_006A6190(void* dc, void* hdc);
-void* __thiscall ext_006A635E(void* dc);
-void __thiscall ext_006A6364(void* dc, void* obj);
-void __thiscall ext_006A5F4A(void* wnd, void* str);
-int32_t __thiscall ext_006A6010(void* dc, int32_t mode);
-void __thiscall ext_006A619C(void* dc);
 
 extern uintptr_t mem_00925670;
 extern uintptr_t mem_0092563C;
@@ -205,7 +192,7 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
     ext_006A6196(lift_field<void*>(pDC, 4), old_brush ? lift_field<void*>(old_brush, 4) : nullptr);
     ext_006A5FF2(brush);
 
-    uint8_t* app = static_cast<uint8_t*>(ext_006A5EDE());
+    uint8_t* app = static_cast<uint8_t*>(ext_006A5EDE(static_cast<void*>(nullptr)));
     void* hinst = lift_field<void*>(app, 8);
     void* hbm = reinterpret_cast<LoadImageAFn>(mem_009255EC)(
         hinst,
@@ -255,7 +242,7 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
     auto str_ptr = reinterpret_cast<CStringGetStrFn>(mem_00924300);
 
     if (str_len(text_str) > 0) {
-        ext_006A6010(pDC, 1);
+        ext_006A6010(pDC, static_cast<uint32_t>(1));
         LiftRect text_rect{};
         reinterpret_cast<DrawTextAFn>(mem_00925608)(
             lift_field<void*>(pDC, 4),
@@ -288,7 +275,7 @@ void __thiscall fn_004226E0(uint8_t* self, uint8_t* draw_item) {
         dc_vtable = lift_field<void**>(pDC, 0);
         reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t, const char*, int32_t)>(dc_vtable[0x64 / 4])(
             pDC, tx, ty, str_ptr(text_str), str_len(text_str));
-        ext_006A6010(pDC, 2);
+        ext_006A6010(pDC, static_cast<uint32_t>(2));
     }
 
     dc_vtable = lift_field<void**>(pDC, 0);

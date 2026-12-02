@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/File.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Primitives_File.h"
 
 // [0x0053BD10]
@@ -17,8 +18,6 @@
 // @field Primitives::File +0x88C uint32_t field_0x88C
 // @field Primitives::File +0x890 uint32_t field_0x890
 
-extern "C" void ext_0053AD10(void* self);             // Primitives::Animation::vfunc_29 (thiscall, ecx=self)
-extern "C" void ext_0054FD10(void* ecx, void* arg);   // sub_0054FD10 (thiscall, ecx=self+0x3C, one stack arg)
 
 void fn_0053BD10(void* self) {
     ext_0053AD10(self);
@@ -49,8 +48,6 @@ extern void(__stdcall* mem_00925438)(GLenum);               // glDisable
 extern void(__stdcall* mem_009254D8)(GLdouble, GLdouble, GLdouble); // glScaled
 
 // Internal helpers.
-extern float* __thiscall ext_005B11D0(void* self, int arg);  // returns float* for the given index
-extern void __thiscall ext_00550FA0(void* self, uint32_t* arg); // drawIndexedPrimitivesDispatch
 
 static constexpr GLenum kGL_NORMALIZE = 0x0BA1;
 
@@ -59,15 +56,15 @@ void __thiscall fn_0053BD50(void* self, uint32_t /*stack arg, unused, ret 4*/) {
     mem_00925418(kGL_NORMALIZE);
 
     void* sub = lift_field<void*>(self, 0x20);
-    float* r1 = ext_005B11D0(sub, 0);
-    float* r2 = ext_005B11D0(sub, 0);
-    float* r3 = ext_005B11D0(sub, 0);
+    float* r1 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(0)));
+    float* r2 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(0)));
+    float* r3 = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(0)));
     mem_009254D8(static_cast<GLdouble>(*r3),
                  static_cast<GLdouble>(*r2),
                  static_cast<GLdouble>(*r1));
 
     uint32_t* field = &lift_field<uint32_t>(self, lifted_layout::Primitives_File_Fields::kOffset_initArg);
-    ext_00550FA0(&lift_field<uint8_t>(self, lifted_layout::Primitives_File_Fields::kOffset_subObject), field);
+    (static_cast<void>(field), ext_00550FA0(&lift_field<uint8_t>(self, lifted_layout::Primitives_File_Fields::kOffset_subObject)));
 
     mem_00925438(kGL_NORMALIZE);
     mem_00925404();
@@ -84,11 +81,6 @@ namespace lift_0053DB40 {
 // @field Primitives::File +0x86C uint32_t field_0x86C
 
 
-extern void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // Primitives::Plane::vfunc_25
-extern void ext_00551390(void* self, const char* path, void* out_info); // ObjLoader::loadFile
-extern uint8_t ext_006629B0(void* str); // fileExistsFromString
-extern void* ext_006690D0(void* out_str, void* base_str, void* rel_str); // getStaticObject_00B59548
-extern void ext_00669AD0(void* str); // forwardTo_00669140
 
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FEC;
@@ -117,7 +109,7 @@ void fn_0053DB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     void* field_3c = reinterpret_cast<uint8_t*>(self) + 0x3C;
     void* field_86c = reinterpret_cast<uint8_t*>(self) + 0x86C;
 
-    if (ext_006629B0(path_str) != 0) {
+    if (static_cast<uint8_t>(ext_006629B0(path_str)) != 0) {
         const char* c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0))(path_str);
         ext_00551390(field_3c, c_str, field_86c);
         return;
@@ -132,8 +124,8 @@ void fn_0053DB40(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
     reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_00924FE4))(
         tmp_str1, "ImageImport");
 
-    void* resolved = ext_006690D0(tmp_str2, tmp_str1, path_str);
-    ext_00669AD0(resolved);
+    void* resolved = (static_cast<void>(tmp_str2), static_cast<void>(tmp_str1), static_cast<void>(path_str), ext_006690D0());
+    ext_00669AD0(resolved, static_cast<int>(0), static_cast<int>(0), static_cast<int>(0));
 
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_str1);
 

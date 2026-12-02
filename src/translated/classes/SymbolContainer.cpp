@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/SymbolContainer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -11,8 +12,6 @@ namespace lift_00687100 {
 // @field SymbolContainer +0x28 void* field_0x28
 // @field SymbolContainer +0x2C void* field_0x2C
 // Imports / externals used by this function.
-extern void ext_00479C80(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
-                             void* a5, void* a6, void* a7);
 extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 
 // @field NMData::BackGroundData +0x540 void* field_0x540
@@ -28,7 +27,7 @@ void fn_00687100(void* self, void* arg) {
 
     uint32_t local = lift_field<uint32_t>(ebp, 0);
 
-    ext_00479C80(arg, arg, ebx, esi, local, esi, ebp, arg);
+    (static_cast<void>(arg), ext_00479C80(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), ebx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp))));
 }
 } // namespace lift_00687100
 
@@ -39,7 +38,6 @@ namespace lift_006870A0 {
 // @summary Copies the incoming string argument into a temporary and forwards it, with this+0x28 as the receiver, to ext_005DF5C0.
 // @field SymbolContainer +0x28 void* field_0x28
 
-extern void ext_005DF5C0(void* self28, void* tmp); // TreeMap::findValue
 // MSVCP80 basic_string copy-constructor IAT slot: (this, src)
 extern void (*mem_00924FE0)(void* self, const void* src);
 
@@ -47,6 +45,6 @@ void fn_006870A0(void* self, const void* arg) {
     // Temporary std::string-sized (0x1C) buffer; copy-constructed from *arg.
     alignas(8) uint8_t tmp[0x1C];
     mem_00924FE0(tmp, arg);
-    ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x28, tmp);
+    (static_cast<void>(tmp), ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x28));
 }
 } // namespace lift_006870A0

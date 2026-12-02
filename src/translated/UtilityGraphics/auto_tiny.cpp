@@ -1,11 +1,7 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_00537E70(void* self); // destroyQuadricGraphic
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void __fastcall ext_00538CD0(void* self); // destroyQuadricGraphicAlt
-extern "C" void __fastcall ext_00538F00(void* self); // destroyQuadricAt18
-extern "C" void __fastcall ext_00539900(void* self); // destroyQuadricObject
 
 // [0x005394F0] UtilityGraphics::Locator::vfunc_0 (30 bytes)
 // @name UtilityGraphics::Locator::vfunc_0

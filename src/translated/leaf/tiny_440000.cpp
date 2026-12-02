@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_440000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -24,9 +25,7 @@ extern "C" const char* __cdecl fn_00440680() {
     return reinterpret_cast<const char*>(&mem_0093226C);
 }
 extern "C" int mem_00932424;
-extern "C" void __fastcall ext_004406C0(void* self); // call_vfunc_3
 
-extern "C" void __fastcall ext_004406C0(void* self); // call_vfunc_3
 // @name GetStringLiteral_004473D0
 // @summary Returns the address of the read-only string "`KE" in .rdata.
 extern "C" const char* __cdecl fn_004473D0() {
@@ -36,28 +35,19 @@ extern "C" int mem_0093243C;
 extern "C" int mem_00932454;
 extern "C" int mem_00932484;
 extern "C" int mem_009324DC; // "p3D"
-extern "C" void __fastcall ext_0041C790(void* self); // GuiState::initVtable
 
-extern "C" void __fastcall ext_0041C790(void* self); // GuiState::initVtable
 // @name GetStringLiteral_00447DA0
 // @summary Returns the address of the read-only string literal ",bj" (mem_00932E14).
 const char* fn_00447DA0(void) {
     return reinterpret_cast<const char*>(&mem_00932E14);
 }
-extern "C" void __fastcall ext_0045C220(void* self); // call_applyNamedStringItems
-extern "C" void __fastcall ext_0045C240(void* self); // NodeView::call_WalkAndNotifyItems
 extern "C" int mem_0093333C;
-extern "C" void __fastcall ext_006B0C60(void* self); // ReleaseOwnedChildVirtual
 
-extern "C" void __fastcall ext_006B0C60(void* self); // ReleaseOwnedChildVirtual
 // @name GetConstantAddress_00447F90
 // @summary Returns the address of the read-only 32-bit constant at mem_009331C8 (.rdata).
 extern "C" const unsigned int* __cdecl fn_00447F90() {
     return reinterpret_cast<const unsigned int*>(&mem_009331C8);
 }
-extern "C" void __fastcall ext_006A5FFE(void* self); // thunk_MFC80_ord_1280
-extern "C" void __fastcall ext_00530720(void* self); // call_vfunc_9
-extern "C" void __fastcall ext_00530690(void* self); // call_vfunc_9
 extern "C" uintptr_t mem_00924FDC;
 
 // @name GetStringLiteral_00448F20
@@ -167,7 +157,7 @@ extern "C" void __fastcall fn_004482A0(void* self) {
 // @name thisAdjustor_0xD8_thunk_MFC80_ord_1280
 // @summary This-adjustor thunk: adjusts `this` by +0xD8 and tail-calls thunk_MFC80_ord_1280.
 extern "C" void __fastcall fn_00448410(void* self) {
-    ext_006A5FFE(static_cast<char*>(self) + 0xD8);
+    ext_006A5FFE(static_cast<char*>(self) + 0xD8, static_cast<void*>(nullptr));
 }
 
 // [0x0044BC40] sub_0044BC40 (8 bytes)
@@ -353,7 +343,6 @@ DWORD fn_004407B0(void* self) {
 
 // [0x0044B6A0]
 namespace lift_0044B6A0 {
-extern void ext_005303F0(void* self); // clearByte84
 
 // @name GetStringLiteral_00440680
 // @summary If field_0x64 is nonzero, forwards the call to ext_005303F0 with field_0x68 as the receiver; otherwise does nothing.
@@ -801,7 +790,6 @@ namespace lift_004407A0 {
 // @summary Auto-lifted identical-shape clone of 0x007266A0 (Unknown::ForwardSubObject0x250Value).
 // @field Unknown +0x250 int32_t field_0x250
 
-extern int32_t __fastcall ext_0043B400(void* self); // indexOfField10NonZero
 
 extern int32_t __fastcall fn_004407A0(void* self) {
     int32_t v = *reinterpret_cast<int32_t*>(reinterpret_cast<uint8_t*>(self) + 0x44);

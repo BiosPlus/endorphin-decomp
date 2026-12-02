@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/Acclaim2MotionIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Acclaim2MotionIO.h"
 #include <cstdint>
 
@@ -11,14 +12,10 @@ inline R lift_vcall(void* obj, A... args) {
     return reinterpret_cast<Fn>(vt[Slot])(obj, args...);
 }
 // Known callee 0x00553720: NMFileIO::vfunc_3 (Forwards the single argument to sub_00552B00 on two embedded sub-objects (+0x5C and +0x16C) and returns it.)
-extern "C" void* ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
 // Callee 0x00640390: sub_00640390 (332B), thiscall on arg with two stack args (mem value, 0); returns a value in eax.
-extern "C" void* ext_00640390(void* self, uint32_t value, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 extern "C" uint32_t mem_00A9ECE8;
 
-extern "C" void* ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
 // Callee 0x00640390: sub_00640390 (332B), thiscall on arg with two stack args (mem value, 0); returns a value in eax.
-extern "C" void* ext_00640390(void* self, uint32_t value, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 extern "C" uint32_t mem_00A9ECE8;
 // @field Acclaim2MotionIO +0x00 void* vtable
 // @field Acclaim2MotionIO +0x584 void* field_0x584
@@ -36,7 +33,7 @@ bool fn_0055BBF0(void* self) {
 // @field Acclaim2MotionIO +0x00 void* vtable (no direct field access in this function; self is only passed through to ext_00553720)
 void* fn_00582B60(void* self, void* arg) {
     const uint32_t value = mem_00A9ECE8;
-    void* result = ext_00640390(arg, value, 0);
+    void* result = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(value)), 0)));
     ext_00553720(self, result);
     return arg;
 }
@@ -81,16 +78,6 @@ namespace lift_00583630 {
 // @field Acclaim2MotionIO +0x800 void* field_0x800
 
 
-void __thiscall ext_00581D90(void* self);
-void* __thiscall ext_0057BB20(void* self, void* value);
-void __thiscall ext_005828C0(void* self, void* arg);
-void* __cdecl ext_00430EF0(void* first, void* last, const void* value);
-void __fastcall ext_00421C00(void* self);
-void __thiscall ext_005557A0(void* self, void* arg1, void* arg2);
-void* __cdecl ext_00662D00(void* out_str, void* a, void* b);
-void __cdecl ext_00663690(const char* cstr, void* out_str, int flag);
-uint8_t __cdecl ext_006629B0(void* str);
-void __thiscall ext_00406FC0(void* self, void* arg);
 
 extern uintptr_t mem_00924EA8;
 extern uintptr_t mem_00924FEC;
@@ -105,8 +92,8 @@ int __thiscall fn_00583630(void* self, void* arg0) {
     uint8_t local_obj[0x28]{};
     void* p_46c = static_cast<uint8_t*>(self) + 0x46c;
     ext_00581D90(p_46c);
-    ext_0057BB20(local_obj, p_46c);
-    ext_005828C0(local_obj, arg0);
+    ext_0057BB20(local_obj, static_cast<DWORD>(reinterpret_cast<uintptr_t>(p_46c)));
+    ext_005828C0(local_obj, reinterpret_cast<const std::string*>(arg0));
 
     void* p_568 = static_cast<uint8_t*>(self) + 0x568;
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924EA8)(p_568);
@@ -117,14 +104,14 @@ int __thiscall fn_00583630(void* self, void* arg0) {
         uint8_t tmp_str[0x1c]{};
         reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FE8)(tmp_str);
         const char* cstr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(arg0);
-        ext_00663690(cstr, tmp_str, 0);
+        ext_00663690(cstr, tmp_str, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
 
         uint8_t tmp_str2[0x1c]{};
         void* joined = ext_00662D00(tmp_str2, tmp_str, p_530);
         reinterpret_cast<void*(__thiscall*)(void*, void*)>(mem_00924FDC)(p_568, joined);
         reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(tmp_str2);
 
-        if (ext_006629B0(p_568) != 0) {
+        if (static_cast<uint8_t>(ext_006629B0(p_568)) != 0) {
             void* p_584 = static_cast<uint8_t*>(self) + 0x584;
             void** vtbl_584 = *reinterpret_cast<void***>(p_584);
             reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl_584[0x38 / 4])(p_584, p_568);
@@ -140,7 +127,7 @@ int __thiscall fn_00583630(void* self, void* arg0) {
             void* fn_27c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtbl_27c) + 0x5c);
             reinterpret_cast<void(__thiscall*)(void*, void*)>(fn_27c)(p_27c, ret_24);
 
-            ext_00406FC0(static_cast<uint8_t*>(self) + 0x5c, static_cast<uint8_t*>(self) + 0x5e0);
+            ext_00406FC0(reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(self) + 0x5c), reinterpret_cast<const uint8_t*>(static_cast<uint8_t*>(self) + 0x5e0));
         } else {
             reinterpret_cast<void(__thiscall*)(void*)>(mem_00924EA8)(p_568);
         }
@@ -278,21 +265,6 @@ struct TempException {
     MsvcString28 msg;
 };
 
-void __thiscall ext_00421C00(void* self);
-void* __cdecl ext_00430EF0(void* first, void* last, const void* value);
-void* __thiscall ext_0049EEE0(void* self, void* arg);
-void __thiscall ext_00555D70(void* self, void* a, void* b, int c, void* d, void* e);
-void __thiscall ext_005576F0(void* self);
-void __thiscall ext_0055D0F0(void* self);
-void __thiscall ext_0055D2C0(void* self, void* arg);
-void* __thiscall ext_0057BB20(void* self, void* value);
-void __thiscall ext_005828C0(void* self, void* arg);
-void* __thiscall ext_005A0F70(void* self, void* arg);
-void __thiscall ext_00661A10(void* self, float val);
-void* __cdecl ext_00664ED0(void* self);
-void __thiscall ext_0067E470(void* self, MsvcString28 str, void* arg);
-void __cdecl ext_006A5C5C(void* ptr);
-[[noreturn]] void __stdcall ext_006A6DD2(void* exc, void* throwInfo);
 
 extern void(__thiscall* mem_00924EA8)(void* str);
 extern bool(__cdecl* mem_00924FC0)(const void* a, const char* b);
@@ -308,8 +280,8 @@ extern double(__cdecl* mem_009251F0)(const char* s); // 8.226539712e-307
 void __thiscall fn_00582BC0(void* self, void* arg0) {
     if (lift_field<uint8_t>(self, 0x560) == 0) {
         TempWrapper tmp;
-        ext_0057BB20(&tmp, reinterpret_cast<uint8_t*>(self) + 0x46C);
-        ext_005828C0(&tmp, arg0);
+        ext_0057BB20(&tmp, static_cast<DWORD>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t*>(self) + 0x46C)));
+        ext_005828C0(&tmp, reinterpret_cast<const std::string*>(arg0));
         mem_00924EA8(reinterpret_cast<uint8_t*>(self) + 0x568);
         ext_00421C00(&tmp);
     }
@@ -333,7 +305,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
     }
 
     if (lift_field<uint32_t>(self, lifted_layout::Acclaim2MotionIO_Fields::kOffset_propCtxPtr) == 0) {
-        ext_0055D2C0(reinterpret_cast<uint8_t*>(self) + 0x42C, lift_field<void*>(self, 0x418));
+        ext_0055D2C0(reinterpret_cast<uint8_t*>(self) + 0x42C, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x418))));
         lift_field<void*>(self, 0x414) = lift_field<void*>(self, 0x418);
     }
 
@@ -451,7 +423,7 @@ void __thiscall fn_00582BC0(void* self, void* arg0) {
             if (apply) {
                 MsvcString28 nameCopy;
                 mem_00924FE0(&nameCopy, it + 0x0C);
-                ext_0067E470(target14, nameCopy, it);
+                ext_0067E470(target14, &nameCopy, reinterpret_cast<const float*>(it));
             }
             if (it >= vec510->last) {
                 mem_00925134();
@@ -639,31 +611,6 @@ extern void* mem_00924FF0;
 extern void* mem_00924FF4;
 extern void* mem_00925134; // "P{b"
 
-extern void __thiscall ext_004026E0(void* this_ptr); // std_vector_string_Tidy
-extern void __thiscall ext_00406FC0(void* this_ptr, void* arg0); // call_assign
-extern void __thiscall ext_0040ECB0(void* this_ptr, const void* value); // PushBackString_0040ECB0
-extern void* __cdecl ext_00435D00(void* os, const char* str); // ostreamInsertCString
-extern void __thiscall ext_00493D90(void* this_ptr); // AddCharacterDialog::vfunc_3
-extern void __thiscall ext_004F4E50(void* this_ptr, int32_t arg0, void* arg1); // eulerAnglesFromIdentityHMatrix
-extern uint8_t __thiscall ext_00553760(void* this_ptr); // CallSubobjectThenDecrement
-extern void __thiscall ext_00557280(void* this_ptr); // Acclaim2MotionIO::ReleaseStringMembers_00557280
-extern uint32_t __thiscall ext_00566FE0(void* this_ptr, void* value); // setField00AndReturnThis
-extern void* __thiscall ext_0057D7F0(void* this_ptr); // PlainFloatsAndString::PlainFloatsAndString
-extern void __thiscall ext_0057D840(void* this_ptr, void* arg0); // Acclaim2MotionIO::saveToFileChecked_0057D840
-extern void __thiscall ext_0057FD60(void* this_ptr, void* arg0); // Vector20::push_back
-extern void __thiscall ext_0057FE10(void* this_ptr, void* arg0); // Acclaim2MotionIO::pushBackElement_0057FE10
-extern void __thiscall ext_0057FEC0(void* this_ptr, void* arg0); // Vector_56B::push_back
-extern void __thiscall ext_00581D90(void* this_ptr); // Acclaim2MotionIO::reset
-extern bool __thiscall ext_00582A20(const float* m); // IsIdentityMatrix3x3_00582A20
-extern bool __thiscall ext_00582A70(void* this_ptr, uint32_t tol); // Matrix4x4::isIdentity
-extern void __thiscall ext_00583DD0(void* this_ptr, int32_t frame); // Acclaim2MotionIO::updateNodeTransformChannels_00583DD0
-extern bool __thiscall ext_00661E80(void* this_ptr); // advanceCursorAndDispatch
-extern void __thiscall ext_00661F70(void* this_ptr, uint32_t arg0); // SeekListIteratorAndNotify
-extern int __cdecl ext_006629B0(void* str); // fileExistsFromString
-extern void* __cdecl ext_006629F0(void* out, const char* from, const char* to); // relativePathOrFallback_006629F0
-extern void __cdecl ext_00663690(const char* path, void* out_dir, int32_t arg2); // splitFullPath
-extern void* __thiscall ext_0067E110(const void* this_ptr, void* out); // ExtractMat3x3FromRows
-extern int32_t ext_006A6DE0(float val);
 
 void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
     using StrCtorDefault = void* (__thiscall*)(void*);
@@ -678,7 +625,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
 
     uint8_t* self = static_cast<uint8_t*>(this_ptr);
 
-    if (!ext_00553760(self)) {
+    if (!(ext_00553760(self), static_cast<uint8_t>(0))) {
         void* os = ext_00435D00(mem_00924FA0, "No Buffered animation to export... ");
         using OstreamManipFn = void* (__thiscall*)(void*, void*);
         reinterpret_cast<OstreamManipFn>(mem_00924E98)(os, mem_00924E90);
@@ -694,7 +641,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
             if (ext_006629B0(f1f8) != 0) {
                 using Vfunc38 = void (__thiscall*)(void*, void*);
                 (*reinterpret_cast<Vfunc38**>(self))[0x38 / 4](self, f1f8);
-                ext_00406FC0(f16c, self + 0x5C);
+                ext_00406FC0(reinterpret_cast<uint8_t*>(f16c), reinterpret_cast<const uint8_t*>(self + 0x5C));
             }
             handled_existing = true;
         }
@@ -711,7 +658,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
             uint8_t rel[28];
             reinterpret_cast<StrCtorDefault>(mem_00924FE8)(dir);
             const char* arg_cstr = reinterpret_cast<StrCStr>(mem_00924FF0)(arg0);
-            ext_00663690(arg_cstr, dir, 0);
+            ext_00663690(arg_cstr, dir, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
             const char* to_cstr = reinterpret_cast<StrCStr>(mem_00924FF0)(path4ac);
             const char* from_cstr = reinterpret_cast<StrCStr>(mem_00924FF0)(dir);
             void* rel_ptr = ext_006629F0(rel, from_cstr, to_cstr);
@@ -735,7 +682,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         reinterpret_cast<StrDtor>(mem_00924FF4)(tmp2);
         reinterpret_cast<StrDtor>(mem_00924FF4)(tmp1);
 
-        lift_field<int32_t>(self, 0x4C8) = ext_006A6DE0(lift_field<float>(self, 0x174));
+        lift_field<int32_t>(self, 0x4C8) = ext_006A6DE0(static_cast<double>(lift_field<float>(self, 0x174)));
         lift_field<float>(self, 0x4AC) = lift_field<float>(self, 0x18C);
         lift_field<uint32_t>(self, 0x4B4) = lift_field<uint32_t>(self, 0x194);
         lift_field<float>(self, 0x4B0) = lift_field<float>(self, 0x190);
@@ -818,7 +765,7 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
         );
     }
 
-    ext_00661F70(lift_field<void*>(self, 0x420), lift_field<uint32_t>(self, 0x16C) + 1);
+    ext_00661F70(lift_field<void*>(self, 0x420), static_cast<int32_t>(lift_field<uint32_t>(self, 0x16C) + 1));
 
     for (;;) {
         ebp += 1;
@@ -852,8 +799,8 @@ void __thiscall fn_00583ED0(void* this_ptr, void* arg0) {
     lift_field<uint8_t>(self, 0x560) = 1;
 
     uint8_t obj[12];
-    ext_00566FE0(obj, self + 0x46C);
-    ext_0057D840(obj, arg0);
+    ext_00566FE0(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self + 0x46C)));
+    ext_0057D840(obj, reinterpret_cast<const std::string*>(arg0));
     ext_00493D90(obj);
 }
 } // namespace lift_00583ED0

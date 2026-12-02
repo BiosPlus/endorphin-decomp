@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/NMData/TaskManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_TaskManager.h"
 #include <string>
 
-extern "C" void ext_0050D7C0(void* self); // NMData::TaskManager::rebuildAllSortedEntries_0050D7C0
 
 // [0x0050D8B0] NMData::TaskManager::vfunc_1_off_8 (11 bytes)
 // @name NMData::TaskManager::vfunc_1_off_8
@@ -18,11 +18,6 @@ extern "C" void __thiscall fn_0050D8B0(void* self) {
 
 // [0x0050B710] NMData::TaskManager::vfunc_3_off_4 (106 bytes)
 namespace lift_0050B710 {
-extern void* __thiscall ext_00640390(void* self, uint32_t a, uint32_t b); // lookupOrCreateNamedEntry_00640390
-extern void __thiscall ext_0050A9D0(void* self, void* a); // NMData::TaskManager::call_ForEachPtrVectorApply
-extern void ext_0050AFA0(void* a0, void* a1, uint32_t a2, uint32_t a3, uint32_t a4); // ForEachPtrVectorApply_0050AFA0
-extern void* __thiscall ext_00640110(void* self, uint32_t a); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 extern uint32_t mem_00A9F308;
 extern uint32_t mem_00A9F300;
 extern uint32_t mem_00A9F30C;
@@ -40,11 +35,11 @@ extern void* __thiscall fn_0050B710(void* self, void* arg) {
     // and passes its address as `this` to ext_00427550.
     void* slot = arg;
 
-    void* r1 = ext_00640390(arg, mem_00A9F308, 0);
+    void* r1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F308)), 0)));
     ext_0050A9D0(static_cast<char*>(self) + 0x0C, r1);
-    ext_0050AFA0(static_cast<char*>(self) + 0x20, arg, mem_00A9F30C, mem_00A9F300, 0);
+    ext_0050AFA0(static_cast<char*>(self) + 0x20, arg, reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F30C)), reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00A9F300)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
 
-    void* r2 = ext_00640110(arg, mem_00A9F438);
+    void* r2 = ext_00640110(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F438)));
     slot = r2;
 
     auto idx = reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::NMData_TaskManager_Fields::kOffset_entriesEnd));
@@ -59,11 +54,8 @@ extern void* __thiscall fn_0050B710(void* self, void* arg) {
 namespace lift_0050AC30 {
 // Callees (declared with the prototypes their call sites in the original asm imply).
 // ext_0055DA20: __thiscall, ECX = object, two stack DWORDs, callee pops 8 bytes.
-extern void __thiscall ext_0055DA20(void* self, void* a, void* b); // initDwordPair
 // ext_0046F7D0: cdecl, one stack argument, returns the object pointer.
-extern void* ext_0046F7D0(void* obj); // initAndReturnObject
 // ext_0050A170: no arguments, returns the lazily-created static object in EAX.
-extern void* ext_0050A170(); // getStaticObject_00AEBCA4
 
 // Globals read/written by this function.
 // mem_00A9F308 / mem_00A9F30C: pointers to C-string literals used as comparison operands.
@@ -118,7 +110,7 @@ void* __thiscall fn_0050AC30(void* self, void* arg1, void* arg2) {
             mem_00AEBCBC = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0050A170()));
         }
         void* const statics = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00AEBCBC));
-        ext_0055DA20(arg1, statics, obj + 0x24);
+        ext_0055DA20(reinterpret_cast<DWORD*>(arg1), static_cast<DWORD>(reinterpret_cast<uintptr_t>(statics)), static_cast<DWORD>(reinterpret_cast<uintptr_t>(obj + 0x24)));
         return arg1;
     }
 
@@ -130,15 +122,10 @@ void* __thiscall fn_0050AC30(void* self, void* arg1, void* arg2) {
 // [0x0050D820] NMData::TaskManager::vfunc_0_off_8 (138 bytes)
 namespace lift_0050D820 {
 // Known callee 0x0050B960: Unknown::DestroyElementsAndReset_0050B960 (Calls vtable slot 0 (deleting-destructor style, flag 0) on each 0x24-byte element between begin and end, frees the buffer at begin, then nulls begin/end/capacity.)
-extern void __thiscall ext_0050B960(void* self); // DestroyElementsAndReset_0050B960
 // sub_0050C7D0 (371B): thiscall, one stack argument.
-extern void __thiscall ext_0050C7D0(void* self, void* a); // NMData::TaskManager::assignEntries_0050C7D0
 // sub_0050D4B0 (225B): thiscall, two stack arguments (callee pops 8), returns a pointer in EAX.
-extern void* __thiscall ext_0050D4B0(void* self, void* a, uint32_t b); // NMData::TaskManager::ctor_0050D4B0
 // sub_0050D7C0 (84B): thiscall, no stack arguments.
-extern void __thiscall ext_0050D7C0(void* self); // NMData::TaskManager::rebuildAllSortedEntries_0050D7C0
 // Known callee 0x0065F440: sub_0065F440 (Stores address of mem_0093BF24 into field at offset +0x0.)
-extern void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 
 // @name NMData::TaskManager::vfunc_0_off_8
 // @class NMData::TaskManager
@@ -151,7 +138,7 @@ extern void __thiscall fn_0050D820(void* self, void* arg1, uint32_t arg2) {
     uint32_t tmpC[4] = {};
 
     // Helper on this+8 returns an object pointer in EAX.
-    void* helper = ext_0050D4B0(tmpA, static_cast<char*>(self) + 0x8, 0);
+    void* helper = (ext_0050D4B0(tmpA, static_cast<char*>(self) + 0x8, static_cast<int32_t>(0)), static_cast<void*>(nullptr));
 
     // arg1 is the destination; its +0x14 field takes the helper's +0x14 field.
     void* dst = arg1;
@@ -172,15 +159,8 @@ extern void __thiscall fn_0050D820(void* self, void* arg1, uint32_t arg2) {
 // [0x0050DAC0] NMData::TaskManager::vfunc_1_off_4 (283 bytes)
 namespace lift_0050DAC0 {
 // Callee signatures inferred from the call sites (thiscall = ecx + stack args).
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
-extern void __thiscall ext_0050D0B0(void* self, uint32_t a); // NMData::TaskManager::call_collectMatchingItems
-extern void __cdecl ext_0050D8C0(uint32_t a, void* b, uint32_t c, uint32_t d); // NMData::TaskManager::collectMatchingItems
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // 0x004275E0: assignVirtualString (cdecl, dst + obj).
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern void __thiscall ext_0050D7C0(void* self); // NMData::TaskManager::rebuildAllSortedEntries_0050D7C0
 // 0x00508800: FindMatchingNameIndex (thiscall, one stack arg, returns bool).
-extern bool __thiscall ext_00508800(void* self, const void* str); // FindMatchingNameIndex
 
 // MSVC import/global slots (values are the function/data addresses).
 extern int mem_00924FE8;
@@ -218,7 +198,7 @@ extern void __thiscall fn_0050DAC0(void* self, void* arg) {
     ext_0050D0B0(obj + 0x0C, r1);
 
     uint32_t r2 = normalize_sentinel(ext_0063F530(arg, static_cast<uint32_t>(mem_00A9F30C), 0, 1));
-    ext_0050D8C0(r2, obj + 0x20, static_cast<uint32_t>(mem_00A9F300), 1);
+    ext_0050D8C0(reinterpret_cast<void*>(static_cast<uintptr_t>(r2)), obj + 0x20, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F300))), static_cast<uint8_t>(1));
 
     auto ctor = reinterpret_cast<void(__thiscall*)(void*)>(
         static_cast<uintptr_t>(static_cast<uint32_t>(mem_00924FE8)));

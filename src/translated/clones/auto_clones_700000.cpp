@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_700000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
@@ -7,8 +8,6 @@
 namespace lift_00704BE0 {
 // @name initWithDefaultsAndRegisterAtExit
 // @summary Auto-lifted identical-shape clone of 0x007AE0F0 (sub_007AE0F0).
-extern void ext_00704BF0(void); // initWithDefaults_00704BF0
-extern void ext_00704C10(void); // registerAtExit_InitOnceForwardToSubobjectdescriptive
 
 void fn_00704BE0(void) {
     ext_00704BF0();
@@ -21,13 +20,12 @@ namespace lift_00702F60 {
 // @name CallArgWithSubObjectAddr0x10
 // @summary Auto-lifted identical-shape clone of 0x0071B020 (Unknown::CallArgWithSubObjectAddr0x10).
 // Known callee 0x006D2390: ForwardArgToCalleeReturnThis (Forwards its single stack argument to sub_007873F0 with the same this pointer, then returns this.)
-extern void* ext_006B9D20(void* self, uint32_t arg1); // initOrCopy_006B9D20
 
 // @field Unknown +0x10 BYTE field_0x10
 void* fn_00702F60(void* self, void* arg) {
     const uint32_t sub_addr =
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self) + 0x1F8);
-    ext_006B9D20(arg, sub_addr);
+    ext_006B9D20(arg, reinterpret_cast<void*>(static_cast<uintptr_t>(sub_addr)));
     return arg;
 }
 } // namespace lift_00702F60
@@ -563,9 +561,7 @@ void fn_0070F8B0(void) {
 // [0x0070FE20] sub_0070FE20 (95 bytes)
 namespace lift_0070FE20 {
 // Known callee 0x00712580: sub_00712580 (Destructor tail-call: restores vtable mem_00995FE8 and tail-calls base destructor sub_00711220.)
-extern void __fastcall ext_00712580(void* self); // destructor
 // Callee 0x00705450: sub_00705450 (384B)
-extern void __fastcall ext_00705450(void* self); // Node::destroy_00705450
 // Callee 0x006FC3A0: sub_006FC3A0 (460B) -- referenced in metadata only; not called by this function's asm.
 // RDATA/global references from metadata; not accessed by the asm, kept as address-only references.
 extern int mem_00B5EB60;

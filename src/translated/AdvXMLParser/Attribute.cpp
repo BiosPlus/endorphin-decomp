@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Attribute.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -8,7 +9,6 @@ namespace lift_0063E220 {
 // @name AdvXMLParser::Attribute::vfunc_3
 // @class AdvXMLParser::Attribute
 // @summary Auto-lifted identical-shape clone of 0x0063E940 (AdvXMLParser::Document::vfunc_3).
-extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E220(void* self, uint32_t arg) {
@@ -24,7 +24,6 @@ uint32_t fn_0063E220(void* self, uint32_t arg) {
 // [0x00640F50] AdvXMLParser::Attribute::vfunc_5 (74 bytes)
 namespace lift_00640F50 {
 // Known callee 0x00640EE0: AdvXMLParser::NodeContainer::vfunc_5
-extern void __thiscall ext_00640EE0(void* self, void* arg); // AdvXMLParser::NodeContainer::vfunc_5
 
 extern uint32_t mem_00924FD8;
 extern uint32_t mem_00924ED0;
@@ -127,7 +126,6 @@ void* fn_0063EE20(void* self, void* ret) {
 // [0x0063ED40] AdvXMLParser::Attribute::vfunc_2 (214 bytes)
 namespace lift_0063ED40 {
 // Known callee 0x00641E90: trimWhitespace (Trims leading and trailing whitespace characters from a std::string in-place.)
-extern void ext_00641E90(void* str); // trimWhitespace
 
 // IAT slots the original asm used for MSVCP80 std::string ctor/operator+=/dtor and
 // MSVCR80 _invalid_parameter_noinfo. Replaced by std::string ops and dropped checks;

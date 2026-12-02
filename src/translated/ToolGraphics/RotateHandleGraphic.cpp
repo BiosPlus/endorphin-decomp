@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ToolGraphics/RotateHandleGraphic.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ToolGraphics_RotateHandleGraphic.h"
 
 // [0x0054A3D0]
@@ -30,8 +31,6 @@ extern void (__stdcall *mem_0092550C)(uint32_t mode);
 extern void (__stdcall *mem_009254CC)(float angle, float x, float y, float z); // 9.042537e-39f
 extern void (__stdcall *mem_0092552C)(void);
 
-void __stdcall ext_0063E024(void* quad, double inner, double outer, int32_t slices, int32_t loops);
-void __stdcall ext_0063E036(void* quad, double radius, int32_t slices, int32_t stacks);
 
 static void reset_modelview_rotation() {
     float m[16] = {
@@ -65,8 +64,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
         mem_009253CC(4u);
         mem_00925414();
         reset_modelview_rotation();
-        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill))),
-                     0.0, static_cast<double>(lift_field<float>(self, 0x14)), 8, 1);
+        ext_0063E024(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::ToolGraphics_RotateHandleGraphic_Fields::kOffset_quadricFill))), static_cast<GLdouble>(0.0), static_cast<GLdouble>(static_cast<double>(lift_field<float>(self, 0x14))), static_cast<GLint>(8), static_cast<GLint>(1));
         mem_00925404();
         mem_00925524();
         mem_009253CC(0u);
@@ -93,7 +91,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
 
     mem_00925414();
     mem_009254CC(90.0f, 0.0f, 1.0f, 0.0f);
-    ext_0063E024(quadLine, radius, radius, 36, 1);
+    ext_0063E024(quadLine, static_cast<GLdouble>(radius), static_cast<GLdouble>(radius), static_cast<GLint>(36), static_cast<GLint>(1));
     mem_00925404();
 
     if (mode == kSelectMode) {
@@ -108,7 +106,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
     mem_00925414();
     mem_009254CC(90.0f, 1.0f, 0.0f, 0.0f);
     radius = static_cast<double>(lift_field<float>(self, 0x14));
-    ext_0063E024(quadLine, radius, radius, 36, 1);
+    ext_0063E024(quadLine, static_cast<GLdouble>(radius), static_cast<GLdouble>(radius), static_cast<GLint>(36), static_cast<GLint>(1));
     mem_00925404();
 
     if (mode == kSelectMode) {
@@ -121,7 +119,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
     }
 
     radius = static_cast<double>(lift_field<float>(self, 0x14));
-    ext_0063E024(quadLine, radius, radius, 36, 1);
+    ext_0063E024(quadLine, static_cast<GLdouble>(radius), static_cast<GLdouble>(radius), static_cast<GLint>(36), static_cast<GLint>(1));
 
     if (mode == kSelectMode) {
         mem_00925524();
@@ -136,7 +134,7 @@ void __thiscall fn_0054A3D0(void* self_ptr, uint32_t mode, uint8_t flag) {
     mem_00925414();
     reset_modelview_rotation();
     double outerRadius = static_cast<double>(lift_field<float>(self, 0x14)) * 1.2;
-    ext_0063E024(quadLine, outerRadius, outerRadius, 36, 1);
+    ext_0063E024(quadLine, static_cast<GLdouble>(outerRadius), static_cast<GLdouble>(outerRadius), static_cast<GLint>(36), static_cast<GLint>(1));
     mem_00925404();
 
     if (mode == kSelectMode) {

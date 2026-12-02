@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/TestControl.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004F0530]
 namespace lift_004F0530 {
@@ -9,7 +10,6 @@ namespace lift_004F0530 {
 // @field Properties::TestControl +0x1c std::string field_0x1c
 
 
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
 extern uintptr_t mem_00924FDC;
 extern uintptr_t mem_00924FF4;
 
@@ -26,9 +26,7 @@ void fn_004F0530(void* self, void* arg1) {
 // [0x004F05C0] sub_004F05C0 (82 bytes)
 namespace lift_004F05C0 {
 // Known callee 0x00596660: eraseInt32Range (Validates self-pointer args, erases [first,last) from a 4-byte-element buffer by shifting the tail down, sets end, writes a 2-pointer result to out.)
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
 // Known callee 0x004EFDF0: StringPairList::clear (Clears all nodes in a doubly-linked list of string pairs and resets size to zero.)
-extern void ext_004EFDF0(void* self); // StringPairList::clear
 // IAT slot 0x00925134 holding the pointer to MSVCR80!_invalid_parameter_noinfo.
 extern void* mem_00925134; // "P{b"
 
@@ -76,12 +74,6 @@ namespace lift_00674210 {
 // @field Properties::TestControl +0x24 uint32_t field_0x24
 
 
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
-extern void* ext_00673B60(void* self); // SubObject::getInlineOrDelegate
-extern void* ext_006738D0(void* self, const void* a, const void* b, uint32_t v1, uint32_t v2); // Properties::TestControl::initTwoStringsAndFlags
-extern void* ext_00673EA0(uint32_t nextPtr, uint32_t prevPtr, const void* val); // allocAndConstructListNode
-extern void ext_00673E00(void* self, uint32_t n); // Properties::TestControl::BoundedAddToField08
-extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
 
 extern void (*mem_00924FE0)(void* dst, const void* src);
 extern void (*mem_00924FF4)(void* str);

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/UpdateAvailableDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004614E0] UpdateAvailableDialog::vfunc_7_off_74 (40 bytes)
 namespace lift_004614E0 {

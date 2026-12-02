@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/Animation.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Primitives_Animation.h"
 #include <cstddef>
 #include <cstdint>
@@ -10,9 +11,7 @@
 #include <string>
 
 // Known callee 0x0053D2B0: Primitives::Cuboid::vfunc_25 (thiscall on self with three stack args, callee-cleans).
-extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // Primitives::Cuboid::vfunc_25
 
-extern "C" void ext_0053D2B0(void* self, void* arg1, uint32_t arg2, uint32_t arg3); // Primitives::Cuboid::vfunc_25
 
 // @field ArgObject +0x0C void* field_0x0C
 // The vtable call at slot +0x2C is made portably as a function pointer taking the object as its first argument.
@@ -79,7 +78,6 @@ void fn_0053AD10(void* self) {
 
 // [0x0053AE40] Primitives::Animation::vfunc_8 (343 bytes)
 namespace lift_0053AE40 {
-extern void ext_0053ACF0(void* self, uint32_t mask, uint32_t flag); // SetMaskBitsToMatchFlag
 
 // @name Primitives::Animation::vfunc_8
 // @class Primitives::Animation
@@ -115,16 +113,16 @@ void fn_0053AE40(void* self, uint32_t mode) {
         flags ^= 0x400008u;
         return;
     case 4:
-        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x800008u, 1u);
+        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x800008u, static_cast<uint8_t>(1u));
         return;
     case 5:
-        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x4008u, 1u);
+        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x4008u, static_cast<uint8_t>(1u));
         return;
     case 6:
-        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x10008u, 1u);
+        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x10008u, static_cast<uint8_t>(1u));
         return;
     case 7:
-        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x8008u, 1u);
+        ext_0053ACF0(static_cast<uint8_t*>(self) + 0x18, 0x8008u, static_cast<uint8_t>(1u));
         return;
     default:
         return;
@@ -134,8 +132,6 @@ void fn_0053AE40(void* self, uint32_t mode) {
 
 // [0x0053ADD0] Primitives::Animation::vfunc_23 (77 bytes)
 namespace lift_0053ADD0 {
-extern void ext_0053AD70(void* self); // updateThresholdFlag
-extern void ext_0053A5E0(void* self, const void* tag, uint32_t arg); // forwardArgToChildAndStoreResult
 extern uint8_t mem_0093A444;
 
 // @name Primitives::Animation::vfunc_23
@@ -156,7 +152,7 @@ uint8_t fn_0053ADD0(void* self, uint32_t unused_a1, uint32_t arg) {
     }
 
     ext_0053AD70(self);
-    ext_0053A5E0(self, &mem_0093A444, arg);
+    (static_cast<void>(arg), ext_0053A5E0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0093A444))));
 
     // If the object at +0x20 has its flag byte (+0x04) set, move the flag to self.
     void* other = lift_field<void*>(self, 0x20);
@@ -171,8 +167,6 @@ uint8_t fn_0053ADD0(void* self, uint32_t unused_a1, uint32_t arg) {
 
 // [0x0053B2B0] Primitives::Animation::vfunc_12 (112 bytes)
 namespace lift_0053B2B0 {
-extern uint8_t ext_00661B10(void* self); // isIteratorAtBegin
-extern uint32_t* ext_0053B1F0(void* self, uint32_t index); // GetElementAddress
 
 // @name Primitives::Animation::vfunc_12
 // @class Primitives::Animation
@@ -183,12 +177,12 @@ void fn_0053B2B0(void* self, uint32_t mask, uint8_t flag, void* obj) {
     if (ext_00661B10(obj) == 0) {
         uint32_t index = lift_field<uint32_t>(self, 0x30);
         if (index != 0x7FFFFFFFu) {
-            uint32_t value = *ext_0053B1F0(obj, index);
+            uint32_t value = *reinterpret_cast<uint32_t*>(ext_0053B1F0(obj, index));
             uint8_t isSet = ((value & mask) == mask) ? 1 : 0;
             if (isSet != flag) {
                 value ^= mask;
             }
-            *ext_0053B1F0(obj, index) = value;
+            *reinterpret_cast<uint32_t*>(ext_0053B1F0(obj, index)) = value;
             return;
         }
     }
@@ -210,12 +204,6 @@ namespace lift_0053F410 {
 // @field Primitives::Animation +0x1C uint32_t flags
 // @field Primitives::Animation +0x9C void* field_0x9C
 
-void ext_00466910(void* self);
-void ext_00466F00(void* self, void* arg0);
-void ext_0053B4F0(void* self, void* arg0);
-int32_t ext_00661A00(void* self);
-uint8_t ext_00661E80(void* self);
-void ext_006622C0(void* self);
 
 extern void (*mem_00925134)(void); // "P{b"
 extern void (*mem_0092546C)(uint32_t mask);
@@ -227,7 +215,7 @@ extern void (*mem_0092552C)(void);
 
 void fn_0053F410(void* self, void* arg0) {
     uint8_t* obj = static_cast<uint8_t*>(self);
-    ext_0053B4F0(self, arg0);
+    ext_0053B4F0(self, static_cast<int32_t>(reinterpret_cast<uintptr_t>(arg0)));
 
     if ((*reinterpret_cast<uint32_t*>(obj + 0x1C) & 0x2000000u) == 0) {
         return;
@@ -238,7 +226,7 @@ void fn_0053F410(void* self, void* arg0) {
         return;
     }
 
-    if (ext_00661A00(animData) <= 1) {
+    if ((ext_00661A00(animData), static_cast<int32_t>(0)) <= 1) {
         return;
     }
 
@@ -278,7 +266,7 @@ void fn_0053F410(void* self, void* arg0) {
             *reinterpret_cast<float*>(elem + 0x38),
         };
         mem_00925498(v);  // glVertex3fv
-    } while (ext_00661E80(*reinterpret_cast<void**>(obj + 0x9C)) != 0);
+    } while (static_cast<uint8_t>(ext_00661E80(*reinterpret_cast<void**>(obj + 0x9C))) != 0);
 
     mem_00925488();  // glEnd()
     mem_0092552C();  // glPopAttrib()
@@ -327,7 +315,6 @@ namespace lift_0053ABF0 {
 // @summary Dispatches to sub_0053A930 and optionally copies 3 floats + 0.5f into global color/vector buffer
 
 
-extern float* __thiscall ext_0053A930(void* self, uint32_t a1, uint32_t a2); // GetColorForFlags_0053A930
 
 extern float mem_00AF053C;
 extern float mem_00AF0540;
@@ -335,7 +322,7 @@ extern float mem_00AF0544;
 extern float mem_00AF0548;
 
 float* __thiscall fn_0053ABF0(void* self, uint32_t /*unused*/, uint32_t flags) {
-    float* res = ext_0053A930(self, 0x009553B0u, flags);
+    float* res = reinterpret_cast<float*>(ext_0053A930(self, static_cast<float>(0x009553B0u), flags));
     if ((flags & 0x200u) == 0) {
         return res;
     }
@@ -350,9 +337,7 @@ float* __thiscall fn_0053ABF0(void* self, uint32_t /*unused*/, uint32_t flags) {
 // [0x0053B320] Primitives::Animation::vfunc_22 (323 bytes)
 namespace lift_0053B320 {
 // Known callee 0x00661C90: sub_00661C90 (Look up element by index from either a fallback vector or the current list node's vector)
-extern uint32_t __thiscall ext_00661C90(void* self, uint32_t index); // Primitives::Animation::getElementAtIndex
 // Helper 0x0053B130: sub_0053B130 (thiscall, 3 stack args: mask, table ptr, flags)
-extern void __thiscall ext_0053B130(void* self, uint32_t mask, const void* tbl, uint32_t flags); // Renderer::setColor
 // Listed in CALLEES metadata for 0x0053ACF0 but the bytes never call it; address-only reference, no call.
 extern int mem_00AEE8A8;
 extern int mem_00AEED24;

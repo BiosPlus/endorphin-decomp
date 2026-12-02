@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/Primitives/RadiusLimit.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0053D1E0] Primitives::RadiusLimit::vfunc_23 (57 bytes)
 namespace lift_0053D1E0 {
-extern void ext_0053A5E0(void* self, void* arg); // forwardArgToChildAndStoreResult
-extern void ext_0053AD70(void* self); // updateThresholdFlag
 
 // @name Primitives::RadiusLimit::vfunc_23
 // @class Primitives::RadiusLimit
@@ -23,7 +22,7 @@ uint8_t fn_0053D1E0(void* self, uint32_t arg1, uint32_t arg2) {
         uint32_t value;
     };
     TempRecord tmp{0x0093A444u, arg2};
-    ext_0053A5E0(self, &tmp);
+    ext_0053A5E0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)));
 
     uint32_t linked = 0;
     std::memcpy(&linked, base + 0x20, sizeof linked);

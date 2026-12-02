@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B0C10] GWCPropertyFeel::vfunc_5 (30 bytes)
 namespace lift_006B0C10 {
 // Known callee 0x006A5E72: thunk_MFC80_ord_6090 (IAT jump thunk forwarding to MFC80!ord_6090.)
-extern void ext_006A5E72(DWORD arg); // thunk_MFC80_ord_6090
 
 // @name GWCPropertyFeel::vfunc_5
 // @class GWCPropertyFeel
@@ -14,7 +14,7 @@ DWORD fn_006B0C10(void* self) {
     auto* base = static_cast<uint8_t*>(self);
     DWORD value = *reinterpret_cast<DWORD*>(base + 0x04);
     if (value != 0) {
-        ext_006A5E72(5);
+        ext_006A5E72(reinterpret_cast<void*>(static_cast<uintptr_t>(5)), static_cast<int32_t>(0));
         value = *reinterpret_cast<DWORD*>(base + 0x04);
     }
     return value;

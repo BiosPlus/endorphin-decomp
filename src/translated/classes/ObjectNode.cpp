@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ObjectNode.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstring>
 
 // [0x00584A80] ObjectNode::vfunc_13_off_4 (91 bytes)
@@ -46,11 +47,6 @@ namespace lift_00585A80 {
 // @field ObjectNode +0x90 void* field_0x90
 
 
-extern void __thiscall ext_0067E820(void* self, const void* mat); // Matrix4x4::multiplyOrthonormalized
-extern uint32_t ext_00480920(); // getStaticMatrix4x4
-extern void __thiscall ext_0067E990(void* self, const void* mat); // multiplyByInverse
-extern uint32_t __stdcall ext_00593D40(const uint32_t* p, uint32_t a2, uint32_t a3, uint32_t a4); // SelectByKeyWithRecursion_00593D40
-extern void __thiscall ext_0067EB90(void* self, uint32_t a, uint32_t b); // Vec3::assignMulMat3Then
 
 static inline void* call_vfunc_0x8(void* self, uint32_t arg) {
     using Fn = void* (__thiscall*)(void*, uint32_t);
@@ -100,9 +96,9 @@ extern void* __thiscall fn_00585A80(void* self, void* out_mat, uint32_t arg1, ui
 
             if (*mode_ptr2 == 2) {
                 void* r = call_sub_vfunc_0x10(sub, tmp_mat1, arg1, arg2);
-                ext_0067E820(mat_buf, r);
+                ext_0067E820(reinterpret_cast<float*>(mat_buf), reinterpret_cast<const float*>(r));
             } else {
-                uint32_t val = ext_00480920();
+                uint32_t val = static_cast<uint32_t>(ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0)));
                 call_sub_vfunc_0x10(sub, tmp_mat1, 0, arg2);
 
                 alignas(16) uint8_t tmp_mat2[64];
@@ -110,20 +106,12 @@ extern void* __thiscall fn_00585A80(void* self, void* out_mat, uint32_t arg1, ui
 
                 alignas(16) uint8_t tmp_mat3[64];
                 void* r2 = call_sub_vfunc_0x10(sub, tmp_mat3, 1, arg2);
-                ext_0067E990(tmp_mat2, r2);
+                ext_0067E990(tmp_mat2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r2)));
 
-                uint32_t res1 = ext_00593D40(
-                    &arg1,
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat1)),
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat2)),
-                    val);
+                uint32_t res1 = ext_00593D40(&arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat2)), val);
                 uint32_t* mode_ptr3 = call_vfunc_0x18(self);
-                uint32_t res2 = ext_00593D40(
-                    mode_ptr3,
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat1)),
-                    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat2)),
-                    val);
-                ext_0067EB90(mat_buf, res2, res1);
+                uint32_t res2 = ext_00593D40(mode_ptr3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp_mat2)), val);
+                ext_0067EB90(mat_buf, reinterpret_cast<const float*>(static_cast<uintptr_t>(res2)), res1);
             }
 
             std::memcpy(out_mat, mat_buf, 64);

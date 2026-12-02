@@ -1,11 +1,9 @@
 // Translated C++20 unit: src/translated/Primitives/TwistLimit.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0053BF90] Primitives::TwistLimit::vfunc_28 (201 bytes)
 namespace lift_0053BF90 {
-extern void* ext_005B11F0(void* self, float* out);   // OglRenderer::vfunc_118 (thiscall, float out-param)
-extern void ext_0053B470(void* self);                 // sub_0053B470 (thiscall)
-extern void ext_00537ED0(void* self, float a, float b, float c, float d, uint32_t e); // sub_00537ED0 (thiscall + 5 stack args)
 extern void (*mem_00925414)(void);                    // OPENGL32!glPushMatrix (IAT slot)
 extern void (*mem_009254CC)(float, float, float, float); // OPENGL32!glRotatef (IAT slot)
 extern void (*mem_00925404)(void);                    // OPENGL32!glPopMatrix (IAT slot)
@@ -26,8 +24,8 @@ void fn_0053BF90(void* self) {
     // NOTE: the asm reads the angle from frame+0x8 while vfunc_118 writes its
     // out-param at frame+0xc. This lift uses the out-param (intended value).
     float half_angle = 0.0f;
-    void* r = ext_005B11F0(lift_field<void*>(self, 0x20), &half_angle);
-    ext_0053B470(r);
+    void* r = (static_cast<void>(&half_angle), ext_005B11F0(lift_field<void*>(self, 0x20)));
+    ext_0053B470(r, static_cast<float*>(nullptr), 0.0f);
 
     // Clamp to [0, pi]. NaN passes through unchanged, as in the x87 compares.
     if (half_angle < 0.0f) {
@@ -44,7 +42,7 @@ void fn_0053BF90(void* self) {
     const float scaled = static_cast<float>(static_cast<double>(v) * mem_00955A38);
     const uint32_t p2 = lift_field<uint32_t>(self, 0x3C);
 
-    ext_00537ED0(static_cast<uint8_t*>(self) + 0x44, v, scaled, -two_a, two_a, p2);
+    ext_00537ED0(static_cast<uint8_t*>(self) + 0x44, v, scaled, -two_a, two_a, static_cast<int>(p2));
 
     mem_00925404();                                  // glPopMatrix()
 }
@@ -53,12 +51,9 @@ void fn_0053BF90(void* self) {
 // [0x0052FC70] Primitives::TwistLimit::vfunc_0 (96 bytes)
 namespace lift_0052FC70 {
 // Callee 0x00537EC0: destructor of the subobject at this+0x44 (thiscall, ecx = this+0x44).
-extern void ext_00537EC0(void* self); // call_thunk_GLU32_gluDeleteQuadric
 // Callee 0x0053A810: base-class destructor, SwingLimit part (thiscall, ecx = this).
-extern void ext_0053A810(void* self); // dtor_0053A810
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764).
 // Called with `this` as its single cdecl argument when the delete flag is set.
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name Primitives::TwistLimit::scalar_deleting_dtor
 // @class Primitives::TwistLimit

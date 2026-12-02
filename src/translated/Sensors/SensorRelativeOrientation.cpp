@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/Sensors/SensorRelativeOrientation.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstring>
 
 // [0x006292E0] Sensors::SensorRelativeOrientation::vfunc_15 (143 bytes)
 namespace lift_006292E0 {
-extern void* ext_0067E110(void* self); // ExtractMat3x3FromRows
-extern void ext_00554490(void* self, const void* rhs); // Matrix3x3::multiplyAssignTransposed
 extern int mem_00B40640;
 
 namespace {
@@ -39,7 +38,7 @@ void* fn_006292E0(void* self) {
 
     // First transform: vslot5(sub, mem_00B40640, buf) -> r; copy 36 bytes from ext_0067E110(r).
     void* const r = call_vslot5(sub, buf);
-    const void* const src = ext_0067E110(r);
+    const void* const src = ext_0067E110(r, static_cast<void*>(nullptr));
     std::memcpy(dst, src, sizeof buf);
 
     // Optional second transform, taken when *(ctx+0x190) != 0 where ctx = *(owner+0x20c).
@@ -48,12 +47,12 @@ void* fn_006292E0(void* self) {
         auto* const obj2 = *reinterpret_cast<std::uint8_t**>(ctx + 0x228);
         auto* const sub2 = obj2 + 0x04;
         void* const r2 = call_vslot5(sub2, buf);
-        (void)ext_0067E110(r2);  // result unused in the original
-        ext_00554490(dst, buf);
+        (void)ext_0067E110(r2, static_cast<void*>(nullptr));  // result unused in the original
+        ext_00554490(dst, reinterpret_cast<const float*>(buf));
     }
 
     // Unconditional compose with the block at self+0x54.
-    ext_00554490(dst, base + 0x54);
+    ext_00554490(dst, reinterpret_cast<const float*>(base + 0x54));
 
     return dst;
 }

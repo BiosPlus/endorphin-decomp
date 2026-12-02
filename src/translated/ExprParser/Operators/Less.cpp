@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Less.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 using FloatEvalFn = float (*)(void* thisp, void* arg);
 using BoolApplyFn = DWORD (*)(void* thisp, void* arg, DWORD flag);

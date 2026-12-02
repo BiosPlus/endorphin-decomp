@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Sensors/SensorAbsoluteHorizontalVelocityMag.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // [0x00627300] Sensors::SensorAbsoluteHorizontalVelocityMag::vfunc_17 (68 bytes)
 namespace lift_00627300 {
-extern void ext_00627280(void* self); // forwardToNestedObject30
 
 // @name Sensors::SensorAbsoluteHorizontalVelocityMag::vfunc_17
 // @class Sensors::SensorAbsoluteHorizontalVelocityMag

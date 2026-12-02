@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/SelectionTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "SelectionTool.h"
 #include <cstdint>
 
@@ -35,7 +36,6 @@ namespace lift_0053F6C0 {
 // @field SelectionTool +0x98 void* field_0x98
 
 
-uint8_t ext_005434C0(void* self);
 extern uint32_t mem_00925424; // "ztb"
 extern uint32_t mem_00925438;
 extern uint32_t mem_00925414; // ":tb"
@@ -83,7 +83,6 @@ void fn_0053F6C0(void* self, uint32_t render_mode, uint32_t arg1) {
 
 // [0x0053FA10]
 namespace lift_0053FA10 {
-extern uint8_t ext_00543630(); // IsAltKeyDown
 
 // @name SelectionTool::vfunc_15
 // @class SelectionTool
@@ -119,11 +118,8 @@ int SelectionTool_vfunc_15(void* self, int a1, const int32_t* pos, uint32_t flag
 // [0x0053F900] SelectionTool::vfunc_3 (90 bytes)
 namespace lift_0053F900 {
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-extern void* ext_00640110(void* self, int name); // findOrCreateChild_00640110
 // Known callee 0x00640A50: FormatAndAssignChildName (Formats the int argument into a 16-byte buffer with sprintf and assigns the result as the child name of the object referenced by the first argument.)
-extern void ext_00640A50(void* unused, int a1); // FormatAndAssignChildName
 // Known callee 0x00640AA0: ResetChildFromFormattedId (Formats the integer argument with the rdata format string into a 16-byte buffer and passes it to ResetChildAndAssignName on the address of the first argument.)
-extern void ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
 extern int mem_00A9F8A0;
 extern int mem_00A44B84;
 extern int mem_00AF1420;
@@ -139,7 +135,7 @@ void* __thiscall fn_0053F900(void* self, void* a1) {
     void* const target = a1;
 
     // First lookup: name taken from the global at 0x00A9F8A0.
-    void* const child = ext_00640110(target, mem_00A9F8A0);
+    void* const child = ext_00640110(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8A0)));
     ext_00640A50(child, mem_00A44B84);
 
     // Element count of the global range [begin, end) in 4-byte units; 0 if begin is null.
@@ -150,7 +146,7 @@ void* __thiscall fn_0053F900(void* self, void* a1) {
         count = static_cast<int32_t>(end - begin) >> 2;
     }
 
-    void* const child2 = ext_00640110(target, mem_00A9F6E0);
+    void* const child2 = ext_00640110(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F6E0)));
     ext_00640AA0(child2, static_cast<uint32_t>(count));
 
     return target;
@@ -168,18 +164,15 @@ extern int32_t mem_00A44B84;
 extern const char* mem_00A9F6E0;
 extern uint8_t mem_00AF141C;
 
-uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
-void __cdecl ext_0053F5F0(int32_t* out, uint32_t* item);
-void __thiscall ext_004B69A0(void* self, uint32_t n, uint32_t value);
 
 void __thiscall fn_0053FB80(uint8_t* self, uint8_t* node) {
     (void)self;
     uint32_t item1 = ext_0063EFE0(node, mem_00A9F8A0);
-    ext_0053F5F0(&mem_00A44B84, &item1);
+    (static_cast<void>(&item1), ext_0053F5F0(reinterpret_cast<int*>(&mem_00A44B84)));
 
     uint32_t item2 = ext_0063EFE0(node, mem_00A9F6E0);
     int32_t count = 0;
-    ext_0053F5F0(&count, &item2);
+    (static_cast<void>(&item2), ext_0053F5F0(reinterpret_cast<int*>(&count)));
 
     ext_004B69A0(&mem_00AF141C, static_cast<uint32_t>(count), 0);
 }
@@ -189,11 +182,6 @@ void __thiscall fn_0053FB80(uint8_t* self, uint8_t* node) {
 namespace lift_005403C0 {
 extern uint32_t mem_00A44B84;
 
-extern uint8_t ext_00543630(); // IsAltKeyDown
-extern void __thiscall ext_0053F990(void* self); // SelectionTool::UpdateRangeStreakCounter
-extern int32_t __thiscall ext_0053F960(void* self); // RangeExceedsThreshold
-extern uint8_t __thiscall ext_005401A0(void* self, RECT* rect, int32_t arg2, int32_t flag); // SelectionManager::pickAndUpdate
-extern RECT* __thiscall ext_0053F9D0(void* self, RECT* out, LONG cx, LONG dy, LONG size); // SelectionTool::ComputeCenteredRect
 
 // @name SelectionTool::vfunc_17
 // @class SelectionTool
@@ -215,15 +203,15 @@ int32_t __thiscall fn_005403C0(void* self, const POINT* pt, int32_t arg2) {
 
     if (static_cast<uint8_t>(ext_0053F960(self)) != 0) {
         auto* selRect = reinterpret_cast<RECT*>(reinterpret_cast<uint8_t*>(self) + 0xBC);
-        ext_005401A0(self, selRect, arg2, 1);
+        ext_005401A0(self, selRect, static_cast<uint32_t>(arg2), static_cast<uint8_t>(1));
     } else {
         RECT rect{};
         ext_0053F9D0(self, &rect, pt->x, pt->y, 1);
-        if (ext_005401A0(self, &rect, arg2, 0) == 0) {
+        if (static_cast<uint8_t>(ext_005401A0(self, &rect, static_cast<uint32_t>(arg2), static_cast<uint8_t>(0))) == 0) {
             RECT rect2{};
             ext_0053F9D0(self, &rect2, pt->x, pt->y, static_cast<LONG>(mem_00A44B84));
             rect = rect2;
-            ext_005401A0(self, &rect, arg2, 1);
+            ext_005401A0(self, &rect, static_cast<uint32_t>(arg2), static_cast<uint8_t>(1));
         }
     }
 
@@ -235,9 +223,6 @@ int32_t __thiscall fn_005403C0(void* self, const POINT* pt, int32_t arg2) {
 
 // [0x005402E0]
 namespace lift_005402E0 {
-extern int32_t __thiscall ext_005362C0(void* ctx, void* vec, void* rect); // SceneRenderer::pickScene
-extern uint8_t __thiscall ext_0053FF80(void* self, int32_t index); // doubleGlobalVectorIfInvalidIndex
-extern int32_t __thiscall ext_0053F8A0(void* self, int32_t count, const void* records); // FindMinKeyPayload
 
 extern int32_t mem_00A44B84;
 extern uint32_t mem_00AF141C;
@@ -278,7 +263,7 @@ void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
 
     int32_t* rect = &lift_field<int32_t>(self, lifted_layout::SelectionTool_Fields::kOffset_rectLeft);
     int32_t count = ext_005362C0(ctx, &mem_00AF141C, rect);
-    while (ext_0053FF80(self, count) == 0) {
+    while ((static_cast<void>(count), ext_0053FF80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)))) == 0) {
         count = ext_005362C0(lift_field<void*>(self, 0xB4), &mem_00AF141C, rect);
     }
 
@@ -290,7 +275,7 @@ void __thiscall fn_005402E0(void* self, const int32_t* pos, void* /*unused*/) {
         mem_00925134();
     }
 
-    int32_t hit = ext_0053F8A0(self, count, reinterpret_cast<const void*>(static_cast<uintptr_t>(records)));
+    int32_t hit = (static_cast<void>(reinterpret_cast<const void*>(static_cast<uintptr_t>(records))), ext_0053F8A0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)), reinterpret_cast<const void*>(static_cast<uintptr_t>(count))));
     lift_field<uint8_t>(self, 0xE4) = (hit == -1) ? 1 : 0;
 }
 } // namespace lift_005402E0

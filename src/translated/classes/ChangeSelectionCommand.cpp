@@ -1,14 +1,12 @@
 // Translated C++20 unit: src/translated/classes/ChangeSelectionCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004E9820] ChangeSelectionCommand::vfunc_0 (77 bytes)
 namespace lift_004E9820 {
 // Known callee 0x004E8050: Object::releaseAllOwnedBuffers_004E8050 (Frees the eleven owned buffer slots (via MFC80 ord_764) and zeroes each slot's associated state fields.)
-extern void ext_004E8050(void* self); // Object::releaseAllOwnedBuffers_004E8050
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void ext_00665810(void* self); // Command::initVtable
 
 // @name ChangeSelectionCommand::vfunc_0
 // @class ChangeSelectionCommand

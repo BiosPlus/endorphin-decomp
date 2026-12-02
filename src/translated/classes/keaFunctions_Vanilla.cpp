@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/keaFunctions_Vanilla.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x007F1AA0]
 namespace lift_007F1AA0 {

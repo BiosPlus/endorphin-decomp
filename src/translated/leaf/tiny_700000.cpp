@@ -1,54 +1,34 @@
 // Translated C++20 unit: src/translated/leaf/tiny_700000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 extern "C" int32_t mem_00B5E5C0;
 extern "C" int32_t mem_00B5E5D0;
 extern "C" int mem_00B5E5C8;
-extern "C" void __fastcall ext_007005B0(void* self); // destroySixMemberSubobjects
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name getGlobal_00B5E5C0
 // @summary Returns global int32 value from mem_00B5E5C0.
 extern "C" int32_t __cdecl fn_007004F0(void) {
     return mem_00B5E5C0;
 }
-extern "C" void __fastcall ext_00700840(void* self); // releaseMemberAndCallBaseDestructor
 extern "C" int32_t mem_00B5E768;
 extern "C" int mem_00B5E760;
-extern "C" void __fastcall ext_00701C10(void* self); // destroyMemberSubobjects
-extern "C" void ext_00711220(void); // Node::~Node_00711220
-extern "C" void __fastcall ext_00702130(void* self); // destructor_00702130
 extern "C" int32_t mem_00B5E75C;
-extern "C" void __fastcall ext_006E7460(void* self); // getField_0x0
 extern "C" int32_t mem_00B5E9B8;
 extern "C" int32_t mem_00B5E9B0;
 extern "C" int mem_00B5E9A8;
 extern "C" int32_t mem_00AABD2C;
 extern "C" int32_t mem_00AABD28;
-extern "C" void __fastcall ext_00704780(void* self); // Node::destroy_00704780
-extern "C" void __fastcall ext_00704D00(void* self); // destroyWithOwnedObject_00704D00
 extern "C" int32_t mem_00B5EB78;
 extern "C" int32_t mem_00B5EB58;
 extern "C" int mem_00B5EB50;
-extern "C" void __fastcall ext_00705450(void* self); // Node::destroy_00705450
 extern "C" int32_t mem_00B5EBA0;
 extern "C" int32_t mem_00B5EBB0;
 extern "C" int mem_00B5EBA8;
-extern "C" void __fastcall ext_0070ADF0(void* self); // destroyMemberSubobjects
-extern "C" void __fastcall ext_0070B040(void* self); // destructor_0070B040
-extern "C" void ext_0070BE80(void); // FbxImporter::GetFloatAtChainedValue
-extern "C" void ext_0070BF00(void); // getNormalizedValueClamped
-extern "C" void __fastcall ext_0070CD30(void* self); // ObjectBase::initAndPopulateChildren_0070CD30
-extern "C" void __fastcall ext_006D2250(void* self); // ResetAndFreeBuffer156
-extern "C" void __fastcall ext_00714580(void* self); // resetIdentityTransform
-extern "C" void __fastcall ext_0070E710(void* self); // initSubobjectsAndDelegate_0070E710
 extern "C" int32_t mem_00B5EEC8;
 extern "C" int mem_00B5EEC0;
-extern "C" void __fastcall ext_0072B7E0(void* self);
 extern "C" int mem_00AA87B0;
-extern "C" void __fastcall ext_0070FE20(void* self); // ResetSubobjectsAndBase
 extern "C" int mem_00AA8788;
 
 // [0x00700500] sub_00700500 (6 bytes)
@@ -120,7 +100,7 @@ extern "C" void* __fastcall fn_00701BE0(void* self, int edx_unused, unsigned int
 // @class Node
 // @summary Pure jump thunk forwarding to sub_00711220.
 extern "C" void fn_00701C00(void) {
-    ext_00711220();
+    ext_00711220(static_cast<void*>(nullptr));
 }
 
 // [0x00702110] sub_00702110 (30 bytes)
@@ -400,14 +380,14 @@ extern "C" uint8_t __fastcall fn_0070C000(void* self) {
 // @class FbxImporter
 // @summary Pure jump thunk forwarding to sub_0070BE80.
 extern "C" void fn_0070C370(void) {
-    ext_0070BE80();
+    ext_0070BE80(static_cast<void*>(nullptr));
 }
 
 // [0x0070C3A0] sub_0070C3A0 (16 bytes)
 // @name thunk_getNormalizedValueClamped
 // @summary Pure jump thunk forwarding to sub_0070BF00.
 extern "C" void fn_0070C3A0(void) {
-    ext_0070BF00();
+    ext_0070BF00(static_cast<void*>(nullptr));
 }
 
 // [0x0070CD10] sub_0070CD10 (30 bytes)
@@ -623,12 +603,11 @@ namespace lift_00704FD0 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_006E7460(void* self); // getField_0x0
 
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_00704FD0(void* self) {
     void* inner = lift_field<void*>(self, 0xF0);
-    return ext_006E7460(static_cast<uint8_t*>(inner) + 0x820);
+    return static_cast<int>(ext_006E7460(static_cast<uint8_t*>(inner) + 0x820));
 }
 } // namespace lift_00704FD0
 
@@ -1090,7 +1069,6 @@ DWORD fn_0070FDC0(void* self, DWORD arg1, DWORD arg2) {
 // [0x00704C20] sub_00704C20 (31 bytes)
 namespace lift_00704C20 {
 // Known callee 0x007641C0: sub_007641C0 (This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006B9D70.)
-extern void ext_007641C0(void* self); // FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 extern uint8_t mem_00B5E9A0;
 extern uint8_t mem_00B5E948;
 

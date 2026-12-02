@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/templates/MultiSymbolMap.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005A55B0] MultiSymbolMap<PointainerMap<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, NMData::RelationshipData>>::vfunc_6 (216 bytes)
 namespace lift_005A55B0 {
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
-extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 // _invalid_parameter_noinfo import slot; the guard calls in the original are debug asserts and are not reproduced.
 extern int mem_00925134; // "P{b"
 
@@ -69,7 +68,6 @@ namespace lift_005A2CF0 {
 // @field MultiSymbolMap +0x0C void** m_mapsEnd
 
 
-extern void* ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00925134; // "P{b"
 
@@ -81,7 +79,7 @@ void* __thiscall fn_005A2CF0(void* self, const void* key) {
     void** end = lift_field<void**>(self, 0x0C);
 
     while (it != end) {
-        void* result = ext_005DF5C0(*it, key);
+        void* result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(*it))));
         if (result != nullptr) {
             return result;
         }

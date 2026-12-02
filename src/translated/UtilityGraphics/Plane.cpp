@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Plane.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005393B0] UtilityGraphics::Plane::vfunc_22 (216 bytes)
 namespace lift_005393B0 {

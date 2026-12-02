@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_770000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 

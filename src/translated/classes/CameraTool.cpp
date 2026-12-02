@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CameraTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CameraTool.h"
 #include <cstdint>
 #include <cstdlib>
@@ -84,7 +85,6 @@ void __thiscall CameraTool_vfunc_33(CameraTool* self) {
 
 // [0x00543D70]
 namespace lift_00543D70 {
-extern void ext_00543C00(void* self); // CameraTool::updateVec4FromChild_00543C00
 extern uint32_t mem_00925424; // glIsEnabled
 extern uint32_t mem_00925438; // glDisable
 extern uint32_t mem_00925414; // glPushMatrix
@@ -136,10 +136,6 @@ extern void __attribute__((thiscall)) fn_00543D70(uint8_t* self, int msg, int ar
 
 // [0x00543C60] CameraTool::vfunc_2 (269 bytes)
 namespace lift_00543C60 {
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern uint32_t __thiscall ext_0063EFE0(void* self, uint32_t name); // findItemByName
-extern void ext_0046C0A0(float* out, const uint32_t* slot); // parseFloatFromString
-extern void ext_00427640(uint8_t* out, const uint32_t* slot); // checkStringEqualsConst
 
 extern const uint32_t mem_00A9F0E0;
 extern const uint32_t mem_00A9FAF0;
@@ -189,14 +185,14 @@ void __thiscall fn_00543C60(uint8_t* self, void* arg1) {
     };
 
     for (const auto& attr : attrs) {
-        uint32_t slot = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), attr.key);
-        ext_0046C0A0(reinterpret_cast<float*>(self + attr.offset), &slot);
+        uint32_t slot = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(entry)), reinterpret_cast<const char*>(static_cast<uintptr_t>(attr.key)));
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<float*>(self + attr.offset))), reinterpret_cast<float*>(const_cast<void*>(static_cast<const void*>(&slot))));
     }
 
     uint8_t* flag_ptr = self + 0xC4;
     *flag_ptr = 1;
-    uint32_t flag_slot = ext_0063EFE0(arg1, mem_00A9F978);
-    ext_00427640(flag_ptr, &flag_slot);
+    uint32_t flag_slot = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F978)));
+    ext_00427640(flag_ptr, const_cast<void*>(static_cast<const void*>(&flag_slot)), static_cast<uint8_t*>(nullptr));
 }
 } // namespace lift_00543C60
 
@@ -212,11 +208,6 @@ namespace lift_00543930 {
 // @field CameraTool +0xbc float field_0xbc
 
 
-    uint8_t ext_00543630();
-    void __thiscall ext_00541890(void* self, float scale);
-    void __thiscall ext_00541940(void* self, float scale);
-    void __thiscall ext_005419F0(void* self, float arg1, float arg2);
-    void __thiscall ext_005417E0(void* self, float scale);
     extern double mem_00956228; // -0.1000000015
 
 uint32_t __thiscall fn_00543930(void* self, const int32_t* prevPos, const int32_t* currPos, uint32_t flags) {

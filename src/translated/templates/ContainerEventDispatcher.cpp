@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/templates/ContainerEventDispatcher.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0047AF80]
 namespace lift_0047AF80 {
 extern uint32_t mem_00925134; // "P{b"
-extern void __thiscall ext_00678D70(uint8_t* self, uint32_t arg1); // BaseEventDispatcher::vfunc_1
 
 // @name ContainerEventDispatcher::vfunc_1
 // @class ContainerEventDispatcher

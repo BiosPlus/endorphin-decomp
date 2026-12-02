@@ -1,15 +1,12 @@
 // Translated C++20 unit: src/translated/NMData/CollisionModelData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_CollisionModelData.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
 #include <string>
 
-extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern "C" void* ext_005CC390(void* self, void* owner); // SubObject::construct
-extern "C" const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern "C" void ext_005C3660(void* self); // NMData::CollisionModelDataBase::vfunc_33
 
 // [0x005C2FB0]
 // @name NMData::CollisionModelData::vfunc_1_off_158
@@ -30,14 +27,13 @@ void __thiscall fn_005C2FB0(void* self, const float* vec3) {
 // @summary Queries OglRenderer::vfunc_118 on field_0x150 and writes vec3 with w=0.0f to output
 // @field NMData::CollisionModelData +0x150 void* field_0x150
 
-extern "C" const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 void __thiscall fn_005C3840(void* self, float* out_vec4) {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x150);
     if (!obj) {
         return;
     }
-    const float* src = ext_005B11F0(obj);
+    const float* src = reinterpret_cast<const float*>(ext_005B11F0(obj));
     out_vec4[0] = src[0];
     out_vec4[1] = src[1];
     out_vec4[2] = src[2];
@@ -49,7 +45,7 @@ void __thiscall fn_005C3840(void* self, float* out_vec4) {
 // @class NMData::CollisionModelData
 // @summary Auto-lifted identical-shape clone of 0x004CFC30 (NMData::IncarnationEventData::vfunc_17_off_C).
 void* fn_005CC420(void* self) {
-    void* mem = ext_006A5C62(0x1A0);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0x1A0));
     if (mem == nullptr) {
         return nullptr;
     }
@@ -63,8 +59,6 @@ void* fn_005CC420(void* self) {
 // @summary Dispatches on arg2 (0x9C, 0x199, or other) to a helper and returns arg1.
 // @field NMData::CollisionModelData +0x15C void* field_0x15c
 
-void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2);
-void* ext_00661650(void* self, void* arg);
 
 void* fn_005C3E20(void* self, void* arg1, uint32_t arg2) {
     uint8_t* s = reinterpret_cast<uint8_t*>(self);
@@ -111,7 +105,7 @@ extern "C" void __thiscall fn_005C3AB0(void* self, const float* scale) {
 
     void* target = lift_field<void*>(self, 0x10);
     if (target != nullptr) {
-        void* render = const_cast<float*>(ext_005B11F0(lift_field<void*>(self, 0x15c)));
+        void* render = const_cast<float*>(reinterpret_cast<const float*>(ext_005B11F0(lift_field<void*>(self, 0x15c))));
         void** targetVt = *reinterpret_cast<void***>(target);
         reinterpret_cast<void (*)(void*, void*)>(targetVt[13])(target, render);
     }
@@ -127,7 +121,6 @@ extern "C" void __thiscall fn_005C3AB0(void* self, const float* scale) {
 
 
 extern "C" {
-const float* __thiscall ext_005B11F0(void* self);
 }
 
 namespace {
@@ -165,7 +158,7 @@ void fn_005C3B40(void* self, const float* scale) {
     void* obj2 = lift_field<void*>(self, 0x10);
     if (obj2 != nullptr) {
         void* const* obj2_vt = *reinterpret_cast<void* const* const*>(obj2);
-        const float* r = ext_005B11F0(kind_obj);
+        const float* r = reinterpret_cast<const float*>(ext_005B11F0(kind_obj));
         auto fn13 = reinterpret_cast<void (*)(void*, const float*)>(obj2_vt[13]);
         fn13(obj2, r);
     }
@@ -179,9 +172,6 @@ namespace lift_005C2F70 {
 // @field NMData::CollisionModelData +0x94 void* field_0x94
 
 
-void __thiscall ext_00528B60(void* self);
-int32_t __cdecl ext_00594000(void);
-int32_t __thiscall ext_005866C0(void* self, int32_t arg1, uint32_t arg2);
 
 extern int32_t __thiscall fn_005C2F70(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -191,14 +181,12 @@ extern int32_t __thiscall fn_005C2F70(void* self) {
 
     ext_00528B60(base - 0x14C);
     int32_t global_val = ext_00594000();
-    return ext_005866C0(base - 0x158, global_val + 0x258, val);
+    return (ext_005866C0(base - 0x158, reinterpret_cast<void*>(static_cast<uintptr_t>(global_val + 0x258)), reinterpret_cast<void*>(static_cast<uintptr_t>(val))), static_cast<int32_t>(0));
 }
 } // namespace lift_005C2F70
 
 // [0x005C37A0] NMData::CollisionModelData::vfunc_4_off_C (60 bytes)
 namespace lift_005C37A0 {
-extern void __thiscall ext_005B1AB0(void* self, const void* arg); // scaleByAbsComponents_005B1AB0
-extern const float* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name NMData::CollisionModelData::vfunc_4_off_C
 // @class NMData::CollisionModelData
@@ -213,14 +201,14 @@ void fn_005C37A0(void* self, const void* arg) {
         return;
     }
 
-    ext_005B1AB0(buffered, arg);
+    ext_005B1AB0(buffered, static_cast<int>(reinterpret_cast<uintptr_t>(arg)), static_cast<const float*>(nullptr));
 
     void* iface = *reinterpret_cast<void**>(base + 0x4);
     if (iface == nullptr) {
         return;
     }
 
-    const float* value = ext_005B11F0(buffered);
+    const float* value = reinterpret_cast<const float*>(ext_005B11F0(buffered));
 
     void** vtbl = *reinterpret_cast<void***>(iface);
     auto fn = reinterpret_cast<void (__thiscall*)(void*, const float*)>(vtbl[0x34 / sizeof(void*)]);
@@ -235,7 +223,6 @@ namespace lift_005C38B0 {
 // @summary Copies a 64-byte transform matrix from TransformInterface vfunc[5] into the buffer returned by ext_00648480 if field_0x18 is non-null.
 // @field NMData::CollisionModelData +0x16C void* field_0x16c
 
-extern void* __thiscall ext_00648480(void* self); // GetIndirectField_0x5c_0x00
 
 void __thiscall fn_005C38B0(void* self, uint32_t arg1) {
     auto* base = static_cast<uint8_t*>(self);
@@ -250,7 +237,7 @@ void __thiscall fn_005C38B0(void* self, uint32_t arg1) {
     VFunc fn = *reinterpret_cast<VFunc*>(vtable + 0x14);
     const void* src = fn(iface, arg1);
 
-    void* dst = ext_00648480(target);
+    void* dst = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00648480(target)));
     std::memcpy(dst, src, 64);
 }
 } // namespace lift_005C38B0
@@ -275,7 +262,6 @@ void* __stdcall fn_005C3180(void* self) {
 
 // [0x005C37E0]
 namespace lift_005C37E0 {
-extern void __fastcall ext_005B1B60(void* self, void* edx, const void* src); // copyVec4AndSetFlag04
 
 
 // @name NMData::CollisionModelData::vfunc_5_off_C
@@ -288,7 +274,7 @@ extern void __fastcall fn_005C37E0(void* self, void* edx, const float* src)
     char* base = (char*)self;
     void* sub = *(void**)(base + 0x150);
     if (!sub) return;
-    ext_005B1B60(sub, edx, src);
+    (static_cast<void>(src), ext_005B1B60(sub, edx));
     float v[4];
     v[0] = src[0];
     v[1] = src[1];
@@ -320,7 +306,6 @@ extern const char mem_00928B5D[];
 extern const void* mem_00924FDC;
 extern const void* mem_00924FE4;
 extern const void* mem_00924FF4;
-void ext_005C3660(void* self);
 
 void fn_005C4020(void* self) {
     // Original MSVCP80 import slots (string ctor / operator= / dtor) are replaced by
@@ -345,12 +330,7 @@ void fn_005C4020(void* self) {
 // [0x005CCCF0] NMData::CollisionModelData::vfunc_15 (147 bytes)
 namespace lift_005CCCF0 {
 // Callees (stack args pushed as: first arg = selector value, second = self/ECX).
-extern uint32_t ext_005CC750(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
-extern uint32_t ext_005CC770(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
-extern uint32_t ext_005CC790(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
-extern uint32_t ext_005CC7B0(uint32_t value, uintptr_t self); // NMData::CollisionModelData::StoreValueAndSingleton
 // Base-class vfunc_15: thiscall (self in ECX), two stack args.
-extern uint32_t ext_005C3010(void* self, uint32_t a, uint32_t b); // NMData::CollisionModelDataBase::vfunc_15
 
 // @name NMData::CollisionModelData::vfunc_15
 // @class NMData::CollisionModelData
@@ -360,19 +340,19 @@ extern uint32_t fn_005CCCF0(void* self, uint32_t unused, uint32_t value) {
     const uintptr_t self_bits = reinterpret_cast<uintptr_t>(self);
     switch (value) {
     case 0x21F:
-        ext_005CC750(value, self_bits);
+        ext_005CC750(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(value)), static_cast<DWORD>(self_bits));
         break;
     case 0x220:
-        ext_005CC770(value, self_bits);
+        ext_005CC770(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(value)), static_cast<DWORD>(self_bits));
         break;
     case 0x221:
-        ext_005CC790(value, self_bits);
+        ext_005CC790(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(value)), static_cast<DWORD>(self_bits));
         break;
     case 0x373:
-        ext_005CC7B0(value, self_bits);
+        ext_005CC7B0(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(value)), static_cast<DWORD>(self_bits));
         break;
     default:
-        ext_005C3010(self, value, value);
+        ext_005C3010(self, reinterpret_cast<void*>(static_cast<uintptr_t>(value)), reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
         break;
     }
     return value;
@@ -381,7 +361,6 @@ extern uint32_t fn_005CCCF0(void* self, uint32_t unused, uint32_t value) {
 
 // [0x005C31D0] NMData::CollisionModelData::vfunc_13_off_C (145 bytes)
 namespace lift_005C31D0 {
-extern void ext_005BF400(); // Registrar::attach
 extern int mem_00924FDC;
 extern int mem_00924FF4;
 
@@ -438,10 +417,6 @@ bool __thiscall fn_005C31D0(void* self, void* arg) {
 // [0x005CCE20] NMData::CollisionModelData::vfunc_12_off_C (306 bytes)
 namespace lift_005CCE20 {
 // Callees (declared with prototypes so they can be called from C++).
-extern void ext_0041A920(void* vec, const void* elem);       // container push helper (sub_0041A920)
-extern void ext_00481BD0(void* self, uint32_t value);        // ZeroMatchingDwordRange (fn_00481BD0 in leaf)
-extern void ext_005BF460(void* self, const void* arg);       // sub_005BF460
-extern void ext_006A5C5C(uint32_t code);                     // thunk_MFC80_ord_764
 // Import slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called on failed range checks).
 extern void (*mem_00925134)(void); // "P{b"
 
@@ -492,7 +467,7 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
         if (!(it < end)) {
             mem_00925134();
         }
-        ext_0041A920(vec, reinterpret_cast<const void*>(static_cast<uintptr_t>(it)));
+        ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const void*>(static_cast<uintptr_t>(it)))));
         if (!(it < lift_field<uint32_t>(self, 0x78))) {
             mem_00925134();
         }
@@ -501,7 +476,7 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
 
     // Push the address of the range-start pointer (self - 0x0C) into the temp vector.
     value = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self_m12));
-    ext_0041A920(vec, &value);
+    ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&value)));
 
     // Notify arg1 via its vtable slot 0x44 (index 17); it writes an error/status code into ret_code.
     uint32_t ret_code = 0;
@@ -513,7 +488,7 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
     ext_005BF460(obj, self_m12);
 
     if (ret_code != 0) {
-        ext_006A5C5C(ret_code);
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(ret_code)));
     }
     return true;
 }
@@ -521,31 +496,25 @@ bool fn_005CCE20(void* self, void* arg1, uint32_t value) {
 
 // [0x005CC490] NMData::CollisionModelData::vfunc_16_off_C (134 bytes)
 namespace lift_005CC490 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_005CC390(void* self, void* owner); // SubObject::construct
 
 // @name NMData::CollisionModelData::vfunc_16_off_C
 // @class NMData::CollisionModelData
 // @summary Auto-lifted identical-shape clone of 0x005CC6C0 (NMData::FluidObjectData::vfunc_16_off_C).
 // @field NMData::CollisionModelData +0x158 void* field_0x158
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762, operator new(size)).
-extern void* __cdecl ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Callee 0x005CC5C0 (sub_005CC5C0, 131B): thiscall on the freshly allocated object, one stack arg (base-adjusted this).
-extern void* __thiscall ext_005CC390(void* self, void* base); // SubObject::construct
 // Callee 0x005BF510 (sub_005BF510, 93B): thiscall on arg1, one stack arg (constructed object).
-extern void __thiscall ext_005BF400(void* self, void* obj); // Registrar::attach
 // Callee 0x005BF570 (sub_005BF570, 59B): thiscall on this->field_0x158, one stack arg (base-adjusted this).
-extern void __thiscall ext_005BF460(void* self, void* base); // Owner::removeObjectByName
 
 // @field NMData::FluidObjectData +0x158 void* field_0x158
 void* __thiscall fn_005CC490(void* self, void* arg1) {
     void* base = reinterpret_cast<uint8_t*>(self) - 0xc;
     void* result = nullptr;
-    void* obj = ext_006A5C62(0x1A0);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0x1A0));
     if (obj != nullptr) {
         result = ext_005CC390(obj, base);
     }
-    ext_005BF400(arg1, result);
+    ext_005BF400(arg1, reinterpret_cast<void**>(result));
     ext_005BF460(lift_field<void*>(self, lifted_layout::NMData_CollisionModelData_Fields::kOffset_vptr_sub3), base);
     return result;
 }
@@ -554,16 +523,11 @@ void* __thiscall fn_005CC490(void* self, void* arg1) {
 // [0x005C87C0] NMData::CollisionModelData::vfunc_63 (160 bytes)
 namespace lift_005C87C0 {
 // Allocator thunk 0x006A5C62 -> MFC80!ord_762 (cdecl, takes byte count, returns new block).
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006486B0 (sub_006486B0): thiscall, this passed in ecx, returns result in eax.
-extern void* ext_006486B0(void* self); // NMData::CollisionModelData::initFloatsAndReplaceObject_006486B0
 // Known callee 0x00648790: Unknown::ReleaseOwnedPointers (thiscall, this passed in ecx).
-extern void ext_00648790(void* self); // ReleaseOwnedPointers
 // Free thunk 0x006A5C5C -> MFC80!ord_764 (cdecl, takes the block to release).
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // Known callee 0x00648530 (sub_00648530): thiscall, this = ecx (the new object);
 // stack args are (self, a1, a2, a3).
-extern void ext_00648530(void* thisObj, void* self, uint32_t a1, uint32_t a2, uint32_t a3); // CollisionModel::initOrAttach
 
 // @name NMData::CollisionModelData::vfunc_63
 // @class NMData::CollisionModelData
@@ -571,7 +535,7 @@ extern void ext_00648530(void* thisObj, void* self, uint32_t a1, uint32_t a2, ui
 // @field NMData::CollisionModelData +0x168 uint8_t field_0x168
 // @field NMData::CollisionModelData +0x16C void* field_0x16c
 void fn_005C87C0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
-    void* created = ext_006A5C62(0x60);
+    void* created = ext_006A5C62(static_cast<uint32_t>(0x60));
     void* newObj = nullptr;
     if (created != nullptr) {
         newObj = ext_006486B0(created);
@@ -584,7 +548,7 @@ void fn_005C87C0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     }
 
     lift_field<void*>(self, 0x16C) = newObj;
-    ext_00648530(newObj, self, a1, a2, a3);
+    ext_00648530(newObj, reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(a1)), a2, a3);
     lift_field<uint8_t>(self, 0x168) = 0;
 }
 } // namespace lift_005C87C0
@@ -593,11 +557,8 @@ void fn_005C87C0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
 namespace lift_005C84C0 {
 // Known callee 0x00493E40: forwardVtableSlot194 (Dereferences a pointer-to-pointer held in self, then tail-jumps to the)
 // Variadic: called with (self, x, v) on one path and (self, w) on the other.
-extern void* ext_00493E40(void* self, ...); // forwardVtableSlot194
 // Known callee 0x00528B90: Unknown::setPeerWithBackLink (Stores the argument at this+0x04; if it is non-null, writes this into argument+0x08.)
-extern void ext_00528B90(void* self, void* peer); // setPeerWithBackLink
 // Unlifted callee 0x005B5AF0 (sub_005B5AF0, 92B): one stack argument, result in eax.
-extern void* ext_005B5AF0(void* a); // getStaticObject_00B435C8
 // Metadata-only: listed in CALLEES/RDATA but never referenced by the original bytes.
 // Address-of only below, so nothing executes or reads at runtime.
 extern int mem_00924FDC;
@@ -631,11 +592,11 @@ void* fn_005C84C0(void* self, void* arg) {
 
     void* result;
     if (haveX) {
-        result = ext_00493E40(arg, x, v);
+        result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(x), static_cast<void>(v), ext_00493E40(arg))));
         lift_field<void*>(result, 0x20) = x;
     } else {
-        void* w = ext_005B5AF0(v);
-        result = ext_00493E40(arg, w);
+        void* w = (static_cast<void>(v), ext_005B5AF0());
+        result = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(w), ext_00493E40(arg))));
     }
 
     ext_00528B90(linkSlot, result);
@@ -645,15 +606,6 @@ void* fn_005C84C0(void* self, void* arg) {
 
 // [0x005C4100] NMData::CollisionModelData::vfunc_21 (650 bytes)
 namespace lift_005C4100 {
-extern void ext_0058F630(void* self, void* obj); // NMData::CollisionModelDataBase::vfunc_21
-extern uint32_t ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void ext_00427640(void* out, void* item_slot); // checkStringEqualsConst
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern uint32_t ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* ext_005B3500(void* self); // ctor_005B3500
-extern void ext_005B18E0(void* self, void* src); // AssignStringAndSetFlag
-extern void ext_005B5E50(void* self, uint32_t code); // loadFromConfig_005B5E50
 extern int mem_00A9F568;
 extern int mem_00A9F56C;
 extern int mem_00A9F564;
@@ -690,7 +642,7 @@ inline bool is_sentinel(uint32_t r) {
 // result (via ext_00427640) into the byte at `out`.
 void lookup_and_compare(void* obj, int name, void* out) {
     uint32_t slot = ext_0063EFE0(obj, as_cstr(name));
-    ext_00427640(out, &slot);
+    ext_00427640(out, &slot, static_cast<uint8_t*>(nullptr));
 }
 
 }  // namespace
@@ -721,7 +673,7 @@ void fn_005C4100(void* self, void* obj) {
     uint32_t r = ext_0063EFE0(obj, as_cstr(mem_00A9FAB4));
     if (!is_sentinel(r)) {
         uint32_t slot = ext_0063EFE0(obj, as_cstr(mem_00A9FAB4));
-        ext_00427640(&lift_field<uint8_t>(self, 0x19F), &slot);
+        ext_00427640(&lift_field<uint8_t>(self, 0x19F), &slot, static_cast<uint8_t*>(nullptr));
     }
 
     uint32_t name_item = ext_0063EFE0(obj, as_cstr(mem_00A9F7B8));
@@ -757,24 +709,18 @@ void fn_005C4100(void* self, void* obj) {
     if (is_sentinel(r3)) {
         r3 = kSentinelB30;
     }
-    ext_005B5E50(fresh, r3);
+    ext_005B5E50(reinterpret_cast<uint8_t*>(fresh), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(r3)));
 }
 } // namespace lift_005C4100
 
 // [0x005C4390] NMData::CollisionModelData::vfunc_22 (263 bytes)
 namespace lift_005C4390 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Base vfunc_22 (NMData::CollisionModelDataBase::vfunc_22), called with ecx=this, one stack arg.
-extern void __thiscall ext_0058F650(void* self, void* obj); // NMData::CollisionModelDataBase::vfunc_22
 // Helper sub_005B44B0, called with ecx=field_0x15c and one stack arg.
-extern void __thiscall ext_005B44B0(void* self, void* obj); // buildChildNameTree_005B44B0
 // Helper sub_00640110, called with ecx=object and one stack arg; returns a new object pointer.
-extern void* __thiscall ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
 // Helper sub_006404E0, called with ecx=stack argument and one stack arg; returns an object pointer.
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
 // Known callee 0x00640A80: ResetChildNameFromBool (Resets the child object's name to "true" or "false" depending on the boolean argument.)
-extern void ext_00640A80(void* child, uint8_t flag); // ResetChildNameFromBool
 
 // Global values pushed as call arguments (data-section constants).
 extern int mem_00A9EDCC;
@@ -803,29 +749,29 @@ extern void* __thiscall fn_005C4390(void* self, void* arg) {
     (void)&mem_00924FEC;
     (void)&mem_00924FF0;
 
-    void* obj = ext_006404E0(arg, static_cast<uint32_t>(mem_00A9EDCC));
+    void* obj = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9EDCC))));
     ext_0058F650(self, obj);
 
     std::string& name = lift_field<std::string>(self, 0x17C);
     if (!name.empty()) {
-        void* child = ext_00640110(obj, static_cast<uint32_t>(mem_00A9F7B8));
+        void* child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F7B8))));
         ext_00427550(&child, name.c_str());
     }
 
-    void* child = ext_00640110(obj, static_cast<uint32_t>(mem_00A9F568));
-    ext_00640A80(child, lift_field<uint8_t>(self, 0x19C));
+    void* child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F568))));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x19C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
-    child = ext_00640110(obj, static_cast<uint32_t>(mem_00A9F56C));
-    ext_00640A80(child, lift_field<uint8_t>(self, 0x19D));
+    child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F56C))));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x19D)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
-    child = ext_00640110(obj, static_cast<uint32_t>(mem_00A9F564));
-    ext_00640A80(child, lift_field<uint8_t>(self, 0x19E));
+    child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F564))));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x19E)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
-    child = ext_00640110(obj, static_cast<uint32_t>(mem_00A9F724));
-    ext_00640A80(child, lift_field<uint8_t>(self, 0x160));
+    child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F724))));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x160)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
-    child = ext_00640110(obj, static_cast<uint32_t>(mem_00A9FAB4));
-    ext_00640A80(child, lift_field<uint8_t>(self, 0x19F));
+    child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9FAB4))));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x19F)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
 
     void* sub = lift_field<void*>(self, 0x15C);
     if (sub != nullptr) {

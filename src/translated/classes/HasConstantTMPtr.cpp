@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/HasConstantTMPtr.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005321E0] HasConstantTMPtr::vfunc_10 (20 bytes)
 namespace lift_005321E0 {
@@ -21,7 +22,6 @@ uint32_t __thiscall fn_005321E0(void* self, void* other) {
 // [0x0053A6C0] HasConstantTMPtr::vfunc_3
 namespace lift_0053A6C0 {
 // Known callee 0x0067DAD0: sub_0067DAD0 (59B), called with ecx=this->field_0x04, arg=out matrix.
-extern void ext_0067DAD0(void* obj, float* out); // extractMat3FromMat4
 
 // @name HasConstantTMPtr::vfunc_3
 // @class HasConstantTMPtr
@@ -45,7 +45,6 @@ namespace lift_0053A6A0 {
 // @summary Loads the constant float pointer at this+0x4, copies its Vec3 into out as a Vec4 (w=0) via ext_004F9950, and returns out.
 // @field HasConstantTMPtr +0x4 const float* field_0x04
 
-void ext_004F9950(void* self, float* out);
 
 float* fn_0053A6A0(void* self, float* out) {
     extern const char mem_009253D0[]; // .rdata ">sb" (listed in original refs; unused by code)

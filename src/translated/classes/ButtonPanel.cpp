@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ButtonPanel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ButtonPanel.h"
 #include <cstdint>
 
@@ -64,16 +65,14 @@ extern uint32_t __thiscall fn_00455C30(
 // [0x004582F0] ButtonPanel::vfunc_81 (35 bytes)
 namespace lift_004582F0 {
 // Known callee 0x00454DB0: CSizingControlBarG::vfunc_81 (thiscall, 2 stack args)
-extern void ext_00454DB0(void* self, int32_t arg1, int32_t arg2); // CSizingControlBarG::vfunc_81
 // Known callee 0x006A5FE0: thunk_MFC80_ord_6237 (IAT jump thunk forwarding to MFC80!ord_6237.)
-extern void ext_006A5FE0(void* self, int32_t arg1, int32_t arg2); // thunk_MFC80_ord_6237
 
 // @name ButtonPanel::vfunc_81
 // @class ButtonPanel
 // @summary Forwards its two stack arguments and the this pointer to CSizingControlBarG::vfunc_81, then to the MFC80 ordinal 6237 thunk.
 void fn_004582F0(void* self, int32_t arg1, int32_t arg2) {
-    ext_00454DB0(self, arg1, arg2);
-    ext_006A5FE0(self, arg1, arg2);
+    (static_cast<void>(arg1), static_cast<void>(arg2), ext_00454DB0(self));
+    ext_006A5FE0(self, static_cast<uint32_t>(arg1), static_cast<uint32_t>(arg2));
 }
 } // namespace lift_004582F0
 
@@ -88,9 +87,6 @@ namespace lift_00456CE0 {
 // @field ButtonPanel +0x104 uint32_t m_bgColor
 
 
-extern void __thiscall ext_00455F10(void* self, uint32_t color); // setBackgroundColor
-extern uintptr_t __stdcall ext_006A64AE(uint32_t style, uintptr_t hCursor, uintptr_t hBrush, uintptr_t hIcon); // thunk_MFC80_ord_1161
-extern int32_t __thiscall ext_006A5CE6(void* self, uintptr_t lpszClassName, uintptr_t lpszWindowName, uint32_t dwStyle, const void* rect, uintptr_t pParentWnd, uint32_t nID, uintptr_t pContext); // thunk_MFC80_ord_1599
 
 extern uintptr_t mem_0092571C;
 extern uintptr_t mem_009242F0;
@@ -109,7 +105,7 @@ int32_t __thiscall fn_00456CE0(void* self, uintptr_t lpszWindowName, uintptr_t p
 
     *reinterpret_cast<uint32_t*>(base + 0x80) = dwStyle & 0x0040FFFFu;
     uint32_t bgColor = *reinterpret_cast<uint32_t*>(base + 0x104);
-    ext_00455F10(self, bgColor);
+    ext_00455F10(self, static_cast<COLORREF>(bgColor));
 
     void* brushObj = base + 0xFC;
     uintptr_t hBrush = 0;
@@ -150,8 +146,6 @@ namespace lift_00454C30 {
 // @field ButtonPanel +0x114 int32_t field_0x114
 // @field ButtonPanel +0x118 int32_t field_0x118
 
-extern void ext_00456370(void* self, RECT* rect, uint32_t code); // CSizingControlBar::vfunc_102
-extern int ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
 extern void* mem_00925670;
 
 using CopyRectFn = int (*)(RECT* dst, const RECT* src);
@@ -210,14 +204,6 @@ namespace lift_00455070 {
 // @field ButtonPanel +0x10c uint8_t field_0x10c
 // @field ButtonPanel +0x120 uint32_t field_0x120
 
-extern int __fastcall ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
-extern int __fastcall ext_00455CB0(void* self); // isModeE81COrE81D
-extern void __fastcall ext_006A5FFE(void* self, int /*edx*/, void* hObj);
-extern void* __fastcall ext_006A610C(void* self, int /*edx*/, void* pObj);
-extern void* __fastcall ext_006A6106(void* self, int /*edx*/, void* ptOut, int32_t x, int32_t y);
-extern int __fastcall ext_006A6100(void* self, int /*edx*/, int32_t x, int32_t y);
-extern void __fastcall ext_00454E80(void* self, int /*edx*/, void* pDC);
-extern void __fastcall ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 
 extern uint32_t mem_00924084; // GDI32!CreatePen
 extern uint32_t mem_00925678; // USER32!InflateRect
@@ -246,9 +232,9 @@ void __stdcall fn_00455070(void* self, void* pDC, LiftRect rc) {
     using CreatePenFn = void* (__stdcall*)(int32_t, int32_t, uint32_t);
     void* hPen = reinterpret_cast<CreatePenFn>(mem_00924084)(
         0, 1, lift_field<uint32_t>(self, 0x120));
-    ext_006A5FFE(&pen, 0, hPen);
+    (static_cast<void>(hPen), ext_006A5FFE(&pen, reinterpret_cast<void*>(static_cast<uintptr_t>(0))));
 
-    void* oldObj = ext_006A610C(pDC, 0, &pen);
+    void* oldObj = (static_cast<void>(&pen), ext_006A610C(pDC, reinterpret_cast<void*>(static_cast<uintptr_t>(0))));
     int isHorz = ext_00455CB0(self);
 
     using VFunc104 = int (__thiscall*)(void*);
@@ -266,8 +252,8 @@ void __stdcall fn_00455070(void* self, void* pDC, LiftRect rc) {
         rc.right = rc.left + 4;
         rc.top = y;
         while (y < rc.bottom) {
-            ext_006A6106(pDC, 0, pt, rc.left, y);
-            ext_006A6100(pDC, 0, rc.right, y);
+            (static_cast<void>(y), ext_006A6106(pDC, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(pt)), rc.left));
+            (static_cast<void>(y), ext_006A6100(pDC, static_cast<int32_t>(0), rc.right));
             y += 2;
         }
     } else {
@@ -277,18 +263,18 @@ void __stdcall fn_00455070(void* self, void* pDC, LiftRect rc) {
         rc.bottom = rc.top + 4;
         rc.left = x;
         while (x < rc.right) {
-            ext_006A6106(pDC, 0, pt, x, rc.top);
-            ext_006A6100(pDC, 0, x, rc.bottom);
+            (static_cast<void>(rc.top), ext_006A6106(pDC, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(pt)), x));
+            (static_cast<void>(rc.bottom), ext_006A6100(pDC, static_cast<int32_t>(0), x));
             x += 2;
         }
     }
 
     vtbl = *reinterpret_cast<VFunc104**>(self);
     if (vtbl[0x1A0 / 4](self) != 0) {
-        ext_00454E80(static_cast<char*>(self) + 0x10C, 0, pDC);
+        (static_cast<void>(pDC), ext_00454E80(static_cast<char*>(self) + 0x10C, reinterpret_cast<void*>(static_cast<uintptr_t>(0))));
     }
 
-    ext_006A610C(pDC, 0, oldObj);
+    (static_cast<void>(oldObj), ext_006A610C(pDC, reinterpret_cast<void*>(static_cast<uintptr_t>(0))));
     ext_006A5FF2(&pen);
     pen.vtable = 0x0092A23C;
     ext_006A5FF2(&pen);
@@ -314,16 +300,13 @@ namespace lift_00456960 {
 // @field ButtonPanel +0xC8 int32_t field_0xc8
 
 
-extern void* __stdcall ext_006A5EDE(void); // thunk_MFC80_ord_1084
-extern int32_t __thiscall ext_006A5EC0(void* self); // thunk_MFC80_ord_2654
-extern int32_t __thiscall ext_006A6532(void* self, const char* section, const char* entry, int32_t defaultVal); // thunk_MFC80_ord_3109
 
 extern int (__cdecl* mem_009256AC)(char* out, const char* fmt, ...);
 
 void __thiscall fn_00456960(void* self, uint32_t info) {
-    void* app = ext_006A5EDE();
+    void* app = ext_006A5EDE(static_cast<void*>(nullptr));
     void* profileObj = lift_field<void*>(app, 0x04);
-    int32_t ctrlId = ext_006A5EC0(self);
+    int32_t ctrlId = static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_006A5EC0(self)));
 
     char section[256];
     mem_009256AC(section, "%s-SCBar-%d", info, ctrlId);
@@ -376,12 +359,6 @@ struct LiftRect {
     int32_t bottom;
 };
 
-extern int __fastcall ext_00455CB0(void* self); // isModeE81COrE81D
-extern void __fastcall ext_00456510(void* self, void* _edx, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t hitCode, LiftRect* outRect); // ButtonPanel::setRectAndAdjustEdgeByHitCode
-extern int __fastcall ext_00455CD0(void* self); // checkModeE81COrE81DByState
-extern void* __stdcall ext_006A6004(void* hdc); // thunk_MFC80_ord_2367
-extern void* __stdcall ext_006A67D2(void); // thunk_MFC80_ord_2790
-extern void* __fastcall ext_006A61A8(void* self, void* _edx, void* obj); // thunk_MFC80_ord_5640
 
     extern int (__stdcall* mem_00925690)(void* hwnd, LiftRect* rect);
     extern int (__stdcall* mem_0092564C)(LiftRect* rect, int dx, int dy);
@@ -409,7 +386,7 @@ extern void __fastcall fn_004571B0(void* self) {
     void* dockSite = lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite);
     mem_00925690(lift_field<void*>(dockSite, 0x20), &rect5);
 
-    ext_00456510(self, nullptr, rect2.left, rect2.top, rect2.right, rect2.bottom, lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest), &rect1);
+    (static_cast<void>(&rect1), ext_00456510(self, 0, rect2.left, rect2.top, rect2.right, rect2.bottom, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest)))));
 
     if (ext_00455CD0(self) == 0) {
         if (isHorz != 0) {
@@ -437,12 +414,12 @@ extern void __fastcall fn_004571B0(void* self) {
     void* hdc = mem_009256B4(hwndSite, nullptr, 0x403);
     void* cdc = ext_006A6004(hdc);
     void* brush = ext_006A67D2();
-    void* oldBrush = ext_006A61A8(cdc, nullptr, brush);
+    void* oldBrush = (static_cast<void>(brush), ext_006A61A8(cdc, nullptr));
 
     void* cdcHdc = lift_field<void*>(cdc, 0x4);
     mem_009240C8(cdcHdc, rect1.left, rect1.top, rect1.right - rect1.left, rect1.bottom - rect1.top, 0x5A0049);
 
-    ext_006A61A8(cdc, nullptr, oldBrush);
+    (static_cast<void>(oldBrush), ext_006A61A8(cdc, nullptr));
     void* hwndSite2 = lift_field<void*>(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockSite), 0x20);
     mem_00925620(hwndSite2, lift_field<void*>(cdc, 0x4));
 }
@@ -465,12 +442,6 @@ struct LiftRect {
     int32_t bottom;
 };
 
-extern void __fastcall ext_00456680(void* self, int32_t* a, int32_t* b, int32_t* out); // ButtonPanel::findNearestFreeSlots_00456680
-extern int __fastcall ext_00455CB0(void* self); // isModeE81COrE81D
-extern void* __cdecl ext_00455C20(void); // CSizingControlBar::vfunc_0
-extern int __fastcall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
-extern void __fastcall ext_006A5E5A(void* self, int x, int y, int w, int h, int bRepaint); // thunk_MFC80_ord_4125
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 extern uint32_t mem_00925690;
 extern uint32_t mem_0092564C;
@@ -501,7 +472,7 @@ void __fastcall fn_00456740(void* self) {
     while (i <= b) {
         uint8_t* arr = (uint8_t*)lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_pDockBar) + 0x98;
         if (i < 0 || i >= lift_field<int32_t>(arr, 0x08)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
 
@@ -515,7 +486,7 @@ void __fastcall fn_00456740(void* self) {
                 ((OffsetRectFn)(uintptr_t)mem_0092564C)(&rcItem, -rcDockBar.left, -rcDockBar.top);
 
                 void* rtClass = ext_00455C20();
-                if (ext_006A63BE(bar, rtClass) != 0) {
+                if (static_cast<int>(ext_006A63BE(bar, rtClass)) != 0) {
                     int32_t* sz = is_horiz ? &lift_field<int32_t>(bar, 0x9C) : &lift_field<int32_t>(bar, 0xA4);
                     rcItem.right = rcItem.left + sz[0];
                     rcItem.bottom = rcItem.top + sz[1];
@@ -529,14 +500,7 @@ void __fastcall fn_00456740(void* self) {
                         int32_t dy = (lift_field<int32_t>(self, 0xF4) == 0xE81B) ? -2 : 0;
                         ((OffsetRectFn)(uintptr_t)mem_0092564C)(&rcItem, pos - rcItem.left, dy);
                     }
-                    ext_006A5E5A(
-                        bar,
-                        rcItem.left,
-                        rcItem.top,
-                        rcItem.right - rcItem.left,
-                        rcItem.bottom - rcItem.top,
-                        1
-                    );
+                    ext_006A5E5A(bar, static_cast<int32_t>(rcItem.left), static_cast<int32_t>(rcItem.top), static_cast<int32_t>(rcItem.right - rcItem.left), static_cast<int32_t>(rcItem.bottom - rcItem.top), static_cast<int32_t>(1));
                     changed = 1;
                 }
 
@@ -570,9 +534,6 @@ namespace lift_00455F80 {
 // @field ButtonPanel +0xF0 int32_t field_0xf0
 
 
-void* __thiscall ext_006A6046(void* self, int32_t* outSize, int32_t nLength, uint32_t dwMode);
-int __fastcall ext_00455F40(void* self);
-void* __thiscall ext_006A67A8(void* self);
 
 extern int (__stdcall* mem_00925718)(int32_t* lpPoint);
 extern int (__stdcall* mem_00925690)(void* hWnd, int32_t* lpRect);
@@ -696,15 +657,6 @@ namespace lift_004575A0 {
 // @field ButtonPanel +0xdc int32_t field_0xdc
 // @field ButtonPanel +0xe8 int32_t field_0xe8
 
-void* __stdcall ext_006A5E00(void* hWnd);
-int32_t __fastcall ext_00455CB0(void* self);
-void __thiscall ext_00456510(void* self, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t nHitTest, void* outRect);
-void __thiscall ext_006A6778(void* arr);
-void __thiscall ext_004573A0(void* self, void* list, int32_t* outIndex);
-int32_t __fastcall ext_00455CD0(void* self);
-void __cdecl ext_006A60EE(void);
-void __thiscall ext_006A67DE(void* dockSite, uint32_t nIDFirst, uint32_t nIDLast, uint32_t nIDLeftOver, uint32_t nFlag, void* lpRectParam, void* lpRectClient, int32_t bStretch);
-void __thiscall ext_006A6784(void* arr);
 
 extern void* mem_009256D8; // USER32!SetCapture
 extern void* mem_00925668; // USER32!RedrawWindow
@@ -744,7 +696,7 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
     lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest) = nHitTest;
     lift_field<int32_t>(self, 0xdc) = 1;
 
-    int32_t isHorz = ext_00455CB0(self);
+    int32_t isHorz = static_cast<int32_t>(ext_00455CB0(self));
     int32_t isHorzHit = (nHitTest == 10 || nHitTest == 11) ? 1 : 0;
     int32_t startCoord = isHorzHit ? pt_x : pt_y;
     lift_field<int32_t>(self, 0xd4) = startCoord;
@@ -753,8 +705,7 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
     reinterpret_cast<GetWindowRectFn>(mem_00925690)(lift_field<void*>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_hWnd), &rcWindow);
 
     LiftRect rcEdge{};
-    ext_00456510(self, rcWindow.left, rcWindow.top, rcWindow.right, rcWindow.bottom,
-                 lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest), &rcEdge);
+    ext_00456510(self, rcWindow.left, rcWindow.top, rcWindow.right, rcWindow.bottom, lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_nHitTest), reinterpret_cast<int32_t*>(&rcEdge));
 
     int32_t edgeSum = isHorzHit ? (rcEdge.left + rcEdge.right) : (rcEdge.top + rcEdge.bottom);
     lift_field<int32_t>(self, 0xd8) = lift_field<int32_t>(self, 0xd4) - (edgeSum / 2);
@@ -770,11 +721,11 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
     lift_field<int32_t>(self, 0xd0) = baseCoord;
     lift_field<int32_t>(self, 0xcc) = baseCoord;
 
-    if (ext_00455CD0(self) == 0) {
+    if (static_cast<int32_t>(ext_00455CD0(self)) == 0) {
         int32_t maxVal = isHorz ? lift_field<int32_t>(self, 0xb8) : lift_field<int32_t>(self, 0xbc);
         for (int32_t i = 0; i < list.m_nSize; ++i) {
             if (i < 0 || i >= list.m_nSize) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             void* bar = list.m_pData[i];
             int32_t val = isHorz ? lift_field<int32_t>(bar, 0xb8) : lift_field<int32_t>(bar, 0xbc);
@@ -805,7 +756,7 @@ void __thiscall fn_004575A0(void* self, int32_t nHitTest, int32_t pt_x, int32_t 
         }
         for (int32_t i = 0; i < list.m_nSize; ++i) {
             if (i < 0 || i >= list.m_nSize) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             void* bar = list.m_pData[i];
             int32_t delta = isHorz
@@ -847,12 +798,6 @@ namespace lift_00457880 {
 // @field ButtonPanel +0xEC int32_t field_0xec
 // @field ButtonPanel +0xF0 int32_t field_0xf0
 
-extern int32_t __thiscall ext_00455CB0(void* self); // isModeE81COrE81D
-extern void __thiscall ext_006A6778(void* self); // thunk_MFC80_ord_530
-extern void __thiscall ext_004573A0(void* self, void* list, int32_t* outIndex); // ButtonPanel::collectMatchingBars
-extern int32_t __thiscall ext_00455CD0(void* self); // checkModeE81COrE81DByState
-extern void __cdecl ext_006A60EE(void); // thunk_MFC80_ord_1185
-extern void __thiscall ext_006A6784(void* self); // thunk_MFC80_ord_722
 extern uint32_t mem_00936D44; // "~gj"
 
 void __thiscall fn_00457880(void* self, const int32_t* pt) {
@@ -897,7 +842,7 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
     vfunc100(self);
 
     lift_field<int32_t>(self, 0xD4) = pos;
-    int32_t isHorz = ext_00455CB0(self);
+    int32_t isHorz = static_cast<int32_t>(ext_00455CB0(self));
 
     int32_t* szPtr = isHorz ? &lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szHorz_cx) : &lift_field<int32_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_m_szVert_cx);
     int32_t cx = szPtr[0];
@@ -921,7 +866,7 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
     int32_t nSize = *reinterpret_cast<int32_t*>(listBuf + 8);
     void** pData = *reinterpret_cast<void***>(listBuf + 4);
 
-    if (ext_00455CD0(self) == 0) {
+    if (static_cast<int32_t>(ext_00455CD0(self)) == 0) {
         for (int32_t i = 0; i < nSize; ++i) {
             void* bar = pData[i];
             if (isHorz != 0) {
@@ -953,7 +898,7 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
 
         int32_t absDelta = (delta < 0) ? -delta : delta;
         if (idx < 0 || idx >= nSize) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
 
         void* bar = pData[idx];
@@ -973,7 +918,7 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
 
         while (absDelta != 0 && idx != outIndex) {
             if (idx < 0 || idx >= nSize) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
 
             void* b = pData[idx];
@@ -1008,17 +953,11 @@ void __thiscall fn_00457880(void* self, const int32_t* pt) {
 // [0x00457F60] ButtonPanel::vfunc_79 (592 bytes)
 namespace lift_00457F60 {
 // Known callee 0x006A6778: thunk_MFC80_ord_530 (IAT jump thunk; ecx-only, initializes the CString-like key local.)
-extern void ext_006A6778(void* self); // thunk_MFC80_ord_530
 // Known callee 0x00457B90: member lookup taking the key (ecx=this, one stack arg: pointer to key).
-extern void ext_00457B90(void* self, void* key);
 // Known callee 0x00455F40: Unknown::returnTrueIfNeitherCheckMatches_00455F40 (Returns 1 only if both ext_00455CB0 and ext_004090C0 return 0 for self; otherwise returns 0.)
-extern int32_t ext_00455F40(void* self); // returnTrueIfNeitherCheckMatches_00455F40
 // Known callee 0x006A60EE: thunk_MFC80_ord_1185 (IAT jump thunk forwarding to MFC80!ord_1185.)
-extern void ext_006A60EE(); // thunk_MFC80_ord_1185
 // Known callee 0x00457BB0: sub_00457BB0 (922B) (ecx=this, two stack args: extent, flag.)
-extern int32_t ext_00457BB0(void* self, int32_t extent, int32_t flag); // ButtonPanel::layoutPaneExtents_00457BB0
 // Known callee 0x006A6784: thunk_MFC80_ord_722 (IAT jump thunk forwarding to MFC80!ord_722; ecx-only, destroys key local.)
-extern void ext_006A6784(void* self); // thunk_MFC80_ord_722
 extern int mem_0087EBC8;
 extern int mem_00936D44; // "~gj"
 extern int mem_009256A4;
@@ -1096,7 +1035,7 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
 
     for (int32_t i = 0; i < count; ++i) {
         if (i < 0 || i >= count) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void* child = list.data[i];
         if ((lift_field<uint8_t>(child, 0x7C) & 0x03) != 0) {
@@ -1135,9 +1074,9 @@ extern int32_t* __thiscall fn_00457F60(void* self, int32_t* out, int32_t gate, i
     const uintptr_t selfVtable = lift_field<uintptr_t>(self, lifted_layout::ButtonPanel_Fields::kOffset_vtable);
     auto queryReady = *reinterpret_cast<int32_t (__thiscall**)(void*)>(selfVtable + 0x15C);
     if (queryReady(self) != 0) {
-        if (ext_00455F40(self) == 0 && lift_field<int32_t>(self, 0xE4) != 0) {
+        if (static_cast<int32_t>(ext_00455F40(self)) == 0 && lift_field<int32_t>(self, 0xE4) != 0) {
             if (!(count > 0)) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             if (list.data[0] == self) {
                 const int32_t flag = (horizontal != 0) ? 1 : 0;

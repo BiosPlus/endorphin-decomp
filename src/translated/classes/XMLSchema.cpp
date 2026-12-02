@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/XMLSchema.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0067A390] XMLSchema::vfunc_1 (722 bytes)
 namespace lift_0067A390 {
@@ -15,23 +16,14 @@ namespace lift_0067A390 {
 // @field XMLSchema +0x64 XmlPtrVec field_0x64
 
 // Known callee 0x00596660: eraseInt32Range
-extern void ext_00596660(void* self, void* out, void* a2, void* first, void* a4, void* last); // eraseInt32Range
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (sret pair at a1)
-extern void ext_00406510(void* self, void* a1, void* a2, void* a3, void* a4, void* a5); // copyStringRangeTruncate
 // Known callee 0x0050BE20: Vector_eraseTailChecked
-extern void ext_0050BE20(void* self); // Vector_eraseTailChecked
 // Known callee 0x00427A60: advanceIteratorUntilMatch
-extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x0067A350: Unknown::forwardToSubobject_0067A350
-extern void ext_0067A350(void* self, void* a1, uint32_t a2); // XMLSchema::forwardToSubobject_0067A350
 // Known callee 0x0067A370: sub_0067A370 (value returned in eax is used by the simpleType path)
-extern void* ext_0067A370(void* self, void* a1, uint32_t a2); // XMLSchema::forwardToSubobject
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0
-extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x0068B540: element destructor (ecx = element)
-extern void ext_0068B540(void* self); // syncFromResolvedTarget_0068B540
 // Known callee 0x0048AE00: range rebuild (cdecl, 3 stack args)
-extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count); // introsortStringRange
 
 // Imports / rdata referenced through their IAT slots and string constants.
 extern void* mem_00925134;   // _invalid_parameter_noinfo slot
@@ -86,17 +78,17 @@ void __thiscall fn_0067A390(void* self, void* arg1) {
     // Clear the vector at +0x44 (erase its full range).
     XmlPtrVec* v44 = reinterpret_cast<XmlPtrVec*>(sb + 0x44);
     checkVec(v44);
-    ext_00596660(v44, sret, v44, v44->first, v44, v44->last);
+    ext_00596660(v44, reinterpret_cast<void**>(sret), v44, reinterpret_cast<int32_t*>(v44->first), v44, reinterpret_cast<int32_t*>(v44->last));
 
     // Copy-truncate the vector at +0x54 in place.
     XmlPtrVec* v54 = reinterpret_cast<XmlPtrVec*>(sb + 0x54);
     checkVec(v54);
-    ext_00406510(v54, sret, v54, v54->first, v54, v54->last);
+    ext_00406510(v54, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v54)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v54->first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v54)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v54->last)));
 
     // Clear the vector at +0x64.
     XmlPtrVec* v64 = reinterpret_cast<XmlPtrVec*>(sb + 0x64);
     checkVec(v64);
-    ext_00596660(v64, sret, v64, v64->first, v64, v64->last);
+    ext_00596660(v64, reinterpret_cast<void**>(sret), v64, reinterpret_cast<int32_t*>(v64->first), v64, reinterpret_cast<int32_t*>(v64->last));
 
     ext_0050BE20(sb + 0x14);
     ext_0050BE20(sb + 0x34);
@@ -105,7 +97,7 @@ void __thiscall fn_0067A390(void* self, void* arg1) {
     // Copy-truncate the string vector at +0x04 in place.
     XmlPtrVec* v4 = reinterpret_cast<XmlPtrVec*>(sb + 0x04);
     checkVec(v4);
-    ext_00406510(v4, sret, v4, v4->first, v4, v4->last);
+    ext_00406510(v4, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v4)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v4->first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v4)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v4->last)));
 
     // Walk arg1's range at +0x24 and dispatch each element by its tag string.
     XmlPtrVec* r = reinterpret_cast<XmlPtrVec*>(a1b + 0x24);
@@ -128,11 +120,11 @@ void __thiscall fn_0067A390(void* self, void* arg1) {
         uint8_t* elem = *reinterpret_cast<uint8_t**>(it1.cur);
         const void* str = elem + 4;
         if (strEq(str, mem_0098C530)) {
-            ext_0067A350(sb, elem, 0);
+            ext_0067A350(sb, static_cast<DWORD>(reinterpret_cast<uintptr_t>(elem)), static_cast<DWORD>(0));
         } else if (strEq(str, mem_0098C520)) {
-            ext_0067A370(sb, elem, 0);
+            ext_0067A370(sb, static_cast<DWORD>(reinterpret_cast<uintptr_t>(elem)), static_cast<DWORD>(0));
         } else if (strEq(str, mem_0098C510)) {
-            uint8_t* ret = static_cast<uint8_t*>(ext_0067A370(sb, elem, 0));
+            uint8_t* ret = static_cast<uint8_t*>((ext_0067A370(sb, static_cast<DWORD>(reinterpret_cast<uintptr_t>(elem)), static_cast<DWORD>(0)), static_cast<void*>(nullptr)));
             ext_0040ECB0(v4, ret + 0x10);
         }
         if (it1.c2 == nullptr || !(it1.cur < it1.c2->last)) {

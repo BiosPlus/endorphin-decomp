@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/AVIIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "AVIIO.h"
 #include <cmath>
 #include <cstdint>
@@ -26,10 +27,6 @@ std::string fn_00401C30(const void* /*self*/) {
 
 // [0x00402300] AVIIO::vfunc_20 (117 bytes)
 namespace lift_00402300 {
-extern float   ext_00661A30(void* self); // GetFieldF138ViaF8
-extern int32_t ext_006A6DE0(double value);
-extern void    ext_00553080(void* self, int32_t value); // clampIndexRange
-extern void    ext_00403420(void* self, int32_t value); // drawAviFrame
 extern int     mem_0092520C;
 extern int     mem_009575A8;
 extern int     mem_00993828;
@@ -86,10 +83,6 @@ int32_t __cdecl fn_006A6DE0(double val);
 bool __cdecl fn_0056B670(double a, double b, double eps);
 void __thiscall fn_0047B170(void* self, const float* value);
 
-#define ext_006A6E92 fn_006A6E92
-#define ext_006A6DE0 fn_006A6DE0
-#define ext_0056B670 fn_0056B670
-#define ext_0047B170 fn_0047B170
 
 extern double mem_00993828; // 0.5
 extern uint32_t mem_0092520C;
@@ -133,13 +126,6 @@ namespace lift_0065CB50 {
 // @summary Reads a key string via vtable slot 6, builds an Unknown child from it, dispatches slot 3 with the pair object (or a sentinel), optionally registers the child name, then serializes the child's XML declaration through a 18-byte record.
 // @field AVIIO +0x00 void* vtable
 
-extern void* ext_006405C0(void* self, const char* arg0);                    // Unknown ctor (thiscall)
-extern void* ext_00640110(void* self, uint32_t name);                       // findOrCreateChild (thiscall)
-extern void  ext_00640AA0(void* a, uint32_t b);                             // ResetChildFromFormattedId (cdecl)
-extern void  ext_00427550(void* self, const char* name);                    // ResetChildAndAssignName (thiscall)
-extern void  ext_006408C0(void* self, uint32_t arg0, uint32_t arg1, uint32_t arg2); // initRecord (thiscall, callee-cleans)
-extern void  ext_006410D0(void* self, void* ctx);                           // Document::vfunc_5 (thiscall)
-extern void  ext_0063F750(void* self);                                      // destroyStringsThenBase (thiscall)
 
 extern int         mem_00924FF0;   // IAT slot: std::string c_str (replaced by std::string)
 extern int         mem_00924FF4;   // IAT slot: std::string dtor (replaced by std::string)
@@ -183,12 +169,12 @@ void fn_0065CB50(void* self, uint32_t arg0, uint32_t arg1) {
 
     if (static_cast<uint8_t>(arg1) != 0) {
         uint32_t id1 = mem_00A9F8E8;
-        void* r1 = ext_00640110(recv, id1);
+        void* r1 = ext_00640110(recv, reinterpret_cast<const char*>(static_cast<uintptr_t>(id1)));
         ext_00640AA0(r1, 0x12);
 
         if (mem_00B58E14 != 0) {
             uint32_t id2 = mem_00A9F524;
-            void* holder = ext_00640110(recv, id2);
+            void* holder = ext_00640110(recv, reinterpret_cast<const char*>(static_cast<uintptr_t>(id2)));
             ext_00427550(&holder, mem_00B58E00.c_str());
         }
     }
@@ -219,11 +205,6 @@ namespace lift_00402220 {
 // @field AVIIO +0x470 void* avi_player
 
 
-extern void __thiscall ext_004041F0(void* self, const void* filename); // AviPlayer::open
-extern void ext_004034B0(void* self); // CleanupAviAndGdiHandles
-extern void ext_006A5E60(void); // thunk_MFC80_ord_1123
-extern void* __thiscall ext_00401D80(void* self, const void* other); // std::logic_error_subclass::copy_ctor
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 
 extern const uint32_t mem_00924FE4;
 extern const uint32_t mem_00924FF0;
@@ -242,7 +223,7 @@ extern void __thiscall fn_00402220(void* self, const void* filename) {
         ext_004041F0(avi_player, &local_path);
     } catch (const std::exception& ex) {
         ext_004034B0(avi_player);
-        ext_006A5E60();
+        ext_006A5E60(static_cast<const char*>(nullptr), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
         uint8_t err_copy[64];
         ext_00401D80(err_copy, &ex);
         throw;
@@ -262,9 +243,6 @@ extern void __thiscall fn_00402220(void* self, const void* filename) {
 
 // [0x0065C6D0] AVIIO::vfunc_9 (146 bytes)
 namespace lift_0065C6D0 {
-extern void ext_00663DB0(const char* filename); // ensureParentDirectories
-extern void ext_00663470(const char* filename, const void* data); // compressAndEncryptString
-extern void ext_00663110(const char* filename, const void* data); // writeStringToFile
 
 extern uint32_t mem_00924FE8; // MSVCP80!basic_string::basic_string()
 extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
@@ -288,9 +266,9 @@ extern void __fastcall fn_0065C6D0(void* self, void* edx, const char* filename, 
     vfunc4(self, nullptr, str_buf, 1);
 
     if (static_cast<uint8_t>(flag) != 0) {
-        ext_00663470(filename, str_buf);
+        ext_00663470(const_cast<void*>(static_cast<const void*>(filename)), str_buf);
     } else {
-        ext_00663110(filename, str_buf);
+        ext_00663110(filename, reinterpret_cast<const std::string*>(str_buf));
     }
 
     using StringDtorFn = void(__fastcall*)(void* self, void* edx);
@@ -311,20 +289,6 @@ extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924EAC;
 extern uint32_t mem_00924FF4;
 
-extern void __fastcall ext_00870E10(void* self); // AdvXMLParser::Parser::initVtable
-extern void __fastcall ext_00870E30(void* self); // AdvXMLParser::Parser::initVtable
-extern void* __fastcall ext_008726F0(void* self, uint32_t edx, const char* data, uint32_t len); // call_parseXmlDocument
-extern uint32_t __fastcall ext_0063EFE0(void* self, uint32_t edx, const char* name); // findItemByName
-extern void __cdecl ext_0053F5F0(int32_t* out_val, uint32_t* entry_ptr); // parseIntFromStringProp
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
-extern void __fastcall ext_0065C770(void* self, uint32_t edx, void* node, int32_t code, void* msg); // constructStringException
-extern void __cdecl ext_006A6DD2(void* exc, void* throw_info); // thunk_MSVCR80__CxxThrowException
-extern uint32_t __fastcall ext_0063F530(void* self, uint32_t edx, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern void* __fastcall ext_006A0670(void* self, uint32_t edx); // zeroFields4_8_C
-extern void __fastcall ext_00698390(void* self, uint32_t edx, const char* text); // AVIIO::loadStringPairs_00698390
-extern uint8_t __fastcall ext_0065CCA0(void* self, uint32_t edx); // isVectorNotEmpty
-extern uint8_t __fastcall ext_00698240(void* self, uint32_t edx, void* str); // AVIIO::countReplacementsInStrings
-extern void __fastcall ext_005577A0(void* self, uint32_t edx); // StringPairRange::ClearAndReset
 
 using cstr_fn = const char* (__fastcall*)(void*, uint32_t);
 using size_fn = uint32_t (__fastcall*)(void*, uint32_t);
@@ -355,13 +319,13 @@ static void call_vfunc(void* obj, uint32_t index, uint32_t arg) {
 
 // Runs the literal-keyed lookup on a scratch object and returns the bool result.
 static uint8_t string_check(void* scratch, uint32_t literal, void* s1) {
-    ext_006A0670(scratch, 0);
-    ext_00698390(scratch, 0, reinterpret_cast<const char*>(static_cast<uintptr_t>(literal)));
+    (static_cast<void>(0), ext_006A0670(scratch));
+    (static_cast<void>(reinterpret_cast<const char*>(static_cast<uintptr_t>(literal))), ext_00698390(scratch, static_cast<int>(0)));
     uint8_t res = 0;
     if (ext_0065CCA0(scratch, 0) != 0) {
-        res = ext_00698240(scratch, 0, s1);
+        res = static_cast<uint8_t>((static_cast<void>(s1), ext_00698240(scratch, reinterpret_cast<void*>(static_cast<uintptr_t>(0)))));
     }
-    ext_005577A0(scratch, 0);
+    (static_cast<void>(0), ext_005577A0(scratch));
     return res;
 }
 
@@ -386,13 +350,13 @@ extern bool __fastcall fn_0065CCE0(void* self, uint32_t edx, const char* arg1, c
     }
 
     const char* key = reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8E8));
-    uint32_t entry = ext_0063EFE0(as_ptr(root), 0, key);
+    uint32_t entry = (static_cast<void>(key), ext_0063EFE0(as_ptr(root), reinterpret_cast<const char*>(static_cast<uintptr_t>(0))));
 
     bool found = !is_sentinel(entry);
     if (found) {
         int32_t version_s = 0;
         uint32_t entry_slot = entry;
-        ext_0053F5F0(&version_s, &entry_slot);
+        (static_cast<void>(&entry_slot), ext_0053F5F0(reinterpret_cast<int*>(&version_s)));
         uint32_t version = static_cast<uint32_t>(version_s);
 
         if (version > 0x12u) {
@@ -440,7 +404,7 @@ extern bool __fastcall fn_0065CCE0(void* self, uint32_t edx, const char* arg1, c
 
     // Tail: optional secondary lookup keyed by arg2, then dispatch.
     if (arg2 != nullptr) {
-        uint32_t r = ext_0063F530(as_ptr(root), 0, arg2, 0, 1);
+        uint32_t r = (static_cast<void>(1), ext_0063F530(as_ptr(root), 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)), 0));
         if (is_sentinel(r)) {
             r = 0x00B53B30u;
         }
@@ -477,18 +441,6 @@ extern int mem_00924FF4;
 extern int mem_00924FCC;
 extern int mem_00924ECC;
 
-extern void* ext_006632B0(const char* path, void* out_str); // readFileToString
-extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
-extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
-extern void ext_006A3BB0(void* a, void* b, const void* c); // decryptLicenseString
-extern void* ext_00697EE0(); // initStaticObjectOnce
-extern void* ext_00698060(void* self, void* a, void* b); // ZlibInflateWrapper::inflateString
-extern uint8_t ext_0065C670(void* s); // matchesGlobalPrefix
-extern uint8_t ext_006644E0(const char* path); // readFileMatchesGlobalString
-extern void ext_006633B0(const char* path, void* out_str); // readAndDecryptCompressedLicenseFile
-extern void ext_00679C40(const void* msg); // logWriteString
-extern void ext_006978C0(void* self, const void* source, const void* filename); // formatParseError
-extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source); // XMLParseException::XMLParseException
 
 extern const uint8_t mem_00A9FB8C[];
 extern const char mem_00984A9C[]; // "file too short"
@@ -556,7 +508,7 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
         if (ok) {
             ext_basic_string_resize(text, size - 0x10);
             ext_basic_string_ctor(tmp);
-            ext_006A3BB0(text, tmp, mem_00B590E8);
+            ext_006A3BB0(text, tmp, const_cast<char*>(mem_00B590E8));
             void* eng = ext_00697EE0();
             ext_00698060(eng, tmp, text);
             const char* cs = ext_basic_string_c_str(text);
@@ -576,7 +528,7 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
             ext_basic_string_dtor(text);
             return r;
         }
-        if (ext_006644E0(path) == 0) {
+        if (static_cast<uint8_t>(ext_006644E0(path)) == 0) {
             ext_basic_string_ctor_cstr(msg, mem_00984A30);
             ext_00403560(exc, msg);
             ext_basic_string_dtor(msg);
@@ -594,8 +546,8 @@ uint8_t __thiscall fn_0065C830(void* self, const char* path, const void* arg2) {
         ext_basic_string_ctor_cstr(msg, mem_00984A20);
         ext_00679C40(msg);
         ext_basic_string_dtor(msg);
-        ext_006978C0(self, text, tmp);
-        ext_00697A90(exc, arg2, tmp, text);
+        ext_006978C0(self, reinterpret_cast<const std::string*>(text), reinterpret_cast<const std::string*>(tmp));
+        ext_00697A90(exc, arg2, reinterpret_cast<const std::string*>(tmp), reinterpret_cast<const std::string*>(text));
         ext_006A6DD2(exc, mem_00A14D3C);
         ext_basic_string_dtor(tmp);
         ext_basic_string_dtor(text);

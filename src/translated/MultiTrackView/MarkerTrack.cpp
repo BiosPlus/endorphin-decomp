@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MarkerTrack.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "MultiTrackView_MarkerTrack.h"
 
 // [0x0043BD40]
@@ -13,10 +14,6 @@ namespace lift_0043BD40 {
 // @field MultiTrackView::MarkerTrack +0x24 void* view
 // @field MultiTrackView::MarkerTrack +0x28 uint32_t height
 
-void __thiscall ext_0043B450(void* self);
-void __thiscall ext_0043B4D0(void* self);
-void __thiscall ext_0043F2C0(void* self, void* arg);
-int32_t __thiscall ext_00441020(void* self);
 void __cdecl mem_00925134();
 extern const double mem_0092BD70; // 1e-11
 
@@ -73,7 +70,7 @@ void __thiscall fn_0043BD40(void* self, void* arg0, const uint32_t* arg1) {
         double marker_start = lift_field<double>(marker, 0x50);
 
         if (!(view_start > marker_end) && !(view_end < marker_start)) {
-            int32_t val = ext_00441020(marker);
+            int32_t val = static_cast<int32_t>(ext_00441020(marker));
             view = lift_field<void*>(self, lifted_layout::MultiTrackView_MarkerTrack_Fields::kOffset_view);
             double d = (static_cast<double>(val) - lift_field<double>(view, 0x110))
                      * lift_field<double>(view, 0x120)
@@ -120,14 +117,6 @@ namespace lift_0043C160 {
 // @field MultiTrackView::MarkerTrack +0x2C uint32_t field_0x2C
 
 
-void ext_00412690(void* self, uint32_t arg1);
-uint8_t ext_00412D70(void* self, void* track);
-void ext_00419EF0(void* self, void* dc, void* rect, uint32_t color, uint32_t a4, uint32_t a5);
-void* ext_0041AEE0(void* self, uint32_t arg1);
-uint8_t ext_0043B420(void* self);
-void ext_00493D90(void* self);
-uint32_t ext_0066A180(void* self, ...);
-void ext_006A6142(void* self, int32_t x, int32_t y, int32_t cx, int32_t cy, uint32_t color);
 
 extern uint32_t (*mem_0092431C)(void* self);
 extern void* (*mem_00924300)(void* self, uint32_t arg1);
@@ -143,7 +132,7 @@ void fn_0043C160(void* self, void* dc, int32_t* rect) {
         using Vfn3 = uint8_t (*)(void*);
         if (reinterpret_cast<Vfn3>(vtbl[3])(obj10)) {
             color = 0x00675753;
-        } else if (ext_00412D70(obj10, self) & 1) {
+        } else if (static_cast<uint8_t>(ext_00412D70(obj10, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)))) & 1) {
             color = 0x006D5C58;
         }
         int32_t x = rect[0];
@@ -196,8 +185,8 @@ void fn_0043C160(void* self, void* dc, int32_t* rect) {
 
     if (ext_0043B420(self)) {
         uint8_t* view = static_cast<uint8_t*>(lift_field<void*>(s, 0x24));
-        uint32_t c = ext_0066A180(color_vec, 1, 0);
-        void* path = ext_0041AEE0(view + 0x1B4, c);
+        uint32_t c = (static_cast<void>(1), static_cast<void>(0), ext_0066A180(color_vec));
+        void* path = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0041AEE0(view + 0x1B4, c, static_cast<uint32_t>(0), static_cast<uint32_t>(0))));
         void* pts = static_cast<uint8_t*>(path) + 0x08;
 
         int32_t x0 = rect[0] + 2;

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_650000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -16,15 +17,10 @@ namespace lift_00651930 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitTwistAngle(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA20(void* self); // getFloatAtA4
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -68,15 +64,10 @@ namespace lift_00651D30 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA30(void* self); // getFloatAtA8
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -120,15 +111,10 @@ namespace lift_00651DE0 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA30(void* self); // getFloatAtA8
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -172,15 +158,10 @@ namespace lift_00651E90 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA30(void* self); // getFloatAtA8
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -224,15 +205,10 @@ namespace lift_00651F40 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA30(void* self); // getFloatAtA8
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -276,15 +252,10 @@ namespace lift_00652340 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA40(void* self); // getFloatAtAC
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -328,15 +299,10 @@ namespace lift_006523F0 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA40(void* self); // getFloatAtAC
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -380,15 +346,10 @@ namespace lift_006524A0 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA40(void* self); // getFloatAtAC
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -432,15 +393,10 @@ namespace lift_00652550 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getSoftLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA40(void* self); // getFloatAtAC
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -484,15 +440,10 @@ namespace lift_00652950 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitTwistAngle(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA50(void* self); // getFloatAt98
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -536,15 +487,10 @@ namespace lift_00652A00 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitTwistAngle(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA50(void* self); // getFloatAt98
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -588,15 +534,10 @@ namespace lift_00652AB0 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitTwistAngle(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA50(void* self); // getFloatAt98
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -640,15 +581,10 @@ namespace lift_00652B60 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitTwistAngle(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA50(void* self); // getFloatAt98
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -692,15 +628,10 @@ namespace lift_00652F60 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA60(void* self); // getFloatAt9C
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -744,15 +675,10 @@ namespace lift_00653010 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA60(void* self); // getFloatAt9C
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -796,15 +722,10 @@ namespace lift_006530C0 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA60(void* self); // getFloatAt9C
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -848,15 +769,10 @@ namespace lift_00653170 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle1(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA60(void* self); // getFloatAt9C
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -900,15 +816,10 @@ namespace lift_00653570 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA70(void* self); // getFloatAtA0
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -952,15 +863,10 @@ namespace lift_00653620 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA70(void* self); // getFloatAtA0
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -1004,15 +910,10 @@ namespace lift_006536D0 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA70(void* self); // getFloatAtA0
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 
@@ -1056,15 +957,10 @@ namespace lift_00653780 {
 // @class ExprParser::ReadMethodType<SkeletalJoint, float, {public: float __thiscall SkeletalJoint::getHardLimitSwingAngle2(void) const, 0}, 1>
 // @summary Auto-lifted identical-shape clone of 0x0046C930 (ExprParser::ReadMethodType<ImageExporter>::vfunc_46).
 // Known callee 0x0046C080: NMData::SkeletalCalibrationVariables::vfunc_12 (returns float in st0)
-extern float ext_0064EA70(void* self); // getFloatAtA0
 // Known callee 0x00672080: sub_00672080 (thiscall, one float stack arg; constructs temp at ecx)
-extern void ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info RDATA for the DerivedException throw
 extern int mem_009DEC1C;
 

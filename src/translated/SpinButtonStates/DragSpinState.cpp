@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/SpinButtonStates/DragSpinState.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "SpinButtonStates_DragSpinState.h"
 
 // [0x00458810]
@@ -14,7 +15,6 @@ namespace lift_00458810 {
     extern uint32_t (*mem_0092569C)(void);
     extern int32_t (*mem_009256A0)(int32_t);
     extern uint32_t (*mem_009256D8)(uint32_t);
-    void* ext_006A5E00(uint32_t);
 
 void* __thiscall fn_00458810(void* self) {
     uint8_t* pThis = static_cast<uint8_t*>(self);
@@ -24,7 +24,7 @@ void* __thiscall fn_00458810(void* self) {
     uint8_t* pWnd = *reinterpret_cast<uint8_t**>(pThis + 0x08);
     uint32_t hWnd = *reinterpret_cast<uint32_t*>(pWnd + 0x20);
     uint32_t prevCapture = mem_009256D8(hWnd);
-    return ext_006A5E00(prevCapture);
+    return ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(prevCapture)));
 }
 } // namespace lift_00458810
 
@@ -40,7 +40,6 @@ namespace lift_004585B0 {
 // @field SpinButtonStates::DragSpinState +0x14 uint8_t field_0x14
 
 
-extern uint32_t __thiscall ext_006A5EC0(void* self); // thunk_MFC80_ord_2654
 extern void* mem_009256DC;
 
 extern void __thiscall fn_004585B0(void* self, void* arg1, uint32_t arg2) {
@@ -58,7 +57,7 @@ extern void __thiscall fn_004585B0(void* self, void* arg1, uint32_t arg2) {
     if (y_arg != y_obj) {
         void* obj_4 = *reinterpret_cast<void**>(base + 0x04);
         void* obj_8 = *reinterpret_cast<void**>(base + 0x08);
-        uint32_t val = ext_006A5EC0(obj_8);
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EC0(obj_8)));
         auto** vtbl = *reinterpret_cast<void***>(obj_4);
         using StepFn = void(__thiscall*)(void*, uint32_t);
         auto fn = reinterpret_cast<StepFn>(y_arg > y_obj ? vtbl[1] : vtbl[0]);
@@ -79,10 +78,8 @@ extern void __thiscall fn_004585B0(void* self, void* arg1, uint32_t arg2) {
 namespace lift_00458990 {
 // Known callee 0x006A5EC0: thunk_MFC80_ord_2654 (IAT jump thunk forwarding to MFC80!ord_2654.)
 // Takes its argument in ecx and returns a value in eax.
-extern uint32_t ext_006A5EC0(void* ecx); // thunk_MFC80_ord_2654
 // Known callee 0x00458860: sub_00458860 (Releases current item at +0x10, bounds-checks index against vector at +0x4/+0x8, selects new item, and invokes vtable[1])
 // thiscall: self in ecx, one stack argument.
-extern void ext_00458860(void* self, uint32_t index); // selectItemByIndex
 
 // IAT slots for USER32 imports (called through pointers, as the original did via [mem_]).
 extern int (*mem_009256DC)(int x, int y);  // USER32!SetCursorPos
@@ -110,8 +107,7 @@ void fn_00458990(void* self, uint32_t /*stackArg0*/, uint32_t /*stackArg1*/) {
     const uint32_t obj = lift_field<uint32_t>(self, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_invoked);
     const uint32_t vtable = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(obj));
 
-    const uint32_t arg = ext_006A5EC0(
-        reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_ext_006A5EC0))));
+    const uint32_t arg = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EC0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, lifted_layout::SpinButtonStates_DragSpinState_Fields::kOffset_ext_006A5EC0))))));
 
     // vtable[2] of the object at +0x4, thiscall(obj, arg).
     using VirtualFn = void (*)(void* self, uint32_t arg);

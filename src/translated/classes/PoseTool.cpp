@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/PoseTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "PoseTool.h"
 #include <cstdint>
 
@@ -210,7 +211,6 @@ int fn_00545320(void* self, uint32_t arg0, uint32_t arg1) {
 // [0x005451E0] PoseTool::vfunc_32 (22 bytes)
 namespace lift_005451E0 {
 // Known callee 0x00543470: CameraTool::vfunc_32 (Fetches a 64-byte block via two virtual calls, copies it into this+0x04, then duplicates it into this+0x44.)
-extern void ext_00543470(void* self); // CameraTool::vfunc_32
 
 // @name PoseTool::vfunc_32
 // @class PoseTool
@@ -300,7 +300,6 @@ void fn_005451B0(void* self) {
 // [0x00545290] PoseTool::vfunc_17 (141 bytes)
 namespace lift_00545290 {
 // Known callee 0x00543550: forwardVtableSlot17AndClearFlags (Forwards two stack args to virtual slot 17 (vtable+0x44) on self, then clears the byte flags at self+0x90 and self+0x93.)
-extern void ext_00543550(void* self, uint32_t arg0, uint32_t arg1); // forwardVtableSlot17AndClearFlags
 
 // Call virtual slot at byte offset `slotOff` of `obj` (vtable read from obj+0), passing obj as this.
 static inline uint32_t call_vslot(void* obj, ptrdiff_t slotOff) {
@@ -346,8 +345,6 @@ uint32_t fn_00545290(void* self, uint32_t arg0, uint32_t arg1) {
 
 // [0x00545470]
 namespace lift_00545470 {
-extern void* ext_005371F0(void); // InitOnceGuarded_005371F0
-extern void ext_0053F740(void* self, void* arg); // drawStippledQuadOrtho_0053F740
 
 // @name PoseTool::vfunc_31
 // @class PoseTool

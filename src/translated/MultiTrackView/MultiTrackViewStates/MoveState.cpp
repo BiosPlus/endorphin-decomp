@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/MoveState.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Win32 imports (USER32). Declared with the original stdcall ABI.
 extern "C" int __stdcall GetCursorPos(void* lpPoint);
@@ -13,8 +14,6 @@ extern "C" int __stdcall SetCursorPos(int32_t x, int32_t y);
 // @field MultiTrackView::MultiTrackViewStates::MoveState +0x30 uint8_t field_0x30
 
 extern "C" {
-    // sub_0043C900 (21B), reached via ext_0043C900; takes this-like arg in ecx and one stack arg (0).
-    extern void (*ext_0043C900)(void* ecx_arg, int arg);
     // USER32!ReleaseCapture, pointer stored at mem_009256E0.
     extern int (*mem_009256E0)(void);
 }
@@ -59,8 +58,6 @@ bool MultiTrackView_MultiTrackViewStates_MoveState_vfunc_7(void* self,
 
 // [0x00442C90]
 namespace lift_00442C90 {
-extern void __thiscall ext_0043F520(void* self, void* arg0, uint32_t arg1); // collectAndDispatchDequeNodes_0043F520
-extern uint8_t __thiscall ext_0041C880(void* self, uint32_t index); // StateManager::setStateByIndex
 
 // @name MultiTrackView::MultiTrackViewStates::MoveState::vfunc_4
 // @class MultiTrackView::MultiTrackViewStates::MoveState
@@ -73,7 +70,7 @@ uint8_t __thiscall fn_00442C90(void* self, uint32_t arg0, uint32_t arg1, uint32_
     (void)arg1;
     (void)arg2;
     ext_0043F520(lift_field<void*>(self, 0x8), static_cast<uint8_t*>(self) + 0xc, 0);
-    ext_0041C880(lift_field<void*>(self, 0x4), 0);
+    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x4))), 0);
     return 1;
 }
 } // namespace lift_00442C90
@@ -91,32 +88,19 @@ using PFN_ScreenToClient = BOOL (*)(HWND, POINT*);
 using PFN_InvalidParam = void (*)(void);
 
 // Known callee 0x0043C900: SetCursorFromTable (thiscall, one arg: index)
-extern void ext_0043C900(void* self, uint32_t index); // SetCursorFromTable
 // Known callee 0x0041A920: sub_0041A920 (thiscall, one arg: pointer to a void* value)
-extern void ext_0041A920(void* self, void** arg); // push_back_0041A920
 // Known callee 0x0043C920: sub_0043C920 (thiscall, returns int32)
-extern int32_t ext_0043C920(void* self); // getSubobjectPtr0x80
 // Known callee 0x0043CDD0: pixelToTime (thiscall, one arg: int32 x, returns double)
-extern double ext_0043CDD0(void* self, int32_t x); // pixelToTime
 // Known callee 0x004408E0: setDoublePairAt50_58 (thiscall, two double args, callee pops 16)
-extern void ext_004408E0(void* self, double a0, double a1); // setDoublePairAt50_58
 // Known callee 0x00440900: sub_00440900 (clone of 0x004408E0, two double args)
-extern void ext_00440900(void* self, double a0, double a1); // setDoublePairAt50_58
 // Known callee 0x00441020: called with no stack args in asm, result used as int32.
 // (Callee metadata names it GetStringLiteral_00440680; asm treats return as int32.)
-extern int32_t ext_00441020(void* self); // GetStringLiteral_00440680
 // Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (returns int32)
-extern int32_t ext_00441040(void* self); // addConstantAndTruncateToInt
 // Known callee 0x00441060: Unknown::roundedFieldPlusConstToInt (returns int32)
-extern int32_t ext_00441060(void* self); // MultiTrackView::MultiTrackViewStates::MoveState::roundedFieldPlusConstToInt
 // Known callee 0x00441090: MemberToInt32RoundedOffsetField98 (returns int32)
-extern int32_t ext_00441090(void* self); // MemberToInt32RoundedOffsetField98
 // Known callee 0x004AFF30: sub_004AFF30 (thiscall, one int32 arg)
-extern void ext_004AFF30(void* self, int32_t value); // Vector::assignFrom_004AFF30
 // Known callee 0x00596660: eraseInt32Range (thiscall; out, a2, first, a4, last)
-extern void ext_00596660(void* self, void** out, void* a2, void** first, void* a4, void** last); // eraseInt32Range
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (IAT jump thunk, cdecl, one arg: previous capture HWND)
-extern void ext_006A5E00(HWND prevCapture); // thunk_MFC80_ord_2372
 
 // @name MultiTrackView::MultiTrackViewStates::MoveState::vfunc_1
 // @class MultiTrackView::MultiTrackViewStates::MoveState
@@ -163,14 +147,14 @@ void fn_00443EE0(void* self) {
         invalidParam();
     }
     void* out[2] = {nullptr, nullptr};
-    ext_00596660(sub, out, sub, lift_field<void**>(self, 0x10), sub, lift_field<void**>(self, 0x14));
+    ext_00596660(sub, out, sub, reinterpret_cast<int32_t*>(lift_field<void**>(self, 0x10)), sub, reinterpret_cast<int32_t*>(lift_field<void**>(self, 0x14)));
 
     void* ctrl = lift_field<void*>(sm, 0xa0);
     if (*(static_cast<uint8_t*>(ctrl) + 0x88) == 0) {
         void* local = ctrl;
-        ext_0041A920(sub, &local);
+        ext_0041A920(sub, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&local)));
     } else {
-        ext_004AFF30(sub, ext_0043C920(sm));
+        ext_004AFF30(sub, reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_0043C920(sm))));
     }
 
     void** first = lift_field<void**>(self, 0x10);
@@ -207,11 +191,11 @@ void fn_00443EE0(void* self) {
 
         void* obj = *cur;
         int32_t a1 = ext_00441040(obj);
-        int32_t a2 = ext_00441020(obj);
+        int32_t a2 = static_cast<int32_t>(ext_00441020(obj));
         ext_004408E0(obj, static_cast<double>(a2), static_cast<double>(a1));
 
-        int32_t a3 = ext_00441090(obj);
-        int32_t a4 = ext_00441060(obj);
+        int32_t a3 = static_cast<int32_t>(ext_00441090(obj));
+        int32_t a4 = static_cast<int32_t>(ext_00441060(obj));
         ext_00440900(obj, static_cast<double>(a4), static_cast<double>(a3));
 
         if (addr(cur) >= addr(lift_field<void**>(self, 0x14))) {
@@ -234,18 +218,6 @@ namespace lift_00443C30 {
 // @field MultiTrackView::MultiTrackViewStates::MoveState +0x30 uint8_t cancelFlag
 
 
-    uint32_t __thiscall ext_00412E60(void* self, int32_t index);
-    int32_t __thiscall ext_0043B400(void* self);
-    void __thiscall ext_0043BCA0(void* self, void* item);
-    void __thiscall ext_0043C070(void* self, void* item);
-    double __thiscall ext_0043CDD0(void* self, int32_t x);
-    void __thiscall ext_0043F520(void* self, void* selection, int32_t flag);
-    uint32_t __thiscall ext_004407B0(void* self);
-    void __thiscall ext_00440920(void* self, double delta);
-    int32_t __thiscall ext_00441020(void* self);
-    int32_t __thiscall ext_00441040(void* self);
-    double __thiscall ext_00443A10(void* self, int32_t x, int32_t y);
-    int32_t __thiscall ext_00443AE0(void* self, int32_t x, int32_t y);
     extern void (__cdecl *mem_00925134)(); // "P{b"
     extern BOOL (__stdcall *mem_00925688)(HWND, const RECT*, BOOL);
 
@@ -272,10 +244,10 @@ uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_
     }
     for (void** it = selBegin; it != selEnd; ++it) {
         void* item = *it;
-        int32_t prevStart = ext_00441020(item);
+        int32_t prevStart = static_cast<int32_t>(ext_00441020(item));
         int32_t prevEnd = ext_00441040(item);
         ext_00440920(item, timeDelta);
-        int32_t newStart = ext_00441020(item);
+        int32_t newStart = static_cast<int32_t>(ext_00441020(item));
         if (newStart != prevStart) {
             changedTime = true;
             double itemStart = lift_field<double>(item, 0x50);
@@ -297,22 +269,22 @@ uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_
     }
 
     bool changedTrack = false;
-    int32_t trackDelta = ext_00443AE0(self, x, y);
+    int32_t trackDelta = ext_00443AE0(self, POINT{x, y});
     if (trackDelta != 0) {
         selBegin = lift_field<void**>(self, 0x10);
         selEnd = lift_field<void**>(self, 0x14);
         for (void** it = selBegin; it != selEnd; ++it) {
             void* item = *it;
             if (lift_field<uint8_t>(item, 0x8f) != 0) {
-                uint32_t vec = ext_004407B0(item);
+                uint32_t vec = static_cast<uint32_t>(ext_004407B0(item));
                 void* curTrack = lift_field<void*>(item, 0x44);
                 if (vec != 0 && curTrack != nullptr) {
                     int32_t idx = ext_0043B400(curTrack) + trackDelta;
                     void* newTrack = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00412E60(reinterpret_cast<void*>(static_cast<uintptr_t>(vec)), idx)));
                     if (newTrack != nullptr && newTrack != curTrack) {
                         changedTrack = true;
-                        ext_0043BCA0(curTrack, item);
-                        ext_0043C070(newTrack, item);
+                        ext_0043BCA0(curTrack, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
+                        ext_0043C070(newTrack, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
                     }
                 }
             }
@@ -333,7 +305,7 @@ uint8_t __thiscall fn_00443C30(void* self, int32_t /*unused*/, int32_t x, int32_
 
     if (changedTime || changedTrack) {
         void* viewPtr = lift_field<void*>(self, 0x08);
-        ext_0043F520(viewPtr, reinterpret_cast<char*>(self) + 0x0c, 1);
+        ext_0043F520(viewPtr, reinterpret_cast<char*>(self) + 0x0c, static_cast<uint32_t>(1));
         void* view2 = lift_field<void*>(self, 0x08);
         HWND hwnd = lift_field<HWND>(view2, 0x20);
         mem_00925688(hwnd, nullptr, TRUE);

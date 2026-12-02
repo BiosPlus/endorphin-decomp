@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/NMData/QuatChannel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_QuatChannel.h"
 #include <cstdint>
 #include <string>
 
 // External helper sub_0051AE40 (ext_0051AE40). Cdecl-style call with four
 // stack words: arg1, this (ecx), arg1 again, and 0.
-uint32_t __cdecl ext_0051AE40(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 
 // [0x0051D8C0]
 // @name NMData::QuatChannel::vfunc_8
@@ -17,7 +17,7 @@ uint32_t __cdecl ext_0051AE40(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3
 // passes `this` through to the helper.
 uint32_t __thiscall fn_0051D8C0(uint32_t self, uint32_t arg1, uint32_t arg2) {
     (void)arg2;
-    ext_0051AE40(arg1, self, arg1, 0);
+    (static_cast<void>(arg1), static_cast<void>(0), ext_0051AE40(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(arg1)), static_cast<DWORD>(self)));
     return arg1;
 }
 
@@ -28,8 +28,6 @@ namespace lift_0051CDE0 {
 // @summary Allocates and copy-constructs a clone of this QuatChannel instance.
 
 
-void* __cdecl ext_006A5C62(uint32_t size);
-void* __thiscall ext_0051CD30(void* self, const void* other);
 
 void* __thiscall fn_0051CDE0(const void* self) {
     void* copy = ext_006A5C62(0x64);
@@ -81,9 +79,7 @@ float fn_0051ADC0(void* self) {
 
 // [0x0051A130] NMData::QuatChannel::vfunc_12 (220 bytes)
 namespace lift_0051A130 {
-extern void* ext_00660A50(); // getSymbolResolver
 // Known callee 0x006721D0: sub_006721D0 (Auto-lifted identical-shape clone of 0x006722B0 (sub_0067AEE8).)
-extern void ext_006721D0(void* self, void* arg); // popReturnToEdiAndRet4
 extern int mem_00B599BC;
 extern const char mem_009521E4[]; // "quat"
 // MSVCP80 basic_string ctor/dtor IAT slots: replaced by std::string below (metadata only).
@@ -110,7 +106,7 @@ void fn_0051A130(void* self, void* arg1) {
         uint32_t q[2] = {0, 0};
         void** vts = *reinterpret_cast<void***>(self);
         void* ret = reinterpret_cast<void* (*)(void*, void*, void*)>(vts[8])(self, q, &s);
-        ext_006721D0(r, ret);
+        ext_006721D0(r, static_cast<int>(reinterpret_cast<uintptr_t>(ret)));
         void* q2 = lift_field<void*>(q, 4);
         if (q2 != nullptr) {
             void** vtq = *reinterpret_cast<void***>(q2);
@@ -131,7 +127,6 @@ void fn_0051A130(void* self, void* arg1) {
 namespace lift_0051C300 {
 // Known callee 0x00489080: CopyFloat5Range (Copies a range of 20-byte (5 x float) records from [first, last) to out; returns the output end pointer.)
 // The original pushes extra stack words for this call; the cdecl callee only reads the first three.
-extern void* ext_00489080(const void* first, const void* last, void* out); // CopyFloat5Range
 // Metadata lists 0x0047B170 as a callee, but the bytes never call it (see liftwork-callee-metadata-mismatch).
 // MSVCR80!_invalid_parameter_noinfo slot used by the original's debug iterator-range checks (boilerplate, omitted).
 extern int mem_00925134; // "P{b"
@@ -175,7 +170,6 @@ void fn_0051C300(void* self, float lo, float hi) {
 // [0x0051C3E0] NMData::QuatChannel::vfunc_10 (89 bytes)
 namespace lift_0051C3E0 {
 // Known callee 0x0047B170: sub_0047B170 (107B) - called with ecx = first argument and one stack arg (the current key offset).
-extern void ext_0047B170(void* arg, uint32_t key); // FloatVector::push_back_float
 // Metadata-only callees: listed in CALLEES but never called from the bytes at 0x0051C3E0. Address-taken only; no runtime effect.
 extern void* mem_00925134;   // _invalid_parameter_noinfo function pointer (IAT slot)
 
@@ -208,7 +202,7 @@ void fn_0051C3E0(void* self, void* arg) {
             invalid_parameter();
         }
 
-        ext_0047B170(arg, cur);
+        ext_0047B170(arg, reinterpret_cast<const float*>(static_cast<uintptr_t>(cur)));
 
         if (cur >= lift_field<uint32_t>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd)) {
             invalid_parameter();
@@ -225,20 +219,6 @@ namespace lift_0051D360 {
 // @summary Initializes a QuatChannel from owner attributes or child keyframe items, parsing quaternion or Euler values.
 // @field NMData::QuatChannel +0x3C float field_0x3C
 
-    void ext_00519EC0(void* self, void* owner, uint32_t unusedArg2);
-    void* ext_0063EFE0(void* self, const char* name);
-    uint32_t ext_00519D10(const void* str);
-    void ext_0046C0A0(float* out_val, void* item_ptr_ptr);
-    void ext_004275E0(void* dst, void* obj);
-    void ext_00665570(void* str, void* delim, void* out_vec);
-    void ext_00694A70(void* out_mat, uint32_t flags, const float* euler);
-    void ext_00694330(float* out_quat, const void* mat);
-    void ext_0051D130(void* self, float time, const float* quat);
-    void ext_006A5C5C(void* ptr);
-    void ext_00427A60(void* iter);
-    float ext_0067EE80(void* item, uint32_t a, uint32_t b);
-    float* ext_0067F080(void* out_buf, void* item);
-    float* ext_0067EFD0(void* out_buf, void* item);
 
     extern uint32_t mem_00924FF4;
     extern uint32_t mem_00924FE8;
@@ -299,18 +279,18 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
         0.0f, 0.0f, 1.0f
     };
 
-    void* mode_item = ext_0063EFE0(owner, "format");
+    void* mode_item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(owner, "format")));
     MsvcString mode_str{};
     void** mode_vtbl = *reinterpret_cast<void***>(mode_item);
     void* mode_str_ret = reinterpret_cast<get_str_vfn>(mode_vtbl[2])(mode_item, &mode_str);
     uint32_t mode = ext_00519D10(mode_str_ret);
     reinterpret_cast<dtor_fn>(mem_00924FF4)(&mode_str);
 
-    void* data_item = ext_0063EFE0(owner, "values");
+    void* data_item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(owner, "values")));
     if (!is_sentinel(data_item)) {
-        void* step_item = ext_0063EFE0(owner, "timeStep");
+        void* step_item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(owner, "timeStep")));
         if (!is_sentinel(step_item)) {
-            ext_0046C0A0(&arg2, &step_item);
+            ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&arg2)), reinterpret_cast<float*>(&step_item));
         }
 
         MsvcString str{};
@@ -321,7 +301,7 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
         MsvcString delim{};
         reinterpret_cast<ctor_cstr_fn>(mem_00924FE4)(
             &delim, " \t");
-        ext_00665570(&str, &delim, &vec);
+        ext_00665570(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&str)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&delim)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&vec)), static_cast<void*>(nullptr));
         reinterpret_cast<dtor_fn>(mem_00924FF4)(&delim);
 
         for (MsvcString* it = vec.first; it != vec.last; ++it) {
@@ -339,8 +319,8 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
                 euler[1] = parse_msvc_str(it);
                 ++it;
                 euler[2] = parse_msvc_str(it);
-                ext_00694A70(mat, 0, euler);
-                ext_00694330(quat, mat);
+                ext_00694A70(mat, static_cast<int32_t>(0), euler);
+                ext_00694330(quat, reinterpret_cast<const float*>(mat));
             }
             ext_0051D130(self, t, quat);
             t += arg2;
@@ -366,22 +346,22 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
             reinterpret_cast<void (__cdecl*)()>(mem_00925134)();
         }
         void* item = *reinterpret_cast<void**>(it.ptr);
-        float key_t = ext_0067EE80(item, mem_00A9F508, mem_00A9FA00);
+        float key_t = (static_cast<void>(mem_00A9FA00), ext_0067EE80(item, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F508))));
         if (mode == 0) {
             float tmp_q[4];
-            float* q = ext_0067F080(tmp_q, item);
+            float* q = reinterpret_cast<float*>(ext_0067F080(tmp_q, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item))));
             quat[0] = q[0];
             quat[1] = q[1];
             quat[2] = q[2];
             quat[3] = q[3];
         } else {
             float tmp_e[3];
-            float* e = ext_0067EFD0(tmp_e, item);
+            float* e = ext_0067EFD0(tmp_e, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)));
             euler[0] = e[0];
             euler[1] = e[1];
             euler[2] = e[2];
-            ext_00694A70(mat, 0, euler);
-            ext_00694330(quat, mat);
+            ext_00694A70(mat, static_cast<int32_t>(0), euler);
+            ext_00694330(quat, reinterpret_cast<const float*>(mat));
         }
         ext_0051D130(self, key_t, quat);
         it.ptr += 4;
@@ -394,10 +374,6 @@ void __thiscall fn_0051D360(void* self, void* owner, float arg2) {
 
 // [0x0051AC80]
 namespace lift_0051AC80 {
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
-extern void* __thiscall ext_00519FA0(void* self, void* out); // NMData::Channel::vfunc_2
-extern void __cdecl ext_0067EF60(void* node, float value, uint32_t a, uint32_t b); // setNamedFloatChildren_0067EF60
-extern void __cdecl ext_0067F0F0(void* node, const void* quat); // setNamedVec4Children
 
 // Additional callees tracked in metadata for 0x0051AC80
 
@@ -427,17 +403,17 @@ void* __thiscall fn_0051AC80(void* self, void* out) {
     (void)&mem_009251F0;
     (void)&mem_00952174;
 
-    void* node = ext_006404E0(out, mem_00A9F1D8);
+    void* node = ext_006404E0(out, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F1D8)));
     ext_00519FA0(self, node);
 
     uint8_t* key = lift_field<uint8_t*>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyBegin);
     uint8_t* keyEnd = lift_field<uint8_t*>(self, lifted_layout::NMData_QuatChannel_Fields::kOffset_keyEnd);
 
     while (key != keyEnd) {
-        void* keyNode = ext_006404E0(node, mem_00A9F010);
+        void* keyNode = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F010)));
         float timeVal = *reinterpret_cast<const float*>(key);
         ext_0067EF60(keyNode, timeVal, mem_00A9F508, mem_00A9FA00);
-        ext_0067F0F0(keyNode, key + 0x4);
+        (static_cast<void>(key + 0x4), ext_0067F0F0(keyNode));
         key += 0x14;
     }
 

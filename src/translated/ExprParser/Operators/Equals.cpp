@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Equals.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A07D0] ExprParser::Operators::Equals::vfunc_3 (48 bytes)
 // @name ExprParser::Operators::Equals::evalAndNotifyOperand

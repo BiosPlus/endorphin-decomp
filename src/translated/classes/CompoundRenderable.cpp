@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CompoundRenderable.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CompoundRenderable.h"
 #include <cstdint>
 

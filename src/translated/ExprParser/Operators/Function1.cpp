@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Function1.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A15B0]
 namespace lift_006A15B0 {
@@ -9,7 +10,6 @@ namespace lift_006A15B0 {
 // @field ExprParser::Operators::Function1 +0x04 uint32_t field_0x04
 
 
-extern uint32_t __thiscall ext_0041CF50(void* self, void* arg); // assignFromOther_0041CF50
 
 struct LocalHandle {
     uint32_t value;

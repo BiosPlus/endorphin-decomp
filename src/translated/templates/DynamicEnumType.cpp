@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/templates/DynamicEnumType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -11,16 +12,6 @@
 #include <string>
 
 // Helper callees
-extern "C" void ext_00494830(void* inner); // getOffsetVectorSize28
-extern "C" void ext_004A9D80(void* inner); // ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::GetScaledElementCount
-extern "C" void ext_004D4160(void* inner); // getVectorCount448
-extern "C" void ext_004D4190(void* inner); // getVectorCount458
-extern "C" void ext_00515830(void* inner); // AVIIO::vfunc_23
-extern "C" void ext_00515840(void* inner); // call_vfunc_9
-extern "C" void ext_005C3F10(void* inner); // getGlobalArrayCount28
-extern "C" void ext_006720A0(void* self, void* arg); // call_call_initStaticObjectTable
-extern "C" void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
 
 // RTTI type descriptors
 extern "C" const char mem_00A2E2F8[];
@@ -87,14 +78,14 @@ void fn_005C85C0(void* self) {
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Dynamic-cast self (RTTI src 0xA2E2F8 -> dst 0xA346B0, no vfptr offset) and return the resulting pointer.
 void* fn_00494810(void* self) {
-    return ext_006A6E9E(self, 0, mem_00A2E2F8, mem_00A346B0, 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A346B0, static_cast<int32_t>(0));
 }
 
 // @name ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_16
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Dynamic-casts self to the EvolverRuntimeOptions enum type via __RTDynamicCast (pointer cast; returns null on failure).
 void* fn_00515850(void* self) {
-    return ext_006A6E9E(self, 0, mem_00A2E2F8, mem_00A4279C, 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A4279C, static_cast<int32_t>(0));
 }
 
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
@@ -105,17 +96,17 @@ void fn_0067A770(void* self, void* arg) {
     using VSlot30 = void (*)(void* thisPtr, void* a);
     void** vtbl = *reinterpret_cast<void***>(inner);
     reinterpret_cast<VSlot30>(vtbl[30])(inner, self);
-    ext_006720A0(self, arg);
+    ext_006720A0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
 }
 
 void* fn_004A9CC0(void* self) {
-    return ext_006A6E9E(self, 0, mem_00A2E2F8, mem_00A32954, 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A32954, static_cast<int32_t>(0));
 }
 
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Dynamic-casts self to the MaterialPair enum type via __RTDynamicCast (pointer cast; returns null on failure).
 void* fn_004B7160(void* self) {
-    return ext_006A6E9E(self, 0, mem_00A2E2F8, mem_00A328D4, 0);
+    return ext_006A6E9E(self, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A328D4, static_cast<int32_t>(0));
 }
 
 // @class ExprParser::DynamicEnumType
@@ -127,13 +118,11 @@ void DynamicEnumType_vfunc_9(void* thisptr, DynEnumVfunc9Arg* arg1, void* arg2) 
     typedef void (*Fn)(void*, void*);
     Fn fn = (Fn)((void**)(*obj))[0x78 / 4];
     fn(obj, arg1);
-    ext_006720A0(arg1, arg2);
+    ext_006720A0(arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)));
 }
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern "C" void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // RTTI type descriptors: source = 0x00A2E2F8, target = 0x00A4279C.
 
-extern "C" void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // RTTI type descriptors: source = 0x00A2E2F8, target = 0x00A4279C.
 // @class ExprParser::DynamicEnumType<NMData::RigEventData>
 // @summary Dynamically casts the input object pointer to NMData::RigEventData using __RTDynamicCast.
@@ -141,31 +130,25 @@ extern "C" void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta, const void* srcTyp
 
 extern "C" const char mem_00A2E2F8[];
 extern "C" const char mem_00A3C268[];
-extern "C" void* ext_006A6E9E(void* inPtr, ptrdiff_t vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 
 void* __thiscall fn_004D3E20(void* /*self*/, void* obj) {
-    return ext_006A6E9E(obj, 0, mem_00A2E2F8, mem_00A3C268, 0);
+    return ext_006A6E9E(obj, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A3C268, static_cast<int32_t>(0));
 }
-extern "C" void ext_00671100(int selector, void* arg); // initStaticObjectTable_00671100
-extern "C" void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern "C" void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 void* __thiscall fn_005C4870(void* /*self*/, void* obj) {
-    return ext_006A6E9E(obj, 0, mem_00A2E2F8, mem_00A8AFF4, 0);
+    return ext_006A6E9E(obj, static_cast<int32_t>(0), mem_00A2E2F8, mem_00A8AFF4, static_cast<int32_t>(0));
 }
 
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_13
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x005C3380 (ExprParser::Method0Type<NM::Vector3, &public: void __thiscall NM::Vector3::normalize2(void)>::vfunc_13).
 void fn_004C0320(void* arg) {
-    ext_00671100(1, arg);
+    (static_cast<void>(arg), ext_00671100(static_cast<DWORD>(1)));
 }
 
 namespace lift_00516170 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<EvolverRuntimeOptions>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
@@ -178,8 +161,8 @@ std::uint32_t fn_00516170(void* self) {
     if (target == nullptr) {
         // Original: builds an exception object via sub_0046C3C0 and throws
         // through _CxxThrowException (type 0x009DEC1C).
-        ext_0046C3C0();
-        ext_006A6DD2();
+        ext_0046C3C0(static_cast<void*>(nullptr));
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return 0;
     }
     return *reinterpret_cast<std::uint32_t*>(static_cast<std::uint8_t*>(target) + 0x0C);
@@ -191,22 +174,19 @@ namespace lift_004AB340 {
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A2B90 (ExprParser::ReadMethodType<FSMEditView>::vfunc_3).
-extern void ext_004A9CE0(); // GetEntryCount
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_004AB340(void* arg) {
     // Callee pops its single 4-byte argument (ret 4).
     void* const* slot = static_cast<void* const*>(arg);
     if (slot[0] != nullptr) {
-        ext_004A9CE0();
+        ext_004A9CE0(static_cast<void*>(nullptr));
         return;
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004AB340
 
@@ -215,22 +195,19 @@ namespace lift_004D4D90 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A2B90 (ExprParser::ReadMethodType<FSMEditView>::vfunc_3).
-extern void ext_004D3CE0(); // getInt43C
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_004D4D90(void* arg) {
     // Callee pops its single 4-byte argument (ret 4).
     void* const* slot = static_cast<void* const*>(arg);
     if (slot[0] != nullptr) {
-        ext_004D3CE0();
+        ext_004D3CE0(static_cast<void*>(nullptr));
         return;
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004D4D90
 
@@ -239,22 +216,19 @@ namespace lift_004D50F0 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A2B90 (ExprParser::ReadMethodType<FSMEditView>::vfunc_3).
-extern void ext_004D3CF0(); // getInt440
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_004D50F0(void* arg) {
     // Callee pops its single 4-byte argument (ret 4).
     void* const* slot = static_cast<void* const*>(arg);
     if (slot[0] != nullptr) {
-        ext_004D3CF0();
+        ext_004D3CF0(static_cast<void*>(nullptr));
         return;
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004D50F0
 
@@ -263,30 +237,25 @@ namespace lift_005C8A10 {
 // @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A2B90 (ExprParser::ReadMethodType<FSMEditView>::vfunc_3).
-extern void ext_005C3FB0(); // TableFindStringIndex
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_005C8A10(void* arg) {
     // Callee pops its single 4-byte argument (ret 4).
     void* const* slot = static_cast<void* const*>(arg);
     if (slot[0] != nullptr) {
-        ext_005C3FB0();
+        ext_005C3FB0(static_cast<void*>(nullptr));
         return;
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_005C8A10
 
 // [0x00516580] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_3 (52 bytes)
 namespace lift_00516580 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<EvolverRuntimeOptions>::vfunc_3
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>
@@ -296,8 +265,8 @@ extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 bool fn_00516580(void* arg) {
     void* p = *reinterpret_cast<void**>(arg);
     if (p == nullptr) {
-        ext_0046C3C0();   // constructs local exception object (sub_0046C3C0)
-        ext_006A6DD2();   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
+        ext_0046C3C0(static_cast<void*>(nullptr));   // constructs local exception object (sub_0046C3C0)
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
         return false;     // unreachable
     }
     uint32_t v = lift_field<uint32_t>(p, 0x08);
@@ -312,21 +281,18 @@ namespace lift_00494A20 {
 // @summary Reads the rig type index from a RigManager pointer as a double, or throws an exception if the pointer is null.
 
 
-extern int __thiscall ext_006AD970(uint32_t self); // getIntField04
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* exceptionObject, uint32_t throwInfo); // thunk_MSVCR80__CxxThrowException
 
 double __thiscall fn_00494A20(uint32_t self, uint32_t ptrAddr) {
     (void)self;
     uint32_t obj = *reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(ptrAddr));
     if (obj != 0) {
-        int val = ext_006AD970(obj);
+        int val = static_cast<int>(reinterpret_cast<uintptr_t>(ext_006AD970(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)))));
         return static_cast<double>(val);
     }
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_00494A20
@@ -337,63 +303,50 @@ namespace lift_004D50B0 {
 // @class ExprParser::DynamicEnumType
 // @summary Reads the tweak name index from RigEventData and returns it as a double, or throws if null.
 
-extern int __thiscall ext_004D3CF0(void* self); // getInt440
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 double __stdcall fn_004D50B0(uint32_t* arg0) {
     uint32_t obj = *arg0;
     if (obj != 0) {
-        int val = ext_004D3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+        int val = static_cast<int>(reinterpret_cast<uintptr_t>(ext_004D3CF0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)))));
         return static_cast<double>(val);
     }
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004D50B0
 
 // [0x004AB610] ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_1 (55 bytes)
 namespace lift_004AB610 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_1
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004D50B0 (DynamicEnumType::vfunc_1).
 
-extern int __thiscall ext_004A9CE0(void* self); // GetEntryCount
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 double __stdcall fn_004AB610(uint32_t* arg0) {
     uint32_t obj = *arg0;
     if (obj != 0) {
-        int val = ext_004A9CE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+        int val = static_cast<int>(ext_004A9CE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj))));
         return static_cast<double>(val);
     }
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004AB610
 
 // [0x004B9B10] ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_1 (55 bytes)
 namespace lift_004B9B10 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_1
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004D50B0 (DynamicEnumType::vfunc_1).
 
-extern int __thiscall ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 double __stdcall fn_004B9B10(uint32_t* arg0) {
     uint32_t obj = *arg0;
@@ -404,23 +357,18 @@ double __stdcall fn_004B9B10(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004B9B10
 
 // [0x005C89D0] ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_1 (55 bytes)
 namespace lift_005C89D0 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_1
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004D50B0 (DynamicEnumType::vfunc_1).
 
-extern int __thiscall ext_005C3FB0(void* self); // TableFindStringIndex
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 double __stdcall fn_005C89D0(uint32_t* arg0) {
     uint32_t obj = *arg0;
@@ -431,7 +379,7 @@ double __stdcall fn_005C89D0(uint32_t* arg0) {
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_005C89D0
@@ -439,9 +387,7 @@ double __stdcall fn_005C89D0(uint32_t* arg0) {
 // [0x00515C50] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_41 (63 bytes)
 namespace lift_00515C50 {
 // Known callee 0x0046C3C0: sub_0046C3C0 (builds the error/exception payload in-place)
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exceptionObject, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // Throw-info descriptor referenced by the throw path (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -479,10 +425,7 @@ namespace lift_00496DA0 {
 // @name ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_41
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_00496CC0(); // setFieldAndReload_00496CC0
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -510,7 +453,7 @@ void fn_00496DA0(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_00496DA0
 
@@ -519,10 +462,7 @@ namespace lift_004ACC80 {
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_41
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004ACA60(); // ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::selectImportedEntry_004ACA60
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -550,7 +490,7 @@ void fn_004ACC80(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004ACC80
 
@@ -559,10 +499,7 @@ namespace lift_004B7410 {
 // @name ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_41
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004B7340(); // NMData::MaterialPair::setMaterialInteractionIndex
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -590,7 +527,7 @@ void fn_004B7410(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004B7410
 
@@ -599,10 +536,7 @@ namespace lift_004DC660 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::vfunc_41
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004DBD10(); // ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::setIndexAndRebuildElement_004DBD10
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -630,7 +564,7 @@ void fn_004DC660(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004DC660
 
@@ -639,10 +573,7 @@ namespace lift_004DC6B0 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::vfunc_41
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_004DBD90(); // ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::guardedRebuild_004DBD90
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -670,7 +601,7 @@ void fn_004DC6B0(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004DC6B0
 
@@ -679,10 +610,7 @@ namespace lift_005C47A0 {
 // @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_41
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046EA50 (ExprParser::ReadWriteMethodType<DoubleWithProperties>::vfunc_41 (DoubleWithProperties::getValue)).
-extern void ext_005C3EA0(); // NMData::CollisionModelDataBase::setMaterialNameIndex
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ValuePtrType +0x00 void* field_0x00
@@ -710,16 +638,12 @@ void fn_005C47A0(ValuePtrTypeLite* self, void* ctx) {
     // Null target: construct exception via helper and throw through the CRT thunk.
     reinterpret_cast<void (*)(void*)>(ext_0046C3C0)(&self);
     (void)mem_009DEC1C;
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_005C47A0
 
 // [0x00494D00]
 namespace lift_00494D00 {
-extern uint32_t __thiscall ext_006AD970(uint32_t self); // getIntField04
-extern void __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern uint32_t mem_009DEC1C;
 
@@ -730,8 +654,8 @@ extern void* __thiscall fn_00494D00(void* self, void* out_str, uint32_t* ptr) {
     (void)self;
     uint32_t obj = *ptr;
     if (obj != 0) {
-        uint32_t val = ext_006AD970(obj);
-        ext_006720C0(out_str, val);
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD970(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)))));
+        ext_006720C0(out_str, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
         return out_str;
     }
     uint8_t exc[0x28];
@@ -748,25 +672,21 @@ namespace lift_004D4820 {
 // @summary Evaluates/converts RigEventData type index to string or throws if null.
 
 
-extern uint32_t __fastcall ext_004D3CE0(uint32_t self, uint32_t edx_unused); // getInt43C
-extern uint32_t __fastcall ext_006720C0(uint32_t self, uint32_t edx_unused, uint32_t arg0); // call_call_initStaticObjectTable
-extern void __fastcall ext_0046C3C0(uint32_t self, uint32_t edx_unused); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(uint32_t exc_obj, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
 
 uint32_t __fastcall fn_004D4820(uint32_t self, uint32_t edx_unused, uint32_t out_str, uint32_t arg1) {
     (void)self;
     (void)edx_unused;
     uint32_t obj = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(arg1));
     if (obj != 0) {
-        uint32_t val = ext_004D3CE0(obj, 0);
-        ext_006720C0(out_str, 0, val);
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>((static_cast<void>(0), ext_004D3CE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj))))));
+        (static_cast<void>(val), ext_006720C0(reinterpret_cast<void*>(static_cast<uintptr_t>(out_str)), reinterpret_cast<void*>(static_cast<uintptr_t>(0))));
         return out_str;
     }
 
     uint8_t exc_buf[40];
     uint32_t exc_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(exc_buf));
-    ext_0046C3C0(exc_ptr, 0);
-    ext_006A6DD2(exc_ptr, 0x009DEC1Cu);
+    (static_cast<void>(0), ext_0046C3C0(reinterpret_cast<void*>(static_cast<uintptr_t>(exc_ptr))));
+    ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0;
 }
 } // namespace lift_004D4820
@@ -778,17 +698,13 @@ namespace lift_004AB5C0 {
 // @summary Auto-lifted identical-shape clone of 0x0046D5D0 (ExprParser::ReadMethodType<ImageExporter, int, ImageExporter::getEndFrame, 0>::vfunc_0).
 
 
-extern int __thiscall ext_004A9CE0(void* self); // GetEntryCount
-extern void __thiscall ext_006720C0(void* self, int value); // call_call_initStaticObjectTable
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* __thiscall fn_004AB5C0(void* self, void* out_val, void** obj_ptr) {
     (void)self;
     void* obj = *obj_ptr;
     if (obj != nullptr) {
-        int val = ext_004A9CE0(obj);
-        ext_006720C0(out_val, val);
+        int val = static_cast<int>(ext_004A9CE0(obj));
+        ext_006720C0(out_val, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
         return out_val;
     }
 
@@ -806,17 +722,13 @@ namespace lift_004B9AC0 {
 // @summary Auto-lifted identical-shape clone of 0x0046D5D0 (ExprParser::ReadMethodType<ImageExporter, int, ImageExporter::getEndFrame, 0>::vfunc_0).
 
 
-extern int __thiscall ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
-extern void __thiscall ext_006720C0(void* self, int value); // call_call_initStaticObjectTable
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* __thiscall fn_004B9AC0(void* self, void* out_val, void** obj_ptr) {
     (void)self;
     void* obj = *obj_ptr;
     if (obj != nullptr) {
         int val = ext_004B72D0(obj);
-        ext_006720C0(out_val, val);
+        ext_006720C0(out_val, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
         return out_val;
     }
 
@@ -834,17 +746,13 @@ namespace lift_005C8C10 {
 // @summary Auto-lifted identical-shape clone of 0x0046D5D0 (ExprParser::ReadMethodType<ImageExporter, int, ImageExporter::getEndFrame, 0>::vfunc_0).
 
 
-extern int __thiscall ext_005C3FB0(void* self); // TableFindStringIndex
-extern void __thiscall ext_006720C0(void* self, int value); // call_call_initStaticObjectTable
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* __thiscall fn_005C8C10(void* self, void* out_val, void** obj_ptr) {
     (void)self;
     void* obj = *obj_ptr;
     if (obj != nullptr) {
         int val = ext_005C3FB0(obj);
-        ext_006720C0(out_val, val);
+        ext_006720C0(out_val, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
         return out_val;
     }
 
@@ -862,8 +770,6 @@ namespace lift_0067AAA0 {
 // @summary Lazily initializes a static TypeInfo/descriptor at 0x00B59F2C and returns its address.
 
 
-extern uint32_t __cdecl ext_00671100(uint32_t); // initStaticObjectTable_00671100
-extern void __cdecl ext_006A6C87(uint32_t);
 
 extern uint32_t mem_00B59F2C;
 extern uint32_t mem_00B59F30;
@@ -874,10 +780,10 @@ uint32_t __thiscall fn_0067AAA0(void* self, uint32_t arg0) {
     (void)arg0;
     if ((mem_00B59F34 & 1u) == 0) {
         mem_00B59F34 |= 1u;
-        uint32_t val = ext_00671100(7u);
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00671100(static_cast<DWORD>(7u))));
         mem_00B59F2C = 0u;
         mem_00B59F30 = val;
-        ext_006A6C87(0x00921A80u);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x00921A80u)));
     }
     return 0x00B59F2Cu;
 }
@@ -891,9 +797,6 @@ namespace lift_005165C0 {
 // @field ExprParser::DynamicEnumType +0x00 void* ptr_ref
 // @field ExprParser::DynamicEnumType +0x08 uint8_t field_0x08
 
-extern void* ext_0046C500(void* out_str, uint8_t flag); // forwardMakeBoolString
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void ext_006A6DD2(void* type_info, void* obj); // thunk_MSVCR80__CxxThrowException
 
 extern void* fn_005165C0(void* out_str, void** ptr_ref) {
     void* inner = *ptr_ref;
@@ -913,11 +816,8 @@ extern void* fn_005165C0(void* out_str, void** ptr_ref) {
 // [0x005161E0] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_4 (71 bytes)
 namespace lift_005161E0 {
 // Known callee 0x0046C3C0: sub_0046C3C0 (105B). Ctor-style call on a local buffer (ecx = this).
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x0046C500: sub_0046C500 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString)).
-extern void* ext_0046C500(void* out_str, uint8_t flag); // forwardMakeBoolString
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException).
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType::vfunc_4
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
@@ -934,7 +834,7 @@ void* fn_005161E0(void* out_str, void** value_ref) {
     // Null path: build a local string object and throw.
     alignas(8) uint8_t local[0x28] = {};
     ext_0046C3C0(local);
-    ext_006A6DD2();
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     std::abort();
 }
 } // namespace lift_005161E0
@@ -942,13 +842,9 @@ void* fn_005161E0(void* out_str, void** value_ref) {
 // [0x00494D90] ExprParser::DynamicEnumType<RigManager, ...>::vfunc_4 (73 bytes)
 namespace lift_00494D90 {
 // Known callee 0x006AD970: sub_006AD970 (4B). Returns a 32-bit value used as the flag argument.
-extern uint32_t ext_006AD970(); // getIntField04
 // Known callee 0x0046C500: sub_0046C500 (auto-lifted clone of 0x00497860 forwardMakeBoolString).
-extern void* ext_0046C500(void* out_str, uint8_t flag); // forwardMakeBoolString
 // Known callee 0x0046C3C0: sub_0046C3C0 (105B, thiscall on a local 0x28-byte object).
-extern void ext_0046C3C0(void* thisptr); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (forwards to _CxxThrowException).
-extern void ext_006A6DD2(void* obj, uint32_t throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<RigManager>::vfunc_4
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
@@ -958,7 +854,7 @@ void* fn_00494D90(void* arg1, void* arg2) {
     (void)arg1;
     const uint32_t first = *static_cast<uint32_t*>(arg2);
     if (first != 0) {
-        const uint32_t flag = ext_006AD970();
+        const uint32_t flag = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD970(static_cast<void*>(nullptr))));
         ext_0046C500(arg2, static_cast<uint8_t>(flag));
         return arg2;
     }
@@ -966,7 +862,7 @@ void* fn_00494D90(void* arg1, void* arg2) {
     // Error path: build a local object, then throw it with the type info at 0x009DEC1C.
     alignas(8) uint8_t local[0x28] = {};
     ext_0046C3C0(local);
-    ext_006A6DD2(local, 0x009DEC1Cu);
+    ext_006A6DD2(local, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return nullptr; // not reached: the throw does not return
 }
 } // namespace lift_00494D90
@@ -977,7 +873,6 @@ namespace lift_004B9A40 {
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair>
 // @summary Returns the listed material interaction name for a MaterialPair at the given index
 
-extern uint32_t __thiscall ext_004B73A0(uint32_t self, uint32_t out_str, int32_t index); // getGlobalStringByIndex
 extern uint32_t mem_00924FE0;
 extern uint32_t mem_00924FF4;
 
@@ -993,7 +888,7 @@ extern uint32_t __thiscall fn_004B9A40(
   uint32_t temp_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(temp_str));
   uint32_t mat_pair = *obj_ptr;
 
-  uint32_t res = ext_004B73A0(mat_pair, temp_ptr, index);
+  uint32_t res = (static_cast<void>(index), ext_004B73A0(mat_pair, temp_ptr));
 
   auto copy_ctor = reinterpret_cast<std_string_copy_ctor_t>(static_cast<uintptr_t>(mem_00924FE0));
   copy_ctor(out_str, res);
@@ -1011,7 +906,6 @@ namespace lift_004AB2C0 {
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData>
 // @summary Returns the compatible behaviour description string for the given index via BehaviourData.
 
-extern void* __thiscall ext_004A9E00(void* self, void* sret, int32_t index); // resolveDisplayName
 extern void* mem_00924FE0;
 extern void* mem_00924FF4;
 
@@ -1033,7 +927,6 @@ void* __fastcall fn_004AB2C0(void* /*self*/, void* /*edx*/, void* sret, void** o
 
 // [0x004AA0C0] ExprParser::DynamicEnumType<NMData::BehaviourData, ...>::vfunc_40 (122 bytes)
 namespace lift_004AA0C0 {
-extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint8_t mem_00ADF9E4;   // init guard byte (bit 0 = constructed)
 extern uint32_t mem_00ADF9E0;  // static object storage (first dword = vtable)
 
@@ -1046,7 +939,7 @@ void fn_004AA0C0(void* out) {
     if ((mem_00ADF9E4 & 1u) == 0) {
         mem_00ADF9E4 |= 1u;
         // Construct the static object; original passes its address in ecx and a zero arg.
-        ext_0067A670();
+        ext_0067A670(static_cast<void*>(nullptr));
         // Install the vtable pointer into the static object's first dword.
         mem_00ADF9E0 = 0x0094153Cu;
     }
@@ -1058,7 +951,6 @@ void fn_004AA0C0(void* out) {
 
 // [0x004B7460] ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_40 (122 bytes)
 namespace lift_004B7460 {
-extern void ext_0067A670(void* self, int flag); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AE1618;  // one-time initialization guard (bit 0)
 extern uint32_t mem_00AE1614;  // static object; first dword holds its vtable (0x009434CC)
 
@@ -1069,7 +961,7 @@ extern uint32_t mem_00AE1614;  // static object; first dword holds its vtable (0
 void fn_004B7460(void* out) {
     if ((mem_00AE1618 & 1u) == 0) {
         mem_00AE1618 |= 1u;
-        ext_0067A670(&mem_00AE1614, 0);
+        (static_cast<void>(0), ext_0067A670(&mem_00AE1614));
         mem_00AE1614 = 0x009434CCu;
     }
     *reinterpret_cast<uint32_t*>(static_cast<char*>(out) + 0x04) =
@@ -1080,7 +972,6 @@ void fn_004B7460(void* out) {
 // [0x004949A0] ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_40 (122 bytes)
 namespace lift_004949A0 {
 // Callee: constructs the function-local static at mem_00ADC4DC (thiscall, one flag arg).
-extern void ext_0067A670(void* self, int flag); // storeArgIntoFirstDword_006721B0
 
 // Once-init guard word (bit 0 = object constructed) and the static object itself.
 extern uint32_t mem_00ADC4E0;
@@ -1097,7 +988,7 @@ extern uint32_t mem_00ADC4DC;
 void fn_004949A0(void* out) {
     if ((mem_00ADC4E0 & 1u) == 0) {
         mem_00ADC4E0 |= 1u;
-        ext_0067A670(&mem_00ADC4DC, 0);
+        (static_cast<void>(0), ext_0067A670(&mem_00ADC4DC));
         // Vtable pointer of the constructed object (MSVC-specific RTTI slot, 0x0093EB54).
         mem_00ADC4DC = 0x0093EB54u;
     }
@@ -1107,7 +998,6 @@ void fn_004949A0(void* out) {
 
 // [0x00495030]
 namespace lift_00495030 {
-extern void* __thiscall ext_00494860(void* self, void* sret, int32_t index); // getStringAt
 extern uintptr_t mem_00924FE0;
 extern uintptr_t mem_00924FF4;
 
@@ -1136,7 +1026,6 @@ namespace lift_004D8BB0 {
 // @summary Forwards getAvailableTweakDescription(index) on the target RigEventData object and returns a copy of the resulting std::string.
 
 
-void* __thiscall ext_004D4230(void* self, void* out_str, int index);
 extern uintptr_t mem_00924FE0;
 extern uintptr_t mem_00924FF4;
 
@@ -1146,7 +1035,7 @@ using StringDtorFn = void(__thiscall*)(void* self);
 void* __thiscall fn_004D8BB0(void* /*self*/, void* out_str, void** obj_ptr, int index) {
     alignas(4) uint8_t temp_str[28]{};
     void* target = *obj_ptr;
-    void* res = ext_004D4230(target, temp_str, index);
+    void* res = ext_004D4230(target, temp_str, static_cast<uint32_t>(index));
     reinterpret_cast<StringCopyCtorFn>(mem_00924FE0)(out_str, res);
     reinterpret_cast<StringDtorFn>(mem_00924FF4)(temp_str);
     return out_str;
@@ -1190,7 +1079,6 @@ namespace lift_00515D20 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004AB2C0 (ExprParser::DynamicEnumType<NMData::BehaviourData>::getCompatibleBehaviourDescription).
 
-extern void* __thiscall ext_00515890(void* self, void* sret, int32_t index); // formatIndexedItemLabel_00515890
 extern void* mem_00924FE0;
 extern void* mem_00924FF4;
 
@@ -1203,7 +1091,7 @@ using StringDtor = void(__thiscall*)(void* self);
 
 void* __fastcall fn_00515D20(void* /*self*/, void* /*edx*/, void* sret, void** objPtr, int32_t index) {
     MsvcString temp{};
-    void* result = ext_00515890(*objPtr, &temp, index);
+    void* result = ext_00515890(*objPtr, &temp, static_cast<uint32_t>(index));
     reinterpret_cast<StringCopyCtor>(mem_00924FE0)(sret, result);
     reinterpret_cast<StringDtor>(mem_00924FF4)(&temp);
     return sret;
@@ -1216,7 +1104,6 @@ namespace lift_00515DB0 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004AB2C0 (ExprParser::DynamicEnumType<NMData::BehaviourData>::getCompatibleBehaviourDescription).
 
-extern void* __thiscall ext_00515A80(void* self, void* sret, int32_t index); // FormatIntWithLiteralPrefix
 extern void* mem_00924FE0;
 extern void* mem_00924FF4;
 
@@ -1229,7 +1116,7 @@ using StringDtor = void(__thiscall*)(void* self);
 
 void* __fastcall fn_00515DB0(void* /*self*/, void* /*edx*/, void* sret, void** objPtr, int32_t index) {
     MsvcString temp{};
-    void* result = ext_00515A80(*objPtr, &temp, index);
+    void* result = (static_cast<void>(index), ext_00515A80(*objPtr, static_cast<int32_t>(reinterpret_cast<uintptr_t>(&temp))));
     reinterpret_cast<StringCopyCtor>(mem_00924FE0)(sret, result);
     reinterpret_cast<StringDtor>(mem_00924FF4)(&temp);
     return sret;
@@ -1242,7 +1129,6 @@ namespace lift_005C85D0 {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004AB2C0 (ExprParser::DynamicEnumType<NMData::BehaviourData>::getCompatibleBehaviourDescription).
 
-extern void* __thiscall ext_005C3F40(void* self, void* sret, int32_t index); // getStringVectorElementOrEmpty
 extern void* mem_00924FE0;
 extern void* mem_00924FF4;
 
@@ -1264,7 +1150,6 @@ void* __fastcall fn_005C85D0(void* /*self*/, void* /*edx*/, void* sret, void** o
 
 // [0x00515BD0] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, ...>::vfunc_40 (122 bytes)
 namespace lift_00515BD0 {
-extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AEBE9C;
 extern uint32_t mem_00AEBE98;
 
@@ -1276,7 +1161,7 @@ void fn_00515BD0(uint32_t* out) {
     unsigned char* base = reinterpret_cast<unsigned char*>(out);
     if ((mem_00AEBE9C & 1) == 0) {
         mem_00AEBE9C |= 1;
-        ext_0067A670();
+        ext_0067A670(static_cast<void*>(nullptr));
         mem_00AEBE98 = 0x0095198Cu;
     }
     *reinterpret_cast<uint32_t*>(base + 0x04) = 0x00AEBE98u;
@@ -1292,7 +1177,6 @@ namespace lift_004D47A0 {
 
 extern uint32_t mem_00AE5CF8;
 extern uint32_t mem_00AE5CF4;
-extern void ext_0067A670(uint32_t* self); // storeArgIntoFirstDword_006721B0
 
 void ExprParser_DynamicEnumType_RigEventData_vfunc_40(uint32_t* out) {
     if ((mem_00AE5CF8 & 1u) == 0u) {
@@ -1306,7 +1190,6 @@ void ExprParser_DynamicEnumType_RigEventData_vfunc_40(uint32_t* out) {
 
 // [0x004D4A50] ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::vfunc_40 (122 bytes)
 namespace lift_004D4A50 {
-extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00AE5D00;
 extern int mem_00AE5CFC;
 
@@ -1319,7 +1202,7 @@ void fn_004D4A50(void* out) {
     if ((mem_00AE5D00 & 1) == 0) {
         mem_00AE5D00 |= 1;
         // Construct global object at mem_00AE5CFC (thiscall; receiver = &mem_00AE5CFC, one zeroed stack arg).
-        ext_0067A670();
+        ext_0067A670(static_cast<void*>(nullptr));
         // Install the object's vtable pointer.
         mem_00AE5CFC = 0x00948444;
     }
@@ -1331,7 +1214,6 @@ void fn_004D4A50(void* out) {
 
 // [0x00515C90] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, ...>::vfunc_40 (122 bytes)
 namespace lift_00515C90 {
-extern void ext_0067A670(void* self, uint32_t flag); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00AEBEA0; // static object storage; first dword becomes its vtable VA
 extern uint32_t mem_00AEBEA4; // one-time initialization guard word (bit 0)
 
@@ -1352,7 +1234,7 @@ extern uint32_t mem_00AEBEA4; // one-time initialization guard word (bit 0)
 void fn_00515C90(void* out) {
     if ((mem_00AEBEA4 & 1u) == 0u) {
         mem_00AEBEA4 |= 1u;
-        ext_0067A670(static_cast<void*>(&mem_00AEBEA0), 0u);
+        (static_cast<void>(0u), ext_0067A670(static_cast<void*>(&mem_00AEBEA0)));
         mem_00AEBEA0 = 0x00951A64u;
     }
     lift_field<uint32_t>(out, 4) = 0x00AEBEA0u;
@@ -1367,7 +1249,6 @@ namespace lift_005C47F0 {
 
 extern uint32_t mem_00B44424;
 extern uint32_t mem_00B44420;
-void __thiscall ext_0067A670(void* self);
 
 void __thiscall fn_005C47F0(void* self, uint32_t arg0) {
     (void)self;
@@ -1387,16 +1268,12 @@ namespace lift_004D51B0 {
 // @summary Validates the pointer argument: if its first dword is nonzero, raises via sub_0046C4E0; otherwise throws a fixed-message DerivedException.
 // @field ExprParser::DynamicEnumType +0x00 int field_0x00
 
-extern int ext_004D3CF0(void); // getInt440
-extern void ext_0046C4E0(void); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern const void* mem_009DEC1C;
 
 extern void fn_004D51B0(int* arg) {
     if (arg[0] != 0) {
-        (void)ext_004D3CF0();
+        (void)ext_004D3CF0(static_cast<void*>(nullptr));
         ext_0046C4E0();
     }
     alignas(16) unsigned char exc[16] = {};
@@ -1408,12 +1285,8 @@ extern void fn_004D51B0(int* arg) {
 // [0x00494DE0] ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_5 (47 bytes)
 namespace lift_00494DE0 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x0046C4E0: ExceptionWithMessage::throwDefaultMessage_0046C4E0 (Builds a default-message ExceptionWithMessage on the stack and throws it via _CxxThrowException.)
-extern void ext_0046C4E0(void* arg); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* obj, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
-extern void* ext_006AD970(void); // getIntField04
 
 // @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_26
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
@@ -1422,8 +1295,8 @@ extern void* ext_006AD970(void); // getIntField04
 void fn_00494DE0(void* self) {
     void* first = *reinterpret_cast<void**>(self);
     if (first != nullptr) {
-        void* msg = ext_006AD970();
-        ext_0046C4E0(msg);
+        void* msg = ext_006AD970(static_cast<void*>(nullptr));
+        (static_cast<void>(msg), ext_0046C4E0());
         return;
     }
     alignas(8) unsigned char exc[0x28];
@@ -1438,10 +1311,6 @@ namespace lift_005C8C60 {
 // @class ExprParser::DynamicEnumType
 // @summary Reads the object pointer behind its argument; if non-null, calls a helper and throws a default-message ExceptionWithMessage, otherwise throws a DerivedException. Never returns.
 
-int ext_005C3FB0(void* self);
-[[noreturn]] void ext_0046C4E0(int arg);
-void* ext_0046C3C0(void* self);
-[[noreturn]] void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
 
 extern const unsigned char mem_009DEC1C[];
 
@@ -1449,7 +1318,7 @@ void fn_005C8C60(void** arg) {
     void* obj = *arg;
     if (obj != nullptr) {
         int result = ext_005C3FB0(obj);
-        ext_0046C4E0(result);
+        (static_cast<void>(result), ext_0046C4E0());
     }
     unsigned char exceptionObject[0x28];
     ext_0046C3C0(exceptionObject);
@@ -1460,13 +1329,9 @@ void fn_005C8C60(void** arg) {
 // [0x004B9BC0] ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_5 (47 bytes)
 namespace lift_004B9BC0 {
 // Known callee 0x004B72D0: sub_004B72D0 (Auto-lifted identical-shape clone of 0x005C3FB0 (sub_005CF3E0).)
-extern void ext_004B72D0(); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
 // Known callee 0x0046C4E0: ExceptionWithMessage::throwDefaultMessage_0046C4E0 (Builds a default-message ExceptionWithMessage on the stack and throws it via _CxxThrowException.)
-extern void ext_0046C4E0(); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType::vfunc_5
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
@@ -1477,26 +1342,22 @@ void fn_004B9BC0(void* self) {
     if (value != 0) {
         // Original: result of sub_004B72D0 is pushed as the argument to sub_0046C4E0,
         // which throws an ExceptionWithMessage.
-        ext_004B72D0();
+        ext_004B72D0(static_cast<void*>(nullptr));
         ext_0046C4E0();
         return;
     }
     // Original: construct DerivedException in place, then _CxxThrowException.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004B9BC0
 
 // [0x004D4E50] ExprParser::DynamicEnumType<NMData::RigEventData, ...>::vfunc_5 (47 bytes)
 namespace lift_004D4E50 {
 // Known callee 0x004D3CE0: sub_004D3CE0 (7B, not yet lifted)
-extern void ext_004D3CE0(); // getInt43C
 // Known callee 0x0046C4E0: ExceptionWithMessage::throwDefaultMessage_0046C4E0 (Builds a default-message ExceptionWithMessage on the stack and throws it via _CxxThrowException.)
-extern void ext_0046C4E0(); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::RigEventData>::vfunc_5
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
@@ -1504,11 +1365,11 @@ extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // @field Unknown +0x00 void* field_0x00
 void fn_004D4E50(void* arg) {
     if (*reinterpret_cast<void**>(arg) != nullptr) {
-        ext_004D3CE0();
+        ext_004D3CE0(static_cast<void*>(nullptr));
         ext_0046C4E0();
     }
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004D4E50
 
@@ -1516,13 +1377,10 @@ void fn_004D4E50(void* arg) {
 namespace lift_00515EB0 {
 // Known callee 0x0046C4E0: ExceptionWithMessage::throwDefaultMessage_0046C4E0 (Builds a default-message ExceptionWithMessage on the stack and throws it via _CxxThrowException.)
 // Called with one stack argument (the value loaded from obj+0x0C).
-extern void ext_0046C4E0(uint32_t arg); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 // Thiscall: `this` is the exception object buffer.
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
 // Forwards (exception object, ThrowInfo*) to _CxxThrowException.
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType::vfunc_5
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
@@ -1533,7 +1391,7 @@ void fn_00515EB0(void* self) {
     void* obj = *static_cast<void**>(self);
     if (obj != nullptr) {
         uint32_t msg = lift_field<uint32_t>(obj, 0x0C);
-        ext_0046C4E0(msg);
+        (static_cast<void>(msg), ext_0046C4E0());
     }
 
     // Stack-allocated exception object (frame reserves 0x28 bytes).
@@ -1547,11 +1405,8 @@ void fn_00515EB0(void* self) {
 namespace lift_00516000 {
 // Known callee 0x0046C4E0: ExceptionWithMessage::throwDefaultMessage_0046C4E0 (Builds a default-message ExceptionWithMessage on the stack and throws it via _CxxThrowException.)
 // The caller pushes one dword before the call; the callee is documented as void(void), so the value is passed through but unused.
-extern void ext_0046C4E0(int32_t arg); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception in place with a fixed message and installs its vtable.)
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc_obj, const void* type_info); // thunk_MSVCR80__CxxThrowException
 // .rdata exception type info at 0x009DEC1C (address is pushed as the throw-info argument)
 extern const void* mem_009DEC1C;
 
@@ -1563,7 +1418,7 @@ extern const void* mem_009DEC1C;
 void fn_00516000(void* const* holder) {
     void* obj = *holder;
     if (obj != nullptr) {
-        ext_0046C4E0(lift_field<int32_t>(obj, 0x08));
+        (static_cast<void>(lift_field<int32_t>(obj, 0x08)), ext_0046C4E0());
     }
 
     alignas(8) uint8_t exc[0x28];
@@ -1574,8 +1429,6 @@ void fn_00516000(void* const* holder) {
 
 // [0x004AB3B0] ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_5 (47 bytes)
 namespace lift_004AB3B0 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_5
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
@@ -1583,16 +1436,12 @@ extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // @field ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}> +0x0 int field_0x00
 // @field ExprParser::DynamicEnumType +0x00 int field_0x00
 
-extern int ext_004A9CE0(void); // GetEntryCount
-extern void ext_0046C4E0(void); // ExceptionWithMessage::throwDefaultMessage_0046C4E0
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 extern const void* mem_009DEC1C;
 
 extern void fn_004AB3B0(int* arg) {
     if (arg[0] != 0) {
-        (void)ext_004A9CE0();
+        (void)ext_004A9CE0(static_cast<void*>(nullptr));
         ext_0046C4E0();
     }
     alignas(16) unsigned char exc[16] = {};
@@ -1606,22 +1455,19 @@ namespace lift_00494A60 {
 // @name ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_2
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x00603F00 (ExprParser::ReadMethodType<EffectorBase, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorBase::getTorque(void) const, 1>::vfunc_5).
-extern void ext_006AD970(); // getIntField04
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_00494A60(void* arg) {
     // Callee pops its single 4-byte argument (ret 4).
     void* const* slot = static_cast<void* const*>(arg);
     if (slot[0] != nullptr) {
-        ext_006AD970();
+        ext_006AD970(static_cast<void*>(nullptr));
         return;
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_00494A60
 
@@ -1632,8 +1478,6 @@ namespace lift_00494D50 {
 // @summary Auto-lifted identical-shape clone of 0x0046D950 (ExprParser::ReadMethodType<ImageExporter, int, getImageHeight, 0>::vfunc_3).
 // __fastcall matches the original __thiscall ABI for a single pointer argument
 // passed in ECX, with no stack arguments to clean up.
-extern int __fastcall ext_006AD970(void* self);  // SelectionBuffer::vfunc_21
-extern void __fastcall ext_0046C3C0(void* self); // sub_0046C3C0 (exception-helper ctor)
 
 // @field ExprParser::ValuePtrType +0x00 void* target
 int fn_00494D50(void* self) {
@@ -1648,7 +1492,7 @@ int fn_00494D50(void* self) {
         throw std::runtime_error("ReadMethodType<ImageExporter>::vfunc_3: null target");
     }
 
-    int result = ext_006AD970(target);
+    int result = static_cast<int>(reinterpret_cast<uintptr_t>(ext_006AD970(target)));
     return result != 0 ? 1 : 0;
 }
 } // namespace lift_00494D50
@@ -1660,8 +1504,6 @@ namespace lift_004AB370 {
 // @summary Auto-lifted identical-shape clone of 0x0046D950 (ExprParser::ReadMethodType<ImageExporter, int, getImageHeight, 0>::vfunc_3).
 // __fastcall matches the original __thiscall ABI for a single pointer argument
 // passed in ECX, with no stack arguments to clean up.
-extern int __fastcall ext_004A9CE0(void* self);  // SelectionBuffer::vfunc_21
-extern void __fastcall ext_0046C3C0(void* self); // sub_0046C3C0 (exception-helper ctor)
 
 // @field ExprParser::ValuePtrType +0x00 void* target
 int fn_004AB370(void* self) {
@@ -1676,7 +1518,7 @@ int fn_004AB370(void* self) {
         throw std::runtime_error("ReadMethodType<ImageExporter>::vfunc_3: null target");
     }
 
-    int result = ext_004A9CE0(target);
+    int result = static_cast<int>(ext_004A9CE0(target));
     return result != 0 ? 1 : 0;
 }
 } // namespace lift_004AB370
@@ -1687,10 +1529,6 @@ namespace lift_004AB650 {
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0049B5F0 (ExprParser::ReadMethodType<NMData::State>::vfunc_4 (NMData::State::getFileName)).
 // Known callees, declared with the signatures implied by their call sites in this function.
-extern const void* ext_004A9CE0(void* self);                  // sub_0049AA10 (thiscall, ecx = object); yields the state's file-name string
-extern void* ext_0046C500(void* dst, const void* src);        // StdStringCopyConstruct: copy-constructs std::string at dst from src
-extern void ext_0046C3C0(void* self);                         // sub_0046C3C0 (thiscall, ecx = exception object); constructs it
-extern void ext_006A6DD2(void* exc, const void* throwInfo);   // thunk_MSVCR80__CxxThrowException
 
 // Address of the RTTI ThrowInfo descriptor passed to the throw helper.
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -1705,8 +1543,8 @@ void* __stdcall fn_004AB650(void* dst, void* const* holder) {
         ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
-    const void* name = ext_004A9CE0(obj);
-    ext_0046C500(dst, name);
+    const void* name = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_004A9CE0(obj)));
+    ext_0046C500(dst, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(name)));
     return dst;
 }
 } // namespace lift_004AB650
@@ -1716,22 +1554,19 @@ namespace lift_004B9B50 {
 // @name ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x00603F00 (ExprParser::ReadMethodType<EffectorBase, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorBase::getTorque(void) const, 1>::vfunc_5).
-extern void ext_004B72D0(); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, bool, {public: bool __thiscall StateMachineEditor::FSMEditView::drawActions(void) const, 0}, 0> +0x00 void* field_0x00
 void fn_004B9B50(void* arg) {
     // Callee pops its single 4-byte argument (ret 4).
     void* const* slot = static_cast<void* const*>(arg);
     if (slot[0] != nullptr) {
-        ext_004B72D0();
+        ext_004B72D0(static_cast<void*>(nullptr));
         return;
     }
     // Null path: build a local error object (ext_0046C3C0) and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
 }
 } // namespace lift_004B9B50
 
@@ -1742,8 +1577,6 @@ namespace lift_004B9B80 {
 // @summary Auto-lifted identical-shape clone of 0x0046D950 (ExprParser::ReadMethodType<ImageExporter, int, getImageHeight, 0>::vfunc_3).
 // __fastcall matches the original __thiscall ABI for a single pointer argument
 // passed in ECX, with no stack arguments to clean up.
-extern int __fastcall ext_004B72D0(void* self);  // SelectionBuffer::vfunc_21
-extern void __fastcall ext_0046C3C0(void* self); // sub_0046C3C0 (exception-helper ctor)
 
 // @field ExprParser::ValuePtrType +0x00 void* target
 int fn_004B9B80(void* self) {
@@ -1769,10 +1602,6 @@ namespace lift_004B9D70 {
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0049B5F0 (ExprParser::ReadMethodType<NMData::State>::vfunc_4 (NMData::State::getFileName)).
 // Known callees, declared with the signatures implied by their call sites in this function.
-extern const void* ext_004B72D0(void* self);                  // sub_0049AA10 (thiscall, ecx = object); yields the state's file-name string
-extern void* ext_0046C500(void* dst, const void* src);        // StdStringCopyConstruct: copy-constructs std::string at dst from src
-extern void ext_0046C3C0(void* self);                         // sub_0046C3C0 (thiscall, ecx = exception object); constructs it
-extern void ext_006A6DD2(void* exc, const void* throwInfo);   // thunk_MSVCR80__CxxThrowException
 
 // Address of the RTTI ThrowInfo descriptor passed to the throw helper.
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -1787,8 +1616,8 @@ void* __stdcall fn_004B9D70(void* dst, void* const* holder) {
         ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
-    const void* name = ext_004B72D0(obj);
-    ext_0046C500(dst, name);
+    const void* name = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_004B72D0(obj)));
+    ext_0046C500(dst, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(name)));
     return dst;
 }
 } // namespace lift_004B9D70
@@ -1798,24 +1627,19 @@ namespace lift_004D4D50 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::vfunc_1
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004DEA00 (ExprParser::ReadMethodType<NMData::AnimationEventData, int, {public: int __thiscall NMData::AnimationEventData::getCopyFromReferenceObjectDummy(void) const, 0}, 0>::vfunc_1).
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 
-extern int __thiscall ext_004D3CE0(void* self); // getInt43C
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 double __stdcall fn_004D4D50(uint32_t* arg0) {
     uint32_t obj = *arg0;
     if (obj != 0) {
-        int val = ext_004D3CE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
+        int val = static_cast<int>(reinterpret_cast<uintptr_t>(ext_004D3CE0(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)))));
         return static_cast<double>(val);
     }
 
     uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return 0.0;
 }
 } // namespace lift_004D4D50
@@ -1827,8 +1651,6 @@ namespace lift_004D4DC0 {
 // @summary Auto-lifted identical-shape clone of 0x0046D950 (ExprParser::ReadMethodType<ImageExporter, int, getImageHeight, 0>::vfunc_3).
 // __fastcall matches the original __thiscall ABI for a single pointer argument
 // passed in ECX, with no stack arguments to clean up.
-extern int __fastcall ext_004D3CE0(void* self);  // SelectionBuffer::vfunc_21
-extern void __fastcall ext_0046C3C0(void* self); // sub_0046C3C0 (exception-helper ctor)
 
 // @field ExprParser::ValuePtrType +0x00 void* target
 int fn_004D4DC0(void* self) {
@@ -1843,7 +1665,7 @@ int fn_004D4DC0(void* self) {
         throw std::runtime_error("ReadMethodType<ImageExporter>::vfunc_3: null target");
     }
 
-    int result = ext_004D3CE0(target);
+    int result = static_cast<int>(reinterpret_cast<uintptr_t>(ext_004D3CE0(target)));
     return result != 0 ? 1 : 0;
 }
 } // namespace lift_004D4DC0
@@ -1854,10 +1676,6 @@ namespace lift_004D4E00 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0049B5F0 (ExprParser::ReadMethodType<NMData::State>::vfunc_4 (NMData::State::getFileName)).
 // Known callees, declared with the signatures implied by their call sites in this function.
-extern const void* ext_004D3CE0(void* self);                  // sub_0049AA10 (thiscall, ecx = object); yields the state's file-name string
-extern void* ext_0046C500(void* dst, const void* src);        // StdStringCopyConstruct: copy-constructs std::string at dst from src
-extern void ext_0046C3C0(void* self);                         // sub_0046C3C0 (thiscall, ecx = exception object); constructs it
-extern void ext_006A6DD2(void* exc, const void* throwInfo);   // thunk_MSVCR80__CxxThrowException
 
 // Address of the RTTI ThrowInfo descriptor passed to the throw helper.
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -1873,7 +1691,7 @@ void* __stdcall fn_004D4E00(void* dst, void* const* holder) {
         return dst; // not reached: the throw helper does not return
     }
     const void* name = ext_004D3CE0(obj);
-    ext_0046C500(dst, name);
+    ext_0046C500(dst, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(name)));
     return dst;
 }
 } // namespace lift_004D4E00
@@ -1885,17 +1703,13 @@ namespace lift_004D5060 {
 // @summary Auto-lifted identical-shape clone of 0x004CB5E0 (ExprParser::ReadMethodType<NMData::MetaBodyConstraintData, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall NMData::MetaBodyConstraintData::getLockTypeString(void) const, 0}, 0>::vfunc_0).
 
 
-extern int __thiscall ext_004D3CF0(void* self); // getInt440
-extern void __thiscall ext_006720C0(void* self, int value); // call_call_initStaticObjectTable
-extern void __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void* __thiscall fn_004D5060(void* self, void* out_val, void** obj_ptr) {
     (void)self;
     void* obj = *obj_ptr;
     if (obj != nullptr) {
-        int val = ext_004D3CF0(obj);
-        ext_006720C0(out_val, val);
+        int val = static_cast<int>(reinterpret_cast<uintptr_t>(ext_004D3CF0(obj)));
+        ext_006720C0(out_val, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
         return out_val;
     }
 
@@ -1913,8 +1727,6 @@ namespace lift_004D5120 {
 // @summary Auto-lifted identical-shape clone of 0x0046D950 (ExprParser::ReadMethodType<ImageExporter, int, getImageHeight, 0>::vfunc_3).
 // __fastcall matches the original __thiscall ABI for a single pointer argument
 // passed in ECX, with no stack arguments to clean up.
-extern int __fastcall ext_004D3CF0(void* self);  // SelectionBuffer::vfunc_21
-extern void __fastcall ext_0046C3C0(void* self); // sub_0046C3C0 (exception-helper ctor)
 
 // @field ExprParser::ValuePtrType +0x00 void* target
 int fn_004D5120(void* self) {
@@ -1929,7 +1741,7 @@ int fn_004D5120(void* self) {
         throw std::runtime_error("ReadMethodType<ImageExporter>::vfunc_3: null target");
     }
 
-    int result = ext_004D3CF0(target);
+    int result = static_cast<int>(reinterpret_cast<uintptr_t>(ext_004D3CF0(target)));
     return result != 0 ? 1 : 0;
 }
 } // namespace lift_004D5120
@@ -1940,10 +1752,6 @@ namespace lift_004D5160 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0049B5F0 (ExprParser::ReadMethodType<NMData::State>::vfunc_4 (NMData::State::getFileName)).
 // Known callees, declared with the signatures implied by their call sites in this function.
-extern const void* ext_004D3CF0(void* self);                  // sub_0049AA10 (thiscall, ecx = object); yields the state's file-name string
-extern void* ext_0046C500(void* dst, const void* src);        // StdStringCopyConstruct: copy-constructs std::string at dst from src
-extern void ext_0046C3C0(void* self);                         // sub_0046C3C0 (thiscall, ecx = exception object); constructs it
-extern void ext_006A6DD2(void* exc, const void* throwInfo);   // thunk_MSVCR80__CxxThrowException
 
 // Address of the RTTI ThrowInfo descriptor passed to the throw helper.
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -1959,7 +1767,7 @@ void* __stdcall fn_004D5160(void* dst, void* const* holder) {
         return dst; // not reached: the throw helper does not return
     }
     const void* name = ext_004D3CF0(obj);
-    ext_0046C500(dst, name);
+    ext_0046C500(dst, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(name)));
     return dst;
 }
 } // namespace lift_004D5160
@@ -1972,8 +1780,6 @@ namespace lift_00515B90 {
 // @field Unknown +0x20 uint32_t field_0x20
 
 
-extern void ext_0046C3C0(void* exc); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 extern void __stdcall fn_00515B90(void* const* self, void* arg) {
     uint8_t* target = static_cast<uint8_t*>(*self);
@@ -1988,7 +1794,7 @@ extern void __stdcall fn_00515B90(void* const* self, void* arg) {
     }
     alignas(16) uint8_t exc[0x28];
     ext_0046C3C0(exc);
-    ext_006A6DD2(exc, 0x009DEC1Cu);
+    ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009DEC1Cu)));
     return;
 }
 } // namespace lift_00515B90
@@ -1999,11 +1805,8 @@ namespace lift_00515E30 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x005DA9C0 (ExprParser::ReadMethodType<NMData::VideoPlaneData, int, getEndFrame>::vfunc_0).
 // Thiscall-style external: `self` is the out ValueType, `value` the int read from the object.
-extern void ext_006720C0(void* self, int value); // call_call_initStaticObjectTable
 // Exception-object constructor (thiscall; `self` is the storage for the exception object).
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // RTTI ThrowInfo for the exception thrown on a null handle (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -2021,7 +1824,7 @@ void* fn_00515E30(void* self, void* out, void* const* in) {
         return out;  // not reached: the throw above does not return
     }
 
-    ext_006720C0(out, lift_field<int>(obj, 0xC));
+    ext_006720C0(out, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<int>(obj, 0xC))));
     return out;
 }
 } // namespace lift_00515E30
@@ -2032,11 +1835,8 @@ namespace lift_00515F80 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x005DA9C0 (ExprParser::ReadMethodType<NMData::VideoPlaneData, int, getEndFrame>::vfunc_0).
 // Thiscall-style external: `self` is the out ValueType, `value` the int read from the object.
-extern void ext_006720C0(void* self, int value); // call_call_initStaticObjectTable
 // Exception-object constructor (thiscall; `self` is the storage for the exception object).
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // RTTI ThrowInfo for the exception thrown on a null handle (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -2054,30 +1854,26 @@ void* fn_00515F80(void* self, void* out, void* const* in) {
         return out;  // not reached: the throw above does not return
     }
 
-    ext_006720C0(out, lift_field<int>(obj, 0x8));
+    ext_006720C0(out, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<int>(obj, 0x8))));
     return out;
 }
 } // namespace lift_00515F80
 
 // [0x005161A0] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_3 (52 bytes)
 namespace lift_005161A0 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_3
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x00516580 (ExprParser::DynamicEnumType<EvolverRuntimeOptions>::vfunc_3).
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::DynamicEnumType +0x00 void* ptr
 // @field ExprParser::DynamicEnumType +0x08 uint32_t field_0x08
 bool fn_005161A0(void* arg) {
     void* p = *reinterpret_cast<void**>(arg);
     if (p == nullptr) {
-        ext_0046C3C0();   // constructs local exception object (sub_0046C3C0)
-        ext_006A6DD2();   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
+        ext_0046C3C0(static_cast<void*>(nullptr));   // constructs local exception object (sub_0046C3C0)
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));   // _CxxThrowException(&exc, ThrowInfo @ 0x009DEC1C)
         return false;     // unreachable
     }
     uint32_t v = lift_field<uint32_t>(p, 0xC);
@@ -2090,9 +1886,7 @@ namespace lift_00516550 {
 // @name ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_2
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x00508EB0 (ExprParser::ReadMethodType<NMData::Task, int, getID, 1>::vfunc_2).
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::ValuePtrType +0x00 void* field_0x00
 // @field NMData::Task +0x14 int field_0x14
@@ -2103,8 +1897,8 @@ int fn_00516550(void* self) {
         return lift_field<int>(task, 0x8);
     }
     // Null task: build the exception object and throw it.
-    ext_0046C3C0();
-    ext_006A6DD2();
+    ext_0046C3C0(static_cast<void*>(nullptr));
+    ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
     return 0; // not reached; the throw above does not return
 }
 } // namespace lift_00516550
@@ -2116,8 +1910,6 @@ namespace lift_005C8A40 {
 // @summary Auto-lifted identical-shape clone of 0x0046D950 (ExprParser::ReadMethodType<ImageExporter, int, getImageHeight, 0>::vfunc_3).
 // __fastcall matches the original __thiscall ABI for a single pointer argument
 // passed in ECX, with no stack arguments to clean up.
-extern int __fastcall ext_005C3FB0(void* self);  // SelectionBuffer::vfunc_21
-extern void __fastcall ext_0046C3C0(void* self); // sub_0046C3C0 (exception-helper ctor)
 
 // @field ExprParser::ValuePtrType +0x00 void* target
 int fn_005C8A40(void* self) {
@@ -2143,10 +1935,6 @@ namespace lift_005C8A80 {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0049B5F0 (ExprParser::ReadMethodType<NMData::State>::vfunc_4 (NMData::State::getFileName)).
 // Known callees, declared with the signatures implied by their call sites in this function.
-extern const void* ext_005C3FB0(void* self);                  // sub_0049AA10 (thiscall, ecx = object); yields the state's file-name string
-extern void* ext_0046C500(void* dst, const void* src);        // StdStringCopyConstruct: copy-constructs std::string at dst from src
-extern void ext_0046C3C0(void* self);                         // sub_0046C3C0 (thiscall, ecx = exception object); constructs it
-extern void ext_006A6DD2(void* exc, const void* throwInfo);   // thunk_MSVCR80__CxxThrowException
 
 // Address of the RTTI ThrowInfo descriptor passed to the throw helper.
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -2161,8 +1949,8 @@ void* __stdcall fn_005C8A80(void* dst, void* const* holder) {
         ext_006A6DD2(exc, reinterpret_cast<const void*>(kThrowInfoVA));
         return dst; // not reached: the throw helper does not return
     }
-    const void* name = ext_005C3FB0(obj);
-    ext_0046C500(dst, name);
+    const void* name = reinterpret_cast<const void*>(static_cast<uintptr_t>(ext_005C3FB0(obj)));
+    ext_0046C500(dst, static_cast<uint8_t>(reinterpret_cast<uintptr_t>(name)));
     return dst;
 }
 } // namespace lift_005C8A80
@@ -2170,9 +1958,7 @@ void* __stdcall fn_005C8A80(void* dst, void* const* holder) {
 // [0x00515E80] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_1 (45 bytes)
 namespace lift_00515E80 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception_object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType::vfunc_1
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
@@ -2198,10 +1984,8 @@ namespace lift_00515FD0 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (thiscall in the original; constructs an
 // ExceptionWithMessage-derived exception with a fixed message string and installs its vtable).
 // Original passes `this` in ECX with no stack args; here the object buffer is passed explicitly.
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to MSVCR80!_CxxThrowException).
 // Original pushes the ThrowInfo address and the exception object address, then calls the thunk (cdecl).
-[[noreturn]] void ext_006A6DD2(void* exceptionObject, const void* throwInfo);
 // Static ThrowInfo data for the exception type, original address 0x009DEC1C.
 extern uint8_t mem_009DEC1C[];
 
@@ -2232,10 +2016,6 @@ namespace lift_005164B0 {
 // @field ValueWrapper +0x04 void* field_0x04
 
 
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern void* __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void* __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 int __stdcall fn_005164B0(void* arg0) {
     uint32_t* esi = static_cast<uint32_t*>(arg0);
@@ -2249,7 +2029,7 @@ int __stdcall fn_005164B0(void* arg0) {
 
     uint32_t local_pair[2] = {0, 0};
     uint32_t val = *reinterpret_cast<uint32_t*>(obj + 0xC);
-    ext_006720C0(&local_pair[1], val);
+    ext_006720C0(&local_pair[1], reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
     ext_0041CF50(esi, local_pair);
 
     uint32_t ecx = local_pair[1];
@@ -2275,10 +2055,6 @@ namespace lift_005167F0 {
 // @field ValueWrapper +0x04 void* field_0x04
 
 
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern void* __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void* __thiscall ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo); // thunk_MSVCR80__CxxThrowException
 
 int __stdcall fn_005167F0(void* arg0) {
     uint32_t* esi = static_cast<uint32_t*>(arg0);
@@ -2292,7 +2068,7 @@ int __stdcall fn_005167F0(void* arg0) {
 
     uint32_t local_pair[2] = {0, 0};
     uint32_t val = *reinterpret_cast<uint32_t*>(obj + 0x8);
-    ext_006720C0(&local_pair[1], val);
+    ext_006720C0(&local_pair[1], reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
     ext_0041CF50(esi, local_pair);
 
     uint32_t ecx = local_pair[1];
@@ -2312,11 +2088,7 @@ int __stdcall fn_005167F0(void* arg0) {
 // [0x004D4AD0] ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::vfunc_42 (156 bytes)
 namespace lift_004D4AD0 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_004D3CF0(); // getInt440
-extern void ext_006720C0(); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType::vfunc_42
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
@@ -2361,13 +2133,9 @@ bool fn_004D4AD0(void* arg1) {
 // [0x004D4870] ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::vfunc_42 (156 bytes)
 namespace lift_004D4870 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x004D3CE0: sub_004D3CE0 (thiscall on held object, returns int key)
-extern void ext_004D3CE0(); // getInt43C
 // Known callee 0x006720C0: sub_006720C0 (thiscall ctor of temp holder from int key)
-extern void ext_006720C0(); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // Metadata: _ThrowInfo for DerivedException, passed to CxxThrowException.
 extern char mem_009DEC1C[];
 
@@ -2418,14 +2186,9 @@ namespace lift_00494BD0 {
 // @name ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_47
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004A47B0 (ExprParser::ReadMethodType<FSMEditView,int,getDrawDepth,0>::vfunc_47).
-extern void* ext_006AD970(void* self); // getIntField04
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
@@ -2466,20 +2229,12 @@ int fn_00494BD0(void* self) {
 
 // [0x00494E10] ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_42 (156 bytes)
 namespace lift_00494E10 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>::vfunc_42
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004D4AD0 (ExprParser::DynamicEnumType::vfunc_42).
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006AD970(); // getIntField04
-extern void ext_006720C0(); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::DynamicEnumType +0x00 void* field_0x00
 bool fn_00494E10(void* arg1) {
@@ -2520,20 +2275,12 @@ bool fn_00494E10(void* arg1) {
 
 // [0x004AB3E0] ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_42 (156 bytes)
 namespace lift_004AB3E0 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_42
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004D4AD0 (ExprParser::DynamicEnumType::vfunc_42).
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_004A9CE0(); // GetEntryCount
-extern void ext_006720C0(); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::DynamicEnumType +0x00 void* field_0x00
 bool fn_004AB3E0(void* arg1) {
@@ -2577,14 +2324,9 @@ namespace lift_004AB520 {
 // @name ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>::vfunc_47
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A47B0 (ExprParser::ReadMethodType<FSMEditView,int,getDrawDepth,0>::vfunc_47).
-extern void* ext_004A9CE0(void* self); // GetEntryCount
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
@@ -2602,7 +2344,7 @@ int fn_004AB520(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = ext_004A9CE0(lift_field<void*>(self, 0x00));
+    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(lift_field<void*>(self, 0x00))));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2628,14 +2370,9 @@ namespace lift_004B9C90 {
 // @name ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_47
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004A47B0 (ExprParser::ReadMethodType<FSMEditView,int,getDrawDepth,0>::vfunc_47).
-extern void* ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
@@ -2653,7 +2390,7 @@ int fn_004B9C90(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = ext_004B72D0(lift_field<void*>(self, 0x00));
+    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(lift_field<void*>(self, 0x00))));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2676,20 +2413,12 @@ int fn_004B9C90(void* self) {
 
 // [0x004B9DC0] ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_42 (156 bytes)
 namespace lift_004B9DC0 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::vfunc_42
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004D4AD0 (ExprParser::DynamicEnumType::vfunc_42).
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_004B72D0(); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
-extern void ext_006720C0(); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::DynamicEnumType +0x00 void* field_0x00
 bool fn_004B9DC0(void* arg1) {
@@ -2733,14 +2462,9 @@ namespace lift_004D4FC0 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>::vfunc_47
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A47B0 (ExprParser::ReadMethodType<FSMEditView,int,getDrawDepth,0>::vfunc_47).
-extern void* ext_004D3CE0(void* self); // getInt43C
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
@@ -2784,14 +2508,9 @@ namespace lift_004D5280 {
 // @name ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>::vfunc_47
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A47B0 (ExprParser::ReadMethodType<FSMEditView,int,getDrawDepth,0>::vfunc_47).
-extern void* ext_004D3CF0(void* self); // getInt440
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
@@ -2832,20 +2551,12 @@ int fn_004D5280(void* self) {
 
 // [0x005C8C90] ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_42 (156 bytes)
 namespace lift_005C8C90 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_42
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004D4AD0 (ExprParser::DynamicEnumType::vfunc_42).
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_005C3FB0(); // TableFindStringIndex
-extern void ext_006720C0(); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @field ExprParser::DynamicEnumType +0x00 void* field_0x00
 bool fn_005C8C90(void* arg1) {
@@ -2889,14 +2600,9 @@ namespace lift_005C8E70 {
 // @name ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>::vfunc_47
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x004A47B0 (ExprParser::ReadMethodType<FSMEditView,int,getDrawDepth,0>::vfunc_47).
-extern void* ext_005C3FB0(void* self); // TableFindStringIndex
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // @field ValuePtrType +0x00 void* field_0x00
 // @field ValuePtrType +0x04 void* field_0x04
@@ -2914,7 +2620,7 @@ int fn_005C8E70(void* self) {
     alignas(8) uint8_t a[8] = {};
     alignas(8) uint8_t b[8] = {};
 
-    void* r = ext_005C3FB0(lift_field<void*>(self, 0x00));
+    void* r = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(lift_field<void*>(self, 0x00))));
     ext_006720C0(a, r);
 
     ext_0041CF50(self, b);
@@ -2938,11 +2644,8 @@ int fn_005C8E70(void* self) {
 // [0x00516230] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>::vfunc_42 (154 bytes)
 namespace lift_00516230 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006720C0: sub_006720C0 (18B, thiscall: writes a handle into *self from one stack argument)
-extern void ext_006720C0(void* self, void* arg); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception_object, void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info data for the exception raised on a null reference.
 extern char mem_009DEC1C[];
 
@@ -2985,11 +2688,8 @@ BOOLEAN fn_00516230(void* self, void** arg1, void* arg2) {
 // [0x00516610]
 namespace lift_00516610 {
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006720C0: sub_006720C0 (thiscall: out-holder in ecx, one stack argument)
-extern void ext_006720C0(void* holder, void* arg); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // RTTI/ThrowInfo descriptor pushed for the throw below.
 extern const char mem_009DEC1C[];
 
@@ -3040,13 +2740,9 @@ bool __stdcall fn_00516610(void* arg1, int arg2) {
 // [0x00515EE0]
 namespace lift_00515EE0 {
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (thiscall; self in ecx, other on stack)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception in place, returns self)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006720C0: sub_006720C0 (18B, unlifted; fills the temp object at ecx from one stack argument)
-extern void* ext_006720C0(void* temp, uint32_t value); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk to _CxxThrowException; never returns)
-extern void ext_006A6DD2(void* exc, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 // RTTI ThrowInfo for DerivedException, referenced as an immediate at 0x009DEC1C
 extern char mem_009DEC1C[];
 
@@ -3068,7 +2764,7 @@ void fn_00515EE0(void* self, int value) {
     // Temp object built from src+0x0C; wrapper's +0x04 slot holds the temp pointer.
     void* temp = nullptr;
     void* wrapper[2] = {nullptr, nullptr};
-    ext_006720C0(&temp, lift_field<uint32_t>(src, 0x0C));
+    ext_006720C0(&temp, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(src, 0x0C))));
     wrapper[1] = temp;
     ext_0041CF50(self, wrapper);
 
@@ -3089,10 +2785,6 @@ void fn_00515EE0(void* self, int value) {
 
 // [0x00516030] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, ...>::vfunc_44 (157 bytes)
 namespace lift_00516030 {
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern void ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 
 // Two-slot temporary built by ext_006720C0 and consumed by ext_0041CF50.
 // field_0x00 is the value returned by the vtable slot 0x70 path; field_0x04 is an
@@ -3123,13 +2815,13 @@ uint32_t fn_00516030(void* holder, void* arg2) {
         // Exception object size is not recoverable from the listing, so a conservative buffer is used.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return 0; // not reached: the CRT throw does not return
     }
 
     uint32_t value = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(inner) + 0x08);
     LiftPairTemp tmp{};
-    ext_006720C0(&tmp, value);
+    ext_006720C0(&tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
 
     ext_0041CF50(holder, &tmp);
 
@@ -3150,13 +2842,9 @@ uint32_t fn_00516030(void* holder, void* arg2) {
 // [0x005160D0] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, ...>::vfunc_46 (157 bytes)
 namespace lift_005160D0 {
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception object, installs vtable)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006720C0: sub_006720C0 (18B; thiscall ctor-like helper, self = temp object, one stack arg)
-extern void ext_006720C0(void* self, void* arg); // call_call_initStaticObjectTable
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT thunk to _CxxThrowException)
-extern void ext_006A6DD2(void* exc, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info referenced by the original throw path (push 0x9dec1c)
 extern char mem_009DEC1C[];
 
@@ -3205,13 +2893,9 @@ namespace lift_005162D0 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004B1C00 (ExprParser::ReadMethodType<GraphEntryData,int,getColor>::vfunc_44).
 // Known callee 0x006720C0: thiscall constructor of a temporary 8-byte value holder, built from one dword.
-extern void ext_006720C0(void* self, uint32_t value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self).
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception object in place).
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException(obj, throwInfo)).
-extern void ext_006A6DD2(void* exceptionObj, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // RTTI/ThrowInfo address for the exception raised on a null source (VA 0x009DEC1C).
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -3235,7 +2919,7 @@ int fn_005162D0(void* self, void* out) {
     // Temporary value holder built from the source's dword at +0x20.
     uint32_t value = lift_field<uint32_t>(src, 0xC);
     alignas(8) uint8_t tmp[8];
-    ext_006720C0(tmp, value);
+    ext_006720C0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
     ext_0041CF50(self, tmp);
 
     // Destroy temporary: release tmp.field_0x04 via its vtable slot 0x78, passing &tmp.
@@ -3260,13 +2944,9 @@ namespace lift_00516370 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004B1C00 (ExprParser::ReadMethodType<GraphEntryData,int,getColor>::vfunc_44).
 // Known callee 0x006720C0: thiscall constructor of a temporary 8-byte value holder, built from one dword.
-extern void ext_006720C0(void* self, uint32_t value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self).
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception object in place).
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException(obj, throwInfo)).
-extern void ext_006A6DD2(void* exceptionObj, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // RTTI/ThrowInfo address for the exception raised on a null source (VA 0x009DEC1C).
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -3290,7 +2970,7 @@ int fn_00516370(void* self, void* out) {
     // Temporary value holder built from the source's dword at +0x20.
     uint32_t value = lift_field<uint32_t>(src, 0xC);
     alignas(8) uint8_t tmp[8];
-    ext_006720C0(tmp, value);
+    ext_006720C0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
     ext_0041CF50(self, tmp);
 
     // Destroy temporary: release tmp.field_0x04 via its vtable slot 0x78, passing &tmp.
@@ -3315,13 +2995,9 @@ namespace lift_00516410 {
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentIndividualIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentIndividualIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumIndividuals(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getIndividualDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x004B1C00 (ExprParser::ReadMethodType<GraphEntryData,int,getColor>::vfunc_44).
 // Known callee 0x006720C0: thiscall constructor of a temporary 8-byte value holder, built from one dword.
-extern void ext_006720C0(void* self, uint32_t value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (self-assignment guarded copy; returns self).
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (constructs exception object in place).
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk to _CxxThrowException(obj, throwInfo)).
-extern void ext_006A6DD2(void* exceptionObj, const void* throwInfo); // thunk_MSVCR80__CxxThrowException
 
 // RTTI/ThrowInfo address for the exception raised on a null source (VA 0x009DEC1C).
 static constexpr uintptr_t kThrowInfoVA = 0x009DEC1CU;
@@ -3345,7 +3021,7 @@ int fn_00516410(void* self, void* out) {
     // Temporary value holder built from the source's dword at +0x20.
     uint32_t value = lift_field<uint32_t>(src, 0xC);
     alignas(8) uint8_t tmp[8];
-    ext_006720C0(tmp, value);
+    ext_006720C0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
     ext_0041CF50(self, tmp);
 
     // Destroy temporary: release tmp.field_0x04 via its vtable slot 0x78, passing &tmp.
@@ -3366,18 +3042,10 @@ int fn_00516410(void* self, void* out) {
 
 // [0x005166B0] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_43 (157 bytes)
 namespace lift_005166B0 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_43
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x00516030 (ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions>::vfunc_44).
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern void ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 
 // Two-slot temporary built by ext_006720C0 and consumed by ext_0041CF50.
 // field_0x00 is the value returned by the vtable slot 0x70 path; field_0x04 is an
@@ -3405,13 +3073,13 @@ uint32_t fn_005166B0(void* holder, void* arg2) {
         // Exception object size is not recoverable from the listing, so a conservative buffer is used.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return 0; // not reached: the CRT throw does not return
     }
 
     uint32_t value = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(inner) + 0x08);
     LiftPairTemp tmp{};
-    ext_006720C0(&tmp, value);
+    ext_006720C0(&tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
 
     ext_0041CF50(holder, &tmp);
 
@@ -3431,18 +3099,10 @@ uint32_t fn_005166B0(void* holder, void* arg2) {
 
 // [0x00516750] ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_45 (157 bytes)
 namespace lift_00516750 {
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
-extern void ext_0046C3C0(); // DerivedException::DerivedException
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 
 // @name ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>::vfunc_45
 // @class ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions, &public: int __thiscall NMData::EvolverRuntimeOptions::getCurrentTaskIndex(void) const, &public: void __thiscall NMData::EvolverRuntimeOptions::setCurrentTaskIndex(int), &public: int __thiscall NMData::EvolverRuntimeOptions::getNumTasks(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::EvolverRuntimeOptions::getTaskDescription(int) const>
 // @summary Auto-lifted identical-shape clone of 0x00516030 (ExprParser::DynamicEnumType<NMData::EvolverRuntimeOptions>::vfunc_44).
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
-extern void ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void ext_0046C3C0(void* self); // DerivedException::DerivedException
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 
 // Two-slot temporary built by ext_006720C0 and consumed by ext_0041CF50.
 // field_0x00 is the value returned by the vtable slot 0x70 path; field_0x04 is an
@@ -3470,13 +3130,13 @@ uint32_t fn_00516750(void* holder, void* arg2) {
         // Exception object size is not recoverable from the listing, so a conservative buffer is used.
         alignas(8) uint8_t exc[16] = {};
         ext_0046C3C0(exc);
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return 0; // not reached: the CRT throw does not return
     }
 
     uint32_t value = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(inner) + 0x08);
     LiftPairTemp tmp{};
-    ext_006720C0(&tmp, value);
+    ext_006720C0(&tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
 
     ext_0041CF50(holder, &tmp);
 
@@ -3500,15 +3160,10 @@ namespace lift_00494A90 {
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_006AD970(void* self); // getIntField04
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3563,15 +3218,10 @@ namespace lift_00494B30 {
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_006AD970(void* self); // getIntField04
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3626,15 +3276,10 @@ namespace lift_00494EB0 {
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_006AD970(void* self); // getIntField04
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3689,15 +3334,10 @@ namespace lift_00494F50 {
 // @class ExprParser::DynamicEnumType<RigManager, &public: int __thiscall RigManager::getRigTypeIndex(void) const, &public: void __thiscall RigManager::setRigTypeIndex(int), &public: int __thiscall RigManager::getNumAvailableRigTypes(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall RigManager::getRigTypeNameFromIndex(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_006AD970(void* self); // getIntField04
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3752,15 +3392,10 @@ namespace lift_004AB480 {
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004A9CE0(void* self); // GetEntryCount
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3793,7 +3428,7 @@ void* fn_004AB480(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004A9CE0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -3815,15 +3450,10 @@ namespace lift_004AB6A0 {
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004A9CE0(void* self); // GetEntryCount
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3856,7 +3486,7 @@ void* fn_004AB6A0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004A9CE0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -3878,15 +3508,10 @@ namespace lift_004AB740 {
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004A9CE0(void* self); // GetEntryCount
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3919,7 +3544,7 @@ void* fn_004AB740(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004A9CE0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -3941,15 +3566,10 @@ namespace lift_004AB7E0 {
 // @class ExprParser::DynamicEnumType<NMData::BehaviourData, {public: int __thiscall NMData::BehaviourData::getBehaviourNameIndex(void) const, 0}, {public: void __thiscall NMData::BehaviourData::setBehaviourNameIndex(int), 0}, {public: int __thiscall NMData::BehaviourData::getNumCompatibleBehaviours(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::BehaviourData::getCompatibleBehaviourDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004A9CE0(void* self); // GetEntryCount
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -3982,7 +3602,7 @@ void* fn_004AB7E0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004A9CE0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004A9CE0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4004,15 +3624,10 @@ namespace lift_004B9BF0 {
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4045,7 +3660,7 @@ void* fn_004B9BF0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004B72D0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4067,15 +3682,10 @@ namespace lift_004B9E60 {
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4108,7 +3718,7 @@ void* fn_004B9E60(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004B72D0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4130,15 +3740,10 @@ namespace lift_004B9F00 {
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4171,7 +3776,7 @@ void* fn_004B9F00(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004B72D0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4193,15 +3798,10 @@ namespace lift_004B9FA0 {
 // @class ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004B72D0(void* self); // ExprParser::DynamicEnumType<NMData::MaterialPair, &public: int __thiscall NMData::MaterialPair::getMaterialInteractionIndex(void) const, &public: void __thiscall NMData::MaterialPair::setMaterialInteractionIndex(int), &public: int __thiscall NMData::MaterialPair::getNumListedMaterialInteractions(void) const, &public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::MaterialPair::getListedMaterialInteraction(int) const>::TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4234,7 +3834,7 @@ void* fn_004B9FA0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_004B72D0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004B72D0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4256,15 +3856,10 @@ namespace lift_004D4910 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CE0(void* self); // getInt43C
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4319,15 +3914,10 @@ namespace lift_004D49B0 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CE0(void* self); // getInt43C
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4382,15 +3972,10 @@ namespace lift_004D4B70 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CF0(void* self); // getInt440
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4445,15 +4030,10 @@ namespace lift_004D4C10 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CF0(void* self); // getInt440
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4508,15 +4088,10 @@ namespace lift_004D4CB0 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CF0(void* self); // getInt440
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4571,15 +4146,10 @@ namespace lift_004D4E80 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CE0(void* self); // getInt43C
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4634,15 +4204,10 @@ namespace lift_004D4F20 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTypeNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTypeNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTypes(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableRigTypeName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CE0(void* self); // getInt43C
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4697,15 +4262,10 @@ namespace lift_004D51E0 {
 // @class ExprParser::DynamicEnumType<NMData::RigEventData, {public: int __thiscall NMData::RigEventData::getTweakNameIndex(void) const, 0}, {public: void __thiscall NMData::RigEventData::setTweakNameIndex(int), 0}, {private: int __thiscall NMData::RigEventData::getNumAvailableTweaks(void) const, 0}, {private: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::RigEventData::getAvailableTweakDescription(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_004D3CF0(void* self); // getInt440
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4760,15 +4320,10 @@ namespace lift_005C8AD0 {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_005C3FB0(void* self); // TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4801,7 +4356,7 @@ void* fn_005C8AD0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_005C3FB0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4823,15 +4378,10 @@ namespace lift_005C8B70 {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_005C3FB0(void* self); // TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4864,7 +4414,7 @@ void* fn_005C8B70(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_005C3FB0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4886,15 +4436,10 @@ namespace lift_005C8D30 {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_005C3FB0(void* self); // TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4927,7 +4472,7 @@ void* fn_005C8D30(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_005C3FB0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.
@@ -4949,15 +4494,10 @@ namespace lift_005C8DD0 {
 // @class ExprParser::DynamicEnumType<NMData::CollisionModelDataBase, {public: int __thiscall NMData::CollisionModelDataBase::getMaterialNameIndex(void) const, 0}, {public: void __thiscall NMData::CollisionModelDataBase::setMaterialNameIndex(int), 0}, {public: int __thiscall NMData::CollisionModelDataBase::getNumListedMaterialNames(void) const, 0}, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> __thiscall NMData::CollisionModelDataBase::getListedMaterialName(int) const, 0}>
 // @summary Auto-lifted identical-shape clone of 0x0046D3F0 (ExprParser::ReadMethodType<ImageExporter, std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, {public: class std::basic_string<char, std::char_traits<char>, std::allocator<char>> const & __thiscall ImageExporter::getDestination(void) const, 0}, 0>::vfunc_43).
 // Known callee 0x0042F6E0: sub_0042F6E0 (thiscall, ecx = src, returns eax)
-extern void* ext_005C3FB0(void* self); // TableFindStringIndex
 // Known callee 0x006720E0: sub_006720E0 (thiscall, ecx = &tmp, stack arg = value; constructs tmp)
-extern void* ext_006720C0(void* self, void* value); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
-extern void* ext_0046C3C0(void* self); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* object, const void* throw_info); // thunk_MSVCR80__CxxThrowException
 // Throw info for the null-source exception path (0x009DEC1C).
 extern char mem_009DEC1C;
 
@@ -4990,7 +4530,7 @@ void* fn_005C8DD0(void* self, void* arg2) {
 
     // Build temporary {field_0x00, field_0x04} from the source value.
     alignas(8) unsigned char tmp[8] = {};
-    void* value = ext_005C3FB0(src);
+    void* value = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005C3FB0(src)));
     ext_006720C0(tmp, value);
 
     // Assign into self, then release the temporary's field_0x04 if present.

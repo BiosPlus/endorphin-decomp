@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_4C0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
@@ -83,7 +84,6 @@ void fn_004C0340() {
 namespace lift_004CCAF0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_004CC720(void* self); // NMData::MetaBodyConstraintData::propagateChildState
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_004CCAF0(void* self) {
@@ -98,7 +98,6 @@ void fn_004CCAF0(void* self) {
 namespace lift_004CCB00 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_004CC9E0(void* self); // NMData::MetaBodyConstraintData::dispatchFlaggedRange
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_004CCB00(void* self) {

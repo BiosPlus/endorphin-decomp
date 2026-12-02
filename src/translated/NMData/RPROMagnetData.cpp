@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/RPROMagnetData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -25,9 +26,6 @@ std::string* fn_00584F50(std::string* out) {
 
 // [0x005E2470] NMData::RPROMagnetData::vfunc_54 (128 bytes)
 namespace lift_005E2470 {
-extern void ext_005B5780(void* self, int arg); // ctor_005B5780
-extern void ext_005E0380(void* self, void* arg); // applyStringsIfSubEnabled_005E0380
-extern void ext_006A6C87(const void* fn);
 extern int mem_00B45E0C;
 extern unsigned char mem_00B45E04;
 
@@ -38,7 +36,7 @@ extern unsigned char mem_00B45E04;
 void fn_005E2470(void* self) {
     if ((mem_00B45E0C & 1) == 0) {
         mem_00B45E0C |= 1;
-        ext_005B5780((void*)0x00B45DC0, 12);
+        ext_005B5780((void*)0x00B45DC0, static_cast<uint32_t>(12));
         ext_006A6C87((const void*)0x0091E460);
     }
     ext_005E0380(self, (void*)0x00B45DC0);
@@ -49,13 +47,9 @@ void fn_005E2470(void* self) {
 // [0x005EC2D0] NMData::RPROMagnetData::vfunc_22 (80 bytes)
 namespace lift_005EC2D0 {
 // Known callee 0x006404E0: sub_006404E0 (224B, thiscall-style: ecx = arg1, one stack argument, returns object in EAX).
-extern void* __fastcall ext_006404E0(void* ecx, uint32_t arg); // createChild_006404E0
 // Known callee 0x005EB5A0: NMData::RelationshipData::vfunc_22 (752B, thiscall: this = self, one stack argument).
-extern void __thiscall ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
 // Known callee 0x00640110: sub_00640110 (296B, thiscall-style: ecx = object, one stack argument, returns object in EAX).
-extern void* __fastcall ext_00640110(void* ecx, uint32_t arg); // findOrCreateChild_00640110
 // Known callee 0x00640A80: ResetChildNameFromBool (cdecl: child object, bool flag).
-extern void ext_00640A80(void* child, uint8_t flag); // ResetChildNameFromBool
 extern int mem_00A9F724;
 extern int mem_00A9F1E8;
 
@@ -69,15 +63,15 @@ void* __fastcall fn_005EC2D0(void* ecx, void* arg1) {
     auto* self = static_cast<uint8_t*>(ecx);
 
     uint32_t tag = static_cast<uint32_t>(mem_00A9F1E8);
-    void* obj = ext_006404E0(arg1, tag);
+    void* obj = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(tag)));
 
     ext_005EB5A0(self, obj);
 
     if (lift_field<uint8_t>(self, 0x178) == 0) {
         uint32_t value = static_cast<uint32_t>(mem_00A9F724);
-        void* child = ext_00640110(obj, value);
+        void* child = ext_00640110(obj, reinterpret_cast<const char*>(static_cast<uintptr_t>(value)));
         uint8_t flag = lift_field<uint8_t>(self, 0x178);
-        ext_00640A80(child, flag);
+        (static_cast<void>(flag), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(child))));
     }
 
     return arg1;

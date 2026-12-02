@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMCMultilineEditDlg.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x006B7D60] NMCMultilineEditDlg::vfunc_87 (40 bytes)
@@ -41,8 +42,6 @@ namespace lift_006B7CA0 {
 // @field NMCMultilineEditDlg +0x7c int lineCount
 // @field NMCMultilineEditDlg +0x88 void* field_0x88
 
-extern void ext_006A5FC8(void); // thunk_MFC80_ord_4580
-extern void ext_006A5F50(void); // thunk_MFC80_ord_6067
 extern uint32_t mem_0092431C;
 extern uint32_t mem_00924CA0;
 extern uint32_t mem_00924CD8;
@@ -54,7 +53,7 @@ extern int fn_006B7CA0(void* self) {
     typedef void (__thiscall *InsertFn)(void*, int, int);
     typedef int (__thiscall *Fn876)(void*);
     char* base = (char*)self;
-    ext_006A5FC8();
+    ext_006A5FC8(static_cast<void*>(nullptr));
     void* str = base + 0x74;
     auto getLen = *(GetLenFn*)&mem_0092431C;
     auto getAt = *(GetAtFn*)&mem_00924CA0;
@@ -79,7 +78,7 @@ extern int fn_006B7CA0(void* self) {
     }
     int v = fn876(str);
     (void)v;
-    ext_006A5F50();
+    ext_006A5F50(static_cast<void*>(nullptr), static_cast<const char*>(nullptr));
     return 1;
 }
 } // namespace lift_006B7CA0

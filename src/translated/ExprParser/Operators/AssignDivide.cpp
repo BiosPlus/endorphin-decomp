@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/AssignDivide.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A10F0] ExprParser::Operators::AssignDivide::vfunc_3 (324 bytes)
 namespace lift_006A10F0 {
@@ -14,14 +15,10 @@ static R vcall(void* obj, uintptr_t byteOffset, Args... args) {
 
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy: if other differs, releases the current field_0x04 via vtable slot 0x78, copies other's field_0x04, then sets field_0x00 to the value written by other's field_0x04 vtable slot 0x70 (0 when that pointer is null). Returns self.)
 // Signature: void* __thiscall fn_0041CF50(void* self, void* other)
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x004ECB40: sub_004ECB40 (247B). Inferred: thiscall, one out-pointer argument, returns a token pointer.
-extern void* __thiscall ext_004ECB40(void* self, void* out); // cloneAndQueryHandlePair
 // Known callee 0x00672040: sub_00672040 (Auto-lifted identical-shape clone of 0x0052EF20 (CompoundRenderable::vfunc_7).)
 // Signature: void __thiscall fn_00672040(void* self)
-extern void __thiscall ext_00672040(void* self); // CompoundRenderable::vfunc_7
 // Known callee 0x00672080: sub_00672080 (18B). Inferred: thiscall on a temp token buffer with one float argument.
-extern void __thiscall ext_00672080(void* self, float value); // call_call_initStaticObjectTable
 
 // @name ExprParser::Operators::AssignDivide::vfunc_3
 // @class ExprParser::Operators::AssignDivide

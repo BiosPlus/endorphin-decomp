@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Cosh.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // [0x006A1A10] ExprParser::Operators::Cosh::vfunc_3 (56 bytes)

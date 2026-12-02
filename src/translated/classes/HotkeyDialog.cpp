@@ -1,18 +1,15 @@
 // Translated C++20 unit: src/translated/classes/HotkeyDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "HotkeyDialog.h"
 #include <cstdint>
 
 // [0x004201B0] HotkeyDialog::vfunc_63 (299 bytes)
 namespace lift_004201B0 {
 // Known callee 0x006A5F44: thunk_MFC80_ord_1794 (IAT jump thunk forwarding to MFC80!ord_1794.)
-extern void ext_006A5F44(void* pDX, uint32_t nID, void* ctrl); // thunk_MFC80_ord_1794
 // Known callee 0x006A63FA: thunk_MFC80_ord_2882 (CListCtrl::GetItemText-style; hidden CString return buffer, returns it in eax.)
-extern void* ext_006A63FA(void* self, void* retbuf, int32_t nItem, int32_t nSubItem); // thunk_MFC80_ord_2882
 // Known callee 0x004271F0: isStringNotEqualToGlobalName (stdcall; ecx is not consumed by the callee.)
-extern bool ext_004271F0(const void* str); // isStringNotEqualToGlobalName
 // Known callee 0x006A5FDA: thunk_MFC80_ord_2164 (IAT jump thunk forwarding to MFC80!ord_2164.)
-extern void ext_006A5FDA(void* self, int32_t flag); // thunk_MFC80_ord_2164
 extern uint32_t mem_00924FB0; // MSVCP80 operator!=(const std::string&, const char*)
 extern uint32_t mem_00925694; // USER32!SendMessageA
 extern uint32_t mem_00924300; // MFC80!ord_876 (CString::operator LPCTSTR)
@@ -32,9 +29,9 @@ extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string
 void fn_004201B0(void* self, void* pDX) {
     auto* base = static_cast<uint8_t*>(self);
 
-    ext_006A5F44(pDX, 0x433u, base + 0x74);
-    ext_006A5F44(pDX, 0x473u, base + 0xCC);
-    ext_006A5F44(pDX, 0x474u, base + 0x128);
+    ext_006A5F44(pDX, static_cast<int>(0x433u), base + 0x74);
+    ext_006A5F44(pDX, static_cast<int>(0x473u), base + 0xCC);
+    ext_006A5F44(pDX, static_cast<int>(0x474u), base + 0x128);
 
     using StrNotEqCStr_t = bool(__cdecl*)(const void* lhs, const char* rhs);
     auto str_ne = reinterpret_cast<StrNotEqCStr_t>(static_cast<uintptr_t>(mem_00924FB0));
@@ -84,14 +81,6 @@ namespace lift_00421AC0 {
 
 extern uint32_t mem_00925694;
 
-uint32_t __thiscall ext_006A6418(void* self);
-void __thiscall ext_004216F0(void* self);
-uint32_t __thiscall ext_0041FEA0(void* self);
-uint32_t __thiscall ext_0041FEC0(void* self, int32_t* pIndex);
-void __thiscall ext_0041FEF0(void* self, uint32_t arg);
-uintptr_t __stdcall ext_006A5E00(uint32_t hwnd);
-void* __thiscall ext_0041FF10(void* self);
-uint32_t __thiscall ext_006A5F7A(void* self, void* msg);
 
 using SendMessageA_t = uint32_t(__stdcall*)(void* hWnd, uint32_t Msg, uint32_t wParam, uint32_t lParam);
 using PreTranslateMessage_t = uint32_t(__thiscall*)(void* self, void* msg);
@@ -112,17 +101,17 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
 
         if (wParam == 0x71) {
             void* listView = static_cast<uint8_t*>(self) + 0x74;
-            int32_t index = static_cast<int32_t>(ext_0041FEA0(listView));
+            int32_t index = static_cast<int32_t>(static_cast<uint32_t>(ext_0041FEA0(listView)));
             uint32_t next = ext_0041FEC0(listView, &index);
-            ext_0041FEF0(listView, next);
+            ext_0041FEF0(listView, static_cast<DWORD>(next));
             return 1;
         }
 
         if (wParam == 0x1B) {
             void* hwnd = lift_field<void*>(self, 0x94);
             uint32_t editHwnd = sendMessage(hwnd, 0x1018, 0, 0);
-            if (ext_006A5E00(editHwnd) != 0) {
-                void* editWnd = ext_0041FF10(static_cast<uint8_t*>(self) + 0x74);
+            if (static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd))))) != 0) {
+                void* editWnd = (ext_0041FF10(static_cast<uint8_t*>(self) + 0x74), static_cast<void*>(nullptr));
                 void** vtable = *reinterpret_cast<void***>(editWnd);
                 auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / sizeof(void*)]);
                 return preTranslate(editWnd, msg);
@@ -133,10 +122,10 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
         if (wParam == 0x0D) {
             void* hwnd = lift_field<void*>(self, 0x94);
             uint32_t editHwnd = sendMessage(hwnd, 0x1018, 0, 0);
-            if (ext_006A5E00(editHwnd) != 0) {
+            if (static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd))))) != 0) {
                 void* hwnd2 = lift_field<void*>(self, 0x94);
                 uint32_t editHwnd2 = sendMessage(hwnd2, 0x1018, 0, 0);
-                void* editWnd = reinterpret_cast<void*>(ext_006A5E00(editHwnd2));
+                void* editWnd = reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd2))))));
                 void** vtable = *reinterpret_cast<void***>(editWnd);
                 auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / sizeof(void*)]);
                 return preTranslate(editWnd, msg);
@@ -144,7 +133,7 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
         }
     }
 
-    return ext_006A5F7A(self, msg);
+    return static_cast<uint32_t>(ext_006A5F7A(self, msg));
 }
 } // namespace lift_00421AC0
 
@@ -167,13 +156,6 @@ extern uint32_t mem_00924ED0; // MSVCP80 std::string::operator+=(const char*)
 extern uint32_t mem_00924FD8; // MSVCP80 std::string::operator+=(const std::string&)
 extern uint32_t mem_009242F4; // MFC80!ord_578 (CString::~CString)
 
-extern void* ext_006A63FA(void* self, void* retbuf, int32_t nItem, int32_t nSubItem); // thunk_MFC80_ord_2882
-extern void ext_00428130(void* self, void* str);                                       // sub_00428130
-extern void* ext_006690D0(void);                                                       // getStaticObject_00B59548
-extern void* ext_00669AD0(void* self, void* arg1, void* arg2, void* arg3);             // Unknown::forwardTo_00669140
-extern void ext_0042E770(void* self);                                                  // sub_0042E770
-extern void ext_006A5E60(const char* text, uint32_t a, uint32_t b);                    // thunk_MFC80_ord_1123
-extern void ext_006A5FB0(void* self);                                                  // thunk_MFC80_ord_4735
 
 using SendMessageA_t = intptr_t(__stdcall*)(void* hwnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);
 using CStringLPCTSTR_t = const char*(__thiscall*)(void* self);
@@ -219,7 +201,7 @@ void fn_004202E0(void* self) {
         str_ctor(str3, "KeyboardProfile");
 
         void* provider1 = ext_006690D0();
-        void* r1 = ext_00669AD0(provider1, out, str3, str2);
+        void* r1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00669AD0(provider1, static_cast<int>(reinterpret_cast<uintptr_t>(out)), static_cast<int>(reinterpret_cast<uintptr_t>(str3)), static_cast<int>(reinterpret_cast<uintptr_t>(str2)))));
 
         const char* t1 = reinterpret_cast<StrCStr_t>(static_cast<uintptr_t>(mem_00924FF0))(r1);
 
@@ -237,7 +219,7 @@ void fn_004202E0(void* self) {
         str_ctor(str2, "KeyboardProfile");
 
         void* provider2 = ext_006690D0();
-        void* r2 = ext_00669AD0(provider2, out, str2, str3);
+        void* r2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00669AD0(provider2, static_cast<int>(reinterpret_cast<uintptr_t>(out)), static_cast<int>(reinterpret_cast<uintptr_t>(str2)), static_cast<int>(reinterpret_cast<uintptr_t>(str3)))));
 
         const char* t2 = reinterpret_cast<StrCStr_t>(static_cast<uintptr_t>(mem_00924FF0))(r2);
 
@@ -290,16 +272,6 @@ namespace lift_00421070 {
 // @field HotkeyDialog +0x120 uint8_t field_0x120
 // @field HotkeyDialog +0x124 uint32_t field_0x124
 
-extern void ext_006A5FC8();      // thunk_MFC80_ord_4580 (no args)
-extern void ext_006A5EDE();      // thunk_MFC80_ord_1084 (no args, returns eax)
-extern void ext_006A6412();      // thunk_MFC80_ord_1281 (thiscall, 1 stack arg)
-extern void ext_006A63D6();      // thunk_MFC80_ord_1063 (stdcall, 3 stack args, returns eax)
-extern void ext_0041FDA0();      // sub_0041FDA0 (thiscall: self + 3 stack args)
-extern void ext_006A6400();      // thunk_MFC80_ord_2370 (stdcall, 1 stack arg)
-extern void ext_006A6DE0();      // sub_006A6DE0 (st0 arg, returns eax)
-extern void ext_006A640C();      // thunk_MFC80_ord_3875 (thiscall, 5 stack args)
-extern void ext_00420A90();      // sub_00420A90 (thiscall, 1 stack arg)
-extern void ext_00420D10();      // sub_00420D10 (thiscall, 1 stack arg)
 
 // IAT slots (USER32 / COMCTL32)
 extern void* (__stdcall* mem_0092565C)(void* hInstance, const char* lpIconName);                 // USER32!LoadIconA

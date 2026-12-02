@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Add.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A2250] ExprParser::Operators::Add::vfunc_2 (188 bytes)
 namespace lift_006A2250 {
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 // Known callee 0x0048A120: ForEachEntryDispatchVirtual_0048A120 (Walks 8-byte entries from begin up to (not including) end; for each entry whose +4 pointer is non-null, calls that object's virtual slot 0x78 (index 30) with the entry address as its single argument.)
-extern void ext_0048A120(uint8_t* begin, uint8_t* end); // ForEachEntryDispatchVirtual_0048A120
 extern int mem_00925134; // "P{b"
 
 // @name ExprParser::Operators::Add::vfunc_2
@@ -21,7 +20,7 @@ void fn_006A2250(void* self, void* arg1, void* arg2) {
     // arg2 must be non-null and hold at least two 8-byte entries; otherwise throw.
     ptrdiff_t n = (a2_end - a2_begin) >> 3;
     if (a2_begin == nullptr || n < 2) {
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return;
     }
 

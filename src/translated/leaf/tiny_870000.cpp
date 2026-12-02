@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_870000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
@@ -112,7 +113,6 @@ void* __thiscall sub_00870E10(void* self) {
 // [0x008703A0] sub_008703A0 (14 bytes)
 namespace lift_008703A0 {
 // Known callee 0x006246B0: OwnedPointerRange::clearAndFreeChecked (Validates the range bounds, deletes every element via deleteRangeChecked, frees the begin block, and resets the range to empty.)
-extern void ext_006246B0(void* self); // OwnedPointerRange::clearAndFreeChecked
 extern int mem_0094F63C; // "`sa"
 
 // @name OwnedPointerRange::clearAndFreeCheckedThunk

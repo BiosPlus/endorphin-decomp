@@ -1,17 +1,16 @@
 // Translated C++20 unit: src/translated/leaf/tiny_480000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_004A66D0(void* self); // setAndCastTarget
-extern "C" void __fastcall ext_004A6710(void* self); // dispatchAction
 
 // @name forwardMember_0x3B4
 // @summary Member forwarding thunk: loads subobject pointer at +0x3B4 and tail-calls sub_004A66D0.
 extern "C" void __fastcall fn_004805E0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x3B4);
-    ext_004A66D0(delegate_obj);
+    ext_004A66D0(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x004806C0] sub_004806C0 (11 bytes)
@@ -19,7 +18,7 @@ extern "C" void __fastcall fn_004805E0(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x3B4 and tail-calls sub_004A6710.
 extern "C" void __fastcall fn_004806C0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x3B4);
-    ext_004A6710(delegate_obj);
+    ext_004A6710(reinterpret_cast<uint8_t*>(delegate_obj), static_cast<int32_t>(0));
 }
 
 // [0x00486C10] sub_00486C10 (13 bytes)
@@ -90,7 +89,6 @@ void Unknown::setField60IfChanged(uint32_t value) {
 namespace lift_0048ABF0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0048A810(void* self); // NMData::DesiredPoseEventData::resetEntries
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0048ABF0(void* self) {

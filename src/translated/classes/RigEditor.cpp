@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RigEditor.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x00453F50]
@@ -9,9 +10,6 @@ namespace lift_00453F50 {
 // @summary Handles WM_KEYDOWN (VK_RETURN and forwarding to global handler) and WM_LBUTTONDOWN before delegating to CDialog::PreTranslateMessage.
 
 extern uint8_t mem_00ACDB40[];
-extern void __thiscall ext_00453C80(uint32_t self, uint32_t nChar, uint32_t nRepCnt, uint32_t nFlags); // RigEditor::handleKeyOrMessage
-extern int __thiscall ext_006A5F7A(uint32_t self, uint32_t pMsg); // thunk_MFC80_ord_5203
-extern void __thiscall ext_006A60D0(uint32_t self); // thunk_MFC80_ord_5833
 
 extern int __thiscall fn_00453F50(uint32_t self, uint32_t pMsg) {
     uint32_t message = *reinterpret_cast<uint32_t*>(pMsg + 0x4);
@@ -28,24 +26,22 @@ extern int __thiscall fn_00453F50(uint32_t self, uint32_t pMsg) {
             return 1;
         }
     } else if (message == 0x201) {
-        ext_006A60D0(self);
+        ext_006A60D0(reinterpret_cast<void*>(static_cast<uintptr_t>(self)));
     }
-    return ext_006A5F7A(self, pMsg);
+    return static_cast<int>(ext_006A5F7A(reinterpret_cast<void*>(static_cast<uintptr_t>(self)), reinterpret_cast<void*>(static_cast<uintptr_t>(pMsg))));
 }
 } // namespace lift_00453F50
 
 // [0x00451390] RigEditor::vfunc_90 (29 bytes)
 namespace lift_00451390 {
 // Known callee 0x006A5EA8: thunk_MFC80_ord_1903 (IAT jump thunk forwarding to MFC80!ord_1903.)
-extern void ext_006A5EA8(); // thunk_MFC80_ord_1903
 // Callee 0x00451140 (sub_00451140): thiscall, ecx = this, two stack args (arg2, arg3).
-extern void ext_00451140(void* self, uint32_t arg2, uint32_t arg3); // RigEditor::layoutIfEnabled_00451140
 
 // @name RigEditor::vfunc_90
 // @class RigEditor
 // @summary Calls the MFC80 ord_1903 thunk, then forwards the last two stack arguments to sub_00451140 on the same this pointer; the first stack argument is ignored and popped by the callee.
 void fn_00451390(void* self, uint32_t /*arg1*/, uint32_t arg2, uint32_t arg3) {
-    ext_006A5EA8();
+    ext_006A5EA8(static_cast<void*>(nullptr));
     ext_00451140(self, arg2, arg3);
 }
 } // namespace lift_00451390
@@ -54,10 +50,8 @@ void fn_00451390(void* self, uint32_t /*arg1*/, uint32_t arg2, uint32_t arg3) {
 namespace lift_0044E520 {
 // Known callee 0x006A6010: thunk_MFC80_ord_5731 (IAT jump thunk forwarding to MFC80!ord_5731.)
 // Thiscall-style: ecx = object, one stack argument.
-extern void ext_006A6010(void* self, uint32_t arg); // thunk_MFC80_ord_5731
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
 // cdecl: (pv, VfDelta, SrcType, TargetType, isReference) -> void*
-extern void* ext_006A6E9E(void* pv, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 extern int mem_0093A0CC;
 extern int mem_0093A0C8; // "MOV"
 extern int mem_0093A0C4; // "bfu"
@@ -73,10 +67,7 @@ constexpr uintptr_t kRttiTargetC = 0x00A2E01C; // third probe target
 // as both VfDelta and isReference; the first probe passes literal 0 for both.
 void* rttiProbe(void* obj, void* prev, uintptr_t targetVa) {
     const auto prevBits = static_cast<int32_t>(reinterpret_cast<intptr_t>(prev));
-    return ext_006A6E9E(obj, prevBits,
-                        reinterpret_cast<void*>(kRttiSrcType),
-                        reinterpret_cast<void*>(targetVa),
-                        prevBits);
+    return ext_006A6E9E(obj, prevBits, reinterpret_cast<void*>(kRttiSrcType), reinterpret_cast<void*>(targetVa), prevBits);
 }
 
 using VirtualSlotFn = void (*)(void* self, uint32_t arg);

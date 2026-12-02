@@ -1,8 +1,7 @@
 // Translated C++20 unit: src/translated/Geometry/AnimationType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void ext_006A6C87(void* arg);
-extern void ext_006A6C87(const void* arg);
 extern uint32_t mem_00B43574;
 extern uint32_t mem_00B43578;
 extern uint32_t mem_00B4357C;
@@ -23,7 +22,6 @@ extern "C" uint32_t mem_00B435B4;
 extern "C" uint32_t mem_00B435B8;
 extern "C" uint32_t mem_00B435BC;
 extern "C" uint32_t mem_00B435C0;
-extern "C" void ext_00671F30(DWORD a0, DWORD a1, DWORD a2); // initOutputBufferWithGlobal
 
 // [0x005B4860] Geometry::AnimationType::vfunc_12 (89 bytes)
 void* fn_005B4860() {
@@ -92,6 +90,6 @@ DWORD fn_005B10D0(DWORD a0, DWORD a1, DWORD a2) {
     (void)a2;
     // The original pushes the caller's ESI as the middle argument of the callee;
     // portable C++ cannot read the entry ESI, so 0 is passed in that slot.
-    ext_00671F30(a0, 0, 0);
+    (static_cast<void>(0), static_cast<void>(0), ext_00671F30(reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(a0))));
     return a0;
 }

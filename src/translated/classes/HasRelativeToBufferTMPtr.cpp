@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/HasRelativeToBufferTMPtr.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005323C0] HasRelativeToBufferTMPtr::vfunc_12 (57 bytes)
 namespace lift_005323C0 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 extern uint32_t mem_00AEE8A8;
 
 // @name HasRelativeToBufferTMPtr::vfunc_12
@@ -31,7 +31,6 @@ void fn_005323C0(void* self, void* other) {
 // [0x00532320] HasRelativeToBufferTMPtr::vfunc_13 (85 bytes)
 namespace lift_00532320 {
 // Known callee 0x00661B50: sub_00661B50 (Dereferences an iterator-like wrapper to access a 64-byte element or invoke a virtual getter at index)
-extern char* ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
 extern uint32_t mem_00AEE8A8;
 // Import slot 0x009253D0 holding glTranslatef (called indirectly).
 extern void (*mem_009253D0)(float x, float y, float z); // 9.04122e-39f
@@ -44,7 +43,7 @@ extern void (*mem_009253D0)(float x, float y, float z); // 9.04122e-39f
 void fn_00532320(void* self) {
     uint32_t index = lift_field<uint32_t>(self, 0x04);
     void* global = reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00AEE8A8));
-    char* elem = ext_00661B50(global, index);
+    char* elem = reinterpret_cast<char*>(static_cast<uintptr_t>(ext_00661B50(global, index)));
     mem_009253D0(lift_field<float>(elem, 0x30),
                  lift_field<float>(elem, 0x34),
                  lift_field<float>(elem, 0x38));
@@ -67,9 +66,6 @@ namespace lift_00532620 {
 
 extern void* mem_00AEE8A8;
 
-extern uint32_t __thiscall ext_00661B50(void* this_ptr, uint32_t index); // getElementOrVirtualAtIndex
-extern void* __thiscall ext_004875A0(void* this_ptr, void* out_buf, uint32_t arg2); // Matrix4x4::multiply
-extern void __thiscall ext_0067DAD0(void* this_ptr, void* out_mat); // extractMat3FromMat4
 
 void* __thiscall fn_00532620(void* this_ptr, void* out_mat) {
     float* mat = static_cast<float*>(out_mat);
@@ -91,8 +87,8 @@ void* __thiscall fn_00532620(void* this_ptr, void* out_mat) {
     uint32_t val = ext_00661B50(mem_00AEE8A8, idx);
 
     uint8_t local_buf[0x40];
-    void* obj = ext_004875A0(lift_field<void*>(this_ptr, 0x08), local_buf, val);
-    ext_0067DAD0(obj, out_mat);
+    void* obj = ext_004875A0(reinterpret_cast<const float*>(lift_field<void*>(this_ptr, 0x08)), reinterpret_cast<float*>(local_buf), reinterpret_cast<const float*>(static_cast<uintptr_t>(val)));
+    ext_0067DAD0(obj, reinterpret_cast<float*>(out_mat));
 
     return out_mat;
 }

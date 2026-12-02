@@ -1,18 +1,15 @@
 // Translated C++20 unit: src/translated/classes/ListBox.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ListBox.h"
 #include <cstdint>
 
 // [0x0042ED30] ListBox::vfunc_81 (275 bytes)
 namespace lift_0042ED30 {
 // Known callee 0x006A6004: thunk_MFC80_ord_2367 (IAT jump thunk forwarding to MFC80!ord_2367.)
-extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
 // Known callee 0x0042ECC0: sub_0042ECC0_contains (Checks whether a 32-bit value is present in the vector at +0x54)
-extern bool ext_0042ECC0(void* self, uint32_t value); // ListBox::containsValue
 // Known callee 0x006A617E: thunk_MFC80_ord_1728 (IAT jump thunk forwarding to MFC80!ord_1728.)
-extern void ext_006A617E(void* self, uint32_t a, uint32_t b); // thunk_MFC80_ord_1728
 // Known callee 0x006A5FF2: thunk_MFC80_ord_1934 (IAT jump thunk forwarding to MFC80!ord_1934.)
-extern void ext_006A5FF2(void* self); // thunk_MFC80_ord_1934
 extern uint32_t mem_00925658; // USER32!GetDC (import slot)
 extern uint32_t mem_0093A0C0; // rdata dword, selected-state value A
 extern uint32_t mem_0093A0B0; // rdata dword, shared value
@@ -55,9 +52,9 @@ void fn_0042ED30(void* self, void* lpMeasureItem) {
         uint32_t value;
     } pair{0x0092A5D4u, 0};
     if (selected) {
-        ext_006A617E(&pair, mem_0093A0C0, mem_0093A0B0);
+        ext_006A617E(&pair, mem_0093A0C0, mem_0093A0B0, static_cast<uint32_t>(0));
     } else {
-        ext_006A617E(&pair, mem_0093A0BC, mem_0093A0B0);
+        ext_006A617E(&pair, mem_0093A0BC, mem_0093A0B0, static_cast<uint32_t>(0));
     }
 
     // Virtual slot 12 on the DC object, taking the local pair as argument.
@@ -94,16 +91,6 @@ namespace lift_0042F0B0 {
 // @summary Draws a multi-column owner-drawn list box item with selection colors, bold/normal font, and ellipsis truncation.
 // @field ListBox +0x20 uint32_t hwnd
 
-extern void* ext_006A6004(void* hDC); // CDC::FromHandle
-extern void ext_006A60E8(void* self, uint32_t index, void* rString); // CListBox::GetText
-extern void ext_006A6010(void* pDC, int32_t mode); // CDC::SetBkMode
-extern void ext_006A61AE(void* brush, uint32_t color); // CBrush::CBrush
-extern bool ext_0042ECC0(void* self, uint32_t value); // ListBox::contains
-extern void ext_006A617E(void* font, uint32_t height, uint32_t faceName, uint32_t weight); // CFont::CreatePointFont
-extern void ext_0042EF30(void* self, int32_t* outWidth, void* outVec, void* inCString); // computeClientWidthPerItem
-extern void* ext_0042EA90(void* outCString, void* pDC, void* inCString, int32_t maxWidth); // truncateTextWithEllipsis
-extern void ext_006A5C5C(void* ptr); // operator delete
-extern void ext_006A5FF2(void* obj); // CGdiObject::~CGdiObject
 
 extern void* mem_00925694; // USER32!SendMessageA
 extern void* mem_009242F0; // MFC80!ord_304 (CString::CString(LPCTSTR))
@@ -177,13 +164,13 @@ void __thiscall fn_0042F0B0(void* self, DrawItemStruct* lpDrawItemStruct) {
 
     uint8_t strBuf[16] = {};
     cstringCtor(strBuf, reinterpret_cast<const char*>(&mem_00928B5D));
-    ext_006A60E8(self, lpDrawItemStruct->itemID, strBuf);
+    ext_006A60E8(self, static_cast<int32_t>(lpDrawItemStruct->itemID), strBuf);
 
     Rect rc = {};
     using CopyRectFn = int32_t(__stdcall*)(Rect*, const Rect*);
     reinterpret_cast<CopyRectFn>(mem_00925670)(&rc, &lpDrawItemStruct->rcItem);
 
-    ext_006A6010(pDC, 2);
+    ext_006A6010(pDC, static_cast<uint32_t>(2));
 
     using GetSysColorFn = uint32_t(__stdcall*)(int32_t);
     auto getSysColor = reinterpret_cast<GetSysColorFn>(mem_00925680);
@@ -217,11 +204,11 @@ void __thiscall fn_0042F0B0(void* self, DrawItemStruct* lpDrawItemStruct) {
     using SelectObjectFn = void*(__thiscall*)(void*, void*);
     reinterpret_cast<SelectObjectFn>(pDCVtbl[0x30 / 4])(pDC, fontBuf);
 
-    ext_006A6010(pDC, 1);
+    ext_006A6010(pDC, static_cast<uint32_t>(1));
 
     StringVec items = {nullptr, nullptr, nullptr};
     int32_t colWidth = 0;
-    ext_0042EF30(self, &colWidth, &items, strBuf);
+    ext_0042EF30(self, &colWidth, &items, reinterpret_cast<int32_t*>(strBuf));
 
     int32_t x = 4;
     uint32_t count = items.begin ? static_cast<uint32_t>((items.end - items.begin) / 28) : 0;

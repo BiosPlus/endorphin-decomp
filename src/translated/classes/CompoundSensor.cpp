@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CompoundSensor.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005FF100]
 namespace lift_005FF100 {
@@ -9,7 +10,6 @@ namespace lift_005FF100 {
 // @field CompoundSensor +0x18 double field_0x18
 // @field CompoundSensor +0x20 double field_0x20
 
-extern float ext_005FF080(double a0, double a1, double a2, double a3, double a4); // lerpClamped
 extern const double mem_00993830; // -1
 
 float __thiscall fn_005FF100(void* self)
@@ -36,7 +36,6 @@ namespace lift_005FF150 {
 // @field CompoundSensor +0x18 double field_0x18
 // @field CompoundSensor +0x20 double field_0x20
 
-extern float ext_005FF080(double a0, double a1, double a2, double a3, double a4); // lerpClamped
 extern const double mem_00993830; // -1
 
 float __thiscall fn_005FF150(void* self, uint32_t arg0)

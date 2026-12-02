@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/BufferPoseCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -26,9 +27,6 @@ void* __thiscall fn_0048DF90(void* self, void* out) {
 
 // [0x0048DF10]
 namespace lift_0048DF10 {
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void __fastcall ext_005975A0(void* ecx, void* edx, void* arg); // Commands::BufferPoseCommand::forEachRangeChildApply
-extern void __fastcall ext_0059B5A0(void* ecx, void* edx); // mergeRangeEntries_0059B5A0
 
 // @name Commands::BufferPoseCommand::vfunc_1
 // @class Commands::BufferPoseCommand
@@ -39,13 +37,13 @@ extern void __fastcall ext_0059B5A0(void* ecx, void* edx); // mergeRangeEntries_
 extern void __fastcall fn_0048DF10(void* self, void* /*edx*/) {
     uint8_t* p = static_cast<uint8_t*>(self);
     void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
-    ext_005975A0(g, nullptr, p + 0x24);
+    (static_cast<void>(p + 0x24), ext_005975A0(g, nullptr));
     void* f34 = *reinterpret_cast<void**>(p + 0x34);
     if (f34) {
         void** vt = *reinterpret_cast<void***>(f34);
         reinterpret_cast<void(__thiscall*)(void*)>(vt[0x128 / 4])(f34);
     } else {
-        ext_0059B5A0(g, nullptr);
+        (static_cast<void>(nullptr), ext_0059B5A0(g));
     }
     void* f10 = *reinterpret_cast<void**>(p + 0x10);
     void** vt = *reinterpret_cast<void***>(f10);
@@ -61,9 +59,6 @@ namespace lift_0048DF50 {
 // @field Commands::BufferPoseCommand +0x10 void* field_0x10
 // @field Commands::BufferPoseCommand +0x14 OwnedPointerRange field_0x14
 // @field Commands::BufferPoseCommand +0x34 void* field_0x34
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void __fastcall ext_005975A0(void* ecx, void* edx, void* arg); // Commands::BufferPoseCommand::forEachRangeChildApply
-extern void __fastcall ext_0059B5A0(void* ecx, void* edx); // mergeRangeEntries_0059B5A0
 
 // @field Commands::BufferPoseCommand +0x10 void* field_0x10
 // @field Commands::BufferPoseCommand +0x24 OwnedPointerRange field_0x24
@@ -71,13 +66,13 @@ extern void __fastcall ext_0059B5A0(void* ecx, void* edx); // mergeRangeEntries_
 extern void __fastcall fn_0048DF50(void* self, void* /*edx*/) {
     uint8_t* p = static_cast<uint8_t*>(self);
     void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
-    ext_005975A0(g, nullptr, p + 0x14);
+    (static_cast<void>(p + 0x14), ext_005975A0(g, nullptr));
     void* f34 = *reinterpret_cast<void**>(p + 0x34);
     if (f34) {
         void** vt = *reinterpret_cast<void***>(f34);
         reinterpret_cast<void(__thiscall*)(void*)>(vt[0x128 / 4])(f34);
     } else {
-        ext_0059B5A0(g, nullptr);
+        (static_cast<void>(nullptr), ext_0059B5A0(g));
     }
     void* f10 = *reinterpret_cast<void**>(p + 0x10);
     void** vt = *reinterpret_cast<void***>(f10);

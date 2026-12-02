@@ -1,12 +1,9 @@
 // Translated C++20 unit: src/translated/leaf/tiny_4F0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_004F0B10(void* self); // ResetOwnedBuffers
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 extern "C" int mem_0094C1E4;
-extern "C" void __fastcall ext_0050F0B0(void* self); // compareAfterVirtualStep_0050F0B0
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_00515B70(void* self); // getField10IfSelected
 
 // [0x004F1210] sub_004F1210 (30 bytes)
 // @name scalarDeletingDestructor

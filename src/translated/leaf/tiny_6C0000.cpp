@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_6C0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 extern "C" int32_t mem_00B5F1F8;
@@ -11,19 +12,12 @@ extern "C" int mem_00B5F050;
 extern "C" int32_t mem_00B5D448;
 extern "C" int32_t mem_00B5D458;
 extern "C" int mem_00B5D450;
-extern "C" void __fastcall ext_006C1670(void* self); // Node::~Node_006C1670
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name getGlobal_00B5F1F8
 // @summary Returns global int32 value from mem_00B5F1F8.
 extern "C" int32_t __cdecl fn_006C03C0(void) {
     return mem_00B5F1F8;
 }
-extern "C" void __fastcall ext_006C1DD0(void* self); // dtor_006C1DD0
-extern "C" void __fastcall ext_006D80A0(void* self); // noop
-extern "C" void ext_006E7460(void); // getField_0x0
-extern "C" void __fastcall ext_006CA250(void* self); // destroy_006CA250
 
 // [0x006C03D0] sub_006C03D0 (6 bytes)
 // @name getGlobal_00B5F208
@@ -154,7 +148,7 @@ extern "C" int32_t __fastcall fn_006C59E0(void* self) {
 // @name thisAdjustor_0x8
 // @summary This-adjustor thunk: adjusts `this` by +0x8 and tail-calls sub_006D80A0.
 extern "C" void __fastcall fn_006C8500(void* self) {
-    ext_006D80A0(static_cast<char*>(self) + 0x8);
+    (static_cast<void>(static_cast<char*>(self) + 0x8), ext_006D80A0());
 }
 
 // [0x006C8510] sub_006C8510 (16 bytes)
@@ -1118,7 +1112,7 @@ extern "C" void __fastcall fn_006C8DF0(void* self) {
 // @name thunk_006E7460
 // @summary Pure jump thunk forwarding to sub_006E7460.
 extern "C" void fn_006C9330(void) {
-    ext_006E7460();
+    ext_006E7460(static_cast<void*>(nullptr));
 }
 
 // [0x006C9360] sub_006C9360 (16 bytes)

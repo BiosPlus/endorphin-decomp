@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Interpolator/Linear.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Interpolator_Linear.h"
 
 // [0x00528640] Interpolator::Linear::vfunc_3 (232 bytes)
@@ -68,7 +69,6 @@ __stdcall float fn_00528640(void* self, void* other, uint32_t key, float t) {
 // [0x00528730] Interpolator::Linear::vfunc_2 (234 bytes)
 namespace lift_00528730 {
 // Callee: 396-byte helper that blends the two key values into `self` (thiscall, callee-cleans 3 stack args).
-extern void __thiscall ext_00693DB0(void* self, uint32_t value0, uint32_t value1, float factor); // Quaternion::slerp
 
 // CRT invalid-parameter handler (MSVCR80!_invalid_parameter_noinfo); never returns.
 extern void (*mem_00925134)(void); // "P{b"
@@ -121,7 +121,7 @@ __thiscall void* fn_00528730(void* self, void* a1, void* a2, uint32_t key, float
             if (key >= lift_field<uint32_t>(a2, 0x08)) {
                 mem_00925134();
             }
-            ext_00693DB0(self, key + 0x04, next + 0x04, factor);
+            ext_00693DB0(reinterpret_cast<float*>(self), reinterpret_cast<const float*>(static_cast<uintptr_t>(key + 0x04)), reinterpret_cast<const float*>(static_cast<uintptr_t>(next + 0x04)), factor);
             return self;
         }
     }
@@ -141,12 +141,6 @@ namespace lift_00528820 {
 // @summary Linearly interpolates between two keyframe transforms or returns the single keyframe if at the end.
 // @field Interpolator::Linear +0x14 uint8_t[16] field_0x14
 
-extern void __thiscall ext_0051CE40(void* self, uint32_t a1, void* a2, uint32_t a3); // Vector::insertSortedKeyOrThrow_0051CE40
-extern void __thiscall ext_00694330(void* self, void* a1); // Quaternion::fromMatrix3x3
-extern void __thiscall ext_00694A70(void* self, uint32_t a1, uint32_t a2); // buildEulerMatrix_00694A70
-extern void __thiscall ext_00694B60(void* self, uint32_t a1, void* a2); // EulerAnglesFromHMatrixReordered
-extern void __thiscall ext_00695070(void* self, void* a1); // Mat3::fromQuaternion
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 extern uint32_t mem_00925134; // "P{b"
 
 extern uint32_t __thiscall fn_00528820(
@@ -193,10 +187,10 @@ extern uint32_t __thiscall fn_00528820(
     if (esi >= lift_field<uint32_t>((void*)(uintptr_t)arg1, 0x8)) {
         invalid_param();
     }
-    ext_00694A70(mat1, 0, esi + 0x4);
+    ext_00694A70(mat1, static_cast<int32_t>(0), reinterpret_cast<const float*>(static_cast<uintptr_t>(esi + 0x4)));
 
     float q1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    ext_00694330(q1, mat1);
+    ext_00694330(q1, reinterpret_cast<const float*>(mat1));
 
     float mat2[12] = {
         1.0f, 0.0f, 0.0f, 0.0f,
@@ -206,21 +200,21 @@ extern uint32_t __thiscall fn_00528820(
     if (ebp >= lift_field<uint32_t>((void*)(uintptr_t)arg1, 0x8)) {
         invalid_param();
     }
-    ext_00694A70(mat2, 0, ebp + 0x4);
+    ext_00694A70(mat2, static_cast<int32_t>(0), reinterpret_cast<const float*>(static_cast<uintptr_t>(ebp + 0x4)));
 
     float q2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    ext_00694330(q2, mat2);
+    ext_00694330(q2, reinterpret_cast<const float*>(mat2));
 
     uint32_t vec[3] = {0, 0, 0};
     if (esi >= lift_field<uint32_t>((void*)(uintptr_t)arg1, 0x8)) {
         invalid_param();
     }
-    ext_0051CE40(vec, esi, q1, 0);
+    ext_0051CE40(vec, reinterpret_cast<const float*>(static_cast<uintptr_t>(esi)), reinterpret_cast<const float*>(q1), static_cast<uint8_t>(0));
 
     if (ebp >= lift_field<uint32_t>((void*)(uintptr_t)arg1, 0x8)) {
         invalid_param();
     }
-    ext_0051CE40(vec, ebp, q2, 0);
+    ext_0051CE40(vec, reinterpret_cast<const float*>(static_cast<uintptr_t>(ebp)), reinterpret_cast<const float*>(q2), static_cast<uint8_t>(0));
 
     if (vec[0] > vec[1]) {
         invalid_param();
@@ -238,10 +232,10 @@ extern uint32_t __thiscall fn_00528820(
         0.0f, 1.0f, 0.0f, 0.0f,
         0.0f, 0.0f, 1.0f, 0.0f
     };
-    ext_00695070(mat_out, q_out);
+    ext_00695070(reinterpret_cast<float*>(mat_out), reinterpret_cast<const float*>(q_out));
 
     uint32_t out_ptr = (uint32_t)(uintptr_t)self + 0x14;
-    ext_00694B60(mat_out, 0, (void*)(uintptr_t)out_ptr);
+    ext_00694B60(reinterpret_cast<const float*>(mat_out), static_cast<int>(0), reinterpret_cast<float*>((void*)(uintptr_t)out_ptr));
 
     if (vec[0] != 0) {
         ext_006A5C5C((void*)(uintptr_t)vec[0]);

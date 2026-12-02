@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/BaseEventDispatcher.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "BaseEventDispatcher.h"
 
 // [0x00437AD0] BaseEventDispatcher::vfunc_3 (60 bytes)
@@ -10,7 +11,6 @@ namespace lift_00437AD0 {
 // @field BaseEventDispatcher +0x30 uint32_t begin
 // @field BaseEventDispatcher +0x34 uint32_t end
 extern uint32_t mem_00925134; // "P{b"
-void __thiscall ext_00596660(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
 // @field NMData::RealChannel +0x30 uint32_t begin
 // @field NMData::RealChannel +0x34 uint32_t end
@@ -30,7 +30,7 @@ void __thiscall fn_00437AD0(uint8_t* self) {
     }
 
     uint32_t local_iter[2] = {};
-    ext_00596660(vec, local_iter, vec, begin_val, vec, end_val);
+    ext_00596660(vec, reinterpret_cast<void**>(local_iter), vec, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin_val)), vec, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end_val)));
 }
 } // namespace lift_00437AD0
 

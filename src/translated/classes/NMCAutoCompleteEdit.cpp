@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMCAutoCompleteEdit.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMCAutoCompleteEdit.h"
 
 // [0x006B8470] NMCAutoCompleteEdit::vfunc_79 (42 bytes)
@@ -36,11 +37,6 @@ void fn_006B8470(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
 
 // [0x006B8BE0] NMCAutoCompleteEdit::vfunc_22 (218 bytes)
 namespace lift_006B8BE0 {
-extern void* ext_006A5E00(void* hwnd); // thunk_MFC80_ord_2372
-extern void ext_006B87B0(void* self); // SubobjectWindowRedrawNotify
-extern void* ext_006A5C68(void* hObj); // thunk_MFC80_ord_2368
-extern void ext_006A5CE0(void* self); // thunk_MFC80_ord_5200
-extern void ext_006A5FF2(void* obj); // thunk_MFC80_ord_1934
 
 extern int mem_00925650; // USER32!GetParent
 extern int mem_00924100; // GDI32!GetStockObject
@@ -108,15 +104,10 @@ namespace lift_006B9350 {
 #endif
 
 // Known callee 0x006B8B70: IsOwnerWindowVisibleAndAlive
-int32_t __thiscall ext_006B8B70(void* self);
 // Known callee 0x006B87F0 (unlifted, sub_006B87F0): one stack int argument, thiscall.
-void __thiscall ext_006B87F0(void* self, int32_t arg);
 // Known callee 0x006B8CE0 (unlifted, sub_006B8CE0): one stack int argument, thiscall.
-void __thiscall ext_006B8CE0(void* self, int32_t arg);
 // Known callee 0x006B87B0: SubobjectWindowRedrawNotify
-void __thiscall ext_006B87B0(void* self);
 // Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (base-class message handler fallback)
-int32_t __thiscall ext_006A5DA0(void* self, void* pMsg);
 
 extern uintptr_t mem_00925660; // USER32!KillTimer
 extern uintptr_t mem_009255A0; // USER32!PeekMessageA
@@ -156,9 +147,9 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
         hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
         if (ext_006B8B70(sub)) {
-            ext_006B87F0(self, 1);
+            ext_006B87F0(self, static_cast<uint8_t>(1));
         } else {
-            ext_006B8CE0(self, 1);
+            ext_006B8CE0(self, static_cast<uint8_t>(1));
         }
         return 1;
     }
@@ -172,7 +163,7 @@ int32_t __thiscall fn_006B9350(void* self, void* pMsg) {
         reinterpret_cast<KillTimerFn>(mem_00925660)(hwnd, 1);
         hwnd = lift_field<void*>(self, lifted_layout::NMCAutoCompleteEdit_Fields::kOffset_hwnd);
         reinterpret_cast<PeekMessageAFn>(mem_009255A0)(pMsg, hwnd, 0, 0, 1);
-        ext_006B87F0(self, 1);
+        ext_006B87F0(self, static_cast<uint8_t>(1));
         return 1;
     }
 

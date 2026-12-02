@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/NodeContainer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00640EE0] AdvXMLParser::NodeContainer::vfunc_5 (104 bytes)
 namespace lift_00640EE0 {

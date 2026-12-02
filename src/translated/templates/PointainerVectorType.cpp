@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/templates/PointainerVectorType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00681B00]
 namespace lift_00681B00 {
-extern void ext_00661620(void* self, uint32_t zeroArg); // call_DispatchSubcallByIndex
 
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>::vfunc_1
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>
@@ -12,18 +12,13 @@ extern void ext_00661620(void* self, uint32_t zeroArg); // call_DispatchSubcallB
 void* fn_00681B00(void* self, uint32_t a1, uint32_t a2) {
     (void)a1;
     (void)a2;
-    ext_00661620(self, 0u);
+    (static_cast<void>(0u), ext_00661620(self));
     return self;
 }
 } // namespace lift_00681B00
 
 // [0x0049EDF0] sub_0049EDF0 (100 bytes)
 namespace lift_0049EDF0 {
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_0049CF60(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // NewAndInitDynCastObject
 extern int mem_00A2E2D8;
 extern int mem_00A35030;
 
@@ -68,7 +63,7 @@ void fn_0049EDF0(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A35030, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A35030, static_cast<int32_t>(0));
 
     ext_0049CF60(esi, a2, lift_u32(edi), lift_u32(cast));
 }
@@ -77,11 +72,8 @@ void fn_0049EDF0(void* a1, uint32_t a2, uint32_t a3, void* a4) {
 // [0x0049F4E0] Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>::vfunc_9 (88 bytes)
 namespace lift_0049F4E0 {
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_0049F260(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVectorWithFind<NMData::ValuePtrData>>, Properties::GetPropertySource>::allocCtorRegister_0049F260
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A35030[];
@@ -96,7 +88,7 @@ uint32_t __stdcall fn_0049F4E0(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A35030, 0);
-    const uint32_t r = ext_0049F260(esi, a3, edi, casted);
+    const uint32_t r = static_cast<uint32_t>(ext_0049F260(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), static_cast<int32_t>(a3), static_cast<int32_t>(edi), static_cast<int32_t>(reinterpret_cast<uintptr_t>(casted))));
     ext_00494FF0(a1, r);
     return a1;
 }
@@ -109,11 +101,6 @@ namespace lift_004B52F0 {
 // @summary Auto-lifted identical-shape clone of 0x0049EDF0 (PointainerVectorType::vfunc_10).
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>, Properties::GetTerminalParent> +0x4 uint32_t field_0x04
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>, Properties::GetTerminalParent> +0x8 uint32_t field_0x08
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_004B4E60(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>, Properties::GetTerminalParent>::AllocateAndInit
 extern int mem_00A2E2D8;
 extern int mem_00A372E0;
 
@@ -155,7 +142,7 @@ void fn_004B52F0(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A372E0, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A372E0, static_cast<int32_t>(0));
 
     ext_004B4E60(esi, a2, lift_u32(edi), lift_u32(cast));
 }
@@ -167,11 +154,8 @@ namespace lift_004B5670 {
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::GraphEntryData>>, Properties::GetTerminalParent>
 // @summary Auto-lifted identical-shape clone of 0x0049F4E0 (Properties::PointainerVectorType::vfunc_9).
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_004B5540(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // AllocStringFlagsAndNotify_004B5540
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_004B4C00(uint32_t arg1, uint32_t arg2); // initAndReturnFirstArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A372E0[];
@@ -183,8 +167,8 @@ uint32_t __stdcall fn_004B5670(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A372E0, 0);
-    const uint32_t r = ext_004B5540(esi, a3, edi, casted);
-    ext_004B4C00(a1, r);
+    const uint32_t r = static_cast<uint32_t>(ext_004B5540(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), static_cast<int32_t>(a3), static_cast<int32_t>(edi), static_cast<int32_t>(reinterpret_cast<uintptr_t>(casted))));
+    ext_004B4C00(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<DWORD>(r));
     return a1;
 }
 } // namespace lift_004B5670
@@ -196,11 +180,6 @@ namespace lift_0050B780 {
 // @summary Auto-lifted identical-shape clone of 0x0049EDF0 (PointainerVectorType::vfunc_10).
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource> +0x4 uint32_t field_0x04
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource> +0x8 uint32_t field_0x08
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_00509D60(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource>::allocAndConstruct_00509D60
 extern int mem_00A2E2D8;
 extern int mem_00A418B0;
 
@@ -242,7 +221,7 @@ void fn_0050B780(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A418B0, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A418B0, static_cast<int32_t>(0));
 
     ext_00509D60(esi, a2, lift_u32(edi), lift_u32(cast));
 }
@@ -255,11 +234,6 @@ namespace lift_0050B8C0 {
 // @summary Auto-lifted identical-shape clone of 0x0049EDF0 (PointainerVectorType::vfunc_10).
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource> +0x4 uint32_t field_0x04
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource> +0x8 uint32_t field_0x08
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_00509E30(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource>::CreateAndRegisterChild
 extern int mem_00A2E2D8;
 extern int mem_00A40F50;
 
@@ -301,9 +275,9 @@ void fn_0050B8C0(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A40F50, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A40F50, static_cast<int32_t>(0));
 
-    ext_00509E30(esi, a2, lift_u32(edi), lift_u32(cast));
+    ext_00509E30(esi, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), lift_u32(edi), lift_u32(cast), static_cast<uint32_t>(0));
 }
 } // namespace lift_0050B8C0
 
@@ -313,11 +287,8 @@ namespace lift_0050CA80 {
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x0049F4E0 (Properties::PointainerVectorType::vfunc_9).
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_0050C650(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::TaskTemplateParam>>, Properties::GetPropertySource>::allocAndInitThenDispatch_0050C650
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A418B0[];
@@ -329,7 +300,7 @@ uint32_t __stdcall fn_0050CA80(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A418B0, 0);
-    const uint32_t r = ext_0050C650(esi, a3, edi, casted);
+    const uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0050C650(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), static_cast<uintptr_t>(a3), static_cast<uintptr_t>(edi), static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(casted)))));
     ext_00494FF0(a1, r);
     return a1;
 }
@@ -341,11 +312,8 @@ namespace lift_0050CAE0 {
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x0049F4E0 (Properties::PointainerVectorType::vfunc_9).
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_0050C700(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::Task>>, Properties::GetPropertySource>::allocAndInitThenDispatch
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A40F50[];
@@ -357,7 +325,7 @@ uint32_t __stdcall fn_0050CAE0(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A40F50, 0);
-    const uint32_t r = ext_0050C700(esi, a3, edi, casted);
+    const uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0050C700(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), static_cast<uintptr_t>(a3), static_cast<uintptr_t>(edi), static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(casted)))));
     ext_00494FF0(a1, r);
     return a1;
 }
@@ -370,11 +338,6 @@ namespace lift_00517820 {
 // @summary Auto-lifted identical-shape clone of 0x0049EDF0 (PointainerVectorType::vfunc_10).
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource> +0x4 uint32_t field_0x04
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource> +0x8 uint32_t field_0x08
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_00516FF0(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>::NewAndInitDynCastObject
 extern int mem_00A2E2D8;
 extern int mem_00A40EA0;
 
@@ -416,7 +379,7 @@ void fn_00517820(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A40EA0, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A40EA0, static_cast<int32_t>(0));
 
     ext_00516FF0(esi, a2, lift_u32(edi), lift_u32(cast));
 }
@@ -428,11 +391,8 @@ namespace lift_00517A70 {
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x0049F4E0 (Properties::PointainerVectorType::vfunc_9).
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_00517970(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // AllocInterpreterAndForward_00517970
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A40EA0[];
@@ -444,7 +404,7 @@ uint32_t __stdcall fn_00517A70(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A40EA0, 0);
-    const uint32_t r = ext_00517970(esi, a3, edi, casted);
+    const uint32_t r = ext_00517970(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), a3, edi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted)));
     ext_00494FF0(a1, r);
     return a1;
 }
@@ -457,11 +417,6 @@ namespace lift_00527DD0 {
 // @summary Auto-lifted identical-shape clone of 0x0049EDF0 (PointainerVectorType::vfunc_10).
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>, Properties::GetPropertySource> +0x4 uint32_t field_0x04
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>, Properties::GetPropertySource> +0x8 uint32_t field_0x08
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_005274F0(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>, Properties::GetPropertySource>::CreateAndRegisterChild
 extern int mem_00A2E2D8;
 extern int mem_00A40928;
 
@@ -503,9 +458,9 @@ void fn_00527DD0(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A40928, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A40928, static_cast<int32_t>(0));
 
-    ext_005274F0(esi, a2, lift_u32(edi), lift_u32(cast));
+    ext_005274F0(esi, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), lift_u32(edi), lift_u32(cast), static_cast<uint32_t>(0));
 }
 } // namespace lift_00527DD0
 
@@ -515,11 +470,8 @@ namespace lift_005280A0 {
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::VariableValue>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x0049F4E0 (Properties::PointainerVectorType::vfunc_9).
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_00527F60(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // ConstructAndRegisterNew_00527F60
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A40928[];
@@ -531,7 +483,7 @@ uint32_t __stdcall fn_005280A0(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A40928, 0);
-    const uint32_t r = ext_00527F60(esi, a3, edi, casted);
+    const uint32_t r = ext_00527F60(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), a3, edi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted)));
     ext_00494FF0(a1, r);
     return a1;
 }
@@ -544,11 +496,6 @@ namespace lift_0060AF60 {
 // @summary Auto-lifted identical-shape clone of 0x0049EDF0 (PointainerVectorType::vfunc_10).
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource> +0x4 uint32_t field_0x04
 // @field Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource> +0x8 uint32_t field_0x08
-extern intptr_t ext_006616B0(void* self); // forwardVtable0B4_viaFirstField
-extern void* ext_00527AF0(void* self); // vectorBackPtr
-extern void* ext_006A6E9E(void* inptr, intptr_t vfDelta, const void* srcType,
-                              const void* targetType, int isReference);
-extern uint32_t ext_0060A470(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::NewAndInitDynCastObject
 extern int mem_00A2E2D8;
 extern int mem_00A948E0;
 
@@ -590,7 +537,7 @@ void fn_0060AF60(void* a1, uint32_t a2, uint32_t a3, void* a4) {
     }
 
     // Dynamic cast of a4 with the original type descriptors.
-    void* cast = ext_006A6E9E(a4, 0, &mem_00A2E2D8, &mem_00A948E0, 0);
+    void* cast = ext_006A6E9E(a4, static_cast<int32_t>(0), &mem_00A2E2D8, &mem_00A948E0, static_cast<int32_t>(0));
 
     ext_0060A470(esi, a2, lift_u32(edi), lift_u32(cast));
 }
@@ -602,11 +549,8 @@ namespace lift_0060B1E0 {
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x0049F4E0 (Properties::PointainerVectorType::vfunc_9).
 // Known callee 0x0049F260: sub_0049F260 (114B, thiscall: ecx = this, 3 stack args, callee-cleans).
-extern uint32_t ext_0060B080(uint32_t self, uint32_t arg1, uint32_t arg2, void* arg3); // Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<NMData::DisabledCollisionPair>>, Properties::GetPropertySource>::AllocInterpreterAndForward
 // Known callee 0x00494FF0: initWithOneAndArg (__stdcall(arg1, arg2); calls ext_00661680 on arg1 with (1, arg2) and returns arg1.)
-extern uint32_t ext_00494FF0(uint32_t arg1, uint32_t arg2); // initWithOneAndArg
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced as immediates by the RTDynamicCast call (.rdata).
 extern char mem_00A2E2D8[];
 extern char mem_00A948E0[];
@@ -618,7 +562,7 @@ uint32_t __stdcall fn_0060B1E0(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
     const uint32_t esi = lift_field<uint32_t>(a2, 0x00);
     const uint32_t edi = lift_field<uint32_t>(a4, 0x04);
     void* const casted = ext_006A6E9E(a6, 0, mem_00A2E2D8, mem_00A948E0, 0);
-    const uint32_t r = ext_0060B080(esi, a3, edi, casted);
+    const uint32_t r = ext_0060B080(reinterpret_cast<void*>(static_cast<uintptr_t>(esi)), a3, edi, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted)));
     ext_00494FF0(a1, r);
     return a1;
 }
@@ -626,8 +570,6 @@ uint32_t __stdcall fn_0060B1E0(uint32_t a1, void* a2, uint32_t a3, void* a4, uin
 
 // [0x004B4D90]
 namespace lift_004B4D90 {
-void* __stdcall ext_004B4C00(void* out_pair, DWORD elem);
-    void __thiscall ext_00493D90(void* self);
     extern void (__cdecl* mem_00925134)(); // "P{b"
 
 // @name PointainerVectorType::vfunc_3
@@ -680,8 +622,6 @@ namespace lift_0050B7F0 {
 // @name Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>::vfunc_3
 // @class Properties::PointainerVectorType<PointainerWithUndo<UndoablePointainerVector<Interpreter>>, Properties::GetPropertySource>
 // @summary Auto-lifted identical-shape clone of 0x004B4D90 (PointainerVectorType::vfunc_3).
-void* __stdcall ext_00494FF0(void* out_pair, DWORD elem);
-    void __thiscall ext_00493D90(void* self);
     extern void (__cdecl* mem_00925134)(); // "P{b"
 
 // @field VectorContainer +0x04 uint32_t* begin
@@ -706,7 +646,7 @@ void __stdcall fn_0050B7F0(void* arg1, void* arg2) {
         }
 
         uint32_t pair_buf[2] = {0, 0};
-        uint32_t* pair = reinterpret_cast<uint32_t*>(ext_00494FF0(pair_buf, *it));
+        uint32_t* pair = reinterpret_cast<uint32_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00494FF0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair_buf)), static_cast<uint32_t>(*it)))));
 
         void** vtable = *reinterpret_cast<void***>(arg2);
         typedef uint8_t (__thiscall* VisitorFn)(void*, uint32_t, uint32_t);

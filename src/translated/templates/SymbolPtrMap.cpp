@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/templates/SymbolPtrMap.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0047B120] SymbolPtrMap<SearchableMap<NMData::TriggeredEventData *, GetNameFromAttribute<NMData::TriggeredEventData *>>>::vfunc_6 (74 bytes)
 namespace lift_0047B120 {
@@ -9,8 +10,6 @@ namespace lift_0047B120 {
 // @field SymbolPtrMap +0x04 void* field_0x04
 
 // Known callee 0x00479C80: StringVector::insertRange (thiscall-style, 7 stack args plus ecx).
-extern void ext_00479C80(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
-                         void* a5, void* a6, void* a7);
 // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -26,6 +25,6 @@ void fn_0047B120(void* self, void* arg) {
         mem_00925134();  // _invalid_parameter_noinfo
     }
 
-    ext_00479C80(arg, arg, b, esi, local, esi, ebp, arg);
+    (static_cast<void>(arg), ext_00479C80(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), b, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp))));
 }
 } // namespace lift_0047B120

@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/templates/EventDispatcher.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0046A400] EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{4, {flat}}>::vfunc_3 (111 bytes)
 namespace lift_0046A400 {
 extern void (__cdecl* mem_00925134)(); // "P{b"
-void __thiscall ext_00596660(void* self, void* out_iter, void* first_container, uint32_t first_ptr,
-                             void* last_container, uint32_t last_ptr);
 
 // @name EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{4, {flat}}>::vfunc_3
 // @class EventDispatcher<EngineEventListener, &[thunk]: __thiscall EngineEventListener::`vcall'{4, {flat}}>
@@ -26,7 +25,7 @@ void __thiscall fn_0046A400(uint8_t* self) {
         mem_00925134();
     }
     uint32_t out_a[2] = {};
-    ext_00596660(vec_a, out_a, vec_a, begin_a, vec_a, end_a);
+    ext_00596660(vec_a, reinterpret_cast<void**>(out_a), vec_a, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin_a)), vec_a, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end_a)));
 
     // Second range: container at self+0x14, begin at +0x18, end at +0x1C.
     uint8_t* vec_b = self + 0x14;
@@ -39,7 +38,7 @@ void __thiscall fn_0046A400(uint8_t* self) {
         mem_00925134();
     }
     uint32_t out_b[2] = {};
-    ext_00596660(vec_b, out_b, vec_b, begin_b, vec_b, end_b);
+    ext_00596660(vec_b, reinterpret_cast<void**>(out_b), vec_b, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(begin_b)), vec_b, reinterpret_cast<int32_t*>(static_cast<uintptr_t>(end_b)));
 }
 } // namespace lift_0046A400
 
@@ -56,16 +55,10 @@ static inline uint32_t guest_addr(const void* p) {
 struct TreeIter;
 
 // Unlifted callees (no fn_ name known yet).
-extern uint8_t* __thiscall ext_0046A3C0(void* self); // allocTreeNode0x14
-extern uint8_t* __thiscall ext_004750C0(void* self, void* list, void* iter); // findFirstUnseenAndInsert
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // Known callee 0x0043CB70: sub_0043CB70 (Virtual dispatch thunk: reads the object's vtable pointer and calls slot 0 with the same object.)
-extern void __thiscall ext_0043CB70(void* self); // callVtableSlot0
 // Known callee 0x0046A810: _Tree::eraseRange (Erases nodes in [first,last); clears whole tree fast-path when range is begin..end; returns iterator.)
-extern TreeIter* __thiscall ext_0046A810(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
 // Known callee 0x00678D70: BaseEventDispatcher::vfunc_1 (Invokes virtual slot 0 on every object pointer in the dispatcher's [begin, end) list, passing the single argument.)
-extern void ext_00678D70(void* self, uint32_t arg); // BaseEventDispatcher::vfunc_1
 
 // @name EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>::vfunc_1
 // @class EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}>
@@ -95,10 +88,10 @@ void fn_0043A3F0(uint8_t* self, uint32_t arg) {
     uint8_t* tree_head = head;
 
     // Iterate the listener list at self+0x14, calling the vcall thunk on each object.
-    uint8_t* obj = ext_004750C0(self, self + 0x14, &iter_slot);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>((static_cast<void>(&iter_slot), ext_004750C0(self, self + 0x14))));
     while (obj != nullptr) {
         ext_0043CB70(obj);
-        obj = ext_004750C0(self, self + 0x14, &iter_slot);
+        obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>((static_cast<void>(&iter_slot), ext_004750C0(self, self + 0x14))));
     }
 
     // Dispatch to base class with argument 0.
@@ -106,8 +99,7 @@ void fn_0043A3F0(uint8_t* self, uint32_t arg) {
 
     // Erase range [head->left, head) on the (empty) temporary tree.
     uint8_t* first_node = guest_ptr(lift_field<uint32_t>(head, 0x00));
-    ext_0046A810(&tree_head, reinterpret_cast<TreeIter*>(&ret_slot),
-                &tree_head, first_node, &tree_head, tree_head);
+    (static_cast<void>(tree_head), ext_0046A810(&tree_head, reinterpret_cast<TreeIter*>(&ret_slot), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&tree_head)), first_node, &tree_head));
 
     // Release sentinel head node.
     ext_006A5C5C(head);
@@ -130,16 +122,10 @@ static inline uint32_t guest_addr(const void* p) {
 struct TreeIter;
 
 // Unlifted callees (no fn_ name known yet).
-extern uint8_t* __thiscall ext_0046A3C0(void* self); // allocTreeNode0x14
-extern uint8_t* __thiscall ext_004750C0(void* self, void* list, void* iter); // findFirstUnseenAndInsert
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // Known callee 0x0043CB70: sub_0043CB70 (Virtual dispatch thunk: reads the object's vtable pointer and calls slot 0 with the same object.)
-extern void __thiscall ext_0046A470(void* self); // VirtualSlot1Thunk
 // Known callee 0x0046A810: _Tree::eraseRange (Erases nodes in [first,last); clears whole tree fast-path when range is begin..end; returns iterator.)
-extern TreeIter* __thiscall ext_0046A810(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
 // Known callee 0x00678D70: BaseEventDispatcher::vfunc_1 (Invokes virtual slot 0 on every object pointer in the dispatcher's [begin, end) list, passing the single argument.)
-extern void ext_00678D70(void* self, uint32_t arg); // BaseEventDispatcher::vfunc_1
 
 // @field EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}> +0x14 uint8_t field_0x14
 // @field _Tree +0x00 uint32_t field_0x00
@@ -166,10 +152,10 @@ void fn_0046AD60(uint8_t* self, uint32_t arg) {
     uint8_t* tree_head = head;
 
     // Iterate the listener list at self+0x14, calling the vcall thunk on each object.
-    uint8_t* obj = ext_004750C0(self, self + 0x14, &iter_slot);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>((static_cast<void>(&iter_slot), ext_004750C0(self, self + 0x14))));
     while (obj != nullptr) {
         ext_0046A470(obj);
-        obj = ext_004750C0(self, self + 0x14, &iter_slot);
+        obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>((static_cast<void>(&iter_slot), ext_004750C0(self, self + 0x14))));
     }
 
     // Dispatch to base class with argument 0.
@@ -177,8 +163,7 @@ void fn_0046AD60(uint8_t* self, uint32_t arg) {
 
     // Erase range [head->left, head) on the (empty) temporary tree.
     uint8_t* first_node = guest_ptr(lift_field<uint32_t>(head, 0x00));
-    ext_0046A810(&tree_head, reinterpret_cast<TreeIter*>(&ret_slot),
-                &tree_head, first_node, &tree_head, tree_head);
+    (static_cast<void>(tree_head), ext_0046A810(&tree_head, reinterpret_cast<TreeIter*>(&ret_slot), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&tree_head)), first_node, &tree_head));
 
     // Release sentinel head node.
     ext_006A5C5C(head);
@@ -201,16 +186,10 @@ static inline uint32_t guest_addr(const void* p) {
 struct TreeIter;
 
 // Unlifted callees (no fn_ name known yet).
-extern uint8_t* __thiscall ext_0046A3C0(void* self); // allocTreeNode0x14
-extern uint8_t* __thiscall ext_004750C0(void* self, void* list, void* iter); // findFirstUnseenAndInsert
-extern void ext_006A5C5C(void* arg); // thunk_MFC80_ord_764
 
 // Known callee 0x0043CB70: sub_0043CB70 (Virtual dispatch thunk: reads the object's vtable pointer and calls slot 0 with the same object.)
-extern void __thiscall ext_0046A480(void* self); // VirtualSlot2Thunk
 // Known callee 0x0046A810: _Tree::eraseRange (Erases nodes in [first,last); clears whole tree fast-path when range is begin..end; returns iterator.)
-extern TreeIter* __thiscall ext_0046A810(void* self, TreeIter* ret, void* firstCont, void* firstNode, void* lastCont, void* lastNode); // _Tree::eraseRange
 // Known callee 0x00678D70: BaseEventDispatcher::vfunc_1 (Invokes virtual slot 0 on every object pointer in the dispatcher's [begin, end) list, passing the single argument.)
-extern void ext_00678D70(void* self, uint32_t arg); // BaseEventDispatcher::vfunc_1
 
 // @field EventDispatcher<EngineEventListener, &[thunk]: __thiscall SelectionListener::`vcall'{0, {flat}}> +0x14 uint8_t field_0x14
 // @field _Tree +0x00 uint32_t field_0x00
@@ -237,10 +216,10 @@ void fn_0046AE30(uint8_t* self, uint32_t arg) {
     uint8_t* tree_head = head;
 
     // Iterate the listener list at self+0x14, calling the vcall thunk on each object.
-    uint8_t* obj = ext_004750C0(self, self + 0x14, &iter_slot);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>((static_cast<void>(&iter_slot), ext_004750C0(self, self + 0x14))));
     while (obj != nullptr) {
         ext_0046A480(obj);
-        obj = ext_004750C0(self, self + 0x14, &iter_slot);
+        obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>((static_cast<void>(&iter_slot), ext_004750C0(self, self + 0x14))));
     }
 
     // Dispatch to base class with argument 0.
@@ -248,8 +227,7 @@ void fn_0046AE30(uint8_t* self, uint32_t arg) {
 
     // Erase range [head->left, head) on the (empty) temporary tree.
     uint8_t* first_node = guest_ptr(lift_field<uint32_t>(head, 0x00));
-    ext_0046A810(&tree_head, reinterpret_cast<TreeIter*>(&ret_slot),
-                &tree_head, first_node, &tree_head, tree_head);
+    (static_cast<void>(tree_head), ext_0046A810(&tree_head, reinterpret_cast<TreeIter*>(&ret_slot), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&tree_head)), first_node, &tree_head));
 
     // Release sentinel head node.
     ext_006A5C5C(head);

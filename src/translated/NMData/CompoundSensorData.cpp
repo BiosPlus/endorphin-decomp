@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/NMData/CompoundSensorData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <string>
 
-extern "C" void ext_00610730(void* a1, void* subobject); // NMData::CompoundSensorData::GetSingletonStringOrEmpty
 
 // [0x006108F0] NMData::CompoundSensorData::vfunc_8 (37 bytes)
 // @name NMData::CompoundSensorData::vfunc_8
@@ -11,14 +11,12 @@ extern "C" void ext_00610730(void* a1, void* subobject); // NMData::CompoundSens
 // @field NMData::CompoundSensorData +0x154 void* field_0x154
 void* fn_006108F0(void* self, void* a1) {
     void* subobject = &lift_field<uint8_t>(self, 0x154);
-    ext_00610730(a1, subobject);
+    ext_00610730(a1, static_cast<DWORD>(reinterpret_cast<uintptr_t>(subobject)));
     return a1;
 }
 
 // [0x0060F640]
 namespace lift_0060F640 {
-extern void __thiscall ext_0060E540(uint8_t* self); // NMData::SensorData::vfunc_62
-extern uint32_t __thiscall ext_00406510(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // copyStringRangeTruncate
 extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924EA8;
 
@@ -59,17 +57,11 @@ extern void __thiscall fn_0060F640(uint8_t* self) {
 // [0x0060F6A0] NMData::CompoundSensorData::vfunc_21 (382 bytes)
 namespace lift_0060F6A0 {
 // Known callee 0x0060E890: NMData::SensorData::vfunc_21 (thiscall, one argument)
-extern void ext_0060E890(void* self, uint32_t arg); // NMData::SensorData::vfunc_21
 // Known callee 0x0063F530: thiscall lookup helper (three arguments, returns item or sentinel)
-extern uint32_t ext_0063F530(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: thiscall vector search by C-string name (returns item or sentinel)
-extern uint32_t ext_0063EFE0(void* self, uint32_t name); // findItemByName
 // Known callee 0x004275E0: cdecl assignVirtualString(dst, obj)
-extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 // Known callee 0x00427A60: thiscall advanceIteratorUntilMatch(iter)
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
 // Known callee 0x0040ECB0: thiscall push_back of one std::string (this, value)
-extern void ext_0040ECB0(void* self, uint32_t value); // PushBackString_0040ECB0
 // Imports / data slots (values hold the target addresses)
 extern int mem_00A9EFE8;   // default key passed to ext_0063F530
 extern int mem_00A9F7F4;   // name passed to ext_0063EFE0
@@ -139,8 +131,8 @@ void fn_0060F6A0(void* self, uint32_t arg) {
     }
 
     uint32_t name = slot_value(mem_00A9F7F4);
-    uint32_t obj = ext_0063EFE0(addr(arg), name);
-    ext_004275E0(ebx + 0x190, obj);
+    uint32_t obj = ext_0063EFE0(addr(arg), reinterpret_cast<const char*>(static_cast<uintptr_t>(name)));
+    ext_004275E0(ebx + 0x190, reinterpret_cast<void*>(static_cast<uintptr_t>(obj)));
 
     // Iterate the item's vector: begin at +0x28, end at +0x2C (vector base at +0x24).
     void* itemp = addr(item);
@@ -195,7 +187,7 @@ void fn_0060F6A0(void* self, uint32_t arg) {
             using ToStrFn = uint32_t (*)(void*, void*);
             uint32_t str = reinterpret_cast<ToStrFn>(elemVtbl[2])(addr(elem), tmp);
 
-            ext_0040ECB0(ebx + 0x180, str);
+            ext_0040ECB0(ebx + 0x180, reinterpret_cast<const void*>(static_cast<uintptr_t>(str)));
             string_destroy(tmp);
         }
 
@@ -211,15 +203,9 @@ void fn_0060F6A0(void* self, uint32_t arg) {
 // [0x0060EEB0] NMData::CompoundSensorData::vfunc_22 (304 bytes)
 namespace lift_0060EEB0 {
 // Known callees
-extern void* ext_006404E0(void* self, uint32_t arg); // createChild_006404E0
-extern void ext_0060E590(void* self, void* arg); // NMData::SensorData::vfunc_22
-extern void* ext_00640110(void* self, uint32_t arg); // findOrCreateChild_00640110
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-extern void ext_00427550(void* self, const char* name); // ResetChildAndAssignName
 // Known callee 0x0063F8D0: clearOwnedObjects (Deletes all non-null objects in the vector at +0x24 and clears it.)
-extern void ext_0063F8D0(void* self); // clearOwnedObjects
 // Known callee 0x00640270: Unknown::assignOrCreateChild (If this+0x34 holds a child, assigns name into child+0x24; otherwise allocates a 0x40-byte Unknown and attaches it.)
-extern void ext_00640270(void* self, void* name); // assignOrCreateChild
 
 extern uint32_t mem_00A9EDD8;
 extern uint32_t mem_00A9EFE8;
@@ -243,10 +229,10 @@ void fn_0060EEB0(void* self, void* arg) {
     (void)&mem_00924FF4;
     (void)&mem_00925134;
 
-    void* r1 = ext_006404E0(arg, mem_00A9EDD8);
+    void* r1 = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EDD8)));
     ext_0060E590(self, r1);
-    void* r2 = ext_006404E0(r1, mem_00A9EFE8);
-    void* r3 = ext_00640110(r1, mem_00A9F7F4);
+    void* r2 = ext_006404E0(r1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EFE8)));
+    void* r3 = ext_00640110(r1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7F4)));
 
     std::string& base_name = lift_field<std::string>(self, 0x190);
     ext_00427550(&r3, base_name.c_str());
@@ -256,7 +242,7 @@ void fn_0060EEB0(void* self, void* arg) {
 
     for (uint32_t it = begin; it != end; it += 0x1C) {
         void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(it));
-        void* owner = ext_006404E0(r2, mem_00A9F268);
+        void* owner = ext_006404E0(r2, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F268)));
         const char* name = lift_field<std::string>(elem, 0).c_str();
 
         ext_0063F8D0(owner);
@@ -270,9 +256,6 @@ void fn_0060EEB0(void* self, void* arg) {
 // [0x00610920]
 namespace lift_00610920 {
 // Callees (thiscall/cdecl in the original; plain C++ prototypes here).
-extern void* ext_005DF5C0(void* self); // TreeMap::findValue
-extern void* ext_00610630(void* p, int zero, int one); // NMData::CompoundSensorData::findAndInvokeFactory
-extern void ext_0041A920(void* self, void* pair); // push_back_0041A920
 
 // MSVCP80 std::string IAT slots (function pointers loaded from the import table).
 extern bool (*mem_00924FEC)(void* self);                  // basic_string::empty
@@ -299,7 +282,7 @@ void* fn_00610920(void* self, void* arg1, uint32_t arg2) {
         // Temporary string copy built from this+0x190; the original never destructs it.
         uint8_t tmp[0x1c];
         mem_00924FE0(tmp, s + 0x190);
-        esi = ext_005DF5C0(static_cast<uint8_t*>(arg1) + 0x598);
+        esi = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DF5C0(static_cast<uint8_t*>(arg1) + 0x598)));
     }
 
     // Range guard on the [begin,end) pair at this+0x184/0x188 (debug-iterator check in the asm).
@@ -308,7 +291,7 @@ void* fn_00610920(void* self, void* arg1, uint32_t arg2) {
         mem_00925134();
     }
 
-    void* edi = ext_00610630(s + 0x154, 0, 1);
+    void* edi = ext_00610630(s + 0x154, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<uint8_t>(1));
 
     void* vtbl = lift_field<void*>(edi, 0);
     lift_field<double>(edi, 0x18) = static_cast<double>(lift_field<float>(self, 0x174));
@@ -322,12 +305,12 @@ void* fn_00610920(void* self, void* arg1, uint32_t arg2) {
         uint8_t key[0x1c];
         mem_00924FE0(key, cur);
 
-        void* found = ext_005DF5C0(static_cast<uint8_t*>(arg1) + 0x550);
+        void* found = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005DF5C0(static_cast<uint8_t*>(arg1) + 0x550)));
         if (found != nullptr) {
             void* v = lift_field<void*>(found, 0x170);
             if (v != nullptr) {
                 lift_field<void*>(key, 0x10) = v;
-                ext_0041A920(static_cast<uint8_t*>(edi) + 0x28, &lift_field<void*>(key, 0x10));
+                ext_0041A920(static_cast<uint8_t*>(edi) + 0x28, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<void*>(key, 0x10))));
             }
         }
     }

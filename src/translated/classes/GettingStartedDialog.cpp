@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/GettingStartedDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0041B3C0] GettingStartedDialog::vfunc_71 (16 bytes)
 namespace lift_0041B3C0 {
 // Known callee 0x006A5DBE: thunk_MFC80_ord_5152 (IAT jump thunk forwarding to MFC80!ord_5152.)
-extern void ext_006A5DBE(); // thunk_MFC80_ord_5152
 // Tail-jump target 0x004349D0: sub_004349D0. Receives ECX as its implicit first argument.
-extern void ext_004349D0(uint32_t ecx); // releaseMember124
 extern int32_t mem_00ACDB40;
 
 // @name GettingStartedDialog::vfunc_71
@@ -24,7 +23,6 @@ void fn_0041B3C0(void* self) {
 namespace lift_0041B2A0 {
 // Known callee 0x006A6328: thunk_MFC80_ord_6305 (IAT jump thunk forwarding to MFC80!ord_6305.)
 // Called with ecx = 0x00AD6BC8 and three stack arguments (pushed as flag, g1, g2).
-extern void ext_006A6328(void* thisArg, uint32_t arg0, uint32_t arg1, uint32_t arg2); // thunk_MFC80_ord_6305
 extern uint32_t mem_0093A078;
 extern uint32_t mem_0093A068;
 

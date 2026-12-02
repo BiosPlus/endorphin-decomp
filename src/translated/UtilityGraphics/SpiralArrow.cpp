@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/SpiralArrow.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "UtilityGraphics_SpiralArrow.h"
 
 // [0x00539940]
 namespace lift_00539940 {
-extern void ext_0063E02A(void); // thunk_GLU32_gluCylinder
 
 extern void* mem_00925414; // ":tb"
 extern void* mem_00925134; // "P{b"

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/EvolvedIndividual.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "EvolvedIndividual.h"
 #include <new>
 #include <string>
@@ -11,9 +12,6 @@ extern uint32_t mem_00AEC0D0;
 extern uint32_t mem_00AEC0D4;
 extern uint32_t mem_00924FC0;
 
-extern uint32_t ext_005170A0(); // getStaticObject_00AEC0C8
-extern void ext_0046F7D0(uint32_t out_ptr); // initAndReturnObject
-extern uint32_t __thiscall ext_0055DA20(uint32_t self, uint32_t a, uint32_t b); // initDwordPair
 
 // @name EvolvedIndividual::vfunc_13_off_C
 // @class EvolvedIndividual
@@ -28,11 +26,11 @@ uint32_t __thiscall fn_005171B0(uint32_t self, uint32_t out_ptr, uint32_t name_s
     using EqFn = uint8_t(__cdecl*)(uint32_t, uint32_t);
     uint8_t eq = reinterpret_cast<EqFn>(mem_00924FC0)(name_str, mem_00A9EFC0);
     if (eq != 0) {
-        ext_0055DA20(out_ptr, mem_00AEC0D0, self + 4u);
+        ext_0055DA20(reinterpret_cast<DWORD*>(static_cast<uintptr_t>(out_ptr)), static_cast<DWORD>(mem_00AEC0D0), static_cast<DWORD>(self + 4u));
         return out_ptr;
     }
 
-    ext_0046F7D0(out_ptr);
+    ext_0046F7D0(reinterpret_cast<void*>(static_cast<uintptr_t>(out_ptr)));
     return out_ptr;
 }
 } // namespace lift_005171B0
@@ -183,10 +181,7 @@ void* fn_005173B0(void* self, void* arg) {
 // [0x00517D00] EvolvedIndividual::vfunc_6_off_C (175 bytes)
 namespace lift_00517D00 {
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
-extern void __thiscall ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x0065F8E0: CalibrationManager::vfunc_9 (Lazily initializes and returns a static std::string singleton)
-extern void* __thiscall ext_0065F8E0(void* self); // CalibrationManager::vfunc_9
-extern void ext_006A6C87(uint32_t arg);
 extern uint32_t mem_00AEC0DC;  // guard byte for the singleton at mem_00AEC0D8
 extern uint32_t mem_00AEC0D8;  // singleton object storage (vptr at +0)
 extern uint32_t mem_00924FB0;  // imported std::operator==(basic_string, basic_string) entry
@@ -205,7 +200,7 @@ void __thiscall fn_00517D00(void* self, void* out) {
     if ((mem_00AEC0DC & 1u) == 0u) {
         mem_00AEC0DC |= 1u;
         mem_00AEC0D8 = 0x93BF24u;
-        ext_006A6C87(0x919E00u);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x919E00u)));
     }
 
     // Iterate [begin, end) over the element pointers; end is re-read every pass.
@@ -219,7 +214,7 @@ void __thiscall fn_00517D00(void* self, void* out) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         void* str = reinterpret_cast<VfuncFn>(vtbl[9])(obj);  // [vptr+0x24]
 
-        void* static_str = ext_0065F8E0(&mem_00AEC0D8);
+        void* static_str = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0065F8E0(&mem_00AEC0D8)));
         const bool eq = reinterpret_cast<EqFn>(static_cast<uintptr_t>(mem_00924FB0))(str, static_str);
         if (eq) {
             ext_0040ECB0(out, str);
@@ -232,8 +227,6 @@ void __thiscall fn_00517D00(void* self, void* out) {
 namespace lift_00507ED0 {
 extern int mem_00A9F64C;
 extern int mem_00A9F48C;
-float ext_0067EE80(const void* arg0, uint32_t p1, uint32_t p2);
-void ext_00517C80(void* self, void* arg0);
 
 // @name EvolvedIndividual::vfunc_1
 // @class EvolvedIndividual
@@ -244,7 +237,7 @@ void fn_00507ED0(void* self, void* arg0) {
     uint32_t v64C = *reinterpret_cast<uint32_t*>(&mem_00A9F64C);
     uint32_t v48C = *reinterpret_cast<uint32_t*>(&mem_00A9F48C);
 
-    double result = static_cast<double>(ext_0067EE80(arg0, v48C, v64C));
+    double result = static_cast<double>((static_cast<void>(v64C), ext_0067EE80(arg0, reinterpret_cast<const char*>(static_cast<uintptr_t>(v48C)))));
     *reinterpret_cast<double*>(static_cast<char*>(self) + 0x20) = result;
 
     *reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x28) = 0;
@@ -256,9 +249,7 @@ void fn_00507ED0(void* self, void* arg0) {
 // [0x00507F10] EvolvedIndividual::vfunc_3 (60 bytes)
 namespace lift_00507F10 {
 // Known callee 0x0067EF60: setNamedFloatChildren_0067EF60 (If the global object at 0x00B59E70 has its flag byte (+4) set, formats the float's bit pattern as 8 hex digits, assigns that string as the name of the child found under self by name1, then sets the float value of the child found under self by name2.)
-extern void ext_0067EF60(void* self, float value, uint32_t name1, uint32_t name2); // setNamedFloatChildren_0067EF60
 // Known callee 0x00517140: Individual::vfunc_3 (Serializes each child object in the vector at +0x10 by creating a child node via ext_006404E0 and invoking vfunc +0x58.)
-extern void ext_00517140(void* self, void* arg0); // Individual::vfunc_3
 extern uint32_t mem_00A9F64C;
 extern uint32_t mem_00A9F48C;
 
@@ -276,7 +267,6 @@ void fn_00507F10(void* self, void* arg0) {
 
 // [0x0067CF70] EvolvedIndividual::vfunc_9 (115 bytes)
 namespace lift_0067CF70 {
-extern void ext_00663470(void* arg0, void* str); // compressAndEncryptString
 
 using msvcp80_string_ctor_t = void (__thiscall*)(void* self);
 using msvcp80_string_dtor_t = void (__thiscall*)(void* self);
@@ -329,17 +319,6 @@ extern const char mem_00B590E8[];
 extern const char mem_009D47A4[];
 extern const char mem_00A14D3C[];
 
-extern void* ext_006632B0(const char* path, void* out_str); // readFileToString
-extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
-extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
-extern void ext_006A3BB0(void* a, void* b, const void* c); // decryptLicenseString
-extern void* ext_00697EE0(); // initStaticObjectOnce
-extern void ext_00698060(void* self, void* a, void* b); // ZlibInflateWrapper::inflateString
-extern uint8_t ext_006644E0(const char* path); // readFileMatchesGlobalString
-extern void ext_006633B0(const char* path, void* out_str); // readAndDecryptCompressedLicenseFile
-extern void ext_00679C40(const void* msg); // logWriteString
-extern void ext_006978C0(void* self, const void* source, const void* filename); // formatParseError
-extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source); // XMLParseException::XMLParseException
 
 // @name EvolvedIndividual::vfunc_10
 // @class EvolvedIndividual
@@ -402,7 +381,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
         try {
             ext_basic_string_resize(s1, n - 0x10);
             ext_basic_string_ctor(s2);
-            ext_006A3BB0(s1, s2, mem_00B590E8);
+            ext_006A3BB0(s1, s2, const_cast<void*>(static_cast<const void*>(mem_00B590E8)));
             void* obj = ext_00697EE0();
             ext_00698060(obj, s2, s1);
             const char* text = ext_basic_string_c_str(s1);
@@ -418,7 +397,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
             ext_basic_string_dtor(s3);
             ext_basic_string_dtor(s2);
             ext_basic_string_ctor_cstr(s0, path);
-            ext_006978C0(self, s0, s1);
+            ext_006978C0(self, reinterpret_cast<const std::string*>(s0), reinterpret_cast<const std::string*>(s1));
             ext_basic_string_dtor(s0);
             ext_006A6DD2(nullptr, nullptr);
             return 0;
@@ -426,7 +405,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
     }
 
     // Alternate path: key mismatch.
-    if (!ext_006644E0(path)) {
+    if (!static_cast<uint8_t>(ext_006644E0(path))) {
         ext_basic_string_ctor_cstr(s3, mem_00984A30);
         ext_00403560(exc, s3);
         ext_basic_string_dtor(s3);
@@ -447,7 +426,7 @@ uint8_t __thiscall fn_0067D320(void* self, const char* path, uint32_t flag) {
         ext_basic_string_dtor(s3);
         ext_basic_string_dtor(s2);
         ext_basic_string_ctor_cstr(s3, path);
-        ext_00697A90(xml_exc, nullptr, s3, s1);
+        ext_00697A90(xml_exc, nullptr, reinterpret_cast<const std::string*>(s3), reinterpret_cast<const std::string*>(s1));
         ext_basic_string_dtor(s3);
         ext_basic_string_dtor(s1);
         ext_basic_string_dtor(s0);

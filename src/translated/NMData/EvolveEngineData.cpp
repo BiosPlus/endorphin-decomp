@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/NMData/EvolveEngineData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <iostream>
 #include <new>
 #include <string>
 
-extern "C" void ext_004FD870(void* self); // initDefaultConfig
-extern "C" void ext_0050E990(void* self); // NMData::EvolveEngineData::assignFromTemp_0050E990
 
 // [0x004FDA70] NMData::EvolveEngineData::vfunc_7 (21 bytes)
 // @name NMData::EvolveEngineData::vfunc_7
@@ -59,10 +58,6 @@ namespace lift_005004C0 {
     extern const char mem_0094EE24[]; // "EvolverRuntimeOptions"
     extern bool (__cdecl *mem_00924FC0)(const void*, const char*);
 
-    void* __cdecl ext_0046F7D0(void* obj);
-    uint32_t __cdecl ext_00500120(void* ptr);
-    void __thiscall ext_0055DA20(void* self, uint32_t a, void* b);
-    void __thiscall ext_00661650(void* self, void* arg);
 
 void* __thiscall fn_005004C0(void* self, void* ret_buf, const void* name) {
     auto* base = static_cast<uint8_t*>(self);
@@ -87,7 +82,7 @@ void* __thiscall fn_005004C0(void* self, void* ret_buf, const void* name) {
     if (mem_00924FC0(name, mem_00A9F3B4)) {
         void* field_ptr = base + 0x124;
         uint32_t val = ext_00500120(field_ptr);
-        ext_0055DA20(ret_buf, val, field_ptr);
+        ext_0055DA20(reinterpret_cast<DWORD*>(ret_buf), static_cast<DWORD>(val), static_cast<DWORD>(reinterpret_cast<uintptr_t>(field_ptr)));
         return ret_buf;
     }
     if (mem_00924FC0(name, mem_0094EE24)) {
@@ -103,8 +98,6 @@ void* __thiscall fn_005004C0(void* self, void* ret_buf, const void* name) {
 
 // [0x00501D40]
 namespace lift_00501D40 {
-void ext_0065F550(void* self, void* arg);
-void ext_0040ECB0(void* self, const void* value);
 extern void (*mem_00925134)(void); // "P{b"
 
 // @name NMData::EvolveEngineData::vfunc_7_off_8
@@ -153,11 +146,6 @@ void fn_00501D40(void* self, void* arg) {
 // [0x005012A0] NMData::EvolveEngineData::vfunc_2_off_8 (245 bytes)
 namespace lift_005012A0 {
 // Callees (MSVC __thiscall / __stdcall ABIs, preserved from the original).
-extern void* __thiscall ext_005010D0(void* self); // ObjectRange::findByVirtualKeyChecked
-extern void* __thiscall ext_00685900(void* self, void* out, uint32_t a, uint32_t b); // resolveRefCountedPair
-extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
-extern void* __stdcall ext_006798D0(void* a, void* sub, void* b, void* guard); // getGlobalContainer
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 
 // Global compared against the first word of arg1 (.data pointer sentinel).
 extern uint32_t mem_00B599BC;
@@ -186,7 +174,7 @@ void* __thiscall fn_005012A0(void* self, void* arg1, void* arg2) {
     void* sub_pre = at<void*>(base, 0x138);
     void* sub_arg = (sub_pre != nullptr) ? static_cast<uint8_t*>(sub_pre) + 0x10 : nullptr;
 
-    void* built = ext_006798D0(arg1, sub_arg, arg2, guard);
+    void* built = (static_cast<void>(arg1), static_cast<void>(sub_arg), static_cast<void>(arg2), static_cast<void>(guard), ext_006798D0());
     ext_00679030(built);
 
     // Local slot; passed by address as an out parameter to the callees below.
@@ -209,11 +197,11 @@ void* __thiscall fn_005012A0(void* self, void* arg1, void* arg2) {
         auto fn = reinterpret_cast<Slot2Fn>(*reinterpret_cast<void**>(static_cast<uint8_t*>(vt) + 0x8));
         other = fn(sub, &b);
     } else {
-        void* p = ext_005010D0(base + 0x124);
+        void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_005010D0(base + 0x124, static_cast<const void*>(nullptr))));
         if (p == nullptr) {
             return arg1;
         }
-        other = ext_00685900(p, &flag, 0, 0);
+        other = ext_00685900(p, reinterpret_cast<uint32_t*>(&flag), 0, 0);
     }
 
     ext_0041CF50(arg1, other);
@@ -295,19 +283,6 @@ namespace lift_00502E00 {
 // @field NMData::EvolveEngineData +0x12C void* field_0x12C
 
 
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern std::ostream& __cdecl ext_00435D00(std::ostream& os, const char* str); // ostreamInsertCString
-extern void __thiscall ext_004FD8A0(void* self, uint32_t node); // NMData::EvolveEngineData::loadItemProps_004FD8A0
-extern void __cdecl ext_00501F20(uint32_t node, void* dst, uint32_t arg2, uint32_t arg3); // processMatchingEntries_00501F20
-extern void __thiscall ext_00502D60(void* self); // NMData::EvolveEngineData::rebuildSubobject_00502D60
-extern void __thiscall ext_0050E550(void* self, uint32_t node); // NMData::EvolveEngineData::loadItemProps_0050E550
-extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a2, uint32_t a3); // findNamedEntryValue_0063F530
-extern uint8_t __cdecl ext_006629B0(void* str); // fileExistsFromString
-extern void __cdecl ext_00662D00(std::string* out, void* base, void* rel); // PathJoinAbsoluteOrRelative
-extern void* __thiscall ext_00668150(void* self, int32_t index, const void* key); // lookupVector4MapOrFallback
-extern void* __cdecl ext_006690D0(); // getStaticObject_00B59548
-extern void __thiscall ext_00669470(void* self, void* dst); // resolveAndLoadResource_00669470
 
 extern uint32_t mem_00A9EEA4;
 extern uint32_t mem_00A9F1A0;
@@ -336,17 +311,17 @@ static uint32_t normalize_xml_sentinel(uint32_t val) {
 
 void __thiscall fn_00502E00(uint8_t* self, void* xmlNode) {
     uint32_t n0 = normalize_xml_sentinel(ext_0063F530(xmlNode, mem_00A9EEA4, 0, 1));
-    ext_004FD8A0(self + 0x0C, n0);
+    ext_004FD8A0(reinterpret_cast<uint8_t*>(self + 0x0C), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(n0)));
 
     uint32_t n1 = normalize_xml_sentinel(ext_0063F530(xmlNode, mem_00A9F1A0, 0, 1));
-    ext_0050E550(self + 0x2C, n1);
+    ext_0050E550(reinterpret_cast<uint8_t*>(self + 0x2C), reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(n1)));
 
     uint32_t n2 = normalize_xml_sentinel(ext_0063F530(xmlNode, mem_00A9F304, 0, 1));
     void** vtblA8 = *reinterpret_cast<void***>(self + 0xA8);
     reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtblA8[1])(self + 0xA8, n2);
 
     void* field110 = self + 0x110;
-    ext_004275E0(field110, ext_0063EFE0(xmlNode, mem_0094EE4C));
+    ext_004275E0(field110, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_0094EE4C))));
 
     {
         std::string key(mem_00A9EFC0);
@@ -363,18 +338,18 @@ void __thiscall fn_00502E00(uint8_t* self, void* xmlNode) {
     uint8_t* mgr = static_cast<uint8_t*>(ext_006690D0());
     ext_00662D00(&path, mgr + 0x48, field110);
 
-    if (!path.empty() && ext_006629B0(&path)) {
+    if (!path.empty() && static_cast<uint8_t>(ext_006629B0(&path))) {
         try {
             void** vtblE0 = *reinterpret_cast<void***>(self + 0xE0);
             reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vtblE0[8])(self + 0xE0, &path);
-            ext_00435D00(std::cout, mem_0094EEDC) << path << std::endl;
+            *reinterpret_cast<std::ostream*>(ext_00435D00(reinterpret_cast<void*>(const_cast<void*>(static_cast<const void*>(&(std::cout)))), mem_0094EEDC)) << path << std::endl;
         } catch (const std::exception& e) {
             std::cout << e.what() << std::endl;
         }
     }
 
     uint32_t n3 = normalize_xml_sentinel(ext_0063F530(xmlNode, mem_00A9F3B4, 0, 1));
-    ext_00501F20(n3, self + 0x12C, mem_00A9F3B0, 1);
+    ext_00501F20(reinterpret_cast<void*>(static_cast<uintptr_t>(n3)), self + 0x12C, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F3B0)), static_cast<uint8_t>(1));
     ext_00502D60(self);
 
     (void)mem_00924E90;

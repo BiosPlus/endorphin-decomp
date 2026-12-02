@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Tan.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // [0x006A1C50] ExprParser::Operators::Tan::vfunc_3 (56 bytes)

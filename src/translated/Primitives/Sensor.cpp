@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Primitives/Sensor.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Primitives_Sensor.h"
 
 // External callee: Primitives::Plane::vfunc_25 (0x0053A610).
 // Takes `self` in ECX plus three stack arguments; callee cleans up.
-void ext_0053A610(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3);
 
 // [0x0053D810] Primitives::Sensor::vfunc_25 (91 bytes)
 // @name Primitives::Sensor::vfunc_25
@@ -34,7 +34,6 @@ void fn_0053D810(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
 // @summary Resets the base animation state, then releases and clears the owned object at +0x3C.
 // @field Primitives::Sensor +0x3C void* field_0x3c
 
-void ext_0053AD10(void* self);
 
 void fn_0053C8D0(void* self) {
     ext_0053AD10(self);
@@ -62,36 +61,30 @@ struct AnimCallArg {
 };
 
 // sub_005B11D0: thiscall on sub-object, one stack arg (1); returns float*.
-extern float* ext_005B11D0(void* self, int32_t arg); // getElementPtr
 // sub_006A6DE0: returns nonzero on success; receiver assumed to be the sub-object.
-extern uint32_t ext_006A6DE0(void* self);
 // Primitives::Animation::vfunc_23: thiscall, receives a pointer to the tagged record.
-extern void ext_0053ADD0(void* self, const AnimCallArg* arg); // Primitives::Animation::vfunc_23
 
 void Primitives_Sensor_vfunc_23(void* self, uint32_t arg1, uint32_t arg2) {
     (void)arg1;  // first stack argument is not read by this routine
 
     void* sub = lift_field<void*>(self, 0x20);
     if (sub != nullptr) {
-        float* p = ext_005B11D0(sub, 1);
+        float* p = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(sub)), static_cast<uint32_t>(1)));
         (void)*p;  // loaded to x87 stack in the original; value is not consumed here
 
-        if (ext_006A6DE0(sub) == 0) {
+        if (static_cast<uint32_t>(ext_006A6DE0(static_cast<double>(reinterpret_cast<uintptr_t>(sub)))) == 0) {
             lift_field<uint8_t>(self, 0x04) = 1;
         }
     }
 
     AnimCallArg rec{0x0093A444u, arg2};
-    ext_0053ADD0(self, &rec);
+    ext_0053ADD0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&rec)), static_cast<uint32_t>(0));
 }
 } // namespace lift_0053B7A0
 
 // [0x0053D870] Primitives::Sensor::vfunc_28 (232 bytes)
 namespace lift_0053D870 {
-extern void __thiscall ext_0053D3C0(void* self); // Primitives::Sensor::rebuildChildBySelector_0053D3C0
 // Known callee 0x005B11D0: UnknownClass::getElementPtr (Returns a pointer to the 32-bit element at the given index in an inline array at offset 0x10.)
-extern uint32_t* __thiscall ext_005B11D0(uintptr_t self, uint32_t index); // getElementPtr
-extern uint32_t ext_006A6DE0();
 extern int mem_00925414; // ":tb"
 extern int mem_00925404;
 extern int mem_009254CC;
@@ -114,7 +107,7 @@ float __thiscall fn_0053D870(void* self, uint32_t arg) {
     // Value stays on the x87 stack (st(0)) and is returned to the caller.
     float f = *reinterpret_cast<float*>(elem);
 
-    uint32_t idx = ext_006A6DE0();
+    uint32_t idx = static_cast<uint32_t>(ext_006A6DE0(0.0));
     ext_0053D3C0(self);
 
     auto glPushMatrix = *reinterpret_cast<void(__stdcall**)()>(&mem_00925414);

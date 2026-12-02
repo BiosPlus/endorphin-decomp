@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Properties/PropertyManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00675D30] Properties::PropertyManager::vfunc_7 (37 bytes)
 namespace lift_00675D30 {
 // Known callee 0x006616C0: Unknown::ForwardToSubobject7 (Forwards a call to virtual slot 7 of the object stored at +0x00, passing the address of this+0x04 as the single argument.)
-extern void ext_006616C0(void* self); // ForwardToSubobject7
 
 // @name Properties::PropertyManager::vfunc_7
 // @class Properties::PropertyManager
@@ -129,21 +129,14 @@ namespace lift_00675A00 {
 // @field Properties::PropertyManager +0x40 uint32_t field_0x40
 
 
-    void* __thiscall ext_004EF2B0(void* self, void* out);
-    uint32_t __thiscall ext_006616C0(void* self);
-    void __thiscall ext_00493D90(void* self);
-    void* __thiscall ext_00661620(void* self);
-    uint32_t __thiscall ext_006618F0(void* self, uint32_t arg1, void* arg2, uint32_t arg3);
-    uint8_t __thiscall ext_006616B0(void* self);
-    uint8_t __thiscall ext_00661880(void* self);
 
 void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
     uint32_t resolved = 0;
     void* cur = arg1;
     while (cur != nullptr && lift_field<void*>(cur, 0x0C) != nullptr) {
         uint32_t tmp[2];
-        void* pair_ptr = ext_004EF2B0(cur, tmp);
-        resolved = ext_006616C0(pair_ptr);
+        void* pair_ptr = (ext_004EF2B0(cur, tmp), static_cast<void*>(nullptr));
+        resolved = (ext_006616C0(pair_ptr), static_cast<uint32_t>(0));
         ext_00493D90(tmp);
         cur = lift_field<void*>(cur, 0x0C);
         if (resolved != 0) {
@@ -166,8 +159,8 @@ void __thiscall fn_00675A00(void* self, void* arg1, void* arg2) {
         } else {
             uint32_t pair1[2];
             ext_004EF2B0(arg2, pair1);
-            if (static_cast<uint8_t>(ext_006616B0(pair1)) == 0 &&
-                static_cast<uint8_t>(ext_00661880(pair1)) != 0) {
+            if (static_cast<uint8_t>(static_cast<uint8_t>(ext_006616B0(pair1))) == 0 &&
+                static_cast<uint8_t>(static_cast<uint8_t>(ext_00661880(pair1))) != 0) {
                 ext_006618F0(
                     pair1,
                     lift_field<uint32_t>(self, 0x40),
@@ -267,22 +260,6 @@ namespace lift_00675680 {
 // @field Properties::PropertyManager +0x0C void* field_0x0C
 // @field Properties::PropertyManager +0x40 uint32_t field_0x40
 
-void* __thiscall ext_004EF2B0(void* self, void* out);
-uint8_t __thiscall ext_006616B0(void* self);
-uint8_t __thiscall ext_00661890(void* self);
-void __thiscall ext_00493D90(void* self);
-void* __thiscall ext_0041CEB0(void* self, void* arg1);
-void __thiscall ext_00661920(void* self, uint32_t a1, void* a2, void* a3);
-void* __thiscall ext_0041CF00(void* self, void* src);
-void* __thiscall ext_0041CF50(void* self, void* other);
-void* __cdecl ext_006A5C62(uint32_t size);
-void* __thiscall ext_006A0360(
-    void* self,
-    void* arg0, void* arg1,
-    uint32_t arg2, uint32_t arg3,
-    void* arg4, void* arg5,
-    void* arg6, void* arg7);
-void __thiscall ext_00666670(void* self, void* arg);
 extern uint32_t mem_00924FF4;
 
 struct Pair {
@@ -311,10 +288,10 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
     bool handled = false;
 
     if (prop_type == 0x13) {
-        void* p30 = ext_004EF2B0(prop, &tmp_30);
+        void* p30 = (ext_004EF2B0(prop, &tmp_30), static_cast<void*>(nullptr));
         flags = 1;
-        if (ext_006616B0(p30) == 0) {
-            void* p18 = ext_004EF2B0(prop, &tmp_18);
+        if (static_cast<uint8_t>(ext_006616B0(p30)) == 0) {
+            void* p18 = (ext_004EF2B0(prop, &tmp_18), static_cast<void*>(nullptr));
             flags = 3;
             if (ext_00661890(p18) != 0) {
                 handled = true;
@@ -331,10 +308,10 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
 
     if (handled) {
         uint8_t str_38[28]{};
-        void* s = ext_0041CEB0(target, str_38);
-        void* p30 = ext_004EF2B0(prop, &tmp_30);
+        void* s = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0041CEB0(target, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_38)))));
+        void* p30 = (ext_004EF2B0(prop, &tmp_30), static_cast<void*>(nullptr));
         uint32_t mgr_field40 = lift_field<uint32_t>(self, 0x40);
-        ext_00661920(p30, mgr_field40, prop + 0x10, s);
+        ext_00661920(p30, mgr_field40, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prop + 0x10)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s)));
         ext_00493D90(&tmp_30);
         reinterpret_cast<void(__thiscall*)(void*)>(static_cast<uintptr_t>(mem_00924FF4))(str_38);
         return;
@@ -376,10 +353,6 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
 
 // [0x006776C0]
 namespace lift_006776C0 {
-extern void __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void* __cdecl ext_00665870(void); // getGlobal_00B59420
-extern void __thiscall ext_00666120(void* self); // clearAndDestroyObject
-extern void __thiscall ext_00677460(void* self); // Properties::PropertyManager::rebuildDialogTree_00677460
 
 // @name Properties::PropertyManager::vfunc_5
 // @class Properties::PropertyManager
@@ -390,7 +363,7 @@ void __thiscall fn_006776C0(void* self, void* arg1) {
         void* d1;
     } local_obj;
 
-    ext_006720C0(&local_obj.d1, 0);
+    ext_006720C0(&local_obj.d1, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
 
     uint8_t* arg_bytes = static_cast<uint8_t*>(arg1);
     void* target = lift_field<void*>(arg_bytes, 0x38);
@@ -404,7 +377,7 @@ void __thiscall fn_006776C0(void* self, void* arg1) {
         vtable_d1[0x78 / 4](local_obj.d1, &local_obj);
     }
 
-    void* mgr = ext_00665870();
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00665870()));
     ext_00666120(mgr);
     ext_00677460(self);
 }
@@ -425,9 +398,6 @@ struct Pair_004ECB40 {
     void*    field_0x04;
 };
 
-void __thiscall ext_00677460(void* self);
-Pair_004ECB40* __thiscall ext_004ECB40(const void* self, Pair_004ECB40* out);
-void* __thiscall ext_0041CF50(void* self, void* other);
 extern void* mem_00925134; // "P{b"
 extern void* mem_00B599BC;
 
@@ -469,7 +439,7 @@ void __thiscall fn_00677750(void* self, uint32_t eventId) {
         ((*reinterpret_cast<Vfn2Args**>(curCtrl))[0x1C / 4])(curCtrl, propId, propValPtr);
 
         Pair_004ECB40 tmp{};
-        Pair_004ECB40* res = ext_004ECB40(propValPtr, &tmp);
+        Pair_004ECB40* res = reinterpret_cast<Pair_004ECB40*>(ext_004ECB40(propValPtr, &tmp));
         ext_0041CF50(static_cast<char*>(node) + 0x48, res);
 
         if (tmp.field_0x04) {

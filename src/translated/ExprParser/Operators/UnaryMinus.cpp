@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/UnaryMinus.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Virtual dispatch helper: calls vtable slot `Slot` of `obj`, passing obj as the implicit this.
 template <typename R, std::size_t Slot, typename... A>

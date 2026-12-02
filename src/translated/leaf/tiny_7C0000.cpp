@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_7C0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <bit>
 #include <cstdint>
 #include <cstring>
@@ -558,7 +559,6 @@ void SetField24FromArgMinusField14(void* self, float value) {
 
 // [0x007C6F50] sub_007C6F50 (16 bytes)
 namespace lift_007C6F50 {
-extern void __cdecl ext_007D5B60(void* self); // getTwoVec3IfValid
 
 // @name adjustPtr44AndForward
 // @summary Adds 0x44 to the first argument and tail-calls ext_007D5B60 with the adjusted pointer (thunk).
@@ -572,12 +572,11 @@ namespace lift_007C6F70 {
 // @name GetField_0x44Thunk
 // @summary Tail-calls getField_0x04 with arg0 + 0x44, returning the 32-bit value at object offset +0x48.
 
-uint32_t ext_007D48A0(uint32_t arg0);
 
 uint32_t sub_007C6F70(uint32_t arg0) {
     // mov eax, [esp+4]; add eax, 0x44; mov [esp+4], eax; jmp ext_007D48A0
     uint32_t adjusted = arg0 + 0x44;
-    return ext_007D48A0(adjusted);
+    return ext_007D48A0(reinterpret_cast<void*>(static_cast<uintptr_t>(adjusted)));
 }
 } // namespace lift_007C6F70
 
@@ -585,10 +584,9 @@ uint32_t sub_007C6F70(uint32_t arg0) {
 namespace lift_007C6F40 {
 // @name call_transformPointByMatrix
 // @summary Auto-lifted identical-shape clone of 0x007C6F50 (sub_007C6F50_adjustThisAndTailCall).
-extern void __cdecl ext_007D5A40(void* self); // transformPointByMatrix_007D5A40
 
 void fn_007C6F40(void* self) {
-    ext_007D5A40(static_cast<unsigned char*>(self) + 0x44);
+    ext_007D5A40(static_cast<unsigned char*>(self) + 0x44, static_cast<float*>(nullptr), static_cast<uint32_t>(0));
 }
 } // namespace lift_007C6F40
 
@@ -597,7 +595,6 @@ namespace lift_007C70C0 {
 // @name call_setField20
 // @summary Adjusts this by +0x44 and tail-forwards the call to setField20_007D5BB0, which stores value at +0x20 of that subobject.
 
-void ext_007D5BB0(void* self, DWORD value);
 
 void fn_007C70C0(void* self, DWORD value) {
     ext_007D5BB0(static_cast<char*>(self) + 0x44, value);
@@ -607,14 +604,13 @@ void fn_007C70C0(void* self, DWORD value) {
 // [0x007C7000]
 namespace lift_007C7000 {
 // Known callee 0x007D5AE0: derefDword (Dereference a 32-bit pointer and return its uint32_t value.)
-extern DWORD ext_007D5AE0(DWORD ptr); // loadDwordFromPtrArg
 
 // @name call_loadDwordFromPtrArg
 // @summary Adjusts the first argument by +0x44 and tail-forwards to derefDword (ext_007D5AE0), returning the dword read from that address.
 // @field none +0x44 DWORD (pointer adjustment only; the function does not read this field directly)
 
 DWORD fn_007C7000(DWORD self) {
-    return ext_007D5AE0(self + 0x44);
+    return static_cast<DWORD>(ext_007D5AE0(reinterpret_cast<void*>(static_cast<uintptr_t>(self + 0x44))));
 }
 } // namespace lift_007C7000
 
@@ -622,12 +618,11 @@ DWORD fn_007C7000(DWORD self) {
 namespace lift_007C70D0 {
 // @name getField0x64Thunk
 // @summary Adds 0x44 to the passed pointer and tail-calls getField0x20, returning the uint32 at offset 0x64 of the original pointer.
-extern uint32_t ext_007D5BC0(uint32_t arg0); // readDwordAt0x0C
 
 extern uint32_t sub_007C70D0(uint32_t arg0) {
     // Original: mov eax,[esp+4]; add eax,0x44; mov [esp+4],eax; jmp getField0x20
     uint32_t adjusted = arg0 + 0x44u;
-    return ext_007D5BC0(adjusted);
+    return ext_007D5BC0(reinterpret_cast<void*>(static_cast<uintptr_t>(adjusted)));
 }
 } // namespace lift_007C70D0
 
@@ -649,7 +644,6 @@ namespace lift_007C6F80 {
 // @name call_setField04
 // @summary Adds 0x44 to the first argument and tail-calls ext_007D5BA0 (setField04) with the adjusted pointer, so the 32-bit value lands at object offset +0x48.
 
-void __cdecl ext_007D5BA0(void* self, uint32_t value);
 
 void __cdecl sub_007C6F80(void* self, uint32_t value) {
     // mov ecx, [esp+4]; add ecx, 0x44; mov [esp+4], ecx; jmp ext_007D5BA0
@@ -976,7 +970,6 @@ void fn_007CD510(void* self) {
 // [0x007C8BB0] sub_007C8BB0 (16 bytes)
 namespace lift_007C8BB0 {
 // Known callee 0x007DCC20: fillValuesFromBucketCursor_007DCC20 (Walks a bucketed node map from a cursor, copying node values into an output buffer until it is full or the map is exhausted; returns true if the buffer filled up.)
-extern bool ext_007DCC20(void* map, void* cur, void* out); // fillValuesFromBucketCursor_007DCC20
 
 // @name forwardBucketMapFromOwner_007C8BB0
 // @summary Forwards the bucket map stored at +0x2C of the owner to fillValuesFromBucketCursor with the caller's cursor and output buffer; tail-calls it.

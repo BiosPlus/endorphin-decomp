@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/NMData/InertialBodyData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005CE760] NMData::InertialBodyData::vfunc_14 (64 bytes)
 namespace lift_005CE760 {
-extern void ext_0046F7D0(void* a); // initAndReturnObject
-extern void __thiscall ext_00661650(void* self, void* p); // call_DispatchSubcallByIndex
 
 // @name NMData::InertialBodyData::vfunc_14
 // @class NMData::InertialBodyData
@@ -25,16 +24,14 @@ extern void* __thiscall fn_005CE760(void* self, void* a, int32_t id) {
 // [0x005CF8D0] NMData::InertialBodyData::vfunc_15 (57 bytes)
 namespace lift_005CF8D0 {
 // Known callee 0x005CF4A0: sub_005CF4A0 (30B, not yet lifted). Called with (this, out).
-extern void ext_005CF4A0(void* self, uint32_t* out); // NMData::InertialBodyData::StoreValueAndSingleton
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name NMData::InertialBodyData::vfunc_15
 // @class NMData::InertialBodyData
 // @summary Writes into the output buffer via either the 0x00671F30 helper or the 0x005CF4A0 helper, depending on whether the flag argument equals 0x234; returns the output pointer.
 uint32_t* fn_005CF8D0(void* self, uint32_t* out, uint32_t flag) {
     if (flag == 0x234) {
-        ext_005CF4A0(self, out);
+        ext_005CF4A0(reinterpret_cast<DWORD*>(self), static_cast<DWORD>(reinterpret_cast<uintptr_t>(out)));
     } else {
         ext_00671F30(out);
     }
@@ -44,11 +41,7 @@ uint32_t* fn_005CF8D0(void* self, uint32_t* out, uint32_t flag) {
 
 // [0x005CE7A0] NMData::InertialBodyData::vfunc_0_off_4 (205 bytes)
 namespace lift_005CE7A0 {
-extern void* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern void __thiscall ext_00528B60(void* self); // releaseChildObject
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void __thiscall ext_005866C0(void* self, uint32_t a1, void* a2); // dispatchRangeThenFinalize_005866C0
 
 // @name NMData::InertialBodyData::vfunc_0_off_4
 // @class NMData::InertialBodyData
@@ -96,6 +89,6 @@ void __thiscall fn_005CE7A0(void* self) {
     // The original code keeps the return value of ext_00594000 in eax and
     // uses it as the first argument base (eax + 0x258) for the final call.
     int32_t g = ext_00594000();
-    ext_005866C0(p, static_cast<uint32_t>(g) + 0x258u, t);
+    ext_005866C0(p, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(g) + 0x258u)), t);
 }
 } // namespace lift_005CE7A0

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RateSynchronizer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0067B330] RateSynchronizer::vfunc_0 (81 bytes)
 namespace lift_0067B330 {

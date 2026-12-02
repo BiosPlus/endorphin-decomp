@@ -1,11 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/AssignToSetMethod.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A1FB0]
 namespace lift_006A1FB0 {
-extern void ext_0048A120(uint8_t* begin, uint8_t* end); // ForEachEntryDispatchVirtual_0048A120
-extern void __thiscall ext_006720C0(void* self, uint32_t arg); // call_call_initStaticObjectTable
-extern void ext_006A6DD2(void); // thunk_MSVCR80__CxxThrowException
 extern void (*mem_00925134)(void); // "P{b"
 
 // @name ExprParser::Operators::AssignToSetMethod::vfunc_2
@@ -16,13 +14,13 @@ void __thiscall fn_006A1FB0(void* self, uint8_t* arg0, uint8_t* arg1) {
     uint8_t* begin = lift_field<uint8_t*>(arg1, 0x04);
     int32_t count = 0;
     if (begin == nullptr) {
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return;
     }
     uint8_t* end = lift_field<uint8_t*>(arg1, 0x08);
     count = static_cast<int32_t>(end - begin) >> 3;
     if (count < 1) {
-        ext_006A6DD2();
+        ext_006A6DD2(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr));
         return;
     }
 
@@ -31,7 +29,7 @@ void __thiscall fn_006A1FB0(void* self, uint8_t* arg0, uint8_t* arg1) {
 
     if (count < 2) {
         uint8_t tmp[8] = {};
-        ext_006720C0(tmp, 0);
+        ext_006720C0(tmp, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
         int32_t idx = count - 1;
         uint8_t* cur_begin = lift_field<uint8_t*>(arg1, 0x04);
         if (cur_begin == nullptr ||

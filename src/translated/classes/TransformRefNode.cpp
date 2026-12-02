@@ -1,18 +1,17 @@
 // Translated C++20 unit: src/translated/classes/TransformRefNode.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
 // [0x006264A0] TransformRefNode::vfunc_17_off_C (99 bytes)
 namespace lift_006264A0 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_00626450(void* self, void* owner); // TransformRefNode::call_Node
 
 // @name TransformRefNode::vfunc_17_off_C
 // @class TransformRefNode
 // @summary Auto-lifted identical-shape clone of 0x004D3070 (NMData::TransitionEventData::vfunc_17_off_C).
 void* fn_006264A0(void* self) {
-    void* mem = ext_006A5C62(0xEC);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0xEC));
     if (mem == nullptr) {
         return nullptr;
     }
@@ -26,7 +25,6 @@ namespace lift_00626650 {
 // @name TransformRefNode::vfunc_12_off_4
 // @class TransformRefNode
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-extern void ext_006A6C87(const void* arg);
 extern const char mem_0091F1D0;
 extern int mem_00B4B860;
 extern float mem_00B4B820;
@@ -81,7 +79,6 @@ namespace lift_006266E0 {
 // @name TransformRefNode::vfunc_11_off_4
 // @class TransformRefNode
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-extern void ext_006A6C87(const void* arg);
 extern const char mem_0091F1C0;
 extern int mem_00B4B8A8;
 extern float mem_00B4B868;
@@ -133,7 +130,6 @@ void* fn_006266E0(void* self) {
 
 // [0x006265C0] TransformRefNode::vfunc_3_off_4 (140 bytes)
 namespace lift_006265C0 {
-extern void ext_006A6C87(uint32_t arg);
 
 extern uint32_t mem_00B4B818;
 extern float mem_00B4B7D8;
@@ -179,7 +175,7 @@ void* fn_006265C0(void* self) {
         mem_00B4B810 = 0.0f;
         mem_00B4B814 = 1.0f;
 
-        ext_006A6C87(0x0091F1E0u);
+        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0091F1E0u)));
     }
 
     return static_cast<void*>(&mem_00B4B7D8);

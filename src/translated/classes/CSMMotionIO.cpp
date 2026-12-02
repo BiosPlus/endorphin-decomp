@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CSMMotionIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CSMMotionIO.h"
 #include <cstddef>
 #include <cstdint>
@@ -8,12 +9,10 @@
 #include <string>
 #include <vector>
 
-extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
-extern "C" void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
 extern "C" const char mem_0092A0D4[]; // "CSM"
 
 void* fn_00571DF0(void* self, void* arg) {
-    void* resolved = ext_00640390(arg, mem_0092A0D4, 0);
+    void* resolved = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, mem_0092A0D4, 0)));
     ext_00553720(self, resolved);
     return arg;
 }
@@ -30,15 +29,6 @@ namespace lift_005722F0 {
 // @field CSMMotionIO +0x424 void* field_0x424
 
 
-    uint8_t __thiscall ext_00553760(void* self);
-    void* __cdecl ext_00435D00(void* ostream, const char* str);
-    void __cdecl ext_00663DB0(const char* path);
-    void* __thiscall ext_00403560(void* self, const void* src);
-    void __stdcall ext_006A6DD2(void* pExceptionObject, void* pThrowInfo);
-    void __thiscall ext_00571E80(void* self, void* ofs, int32_t frame);
-    void __thiscall ext_00661F70(void* subobj, int32_t index);
-    void __thiscall ext_005720D0(void* self, void* ofs, int32_t frame);
-    uint8_t __thiscall ext_00661E80(void* subobj);
 
     extern uint32_t mem_00924E90;
     extern uint32_t mem_00924FA0;
@@ -76,7 +66,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         return;
     }
 
-    if (!ext_00553760(self)) {
+    if (!(ext_00553760(self), static_cast<uint8_t>(0))) {
         ext_00435D00(&std::cout, "No Buffered animation to export... ");
         std::cout << std::endl;
         return;
@@ -97,7 +87,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         ext_006A6DD2(exc_buf, reinterpret_cast<void*>(0x009F8908));
     }
 
-    ext_00571E80(self, &ofs, 0);
+    (static_cast<void>(0), ext_00571E80(self, &ofs));
 
     int32_t start_frame = lift_field<int32_t>(self, lifted_layout::CSMMotionIO_Fields::kOffset_unitConverter);
     void* field_0x420 = lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam);
@@ -116,7 +106,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
     int32_t step = 0;
     do {
         step += 1;
-        ext_005720D0(self, &ofs, step);
+        ext_005720D0(self, &ofs, static_cast<uint32_t>(step));
 
         progress = lift_field<void*>(self, 0x424);
         if (progress != nullptr) {
@@ -134,7 +124,7 @@ void __thiscall fn_005722F0(void* self, const void* filename_str) {
         if (lift_field<int32_t>(node, 0x8) >= lift_field<int32_t>(self, 0x170) + 1) {
             break;
         }
-    } while (ext_00661E80(lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam)));
+    } while (static_cast<uint8_t>(ext_00661E80(lift_field<void*>(self, lifted_layout::CSMMotionIO_Fields::kOffset_evalParam))));
 
     ofs.close();
 }
@@ -147,16 +137,6 @@ namespace lift_00572CC0 {
 // @summary Reads motion data from a file stream into a bone-name map and frame/joint arrays.
 // @field CSMMotionIO +0x5c uint8_t[4] field_0x5c
 
-void* __fastcall ext_00555470(void* self);
-void __fastcall ext_00572B90(void* self, void* key, void* out);
-void ext_006A5C5C(void* ptr);
-void __fastcall ext_0040ECB0(void* self, const void* value);
-void __fastcall ext_00554EB0(void* self, void* a, float x, float y, float z);
-void __fastcall ext_00539FB0(void* self, void* vec3);
-void __fastcall ext_004F15A0(void* self, void* a, void* b, void* c, void* d);
-void* ext_00571E20(void);
-void __fastcall ext_0041FF30(void* self, void* msg, int32_t val);
-void ext_006A6DD2(void* exc, uint32_t throw_info);
 
 extern uint32_t mem_00924FF0;
 extern uint32_t mem_009250C4;
@@ -233,7 +213,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
                 while (str_ne(token_str, (const char*)0x009597FC)) {
                     if (!str_empty(token_str)) {
                         uint8_t tmp[16] = {};
-                        ext_00572B90(map_obj + 4, token_str, tmp);
+                        ext_00572B90(map_obj + 4, *reinterpret_cast<const std::string*>(token_str), tmp);
                         void* tmp_ptr = *(void**)(tmp + 4);
                         if (tmp_ptr != nullptr) {
                             ext_006A5C5C(tmp_ptr);
@@ -266,7 +246,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
             for (int i = 0; i < 3; ++i) {
                 read_float(ifstream_obj, &vec3[i]);
             }
-            ext_00554EB0((uint8_t*)self + 0x5C, &frame_num, vec3[0], vec3[1], vec3[2]);
+            ext_00554EB0((uint8_t*)self + 0x5C, reinterpret_cast<float*>(&frame_num), vec3[0], vec3[1], vec3[2]);
             if (cur >= *(uint8_t**)(vec_obj + 8)) {
                 invalid_param();
             }
@@ -276,8 +256,8 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
             if (!node) {
                 void* msg = ext_00571E20();
                 uint8_t exc[64] = {};
-                ext_0041FF30(exc, msg, (int32_t)(uintptr_t)cur);
-                ext_006A6DD2(exc, 0x009D3748);
+                ext_0041FF30(exc, msg, reinterpret_cast<const void*>(static_cast<uintptr_t>((int32_t)(uintptr_t)cur)));
+                ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748)));
             }
             ext_00539FB0(node, vec3);
             if (cur >= *(uint8_t**)(vec_obj + 8)) {
@@ -306,7 +286,7 @@ void __fastcall fn_00572CC0(void* self, void* arg0) {
     uint8_t dummy_out[16] = {};
     uint8_t cleanup_map[20] = {};
     *(uint32_t*)(cleanup_map + 0) = 0x009597D0;
-    ext_004F15A0(map_obj, dummy_out, cleanup_map, map_root, map_head);
+    ext_004F15A0(map_obj, dummy_out, cleanup_map, map_root, map_head, static_cast<void*>(nullptr));
     ext_006A5C5C(*(void**)(map_obj + 8));
 }
 } // namespace lift_00572CC0

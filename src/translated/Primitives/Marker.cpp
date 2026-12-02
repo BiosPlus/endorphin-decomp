@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/Primitives/Marker.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // sub_00538550: thiscall taking (float, DWORD, DWORD) on the stack.
-extern "C" void ext_00538550(void* self, float value, uint32_t a, uint32_t b); // SetFloatAndFlagBytes
 
 // [0x0052F6F0] Primitives::Marker::vfunc_13 (25 bytes)
 // @name Primitives::Marker::vfunc_13
@@ -12,18 +12,15 @@ extern "C" void ext_00538550(void* self, float value, uint32_t a, uint32_t b); /
 void fn_0052F6F0(void* self, const float* value) {
     const float v = *value;
     void* sub = reinterpret_cast<uint8_t*>(self) + 0x3c;
-    ext_00538550(sub, v, 0, 0);
+    ext_00538550(sub, v, static_cast<uint8_t>(0), static_cast<uint8_t>(0));
 }
 
 // [0x0052FF70] Primitives::Marker::vfunc_0 (96 bytes)
 namespace lift_0052FF70 {
 // Member sub-object destructor at this+0x3C (thiscall, this passed as first arg).
-extern void ext_00532B40(void* self); // dtor_00532B40
 // Base-class destructor body for Primitives::Marker (thiscall).
-extern void ext_0053A810(void* self); // dtor_0053A810
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
 // Used as operator delete(void*) in the scalar deleting destructor path.
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // @name Primitives::Marker::vfunc_0
 // @class Primitives::Marker
@@ -48,8 +45,6 @@ namespace lift_0053D320 {
 // @field Primitives::Marker +0x3c void* field_0x3c
 
 
-    float __thiscall ext_005B11E0(void* self, uint32_t a1);
-    void __thiscall ext_00538550(void* self, float a1, uint32_t a2, uint32_t a3);
     extern uint32_t mem_00993838;
 
 void __thiscall fn_0053D320(void* self, void* arg0, uint8_t* arg1, uint32_t arg2) {
@@ -61,15 +56,15 @@ void __thiscall fn_0053D320(void* self, void* arg0, uint8_t* arg1, uint32_t arg2
     *reinterpret_cast<uint32_t*>(p + 0x1C) = flags;
 
     float zero = *reinterpret_cast<const float*>(&mem_00993838);
-    float val = ext_005B11E0(arg0, 0);
+    float val = ext_005B11E0(arg0, static_cast<int32_t>(0));
     float out_val;
     if (val > zero) {
-        out_val = ext_005B11E0(arg0, 0);
+        out_val = ext_005B11E0(arg0, static_cast<int32_t>(0));
     } else {
         out_val = *reinterpret_cast<const float*>(arg1 + 0xB8);
     }
 
-    ext_00538550(p + 0x3C, out_val, 0, 0);
+    ext_00538550(p + 0x3C, out_val, static_cast<uint8_t>(0), static_cast<uint8_t>(0));
 }
 } // namespace lift_0053D320
 

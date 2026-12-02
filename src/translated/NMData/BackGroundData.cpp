@@ -1,11 +1,11 @@
 // Translated C++20 unit: src/translated/NMData/BackGroundData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <new>
 #include <string>
 
 // Callee sub_005A7FA0 takes (arg, 0); its full signature is not yet recovered.
-extern "C" void ext_005A7FA0(void* arg, int flag); // loadAndInitialize_005A7FA0
 
 // [0x0059DD70] NMData::BackGroundData::vfunc_4_off_10 (40 bytes)
 // @name NMData::BackGroundData::vfunc_4_off_10
@@ -26,14 +26,12 @@ void fn_0059DD70(void* self, const float* scale) {
 // @class NMData::BackGroundData
 // @summary Stdcall (ret 4) thunk: forwards its single argument to ext_005A7FA0 together with a zero flag.
 void fn_005A9960(void* arg) {
-    ext_005A7FA0(arg, 0);
+    ext_005A7FA0(arg, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<uint32_t>(0));
 }
 
 // [0x005A5400]
 namespace lift_005A5400 {
 // Imports / externals used by this function.
-extern void ext_00479C80(void* self, void* a1, uint32_t a2, void* a3, uint32_t a4,
-                             void* a5, void* a6, void* a7);
 extern void (*mem_00925134)(); // MSVCR80!_invalid_parameter_noinfo (IAT slot)
 
 // @name NMData::BackGroundData::vfunc_6_off_4
@@ -52,22 +50,19 @@ void fn_005A5400(void* self, void* arg) {
 
     uint32_t local = lift_field<uint32_t>(ebp, 0);
 
-    ext_00479C80(arg, arg, ebx, esi, local, esi, ebp, arg);
+    (static_cast<void>(arg), ext_00479C80(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), ebx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), local, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebp))));
 }
 } // namespace lift_005A5400
 
 // [0x0059F490]
 namespace lift_0059F490 {
-extern uint8_t ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
-extern void ext_00661650(void* self, void* arg1); // call_DispatchSubcallByIndex
-extern void* ext_0058F6B0(void* self, void* arg1, uint32_t arg2); // NMData::AxisDefineSensorData::vfunc_14
 
 // @name NMData::BackGroundData::vfunc_14_off_4
 // @class NMData::BackGroundData
 // @summary Handles property 0x14B if ext_0059E060 succeeds by calling ext_00661650 on field at +0x61C; otherwise delegates to ext_0058F6B0.
 // @field NMData::BackGroundData +0x61C void* field_0x61c
 void* fn_0059F490(void* self, void* arg1, uint32_t arg2) {
-    if (arg2 == 0x14B && ext_0059E060(static_cast<uint8_t*>(self) - 4) != 0) {
+    if (arg2 == 0x14B && static_cast<uint8_t>(ext_0059E060(static_cast<uint8_t*>(self) - 4)) != 0) {
         ext_00661650(arg1, static_cast<uint8_t*>(self) + 0x61C);
         return arg1;
     }
@@ -159,11 +154,8 @@ void fn_0059FF60(void* self, void* arg) {
 // [0x005A6010] NMData::BackGroundData::vfunc_58_off_4 (276 bytes)
 namespace lift_005A6010 {
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
-extern uint32_t ext_00406510(void* self, void* sret, void* a2, uint32_t a3, void* a4, uint32_t a5); // copyStringRangeTruncate
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like container.)
-extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x00673C20: sub_00673C20 (Auto-lifted identical-shape clone of 0x00667030 (advanceCursorSkipFlagged).)
-extern void ext_00673C20(void* self); // advanceCursorSkipFlagged
 
 // MSVCP80 std::string entry points, read from their IAT slots (values are the function addresses).
 extern void* const mem_00924FE0; // MSVCP80 basic_string(const basic_string&) copy ctor
@@ -203,7 +195,7 @@ void fn_005A6010(void* self, void* arg) {
 
     // Copies the range into arg via ext_00406510; the sret pair it writes is unused by this function.
     uint32_t sret_pair[2] = {0u, 0u};
-    (void)ext_00406510(arg, sret_pair, arg, range_first, arg, range_last);
+    (void)ext_00406510(arg, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sret_pair)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), range_first, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)), range_last);
 
     // Cursor {container, node}: container is the list sentinel at this+0x594,
     // node is the first element pointed to by *(this+0x598).
@@ -241,9 +233,6 @@ void fn_005A6010(void* self, void* arg) {
 // [0x005A0BF0] NMData::BackGroundData::vfunc_1_off_4 (284 bytes)
 namespace lift_005A0BF0 {
 // Callees
-extern int ext_00586140(void* self, const void* arg0); // call_thunk_MSVCR80___RTDynamicCast
-extern int ext_005DF5C0(void* self, const void* key); // TreeMap::findValue
-extern void* ext_005A06F0(void* self, const void* key); // NMData::BackGroundData::ResolveOrThrowMissing
 
 // Rodata/global name pointers (char* values pushed as std::string ctor arguments)
 extern const char* mem_00B41854;
@@ -266,12 +255,12 @@ int fn_005A0BF0(void* self, const std::string& arg0) {
 
     {
         std::string key(arg0);
-        if (ext_005DF5C0(static_cast<uint8_t*>(self) + 0x540, &key) != 0) {
+        if (static_cast<int>((static_cast<void>(&key), ext_005DF5C0(static_cast<uint8_t*>(self) + 0x540))) != 0) {
             return 1;
         }
     }
 
-    if (ext_00586140(self, &arg0) != 0) {
+    if (static_cast<int>(reinterpret_cast<uintptr_t>(ext_00586140(self, &arg0))) != 0) {
         return 1;
     }
 
@@ -300,25 +289,14 @@ int fn_005A0BF0(void* self, const std::string& arg0) {
 // [0x0059E080] NMData::BackGroundData::vfunc_25_off_4 (337 bytes)
 namespace lift_0059E080 {
 // Known callee 0x00410390: sub_00410390 (Checks virtual predicate at +0x28 and compares string at +0x458 against three known values)
-extern void ext_00410390(); // isKnownStateString
 // Known callee 0x00410420: checkVirtualPredicateAndStrEq (Returns 0 if the virtual predicate at vtable+0x28 is true or ext_00410390 returns true; otherwise returns 1.)
-extern void ext_00410420(); // checkVirtualPredicateAndStrEq
 // Known callee 0x00492520: fn_00492520 (select field by selector: 0 -> +0x0C, 1 -> +0x10, else 0) (Returns one of two 32-bit fields of self based on a selector argument; returns 0 for other selectors.)
-extern void ext_00492520(); // getFieldBySelector
 // Known callee 0x00492540: isFieldZero (Returns true if the 32-bit value at offset 0 of the object is zero.)
-extern void ext_00492540(); // isFieldZero
 // Known callee 0x00493EE0: dispatchVirtualSlot154OfPointedObject (Loads the object pointer stored at *ecx; if non-null, calls its vtable slot at +0x154 with the object as this and returns that result (tail call).)
-extern void ext_00493EE0(); // dispatchVirtualSlot154OfPointedObject
 // Known callee 0x00586660: Unknown::CallVirtual8COnSelfAndElements (Invokes the virtual slot 0x8c on self, then on every pointer element in the range [self+0x80, self+0x84).)
-extern void ext_00586660(); // NMData::BackGroundData::CallVirtual8COnSelfAndElements
-extern void ext_00586D00(); // markSubtreeFlag
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x0059DE20: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void ext_0059DE20(); // getGlobalInt32
 // Known callee 0x0059DE40: MinFloatPtr (Returns the pointer to the smaller float: returns b if *a > *b, otherwise a (NaN-safe: a is returned when unordered).)
-extern void ext_0059DE40(); // MinFloatPtr
-extern void ext_006AD940(); // getIntField2C
 extern int mem_00955998;
 extern int mem_009324A4;
 
@@ -385,11 +363,6 @@ void fn_0059E080(void* self, float p) {
 
 // [0x0059F420]
 namespace lift_0059F420 {
-extern uint8_t __thiscall ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
-extern void* __thiscall ext_006AD940(void* self); // getIntField2C
-extern uint8_t __thiscall ext_004925B0(void* self, uint32_t arg0); // CheckFieldNonZeroAndArgMatches
-extern void __thiscall ext_00481BD0(void* self, uint32_t value); // ZeroMatchingDwordRange
-extern void __thiscall ext_0059A660(void* self, void* arg0); // NMData::BackGroundData::eraseKeyedEntry_0059A660
 
 // @name NMData::BackGroundData::vfunc_12_off_10
 // @class NMData::BackGroundData
@@ -401,18 +374,18 @@ uint8_t __thiscall fn_0059F420(void* self, void* arg0, void* arg1) {
     void* obj = subobj - 0x10;
     void* field_5f8 = lift_field<void*>(subobj, 0x5E8);
 
-    if (ext_0059E060(obj) != 0) {
+    if (static_cast<uint8_t>(ext_0059E060(obj)) != 0) {
         return 0;
     }
 
     void* resolved = ext_006AD940(lift_field<void*>(field_5f8, 0x26C));
-    if (ext_004925B0(resolved, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj))) != 0) {
+    if (static_cast<uint8_t>(ext_004925B0(resolved, static_cast<DWORD>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj))))) != 0) {
         return 0;
     }
 
     void* transform_node = (obj != nullptr) ? static_cast<void*>(subobj - 0xC) : nullptr;
     ext_00481BD0(arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(transform_node)));
-    ext_0059A660(field_5f8, subobj + 0x8);
+    ext_0059A660(field_5f8, *reinterpret_cast<const std::string*>(subobj + 0x8));
     return 1;
 }
 } // namespace lift_0059F420
@@ -425,9 +398,6 @@ namespace lift_005A1AA0 {
 // @field NMData::BackGroundData +0x5A4 void* field_0x5a4
 
 
-extern int __thiscall ext_0059E060(void* self); // IsResolvedChildStateOneWithNonZeroField8
-extern void __thiscall ext_005E09D0(void* self); // applyNodeVectorTransform
-extern void __thiscall ext_00673C20(void* self); // advanceCursorSkipFlagged
 extern void (__cdecl* mem_00925134)(void); // "P{b"
 extern uint32_t mem_00924FF4;
 
@@ -479,9 +449,6 @@ namespace lift_0059D6A0 {
 // @field NMData::BackGroundData +0x5f4 int32_t field_0x5f4
 
 
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void* __thiscall ext_0058A200(void* self, void* out_str, int32_t arg); // BuildLabelFromTableEntry_0058A200
-extern float __thiscall ext_005946C0(void* self, void* arg); // call_vfunc_9
 extern uint32_t mem_00924FF4;
 
 float __thiscall fn_0059D6A0(void* self) {
@@ -497,7 +464,7 @@ float __thiscall fn_0059D6A0(void* self) {
 
     uint8_t str_buf[28] = {};
     void* str_ret = ext_0058A200(static_cast<uint8_t*>(self) + 0x15c, str_buf, 3);
-    float result = ext_005946C0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(f5f4))), str_ret);
+    float result = static_cast<float>((static_cast<void>(str_ret), ext_005946C0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(f5f4))))));
 
     using DtorFn = void(__thiscall*)(void*);
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4))(str_buf);
@@ -528,11 +495,6 @@ struct ValueObjPair {
 };
 
 // Callees and import slots referenced by the original asm.
-extern void* __thiscall ext_0058A370(void* self, void** out, void* key); // AnimatableTransform::vfunc_2 (direct call)
-extern void __thiscall ext_0041CF00(void* self, void* src);              // sub_0041CF00 (copy pair into self)
-extern uint32_t __thiscall ext_005DF5C0(void* self);                     // sub_005DF5C0 (lookup in +0x564/+0x570)
-extern void* __thiscall ext_005A06F0(void* self);                        // sub_005A06F0 (returns object with vtable)
-extern void* __thiscall ext_0041CE40(void* self, const char* str);       // sub_0041CE40 (assign C-string to self)
 
 using StrCopyCtorFn = void* (__thiscall*)(void* self, void* other);      // MSVCP80 basic_string copy ctor
 using StrCStrCtorFn = void* (__thiscall*)(void* self, const char* s);    // MSVCP80 basic_string(const char*) ctor
@@ -574,7 +536,7 @@ void* fn_005A32F0(void* self, void* arg1, void* arg2) {
     // Object missing or sentinel: try the +0x564 table with a temporary copy of the key.
     MsvcStringStorage t1;
     mem_00924FE0(&t1, arg2);
-    if (ext_005DF5C0(base + 0x564) != 0) {
+    if (static_cast<uint32_t>(ext_005DF5C0(base + 0x564)) != 0) {
         const char* s = mem_00924FF0(arg2);
         ext_0041CE40(arg2, const_cast<char*>(s));
         if (pair.obj != nullptr) {
@@ -586,7 +548,7 @@ void* fn_005A32F0(void* self, void* arg1, void* arg2) {
     // Try the +0x570 table.
     MsvcStringStorage t2;
     mem_00924FE0(&t2, arg2);
-    if (ext_005DF5C0(base + 0x570) != 0) {
+    if (static_cast<uint32_t>(ext_005DF5C0(base + 0x570)) != 0) {
         const char* s = mem_00924FF0(arg2);
         ext_0041CE40(arg2, const_cast<char*>(s));
         if (pair.obj != nullptr) {
@@ -598,7 +560,7 @@ void* fn_005A32F0(void* self, void* arg1, void* arg2) {
     // Fall back to the +0x540 provider.
     MsvcStringStorage t3;
     mem_00924FE4(&t3, mem_00B41B04);
-    void* provider = ext_005A06F0(base + 0x540);
+    void* provider = ext_005A06F0(base + 0x540, static_cast<const void*>(nullptr));
     void* resolved = lift_vcall<void*, 1>(provider, arg2);
     if (resolved == nullptr) {
         ext_0041CF00(arg2, &pair);
@@ -641,12 +603,6 @@ struct MsvcString28 {
     extern void* mem_00924FF4;
     extern void* mem_00924FDC;
 
-    void __thiscall ext_005A4D60(void* self, void* arg0);
-    void* __thiscall ext_005DF5C0(void* self, MsvcString28 str);
-    void* __cdecl ext_006A5C62(uint32_t size);
-    void* __thiscall ext_005C0E70(void* self);
-    void __thiscall ext_00587920(void* self, void* obj, uint32_t flag);
-    void __thiscall ext_005A3540(void* self, void* obj);
 
 void __thiscall fn_005A5450(void* self, void* arg0) {
     using StrCtorCstrFn = void (__thiscall*)(void*, void*);
@@ -663,7 +619,7 @@ void __thiscall fn_005A5450(void* self, void* arg0) {
     MsvcString28 copy_str;
     ((StrCtorCopyFn)mem_00924FE0)(&copy_str, &local_str);
 
-    void* esi = ext_005DF5C0((uint8_t*)self + 0x598, copy_str);
+    void* esi = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(copy_str), ext_005DF5C0((uint8_t*)self + 0x598))));
     ((StrDtorFn)mem_00924FF4)(&local_str);
 
     if (esi == nullptr) {
@@ -689,7 +645,7 @@ void __thiscall fn_005A5450(void* self, void* arg0) {
         ((StrDtorFn)mem_00924FF4)(&local_str3);
 
         *(void**)((uint8_t*)self + 0x38C) = esi;
-        ext_00587920(ebp, esi, 0);
+        ext_00587920(ebp, esi, static_cast<uint8_t>(0));
         ext_005A3540(self, esi);
     }
 
@@ -701,19 +657,9 @@ void __thiscall fn_005A5450(void* self, void* arg0) {
 namespace lift_005A4810 {
 extern uint32_t mem_009849A4;
 
-extern void __thiscall ext_00495A20(uint8_t* self); // NMData::RealChannel::clear
-extern void __thiscall ext_00587920(uint8_t* self, void* a1, void* a2); // Node::addChild
-extern void __thiscall ext_0058A1A0(uint8_t* self); // AnimatableTransform::vfunc_33
-extern void __cdecl ext_00599E40(void* a1); // eraseIfFound_00599E40
-extern void __thiscall ext_005A0910(uint8_t* self, void* a1, void* a2, void* a3, void* a4); // TreeIterator_EraseRange_005A0910
-extern void __thiscall ext_005A0970(uint8_t* self, void* a1, void* a2, void* a3, void* a4); // WalkNodeRange_005A0970
-extern void __thiscall ext_005AE480(uint8_t* self, void* root); // ReleaseChainNodes
 
-static void ClearTree(uint8_t* tree, void(__thiscall* erase_range)(uint8_t*, void*, void*, void*, void*)) {
+static void ClearTreeFinish(uint8_t* tree) {
     uint8_t* head = lift_field<uint8_t*>(tree, 0x4);
-    void* begin = lift_field<void*>(head, 0x0);
-    erase_range(tree, tree, begin, tree, head);
-    head = lift_field<uint8_t*>(tree, 0x4);
     void* root = lift_field<void*>(head, 0x4);
     ext_005AE480(tree, root);
     head = lift_field<uint8_t*>(tree, 0x4);
@@ -721,6 +667,24 @@ static void ClearTree(uint8_t* tree, void(__thiscall* erase_range)(uint8_t*, voi
     lift_field<uint32_t>(tree, 0x8) = 0;
     lift_field<void*>(head, 0x0) = head;
     lift_field<void*>(head, 0x8) = head;
+}
+
+static void ClearTree(uint8_t* tree, void (*erase_range)(uint32_t, uint32_t, uint32_t, uint32_t)) {
+    uint8_t* head = lift_field<uint8_t*>(tree, 0x4);
+    void* begin = lift_field<void*>(head, 0x0);
+    erase_range(
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(begin)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tree)),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)));
+    ClearTreeFinish(tree);
+}
+
+static void ClearTree(uint8_t* tree, void (*erase_range)(void*, void*, void*, void*)) {
+    uint8_t* head = lift_field<uint8_t*>(tree, 0x4);
+    void* begin = lift_field<void*>(head, 0x0);
+    erase_range(tree, begin, tree, head);
+    ClearTreeFinish(tree);
 }
 
 // @name NMData::BackGroundData::vfunc_33_off_4
@@ -778,7 +742,7 @@ extern void __thiscall fn_005A4810(uint8_t* self) {
 
     ext_00495A20(self + 0x61C);
     ext_0058A1A0(self);
-    ext_00587920(self, sub_15c, nullptr);
+    ext_00587920(self, sub_15c, 0);
 
     lift_field<uint32_t>(self, 0x5EC) = 6;
     lift_field<uint32_t>(self, 0x5F0) = 0;
@@ -788,7 +752,7 @@ extern void __thiscall fn_005A4810(uint8_t* self) {
     lift_field<float>(self, 0x614) = 0.0f;
 
     if (lift_field<uint32_t>(self, 0x5F4) != 0) {
-        ext_00599E40(self + 0x14);
+        ext_00599E40(self + 0x14, static_cast<const void*>(nullptr));
     }
 }
 } // namespace lift_005A4810
@@ -806,22 +770,6 @@ namespace lift_005A68B0 {
 // @field NMData::BackGroundData +0x598 void* field_0x598
 // @field NMData::BackGroundData +0x59C void* field_0x59c
 
-extern void* ext_004EBE30(void* self); // AllocAndInitRecord
-extern void* ext_005DF5C0(void* self, ...); // TreeMap::findValue
-extern void ext_005A1BA0(void* self, void* key, void* val); // NMData::BackGroundData::insertUniqueKeyOrThrow_005A1BA0
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* ext_005CC390(void* self, void* other); // SubObject::construct
-extern void ext_005BE710(void* list, void* name); // makeUniqueRtrimmedKey
-extern void ext_005BF400(void* self, void* obj); // Registrar::attach
-extern void ext_00673C20(void* iter); // advanceCursorSkipFlagged
-extern void* ext_005C1060(void* self, void* other); // AnimatableTransformSub::AnimatableTransformSub
-extern void ext_00587920(void* self, void* item, uint32_t flag); // Node::addChild
-extern void ext_005A3540(void* self, void* obj); // forwardVirtualStringToMember
-extern void ext_005BE460(void* self, void* parent, void* arg); // BuildNamedMarkerChildren
-extern void ext_005A6220(void* dst, void* src); // Tree::TreeCopyCtor
-extern void ext_005F15D0(void* self, void* arg); // Node::cloneAndRemapSubtree
-extern void ext_004EC1F0(void* self, void* out_iter, void* first, void* self2, void* last); // StringMapTree::eraseRange
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 extern uint32_t mem_0093BED0;
 extern uint32_t mem_00924FE4;
@@ -875,7 +823,7 @@ static inline void* call_vfunc_9(void* obj) {
 void __thiscall fn_005A68B0(void* self, void* arg1) {
     LocalMap local_map;
     local_map.vtable = 0x0094B890u;
-    void* head = ext_004EBE30(&local_map.alloc);
+    void* head = (static_cast<void>(&local_map.alloc), ext_004EBE30());
     local_map.head = head;
     lift_field<uint8_t>(head, 0x45) = 1;
     lift_field<void*>(head, 0x4) = head;
@@ -889,20 +837,20 @@ void __thiscall fn_005A68B0(void* self, void* arg1) {
     msvcp_str_ctor_cstr(&tmp_str1, empty_cstr);
     MsvcpString arg_str1;
     msvcp_str_ctor_copy(&arg_str1, &tmp_str1);
-    void* v14 = ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x598, arg_str1);
+    void* v14 = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(arg_str1), ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x598))));
     msvcp_str_dtor(&tmp_str1);
 
     MsvcpString tmp_str2;
     msvcp_str_ctor_cstr(&tmp_str2, empty_cstr);
     MsvcpString arg_str2;
     msvcp_str_ctor_copy(&arg_str2, &tmp_str2);
-    void* target_obj = ext_005DF5C0(reinterpret_cast<uint8_t*>(arg1) + 0x598, arg_str2);
+    void* target_obj = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(arg_str2), ext_005DF5C0(reinterpret_cast<uint8_t*>(arg1) + 0x598))));
     msvcp_str_dtor(&tmp_str2);
 
     MsvcpString map_key, map_val;
     msvcp_str_ctor_cstr(&map_key, empty_cstr);
     msvcp_str_ctor_cstr(&map_val, empty_cstr);
-    ext_005A1BA0(&local_map, &map_key, &map_val);
+    ext_005A1BA0(&local_map, reinterpret_cast<const std::string*>(&map_key), reinterpret_cast<const std::string*>(&map_val));
     msvcp_str_dtor(&map_val);
     msvcp_str_dtor(&map_key);
 
@@ -916,15 +864,15 @@ void __thiscall fn_005A68B0(void* self, void* arg1) {
             void* new_obj = raw ? ext_005CC390(raw, item) : nullptr;
             void* new_name = call_vfunc_9(new_obj);
             ext_005BE710(reinterpret_cast<uint8_t*>(target_obj) + 0x15c, new_name);
-            ext_005BF400(v14, new_obj);
+            ext_005BF400(v14, reinterpret_cast<void**>(new_obj));
         } else {
             MsvcpString arg_s;
             msvcp_str_ctor_cstr(&arg_s, reinterpret_cast<const char*>(mem_0093BED0));
-            void* found = ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x15c, arg_s);
+            void* found = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(arg_s), ext_005DF5C0(reinterpret_cast<uint8_t*>(self) + 0x15c))));
             if (!found) {
                 void* raw = ext_006A5C62(0x1a0);
                 void* new_obj = raw ? ext_005CC390(raw, item) : nullptr;
-                ext_005BF400(v14, new_obj);
+                ext_005BF400(v14, reinterpret_cast<void**>(new_obj));
             }
         }
         ext_00673C20(&it1);
@@ -943,14 +891,14 @@ void __thiscall fn_005A68B0(void* self, void* arg1) {
             ListIter sub_it = { reinterpret_cast<uint8_t*>(new_sub) + 0x15c, lift_field<void*>(sub_head, 0x0) };
             while (sub_it.node != lift_field<void*>(new_sub, 0x160)) {
                 void* sub_item = lift_field<void*>(sub_it.node, 0x28);
-                ext_00587920(new_sub, sub_item, 0);
+                ext_00587920(new_sub, sub_item, static_cast<uint8_t>(0));
                 ext_00673C20(&sub_it);
             }
 
             MsvcpString sub_name_copy;
             msvcp_str_ctor_copy(&sub_name_copy, call_vfunc_9(new_sub));
             ext_005BE710(reinterpret_cast<uint8_t*>(arg1) + 0x598, call_vfunc_9(new_sub));
-            ext_005A1BA0(&local_map, &sub_name_copy, call_vfunc_9(new_sub));
+            ext_005A1BA0(&local_map, reinterpret_cast<const std::string*>(&sub_name_copy), reinterpret_cast<const std::string*>(call_vfunc_9(new_sub)));
             ext_005A3540(self, new_sub);
             uint32_t sub_158 = lift_field<uint32_t>(new_sub, 0x158);
             ext_005BE460(new_sub, self, reinterpret_cast<void*>(sub_158 + 0x24));
@@ -971,7 +919,7 @@ void __thiscall fn_005A68B0(void* self, void* arg1) {
     }
 
     void* dummy_iter[2];
-    ext_004EC1F0(&local_map.alloc, dummy_iter, lift_field<void*>(local_map.head, 0x0), &local_map.alloc, local_map.head);
+    ext_004EC1F0(&local_map.alloc, dummy_iter, lift_field<void*>(local_map.head, 0x0), &local_map.alloc, local_map.head, static_cast<void*>(nullptr));
     ext_006A5C5C(local_map.head);
     (void)mem_00925134;
 }
@@ -1006,24 +954,6 @@ namespace lift_005A2FB0 {
 // @field NMData::BackGroundData +0x5FC void* field_0x5fc
 
 
-void __thiscall ext_00427550(void* self, const char* name);
-void __thiscall ext_0058F650(void* self, void* node);
-void __thiscall ext_005A0490(void* self, void* node);
-void __cdecl ext_005A09D0(void* field, void* node, uint32_t tag, uint32_t a4, uint32_t a5);
-void __cdecl ext_005A0AC0(void* field, void* node, uint32_t tag, uint32_t a4, uint32_t a5);
-void __thiscall ext_005A13F0(void* self, void* node);
-void __thiscall ext_005A1490(void* self, void* node);
-void __thiscall ext_005A1530(void* self, void* node);
-void* __thiscall ext_00640110(void* node, uint32_t tag);
-void* __thiscall ext_00640390(void* node, uint32_t tag, uint32_t a3);
-void* __thiscall ext_006404E0(void* node, uint32_t tag);
-void __cdecl ext_00640A50(void* node, uint32_t val);
-void __cdecl ext_00640A80(void* node, uint8_t flag);
-void __cdecl ext_00640AA0(void* node, uint32_t val);
-void __cdecl ext_00640BC0(void* node, float val);
-void __cdecl ext_00662810(void* node, uint32_t tag, void* field);
-void __thiscall ext_00673C20(void* iter);
-void __thiscall ext_00675020(void* self, void* node);
 
 extern uint32_t mem_00924FEC;
 extern uint32_t mem_00924FF0;
@@ -1055,40 +985,40 @@ void* __thiscall fn_005A2FB0(void* self, void* node) {
 
     ext_0058F650(base + 0x4, node);
 
-    void* tmp = ext_00640110(node, mem_00A9F838);
+    void* tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
     ext_00427550(&tmp, c_str(base + 0x18));
 
-    tmp = ext_00640110(node, mem_00A9FA74);
+    tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA74)));
     ext_00427550(&tmp, c_str(base + 0x458));
 
-    ext_00662810(node, 0x0095E770u, base + 0x490);
-    ext_00662810(node, 0x0095E768u, base + 0x4AC);
+    ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0095E770u)), base + 0x490);
+    ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0095E768u)), base + 0x4AC);
 
-    void* attr = ext_00640110(node, mem_00A9F558);
+    void* attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F558)));
     ext_00640AA0(attr, mem_009849A4);
 
     if (lift_field<uint8_t>(self, 0x4E0) == 0) {
-        tmp = ext_00640110(node, mem_00A9F590);
+        tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F590)));
         ext_00427550(&tmp, reinterpret_cast<const char*>(0x0093A808u));
     }
 
-    attr = ext_00640110(node, mem_00A9F72C);
-    ext_00640A80(attr, lift_field<uint8_t>(self, 0x4E6));
+    attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F72C)));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x4E6)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(attr))));
 
-    attr = ext_00640110(node, 0x0095E754u);
-    ext_00640A50(attr, lift_field<uint32_t>(self, 0x4E8));
+    attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E754u)));
+    ext_00640A50(attr, static_cast<int>(lift_field<uint32_t>(self, 0x4E8)));
 
-    attr = ext_00640110(node, 0x0095E748u);
+    attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E748u)));
     ext_00640BC0(attr, lift_field<float>(self, 0x4EC));
 
-    attr = ext_00640110(node, 0x0095E738u);
+    attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E738u)));
     ext_00640BC0(attr, lift_field<float>(self, 0x4F0));
 
-    ext_00662810(node, mem_00A9F838, base + 0x18);
+    ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F838)), base + 0x18);
 
-    ext_005A09D0(base + 0x5E0, node, mem_00A9F068, 0, 0);
-    ext_005A09D0(base + 0x550, node, mem_00A9F26C, 0, 0);
-    ext_005A0AC0(base + 0x55C, node, mem_00A9EE74, 0, 0);
+    ext_005A09D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x5E0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), mem_00A9F068, 0, 0);
+    ext_005A09D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x550)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), mem_00A9F26C, 0, 0);
+    ext_005A0AC0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x55C)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), mem_00A9EE74, 0, 0);
 
     ext_005A13F0(self, node);
     ext_005A1490(self, node);
@@ -1110,34 +1040,34 @@ void* __thiscall fn_005A2FB0(void* self, void* node) {
         void** item_vt = *static_cast<void***>(item);
         auto check_fn = reinterpret_cast<vfunc_bool_fn>(item_vt[0x70 / 4]);
         if (check_fn(item) != 0) {
-            void* child = ext_00640390(node, mem_00A9F200, 0);
-            void* sub_child = ext_006404E0(child, mem_00A9F224);
+            void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F200)), 0)));
+            void* sub_child = ext_006404E0(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F224)));
             void** vt2 = *static_cast<void***>(item);
             reinterpret_cast<vfunc_save_fn>(vt2[0x58 / 4])(item, sub_child);
         } else {
-            void* child = ext_00640390(node, mem_00A9F200, 0);
+            void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F200)), 0)));
             void** vt2 = *static_cast<void***>(item);
             reinterpret_cast<vfunc_save_fn>(vt2[0x58 / 4])(item, child);
         }
         ext_00673C20(&iter);
     }
 
-    ext_005A09D0(base + 0x598, node, mem_00A9F0C0, 0, 0);
+    ext_005A09D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x598)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node)), mem_00A9F0C0, 0, 0);
 
     uint32_t vec_begin = lift_field<uint32_t>(self, 0x334);
     uint32_t vec_end = lift_field<uint32_t>(self, 0x338);
     if (!is_empty(base + 0x2F8) || !is_empty(base + 0x314) ||
         (vec_begin != 0 && (static_cast<int32_t>(vec_end - vec_begin) >> 2) != 0)) {
-        void* sub_node = ext_006404E0(node, mem_00A9F288);
+        void* sub_node = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F288)));
         void* obj160 = base + 0x160;
         void** vt160 = *reinterpret_cast<void***>(lift_field<void*>(self, 0x160));
         reinterpret_cast<vfunc_save_fn>(vt160[0x58 / 4])(obj160, sub_node);
     }
 
-    void* child_node = ext_00640390(node, mem_00A9EEC8, 0);
-    ext_00675020(lift_field<void*>(self, 0x5FC), child_node);
+    void* child_node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EEC8)), 0)));
+    ext_00675020(lift_field<void*>(self, 0x5FC), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child_node)));
 
-    void* extra_node = ext_00640390(node, 0x0095E720u, 0);
+    void* extra_node = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0095E720u)), 0)));
     ext_005A0490(self, extra_node);
 
     return node;

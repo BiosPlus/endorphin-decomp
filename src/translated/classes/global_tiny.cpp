@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/global_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
@@ -34,10 +35,7 @@ extern "C" int mem_009364A0; // "`PE"
 extern "C" int mem_00936504;
 extern "C" int mem_009366E0;
 extern "C" int mem_0093675C;
-extern "C" void __fastcall ext_00558920(void* self); // ~Unknown_00558920
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name ExportDialog::vfunc_0
 // @class ExportDialog
 // @summary Returns the address of the global data slot mem_0092CE00 (leaf accessor; self is unused).
@@ -45,306 +43,29 @@ void* fn_00417330(void* self) {
     (void)self;
     return reinterpret_cast<void*>(&mem_0092CE00);
 }
-extern "C" void __fastcall ext_00417CD0(void* self); // ExportDialog::~Unknown
-extern "C" void __fastcall ext_00419840(void* self); // Destructor_00419840
-extern "C" void __fastcall ext_00474FD0(void* self); // RuntimeEngine::vfunc_0
-extern "C" void __fastcall ext_00474C40(void* self); // RuntimeEngine::destructorBody_00474C40
-extern "C" void __fastcall ext_005149F0(void* self); // destroyMemberAndFreeBuffer
-extern "C" void __fastcall ext_0056B710(void* self); // Acclaim2CharacterIO::ctor
-extern "C" void __fastcall ext_0056D840(void* self); // NMCIO::resetVtablesAndTailDestruct
-extern "C" void __fastcall ext_00570230(void* self); // BVHIO::~Unknown_00570230
-extern "C" void __fastcall ext_005702F0(void* self); // CDLCharacterIO::~Unknown_005702F0
-extern "C" void __fastcall ext_00571DD0(void* self); // CSMMotionIO::resetVtablesAndTailDestruct
-extern "C" void __fastcall ext_00573180(void* self); // OBJIO::resetVtablesAndTailDestruct
-extern "C" void __fastcall ext_00582AE0(void* self); // Acclaim2MotionIO::~Unknown_00582AE0
-extern "C" void __fastcall ext_00584490(void* self); // AcclaimIO::~Unknown_00584490
-extern "C" void __fastcall ext_0055F750(void* self); // FBXIO::~Unknown_0055F750
-extern "C" void __fastcall ext_005B1870(void* self); // Geometry::~Geometry
-extern "C" void __fastcall ext_004012F0(void* self); // AdvRenderOptions::destructor_004012F0
 extern "C" uintptr_t mem_00924FF0;
-extern "C" void __fastcall ext_00401BB0(void* self); // DIBException::~DIBException
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_0058A6D0(void* self); // AnimatableTransform::dispatchChannels
-extern "C" void __fastcall ext_00402180(void* self); // AVIIO::~Unknown_00402180
-extern "C" void __fastcall ext_00403350(void* self); // VideoExporter::call_~Unknown
-extern "C" void __fastcall ext_00404650(void* self); // CBaseTabCtrl::~CBaseTabCtrl
-extern "C" void __fastcall ext_00406640(void* self); // Class_00406640::~Class_00406640
-extern "C" void __fastcall ext_00408470(void* self); // BottomPanel::~BottomPanel
-extern "C" void __fastcall ext_004093D0(void* self); // ClassName::~ClassName
-extern "C" void __fastcall ext_0040C1D0(void* self); // CharacterDialog::~CharacterDialog
-extern "C" void __fastcall ext_0040CE60(void* self); // Object::destructor
-extern "C" void __fastcall ext_0040D1F0(void* self); // NewCharacterDialog::~NewCharacterDialog
-extern "C" void __fastcall ext_0040D500(void* self); // OpenCharacterDialog::~OpenCharacterDialog
-extern "C" void __fastcall ext_0040D5B0(void* self); // destroyControlContainer
-extern "C" void __fastcall ext_0040D9E0(void* self); // OpenReferenceCharacterDialog::~OpenReferenceCharacterDialog
-extern "C" void __fastcall ext_0040EF90(void* self); // CColorButton::~CColorButton
-extern "C" void __fastcall ext_0040FD00(void* self); // CColorCheck::~CColorCheck
-extern "C" void __fastcall ext_00410230(void* self); // destroyMfcObject
-extern "C" void __fastcall ext_00413F90(void* self); // ConsoleWnd::destructWithMemberCleanup_00413F90
-extern "C" void __fastcall ext_004153D0(void* self); // EditBox::~EditBox
-extern "C" void __fastcall ext_004155E0(void* self); // CEditLog::shutdown
-extern "C" void __fastcall ext_00415EF0(void* self); // CEnTabCtrl::~CEnTabCtrl
-extern "C" void __fastcall ext_00416710(void* self); // destroyFourControlDialog
-extern "C" void __fastcall ext_00416B90(void* self); // destroyMfcMemberSubobjects
-extern "C" void __fastcall ext_00419E30(void* self); // CSomething::~CSomething
-extern "C" void __fastcall ext_0041B480(void* self); // GettingStartedDialog::DestroyMembersAndBase
-extern "C" void __fastcall ext_0041B860(void* self); // BackBufferDC::~BackBufferDC
-extern "C" void __fastcall ext_0041BE00(void* self); // GridPropertyPage::~GridPropertyPage
-extern "C" void __fastcall ext_0041C790(void* self); // GuiState::initVtable
-extern "C" void __fastcall ext_0041C8E0(void* self); // GuiControllerMFC::DestroyItemList
-extern "C" void __fastcall ext_0066AC80(void* self); // ClassFactoryBase::initVtable
-extern "C" void __fastcall ext_0041FC70(void* self); // HotkeyDialog::~Unknown
-extern "C" void __fastcall ext_00421C10(void* self); // HotkeyEditDialog::HotkeyEditDialog
-extern "C" void __fastcall ext_004225D0(void* self); // CImageButton::~CImageButton
-extern "C" void __fastcall ext_00423260(void* self); // ImportDialog::~Unknown_00423260
-extern "C" void __fastcall ext_0042E950(void* self); // KeyMappingManager::releaseResources
-extern "C" void __fastcall ext_0042EC80(void* self); // ResourceHolder::destroyObjectAndFreeField
-extern "C" void __fastcall ext_0042F3C0(void* self); // LoadPoseDialog::~LoadPoseDialog
-extern "C" void __fastcall ext_00678DE0(void* self); // call_thunk_MFC80_ord_764
-extern "C" void __fastcall ext_00437B10(void* self); // Class_00437B10::~Class_00437B10
-extern "C" void __fastcall ext_006A60D0(void* self); // thunk_MFC80_ord_5833
-extern "C" void __fastcall ext_00446710(void* self); // TreeSync::refreshTreeEntries
-extern "C" void __fastcall ext_004468D0(void* self); // SomeObject::~SomeObject
-extern "C" void __fastcall ext_00447590(void* self); // PrimitivesPropertyPage::dtor_00447590
-extern "C" void __fastcall ext_00447DD0(void* self); // ProcessorWarningDialog::~ProcessorWarningDialog
-extern "C" void __fastcall ext_00447F20(void* self); // ctor (owner class not yet identified)
-extern "C" void __fastcall ext_004493C0(void* self); // InitChildObjects
-extern "C" void __fastcall ext_00449B40(void* self); // ConstructorInitStringsAndMfcMembers
-extern "C" void __fastcall ext_00449D00(void* self); // ReloadCharacterDialog::resetVptrAndReleaseSubobjects
-extern "C" void __fastcall ext_0044A000(void* self); // RenderOptionsPropertyPage::~RenderOptionsPropertyPage
-extern "C" void __fastcall ext_006A5F6E(void* self); // thunk_MFC80_ord_605
-extern "C" void __fastcall ext_0044B080(void* self); // Destructor_0044B080
-extern "C" void __fastcall ext_0044D560(void* self); // RigEditor::~Unknown
-extern "C" void __fastcall ext_0044FB70(void* self); // RigEditorAddRenameDialog::initSubobjectsAndDestroyMembers
-extern "C" void __fastcall ext_00451B20(void* self); // SceneNotesFrame::~SceneNotesFrame
-extern "C" void __fastcall ext_00453E00(void* self); // TabDialog::updateTitleAndHierarchy
-extern "C" void __fastcall ext_00453F30(void* self); // RigEditorFrame::vfunc_1_off_144
-extern "C" void __fastcall ext_00453F40(void* self); // RigEditorFrame::vfunc_0_off_144
-extern "C" void __fastcall ext_00453FE0(void* self); // TabDialog::clearSelectionAndRefresh
-extern "C" void __fastcall ext_00453FC0(void* self); // updateActiveItemAndRefresh
-extern "C" void __fastcall ext_00454BA0(void* self); // CSizingControlBarG::~CSizingControlBarG
-extern "C" void __fastcall ext_00455280(void* self); // SceneNotesFrame::ReleaseSubobjectAndChainDestructor
-extern "C" void __fastcall ext_00455680(void* self); // SceneNotesEditor::initMembersAndDestroyStringAt13C_00455680
 extern "C" int mem_00936D1C;
-extern "C" void __fastcall ext_00455EB0(void* self); // destroyObjectWithTwoVtables
-extern "C" void __fastcall ext_00458200(void* self); // CSizingControlBarGEx::~CSizingControlBarGEx
 extern "C" int mem_009372D4; // "`PE"
 extern "C" int mem_00937368;
-extern "C" void __fastcall ext_00458A00(void* self); // SpinButtonView::teardownOwnedChild
-extern "C" void __fastcall ext_00458FE0(void* self); // CSubclassWnd::SetVtableAndSendIfWindow
 extern "C" int mem_00937A1C;
-extern "C" void __fastcall ext_0045AD80(void* self); // ToolsPropertyPage::initSubobjectsAndVtable_0045AD80
 extern "C" int mem_00937D00;
-extern "C" void __fastcall ext_0045B6B0(void* self); // TransformNodeViewCtrl::~TransformNodeViewCtrl
-extern "C" void __fastcall ext_00460490(void* self); // CompositeObject::ctor_00460490
 extern "C" int mem_00938428;
-extern "C" void __fastcall ext_00460B70(void* self); // UndoHistoryDialog::construct_00460B70
 extern "C" int mem_00938708;
-extern "C" void __fastcall ext_004615B0(void* self); // UpdateAvailableDialog::~UpdateAvailableDialog
 extern "C" int mem_0093898C;
-extern "C" void __fastcall ext_00461E20(void* self); // CSomething::CSomething (ctor-style init of embedded sub-objects)
-extern "C" void __fastcall ext_00462440(void* self); // VersionControlDialog::~VersionControlDialog
-extern "C" void __fastcall ext_00462DF0(void* self); // destroyWithField08
-extern "C" void __fastcall ext_00462F60(void* self); // VersionControlSettingsDialog::~VersionControlSettingsDialog
 extern "C" int mem_009390E4;
-extern "C" void __fastcall ext_00463B70(void* self); // VideoGeneratorDialog::~Unknown (sub_00463B70)
-extern "C" void __fastcall ext_006A6892(void* self); // thunk_MFC80_ord_593
-extern "C" void __fastcall ext_006A6910(void* self); // thunk_MFC80_ord_735
-extern "C" void __fastcall ext_00464630(void* self); // VMCActionApp::call_thunk_MFC80_ord_757
-extern "C" void __fastcall ext_00464CC0(void* self); // CAboutDlg::~CAboutDlg
 extern "C" int mem_00939B64;
-extern "C" void __fastcall ext_00465D00(void* self); // CWndDerived::~CWndDerived
-extern "C" void __fastcall ext_004675D0(void* self); // VMCActionDocManager::~VMCActionDocManager
 extern "C" int mem_00939D94;
-extern "C" void __fastcall ext_00467F40(void* self); // VMCActionSaveDialog::~VMCActionSaveDialog
-extern "C" void __fastcall ext_00468660(void* self); // AVIIO::vfunc_23
-extern "C" void __fastcall ext_0046A020(void* self); // VMCSEngine::resetMembers_0046A020
-extern "C" void __fastcall ext_0046AC80(void* self); // SomeObject::~SomeObject
-extern "C" void __fastcall ext_0046C5E0(void* self); // Obj::scalarDeletingDestructor
-extern "C" void __fastcall ext_004A5A50(void* self); // checkRangeNonEmptyAndUnflagged
-extern "C" void __fastcall ext_004A9550(void* self); // ToolEngine::updateAndProcessEntries_004A9550
-extern "C" void __fastcall ext_004A6180(void* self); // processEntryRangeAndReset_004A6180
-extern "C" void __fastcall ext_004A6BC0(void* self); // ToolEngine::dispatchFilteredRange_004A6BC0
-extern "C" void __fastcall ext_004A81A0(void* self); // ToolEngine::collectRendererItemsAndDispatch_004A81A0
-extern "C" void __fastcall ext_004A8430(void* self); // ToolEngine::rebuildSelectionState_004A8430
-extern "C" void __fastcall ext_004A7C20(void* self); // ToolEngine::teardownPointerRanges_004A7C20
-extern "C" void __fastcall ext_004A7240(void* self); // ToolEngine::updateFilteredElements
-extern "C" void __fastcall ext_004A89E0(void* self); // ToolEngine::rebuildDynamicCastObjects_004A89E0
-extern "C" void __fastcall ext_004A6D20(void* self); // clearOwnedObjectsAt224
-extern "C" void __fastcall ext_004A8BA0(void* self); // ToolEngine::applyConstraintOffsetAndStep
-extern "C" void __fastcall ext_004A5AF0(void* self); // ToolEngine::rebuildSubobjects_004A5AF0
-extern "C" void __fastcall ext_004A5E20(void* self); // ToolEngine::releaseAndRebuildSubobjects_004A5E20
-extern "C" void __fastcall ext_004822E0(void* self); // ToolEngine::destroy_004822E0
-extern "C" void __fastcall ext_00491FC0(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_00495AB0(void* self); // destroyVectorOwner
-extern "C" void __fastcall ext_004EB9D0(void* self); // GuiBaseElement::initVtable
-extern "C" void __fastcall ext_004A96A0(void* self); // VersionControlManager::~VersionControlManager
-extern "C" void __fastcall ext_004AFE50(void* self); // Command::releaseBuffersAndInitVtable
-extern "C" void __fastcall ext_004B0840(void* self); // ViewManager::~ViewManager
-extern "C" void __fastcall ext_004C1720(void* self); // CharacterSelection::vfunc_0
-extern "C" void __fastcall ext_004ED6B0(void* self); // destroyStringVectorAndBase
-extern "C" void __fastcall ext_00692BA0(void* self); // ValuePtrArrayObject::~ValuePtrArrayObject
-extern "C" void __fastcall ext_004C2300(void* self); // ValuePtrArrayObject::vfunc_0
-extern "C" void __fastcall ext_004C70F0(void* self); // DIBExceptionDerived::~DIBExceptionDerived
-extern "C" void __fastcall ext_004EDC10(void* self); // MetaBodyJointSelection::vfunc_0
-extern "C" void __fastcall ext_00502110(void* self); // EvolveEngine::vfunc_0
-extern "C" void __fastcall ext_00501DC0(void* self); // EvolveEngine::destroyAndRelease
-extern "C" void __fastcall ext_00503CD0(void* self); // Evaluator::call_thunk_MFC80_ord_764
-extern "C" void __fastcall ext_00517DE0(void* self); // PhysicalEvaluator::~PhysicalEvaluator
-extern "C" void __fastcall ext_00506090(void* self); // Interpreter::Destructor_00506090
-extern "C" void __fastcall ext_00528040(void* self); // InitialVariableValues::Destructor_00528040
-extern "C" void __fastcall ext_00523160(void* self); // ThreeLayerNet::resetAndTeardown_00523160
-extern "C" void __fastcall ext_00507F80(void* self); // EvolvedIndividual::vfunc_0
-extern "C" void __fastcall ext_00507EB0(void* self); // RangeOwner::stampVtables
-extern "C" void __fastcall ext_0050F990(void* self); // SelectionMethod::initVtable
-extern "C" void __fastcall ext_00519170(void* self); // SelectionMethodSteadyStateGrid::ResetAndRelease
-extern "C" void __fastcall ext_00517B40(void* self); // Individual::vfunc_0
-extern "C" void __fastcall ext_005179E0(void* self); // RangeOwner::destroyOwnedRange
-extern "C" void __fastcall ext_005180D0(void* self); // SelectionMethodEgalitarianElitist::clearRangeAndReset
-extern "C" void __fastcall ext_00521450(void* self); // PoseLoader::vfunc_0
-extern "C" void __fastcall ext_00521360(void* self); // PoseLoader::~Unknown_00521360
-extern "C" void __fastcall ext_00528AE0(void* self); // RenderObjectOwner::clearOwnedChild_00528AE0
-extern "C" void __fastcall ext_0052ED40(void* self); // destroyGlobalTreeMap
-extern "C" void __fastcall ext_00531BB0(void* self); // Input::resetAndReleaseMembers_00531BB0
-extern "C" void __fastcall ext_00532770(void* self); // resetVtableDestroyStringNotifyDialog_00532770
-extern "C" void __fastcall ext_0054C640(void* self); // Container::removePointer
-extern "C" void __fastcall ext_0052EB20(void* self); // TreeContainer::collectActiveNames
-extern "C" void __fastcall ext_0052AA80(void* self); // OglRenderer::appendFlaggedChildren_0052AA80
-extern "C" void __fastcall ext_0054E360(void* self); // initSubobjectsAndResetVptr
-extern "C" void __fastcall ext_00530640(void* self); // getGlobal_00A44B84
-extern "C" void __fastcall ext_00530650(void* self); // setGlobalU32FromArg
-extern "C" void __fastcall ext_00541220(void* self); // ViewportManager::setSplitViewAndRelayout
-extern "C" void __fastcall ext_005371D0(void* self); // OglRenderer::vfunc_0
-extern "C" void __fastcall ext_00536AB0(void* self); // OglRenderer::~OglRenderer
-extern "C" void __fastcall ext_00537AB0(void* self); // CompoundRenderable::destroyRangeOwnerAndBase
-extern "C" void __fastcall ext_0050BE20(void* self); // Vector_eraseTailChecked
-extern "C" void __fastcall ext_00532B40(void* self); // dtor_00532B40
-extern "C" void __fastcall ext_00532B90(void* self); // Renderer::initVtable
-extern "C" void __fastcall ext_00540130(void* self); // CameraTool::dtor_00540130
-extern "C" void __fastcall ext_00536A30(void* self); // destroy_00536A30
-extern "C" void __fastcall ext_00543320(void* self); // Tool::initVtable
-extern "C" void __fastcall ext_00544130(void* self); // ForceApplicationTool::dtor_00544130
-extern "C" void __fastcall ext_00544920(void* self); // ReshapeTool::ctor_00544920
-extern "C" void __fastcall ext_00544F30(void* self); // dtor_00544F30
-extern "C" void __fastcall ext_00545540(void* self); // PoseTool::ResetAndInitSubobjects_00545540
-extern "C" void __fastcall ext_005457B0(void* self); // JointTool::~JointTool
-extern "C" void __fastcall ext_005528A0(void* self); // SubObject::resetScaleAndIndex
-extern "C" void __fastcall ext_00545A70(void* self); // ResizeTool::DestroyMemberThenBase_00545A70
-extern "C" void __fastcall ext_005450C0(void* self); // RotateTool::~RotateTool
-extern "C" void __fastcall ext_00544BE0(void* self); // ResetSubobjectAndFinalize_00544BE0
-extern "C" void __fastcall ext_0054C5E0(void* self); // DerivedRangeOwner::destroyOwnedRangeAndBase
-extern "C" void __fastcall ext_0054C760(void* self); // std::basic_string<char>::~basic_string thunk (vtable-install + tail-dispatch to dtor)
-extern "C" void __fastcall ext_0054C890(void* self); // call_initVtable
-extern "C" void __fastcall ext_0054ECB0(void* self); // releaseAndReset
-extern "C" void __fastcall ext_00536540(void* self); // Destroy_00536540
-extern "C" void __fastcall ext_0054FCB0(void* self); // destroyMembers
-extern "C" void __fastcall ext_005478F0(void* self); // std::basic_string<char>::~basic_string (vtable-install + tail-dispatch to dtor)
-extern "C" void __fastcall ext_00552850(void* self); // HandleGraphic::initVtable
-extern "C" void __fastcall ext_005797D0(void* self); // ~Unknown_005797D0
-extern "C" void __fastcall ext_00579890(void* self); // VSKIO::resetVtablesAndTailDestruct
-extern "C" void __fastcall ext_0057AD10(void* self); // VIO::~Unknown_0057AD10
-extern "C" void __fastcall ext_0055D6E0(void* self); // NMCamIO::~Unknown_0055D6E0
-extern "C" void __fastcall ext_00563630(void* self); // XSIIO::~Unknown_00563630
-extern "C" void __fastcall ext_00574CF0(void* self); // VSTParser::~VSTParser
-extern "C" void __fastcall ext_00587900(void* self); // IdentityNode::vfunc_0
-extern "C" void __fastcall ext_005877B0(void* self); // initState_005877B0
-extern "C" void __fastcall ext_0058F2D0(void* self); // AnimatableTransform::vfunc_0
-extern "C" void __fastcall ext_00401D20(void* self); // Object::~Object_scalar
-extern "C" void __fastcall ext_005938F0(void* self); // Transform::vfunc_0
-extern "C" void __fastcall ext_00401A70(void* self); // Object::~Object
-extern "C" void __fastcall ext_0059CFD0(void* self); // World::vfunc_0
-extern "C" void __fastcall ext_0059AFC0(void* self); // World::vfunc_21
-extern "C" void __fastcall ext_0059CC80(void* self); // World::destroy_0059CC80
-extern "C" void __fastcall ext_005A9EE0(void* self); // ClassVt95EE74::~ClassVt95EE74
-extern "C" void __fastcall ext_005A9FB0(void* self); // ClassVt95EE74::~ClassVt95EE74
 extern "C" int mem_00B53B30;
-extern "C" void __fastcall ext_00665810(void* self); // Command::initVtable
-extern "C" void __fastcall ext_005E00D0(void* self); // InitVtableAndSubobject
-extern "C" void __fastcall ext_005E01F0(void* self); // destroyTreeContainer
-extern "C" void __fastcall ext_005F5410(void* self); // CopyThisFloatTripletToGlobals
-extern "C" void __fastcall ext_005FB220(void* self); // HelperGraphic::vfunc_0
-extern "C" void __fastcall ext_005F52A0(void* self); // HelperGraphic::vfunc_22
-extern "C" void __fastcall ext_005F5A80(void* self); // HelperGraphic::vfunc_21
-extern "C" void __fastcall ext_005F9A70(void* self); // HelperGraphic::destructor_005F9A70
 extern "C" int mem_00B470A0;
 extern "C" int mem_00A92C90;
-extern "C" void __fastcall ext_00602EF0(void* self); // EffectorBase::~EffectorBase
-extern "C" void __fastcall ext_006080D0(void* self); // EffectorWithModes::releaseOwnedBuffers
-extern "C" void __fastcall ext_00624B70(void* self); // Character::destroy_00624B70
-extern "C" void __fastcall ext_005FF040(void* self); // destroyObjectAndFreeField
-extern "C" void __fastcall ext_0062CCF0(void* self); // ResourceHolder::destroyObjectAndFreeField
-extern "C" void __fastcall ext_006449C0(void* self); // MainPhysicsAdapter::vfunc_0
-extern "C" void __fastcall ext_00648B40(void* self); // MainPhysicsAdapter::applyNamedEntriesToSubObjects
-extern "C" void __fastcall ext_00648850(void* self); // setGlobalU32FromArg
-extern "C" void __fastcall ext_00642530(void* self); // teardownOwnedMembers_00642530
-extern "C" void __fastcall ext_00645F90(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_00646050(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_00646130(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_00646190(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_00646FA0(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_00646550(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_006465D0(void* self); // scalarDeletingDestructor
-extern "C" void __fastcall ext_0065C230(void* self); // hasSubObject8CFlag
-extern "C" void __fastcall ext_0065C260(void* self); // cleanupSubObject8C
-extern "C" void __fastcall ext_0065C280(void* self); // removeFromTreesIfFlagged
-extern "C" void __fastcall ext_0065C2C0(void* self); // RelationshipRPROJoint::releaseField8C
-extern "C" void __fastcall ext_0065BB60(void* self); // Space::~Space
-extern "C" void __fastcall ext_006601E0(void* self); // destroyAndPopGlobalEntry
-extern "C" void __fastcall ext_00665E40(void* self); // NodeListOwner::releaseContents
-extern "C" void __fastcall ext_00668E30(void* self); // FileProject::dtor_00668E30
-extern "C" void __fastcall ext_00678280(void* self); // call_initVtable
-extern "C" void __fastcall ext_00678880(void* self); // SystemInfo::~SystemInfo
-extern "C" void __fastcall ext_0067B450(void* self); // TimerHandle::~TimerHandle
-extern "C" void __fastcall ext_00494940(void* self); // XMLDocumentLoader::ReleaseOptionalSubobjectAndReset
-extern "C" void __fastcall ext_004B6120(void* self); // SymbolContainer::~SymbolContainer
-extern "C" void __fastcall ext_006895E0(void* self); // Class_006895E0::~Class_006895E0
-extern "C" void __fastcall ext_0068BD40(void* self); // Randomizer::vfunc_0
-extern "C" void __fastcall ext_0068BB60(void* self); // Randomizer::~Randomizer
-extern "C" void __fastcall ext_006AB200(void* self); // GWCPropertiesCtrl::Destructor
 extern "C" int mem_0099101C;
-extern "C" void __fastcall ext_006AD3C0(void* self); // DestructSub6AD3C0
-extern "C" void __fastcall ext_006AEB40(void* self); // ReleaseEntriesAndReset
 extern "C" int mem_00991104;
 extern "C" uintptr_t mem_00924FD4;
-extern "C" void __fastcall ext_006AF490(void* self); // GWCCategoryItem::~GWCCategoryItem
-extern "C" void __fastcall ext_006B0050(void* self); // GWCPropertyLook::initVtable
-extern "C" void __fastcall ext_006B02C0(void* self); // GWCDynCategoryItem::~GWCDynCategoryItem
-extern "C" void __fastcall ext_006B06A0(void* self); // ~Unknown_006B06A0
-extern "C" void __fastcall ext_006B0C60(void* self); // ReleaseOwnedChildVirtual
-extern "C" void __fastcall ext_006B0CD0(void* self); // destroyMfcControl
-extern "C" void __fastcall ext_006B16C0(void* self); // GWCToolTipCtrl::~GWCToolTipCtrl
-extern "C" void __fastcall ext_006B19C0(void* self); // GWCPropertiesFactory::initVtable
-extern "C" void __fastcall ext_006B1AC0(void* self); // GWCPropertyCheckboxFeel::~GWCPropertyCheckboxFeel
-extern "C" void __fastcall ext_006B1C20(void* self); // GWCPropertyHotKeyFeel::~GWCPropertyHotKeyFeel
-extern "C" void __fastcall ext_006B1E80(void* self); // GWCPropertyDateTimeFeel::~GWCPropertyDateTimeFeel
-extern "C" void __fastcall ext_006B20C0(void* self); // GWCPropertyFontFeel::~GWCPropertyFontFeel
-extern "C" void __fastcall ext_006B2270(void* self); // GWCPropertyButtonFeel::~GWCPropertyButtonFeel
-extern "C" void __fastcall ext_006B2420(void* self); // GWCPropertySpinEditFeel::~GWCPropertySpinEditFeel
-extern "C" void __fastcall ext_006B25B0(void* self); // GWCPropertyEditFeel::~GWCPropertyEditFeel
-extern "C" void __fastcall ext_006B2930(void* self); // GWCPropertyListFeel::~GWCPropertyListFeel
 extern "C" int mem_00991858;
-extern "C" void __fastcall ext_006B2BC0(void* self); // DestructSub6B2BC0
 extern "C" int mem_00991950;
-extern "C" void __fastcall ext_006B3350(void* self); // GWCSubCategoryItem::~GWCSubCategoryItem
-extern "C" void __fastcall ext_006B3AB0(void* self); // GWCRGBPropertyValue::~GWCRGBPropertyValue
-extern "C" void __fastcall ext_006B3CB0(void* self); // GWCHotKeyPropertyValue::~GWCHotKeyPropertyValue
-extern "C" void __fastcall ext_006B4080(void* self); // GWCDateTimePropertyValue::~GWCDateTimePropertyValue
-extern "C" void __fastcall ext_006B4420(void* self); // GWCFontPropertyValue::~GWCFontPropertyValue
-extern "C" void __fastcall ext_006B4860(void* self); // GWCPropInPlaceCheckBox::~GWCPropInPlaceCheckBox
-extern "C" void __fastcall ext_006B4C50(void* self); // GWCPropInPlaceHotKey::~GWCPropInPlaceHotKey
-extern "C" void __fastcall ext_006B4E20(void* self); // GWCPropInPlaceDateTime::~GWCPropInPlaceDateTime
-extern "C" void __fastcall ext_006B5090(void* self); // destroyMfcDialogMembers
-extern "C" void __fastcall ext_006B6090(void* self); // GWCPropInPlaceFontButton::resetVtablesAndTailDestruct
-extern "C" void __fastcall ext_006B6320(void* self); // GWCPropInPlaceSpinEdit::Unknown (constructor, unidentified class)
-extern "C" void __fastcall ext_006B6A30(void* self); // GWCPropInPlaceList::Init_006B6A30
 extern "C" int mem_00992904;
-extern "C" void __fastcall ext_006B7C30(void* self); // NMCMultilineEditDlg::destructor_006B7C30
-extern "C" void __fastcall ext_006B8210(void* self); // GWCListBox::~GWCListBox
-extern "C" void __fastcall ext_006B85F0(void* self); // NMCAutoCompleteList::~NMCAutoCompleteList
-extern "C" void __fastcall ext_006B86E0(void* self); // destroyWindowAndStrings_006B86E0
 extern "C" int mem_009931A4; // "$aj"
-extern "C" void __fastcall ext_006B95D0(void* self); // CFontStyleListBox::~CFontStyleListBox
-extern "C" void __fastcall ext_007DD020(void* self); // CxSmallSort::destructorBody
 
 // [0x00419720] ExportUnavailableDialog::vfunc_0 (6 bytes)
 // @name ExportUnavailableDialog::vfunc_0
@@ -689,7 +410,7 @@ extern "C" void* __fastcall fn_00419920(void* self, int edx_unused, unsigned int
 // @class RuntimeEngine
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls RuntimeEngine::vfunc_0.
 extern "C" void __fastcall fn_00474ED0(void* self) {
-    ext_00474FD0(static_cast<char*>(self) - 0x4);
+    ext_00474FD0(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00474FD0] RuntimeEngine::vfunc_0 (30 bytes)
@@ -961,7 +682,7 @@ extern "C" void __fastcall fn_00402000(void* self) {
 // @class AnimatableTransform
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_0058A6D0.
 extern "C" void __fastcall fn_004020D0(void* self) {
-    ext_0058A6D0(static_cast<char*>(self) - 0x8);
+    ext_0058A6D0(static_cast<char*>(self) - 0x8, static_cast<void*>(nullptr));
 }
 
 // [0x00402460] AVIIO::vfunc_0 (30 bytes)
@@ -1346,7 +1067,7 @@ extern "C" void* __fastcall fn_0041CD80(void* self, int edx_unused, unsigned int
 // @summary MSVC scalar deleting destructor: calls sub_0041FC70 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00420190(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
-    ext_0041FC70(self);
+    ext_0041FC70(reinterpret_cast<uint8_t*>(self));
     if ((flags & 1u) != 0) {
         ext_006A5C5C(self);
     }
@@ -1673,7 +1394,7 @@ extern "C" void __fastcall fn_00454400(void* self) {
 // @class RigEditorFrame
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls RigEditorFrame::vfunc_0_off_144.
 extern "C" void __fastcall fn_00454410(void* self) {
-    ext_00453F40(static_cast<char*>(self) - 0x4);
+    ext_00453F40(static_cast<char*>(self) - 0x4, static_cast<uint32_t>(0));
 }
 
 // [0x004544F0] RigEditorFrame::vfunc_3_off_144 (8 bytes)
@@ -2135,7 +1856,7 @@ extern "C" void* __fastcall fn_0046AD40(void* self, int edx_unused, unsigned int
 // @class ImageExporter
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_0046C5E0.
 extern "C" void __fastcall fn_0046C550(void* self) {
-    ext_0046C5E0(static_cast<char*>(self) - 0x4);
+    ext_0046C5E0(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00480590] ToolEngine::vfunc_37 (11 bytes)
@@ -2155,7 +1876,7 @@ extern "C" void __fastcall fn_00480590(void* self) {
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 extern "C" void __fastcall fn_004805D0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x3B4);
-    ext_004A9550(delegate_obj);
+    ext_004A9550(delegate_obj, static_cast<void*>(nullptr));
 }
 
 // [0x004805F0] ToolEngine::vfunc_12 (11 bytes)
@@ -2175,7 +1896,7 @@ extern "C" void __fastcall fn_004805F0(void* self) {
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 extern "C" void __fastcall fn_00480600(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x3B4);
-    ext_004A6BC0(delegate_obj);
+    ext_004A6BC0(delegate_obj, static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x00480610] ToolEngine::vfunc_52 (11 bytes)
@@ -2215,7 +1936,7 @@ extern "C" void __fastcall fn_00480630(void* self) {
 // @field ToolEngine +0x3B4 void* delegate_0x3B4
 extern "C" void __fastcall fn_00480640(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x3B4);
-    ext_004A7240(delegate_obj);
+    ext_004A7240(delegate_obj, static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x00480650] ToolEngine::vfunc_42 (11 bytes)
@@ -2286,7 +2007,7 @@ extern "C" void* __fastcall fn_00483070(void* self, int edx_unused, unsigned int
 // @class GraphEngine
 // @summary This-adjustor thunk: adjusts `this` by -0x10 and tail-calls sub_00491FC0.
 extern "C" void __fastcall fn_00491A80(void* self) {
-    ext_00491FC0(static_cast<char*>(self) - 0x10);
+    ext_00491FC0(static_cast<char*>(self) - 0x10, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00496130] RigManager::vfunc_0 (30 bytes)
@@ -2359,7 +2080,7 @@ extern "C" void* __fastcall fn_004B0880(void* self, int edx_unused, unsigned int
 // @class CharacterSelection
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls CharacterSelection::vfunc_0.
 extern "C" void __fastcall fn_004C0330(void* self) {
-    ext_004C1720(static_cast<char*>(self) - 0x4);
+    ext_004C1720(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C1720] CharacterSelection::vfunc_0 (30 bytes)
@@ -2393,7 +2114,7 @@ extern "C" void* __fastcall fn_004C2300(void* self, int edx_unused, unsigned int
 // @class ValuePtrArrayObject
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls ValuePtrArrayObject::vfunc_0.
 extern "C" void __fastcall fn_004C2320(void* self) {
-    ext_004C2300(static_cast<char*>(self) - 0x4);
+    ext_004C2300(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C7160] UnregisteredTypeException::vfunc_0 (30 bytes)
@@ -2422,7 +2143,7 @@ extern "C" void __fastcall fn_004ED7C0(void* self) {
 // @class EvolveEngine
 // @summary This-adjustor thunk: adjusts `this` by -0x10 and tail-calls EvolveEngine::vfunc_0.
 extern "C" void __fastcall fn_00501EC0(void* self) {
-    ext_00502110(static_cast<char*>(self) - 0x10);
+    ext_00502110(static_cast<char*>(self) - 0x10, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00502110] EvolveEngine::vfunc_0 (30 bytes)
@@ -2508,7 +2229,7 @@ extern "C" void* __fastcall fn_00507730(void* self, int edx_unused, unsigned int
 // @class EvolvedIndividual
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls EvolvedIndividual::vfunc_0.
 extern "C" void __fastcall fn_00507F70(void* self) {
-    ext_00507F80(static_cast<char*>(self) - 0xC);
+    ext_00507F80(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00507F80] EvolvedIndividual::vfunc_0 (30 bytes)
@@ -2555,7 +2276,7 @@ extern "C" void* __fastcall fn_00510BB0(void* self, int edx_unused, unsigned int
 // @class Individual
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls Individual::vfunc_0.
 extern "C" void __fastcall fn_00517A60(void* self) {
-    ext_00517B40(static_cast<char*>(self) - 0xC);
+    ext_00517B40(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00517B40] Individual::vfunc_0 (30 bytes)
@@ -2589,7 +2310,7 @@ extern "C" void* __fastcall fn_00518130(void* self, int edx_unused, unsigned int
 // @class PoseLoader
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls PoseLoader::vfunc_0.
 extern "C" void __fastcall fn_00521440(void* self) {
-    ext_00521450(static_cast<char*>(self) - 0x4);
+    ext_00521450(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00521450] PoseLoader::vfunc_0 (30 bytes)
@@ -2682,7 +2403,7 @@ extern "C" void __fastcall fn_00532CB0(void* self) {
 // @class OglRenderer
 // @summary This-adjustor thunk: adjusts `this` by +0x2D4 and tail-calls sub_0054C640.
 extern "C" void __fastcall fn_00532E80(void* self) {
-    ext_0054C640(static_cast<char*>(self) + 0x2D4);
+    ext_0054C640(static_cast<char*>(self) + 0x2D4, static_cast<void*>(nullptr));
 }
 
 // [0x00533240] OglRenderer::vfunc_50 (11 bytes)
@@ -2690,7 +2411,7 @@ extern "C" void __fastcall fn_00532E80(void* self) {
 // @class OglRenderer
 // @summary This-adjustor thunk: adjusts `this` by +0x300 and tail-calls sub_0052EB20.
 extern "C" void __fastcall fn_00533240(void* self) {
-    ext_0052EB20(static_cast<char*>(self) + 0x300);
+    ext_0052EB20(static_cast<char*>(self) + 0x300, static_cast<void*>(nullptr));
 }
 
 // [0x00533780] OglRenderer::vfunc_111 (11 bytes)
@@ -2698,7 +2419,7 @@ extern "C" void __fastcall fn_00533240(void* self) {
 // @class OglRenderer
 // @summary This-adjustor thunk: adjusts `this` by +0x300 and tail-calls sub_0052AA80.
 extern "C" void __fastcall fn_00533780(void* self) {
-    ext_0052AA80(static_cast<char*>(self) + 0x300);
+    ext_0052AA80(static_cast<char*>(self) + 0x300, static_cast<void*>(nullptr));
 }
 
 // [0x00533A30] OglRenderer::vfunc_26 (13 bytes)
@@ -2771,7 +2492,7 @@ extern "C" void* __fastcall fn_00534640(void* self, int edx_unused, unsigned int
 // @field OglRenderer +0x38 void* delegate_0x38
 extern "C" void __fastcall fn_00535600(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x38);
-    ext_00530640(delegate_obj);
+    (static_cast<void>(delegate_obj), ext_00530640());
 }
 
 // [0x005356B0] OglRenderer::vfunc_39 (8 bytes)
@@ -2781,7 +2502,7 @@ extern "C" void __fastcall fn_00535600(void* self) {
 // @field OglRenderer +0x38 void* delegate_0x38
 extern "C" void __fastcall fn_005356B0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x38);
-    ext_00530650(delegate_obj);
+    ext_00530650(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(delegate_obj)));
 }
 
 // [0x00536DB0] OglRenderer::vfunc_9 (11 bytes)
@@ -2789,7 +2510,7 @@ extern "C" void __fastcall fn_005356B0(void* self) {
 // @class OglRenderer
 // @summary This-adjustor thunk: adjusts `this` by +0x9C and tail-calls sub_00541220.
 extern "C" void __fastcall fn_00536DB0(void* self) {
-    ext_00541220(static_cast<char*>(self) + 0x9C);
+    ext_00541220(static_cast<char*>(self) + 0x9C, static_cast<DWORD>(0));
 }
 
 // [0x00536EF0] OglRenderer::vfunc_0_off_8 (8 bytes)
@@ -2797,7 +2518,7 @@ extern "C" void __fastcall fn_00536DB0(void* self) {
 // @class OglRenderer
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls OglRenderer::vfunc_0.
 extern "C" void __fastcall fn_00536EF0(void* self) {
-    ext_005371D0(static_cast<char*>(self) - 0x8);
+    ext_005371D0(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005371D0] OglRenderer::vfunc_0 (30 bytes)
@@ -2818,7 +2539,7 @@ extern "C" void* __fastcall fn_005371D0(void* self, int edx_unused, unsigned int
 // @class CompoundRenderable
 // @summary This-adjustor thunk: adjusts `this` by +0x18 and tail-calls sub_0054C640.
 extern "C" void __fastcall fn_00537A20(void* self) {
-    ext_0054C640(static_cast<char*>(self) + 0x18);
+    ext_0054C640(static_cast<char*>(self) + 0x18, static_cast<void*>(nullptr));
 }
 
 // [0x00537E20] CompoundRenderable::vfunc_0 (30 bytes)
@@ -3242,7 +2963,7 @@ extern "C" void* __fastcall fn_00575C60(void* self, int edx_unused, unsigned int
 // @class IdentityNode
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls IdentityNode::vfunc_0.
 extern "C" void __fastcall fn_005877A0(void* self) {
-    ext_00587900(static_cast<char*>(self) - 0xC);
+    ext_00587900(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00587900] IdentityNode::vfunc_0 (30 bytes)
@@ -3263,7 +2984,7 @@ extern "C" void* __fastcall fn_00587900(void* self, int edx_unused, unsigned int
 // @class AnimatableTransform
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls AnimatableTransform::vfunc_0.
 extern "C" void __fastcall fn_0058F2C0(void* self) {
-    ext_0058F2D0(static_cast<char*>(self) - 0xC);
+    ext_0058F2D0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0058F2D0] AnimatableTransform::vfunc_0 (30 bytes)
@@ -3284,7 +3005,7 @@ extern "C" void* __fastcall fn_0058F2D0(void* self, int edx_unused, unsigned int
 // @class Transform
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls Transform::vfunc_0.
 extern "C" void __fastcall fn_005938E0(void* self) {
-    ext_005938F0(static_cast<char*>(self) - 0xC);
+    ext_005938F0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005938F0] Transform::vfunc_0 (30 bytes)
@@ -3305,7 +3026,7 @@ extern "C" void* __fastcall fn_005938F0(void* self, int edx_unused, unsigned int
 // @class World
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls World::vfunc_0.
 extern "C" void __fastcall fn_0059CBB0(void* self) {
-    ext_0059CFD0(static_cast<char*>(self) - 0xC);
+    ext_0059CFD0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0059CBC0] World::vfunc_0_off_E8 (11 bytes)
@@ -3313,7 +3034,7 @@ extern "C" void __fastcall fn_0059CBB0(void* self) {
 // @class World
 // @summary This-adjustor thunk: adjusts `this` by -0xE8 and tail-calls World::vfunc_0.
 extern "C" void __fastcall fn_0059CBC0(void* self) {
-    ext_0059CFD0(static_cast<char*>(self) - 0xE8);
+    ext_0059CFD0(static_cast<char*>(self) - 0xE8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0059CC70] World::vfunc_1_off_E8 (11 bytes)
@@ -3321,7 +3042,7 @@ extern "C" void __fastcall fn_0059CBC0(void* self) {
 // @class World
 // @summary This-adjustor thunk: adjusts `this` by -0xE8 and tail-calls World::vfunc_21.
 extern "C" void __fastcall fn_0059CC70(void* self) {
-    ext_0059AFC0(static_cast<char*>(self) - 0xE8);
+    ext_0059AFC0(static_cast<char*>(self) - 0xE8, static_cast<void*>(nullptr));
 }
 
 // [0x0059CFD0] World::vfunc_0 (30 bytes)
@@ -3423,7 +3144,7 @@ extern "C" void __fastcall fn_005F57E0(void* self) {
 // @class HelperGraphic
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls HelperGraphic::vfunc_0.
 extern "C" void __fastcall fn_005F9A30(void* self) {
-    ext_005FB220(static_cast<char*>(self) - 0xC);
+    ext_005FB220(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005F9A40] HelperGraphic::vfunc_3_off_154 (11 bytes)
@@ -3431,7 +3152,7 @@ extern "C" void __fastcall fn_005F9A30(void* self) {
 // @class HelperGraphic
 // @summary This-adjustor thunk: adjusts `this` by -0x154 and tail-calls HelperGraphic::vfunc_22.
 extern "C" void __fastcall fn_005F9A40(void* self) {
-    ext_005F52A0(static_cast<char*>(self) - 0x154);
+    ext_005F52A0(static_cast<char*>(self) - 0x154, static_cast<void*>(nullptr));
 }
 
 // [0x005F9A50] HelperGraphic::vfunc_0_off_154 (11 bytes)
@@ -3439,7 +3160,7 @@ extern "C" void __fastcall fn_005F9A40(void* self) {
 // @class HelperGraphic
 // @summary This-adjustor thunk: adjusts `this` by -0x154 and tail-calls HelperGraphic::vfunc_0.
 extern "C" void __fastcall fn_005F9A50(void* self) {
-    ext_005FB220(static_cast<char*>(self) - 0x154);
+    ext_005FB220(static_cast<char*>(self) - 0x154, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005F9A60] HelperGraphic::vfunc_1_off_154 (11 bytes)
@@ -3447,7 +3168,7 @@ extern "C" void __fastcall fn_005F9A50(void* self) {
 // @class HelperGraphic
 // @summary This-adjustor thunk: adjusts `this` by -0x154 and tail-calls HelperGraphic::vfunc_21.
 extern "C" void __fastcall fn_005F9A60(void* self) {
-    ext_005F5A80(static_cast<char*>(self) - 0x154);
+    ext_005F5A80(static_cast<char*>(self) - 0x154, static_cast<void*>(nullptr));
 }
 
 // [0x005FB220] HelperGraphic::vfunc_0 (30 bytes)
@@ -3561,7 +3282,7 @@ extern "C" void* __fastcall fn_0062CF40(void* self, int edx_unused, unsigned int
 // @class MainPhysicsAdapter
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls MainPhysicsAdapter::vfunc_0.
 extern "C" void __fastcall fn_00642500(void* self) {
-    ext_006449C0(static_cast<char*>(self) - 0x8);
+    ext_006449C0(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x006425F0] MainPhysicsAdapter::vfunc_1 (8 bytes)
@@ -3571,7 +3292,7 @@ extern "C" void __fastcall fn_00642500(void* self) {
 // @field MainPhysicsAdapter +0xC void* delegate_0xC
 extern "C" void __fastcall fn_006425F0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0xC);
-    ext_00648B40(delegate_obj);
+    ext_00648B40(delegate_obj, static_cast<int>(0), static_cast<void*>(nullptr));
 }
 
 // [0x00642740] MainPhysicsAdapter::vfunc_1_off_4 (8 bytes)
@@ -3581,7 +3302,7 @@ extern "C" void __fastcall fn_006425F0(void* self) {
 // @field MainPhysicsAdapter +0x8 void* delegate_0x8
 extern "C" void __fastcall fn_00642740(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x8);
-    ext_00648850(delegate_obj);
+    ext_00648850(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(delegate_obj)));
 }
 
 // [0x006449C0] MainPhysicsAdapter::vfunc_0 (30 bytes)
@@ -3602,7 +3323,7 @@ extern "C" void* __fastcall fn_006449C0(void* self, int edx_unused, unsigned int
 // @class RelationshipHinge
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_00645F90.
 extern "C" void __fastcall fn_00645F80(void* self) {
-    ext_00645F90(static_cast<char*>(self) - 0x8);
+    ext_00645F90(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00646040] RelationshipRPROJoint::vfunc_0_off_8 (8 bytes)
@@ -3610,7 +3331,7 @@ extern "C" void __fastcall fn_00645F80(void* self) {
 // @class RelationshipRPROJoint
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_00646050.
 extern "C" void __fastcall fn_00646040(void* self) {
-    ext_00646050(static_cast<char*>(self) - 0x8);
+    ext_00646050(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00646120] RelationshipRPROMagnet::vfunc_0_off_8 (8 bytes)
@@ -3618,7 +3339,7 @@ extern "C" void __fastcall fn_00646040(void* self) {
 // @class RelationshipRPROMagnet
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_00646130.
 extern "C" void __fastcall fn_00646120(void* self) {
-    ext_00646130(static_cast<char*>(self) - 0x8);
+    ext_00646130(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00646180] RelationshipFixedPathJoint::vfunc_0_off_8 (8 bytes)
@@ -3626,7 +3347,7 @@ extern "C" void __fastcall fn_00646120(void* self) {
 // @class RelationshipFixedPathJoint
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_00646190.
 extern "C" void __fastcall fn_00646180(void* self) {
-    ext_00646190(static_cast<char*>(self) - 0x8);
+    ext_00646190(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00646230] NullRelationship::vfunc_0_off_8 (8 bytes)
@@ -3634,7 +3355,7 @@ extern "C" void __fastcall fn_00646180(void* self) {
 // @class NullRelationship
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_00646FA0.
 extern "C" void __fastcall fn_00646230(void* self) {
-    ext_00646FA0(static_cast<char*>(self) - 0x8);
+    ext_00646FA0(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00646540] SkeletalJoint::vfunc_0_off_8 (8 bytes)
@@ -3642,7 +3363,7 @@ extern "C" void __fastcall fn_00646230(void* self) {
 // @class SkeletalJoint
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_00646550.
 extern "C" void __fastcall fn_00646540(void* self) {
-    ext_00646550(static_cast<char*>(self) - 0x8);
+    ext_00646550(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x006465C0] MagnetJoint::vfunc_0_off_8 (8 bytes)
@@ -3650,7 +3371,7 @@ extern "C" void __fastcall fn_00646540(void* self) {
 // @class MagnetJoint
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls sub_006465D0.
 extern "C" void __fastcall fn_006465C0(void* self) {
-    ext_006465D0(static_cast<char*>(self) - 0x8);
+    ext_006465D0(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x006595B0] RelationshipRPROJoint::vfunc_49 (8 bytes)
@@ -3820,7 +3541,7 @@ extern "C" void* __fastcall fn_00689F70(void* self, int edx_unused, unsigned int
 // @class Randomizer
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls Randomizer::vfunc_0.
 extern "C" void __fastcall fn_0068BD30(void* self) {
-    ext_0068BD40(static_cast<char*>(self) - 0x4);
+    ext_0068BD40(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0068BD40] Randomizer::vfunc_0 (30 bytes)
@@ -4321,7 +4042,7 @@ extern "C" void* __fastcall fn_006B7DF0(void* self, int edx_unused, unsigned int
 // @summary MSVC scalar deleting destructor: calls sub_006B8210 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_006B8270(void* self, int edx_unused, unsigned int flags) {
     (void)edx_unused;
-    ext_006B8210(self);
+    ext_006B8210(reinterpret_cast<uint8_t*>(self));
     if ((flags & 1u) != 0) {
         ext_006A5C5C(self);
     }
@@ -4401,7 +4122,6 @@ void fn_0053A710(void* self, uint32_t a0, uint32_t a1) {
 
 // [0x0044D0C0] RigEditorFrame::vfunc_106 (22 bytes)
 namespace lift_0044D0C0 {
-extern void ext_006A60D0(); // thunk_MFC80_ord_5833
 
 // @name RigEditorFrame::vfunc_106
 // @class RigEditorFrame
@@ -4418,7 +4138,7 @@ void fn_0044D0C0(void* self) {
     // Inner object field at +0x20 (type unknown; field_0x20 by convention).
     auto* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(target));
     if (*reinterpret_cast<uint32_t*>(obj + 0x20) != 0) {
-        ext_006A60D0();
+        ext_006A60D0(static_cast<void*>(nullptr));
     }
 }
 } // namespace lift_0044D0C0
@@ -4896,13 +4616,12 @@ void fn_00603000(void* self, float factor) {
 // [0x00630C80] EffectorSkeletal::vfunc_20 (13 bytes)
 namespace lift_00630C80 {
 // Forwards to ext_00630370 with the first stack argument forced to 7.
-void ext_00630370(void* self, int32_t mode);
 
 // @name EffectorSkeletal::vfunc_20
 // @class EffectorSkeletal
 // @summary Tail-forwards to the shared worker at 0x00630370 with mode argument 7.
 void fn_00630C80(void* self, int32_t /*unused*/) {
-    ext_00630370(self, 7);
+    ext_00630370(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), static_cast<uint32_t>(7));
 }
 } // namespace lift_00630C80
 
@@ -4924,7 +4643,6 @@ uint32_t fn_004020E0(void* self, uint32_t arg) {
 namespace lift_004067D0 {
 // Known callee 0x006A5F92: thunk_MFC80_ord_1551 (IAT jump thunk forwarding to MFC80!ord_1551.)
 // The original is a tail jump, so the single stack argument is passed through unchanged.
-extern void ext_006A5F92(uint32_t value); // thunk_MFC80_ord_1551
 
 // @name AddCharacterDialog::vfunc_79
 // @class AddCharacterDialog
@@ -4932,7 +4650,7 @@ extern void ext_006A5F92(uint32_t value); // thunk_MFC80_ord_1551
 void fn_004067D0(uint16_t arg) {
     // movzx edx, word [esp+4]; mov [esp+4], edx; jmp ext_006A5F92
     const uint32_t widened = static_cast<uint32_t>(arg);
-    ext_006A5F92(widened);
+    ext_006A5F92(reinterpret_cast<void*>(static_cast<uintptr_t>(widened)), static_cast<uint32_t>(0), static_cast<void*>(nullptr));
 }
 } // namespace lift_004067D0
 
@@ -5820,7 +5538,6 @@ int fn_0041B6A0(void* self, int x, int y) {
 
 // [0x00537A00] CompoundRenderable::vfunc_3 (23 bytes)
 namespace lift_00537A00 {
-extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @name CompoundRenderable::vfunc_3
 // @class CompoundRenderable
@@ -5841,7 +5558,6 @@ namespace lift_00532E60 {
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).
 // @field OglRenderer +0x2D4 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced field_0x2D4
-extern void ext_0054C6E0(void* self, void* arg); // call_push_back
 
 // @field CompoundRenderable +0x18 uint32_t* field_0x18 (address only: this+0x18 is passed on, not dereferenced here)
 void fn_00532E60(void* self, void* arg) {
@@ -6700,7 +6416,6 @@ int32_t Acclaim2MotionIO_vfunc_57(void* self) {
 
 // [0x005356F0] OglRenderer::vfunc_115 (9 bytes)
 namespace lift_005356F0 {
-extern void ext_00534F30(void* self); // ViewportWindow::renderFrame
 
 // @name OglRenderer::vfunc_115
 // @class OglRenderer
@@ -6720,7 +6435,6 @@ namespace lift_00491270 {
 // @field GraphEngine +0x60 void* field_0x60 (accessed as +0x58 from +0x8 subobject)
 
 
-extern void __thiscall ext_00491030(void* self); // sweepRangeTrackers_00491030
 
 void __thiscall fn_00491270(void* self) {
     uint8_t* obj = lift_field<uint8_t*>(self, 0x58);

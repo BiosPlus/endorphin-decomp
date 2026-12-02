@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/NMData/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
 // AnimatableTransform::vfunc_9 (0x004F97F0), reached by tail call. Takes its
 // `this` pointer in ecx (__fastcall); this thunk supplies the adjusted pointer.
-extern "C" void __fastcall ext_004F97F0(void* self); // AnimatableTransform::vfunc_9
-extern "C" void ext_004C6850(void* self); // NMData::ForceEventData::vfunc_0
 extern "C" int mem_00924FDC;
 
 // @name NMData::State::vfunc_9_off_10
@@ -16,136 +15,13 @@ void fn_00499B40(void* self) {
     void* primary_this = reinterpret_cast<uint8_t*>(self) - 0x8;
     ext_004F97F0(primary_this);
 }
-extern "C" void __fastcall ext_0058AF80(void* self); // buildTransformMatrix
-extern "C" void __fastcall ext_004773D0(void* self); // NMData::MaterialPair::call_initVtable
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name NMData::ForceEventData::vfunc_1_off_C
 // @class NMData::ForceEventData
 // @summary This-adjustor thunk: rebases this by -0xC (to the primary base subobject) and tail-forwards to vfunc_0.
 void fn_004C65B0(void* self) {
     ext_004C6850(static_cast<char*>(self) - 0xC);
 }
-extern "C" void __fastcall ext_0047DBC0(void* self); // NMData::SceneData::destroy_0047DBC0
-extern "C" void __fastcall ext_005B0D90(void* self); // reset_005B0D90
-extern "C" void __fastcall ext_0048DE70(void* self); // NMData::DesiredPoseEventData::vfunc_0
-extern "C" void __fastcall ext_004869D0(void* self); // NMData::DesiredPoseEventData::saveToXML
-extern "C" void __fastcall ext_00487B00(void* self); // NMData::DesiredPoseEventData::vfunc_21
-extern "C" void __fastcall ext_0048DC60(void* self); // NMData::DesiredPoseEventData::destroyAndResetMembers
-extern "C" void __fastcall ext_00499CC0(void* self); // NMData::Transition::vfunc_0
-extern "C" void __fastcall ext_00499BA0(void* self); // Unknown_00499BA0
-extern "C" void __fastcall ext_00682FD0(void* self); // DestroyObject
-extern "C" void __fastcall ext_0049BE50(void* self); // NMData::ValuePtrData::vfunc_0
-extern "C" void __fastcall ext_004A0130(void* self); // NMData::State::vfunc_0
-extern "C" void __fastcall ext_0049ABC0(void* self); // getByteAt09OfPtr12C
-extern "C" void __fastcall ext_0049F8D0(void* self); // Unknown_0049F8D0
-extern "C" void __fastcall ext_004AC730(void* self); // NMData::BehaviourData::vfunc_0
-extern "C" void __fastcall ext_004AB9D0(void* self); // NMData::BehaviourData::vfunc_22
-extern "C" void __fastcall ext_004AC0D0(void* self); // NMData::BehaviourData::~BehaviourData
-extern "C" void __fastcall ext_004AD080(void* self); // NMData::BehaviourData::vfunc_21
-extern "C" void __fastcall ext_004B5610(void* self); // InitVectorOwner
-extern "C" void __fastcall ext_004BC430(void* self); // EngineData::destructorBody
-extern "C" void __fastcall ext_00501C50(void* self); // NMData::EvolveEngineData::~EvolveEngineData
-extern "C" void __fastcall ext_004BED60(void* self); // NMData::EvolveEngineData::vfunc_0
-extern "C" void __fastcall ext_004C24A0(void* self); // NMData::TriggeredEventData::vfunc_0
-extern "C" void __fastcall ext_004C1DE0(void* self); // NMData::TriggeredEventData::saveToXML
-extern "C" void __fastcall ext_004C2330(void* self); // destroyStringVectorObject
-extern "C" void __fastcall ext_004C24C0(void* self); // NMData::TriggeredEventData::vfunc_21
-extern "C" void __fastcall ext_004C4E00(void* self); // NMData::ForceEventData::vfunc_22
-extern "C" void __fastcall ext_004C6990(void* self); // NMData::ForceEventData::vfunc_21
-extern "C" void __fastcall ext_004C71C0(void* self); // NMData::SeverEventData::vfunc_22
-extern "C" void __fastcall ext_004C81F0(void* self); // NMData::SeverEventData::vfunc_0
-extern "C" void __fastcall ext_004C80A0(void* self); // NMData::SeverEventData::~SeverEventData
-extern "C" void __fastcall ext_004C8210(void* self); // NMData::SeverEventData::vfunc_21
-extern "C" void __fastcall ext_004CD3A0(void* self); // NMData::MetaBodyConstraintData::vfunc_0
-extern "C" void __fastcall ext_004CA6A0(void* self); // NMData::MetaBodyConstraintData::vfunc_22
-extern "C" void __fastcall ext_004CCF10(void* self); // NMData::Object::destructorBody
-extern "C" void __fastcall ext_004CD4A0(void* self); // NMData::MetaBodyConstraintData::vfunc_21
-extern "C" void __fastcall ext_004CE740(void* self); // NMData::IncarnationEventData::vfunc_22
-extern "C" void __fastcall ext_004CFE00(void* self); // NMData::IncarnationEventData::vfunc_0
-extern "C" void __fastcall ext_004CE5F0(void* self); // NMData::IncarnationEventData::vfunc_21
-extern "C" void __fastcall ext_004CFB90(void* self); // NMData::Object::destructorBody
-extern "C" void __fastcall ext_004D3350(void* self); // NMData::TransitionEventData::vfunc_0
-extern "C" void __fastcall ext_004D0BB0(void* self); // NMData::TransitionEventData::vfunc_22
-extern "C" void __fastcall ext_004D0E10(void* self); // NMData::TransitionEventData::vfunc_21
-extern "C" void __fastcall ext_004D3290(void* self); // NMData::TransitionEventData::destroy_004D3290
-extern "C" void __fastcall ext_004D95A0(void* self); // NMData::RigNode::vfunc_0
-extern "C" void __fastcall ext_00495250(void* self); // NMData::RigNode::destructStringAndBase_00495250
-extern "C" void __fastcall ext_004DB920(void* self); // NMData::RigEventData::vfunc_0
-extern "C" void __fastcall ext_004D4310(void* self); // NMData::RigEventData::vfunc_22
-extern "C" void __fastcall ext_004DADE0(void* self); // NMData::RigEventData::destructorBody_004DADE0
-extern "C" void __fastcall ext_004DBE80(void* self); // NMData::RigEventData::vfunc_21
-extern "C" void __fastcall ext_004E7350(void* self); // NMData::AnimationEventData::vfunc_0
-extern "C" void __fastcall ext_004DDF00(void* self); // NMData::AnimationEventData::vfunc_22
-extern "C" void __fastcall ext_004E4ED0(void* self); // NMData::AnimationEventData::vfunc_21
-extern "C" void __fastcall ext_004E6E90(void* self); // NMData::AnimationEventData::~AnimationEventData
-extern "C" void __fastcall ext_004EC640(void* self); // NMData::TopLevelState::vfunc_0
-extern "C" void __fastcall ext_004EC580(void* self); // destroyStringMapObject
-extern "C" void __fastcall ext_005052F0(void* self); // NMData::VariableValue::destroyStringField0CAndReinit
-extern "C" void __fastcall ext_00526BE0(void* self); // initAndTeardownSubobjects_00526BE0
-extern "C" void __fastcall ext_005086E0(void* self); // ClassName::~ClassName
-extern "C" void __fastcall ext_00508790(void* self); // ClassName::~ClassName
-extern "C" void __fastcall ext_0050D290(void* self); // NMData::TaskManager::vfunc_0
-extern "C" void __fastcall ext_004BEB50(void* self); // resetRangesAndMarkers
-extern "C" void __fastcall ext_004BE680(void* self); // NMData::PopulationData::call_initVtable
-extern "C" void __fastcall ext_00515820(void* self); // NMData::EvolverRuntimeOptions::~EvolverRuntimeOptions
-extern "C" void __fastcall ext_00519CE0(void* self); // SetVptrAndTailDtor_00519CE0
-extern "C" void __fastcall ext_00526960(void* self); // NMData::NetworkConnectorData::clearStringVectorRangePair
-extern "C" void __fastcall ext_0055E2B0(void* self); // NMData::NullRelationshipData::vfunc_0
-extern "C" void __fastcall ext_005EF450(void* self); // Object::destroyAndRelease
-extern "C" void __fastcall ext_00585250(void* self); // NMData::RPROJointData::vfunc_0
-extern "C" void __fastcall ext_005F09E0(void* self); // <ClassName> (unknown; `self` is the implicit ECX this pointer)::InitVtableAndForwardInit
-extern "C" void __fastcall ext_006200A0(void* self); // NMData::GraphicData::destructWithEmbeddedGeometry_006200A0
-extern "C" void __fastcall ext_00587D50(void* self); // NMData::GraphicData::vfunc_0
-extern "C" void __fastcall ext_00870A50(void* self); // NMData::Marker::dtorResetVtblsAndString_00870A50
-extern "C" void __fastcall ext_00587FA0(void* self); // NMData::Marker::vfunc_0
-extern "C" void __fastcall ext_005A7B10(void* self); // NMData::DesiredPoseData::vfunc_0
-extern "C" void __fastcall ext_005A7120(void* self); // SomeClass::~SomeClass
-extern "C" void __fastcall ext_005A7280(void* self); // NMData::CalibrationData::~CalibrationData
-extern "C" void __fastcall ext_005A9D30(void* self); // NMData::BackGroundData::vfunc_0
-extern "C" void __fastcall ext_005A2FB0(void* self); // NMData::BackGroundData::vfunc_3
-extern "C" void __fastcall ext_005A9960(void* self); // NMData::BackGroundData::vfunc_6
-extern "C" void __fastcall ext_005A9970(void* self); // destroy_005A9970
-extern "C" void __fastcall ext_005C1D30(void* self); // NMData::MetaBodyData::vfunc_0
-extern "C" void __fastcall ext_005C1250(void* self); // ObjectDerived::~ObjectDerived_scalar
-extern "C" void __fastcall ext_005CC1E0(void* self); // NMData::CollisionModelDataBase::vfunc_0
-extern "C" void __fastcall ext_005CC370(void* self); // NMData::CollisionModelData::vfunc_0
-extern "C" void __fastcall ext_005CC5A0(void* self); // NMData::FluidObjectData::vfunc_0
-extern "C" void __fastcall ext_005C83D0(void* self); // NMData::CollisionModelDataBase::~Unknown_scalar
-extern "C" void __fastcall ext_005C8650(void* self); // NMData::CollisionModelData::call_~Unknown_scalar
-extern "C" void __fastcall ext_005C88B0(void* self); // NMData::FluidObjectData::call_~Unknown_scalar
-extern "C" void __fastcall ext_005CF2B0(void* self); // UnknownHolder::~UnknownHolder
-extern "C" void __fastcall ext_005DCD80(void* self); // NMData::CameraData::vfunc_0
-extern "C" void __fastcall ext_005DC6C0(void* self); // ReleaseOwnedObjectAndReset
-extern "C" void __fastcall ext_005DCA20(void* self); // NMData::CameraData::destroy_005DCA20
-extern "C" void __fastcall ext_005F18B0(void* self); // NMData::HingeData::vfunc_0
-extern "C" void __fastcall ext_005F18D0(void* self); // NMData::FixedPathJointData::vfunc_0
-extern "C" void __fastcall ext_005F18F0(void* self); // NMData::SkeletalJointData::vfunc_0
-extern "C" void __fastcall ext_005F1910(void* self); // NMData::MagnetJointData::vfunc_0
-extern "C" void __fastcall ext_005EFAF0(void* self); // NMData::HingeData::call_destroyAndRelease
-extern "C" void __fastcall ext_005EFFB0(void* self); // InitVtableAndForwardInit
-extern "C" void __fastcall ext_005F05E0(void* self); // NMData::SkeletalJointData::initVtables_005F05E0
-extern "C" void __fastcall ext_005F0F60(void* self); // NMData::MagnetJointData::call_destroyAndRelease
-extern "C" void __fastcall ext_006096D0(void* self); // NMData::DisabledCollisionPair::call_initVtable
-extern "C" void __fastcall ext_0060B2B0(void* self); // NMData::DisabledCollisionPairList::initOwnedMembers
-extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
-extern "C" void __fastcall ext_0060BCC0(void* self); // NMData::EffectorData::~EffectorData
-extern "C" void __fastcall ext_0060C4C0(void* self); // NMData::EffectorWithModesData::destroyStringAt60AndBase
-extern "C" void __fastcall ext_0060EE90(void* self); // NMData::SensorData::vfunc_0
-extern "C" void __fastcall ext_0060EB90(void* self); // NMData::SensorData::ctor_0060EB90
-extern "C" void __fastcall ext_0060F170(void* self); // NMData::MetaBodySensorData::vfunc_0
-extern "C" void __fastcall ext_0060ED60(void* self); // NMData::MetaBodySensorData::dtor_0060ED60
-extern "C" void __fastcall ext_0060F970(void* self); // NMData::CompoundSensorData::vfunc_0
-extern "C" void __fastcall ext_0060F5E0(void* self); // NMData::CompoundSensorData::dtor_0060F5E0
-extern "C" void __fastcall ext_0060FE90(void* self); // NMData::AxisDefineSensorData::vfunc_0
-extern "C" void __fastcall ext_0060FBE0(void* self); // NMData::AxisDefineSensorData::destroyRangeAndReset_0060FBE0
-extern "C" void __fastcall ext_00610D10(void* self); // NMData::TwistAndSwingLimit::DestructSubobjectsAndBase
-extern "C" void __fastcall ext_0061E910(void* self); // NMData::HingeConstraint::vfunc_0
-extern "C" void __fastcall ext_0061ECB0(void* self); // NMData::PrimaryTwistAndSwingConstraint::vfunc_0
-extern "C" void __fastcall ext_0061D380(void* self); // NMData::HingeConstraint::dtorCleanup_0061D380
-extern "C" void __fastcall ext_0061D990(void* self); // NMData::PrimaryTwistAndSwingConstraint::DestructTwoSubobjectsAndBase
-extern "C" void __fastcall ext_006268F0(void* self); // NMData::EffectorSkeletalData::~EffectorSkeletalData
 // Table of 32-bit entries in the image data section (contents not recovered here).
 extern DWORD mem_0095F750[];
 
@@ -312,7 +188,7 @@ uint8_t fn_004973A0(void* self) {
 // @class NMData::AnimationEventData
 // @summary This-adjustor thunk: adjusts `this` by +0xFFFFFEB0 and tail-calls sub_0058AF80.
 extern "C" void __fastcall fn_00402100(void* self) {
-    ext_0058AF80(static_cast<char*>(self) + 0xFFFFFEB0);
+    ext_0058AF80(static_cast<char*>(self) + 0xFFFFFEB0, static_cast<void*>(nullptr));
 }
 
 // [0x00477450] NMData::MaterialPair::vfunc_0 (30 bytes)
@@ -359,7 +235,7 @@ extern "C" void* __fastcall fn_0048C150(void* self, int edx_unused, unsigned int
 // @class NMData::DesiredPoseEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::DesiredPoseEventData::vfunc_0.
 extern "C" void __fastcall fn_0048DA70(void* self) {
-    ext_0048DE70(static_cast<char*>(self) - 0x158);
+    ext_0048DE70(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0048DA80] NMData::DesiredPoseEventData::vfunc_1_off_C (8 bytes)
@@ -367,7 +243,7 @@ extern "C" void __fastcall fn_0048DA70(void* self) {
 // @class NMData::DesiredPoseEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::DesiredPoseEventData::vfunc_0.
 extern "C" void __fastcall fn_0048DA80(void* self) {
-    ext_0048DE70(static_cast<char*>(self) - 0xC);
+    ext_0048DE70(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0048DA90] NMData::DesiredPoseEventData::vfunc_3_off_158 (11 bytes)
@@ -375,7 +251,7 @@ extern "C" void __fastcall fn_0048DA80(void* self) {
 // @class NMData::DesiredPoseEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::DesiredPoseEventData::vfunc_22.
 extern "C" void __fastcall fn_0048DA90(void* self) {
-    ext_004869D0(static_cast<char*>(self) - 0x158);
+    ext_004869D0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x0048DAA0] NMData::DesiredPoseEventData::vfunc_1_off_158 (11 bytes)
@@ -383,7 +259,7 @@ extern "C" void __fastcall fn_0048DA90(void* self) {
 // @class NMData::DesiredPoseEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::DesiredPoseEventData::vfunc_21.
 extern "C" void __fastcall fn_0048DAA0(void* self) {
-    ext_00487B00(static_cast<char*>(self) - 0x158);
+    ext_00487B00(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x0048DE70] NMData::DesiredPoseEventData::vfunc_0 (30 bytes)
@@ -404,7 +280,7 @@ extern "C" void* __fastcall fn_0048DE70(void* self, int edx_unused, unsigned int
 // @class NMData::Transition
 // @summary This-adjustor thunk: adjusts `this` by -0x10 and tail-calls NMData::Transition::vfunc_0.
 extern "C" void __fastcall fn_00499B50(void* self) {
-    ext_00499CC0(static_cast<char*>(self) - 0x10);
+    ext_00499CC0(static_cast<char*>(self) - 0x10, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00499B60] NMData::Transition::vfunc_0_off_8 (8 bytes)
@@ -412,7 +288,7 @@ extern "C" void __fastcall fn_00499B50(void* self) {
 // @class NMData::Transition
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls NMData::Transition::vfunc_0.
 extern "C" void __fastcall fn_00499B60(void* self) {
-    ext_00499CC0(static_cast<char*>(self) - 0x8);
+    ext_00499CC0(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00499CC0] NMData::Transition::vfunc_0 (30 bytes)
@@ -446,7 +322,7 @@ extern "C" void* __fastcall fn_0049BE50(void* self, int edx_unused, unsigned int
 // @class NMData::ValuePtrData
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls NMData::ValuePtrData::vfunc_0.
 extern "C" void __fastcall fn_0049BE70(void* self) {
-    ext_0049BE50(static_cast<char*>(self) - 0x8);
+    ext_0049BE50(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0049FB20] NMData::State::vfunc_0_off_10 (8 bytes)
@@ -454,7 +330,7 @@ extern "C" void __fastcall fn_0049BE70(void* self) {
 // @class NMData::State
 // @summary This-adjustor thunk: adjusts `this` by -0x10 and tail-calls NMData::State::vfunc_0.
 extern "C" void __fastcall fn_0049FB20(void* self) {
-    ext_004A0130(static_cast<char*>(self) - 0x10);
+    ext_004A0130(static_cast<char*>(self) - 0x10, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0049FB30] NMData::State::vfunc_0_off_8 (8 bytes)
@@ -462,7 +338,7 @@ extern "C" void __fastcall fn_0049FB20(void* self) {
 // @class NMData::State
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls NMData::State::vfunc_0.
 extern "C" void __fastcall fn_0049FB30(void* self) {
-    ext_004A0130(static_cast<char*>(self) - 0x8);
+    ext_004A0130(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0049FB40] NMData::State::vfunc_0_off_14 (8 bytes)
@@ -491,7 +367,7 @@ extern "C" void* __fastcall fn_004A0130(void* self, int edx_unused, unsigned int
 // @class NMData::BehaviourData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::BehaviourData::vfunc_0.
 extern "C" void __fastcall fn_004AC240(void* self) {
-    ext_004AC730(static_cast<char*>(self) - 0x158);
+    ext_004AC730(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004AC250] NMData::BehaviourData::vfunc_1_off_C (8 bytes)
@@ -499,7 +375,7 @@ extern "C" void __fastcall fn_004AC240(void* self) {
 // @class NMData::BehaviourData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::BehaviourData::vfunc_0.
 extern "C" void __fastcall fn_004AC250(void* self) {
-    ext_004AC730(static_cast<char*>(self) - 0xC);
+    ext_004AC730(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004AC260] NMData::BehaviourData::vfunc_3_off_158 (11 bytes)
@@ -507,7 +383,7 @@ extern "C" void __fastcall fn_004AC250(void* self) {
 // @class NMData::BehaviourData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::BehaviourData::vfunc_22.
 extern "C" void __fastcall fn_004AC260(void* self) {
-    ext_004AB9D0(static_cast<char*>(self) - 0x158);
+    ext_004AB9D0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004AC730] NMData::BehaviourData::vfunc_0 (30 bytes)
@@ -528,7 +404,7 @@ extern "C" void* __fastcall fn_004AC730(void* self, int edx_unused, unsigned int
 // @class NMData::BehaviourData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::BehaviourData::vfunc_21.
 extern "C" void __fastcall fn_004AD760(void* self) {
-    ext_004AD080(static_cast<char*>(self) - 0x158);
+    ext_004AD080(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004B58A0] NMData::GraphEngineData::vfunc_0 (30 bytes)
@@ -575,7 +451,7 @@ extern "C" void* __fastcall fn_004BED60(void* self, int edx_unused, unsigned int
 // @class NMData::EvolveEngineData
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls NMData::EvolveEngineData::vfunc_0.
 extern "C" void __fastcall fn_004BED80(void* self) {
-    ext_004BED60(static_cast<char*>(self) - 0x8);
+    ext_004BED60(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C23E0] NMData::TriggeredEventData::vfunc_0_off_158 (11 bytes)
@@ -583,7 +459,7 @@ extern "C" void __fastcall fn_004BED80(void* self) {
 // @class NMData::TriggeredEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::TriggeredEventData::vfunc_0.
 extern "C" void __fastcall fn_004C23E0(void* self) {
-    ext_004C24A0(static_cast<char*>(self) - 0x158);
+    ext_004C24A0(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C23F0] NMData::TriggeredEventData::vfunc_1_off_C (8 bytes)
@@ -591,7 +467,7 @@ extern "C" void __fastcall fn_004C23E0(void* self) {
 // @class NMData::TriggeredEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::TriggeredEventData::vfunc_0.
 extern "C" void __fastcall fn_004C23F0(void* self) {
-    ext_004C24A0(static_cast<char*>(self) - 0xC);
+    ext_004C24A0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C2400] NMData::TriggeredEventData::vfunc_3_off_158 (11 bytes)
@@ -599,7 +475,7 @@ extern "C" void __fastcall fn_004C23F0(void* self) {
 // @class NMData::TriggeredEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::TriggeredEventData::vfunc_22.
 extern "C" void __fastcall fn_004C2400(void* self) {
-    ext_004C1DE0(static_cast<char*>(self) - 0x158);
+    ext_004C1DE0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004C24A0] NMData::TriggeredEventData::vfunc_0 (30 bytes)
@@ -620,7 +496,7 @@ extern "C" void* __fastcall fn_004C24A0(void* self, int edx_unused, unsigned int
 // @class NMData::TriggeredEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::TriggeredEventData::vfunc_21.
 extern "C" void __fastcall fn_004C28B0(void* self) {
-    ext_004C24C0(static_cast<char*>(self) - 0x158);
+    ext_004C24C0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004C6590] NMData::ForceEventData::vfunc_3_off_158 (11 bytes)
@@ -628,7 +504,7 @@ extern "C" void __fastcall fn_004C28B0(void* self) {
 // @class NMData::ForceEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::ForceEventData::vfunc_22.
 extern "C" void __fastcall fn_004C6590(void* self) {
-    ext_004C4E00(static_cast<char*>(self) - 0x158);
+    ext_004C4E00(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004C6BE0] NMData::ForceEventData::vfunc_1_off_158 (11 bytes)
@@ -636,7 +512,7 @@ extern "C" void __fastcall fn_004C6590(void* self) {
 // @class NMData::ForceEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::ForceEventData::vfunc_21.
 extern "C" void __fastcall fn_004C6BE0(void* self) {
-    ext_004C6990(static_cast<char*>(self) - 0x158);
+    ext_004C6990(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004C8070] NMData::SeverEventData::vfunc_3_off_158 (11 bytes)
@@ -644,7 +520,7 @@ extern "C" void __fastcall fn_004C6BE0(void* self) {
 // @class NMData::SeverEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::SeverEventData::vfunc_22.
 extern "C" void __fastcall fn_004C8070(void* self) {
-    ext_004C71C0(static_cast<char*>(self) - 0x158);
+    ext_004C71C0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004C8080] NMData::SeverEventData::vfunc_0_off_158 (11 bytes)
@@ -652,7 +528,7 @@ extern "C" void __fastcall fn_004C8070(void* self) {
 // @class NMData::SeverEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::SeverEventData::vfunc_0.
 extern "C" void __fastcall fn_004C8080(void* self) {
-    ext_004C81F0(static_cast<char*>(self) - 0x158);
+    ext_004C81F0(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C8090] NMData::SeverEventData::vfunc_1_off_C (8 bytes)
@@ -660,7 +536,7 @@ extern "C" void __fastcall fn_004C8080(void* self) {
 // @class NMData::SeverEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::SeverEventData::vfunc_0.
 extern "C" void __fastcall fn_004C8090(void* self) {
-    ext_004C81F0(static_cast<char*>(self) - 0xC);
+    ext_004C81F0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004C81F0] NMData::SeverEventData::vfunc_0 (30 bytes)
@@ -681,7 +557,7 @@ extern "C" void* __fastcall fn_004C81F0(void* self, int edx_unused, unsigned int
 // @class NMData::SeverEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::SeverEventData::vfunc_21.
 extern "C" void __fastcall fn_004C9370(void* self) {
-    ext_004C8210(static_cast<char*>(self) - 0x158);
+    ext_004C8210(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004CCEE0] NMData::MetaBodyConstraintData::vfunc_0_off_158 (11 bytes)
@@ -689,7 +565,7 @@ extern "C" void __fastcall fn_004C9370(void* self) {
 // @class NMData::MetaBodyConstraintData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::MetaBodyConstraintData::vfunc_0.
 extern "C" void __fastcall fn_004CCEE0(void* self) {
-    ext_004CD3A0(static_cast<char*>(self) - 0x158);
+    ext_004CD3A0(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004CCEF0] NMData::MetaBodyConstraintData::vfunc_1_off_C (8 bytes)
@@ -697,7 +573,7 @@ extern "C" void __fastcall fn_004CCEE0(void* self) {
 // @class NMData::MetaBodyConstraintData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::MetaBodyConstraintData::vfunc_0.
 extern "C" void __fastcall fn_004CCEF0(void* self) {
-    ext_004CD3A0(static_cast<char*>(self) - 0xC);
+    ext_004CD3A0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004CCF00] NMData::MetaBodyConstraintData::vfunc_3_off_158 (11 bytes)
@@ -705,7 +581,7 @@ extern "C" void __fastcall fn_004CCEF0(void* self) {
 // @class NMData::MetaBodyConstraintData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::MetaBodyConstraintData::vfunc_22.
 extern "C" void __fastcall fn_004CCF00(void* self) {
-    ext_004CA6A0(static_cast<char*>(self) - 0x158);
+    ext_004CA6A0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004CD3A0] NMData::MetaBodyConstraintData::vfunc_0 (30 bytes)
@@ -726,7 +602,7 @@ extern "C" void* __fastcall fn_004CD3A0(void* self, int edx_unused, unsigned int
 // @class NMData::MetaBodyConstraintData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::MetaBodyConstraintData::vfunc_21.
 extern "C" void __fastcall fn_004CD7D0(void* self) {
-    ext_004CD4A0(static_cast<char*>(self) - 0x158);
+    ext_004CD4A0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004CFA50] NMData::IncarnationEventData::vfunc_3_off_158 (11 bytes)
@@ -734,7 +610,7 @@ extern "C" void __fastcall fn_004CD7D0(void* self) {
 // @class NMData::IncarnationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::IncarnationEventData::vfunc_22.
 extern "C" void __fastcall fn_004CFA50(void* self) {
-    ext_004CE740(static_cast<char*>(self) - 0x158);
+    ext_004CE740(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004CFA60] NMData::IncarnationEventData::vfunc_0_off_158 (11 bytes)
@@ -742,7 +618,7 @@ extern "C" void __fastcall fn_004CFA50(void* self) {
 // @class NMData::IncarnationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::IncarnationEventData::vfunc_0.
 extern "C" void __fastcall fn_004CFA60(void* self) {
-    ext_004CFE00(static_cast<char*>(self) - 0x158);
+    ext_004CFE00(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004CFA70] NMData::IncarnationEventData::vfunc_1_off_158 (11 bytes)
@@ -750,7 +626,7 @@ extern "C" void __fastcall fn_004CFA60(void* self) {
 // @class NMData::IncarnationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::IncarnationEventData::vfunc_21.
 extern "C" void __fastcall fn_004CFA70(void* self) {
-    ext_004CE5F0(static_cast<char*>(self) - 0x158);
+    ext_004CE5F0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004CFA80] NMData::IncarnationEventData::vfunc_1_off_C (8 bytes)
@@ -758,7 +634,7 @@ extern "C" void __fastcall fn_004CFA70(void* self) {
 // @class NMData::IncarnationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::IncarnationEventData::vfunc_0.
 extern "C" void __fastcall fn_004CFA80(void* self) {
-    ext_004CFE00(static_cast<char*>(self) - 0xC);
+    ext_004CFE00(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004CFE00] NMData::IncarnationEventData::vfunc_0 (30 bytes)
@@ -779,7 +655,7 @@ extern "C" void* __fastcall fn_004CFE00(void* self, int edx_unused, unsigned int
 // @class NMData::TransitionEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::TransitionEventData::vfunc_0.
 extern "C" void __fastcall fn_004D2DD0(void* self) {
-    ext_004D3350(static_cast<char*>(self) - 0x158);
+    ext_004D3350(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004D2DE0] NMData::TransitionEventData::vfunc_1_off_C (8 bytes)
@@ -787,7 +663,7 @@ extern "C" void __fastcall fn_004D2DD0(void* self) {
 // @class NMData::TransitionEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::TransitionEventData::vfunc_0.
 extern "C" void __fastcall fn_004D2DE0(void* self) {
-    ext_004D3350(static_cast<char*>(self) - 0xC);
+    ext_004D3350(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004D2DF0] NMData::TransitionEventData::vfunc_3_off_158 (11 bytes)
@@ -795,7 +671,7 @@ extern "C" void __fastcall fn_004D2DE0(void* self) {
 // @class NMData::TransitionEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::TransitionEventData::vfunc_22.
 extern "C" void __fastcall fn_004D2DF0(void* self) {
-    ext_004D0BB0(static_cast<char*>(self) - 0x158);
+    ext_004D0BB0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004D2E00] NMData::TransitionEventData::vfunc_1_off_158 (11 bytes)
@@ -803,7 +679,7 @@ extern "C" void __fastcall fn_004D2DF0(void* self) {
 // @class NMData::TransitionEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::TransitionEventData::vfunc_21.
 extern "C" void __fastcall fn_004D2E00(void* self) {
-    ext_004D0E10(static_cast<char*>(self) - 0x158);
+    ext_004D0E10(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004D3350] NMData::TransitionEventData::vfunc_0 (30 bytes)
@@ -824,7 +700,7 @@ extern "C" void* __fastcall fn_004D3350(void* self, int edx_unused, unsigned int
 // @class NMData::RigNode
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::RigNode::vfunc_0.
 extern "C" void __fastcall fn_004D9580(void* self) {
-    ext_004D95A0(static_cast<char*>(self) - 0xC);
+    ext_004D95A0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004D95A0] NMData::RigNode::vfunc_0 (30 bytes)
@@ -845,7 +721,7 @@ extern "C" void* __fastcall fn_004D95A0(void* self, int edx_unused, unsigned int
 // @class NMData::RigEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::RigEventData::vfunc_0.
 extern "C" void __fastcall fn_004DAB50(void* self) {
-    ext_004DB920(static_cast<char*>(self) - 0x158);
+    ext_004DB920(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004DAB60] NMData::RigEventData::vfunc_1_off_C (8 bytes)
@@ -853,7 +729,7 @@ extern "C" void __fastcall fn_004DAB50(void* self) {
 // @class NMData::RigEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::RigEventData::vfunc_0.
 extern "C" void __fastcall fn_004DAB60(void* self) {
-    ext_004DB920(static_cast<char*>(self) - 0xC);
+    ext_004DB920(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004DAB70] NMData::RigEventData::vfunc_3_off_158 (11 bytes)
@@ -861,7 +737,7 @@ extern "C" void __fastcall fn_004DAB60(void* self) {
 // @class NMData::RigEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::RigEventData::vfunc_22.
 extern "C" void __fastcall fn_004DAB70(void* self) {
-    ext_004D4310(static_cast<char*>(self) - 0x158);
+    ext_004D4310(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004DB920] NMData::RigEventData::vfunc_0 (30 bytes)
@@ -882,7 +758,7 @@ extern "C" void* __fastcall fn_004DB920(void* self, int edx_unused, unsigned int
 // @class NMData::RigEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::RigEventData::vfunc_21.
 extern "C" void __fastcall fn_004DC700(void* self) {
-    ext_004DBE80(static_cast<char*>(self) - 0x158);
+    ext_004DBE80(reinterpret_cast<uint8_t*>(static_cast<char*>(self) - 0x158), static_cast<void*>(nullptr));
 }
 
 // [0x004E6900] NMData::AnimationEventData::vfunc_0_off_158 (11 bytes)
@@ -890,7 +766,7 @@ extern "C" void __fastcall fn_004DC700(void* self) {
 // @class NMData::AnimationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::AnimationEventData::vfunc_0.
 extern "C" void __fastcall fn_004E6900(void* self) {
-    ext_004E7350(static_cast<char*>(self) - 0x158);
+    ext_004E7350(static_cast<char*>(self) - 0x158, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004E6910] NMData::AnimationEventData::vfunc_3_off_158 (11 bytes)
@@ -898,7 +774,7 @@ extern "C" void __fastcall fn_004E6900(void* self) {
 // @class NMData::AnimationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::AnimationEventData::vfunc_22.
 extern "C" void __fastcall fn_004E6910(void* self) {
-    ext_004DDF00(static_cast<char*>(self) - 0x158);
+    ext_004DDF00(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004E6920] NMData::AnimationEventData::vfunc_1_off_C (8 bytes)
@@ -906,7 +782,7 @@ extern "C" void __fastcall fn_004E6910(void* self) {
 // @class NMData::AnimationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::AnimationEventData::vfunc_0.
 extern "C" void __fastcall fn_004E6920(void* self) {
-    ext_004E7350(static_cast<char*>(self) - 0xC);
+    ext_004E7350(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004E6930] NMData::AnimationEventData::vfunc_1_off_158 (11 bytes)
@@ -914,7 +790,7 @@ extern "C" void __fastcall fn_004E6920(void* self) {
 // @class NMData::AnimationEventData
 // @summary This-adjustor thunk: adjusts `this` by -0x158 and tail-calls NMData::AnimationEventData::vfunc_21.
 extern "C" void __fastcall fn_004E6930(void* self) {
-    ext_004E4ED0(static_cast<char*>(self) - 0x158);
+    ext_004E4ED0(static_cast<char*>(self) - 0x158, static_cast<void*>(nullptr));
 }
 
 // [0x004E7350] NMData::AnimationEventData::vfunc_0 (30 bytes)
@@ -935,7 +811,7 @@ extern "C" void* __fastcall fn_004E7350(void* self, int edx_unused, unsigned int
 // @class NMData::TopLevelState
 // @summary This-adjustor thunk: adjusts `this` by -0x10 and tail-calls NMData::TopLevelState::vfunc_0.
 extern "C" void __fastcall fn_004EC560(void* self) {
-    ext_004EC640(static_cast<char*>(self) - 0x10);
+    ext_004EC640(static_cast<char*>(self) - 0x10, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004EC570] NMData::TopLevelState::vfunc_0_off_8 (8 bytes)
@@ -943,7 +819,7 @@ extern "C" void __fastcall fn_004EC560(void* self) {
 // @class NMData::TopLevelState
 // @summary This-adjustor thunk: adjusts `this` by -0x8 and tail-calls NMData::TopLevelState::vfunc_0.
 extern "C" void __fastcall fn_004EC570(void* self) {
-    ext_004EC640(static_cast<char*>(self) - 0x8);
+    ext_004EC640(static_cast<char*>(self) - 0x8, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004EC640] NMData::TopLevelState::vfunc_0 (30 bytes)
@@ -1016,7 +892,7 @@ extern "C" void* __fastcall fn_00508A30(void* self, int edx_unused, unsigned int
 // @class NMData::TaskManager
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls NMData::TaskManager::vfunc_0.
 extern "C" void __fastcall fn_0050D280(void* self) {
-    ext_0050D290(static_cast<char*>(self) - 0x4);
+    ext_0050D290(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0050D290] NMData::TaskManager::vfunc_0 (30 bytes)
@@ -1076,7 +952,7 @@ extern "C" void* __fastcall fn_00519EA0(void* self, int edx_unused, unsigned int
 // @class NMData::NetworkConnectorData
 // @summary This-adjustor thunk: adjusts `this` by +0x60 and tail-calls sub_00526960.
 extern "C" void __fastcall fn_00526C60(void* self) {
-    ext_00526960(static_cast<char*>(self) + 0x60);
+    ext_00526960(reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x60));
 }
 
 // [0x0055E280] NMData::NullRelationshipData::vfunc_1_off_C (8 bytes)
@@ -1084,7 +960,7 @@ extern "C" void __fastcall fn_00526C60(void* self) {
 // @class NMData::NullRelationshipData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::NullRelationshipData::vfunc_0.
 extern "C" void __fastcall fn_0055E280(void* self) {
-    ext_0055E2B0(static_cast<char*>(self) - 0xC);
+    ext_0055E2B0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0055E2B0] NMData::NullRelationshipData::vfunc_0 (30 bytes)
@@ -1105,7 +981,7 @@ extern "C" void* __fastcall fn_0055E2B0(void* self, int edx_unused, unsigned int
 // @class NMData::RPROJointData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::RPROJointData::vfunc_0.
 extern "C" void __fastcall fn_00585090(void* self) {
-    ext_00585250(static_cast<char*>(self) - 0xC);
+    ext_00585250(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00585250] NMData::RPROJointData::vfunc_0 (30 bytes)
@@ -1139,7 +1015,7 @@ extern "C" void* __fastcall fn_00587D50(void* self, int edx_unused, unsigned int
 // @class NMData::GraphicData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::GraphicData::vfunc_0.
 extern "C" void __fastcall fn_00587D70(void* self) {
-    ext_00587D50(static_cast<char*>(self) - 0xC);
+    ext_00587D50(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00587FA0] NMData::Marker::vfunc_0 (30 bytes)
@@ -1160,7 +1036,7 @@ extern "C" void* __fastcall fn_00587FA0(void* self, int edx_unused, unsigned int
 // @class NMData::Marker
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::Marker::vfunc_0.
 extern "C" void __fastcall fn_00587FC0(void* self) {
-    ext_00587FA0(static_cast<char*>(self) - 0xC);
+    ext_00587FA0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005A7110] NMData::DesiredPoseData::vfunc_0_off_4 (8 bytes)
@@ -1168,7 +1044,7 @@ extern "C" void __fastcall fn_00587FC0(void* self) {
 // @class NMData::DesiredPoseData
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls NMData::DesiredPoseData::vfunc_0.
 extern "C" void __fastcall fn_005A7110(void* self) {
-    ext_005A7B10(static_cast<char*>(self) - 0x4);
+    ext_005A7B10(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005A7B10] NMData::DesiredPoseData::vfunc_0 (30 bytes)
@@ -1202,7 +1078,7 @@ extern "C" void* __fastcall fn_005A7D00(void* self, int edx_unused, unsigned int
 // @class NMData::BackGroundData
 // @summary This-adjustor thunk: adjusts `this` by -0x10 and tail-calls NMData::BackGroundData::vfunc_0.
 extern "C" void __fastcall fn_005A9930(void* self) {
-    ext_005A9D30(static_cast<char*>(self) - 0x10);
+    ext_005A9D30(static_cast<char*>(self) - 0x10, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005A9940] NMData::BackGroundData::vfunc_0_off_4 (8 bytes)
@@ -1210,7 +1086,7 @@ extern "C" void __fastcall fn_005A9930(void* self) {
 // @class NMData::BackGroundData
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls NMData::BackGroundData::vfunc_0.
 extern "C" void __fastcall fn_005A9940(void* self) {
-    ext_005A9D30(static_cast<char*>(self) - 0x4);
+    ext_005A9D30(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005A9950] NMData::BackGroundData::vfunc_22_off_4 (8 bytes)
@@ -1218,7 +1094,7 @@ extern "C" void __fastcall fn_005A9940(void* self) {
 // @class NMData::BackGroundData
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls NMData::BackGroundData::vfunc_3.
 extern "C" void __fastcall fn_005A9950(void* self) {
-    ext_005A2FB0(static_cast<char*>(self) - 0x4);
+    ext_005A2FB0(static_cast<char*>(self) - 0x4, static_cast<void*>(nullptr));
 }
 
 // [0x005A9D20] NMData::BackGroundData::vfunc_21_off_4 (8 bytes)
@@ -1247,7 +1123,7 @@ extern "C" void* __fastcall fn_005A9D30(void* self, int edx_unused, unsigned int
 // @class NMData::MetaBodyData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::MetaBodyData::vfunc_0.
 extern "C" void __fastcall fn_005C1050(void* self) {
-    ext_005C1D30(static_cast<char*>(self) - 0xC);
+    ext_005C1D30(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005C1D30] NMData::MetaBodyData::vfunc_0 (30 bytes)
@@ -1268,7 +1144,7 @@ extern "C" void* __fastcall fn_005C1D30(void* self, int edx_unused, unsigned int
 // @class NMData::CollisionModelDataBase
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::CollisionModelDataBase::vfunc_0.
 extern "C" void __fastcall fn_005C84A0(void* self) {
-    ext_005CC1E0(static_cast<char*>(self) - 0xC);
+    ext_005CC1E0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005C8690] NMData::CollisionModelData::vfunc_1_off_C (8 bytes)
@@ -1276,7 +1152,7 @@ extern "C" void __fastcall fn_005C84A0(void* self) {
 // @class NMData::CollisionModelData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::CollisionModelData::vfunc_0.
 extern "C" void __fastcall fn_005C8690(void* self) {
-    ext_005CC370(static_cast<char*>(self) - 0xC);
+    ext_005CC370(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005C88F0] NMData::FluidObjectData::vfunc_1_off_C (8 bytes)
@@ -1284,7 +1160,7 @@ extern "C" void __fastcall fn_005C8690(void* self) {
 // @class NMData::FluidObjectData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::FluidObjectData::vfunc_0.
 extern "C" void __fastcall fn_005C88F0(void* self) {
-    ext_005CC5A0(static_cast<char*>(self) - 0xC);
+    ext_005CC5A0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005CC1E0] NMData::CollisionModelDataBase::vfunc_0 (30 bytes)
@@ -1344,7 +1220,7 @@ extern "C" void* __fastcall fn_005CF480(void* self, int edx_unused, unsigned int
 // @class NMData::CameraData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::CameraData::vfunc_0.
 extern "C" void __fastcall fn_005DCAF0(void* self) {
-    ext_005DCD80(static_cast<char*>(self) - 0xC);
+    ext_005DCD80(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005DCD60] NMData::VideoPlaneData::vfunc_0 (30 bytes)
@@ -1378,7 +1254,7 @@ extern "C" void* __fastcall fn_005DCD80(void* self, int edx_unused, unsigned int
 // @class NMData::HingeData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::HingeData::vfunc_0.
 extern "C" void __fastcall fn_005EF8D0(void* self) {
-    ext_005F18B0(static_cast<char*>(self) - 0xC);
+    ext_005F18B0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005EFFA0] NMData::FixedPathJointData::vfunc_1_off_C (8 bytes)
@@ -1386,7 +1262,7 @@ extern "C" void __fastcall fn_005EF8D0(void* self) {
 // @class NMData::FixedPathJointData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::FixedPathJointData::vfunc_0.
 extern "C" void __fastcall fn_005EFFA0(void* self) {
-    ext_005F18D0(static_cast<char*>(self) - 0xC);
+    ext_005F18D0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005F02E0] NMData::SkeletalJointData::vfunc_1_off_C (8 bytes)
@@ -1394,7 +1270,7 @@ extern "C" void __fastcall fn_005EFFA0(void* self) {
 // @class NMData::SkeletalJointData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::SkeletalJointData::vfunc_0.
 extern "C" void __fastcall fn_005F02E0(void* self) {
-    ext_005F18F0(static_cast<char*>(self) - 0xC);
+    ext_005F18F0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005F0D70] NMData::MagnetJointData::vfunc_1_off_C (8 bytes)
@@ -1402,7 +1278,7 @@ extern "C" void __fastcall fn_005F02E0(void* self) {
 // @class NMData::MagnetJointData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::MagnetJointData::vfunc_0.
 extern "C" void __fastcall fn_005F0D70(void* self) {
-    ext_005F1910(static_cast<char*>(self) - 0xC);
+    ext_005F1910(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x005F18B0] NMData::HingeData::vfunc_0 (30 bytes)
@@ -1527,7 +1403,7 @@ extern "C" void* __fastcall fn_0060CDC0(void* self, int edx_unused, unsigned int
 // @class NMData::SensorData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::SensorData::vfunc_0.
 extern "C" void __fastcall fn_0060EC20(void* self) {
-    ext_0060EE90(static_cast<char*>(self) - 0xC);
+    ext_0060EE90(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0060EE90] NMData::SensorData::vfunc_0 (30 bytes)
@@ -1548,7 +1424,7 @@ extern "C" void* __fastcall fn_0060EE90(void* self, int edx_unused, unsigned int
 // @class NMData::MetaBodySensorData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::MetaBodySensorData::vfunc_0.
 extern "C" void __fastcall fn_0060F0A0(void* self) {
-    ext_0060F170(static_cast<char*>(self) - 0xC);
+    ext_0060F170(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0060F170] NMData::MetaBodySensorData::vfunc_0 (30 bytes)
@@ -1569,7 +1445,7 @@ extern "C" void* __fastcall fn_0060F170(void* self, int edx_unused, unsigned int
 // @class NMData::CompoundSensorData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::CompoundSensorData::vfunc_0.
 extern "C" void __fastcall fn_0060F540(void* self) {
-    ext_0060F970(static_cast<char*>(self) - 0xC);
+    ext_0060F970(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0060F970] NMData::CompoundSensorData::vfunc_0 (30 bytes)
@@ -1590,7 +1466,7 @@ extern "C" void* __fastcall fn_0060F970(void* self, int edx_unused, unsigned int
 // @class NMData::AxisDefineSensorData
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::AxisDefineSensorData::vfunc_0.
 extern "C" void __fastcall fn_0060FB60(void* self) {
-    ext_0060FE90(static_cast<char*>(self) - 0xC);
+    ext_0060FE90(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0060FE90] NMData::AxisDefineSensorData::vfunc_0 (30 bytes)
@@ -1624,7 +1500,7 @@ extern "C" void* __fastcall fn_006122F0(void* self, int edx_unused, unsigned int
 // @class NMData::HingeConstraint
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::HingeConstraint::vfunc_0.
 extern "C" void __fastcall fn_0061D370(void* self) {
-    ext_0061E910(static_cast<char*>(self) - 0xC);
+    ext_0061E910(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0061D980] NMData::PrimaryTwistAndSwingConstraint::vfunc_1_off_C (8 bytes)
@@ -1632,7 +1508,7 @@ extern "C" void __fastcall fn_0061D370(void* self) {
 // @class NMData::PrimaryTwistAndSwingConstraint
 // @summary This-adjustor thunk: adjusts `this` by -0xC and tail-calls NMData::PrimaryTwistAndSwingConstraint::vfunc_0.
 extern "C" void __fastcall fn_0061D980(void* self) {
-    ext_0061ECB0(static_cast<char*>(self) - 0xC);
+    ext_0061ECB0(static_cast<char*>(self) - 0xC, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x0061E910] NMData::HingeConstraint::vfunc_0 (30 bytes)
@@ -1729,13 +1605,12 @@ extern "C" void fn_004CF310(void* self) {
 // @summary Returns early when the state field at +0x184 equals 3; otherwise tail-calls ext_00493D90.
 // @field NMData::MetaBodyConstraintData +0x184 int field_0x184
 
-void ext_00493D90();
 
 void NMData_MetaBodyConstraintData_vfunc_91(void* self) {
     if (*reinterpret_cast<int*>(static_cast<char*>(self) + 0x184) == 3) {
         return;
     }
-    ext_00493D90();
+    ext_00493D90(static_cast<void*>(nullptr));
 }
 
 // [0x004D3D30] NMData::RigEventData::vfunc_86 (16 bytes)

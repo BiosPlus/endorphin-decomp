@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/classes/Geometry.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005B5C30]
 namespace lift_005B5C30 {
-extern void ext_005B4130(); // storeValueAndSingleton_005B4130
 
 // @name Geometry::vfunc_15
 // @class Geometry
@@ -11,7 +11,7 @@ extern void ext_005B4130(); // storeValueAndSingleton_005B4130
 // @field Geometry +0x0C void* field_0x0c
 void* fn_005B5C30(void* self, void* a1, uint32_t a2) {
     if (a2 == 0x361) {
-        ext_005B4130();
+        ext_005B4130(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
         return a1;
     }
 

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/LoadableFromXMLStrict.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x0067CFF0]
@@ -23,16 +24,6 @@ extern int mem_00924FCC;
 extern int mem_00924ECC;
 extern int mem_00924ED0;
 
-extern void* ext_006632B0(const char* path, void* out_str); // readFileToString
-extern void* ext_00403560(void* self, const void* src); // StringExceptionWithMember::ctor
-extern void ext_006A6DD2(void* obj, const void* throw_info); // thunk_MSVCR80__CxxThrowException
-extern void ext_006A3BB0(void* a, void* b, const void* c); // decryptLicenseString
-extern void* ext_00697EE0(); // initStaticObjectOnce
-extern void* ext_00698060(void* self, void* a, void* b); // ZlibInflateWrapper::inflateString
-extern void ext_00679C40(const void* msg); // logWriteString
-extern void ext_006978C0(void* self, const void* source, const void* filename); // formatParseError
-extern void* ext_00697A90(void* self, const void* parse_error, const void* filename, const void* source); // XMLParseException::XMLParseException
-extern void ext_00550F60(void* self, const void* src); // LoadableFromXMLStrict::call_ctor
 
 extern const uint8_t mem_00A9FB8C[];
 extern const char mem_00984A9C[]; // "file too short"
@@ -100,7 +91,7 @@ uint8_t __thiscall fn_0067CFF0(void* self, const char* path, const void* parse_e
         }
 
         ext_basic_string_resize(text, size - 0x10);
-        ext_006A3BB0(text, tmp, mem_00B590E8);
+        ext_006A3BB0(text, tmp, const_cast<char*>(mem_00B590E8));
         void* eng = ext_00697EE0();
         ext_00698060(eng, tmp, text);
 
@@ -117,8 +108,8 @@ uint8_t __thiscall fn_0067CFF0(void* self, const char* path, const void* parse_e
         ext_basic_string_ctor_cstr(msg, mem_00984A20);
         ext_00679C40(msg);
         ext_basic_string_dtor(msg);
-        ext_006978C0(self, text, tmp);
-        ext_00697A90(exc, parse_error, tmp, text);
+        ext_006978C0(self, reinterpret_cast<const std::string*>(text), reinterpret_cast<const std::string*>(tmp));
+        ext_00697A90(exc, parse_error, reinterpret_cast<const std::string*>(tmp), reinterpret_cast<const std::string*>(text));
         ext_006A6DD2(exc, mem_0098C668);
         ext_basic_string_dtor(tmp);
         ext_basic_string_dtor(text);

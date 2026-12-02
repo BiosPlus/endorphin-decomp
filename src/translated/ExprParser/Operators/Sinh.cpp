@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Sinh.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // [0x006A1BD0] ExprParser::Operators::Sinh::vfunc_3 (56 bytes)

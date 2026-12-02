@@ -1,14 +1,13 @@
 // Translated C++20 unit: src/translated/classes/UndoHistoryDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00460FB0] UndoHistoryDialog::vfunc_0_off_78 (141 bytes)
 namespace lift_00460FB0 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
 // __cdecl: void* sub_00404F00(void* out_str, int32_t value); returns out_str.
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
 // __thiscall with one stack argument (callee cleans up the argument).
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slots: function pointers are read from these addresses.
 extern void* mem_00924FF0; // MSVCP80 std::string::c_str   (__thiscall, returns const char*)
 extern void* mem_00924FF4; // MSVCP80 std::string::~string (__thiscall)
@@ -51,10 +50,8 @@ void fn_00460FB0(void* self, uint32_t id) {
 namespace lift_00461040 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
 // __cdecl: void* sub_00404F00(void* out_str, int32_t value); returns out_str.
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
 // __thiscall with one stack argument (callee cleans up the argument).
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slots: function pointers are read from these addresses.
 extern void* mem_00924FF0; // MSVCP80 std::string::c_str   (__thiscall, returns const char*)
 extern void* mem_00924FF4; // MSVCP80 std::string::~string (__thiscall)
@@ -104,10 +101,6 @@ namespace lift_00460D40 {
 // @field UndoHistoryDialog +0x128 uint8_t field_0x128
 // @field UndoHistoryDialog +0x19c HWND field_0x19c
 
-extern void ext_006A5FC8(void); // thunk_MFC80_ord_4580
-extern int32_t ext_00665870(void); // getGlobal_00B59420
-extern void ext_006A5F50(const char* text); // thunk_MFC80_ord_6067
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 extern const char mem_00928B5D[];
 extern const char* (__thiscall* mem_00924FF0)(void*);
 extern void (__thiscall* mem_00924FF4)(void*);
@@ -116,17 +109,17 @@ extern LRESULT (__stdcall* mem_00925694)(HWND, UINT, WPARAM, LPARAM);
 extern int32_t __fastcall fn_00460D40(void* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    ext_006A5FC8();
+    ext_006A5FC8(static_cast<void*>(nullptr));
     int32_t* g = reinterpret_cast<int32_t*>(static_cast<intptr_t>(ext_00665870()));
     int32_t v = g[2];
     HWND ctl = *reinterpret_cast<HWND*>(base + 0x19c);
     if (v == -1) {
-        ext_006A5F50(mem_00928B5D);
+        ext_006A5F50(const_cast<void*>(static_cast<const void*>(mem_00928B5D)), static_cast<const char*>(nullptr));
         mem_00925694(ctl, 0xF1, 0, 0);
     } else {
         uint8_t str[32];
         void* s = ext_00404F00(str, v);
-        ext_006A5F50(mem_00924FF0(s));
+        ext_006A5F50(const_cast<void*>(static_cast<const void*>(mem_00924FF0(s))), static_cast<const char*>(nullptr));
         mem_00924FF4(str);
         mem_00925694(ctl, 0xF1, 1, 0);
     }
@@ -137,11 +130,8 @@ extern int32_t __fastcall fn_00460D40(void* self)
 // [0x004610E0] UndoHistoryDialog::vfunc_2_off_78 (139 bytes)
 namespace lift_004610E0 {
 // Known callee 0x00460E00: Unknown::confirmAndApplyCheckedValue_00460E00 (__thiscall, bool result).
-extern bool ext_00460E00(void* self); // UndoHistoryDialog::confirmAndApplyCheckedValue_00460E00
 // Known callee 0x00404F00: formatIntToString (__cdecl; returns out_str).
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk; __thiscall with one stack argument).
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slots: function pointers are read from these addresses.
 extern void* mem_00924FF0; // MSVCP80 std::string::c_str   (__thiscall, returns const char*)
 extern void* mem_00924FF4; // MSVCP80 std::string::~string (__thiscall)

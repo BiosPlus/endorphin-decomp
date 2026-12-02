@@ -1,58 +1,41 @@
 // Translated C++20 unit: src/translated/ExprParser/ExpressionContainerType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_ExpressionContainerType.h"
 
-extern "C" void* ext_006999B0(void* arg); // initOnceGetSlotAddress
 // Helper sub_006999B0 (60 bytes): takes one stack argument, returns an object pointer in eax.
 // Callee-cleans its single argument (stdcall-style), inferred from the caller not adjusting esp.
-extern "C" void* __stdcall ext_006999B0(void* arg); // initOnceGetSlotAddress
 
 // Callee-cleans its single argument (stdcall-style), inferred from the caller not adjusting esp.
-extern "C" void* __stdcall ext_006999B0(void* arg); // initOnceGetSlotAddress
 // @class ExprParser::ExpressionContainerType
 // @summary Gets object via vfunc_24, dynamic_casts it, and invokes vfunc_1 if non-null
 
-extern "C" void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 
 void __thiscall fn_00699100(void* self, void* arg0, void* arg1) {
     void** vtable = *reinterpret_cast<void***>(self);
     using VFunc24 = void*(__thiscall*)(void*, void*);
     void* obj = reinterpret_cast<VFunc24>(vtable[0x60 / 4])(self, arg0);
 
-    void* casted = ext_006A6E9E(
-        obj,
-        0,
-        reinterpret_cast<void*>(0x00A2E2F8),
-        reinterpret_cast<void*>(0x00A2E1FC),
-        0
-    );
+    void* casted = ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2E2F8), reinterpret_cast<void*>(0x00A2E1FC), 0);
     if (casted) {
         void** casted_vt = *reinterpret_cast<void***>(casted);
         using VFunc1 = void(__thiscall*)(void*, void*);
         reinterpret_cast<VFunc1>(casted_vt[1])(casted, arg1);
     }
 }
-extern "C" void* ext_006999B0(void* self); // initOnceGetSlotAddress
 
 // [0x00699140]
 // @name ExprParser::ExpressionContainerType::vfunc_32
 // @class ExprParser::ExpressionContainerType
 // @summary Gets object via vfunc_24, dynamic_casts it, and invokes vfunc_3 if non-null
 
-extern "C" void* __cdecl ext_006A6E9E(void* ptr, int32_t vfDelta, void* srcType, void* dstType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 
 void __thiscall fn_00699140(void* self, void* arg0, void* arg1) {
     void** vtable = *reinterpret_cast<void***>(self);
     using VFunc24 = void*(__thiscall*)(void*, void*);
     void* obj = reinterpret_cast<VFunc24>(vtable[0x60 / 4])(self, arg0);
 
-    void* casted = ext_006A6E9E(
-        obj,
-        0,
-        reinterpret_cast<void*>(0x00A2E2F8),
-        reinterpret_cast<void*>(0x00A2E1FC),
-        0
-    );
+    void* casted = ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2E2F8), reinterpret_cast<void*>(0x00A2E1FC), 0);
     if (casted) {
         void** casted_vt = *reinterpret_cast<void***>(casted);
         using VFunc3 = void(__thiscall*)(void*, void*);
@@ -172,10 +155,8 @@ void* fn_00670D60(void* self) {
 // [0x00699220] ExprParser::ExpressionContainerType::vfunc_29 (49 bytes)
 namespace lift_00699220 {
 // Known callee 0x00699180: sub_00699180 (17B). Takes `this` in ecx, returns it in eax.
-extern void* ext_00699180(void* self); // ExprParser::ObjectContainer::initCore
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Called cdecl with one size argument (push 0xC; add esp,4); returns allocated pointer in eax.
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 
 // @name ExprParser::ExpressionContainerType::vfunc_29
 // @class ExprParser::ExpressionContainerType
@@ -183,7 +164,7 @@ extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 void fn_00699220(void* self, void** out) {
     (void)self; // ecx is not read by the original function.
 
-    void* obj = ext_006A5C62(12);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(12));
     if (obj != nullptr) {
         ext_00699180(obj);
         // Original increments the refcount stored at obj+0x04 on the new object.
@@ -200,17 +181,15 @@ void fn_00699220(void* self, void** out) {
 // [0x00670D10] ExprParser::ExpressionContainerType::vfunc_4 (39 bytes)
 namespace lift_00670D10 {
 // Helper 0x006999B0: takes two stack arguments (stdcall, callee-cleans 8 bytes), returns a pointer in eax.
-extern void* __stdcall ext_006999B0(void* arg0, void* arg1); // initOnceGetSlotAddress
 // Known callee 0x0041CEB0: UnknownClass::forwardToSubobjectSlot4 (thiscall; self in ecx, arg1 on stack).
-extern void* __thiscall ext_0041CEB0(void* self, void* arg1); // forwardToSubobjectSlot4
 
 // @name ExprParser::ExpressionContainerType::vfunc_4
 // @class ExprParser::ExpressionContainerType
 // @summary Calls helper 0x006999B0 with (arg2, arg1), forwards its result as self to 0x0041CEB0 with arg1, and returns arg1.
 void* __thiscall fn_00670D10(void* self, void* arg1, void* arg2) {
     (void)self;
-    void* helperResult = ext_006999B0(arg2, arg1);
-    ext_0041CEB0(helperResult, arg1);
+    void* helperResult = (static_cast<void>(arg1), ext_006999B0(arg2));
+    ext_0041CEB0(helperResult, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1)));
     return arg1;
 }
 } // namespace lift_00670D10
@@ -218,21 +197,13 @@ void* __thiscall fn_00670D10(void* self, void* arg1, void* arg2) {
 // [0x006994A0] ExprParser::ExpressionContainerType::vfunc_18 (428 bytes)
 namespace lift_006994A0 {
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (Self-assignment guarded copy; returns self.)
-extern void* __thiscall ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Known callee 0x0041E540: sub_0041E540 (Auto-lifted identical-shape clone of 0x004C9860 (initStaticObjectOnce_004C9860).)
-extern void* ext_0041E540(void); // initStaticObjectOnce
 // Known callee 0x00595C50: sub_00595C50 (Auto-lifted identical-shape clone of 0x0043D780 (AllocAndInitRecord).)
-extern void* __thiscall ext_00595C50(void* self); // AllocAndInitRecord
 // Known callee 0x00598F40: sub_00598F40 (175B)
-extern void* __thiscall ext_00598F40(void* self, const void* key, void* value); // ExprParser::ExpressionContainerType::insertUniqueStringKey_00598F40
 // Known callee 0x0059B350: SearchableMap<ValuePtr, GetNameFromAttribute<ValuePtr>>::vfunc_0
-extern void* __thiscall ext_0059B350(void* self, const void* key); // SearchableMap<ValuePtr, GetNameFromAttribute<ValuePtr>>::vfunc_0
 // Known callee 0x006720E0: sub_006720E0 (43B)
-extern void __thiscall ext_006720E0(void* self, void* arg); // call_initStaticObjectTable
 // Known callee 0x00699360: ContainerBase::GetCheckedBegin (returns begin pointer of a 32-byte-element array, else a static sentinel)
-extern uint8_t* __thiscall ext_00699360(void* self); // ContainerBase::GetCheckedBegin
 // Known callee 0x006A6C87: sub_006A6C87 (18B) (cdecl, registers a one-shot cleanup callback)
-extern void ext_006A6C87(void* fn);
 
 extern uint32_t mem_00B5C944;
 extern uint32_t mem_00B5C934;
@@ -263,7 +234,7 @@ void* __thiscall fn_006994A0(void* self, const void* key) {
         if (!(mem_00B5C944 & 1u)) {
             mem_00B5C944 |= 1u;
             mem_00B5C934 = 0x0095DA28u;
-            void* head = ext_00595C50(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5C938u)));
+            void* head = (static_cast<void>(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5C938u))), ext_00595C50());
             mem_00B5C93C = ptr_to_u32(head);
             uint8_t* h = static_cast<uint8_t*>(head);
             h[0x31] = 1;
@@ -290,7 +261,7 @@ void* __thiscall fn_006994A0(void* self, const void* key) {
         uint32_t sret[2] = {0, 0};
         void* value = slot23(self, sret, key, 0, 0, 0);
 
-        found = ext_00598F40(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5C934u)), subKey, value);
+        found = ext_00598F40(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B5C934u)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(subKey)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(value)));
 
         // Release the temporary returned through the sret slot, if any.
         void* tmpObj = u32_to_ptr(sret[1]);
@@ -341,14 +312,10 @@ void* __thiscall fn_006994A0(void* self, const void* key) {
 namespace lift_0069A910 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // cdecl allocator: takes one size argument, returns a pointer in eax.
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x0069A7B0 (104B): thiscall, takes the freshly allocated object as this, returns an object pointer.
-extern void* __thiscall ext_0069A7B0(void* self); // ExprParser::ExpressionContainerType::initFromZeroedState_0069A7B0
 // Known callee 0x006992E0: Unknown::initOutPairAndSetOwnedFromArg2 (Zeroes out[0], stores self in out[1], calls the virtual method at vtable+0x74 with out, then calls setOwnedObject_006991F0(out[0], arg2); returns out.)
 // Callee-cleans its two stack arguments (thiscall).
-extern uint32_t __thiscall ext_006992E0(void* self, void* out, void* obj); // initOutPairAndSetOwnedFromArg2
 // Known callee 0x00699720 (163B): thiscall with two stack arguments.
-extern void __thiscall ext_00699720(void* self, void* a, void* b); // call00680C10WithOptionalGuardAndCopyString
 
 // @name ExprParser::ExpressionContainerType::vfunc_23
 // @class ExprParser::ExpressionContainerType
@@ -380,11 +347,11 @@ uint32_t __thiscall fn_0069A910(void* self, uint32_t flag, void* a, void* b, voi
 
     // out = stack-local out pair, filled by initOutPairAndSetOwnedFromArg2(self, out, obj).
     void* out = nullptr;
-    ext_006992E0(self, &out, obj);
+    ext_006992E0(self, &out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)));
 
     // When flag is set, finish the object with arg a and arg b.
     if (static_cast<uint8_t>(flag) != 0) {
-        ext_00699720(obj, a, b);
+        ext_00699720(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a)), b);
     }
 
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out));
@@ -393,12 +360,6 @@ uint32_t __thiscall fn_0069A910(void* self, uint32_t flag, void* a, void* b, voi
 
 // [0x00699260] ExprParser::ExpressionContainerType::vfunc_34 (99 bytes)
 namespace lift_00699260 {
-void* __thiscall ext_004ECB40(void* self, void* out);
-void* __thiscall ext_0041CF50(void* self, void* other);
-void ext_006992E0();
-void ext_00699720();
-void ext_0069A7B0();
-void ext_006A5C62();
 
 // @name ExprParser::ExpressionContainerType::vfunc_34
 // @class ExprParser::ExpressionContainerType

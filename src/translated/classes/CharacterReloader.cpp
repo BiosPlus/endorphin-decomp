@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CharacterReloader.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -26,9 +27,7 @@ void* __stdcall fn_005AA020(void* ret, const void* src) {
 // [0x00678570] CharacterReloader::vfunc_13 (343 bytes)
 namespace lift_00678570 {
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-void* ext_00640110(void* self, const char* name);
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-void ext_00427550(void* self, const char* name);
 
 // MSVC import slots referenced by the original prologue/epilogue and std::string/iterator
 // runtime calls. The lifted body reads std::string storage directly and omits the checked-iterator
@@ -99,9 +98,6 @@ void fn_00678570(void* self, void* arg0, void* arg1) {
 
 // [0x006786D0]
 namespace lift_006786D0 {
-extern void ext_006A6E9E(void); // thunk_MSVCR80___RTDynamicCast
-void* ext_00664C60(void* out, const void* src);
-void __thiscall ext_00640270(void* self, void* name);
 extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00924FF4;
 
@@ -167,12 +163,6 @@ namespace lift_006783A0 {
 // @field CharacterReloader +0x24 void* field_0x24
 // @field CharacterReloader +0x28 uint8_t field_0x28
 
-extern void* __thiscall ext_006405C0(void* self, const char* arg0); // ctor_006405C0
-extern void __thiscall ext_006408C0(void* self, std::string* arg0, void* arg1); // initRecord_ptrDefaultsWord0C
-extern void __thiscall ext_006410D0(void* self, void* ctx); // AdvXMLParser::Document::vfunc_5
-extern void __cdecl ext_00663DB0(const char* path); // ensureParentDirectories
-extern void __cdecl ext_00663470(const char* path, std::string* content); // compressAndEncryptString
-extern void __thiscall ext_0063F750(void* self); // destroyStringsThenBase_0063F750
 
 extern uint32_t mem_00924FE8;
 extern uint32_t mem_00924FF0;
@@ -223,13 +213,13 @@ extern void __thiscall fn_006783A0(void* self, uint32_t arg0) {
 
     void* indent = (flag != 0) ? static_cast<void*>(&mem_00928B5D) : nullptr;
     alignas(4) uint8_t ctx[0x20];
-    ext_006408C0(ctx, &xml_out, indent);
+    ext_006408C0(ctx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&xml_out)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(indent)), static_cast<uint32_t>(0));
     ext_006410D0(doc_obj, ctx);
 
     if (*reinterpret_cast<uint32_t*>(self_bytes + 0x18) != 0) {
         std::string* path_str = reinterpret_cast<std::string*>(self_bytes + 0x04);
         ext_00663DB0(path_str->c_str());
-        ext_00663470(path_str->c_str(), &xml_out);
+        ext_00663470(const_cast<void*>(static_cast<const void*>(path_str->c_str())), static_cast<const void*>(&xml_out));
     }
 
     ext_0063F750(doc_obj);
@@ -239,29 +229,17 @@ extern void __thiscall fn_006783A0(void* self, uint32_t arg0) {
 // [0x005AA090] CharacterReloader::vfunc_15 (517 bytes)
 namespace lift_005AA090 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-void* __thiscall ext_0063EFE0(void* self, const char* name);
 // Callee 0x0045DFB0 (57B): thiscall, one stack arg (const char*), returns object pointer.
-void* __thiscall ext_0045DFB0(void* self, const char* name);
 // Callee 0x0045DB50 (49B): thiscall, no stack args, returns bool.
-uint8_t __thiscall ext_0045DB50(void* self);
 // Callee 0x005A9110 (1890B): thiscall, no stack args; constructs the local BackGroundData-style object.
-void __thiscall ext_005A9110(void* self);
 // Known callee 0x00401D00: AVIIO::vfunc_7 (Passes the C string of a std::string argument to the object's vtable slot +0x20.)
-void __thiscall ext_00401D00(void* self, void* str);
 // Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
-void* __thiscall ext_006404E0(void* self, const char* name);
 // Known callee 0x005A2FB0: NMData::BackGroundData::vfunc_3 (Serializes BackGroundData properties, child components, and scene elements to an XML node.)
-void* __thiscall ext_005A2FB0(void* self, void* node);
 // Known callee 0x00640110: Unknown::findOrCreateChild_00640110 (Looks up an element by name via ext_0063F620; if that result (or the receiver) is a sentinel, allocates a 0x3c-byte child built from the name, appends the result to self+0x3c, and returns it (null on allocation failure). Sentinel receivers return 0x00B53A34.)
-void* __thiscall ext_00640110(void* self, const char* name);
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
-void __thiscall ext_00427550(void* self, const char* name);
 // Known callee 0x00662810: Unknown::setChildNameFromStr_00662810 (If the name object's +0x14 field is non-zero, find/create a child via ext_00640110 and assign the object's C string as its name via ext_00427550.)
-void __cdecl ext_00662810(void* self, const void* arg, void* name_obj);
 // Known callee 0x005A9970: Unknown::destroy_005A9970 (Destructor that resets vtables, clears owned tree/vector/pointer/string members, and runs base teardowns.)
-void __thiscall ext_005A9970(void* self);
 // Known callee 0x00678500: XMLConverter::vfunc_15 (Creates a child object on the target using this converter's name string at +0x04.)
-void* __thiscall ext_00678500(void* self, void* target, void* arg1);
 
 // MSVC import slots (MSVCP80) and rdata/data constants referenced by the original code.
 extern uint32_t mem_00924FC0; // operator==(const std::string&, const char*) IAT slot (cdecl)
@@ -347,12 +325,12 @@ uint32_t __thiscall fn_005AA090(void* self, void* arg0, void* arg1) {
 
     if (matched) {
         alignas(8) uint8_t tmpA[kMsvcStringSize];
-        void* item = ext_0063EFE0(arg0, cstr_value(mem_00A9F838));
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg0, cstr_value(mem_00A9F838))));
         vcall_string_out(item, 0x08, tmpA);
 
         if (msvc_str_eq_str(tmpA, at(self, 0x48))) {
-            bool cond = ext_0045DB50(ext_0045DFB0(arg0, cstr_value(mem_00A9F288))) != 0;
-            bool ok = !cond || (ext_0045DB50(ext_0063EFE0(arg0, cstr_value(mem_00A9F6C8))) != 0);
+            bool cond = ext_0045DB50(ext_0045DFB0(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cstr_value(mem_00A9F288))))) != 0;
+            bool ok = !cond || (ext_0045DB50(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg0, cstr_value(mem_00A9F6C8))))) != 0);
 
             if (ok) {
                 alignas(8) uint8_t tmpB[kMsvcStringSize];
@@ -368,7 +346,7 @@ uint32_t __thiscall fn_005AA090(void* self, void* arg0, void* arg1) {
                 nodeLocal = ext_00640110(child, cstr_value(mem_00A9F838));
                 ext_00427550(&nodeLocal, msvc_str_c_str(tmpA));
 
-                void* item3 = ext_0063EFE0(arg0, cstr_value(mem_00A9F88C));
+                void* item3 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(arg0, cstr_value(mem_00A9F88C))));
                 void* rB = vcall_string_out(item3, 0x08, tmpB);
                 ext_00662810(child, cstr_value(mem_00A9F88C), rB);
 
@@ -383,6 +361,6 @@ uint32_t __thiscall fn_005AA090(void* self, void* arg0, void* arg1) {
     }
 
     return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
-        ext_00678500(self, arg0, arg1)));
+        (static_cast<void>(arg1), ext_00678500(self, arg0))));
 }
 } // namespace lift_005AA090

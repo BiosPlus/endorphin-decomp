@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Acos.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 
 // [0x006A17D0]
@@ -9,7 +10,6 @@
 // @field ExprParser::Operators::UnaryOperator +0x04 void* field_0x04 (operand object pointer; class of the object at +0x04 is not confirmed)
 
 // CRT thunk to _CIacos (x87 st0 in/out). Replaced below by std::acos on float.
-extern "C" void ext_006A7256(void); // thunk_MSVCR80__CIacos
 
 // Constant float -1.0f in .rdata.
 extern const float mem_0093F7B8; // -1f

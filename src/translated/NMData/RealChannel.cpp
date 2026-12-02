@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/RealChannel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_RealChannel.h"
 #include <cstdlib>
 #include <string>
@@ -55,7 +56,6 @@ float fn_0051AB80(void* self) {
     return *reinterpret_cast<const float*>(static_cast<uintptr_t>(last));
 }
 // Callee takes two stack arguments (caller cleans up with add esp,8).
-extern "C" void ext_0051AE20(void* self, uint32_t arg2); // NMData::RealChannel::StoreValueAndSingleton
 
 // @name NMData::RealChannel::vfunc_8
 // @class NMData::RealChannel
@@ -67,14 +67,13 @@ extern "C" void ext_0051AE20(void* self, uint32_t arg2); // NMData::RealChannel:
 //    then zeroes a saved-ecx stack slot before popping, so ecx is 0 on return.
 //    That clobber is not modelled here.
 void* fn_0051AED0(void* self, uint32_t ecx_in) {
-    ext_0051AE20(self, ecx_in);
+    ext_0051AE20(reinterpret_cast<DWORD*>(self), static_cast<DWORD>(ecx_in));
     return self;
 }
 
 // [0x0051BF10]
 namespace lift_0051BF10 {
 extern uint32_t mem_00925134; // "P{b"
-void __thiscall ext_0048EF80(void* self, void* out_iter, void* container1, uint32_t begin_it, void* container2, uint32_t end_it);
 
 // @name NMData::RealChannel::clear
 // @class NMData::RealChannel
@@ -97,7 +96,7 @@ void __thiscall fn_0051BF10(uint8_t* self) {
     }
 
     uint32_t local_iter[2] = {};
-    ext_0048EF80(vec, local_iter, vec, begin_val, vec, end_val);
+    ext_0048EF80(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(local_iter)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), begin_val, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vec)), end_val);
 }
 } // namespace lift_0051BF10
 
@@ -108,8 +107,6 @@ namespace lift_0051C6D0 {
 // @summary Auto-lifted identical-shape clone of 0x0051CDE0 (NMData::QuatChannel::clone).
 
 
-void* __cdecl ext_006A5C62(uint32_t size);
-void* __thiscall ext_0051C640(void* self, const void* other);
 
 void* __thiscall fn_0051C6D0(const void* self) {
     void* copy = ext_006A5C62(0x44);
@@ -184,8 +181,6 @@ void fn_0051ABD0(void* self, float scale) {
 
 // [0x0051A050] NMData::RealChannel::vfunc_12 (220 bytes)
 namespace lift_0051A050 {
-extern void* ext_00660A50(void* self);         // returns the helper object (eax) for self
-extern int ext_006721D0(void* self, int arg);  // thiscall helper: self in ecx, arg on stack
 extern uintptr_t mem_00B599BC;                  // sentinel value compared against the object pointer
 extern int mem_00924FE4;                        // IAT slot: std::string(const char*) ctor (replaced by std::string)
 extern int mem_00924FF4;                        // IAT slot: std::string dtor (replaced by std::string)
@@ -213,7 +208,7 @@ void fn_0051A050(void* self, int arg) {
     (void)&mem_00924FE4;
     (void)&mem_00924FF4;
 
-    void* src = ext_00660A50(self);
+    void* src = (static_cast<void>(self), ext_00660A50());
 
     RealChannelPair pair{};
     vcall<0x14, void>(src, &pair, static_cast<uint8_t*>(self) + 0x04, arg, 0);
@@ -244,7 +239,6 @@ void fn_0051A050(void* self, int arg) {
 namespace lift_0051C2A0 {
 // CRT _invalid_parameter_noinfo handler pointer, loaded from the IAT slot.
 extern void (*mem_00925134)(); // "P{b"
-extern void ext_0047B170(void* self, uint32_t value); // FloatVector::push_back_float
 
 // @name NMData::RealChannel::vfunc_10
 // @class NMData::RealChannel
@@ -269,7 +263,7 @@ void __thiscall fn_0051C2A0(void* self, void* arg) {
         if (!(cursor < lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end))) {
             mem_00925134();
         }
-        ext_0047B170(arg, cursor);
+        ext_0047B170(arg, reinterpret_cast<const float*>(static_cast<uintptr_t>(cursor)));
         if (!(cursor < lift_field<uint32_t>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end))) {
             mem_00925134();
         }
@@ -329,11 +323,8 @@ void fn_0051BA70(void* self, float a, float b) {
 namespace lift_0051CB50 {
 // Fallback/lookup helpers are caller-cleaned; self is the sub-vector at this+0x2C.
 // ext_0051C820(self, &arg1, &arg2, 1): fallback path, writes through the float arguments.
-extern void ext_0051C820(void* self, float* a, float* b, uint32_t mode); // Vector::insertSortedFloatUniqueOrThrow
 // ext_0051A780(self, &cursor, arg1, 0.001f): finds the entry matching arg1; *cursor is in/out.
-extern void ext_0051A780(void* self, void** cursor, float a, float b); // seekFloatKeyFloor_0051A780
 // ext_00492A50(&{cursor, begin}): validates the pair and returns the element pointer (begin).
-extern void* ext_00492A50(void* pair); // checkIndexAgainstCount
 // CRT _invalid_parameter_noinfo, loaded from the IAT slot.
 extern void (*mem_00925134)(); // "P{b"
 // Tolerance constant 0.001f.
@@ -351,7 +342,7 @@ void fn_0051CB50(void* self, float arg1, float arg2) {
 
     // Empty range: begin is null, or (end - begin) >> 3 == 0.
     if (begin == 0 || (static_cast<int32_t>(end - begin) >> 3) == 0) {
-        ext_0051C820(vec, &arg1, &arg2, 1);
+        ext_0051C820(vec, &arg1, &arg2, static_cast<uint8_t>(1));
         return;
     }
 
@@ -368,7 +359,7 @@ void fn_0051CB50(void* self, float arg1, float arg2) {
     }
     const float last = *reinterpret_cast<const float*>(static_cast<uintptr_t>(last_addr));
     if (arg1 - mem_00A430F0 > last) {
-        ext_0051C820(vec, &arg1, &arg2, 1);
+        ext_0051C820(vec, &arg1, &arg2, static_cast<uint8_t>(1));
         return;
     }
 
@@ -377,7 +368,7 @@ void fn_0051CB50(void* self, float arg1, float arg2) {
     }
     const float first = *reinterpret_cast<const float*>(static_cast<uintptr_t>(begin));
     if (mem_00A430F0 + arg1 < first) {
-        ext_0051C820(vec, &arg1, &arg2, 1);
+        ext_0051C820(vec, &arg1, &arg2, static_cast<uint8_t>(1));
         return;
     }
 
@@ -392,7 +383,7 @@ void fn_0051CB50(void* self, float arg1, float arg2) {
     }
 
     if (arg1 - mem_00A430F0 > first) {
-        ext_0051C820(vec, &arg1, &arg2, 1);
+        ext_0051C820(vec, &arg1, &arg2, static_cast<uint8_t>(1));
         return;
     }
 
@@ -401,16 +392,13 @@ void fn_0051CB50(void* self, float arg1, float arg2) {
         void* cursor;
         uint32_t begin;
     } pair{cursor, begin};
-    void* elem = ext_00492A50(&pair);
+    void* elem = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00492A50(&pair)));
     lift_field<float>(elem, 4) = arg2;
 }
 } // namespace lift_0051CB50
 
 // [0x0051AAB0] NMData::RealChannel::vfunc_2 (200 bytes)
 namespace lift_0051AAB0 {
-extern void* __thiscall ext_00519FA0(void* self, void* out); // NMData::Channel::vfunc_2
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
-extern void __cdecl ext_0067EF60(void* node, float value, uint32_t arg3, uint32_t arg4); // setNamedFloatChildren_0067EF60
 
 extern uint32_t mem_00A9ED90;
 extern uint32_t mem_00A9F010;
@@ -444,7 +432,7 @@ void* __thiscall fn_0051AAB0(void* self, void* out) {
     (void)&mem_009525BC;
     (void)&mem_009525C0;
 
-    void* node = ext_006404E0(out, mem_00A9ED90);
+    void* node = ext_006404E0(out, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED90)));
     ext_00519FA0(self, node);
 
     const float* cur = lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_begin);
@@ -454,7 +442,7 @@ void* __thiscall fn_0051AAB0(void* self, void* out) {
     }
 
     while (cur != lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
-        void* keyframeNode = ext_006404E0(node, mem_00A9F010);
+        void* keyframeNode = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F010)));
         if (cur >= lift_field<const float*>(self, lifted_layout::NMData_RealChannel_Fields::kOffset_end)) {
             mem_00925134();
         }
@@ -481,14 +469,6 @@ namespace lift_0051BF50 {
 // @class NMData::RealChannel
 // @summary Loads real-valued keyframe data from "values"/"timeStep" attributes and child elements into the channel.
 
-extern void __thiscall ext_00519EC0(void* self, void* owner, float timeStep); // NMData::Channel::vfunc_1
-extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void __cdecl ext_0046C0A0(float* out_val, void** item_ptr); // parseFloatFromString
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern void __cdecl ext_00665570(void* src_str, void* delim_str, void* out_vec); // copyStringRangeAndCount
-extern void __thiscall ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern float __cdecl ext_0067EE80(void* item, uint32_t arg1, uint32_t arg2); // lookupFloatByName_0067EE80
-extern void ext_006A5C5C(void); // thunk_MFC80_ord_764
 
 extern const char* mem_009525C0; // "values"
 extern const char* mem_0094539C; // "timeStep"
@@ -521,17 +501,17 @@ void __thiscall fn_0051BF50(void* self, void* owner, float timeStep) {
     (void)mem_009251F0;
     (void)mem_00A430F0;
 
-    ext_00519EC0(self, owner, timeStep);
+    ext_00519EC0(self, owner, static_cast<uint32_t>(timeStep));
 
     void** vtable = *reinterpret_cast<void***>(self);
     auto add_keyframe = reinterpret_cast<void(__thiscall*)(void*, float, float)>(vtable[5]);
 
-    void* values_item = ext_0063EFE0(owner, mem_009525C0);
+    void* values_item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(owner, mem_009525C0)));
     if (!is_sentinel_item(values_item)) {
-        void* timestep_item = ext_0063EFE0(owner, mem_0094539C);
+        void* timestep_item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(owner, mem_0094539C)));
         if (!is_sentinel_item(timestep_item)) {
             void* tmp_item = timestep_item;
-            ext_0046C0A0(&timeStep, &tmp_item);
+            ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&timeStep)), reinterpret_cast<float*>(&tmp_item));
         }
 
         std::string str_val;
@@ -539,7 +519,7 @@ void __thiscall fn_0051BF50(void* self, void* owner, float timeStep) {
 
         std::vector<std::string> tokens;
         std::string delim(mem_009525BC);
-        ext_00665570(&str_val, &delim, &tokens);
+        ext_00665570(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&str_val)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&delim)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tokens)), static_cast<void*>(nullptr));
 
         float t = 0.0f;
         for (const std::string& tok : tokens) {
@@ -567,8 +547,8 @@ void __thiscall fn_0051BF50(void* self, void* owner, float timeStep) {
 
     while (it.ptr < end_it.ptr) {
         void* item = *it.ptr;
-        float t = ext_0067EE80(item, mem_00A9F530, mem_00A9FAE8);
-        float v = ext_0067EE80(item, mem_00A9F534, mem_00A9FAEC);
+        float t = (static_cast<void>(mem_00A9FAE8), ext_0067EE80(item, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F530))));
+        float v = (static_cast<void>(mem_00A9FAEC), ext_0067EE80(item, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F534))));
         add_keyframe(self, t, v);
         ++it.ptr;
         ext_00427A60(&it);

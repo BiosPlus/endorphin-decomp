@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/VMCSModes/DefaultImplementation.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "VMCSModes_DefaultImplementation.h"
 #include <cstddef>
 #include <cstdint>
@@ -54,7 +55,6 @@ uintptr_t fn_004F9D00(void* self) {
 
 // [0x004FA1B0] VMCSModes::DefaultImplementation::vfunc_136 (58 bytes)
 namespace lift_004FA1B0 {
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name VMCSModes::DefaultImplementation::vfunc_136
 // @class VMCSModes::DefaultImplementation
@@ -88,7 +88,6 @@ bool fn_004FA1B0(void* self) {
 
 // [0x004F9AA0] VMCSModes::DefaultImplementation::vfunc_71 (58 bytes)
 namespace lift_004F9AA0 {
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name VMCSModes::DefaultImplementation::isVectorEmpty
 // @class VMCSModes::DefaultImplementation
@@ -123,7 +122,6 @@ bool fn_004F9AA0(void* self) {
 // [0x004FA1F0] VMCSModes::DefaultImplementation::vfunc_137 (58 bytes)
 namespace lift_004FA1F0 {
 // OglRenderer::vfunc_118 (thiscall, this in ecx, result in eax)
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name VMCSModes::DefaultImplementation::vfunc_137
 // @class VMCSModes::DefaultImplementation
@@ -158,7 +156,6 @@ bool fn_004FA1F0(void* self) {
 
 // [0x004FA230] VMCSModes::DefaultImplementation::vfunc_134 (58 bytes)
 namespace lift_004FA230 {
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name VMCSModes::DefaultImplementation::vfunc_134
 // @class VMCSModes::DefaultImplementation
@@ -189,7 +186,6 @@ bool fn_004FA230(void* self) {
 
 // [0x004FA2B0] VMCSModes::DefaultImplementation::vfunc_138 (58 bytes)
 namespace lift_004FA2B0 {
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 // @name VMCSModes::DefaultImplementation::vfunc_138
 // @class VMCSModes::DefaultImplementation
@@ -282,7 +278,6 @@ bool __thiscall fn_004FA170(void* self) {
 
 // [0x004F9C40]
 namespace lift_004F9C40 {
-void ext_00530290(void* self, uint32_t arg0);
 
 // @name VMCSModes::DefaultImplementation::vfunc_54
 // @class VMCSModes::DefaultImplementation
@@ -310,7 +305,6 @@ void fn_004F9C40(void* self) {
 // [0x004F9C10] VMCSModes::DefaultImplementation::vfunc_53 (33 bytes)
 namespace lift_004F9C10 {
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 // @name VMCSModes::DefaultImplementation::vfunc_53
 // @class VMCSModes::DefaultImplementation
@@ -341,9 +335,6 @@ namespace lift_004FAAB0 {
 // @summary Looks up a range via this->+0x8->+0x14->+0x34 renderer chain; returns fn_00477FA0(field 0x26C of global object, first element of range) if the range is non-empty, else false.
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
-extern void* __thiscall ext_005B11F0(void* self);            // OglRenderer::vfunc_118
-extern int32_t __cdecl ext_00594000(void);                    // returns global int32 (mem_00B40D08)
-extern bool __thiscall ext_00477FA0(void* self, uint32_t arg); // Unknown::findEntryWithField168Match
 extern int mem_00925134;                                     // _invalid_parameter_noinfo slot (metadata reference only)
 
 using VFnGetRange = void* (__thiscall*)(void* self);
@@ -387,7 +378,6 @@ bool VMCSModes_DefaultImplementation_vfunc_72(void* self) {
 
 // [0x004FADD0] VMCSModes::DefaultImplementation::vfunc_17 (27 bytes)
 namespace lift_004FADD0 {
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @name VMCSModes::DefaultImplementation::vfunc_17
 // @class VMCSModes::DefaultImplementation
@@ -396,7 +386,7 @@ extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 uint32_t fn_004FADD0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 3);
+    ext_004667A0(p, static_cast<int>(3));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -411,7 +401,6 @@ uint32_t fn_004FADD0(void* self) {
 
 // [0x004FADB0] VMCSModes::DefaultImplementation::vfunc_14 (27 bytes)
 namespace lift_004FADB0 {
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
@@ -420,7 +409,7 @@ typedef uintptr_t (*lift_vfn_t)(void* self);
 // @summary Calls ext_004667A0 on this->field_0x04 with arg 2, then forwards to vtable slot 14 (offset 0x38) of the object at field_0x04->field_0x0C, passing that object as `this`, and returns its result.
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FADB0(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 2);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(2));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -437,13 +426,12 @@ namespace lift_004FADF0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FADF0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 3);
+    ext_004667A0(p, static_cast<int>(3));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -462,13 +450,12 @@ namespace lift_004FAE10 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAE10(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -487,13 +474,12 @@ namespace lift_004FAE30 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAE30(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -512,13 +498,12 @@ namespace lift_004FAE50 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAE50(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 2);
+    ext_004667A0(p, static_cast<int>(2));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -537,13 +522,12 @@ namespace lift_004FAEA0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAEA0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -562,13 +546,12 @@ namespace lift_004FAF50 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAF50(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -587,13 +570,12 @@ namespace lift_004FAF70 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAF70(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -612,13 +594,12 @@ namespace lift_004FAFB0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAFB0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -637,13 +618,12 @@ namespace lift_004FAFD0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAFD0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -662,13 +642,12 @@ namespace lift_004FAFF0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FAFF0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -687,13 +666,12 @@ namespace lift_004FB010 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FB010(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -712,13 +690,12 @@ namespace lift_004FB3E0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FB3E0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -737,13 +714,12 @@ namespace lift_004FB420 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB420(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -760,13 +736,12 @@ namespace lift_004FB440 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB440(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -783,13 +758,12 @@ namespace lift_004FB460 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB460(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -806,13 +780,12 @@ namespace lift_004FB480 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB480(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -829,13 +802,12 @@ namespace lift_004FB4A0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB4A0(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -852,13 +824,12 @@ namespace lift_004FB4C0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB4C0(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -875,13 +846,12 @@ namespace lift_004FB4E0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB4E0(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -898,13 +868,12 @@ namespace lift_004FB500 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB500(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -921,13 +890,12 @@ namespace lift_004FB5E0 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FB5E0(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -946,13 +914,12 @@ namespace lift_004FB600 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADB0 (VMCSModes::DefaultImplementation::vfunc_14).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 
 typedef uintptr_t (*lift_vfn_t)(void* self);
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uintptr_t fn_004FB600(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // Re-read field_0x04 after the call, as the original does.
     void* owner  = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
@@ -969,13 +936,12 @@ namespace lift_004FB620 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FB620(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -994,13 +960,12 @@ namespace lift_004FB640 {
 // @class VMCSModes::DefaultImplementation
 // @summary Auto-lifted identical-shape clone of 0x004FADD0 (VMCSModes::DefaultImplementation::vfunc_17).
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 uint32_t fn_004FB640(void* self) {
     // ecx = this->+0x4; push 3; call ext_004667A0
     void* p = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p, 1);
+    ext_004667A0(p, static_cast<int>(1));
 
     // eax = this->+0x4 (reloaded after the call); ecx = eax->+0xC
     void* q = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 0x0C);
@@ -1016,9 +981,7 @@ uint32_t fn_004FB640(void* self) {
 // [0x004FB0C0] VMCSModes::DefaultImplementation::vfunc_47 (47 bytes)
 namespace lift_004FB0C0 {
 // Callee 0x004667A0 (sub_004667A0): thiscall, ECX = this (from +0x4), one stack argument.
-extern void ext_004667A0(void* self, int32_t arg); // selectIndexAndDispatch
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 // Virtual slot 0xB4 (index 45): thiscall with no stack arguments, returns a 32-bit value.
 using VirtualNoArgFn = uint32_t (*)(void* self);
@@ -1031,7 +994,7 @@ using VirtualNoArgFn = uint32_t (*)(void* self);
 extern void __fastcall fn_004FB0C0(void* self) {
     // Preamble: pass this->+0x4 as ECX with argument 1.
     void* first = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(first, 1);
+    ext_004667A0(first, static_cast<int>(1));
 
     // Walk this->+0x8 -> +0x14 -> +0x30 to reach the object whose vtable slot 0xB4 is invoked.
     void* delegate = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
@@ -1057,12 +1020,11 @@ namespace lift_004FB520 {
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg1); // selectIndexAndDispatch
 
 void __thiscall fn_004FB520(void* self, uint32_t arg1) {
     (void)arg1;
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(obj, 1);
+    ext_004667A0(obj, static_cast<int>(1));
 
     void* obj2 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
     void* subobj = lift_field<void*>(obj2, 0xC);
@@ -1082,12 +1044,11 @@ namespace lift_004FB550 {
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg1); // selectIndexAndDispatch
 
 void __thiscall fn_004FB550(void* self, uint32_t arg1) {
     (void)arg1;
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(obj, 1);
+    ext_004667A0(obj, static_cast<int>(1));
 
     void* obj2 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
     void* subobj = lift_field<void*>(obj2, 0xC);
@@ -1107,12 +1068,11 @@ namespace lift_004FB580 {
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg1); // selectIndexAndDispatch
 
 void __thiscall fn_004FB580(void* self, uint32_t arg1) {
     (void)arg1;
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(obj, 1);
+    ext_004667A0(obj, static_cast<int>(1));
 
     void* obj2 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
     void* subobj = lift_field<void*>(obj2, 0xC);
@@ -1132,12 +1092,11 @@ namespace lift_004FB5B0 {
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg1); // selectIndexAndDispatch
 
 void __thiscall fn_004FB5B0(void* self, uint32_t arg1) {
     (void)arg1;
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(obj, 1);
+    ext_004667A0(obj, static_cast<int>(1));
 
     void* obj2 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
     void* subobj = lift_field<void*>(obj2, 0xC);
@@ -1157,11 +1116,9 @@ namespace lift_004FB0F0 {
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg0); // selectIndexAndDispatch
-extern void __thiscall ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 void __thiscall fn_004FB0F0(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     void* sub = lift_field<void*>(obj, 0x14);
@@ -1189,11 +1146,9 @@ namespace lift_004FB120 {
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg0); // selectIndexAndDispatch
-extern void __thiscall ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 void __thiscall fn_004FB120(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     void* sub = lift_field<void*>(obj, 0x14);
@@ -1221,11 +1176,9 @@ namespace lift_004FB150 {
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg0); // selectIndexAndDispatch
-extern void __thiscall ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 void __thiscall fn_004FB150(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     void* sub = lift_field<void*>(obj, 0x14);
@@ -1253,11 +1206,9 @@ namespace lift_004FB320 {
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t arg0); // selectIndexAndDispatch
-extern void __thiscall ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 void __thiscall fn_004FB320(void* self) {
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     void* sub = lift_field<void*>(obj, 0x14);
@@ -1276,7 +1227,6 @@ void __thiscall fn_004FB320(void* self) {
 
 // [0x004FAEF0] VMCSModes::DefaultImplementation::vfunc_23 (37 bytes)
 namespace lift_004FAEF0 {
-extern void __thiscall ext_004667A0(void* self, int flag); // selectIndexAndDispatch
 
 typedef uint32_t (__thiscall* VMethodNoArgs)(void* self);
 
@@ -1308,7 +1258,6 @@ namespace lift_004FAF20 {
 // @summary Auto-lifted identical-shape clone of 0x004FAEF0 (VMCSModes::DefaultImplementation::vfunc_23).
 // @field VMCSModes::DefaultImplementation +0x0 void* vtable
 // @field VMCSModes::DefaultImplementation +0x4 void* field_0x04
-extern void __thiscall ext_004667A0(void* self, int flag); // selectIndexAndDispatch
 
 typedef uint32_t (__thiscall* VMethodNoArgs)(void* self);
 
@@ -1332,10 +1281,7 @@ extern uint32_t __thiscall fn_004FAF20(void* self) {
 
 // [0x004FB180] VMCSModes::DefaultImplementation::vfunc_49 (200 bytes)
 namespace lift_004FB180 {
-extern void ext_004667A0(void* self, uint32_t arg0); // selectIndexAndDispatch
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 extern int mem_00AD89B4;
 
 // Invokes the virtual slot stored at byte offset `byteOffset` in obj's vtable (thiscall).
@@ -1382,7 +1328,7 @@ void fn_004FB180(void* self) {
         guard.target = edi;
     }
 
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     void* owner = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8), 0x14), 0x30);
     void* result = vslot<void* (*)(void*)>(owner, 0xB4)(owner);
@@ -1396,7 +1342,6 @@ void fn_004FB180(void* self) {
 
 // [0x004FA9F0] VMCSModes::DefaultImplementation::vfunc_140 (186 bytes)
 namespace lift_004FA9F0 {
-extern void* ext_005B11F0(void* self, int flag); // OglRenderer::vfunc_118
 extern void* mem_00924FE4; // MSVCP80 basic_string(const char*) ctor IAT slot
 extern void* mem_00924FDC; // MSVCP80 basic_string::operator= IAT slot
 extern void* mem_00925134; // MSVCR80 _invalid_parameter_noinfo IAT slot
@@ -1421,7 +1366,7 @@ void* fn_004FA9F0(void* self, void* out) {
     void* renderer = lift_field<void*>(middle, 0x34);
 
     // Call OglRenderer::vfunc_118(renderer, 1) to obtain the list holder.
-    void* holder = ext_005B11F0(renderer, 1);
+    void* holder = (static_cast<void>(1), ext_005B11F0(renderer));
 
     // Virtual slot 7 (+0x1c) on the holder's vtable returns the list object.
     void* holder_vt = lift_field<void*>(holder, 0x00);
@@ -1454,9 +1399,7 @@ void* fn_004FA9F0(void* self, void* out) {
 // [0x004FB080] VMCSModes::DefaultImplementation::vfunc_46 (61 bytes)
 namespace lift_004FB080 {
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void ext_004667A0(void* self, uint32_t arg); // selectIndexAndDispatch
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 // @name VMCSModes::DefaultImplementation::vfunc_46
 // @class VMCSModes::DefaultImplementation
@@ -1474,7 +1417,7 @@ void fn_004FB080(void* self) {
 
     // ecx = this->+0x4; push 1; call ext_004667A0
     void* p4 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(p4, 1);
+    ext_004667A0(p4, static_cast<int>(1));
 
     // eax = this->+0x8 -> +0x14 -> +0x30 (intermediate layouts unrecovered)
     void* p8 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
@@ -1496,9 +1439,7 @@ void fn_004FB080(void* self) {
 // [0x004FB3C0] VMCSModes::DefaultImplementation::vfunc_58 (30 bytes)
 namespace lift_004FB3C0 {
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void __thiscall ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
 // Known callee 0x00468F90: Unknown::forwardFieldsToSub004AF4D0 (Forwards the this-relative fields +0x2c (as this) and +0x60 plus its stack argument to sub_004AF4D0.)
-extern void __thiscall ext_00468F90(void* self, uint32_t arg); // forwardFieldsToSub004AF4D0
 
 // @name VMCSModes::DefaultImplementation::vfunc_58
 // @class VMCSModes::DefaultImplementation
@@ -1507,7 +1448,7 @@ extern void __thiscall ext_00468F90(void* self, uint32_t arg); // forwardFieldsT
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 void __thiscall fn_004FB3C0(void* self, uint32_t arg) {
     // mov esi, ecx; mov ecx, [esi+4]; push 1; call ext_004667A0 (callee pops its arg)
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
     // mov eax, [esp+8] (arg); mov ecx, [esi+8]; push eax; call ext_00468F90 (callee pops its arg)
     ext_00468F90(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8), arg);
 }
@@ -1516,7 +1457,6 @@ void __thiscall fn_004FB3C0(void* self, uint32_t arg) {
 // [0x004FAEC0] VMCSModes::DefaultImplementation::vfunc_22 (37 bytes)
 namespace lift_004FAEC0 {
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
 
 // @name VMCSModes::DefaultImplementation::vfunc_22
 // @class VMCSModes::DefaultImplementation
@@ -1530,7 +1470,7 @@ uintptr_t fn_004FAEC0(void* self) {
 
     // ecx = self->field_0x04; push 1; call ext_004667A0 (thiscall, callee pops its args).
     void* owner = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(owner, 1);
+    ext_004667A0(owner, static_cast<int>(1));
 
     // ecx = owner->+0x0C; edx = *ecx; jmp [edx + 0x58] with ecx as 'this' (slot 22).
     // Original forwards the caller's stack arguments unchanged; they are not modelled here.
@@ -1544,9 +1484,7 @@ uintptr_t fn_004FAEC0(void* self) {
 // [0x004FAE70] VMCSModes::DefaultImplementation::vfunc_35 (36 bytes)
 namespace lift_004FAE70 {
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void ext_004667A0(void* self, int index); // selectIndexAndDispatch
 
 // @name VMCSModes::DefaultImplementation::vfunc_35
 // @class VMCSModes::DefaultImplementation
@@ -1574,11 +1512,8 @@ void fn_004FAE70(void* self) {
 // [0x004FB030] VMCSModes::DefaultImplementation::vfunc_45 (69 bytes)
 namespace lift_004FB030 {
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
 // Known callee 0x00469530: Unknown::dispatchToChildAtIndex (Bounds-checks an index into the pointer vector at +0x54 and calls virtual slot 1 of that element with the given argument.)
-extern void ext_00469530(void* self, uint32_t index, int32_t arg); // dispatchToChildAtIndex
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 
 // @name VMCSModes::DefaultImplementation::vfunc_45
 // @class VMCSModes::DefaultImplementation
@@ -1592,7 +1527,7 @@ void fn_004FB030(void* self) {
 
     // 2. ext_004667A0(this = self->field_0x04, index = 1).
     void* field04 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(field04, 1);
+    ext_004667A0(field04, static_cast<int>(1));
 
     // 3. Walk self->delegate_0x8 -> +0x14 -> +0x30, then vslot 0xB4 on that object.
     void* delegate = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
@@ -1608,18 +1543,15 @@ void fn_004FB030(void* self) {
     }
 
     // 5. ext_00469530(this = self->delegate_0x8, index = 5, arg = 0).
-    ext_00469530(delegate, 5, 0);
+    ext_00469530(delegate, 5, static_cast<uint32_t>(0));
 }
 } // namespace lift_004FB030
 
 // [0x004FAD60] VMCSModes::DefaultImplementation::vfunc_13 (66 bytes)
 namespace lift_004FAD60 {
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch
-extern void __thiscall ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
 // Known callee 0x00594000: sub_00594000 (returns global int32 value from mem_00B40D08)
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00493F60: auto-lifted clone of 0x00493DA0 (forwardVirtual0x150IfNonNull)
-extern uint32_t __thiscall ext_00493F60(void* self, uint32_t arg); // descriptiveName_00493DA0 (forwardVirtual0x150IfNonNull)
 extern int mem_00AEA98C;
 
 // @name VMCSModes::DefaultImplementation::vfunc_13
@@ -1639,7 +1571,7 @@ uint32_t fn_004FAD60(void* self, uint32_t arg) {
 
     // Unknown::selectIndexAndDispatch(self->field_04, 2)
     void* a = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(a, 2);
+    ext_004667A0(a, static_cast<int>(2));
 
     // a->field_0C->vtable[0x34](arg)
     void* b = lift_field<void*>(a, 0x0C);
@@ -1651,18 +1583,15 @@ uint32_t fn_004FAD60(void* self, uint32_t arg) {
     uint32_t base = static_cast<uint32_t>(ext_00594000());
     void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(base + 0x258));
     uint32_t constArg = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AEA98C));
-    return ext_00493F60(target, constArg);
+    return ext_00493F60(reinterpret_cast<void**>(target), constArg);
 }
 } // namespace lift_004FAD60
 
 // [0x004FB250] VMCSModes::DefaultImplementation::vfunc_48 (200 bytes)
 namespace lift_004FB250 {
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
 extern int mem_00AD89B4;
 
 // @name VMCSModes::DefaultImplementation::vfunc_48
@@ -1688,7 +1617,7 @@ void fn_004FB250(void* self) {
         mem_00AD89B4 += 1;
     }
 
-    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), 1);
+    ext_004667A0(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr), static_cast<int>(1));
 
     // obj = target->[+0x30]; sel = obj->vfunc_+0xb4()  (vtable index 45)
     void* obj = lift_field<void*>(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8), 0x14), 0x30);
@@ -1719,8 +1648,6 @@ namespace lift_004FA900 {
 // @field VMCSModes::DefaultImplementation +0x8 void* field_0x08
 
 
-extern void* __thiscall ext_00584A10(void* self); // getStringFieldOrFallback_00584A10
-extern void* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
 
 extern void* (__thiscall* const mem_00924FE4)(void* self, const char* str);
 extern void (__cdecl* const mem_00925134)(); // "P{b"
@@ -1767,8 +1694,6 @@ void* __thiscall fn_004FA900(void* self, void* out_str) {
 
 // [0x004FA270] VMCSModes::DefaultImplementation::vfunc_135 (58 bytes)
 namespace lift_004FA270 {
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern void* ext_004E9B30(void* self); // syncAndGetElements
 
 // @name VMCSModes::DefaultImplementation::vfunc_135
 // @class VMCSModes::DefaultImplementation
@@ -1798,10 +1723,6 @@ namespace lift_004F9D30 {
 // @summary Dispatches frame-range evaluation on a target object using global FPS and an epsilon window.
 
 
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void __thiscall ext_005864C0(void* self, uint32_t arg); // visitChildrenGated_005864C0
-extern void __thiscall ext_005869C0(void* self, void* arg1, float arg2); // VMCSModes::DefaultImplementation::forEachChildRecursive
-extern void __thiscall ext_00586930(void* self, uint32_t a1, const float* a2); // walkChildrenInvokeVfunc3
 
 extern double mem_00A3FFD8;
 
@@ -1815,7 +1736,7 @@ extern void __stdcall fn_004F9D30(void* target, int32_t startFrame, int32_t endF
     uint32_t arg = obj ? (obj + 8u) : 0u;
 
     if (startFrame == 0 && endFrame == -1) {
-        ext_005864C0(target, arg);
+        ext_005864C0(reinterpret_cast<uint8_t*>(target), arg);
         return;
     }
 
@@ -1826,7 +1747,7 @@ extern void __stdcall fn_004F9D30(void* target, int32_t startFrame, int32_t endF
         float range[2];
         range[0] = t - eps;
         range[1] = t + eps;
-        ext_00586930(target, arg, range);
+        ext_00586930(target, static_cast<DWORD>(arg), range);
         return;
     }
 
@@ -1844,15 +1765,12 @@ extern void __stdcall fn_004F9D30(void* target, int32_t startFrame, int32_t endF
     float range[2];
     range[0] = t0 - eps;
     range[1] = t1 + eps;
-    ext_00586930(target, arg, range);
+    ext_00586930(target, static_cast<DWORD>(arg), range);
 }
 } // namespace lift_004F9D30
 
 // [0x004F9F00]
 namespace lift_004F9F00 {
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void __cdecl ext_00664560(const void* src, const void* delim, void* dstA, void* dstB); // splitOnFirstDelimiter
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
 
 extern void* __thiscall ext_basic_string_default_ctor(void* self);                 // mem_00924FE8
 extern void* __thiscall ext_basic_string_cstr_ctor(void* self, const char* s);     // mem_00924FE4
@@ -1935,17 +1853,6 @@ void __thiscall fn_004F9F00(void* self, const void* arg1, void* arg2, uint8_t ar
 
 // [0x004FBCA0]
 namespace lift_004FBCA0 {
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void* __thiscall ext_006AD940(void* self); // getIntField2C
-extern bool __thiscall ext_00492540(void* self); // isFieldZero
-extern void __thiscall ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern int __thiscall ext_00492590(void* self); // HasNonZeroField0AndField8
-extern uint32_t __thiscall ext_0052F600(void* self); // Geometry::AnimationType::vfunc_11
-extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr); // push_back_0041A920
-extern void* __thiscall ext_006AD190(void* self); // SymbolContainer::vfunc_11
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void* __thiscall ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern void __thiscall ext_0046F930(void* self); // RequestStop
 
 extern uint32_t mem_00AD89B4;
 
@@ -1994,8 +1901,8 @@ void __thiscall fn_004FBCA0(void* self) {
     void* anim2 = ext_006AD940(lift_field<void*>(g2, 0x26c));
     if (ext_00492590(anim2)) {
         uint32_t vec[4] = {0, 0, 0, 0};
-        uint32_t val = ext_0052F600(anim2);
-        ext_0041A920(&vec[1], &val);
+        uint32_t val = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0052F600(anim2)));
+        ext_0041A920(&vec[1], static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
 
         void* sc = ext_006AD190(lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8), 0x14));
         using VFunc98Ptr = void (__thiscall*)(void*, void*);
@@ -2048,13 +1955,6 @@ extern uint32_t mem_00AD89B4;
 extern uint32_t mem_00924FE8; // MSVCP80!std::string::ctor
 extern uint32_t mem_00924FF4; // MSVCP80!std::string::dtor
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void* ext_00594000(void); // getGlobal_00B40D08
-extern void* ext_00466F00(void* self, const void* src); // copyConstructWithSubobjects_00466F00
-extern void ext_00662120(void* self); // ConfigureAndDispatchFromSource
-extern void ext_00663DB0(const char* path); // ensureParentDirectories
-extern void ext_00663110(const char* filename, const std::string* data); // writeStringToFile
-extern void ext_00466910(void* self); // copyAndReset
 
 void fn_004FC160(void* self, const char* filename) {
     void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
@@ -2068,7 +1968,7 @@ void fn_004FC160(void* self, const char* filename) {
         mem_00AD89B4 += 1;
     }
 
-    void* global_obj = ext_00594000();
+    void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* sub168 = static_cast<uint8_t*>(global_obj) + 0x168;
 
     alignas(4) uint8_t saved_state[0x60]{};
@@ -2081,7 +1981,7 @@ void fn_004FC160(void* self, const char* filename) {
     {
         (void)mem_00924FE8;
         std::string str;
-        void* global_obj2 = ext_00594000();
+        void* global_obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
         void* sub26c = lift_field<void*>(global_obj2, 0x26C);
         void* obj24 = lift_field<void*>(sub26c, 0x24);
         (*reinterpret_cast<void (**)(void*, std::string*, uint32_t)>(
@@ -2103,10 +2003,6 @@ void fn_004FC160(void* self, const char* filename) {
 
 // [0x004F9B30] VMCSModes::DefaultImplementation::vfunc_61 (57 bytes)
 namespace lift_004F9B30 {
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void* ext_006AD940(void* self); // getIntField2C
-extern uint8_t ext_00492570(void* self); // IsStateTwoWithNonZeroPayload
-extern void ext_004936C0(void* self); // VMCSModes::DefaultImplementation::resetStateAndUpdateDisplay
 
 // @name VMCSModes::DefaultImplementation::vfunc_61
 // @class VMCSModes::DefaultImplementation
@@ -2116,7 +2012,7 @@ void fn_004F9B30(void* self) {
     void* ctx = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* obj = lift_field<void*>(ctx, 0x26C);
     void* target = ext_006AD940(obj);
-    if (!ext_00492570(target)) {
+    if (!static_cast<uint8_t>(ext_00492570(target))) {
         return;
     }
 
@@ -2124,7 +2020,7 @@ void fn_004F9B30(void* self) {
     auto vfunc = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x90 / sizeof(void*)]);
     vfunc(self);
 
-    ext_004936C0(target);
+    ext_004936C0(reinterpret_cast<uint8_t*>(target));
 }
 } // namespace lift_004F9B30
 
@@ -2137,12 +2033,10 @@ namespace lift_004FB3A0 {
 // @field VMCSModes::DefaultImplementation +0x08 void* delegate_0x8
 
 
-extern void __thiscall ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
-extern void __thiscall ext_00469060(void* self); // callSubObjectReset_00469060
 
 void __thiscall fn_004FB3A0(void* self) {
     void* obj = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_str_ptr);
-    ext_004667A0(obj, 1);
+    ext_004667A0(obj, static_cast<int>(1));
     void* delegate = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
     ext_00469060(delegate);
 }
@@ -2151,13 +2045,6 @@ void __thiscall fn_004FB3A0(void* self) {
 // [0x004FA0A0]
 namespace lift_004FA0A0 {
 // Callees (signatures taken from the lifted/CALLEES metadata for this function).
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
-extern void ext_00493F80(uint8_t* self); // invokeMemberWithDefaultName
-extern void ext_00474430(void* self); // VMCSModes::DefaultImplementation::updateLocked
-extern void ext_00472F70(void* self); // Object::resetStageAndNotify_00472F70
-extern uint8_t* ext_00435D00(void* os); // ostreamInsertCString
-extern void ext_00469530(void* self, unsigned int index, int arg); // dispatchToChildAtIndex
 
 // Rdata/IAT slots referenced only by the exception/unwind funclet at 0x004FA108.
 extern uint32_t mem_00924E90;
@@ -2206,24 +2093,18 @@ void fn_004FA0A0(void* self_v) {
 
     // 0x004FA152-0x004FA159: dispatch child index 5 with arg 0 (__thiscall on child).
     uint8_t* child2 = *reinterpret_cast<uint8_t**>(self + 0x08);
-    ext_00469530(child2, 5u, 0);
+    ext_00469530(child2, static_cast<uint32_t>(5u), static_cast<uint32_t>(0));
 }
 } // namespace lift_004FA0A0
 
 // [0x004F9970] VMCSModes::DefaultImplementation::vfunc_6 (290 bytes)
 namespace lift_004F9970 {
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // sub_00469040 (28B), called with this = self->+0x08
-extern void ext_00469040(void* self); // dispatchAndQuerySymbolRoot
 // sub_00472420 (280B), called with this = obj8->+0x14
-extern void ext_00472420(void* self); // initOrResetStage_00472420
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void* ext_00594000(void); // getGlobal_00B40D08
 // sub_00472F70 (240B), called with this = obj8->+0x14
-extern void ext_00472F70(void* self); // Object::resetStageAndNotify_00472F70
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_0046F930(void* self); // RequestStop
 extern int mem_00AD89B4;
 // .rdata pointer to a narrow string literal (0x00934424)
 extern void* mem_0093BED0;
@@ -2261,7 +2142,7 @@ void fn_004F9970(void* self, void* arg) {
 
     ext_00472420(o14);
 
-    void* p1  = ext_00594000();
+    void* p1  = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* q1  = lift_field<void*>(p1, 0x26C);
     void* obj = lift_field<void*>(q1, 0x24);
     reinterpret_cast<void (*)(void*, void*, int)>(vslot(obj, 0x20))(obj, arg, 0);
@@ -2272,7 +2153,7 @@ void fn_004F9970(void* self, void* arg) {
     reinterpret_cast<void (*)(void*, const char*)>(
         *reinterpret_cast<void**>(&mem_00924FE4))(tmp, lit);
 
-    void* p2  = ext_00594000();
+    void* p2  = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* q2  = lift_field<void*>(p2, 0x26C);
     void* obj2 = lift_field<void*>(q2, 0x24);
     // Sub-object embedded at obj2+0x04; its vtable slot 0x5C writes a string into tmp.
@@ -2310,15 +2191,6 @@ extern uint32_t mem_00B40640;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF4;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void* ext_00594000(void); // getGlobal_00B40D08
-extern void ext_0065D120(void* self); // applyMemberCCTo6C
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern void ext_005B0CA0(void* map_base); // initNodeWithMapsAndMatrix
-extern void ext_005A3DF0(void* self, void* a, void* b); // mergeFlaggedEntries_005A3DF0
-extern void ext_0065C6D0(void* self, void* edx, const char* filename, uint32_t flag); // AVIIO::saveToFile
-extern void ext_005B0D90(void* self); // reset_005B0D90
-extern int32_t ext_00662F80(void* arg0, void* arg1); // showMessageBoxFromStrings
 
 void __thiscall fn_004FA750(void* self, const char* filename) {
     void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
@@ -2332,7 +2204,7 @@ void __thiscall fn_004FA750(void* self, const char* filename) {
         mem_00AD89B4 += 1;
     }
 
-    void* global_obj = ext_00594000();
+    void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     ext_0065D120(static_cast<uint8_t*>(global_obj) + 0xFC);
 
     void* renderer_owner = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8), 0x14);
@@ -2382,23 +2254,6 @@ extern int mem_00AD89B4;   // nesting counter for the active-state guard
 extern int mem_00925134;   // IAT slot for MSVCR80!_invalid_parameter_noinfo (bounds checks)
 
 // Known callees (guest addresses). All are __thiscall-style with `self` in the first argument.
-extern void ext_00472350(void* self);                                   // Object::ReleaseAndStopTimer
-extern uint8_t ext_004AEC60(void* self);                                // thunk_004AEC60 (returns al)
-extern void* ext_00469170(void* self);                                  // sub_00469170 (returns vector*)
-extern void* ext_004A6970(void* self, const void* other);               // PtrVector::PtrVector (copy ctor)
-extern void* ext_006A6E9E(void* obj, int32_t vfDelta, const void* srcType, const void* dstType, int32_t isRef); // __RTDynamicCast
-extern void ext_0041A920(void* self, uintptr_t valuePtr);               // Unknown::push_back_0041A920
-extern void ext_00469000(void* self, void* out, uint32_t zero);         // sub_00469000
-extern void ext_006A5C5C(void* ptr);                                    // thunk_MFC80_ord_764 (operator delete)
-extern void* ext_00594000(void);                                        // sub_00594000 (global object pointer)
-extern void* ext_00466F00(void* self, const void* src);                 // copy-construct helper, returns this
-extern void ext_0059B5A0(void* self);                                   // Unknown::mergeRangeEntries_0059B5A0
-extern void ext_00594710(void* self);                                   // sub_00594710
-extern void ext_00662120(void* self);                                   // ConfigureAndDispatchFromSource
-extern void* ext_006690D0(void);                                        // getStaticObject_00B59548
-extern void ext_00669C00(void* self);                                   // sub_00669C00
-extern void* ext_006619D0(void* self, const void* src);                 // Unknown::copyFieldsFrom
-extern void ext_00466870(void* self);                                   // destroyTwoMembers_00466870
 
 namespace {
 
@@ -2431,10 +2286,10 @@ void fn_004FBF60(void* self) {
     }
 
     // Early out: if the adjustor on p->+0x2C reports success, skip the list rebuild.
-    if (ext_004AEC60(lift_field<void*>(p, 0x2C)) == 0) {
+    if ((ext_004AEC60(lift_field<void*>(p, 0x2C)), static_cast<uint8_t>(0)) == 0) {
         // v1 = copy of the vector returned by sub_00469170(p).
         uint8_t v1[12] = {};
-        void* src = ext_00469170(p);
+        void* src = (ext_00469170(p), static_cast<void*>(nullptr));
         ext_004A6970(v1, src);
 
         // v2 = empty pointer list (begin, end, cap), zeroed.
@@ -2447,8 +2302,7 @@ void fn_004FBF60(void* self) {
         const uint32_t end   = lift_field<uint32_t>(v1, 4);
         for (uint32_t cur = begin; cur != end; cur += 4) {
             const uint32_t elem = lift_field<uint32_t>(as_ptr(cur), 0);
-            void* casted = ext_006A6E9E(as_ptr(elem), 0,
-                                        as_ptr(kSrcTypeInfo), as_ptr(kDstTypeInfo), 0);
+            void* casted = ext_006A6E9E(as_ptr(elem), 0, as_ptr(kSrcTypeInfo), as_ptr(kDstTypeInfo), 0);
 
             bool matched = false;
             if (casted != nullptr) {
@@ -2459,7 +2313,7 @@ void fn_004FBF60(void* self) {
                 matched = (kind == kMatchKind);
             }
             if (!matched) {
-                ext_0041A920(v2, cur);
+                ext_0041A920(v2, static_cast<uint32_t>(cur));
             }
         }
 
@@ -2479,14 +2333,14 @@ void fn_004FBF60(void* self) {
     }
 
     // Common tail: configure the +0x168 subobject of the global object and dispatch.
-    void* globalObj = ext_00594000();
+    void* globalObj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* target = static_cast<uint8_t*>(globalObj) + 0x168;
 
     uint8_t localObj[0x60] = {};
     ext_00466F00(localObj, target);
 
-    ext_0059B5A0(ext_00594000());
-    ext_00594710(ext_00594000());
+    ext_0059B5A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000())));
+    ext_00594710(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000())));
     ext_00662120(target);
     ext_00669C00(ext_006690D0());
 
@@ -2512,22 +2366,6 @@ namespace lift_004FA330 {
 // @summary Resolves the active object chain from self+0x8, optionally pins a sub-object under a global refcount, runs the matrix/vector transform pipeline over the element list returned by the lookup vfunc, then tears down the local state.
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
-extern void ext_0065D120(void* self); // applyMemberCCTo6C
-extern void ext_005B0CA0(void* self); // initNodeWithMapsAndMatrix
-extern void ext_0065C830(void* self, uint32_t a, uint32_t b); // AVIIO::vfunc_8
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern float* ext_004F9950(void* self); // copyVec3WithZeroW_004F9950
-extern void* ext_0067E110(void* self); // ExtractMat3x3FromRows
-extern void ext_0067DB10(void* self, const void* src); // copyPacked3x3ToPaddedMatrix
-extern uint32_t ext_004FA2F0(void* self, uint32_t arg); // VirtualCheckOrThrow_004FA2F0
-extern void ext_005A17D0(void* self, void* a, uint32_t b); // applyNamedTransforms
-extern void ext_0059B5A0(void* self); // mergeRangeEntries_0059B5A0
-extern void ext_0059B6E0(void* self); // VMCSModes::DefaultImplementation::iterateChildrenAndCommit_0059B6E0
-extern void ext_005B0D90(void* self); // reset_005B0D90
-extern int32_t ext_00662F80(void* arg0, void* arg1); // showMessageBoxFromStrings
 
 extern uint32_t mem_00AD89B4;
 extern uint32_t mem_00B40640;
@@ -2588,7 +2426,7 @@ void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     ext_0065D120(at(g, 0xfc));
 
     ext_005B0CA0(fr + 0x74);
-    ext_0065C830(fr + 0x7c, a1, 0);
+    ext_0065C830(fr + 0x7c, reinterpret_cast<const char*>(static_cast<uintptr_t>(a1)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
 
     void* ctx2 = ptr_at(owner, 0x14);
     void* P = ext_005B11F0(ptr_at(ctx2, 0x34));
@@ -2614,7 +2452,7 @@ void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
         if (flag3 == 0) {
             std::memcpy(fr + 0x18, fr + 0x9c, 64);
             void* Y = vcall<void*>(at(elem, 8), 3, mem_00B40640, fr + 0x5c);
-            float* v = ext_004F9950(Y);
+            float* v = (ext_004F9950(Y, static_cast<float*>(nullptr)), static_cast<float*>(nullptr));
             lift_field<float>(fr, 0x48) = v[0];
             lift_field<float>(fr, 0x4c) = v[1];
             lift_field<float>(fr, 0x50) = v[2];
@@ -2626,7 +2464,7 @@ void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
         if (flag4 == 0) {
             std::memcpy(fr + 0xfc, fr + 0x9c, 64);
             void* Y2 = vcall<void*>(at(elem, 8), 3, mem_00B40640, fr + 0x18);
-            void* Z = ext_0067E110(Y2);
+            void* Z = ext_0067E110(Y2, static_cast<void*>(nullptr));
             ext_0067DB10(fr + 0x100, Z);
             std::memcpy(fr + 0x9c, fr + 0xfc, 64);
         }
@@ -2639,16 +2477,16 @@ void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
             uint32_t R2 = vcall_ex<uint32_t>(V1, fr + 0x90, 0, R1);
             if (R2 != 0) {
                 uint32_t R3 = vcall<uint32_t>(eb, 9);
-                uint32_t R4 = ext_004FA2F0(fr + 0x90, R3);
+                uint32_t R4 = ext_004FA2F0(fr + 0x90, reinterpret_cast<void*>(static_cast<uintptr_t>(R3)));
                 std::memcpy(fr + 0x18, as_ptr(R4), 64);
                 void* Y = vcall<void*>(at(elem, 0x164), 3, mem_00B40640, fr + 0x5c);
-                float* v = ext_004F9950(Y);
+                float* v = (ext_004F9950(Y, static_cast<float*>(nullptr)), static_cast<float*>(nullptr));
                 lift_field<float>(fr, 0x48) = v[0];
                 lift_field<float>(fr, 0x4c) = v[1];
                 lift_field<float>(fr, 0x50) = v[2];
                 lift_field<float>(fr, 0x54) = 1.0f;
                 uint32_t R5 = vcall<uint32_t>(eb, 9);
-                uint32_t R6 = ext_004FA2F0(fr + 0x90, R5);
+                uint32_t R6 = ext_004FA2F0(fr + 0x90, reinterpret_cast<void*>(static_cast<uintptr_t>(R5)));
                 std::memcpy(as_ptr(R6), fr + 0x18, 64);
             }
         }
@@ -2661,18 +2499,18 @@ void fn_004FA330(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
             uint32_t R2 = vcall_ex<uint32_t>(V1, fr + 0x90, 0, R1);
             if (R2 != 0) {
                 uint32_t R3 = vcall<uint32_t>(eb, 9);
-                uint32_t R4 = ext_004FA2F0(fr + 0x90, R3);
+                uint32_t R4 = ext_004FA2F0(fr + 0x90, reinterpret_cast<void*>(static_cast<uintptr_t>(R3)));
                 std::memcpy(fr + 0xfc, as_ptr(R4), 64);
                 void* Y = vcall<void*>(at(elem, 0x164), 3, mem_00B40640, fr + 0x18);
-                void* Z = ext_0067E110(Y);
+                void* Z = ext_0067E110(Y, static_cast<void*>(nullptr));
                 ext_0067DB10(fr + 0x100, Z);
                 uint32_t R5 = vcall<uint32_t>(eb, 9);
-                uint32_t R6 = ext_004FA2F0(fr + 0x90, R5);
+                uint32_t R6 = ext_004FA2F0(fr + 0x90, reinterpret_cast<void*>(static_cast<uintptr_t>(R5)));
                 std::memcpy(as_ptr(R6), fr + 0xfc, 64);
             }
         }
 
-        ext_005A17D0(elem, fr + 0x7c, mem_00B40640);
+        ext_005A17D0(elem, reinterpret_cast<uint8_t*>(fr + 0x7c), mem_00B40640);
         void* g2 = as_ptr(static_cast<uint32_t>(ext_00594000()));
         ext_0059B5A0(g2);
         void* g3 = as_ptr(static_cast<uint32_t>(ext_00594000()));
@@ -2714,26 +2552,6 @@ extern uint32_t mem_00924FF0;
 extern uint32_t mem_00924FDC;
 extern uint32_t mem_00924FF4;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void* ext_00594000(void); // getGlobal_00B40D08
-extern void* ext_005B11F0(void* self); // OglRenderer::vfunc_118
-extern void* ext_00466F00(void* self, const void* src); // copyConstructWithSubobjects_00466F00
-extern void ext_00521350(void* self, void* arg); // thisAdjustor_0x8_mem_00924FDC
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
-extern void ext_0065F100(void* self); // Unknown
-extern void ext_005A9110(void* self); // NMData::CharacterData::ctor_005A9110
-extern float ext_00661A30(void* self); // GetFieldF138ViaF8
-extern void ext_0065D0A0(void* self, float value); // SetFieldAt0x138PositiveOrNaNelseOne
-extern void ext_005A1070(void* self, uint32_t arg0); // processNodeTree
-extern void ext_005865D0(void* self, void* arg1, void* arg2); // VisitElementRange
-extern void ext_0059A8D0(void* self, void* arg1, void* arg2); // StringMapTree::call_findOrInsertValue
-extern void ext_00557B20(void* self, void* a0, void* a1, void* a2, void* a3, void* a4); // VMCSModes::DefaultImplementation::bakePoseAndRigEvents_00557B20
-extern void ext_00559180(void* self, void* arg); // setBoundsAndForward
-extern void ext_00599E40(void* self, void* arg); // eraseIfFound_00599E40
-extern void ext_005A9970(void* self); // destroy_005A9970
-extern void ext_004E51E0(void* self); // VMCSModes::DefaultImplementation::~Unknown_004E51E0
-extern void ext_00466910(void* self); // copyAndReset
 
 void __thiscall fn_004FC890(void* self, void* arg1, void* arg2, uint32_t arg3) {
     void* field08 = lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8);
@@ -2748,7 +2566,7 @@ void __thiscall fn_004FC890(void* self, void* arg1, void* arg2, uint32_t arg3) {
         mem_00AD89B4 += 1;
     }
 
-    void* global_obj = ext_00594000();
+    void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* renderer_owner = lift_field<void*>(lift_field<void*>(self, lifted_layout::VMCSModes_DefaultImplementation_Fields::kOffset_delegate_0x8), 0x14);
     void* renderer = ext_005B11F0(lift_field<void*>(renderer_owner, 0x34));
 
@@ -2787,7 +2605,7 @@ void __thiscall fn_004FC890(void* self, void* arg1, void* arg2, uint32_t arg3) {
     auto str_ctor = reinterpret_cast<StrCtorFn>(static_cast<uintptr_t>(mem_00924FE4));
     str_ctor(str_a, "NaturalMotion Export");
 
-    ext_00521350(arg2, str_a);
+    (static_cast<void>(str_a), ext_00521350(arg2));
 
     using CStrFn = const char* (__thiscall*)(void*);
     auto str_c_str = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
@@ -2817,12 +2635,12 @@ void __thiscall fn_004FC890(void* self, void* arg1, void* arg2, uint32_t arg3) {
         ext_005A9110(node_b);
 
         float fv = ext_00661A30(static_cast<uint8_t*>(global_obj) + 0x168);
-        ext_0065D0A0(node_a, fv);
+        ext_0065D0A0(node_a, static_cast<FLOAT>(fv));
 
         ext_005A1070(arg2, 2);
         ext_005865D0(node_a, element, node_b);
         ext_0059A8D0(global_obj, node_b, node_a);
-        ext_00557B20(arg2, node_a, element, node_b, arg1, lift_field<void*>(arg2, 0x16C));
+        ext_00557B20(arg2, node_a, element, node_b, arg1, lift_field<void*>(arg2, 0x16C), static_cast<void*>(nullptr));
         ext_00559180(arg2, node_b);
         lift_field<void*>(arg2, 0x420) = node_b;
 
@@ -2867,14 +2685,6 @@ namespace lift_004FBA80 {
 // @field VMCSModes::DefaultImplementation +0x04 void* field_0x04
 // @field VMCSModes::DefaultImplementation +0x08 void* field_0x08
 
-extern uint32_t ext_005B11F0(void* self);                       // OglRenderer::vfunc_118 (thiscall, returns object)
-extern void ext_004A6970(void* self, const void* other);        // PtrVector::PtrVector copy ctor
-extern uint8_t ext_005A6380(void* self, uint32_t arg);          // sub_005A6380 predicate (thiscall, returns al)
-extern uint32_t ext_00594000(void);                             // sub_00594000 (returns global pointer)
-extern void ext_00673C20(void* iter);                           // sub_00673C20 (advance iterator {head,cur})
-extern void ext_004667A0(void* self, uint32_t index);           // Unknown::selectIndexAndDispatch (thiscall)
-extern uint32_t ext_004FD750(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5); // VMCSModes::DefaultImplementation::dispatchNamedEvent_004FD750
-extern void ext_006A5C5C(uint32_t ptr);                         // thunk_MFC80_ord_764 (free)
 extern int mem_00925134;                                        // MSVCR80!_invalid_parameter_noinfo import slot (assert-only)
 
 namespace {
@@ -2916,7 +2726,7 @@ uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
     // Acquire the object: ecx = [[[self+8]+0x14]+0x34]; p = OglRenderer::vfunc_118(ecx); v = p->vfunc[7]()
     const uint32_t eax0 = ld(ld(selfA + 8) + 0x14);
     const uint32_t thisArg = ld(eax0 + 0x34);
-    const uint32_t p = ext_005B11F0(ptr(thisArg));
+    const uint32_t p = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005B11F0(ptr(thisArg))));
     const uint32_t v = vcallRet(p, 0x1C);
 
     // Local PtrVector copy of *v: [0]=begin, [1]=end
@@ -2939,7 +2749,7 @@ uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
 
     // Phase 2: walk the list rooted at W+0x18 when phase 1 found nothing.
     if (cand == 0) {
-        const uint32_t g = ext_00594000();
+        const uint32_t g = static_cast<uint32_t>(ext_00594000());
         const uint32_t w = ld(g + 0x26C);
         const uint32_t head = w + 0x18;
         Iter itr{head, ld(ld(w + 0x1C))};
@@ -2964,7 +2774,7 @@ uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
 
         // Fallback: W2->+0x24 tested directly.
         if (cand == 0) {
-            const uint32_t g2 = ext_00594000();
+            const uint32_t g2 = static_cast<uint32_t>(ext_00594000());
             const uint32_t w2 = ld(g2 + 0x26C);
             const uint32_t e2 = ld(w2 + 0x24);
             if (ext_005A6380(ptr(e2), a1) != 0) {
@@ -2975,14 +2785,14 @@ uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
 
     uint32_t result = 0;
     if (cand != 0) {
-        ext_004667A0(ptr(ld(selfA + 4)), 1);
+        ext_004667A0(ptr(ld(selfA + 4)), static_cast<int>(1));
         vcallVoid(selfA, 0xD4);
-        result = ext_004FD750(a1, a2, a3, a4, cand, 0);
+        result = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_004FD750(a1, a2, a3, a4, cand, 0)));
     }
 
     // Release the temporary vector storage (mirrors original: frees the stored end slot).
     if (end != 0) {
-        ext_006A5C5C(end);
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(end)));
     }
     return result;
 }
@@ -2991,25 +2801,15 @@ uint32_t fn_004FBA80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t
 // [0x004FAC40] VMCSModes::DefaultImplementation::vfunc_8 (288 bytes)
 namespace lift_004FAC40 {
 // Known callee 0x00472350: Object::ReleaseAndStopTimer
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // sub_00469040 (28B), called with this = self->+0x08
-extern void ext_00469040(void* self); // dispatchAndQuerySymbolRoot
 // sub_00472420 (280B), called with this = obj8->+0x14
-extern void ext_00472420(void* self); // initOrResetStage_00472420
 // sub_005A9110 (1890B), constructs the local temporary at [esp+0x10]
-extern void ext_005A9110(void* self); // NMData::CharacterData::ctor_005A9110
 // AVIIO::vfunc_8 (737B), called with this = local at [esp+0x18], args (arg, 0)
-extern void ext_0065C830(void* self, void* a, int b); // AVIIO::vfunc_8
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern void* ext_00594000(void); // getGlobal_00B40D08
 // sub_00472F70 (240B), called with this = obj8->+0x14
-extern void ext_00472F70(void* self); // Object::resetStageAndNotify_00472F70
 // sub_004667A0: selects entry `index` on the object at self->+0x04
-extern void ext_004667A0(void* self, int index); // selectIndexAndDispatch
 // sub_005A9970: destructor for the local temporary
-extern void ext_005A9970(void* self); // destroy_005A9970
 // Known callee 0x0046F930: Unknown::RequestStop
-extern void ext_0046F930(void* self); // RequestStop
 // nesting counter for the timer-release / RequestStop pair
 extern int mem_00AD89B4;
 
@@ -3049,9 +2849,9 @@ void fn_004FAC40(void* self, void* arg) {
 
     // Second local object, used as `this` for the AVIIO call.
     alignas(8) uint8_t tmp2[8];
-    ext_0065C830(tmp2, arg, 0);
+    ext_0065C830(tmp2, reinterpret_cast<const char*>(arg), reinterpret_cast<const void*>(static_cast<uintptr_t>(0)));
 
-    void* p1  = ext_00594000();
+    void* p1  = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* q1  = lift_field<void*>(p1, 0x26C);
     void* obj = lift_field<void*>(q1, 0x24);
     reinterpret_cast<void (*)(void*, void*)>(vslot(obj, 0x4C))(obj, tmp);
@@ -3093,31 +2893,6 @@ namespace lift_004FC280 {
     extern uint32_t mem_00924FF4;
     extern uint32_t mem_00925134; // "P{b"
 
-    void* __cdecl ext_00435D00(void* os, const char* s);
-    void __thiscall ext_00472350(void* self);
-    uint8_t* __cdecl ext_00594000(void);
-    void __thiscall ext_0065C640(void* self);
-    void __thiscall ext_0065C650(void* self);
-    void __thiscall ext_004FAB30(void* self, void* arg0, void* arg1);
-    void* __thiscall ext_005B11F0(void* self);
-    void __cdecl ext_004FBE90(void* src, void* dst);
-    void __cdecl ext_006639E0(std::string* out, const char* path);
-    int32_t __cdecl ext_00662F80(const std::string* text, const std::string* caption);
-    void __cdecl ext_006A5C5C(void* ptr);
-    void* __thiscall ext_004FB710(void* self, void* arg0, void* arg1);
-    void* __thiscall ext_0047C380(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d, void* e);
-    void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfDelta, void* srcType, void* dstType, uint32_t isRef);
-    void __thiscall ext_004E52F0(void* self, void* arg0, void* arg1, uint32_t arg2, uint32_t arg3);
-    void* __thiscall ext_00666320(void* self, void* arg1, const std::string* arg2);
-    bool __thiscall ext_00477FA0(void* self, void* arg);
-    void* __thiscall ext_005D0790(void* self, void* arg);
-    void* __cdecl ext_006A5C62(uint32_t size);
-    void* __thiscall ext_0048F510(void* self, void* arg0, void* arg1);
-    void __thiscall ext_00666670(void* self, void* arg);
-    void __thiscall ext_006667D0(void* self);
-    void __thiscall ext_00469530(void* self, uint32_t index, int32_t arg);
-    void __thiscall ext_004667A0(void* self, uint32_t index);
-    void __thiscall ext_0046F930(void* self);
 
 void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, uint32_t arg3) {
     uint8_t* self_bytes = static_cast<uint8_t*>(self);
@@ -3132,7 +2907,7 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
         mem_00AD89B4 += 1;
     }
 
-    uint8_t* global_obj = ext_00594000();
+    uint8_t* global_obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
     void* sub_258 = *reinterpret_cast<void**>(global_obj + 0x258);
     auto vfn_1d8 = *reinterpret_cast<void* (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(sub_258) + 0x1d8);
     void* lock_obj = vfn_1d8(sub_258);
@@ -3154,12 +2929,12 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
         ext_004FBE90(static_cast<uint8_t*>(renderer) + 0x4, vec_buf);
 
         bool flag_77 = false;
-        void* scene = *reinterpret_cast<void**>(ext_00594000() + 0x26c);
+        void* scene = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000())) + 0x26c);
 
         std::string* str_begin = *reinterpret_cast<std::string**>(static_cast<uint8_t*>(arg0) + 0x4);
         std::string first_str(*str_begin);
         std::string filename;
-        ext_006639E0(&filename, first_str.c_str());
+        (static_cast<void>(first_str.c_str()), ext_006639E0(reinterpret_cast<const char*>(&filename)));
 
         auto vfn_1c = *reinterpret_cast<void* (__thiscall**)(void*)>(*reinterpret_cast<uint8_t**>(renderer) + 0x1c);
         uint8_t* vec_ptr = static_cast<uint8_t*>(vfn_1c(renderer));
@@ -3175,7 +2950,7 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
             if ((vfn_e4(arg1) & 0x1) == 0) {
                 std::string cap("");
                 std::string txt("");
-                ext_00662F80(&txt, &cap);
+                ext_00662F80(const_cast<void*>(static_cast<const void*>(&txt)), const_cast<void*>(static_cast<const void*>(&cap)));
                 early_exit = true;
             } else {
                 selected_obj = ext_004FB710(self, arg0, arg1);
@@ -3190,18 +2965,18 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
             if ((vfn_e4(arg1) & 0x2) != 0 && *(static_cast<uint8_t*>(arg1) + 0x428) != 0) {
                 flag_77 = true;
                 void* tmp = ext_0047C380(scene, 8, arg2, arg2 + 1, arg3, selected_obj);
-                casted_obj = ext_006A6E9E(tmp, 0, reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A397B0), 0);
+                casted_obj = ext_006A6E9E(tmp, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A397B0), static_cast<int32_t>(0));
                 auto vfn_60 = *reinterpret_cast<void (__thiscall**)(void*, std::string*)>(*reinterpret_cast<uint8_t**>(casted_obj) + 0x60);
                 vfn_60(casted_obj, &filename);
-                ext_004E52F0(casted_obj, arg0, arg1, arg2, 1);
+                ext_004E52F0(casted_obj, arg0, arg1, static_cast<int32_t>(arg2), static_cast<uint8_t>(1));
             }
 
             std::string cmd_name("");
             void* delegate_38 = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
             uint8_t guard_7c[16] = {0};
-            ext_00666320(guard_7c, delegate_38, &cmd_name);
+            ext_00666320(guard_7c, delegate_38, static_cast<const void*>(&cmd_name));
 
-            if (*(static_cast<uint8_t*>(arg1) + 0x74) != 0 && selected_obj != nullptr && casted_obj != nullptr && !ext_00477FA0(scene, selected_obj)) {
+            if (*(static_cast<uint8_t*>(arg1) + 0x74) != 0 && selected_obj != nullptr && casted_obj != nullptr && !ext_00477FA0(scene, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(selected_obj)))) {
                 void* obj_holder = nullptr;
                 uint32_t id_15c = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(casted_obj) + 0x15c);
                 void* c1 = ext_0047C380(scene, 0, id_15c, 0, 0, nullptr);
@@ -3214,12 +2989,12 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
                 auto vfn_144 = *reinterpret_cast<void (__thiscall**)(void*, uint32_t)>(*reinterpret_cast<uint8_t**>(obj_holder) + 0x144);
                 vfn_144(obj_holder, val24);
 
-                void* dyn = ext_006A6E9E(obj_holder, 0, reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A32928), 0);
+                void* dyn = ext_006A6E9E(obj_holder, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A32928), static_cast<int32_t>(0));
                 auto vfn_138 = *reinterpret_cast<void (__thiscall**)(void*, uint32_t)>(*reinterpret_cast<uint8_t**>(dyn) + 0x138);
                 vfn_138(dyn, 0);
 
                 void* mem1 = ext_006A5C62(0x2c);
-                void* cmd1 = mem1 ? ext_0048F510(mem1, obj_holder, scene) : nullptr;
+                void* cmd1 = mem1 ? ext_0048F510(mem1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj_holder)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scene))) : nullptr;
                 if (mem1) obj_holder = nullptr;
                 void* d38 = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
                 ext_00666670(d38, cmd1);
@@ -3236,7 +3011,7 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
                 void* mem2 = ext_006A5C62(0x2c);
                 void* cmd2 = nullptr;
                 if (mem2) {
-                    cmd2 = ext_0048F510(mem2, obj_holder, scene);
+                    cmd2 = ext_0048F510(mem2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj_holder)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scene)));
                     obj_holder = nullptr;
                 }
                 void* d38_b = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
@@ -3250,14 +3025,14 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
 
             if (casted_obj != nullptr && flag_77) {
                 void* mem3 = ext_006A5C62(0x2c);
-                void* cmd3 = mem3 ? ext_0048F510(mem3, casted_obj, scene) : nullptr;
+                void* cmd3 = mem3 ? ext_0048F510(mem3, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(casted_obj)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(scene))) : nullptr;
                 void* d38_c = *reinterpret_cast<void**>(static_cast<uint8_t*>(*reinterpret_cast<void**>(self_bytes + 0x8)) + 0x38);
                 ext_00666670(d38_c, cmd3);
             }
 
             ext_006667D0(guard_7c);
-            ext_00469530(*reinterpret_cast<void**>(self_bytes + 0x8), 5, 0);
-            ext_004667A0(*reinterpret_cast<void**>(self_bytes + 0x4), 1);
+            ext_00469530(*reinterpret_cast<void**>(self_bytes + 0x8), 5, static_cast<uint32_t>(0));
+            ext_004667A0(*reinterpret_cast<void**>(self_bytes + 0x4), static_cast<int>(1));
         }
 
         if (vec_buf[1] != 0) {
@@ -3292,72 +3067,6 @@ void __thiscall fn_004FC280(void* self, void* arg0, void* arg1, uint32_t arg2, u
 // [0x004FCBD0]
 namespace lift_004FCBD0 {
 // Direct callees. `self` is the thiscall ecx; remaining params mirror the stack args.
-extern void ext_00472350(void* self);                          // Object::ReleaseAndStopTimer
-extern void* ext_00594000();                                   // global app accessor
-extern void ext_0065C640(void* self);                          // CriticalSectionLock::enter
-extern void ext_0065C650(void* self);                          // CriticalSectionLock::leave
-extern void* ext_005B11F0(void* self);                         // OglRenderer::vfunc_118
-extern void* ext_00489320(void* self, void* out);              // Cursor::initFromSelf
-extern void* ext_00492A50(void* self);                         // checkIndexAgainstCount
-extern void* ext_0040C010(void* self, uint32_t index);         // CArray::GetAt
-extern void* ext_0041CCC0(void* self, uint32_t index);         // Vector28::at
-extern void ext_00469040(void* self); // dispatchAndQuerySymbolRoot
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_00559180(void* self, void* arg); // setBoundsAndForward
-extern void* ext_006A5C62(uint32_t size);                      // thunk_MFC80_ord_762 (operator new)
-extern void* ext_005A9110(void* self);                         // ctor, 0x65C-byte object
-extern void* ext_005A0F70(void* self, void* key);              // findNamedObject
-extern void ext_005864C0(void* self, void* arg); // visitChildrenGated_005864C0
-extern float ext_00661A40(void* self);                         // 1.0f / (self->+0x04->+0x138)
-extern void ext_005869C0(void* self, void* arg1, float arg2); // VMCSModes::DefaultImplementation::forEachChildRecursive
-extern void ext_00472420(void* self); // initOrResetStage_00472420
-extern void* ext_005A0FF0(void* self, void* arg0); // lookupOrResolveMapEntry
-extern void ext_005A7570(void* self, void* arg1, uint8_t arg2); // VMCSModes::DefaultImplementation::copyFrom
-extern void ext_005A1070(void* self, uint32_t arg0); // processNodeTree
-extern void* ext_00584A10(void* self); // getStringFieldOrFallback_00584A10
-extern void ext_0059B4B0(void* self, void* item);              // Node::addChildWithId
-extern void ext_0059A8D0(void* self, uint32_t v, void* p); // StringMapTree::call_findOrInsertValue
-extern void ext_0059DBA0(void* self, void* arg1); // SetTargetAndAssignIndexedString
-extern void* ext_004796D0(void* self, void* str); // validateStateAndDelegate
-extern void* ext_005B0CA0(void* self);                         // initNodeWithMapsAndMatrix
-extern void ext_00479990(void* self, void* key); // StringMapTree::insertKeyOrThrow_00479990
-extern void* ext_004FB660(void* self, void* name);             // ThrowIfNullLookup
-extern void ext_005B0780(void* self); // call_DestroyNodeChain
-extern int32_t ext_00662F80(void* caption, void* text);        // showMessageBoxFromStrings
-extern void ext_0059C770(void* self, uint32_t arg); // setStage_0059C770
-extern void* ext_00530270(void* self, void* arg); // CriticalSectionLock::call_enter
-extern void* ext_0065F100(void* self);                         // Unknown::Unknown
-extern float ext_00661A30(void* self); // GetFieldF138ViaF8
-extern void ext_00661A10(void* self, float arg); // call_SetFieldAt0x138PositiveOrNaNelseOne
-extern void ext_00401D00(void* self, void* str);               // AVIIO::vfunc_7
-extern void ext_005865D0(void* self, void* arg1, void* arg2); // VisitElementRange
-extern void ext_006620E0(void* self); // InitRangeAndMarkActive_006620E0
-extern void* ext_00660210(void* self);                         // std_vector_28_back
-extern void ext_00557B20(void* self, void* a1, void* a2, void* a3, void* a4, void* a5); // VMCSModes::DefaultImplementation::bakePoseAndRigEvents_00557B20
-extern void ext_005A9970(void* self); // destroy_005A9970
-extern void ext_004E51E0(void* self); // VMCSModes::DefaultImplementation::~Unknown_004E51E0
-extern void* ext_00467030(void* self, void* src); // VMCSModes::DefaultImplementation::initDwordAndCopySubobject_00467030
-extern void ext_006622C0(void* self); // configureAndAdvanceCursor
-extern uint8_t ext_00661E80(void* self); // advanceCursorAndDispatch
-extern void ext_00466910(void* self); // copyAndReset
-extern float ext_005971D0(void* self); // computeScaledTimeOffset
-extern void ext_0065D0A0(void* self, float value); // SetFieldAt0x138PositiveOrNaNelseOne
-extern void* ext_006A6DE0(float value);
-extern void ext_0065F260(void* self); // resetAndFinalize
-extern void ext_00598A90(void* self); // iterateFlaggedNodesAndDispatch
-extern void ext_00662120(void* self); // ConfigureAndDispatchFromSource
-extern void ext_00586AD0(void* self, uint32_t a0, uint32_t a1, void* a2); // ApplyToChildTree
-extern void ext_00586A50(void* self, uint32_t arg0, uint32_t arg1); // forwardToChildAndRecurseRange
-extern void ext_004736B0(void* self, int32_t arg); // Object::setEndFrameAndUpdateBounds
-extern void ext_00468920(void* self, int32_t arg0); // initFromChildPairIfChanged_00468920
-extern void* ext_0047C380(void* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e); // VMCSModes::DefaultImplementation::createNamedAnimationEvent_0047C380
-extern void ext_0047D7C0(void* self, void* arg); // updateChildBounds_0047D7C0
-extern void ext_00469530(void* self, uint32_t index, uint32_t arg); // dispatchToChildAtIndex
-extern void ext_004667A0(void* self, uint32_t index); // selectIndexAndDispatch
-extern void* ext_00468660(void* self); // AVIIO::vfunc_23
-extern void ext_0059B5A0(void* self); // mergeRangeEntries_0059B5A0
-extern void ext_0046F930(void* self); // RequestStop
-extern void* ext_00435D00(void* os, const char* text, void* width, void* manip); // ostreamInsertCString
 
 // Globals, rdata and IAT slots referenced by the original asm.
 extern int mem_00AD89B4;        // nesting counter for the counted-entry guard
@@ -3456,7 +3165,7 @@ void fn_004FCBD0(void* self, void* a0, void* ctx, uint32_t a2, void* a3) {
         mem_00AD89B4 += 1;
     }
 
-    G = ext_00594000();
+    G = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     V = vcall<void*>(lift_field<void*>(G, 0x258), 0x1d8);
     ext_0065C640(V);
     vcall<void>(S, 0xd4);
@@ -3474,12 +3183,12 @@ void fn_004FCBD0(void* self, void* a0, void* ctx, uint32_t a2, void* a3) {
         lift_field<uint8_t>(W, 0x20) == 0 &&
         lift_field<uint32_t>(Q, 0x4) != 0 &&
         (static_cast<int32_t>(lift_field<uint32_t>(Q, 0x8) - lift_field<uint32_t>(Q, 0x4)) >> 2) != 0) {
-        void* t = ext_00489320(Q, EBP - 0x38);
-        void* idx = ext_00492A50(t);
+        void* t = ext_00489320(reinterpret_cast<uint32_t*>(Q), reinterpret_cast<uint32_t*>(EBP - 0x38));
+        void* idx = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00492A50(t)));
         sel = *static_cast<void**>(idx);
     } else {
-        void* g2 = ext_00594000();
-        void* t = ext_0040C010(g2, 0);
+        void* g2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        void* t = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0040C010(g2, 0)));
         sel = (t != nullptr) ? static_cast<void*>(static_cast<uint8_t*>(t) + 4) : nullptr;
     }
 
@@ -3492,7 +3201,7 @@ void fn_004FCBD0(void* self, void* a0, void* ctx, uint32_t a2, void* a3) {
 L_NOT4:
     // ===== Block D: context flag 0x4 clear =====
     Y = lift_field<void*>(X, 0x14);
-    G = ext_00594000();
+    G = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     L = lift_field<void*>(G, 0x26c);
     W = ext_005B11F0(lift_field<void*>(Y, 0x34));
     {
@@ -3540,13 +3249,13 @@ L_NOT4:
     }
     Lp = (L != nullptr) ? static_cast<uint8_t*>(L) + 8 : nullptr;
     if (found == nullptr) {
-        ext_005864C0(static_cast<uint8_t*>(a3p) + 4, Lp);
+        ext_005864C0(reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(a3p) + 4), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(Lp)));
         goto L_TAIL;
     }
     if (lift_field<uint8_t>(C, 0x71) != 0) {
         vcall<void>(static_cast<uint8_t*>(found) + 8, 0x10, Lp);
     } else {
-        ext_005864C0(found, Lp);
+        ext_005864C0(reinterpret_cast<uint8_t*>(found), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(Lp)));
     }
     goto L_TAIL;
 
@@ -3606,17 +3315,17 @@ L_FD0B9:
         void* p4 = static_cast<uint8_t*>(P) + 4;
         void* p4arg = (P != nullptr) ? p4 : nullptr;
         uint32_t v1 = vcall<uint32_t>(p4, 0x24);
-        ext_0059A8D0(G, v1, p4arg);
+        ext_0059A8D0(G, reinterpret_cast<void*>(static_cast<uintptr_t>(v1)), p4arg);
         ext_0059DBA0(P, G);
         vcall<void>(p4, 0x24, P);
     }
-    ext_004796D0(static_cast<uint8_t*>(L) + 0x18, &tmpA);
+    ext_004796D0(static_cast<uint8_t*>(L) + 0x18, tmpA, static_cast<void*>(nullptr));
     {
         void* mem = ext_006A5C62(0x84);
         void* init = (mem != nullptr) ? ext_005B0CA0(mem) : nullptr;
         vcall<void>(static_cast<uint8_t*>(P) + 4, 0x24, init);
     }
-    ext_00479990(static_cast<uint8_t*>(L) + 0x524, &tmpB);
+    ext_00479990(static_cast<uint8_t*>(L) + 0x524, &tmpB, static_cast<void*>(nullptr));
     C = ctx;
     bx = P;
     goto L_FD172;
@@ -3628,7 +3337,7 @@ L_FD168:
 L_FD172:
     lift_field<void*>(C, 0x418) = bx;
     vcall<uint32_t>(static_cast<uint8_t*>(bx) + 4, 0x24);
-    ext_005B0780(ext_004FB660(static_cast<uint8_t*>(L) + 0x524, &tmpA));
+    ext_005B0780(ext_004FB660(static_cast<uint8_t*>(L) + 0x524, tmpA));
     vcall<void>(S, 0xac);
 
 L_FD1B3:
@@ -3645,7 +3354,7 @@ L_FD1B3:
     }
 
     // ===== FD22B: bx non-null =====
-    ext_0059C770(G, 3);
+    ext_0059C770(G, static_cast<int32_t>(3));
     fa = lift_field<float>(Gfc, 0x138);
     ext_00530270(EBP - 0x34, lift_field<void*>(Y, 0x30));
     if (lift_field<uint8_t>(C, 0x114) == 0) {
@@ -3662,22 +3371,21 @@ L_FD1B3:
     ext_006620E0(EBP - 0x150);
     lift_field<void*>(C, 0x418) = EBP - 0x87c;
     lift_field<void*>(C, 0x420) = EBP - 0x150;
-    vcall<void>(C, 0x2c, ext_00660210(a0));
+    vcall<void>(C, 0x2c, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00660210(a0))));
     fv = ext_00661A30(EBP - 0x150);
     ext_00661A10(static_cast<uint8_t*>(Gfc) + 0x6c, fv);
-    ext_00557B20(C, bx, EBP - 0x87c, static_cast<uint8_t*>(Gfc) + 0x6c, EBP - 0x150,
-                 static_cast<uint8_t*>(C) + 0x5c);
+    ext_00557B20(C, bx, EBP - 0x87c, static_cast<uint8_t*>(Gfc) + 0x6c, EBP - 0x150, static_cast<uint8_t*>(C) + 0x5c, static_cast<void*>(nullptr));
     ext_005A9970(EBP - 0x87c);
     ext_004E51E0(EBP - 0x1bc);
     mem_00A85D54 = 0;
     goto L_FD397;
 
 L_FD383:
-    vcall<void>(C, 0x2c, ext_00660210(a0));
+    vcall<void>(C, 0x2c, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00660210(a0))));
 
 L_FD397:
     // ===== FD397: common dispatch tail =====
-    G2 = ext_00594000();
+    G2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     lift_field<uint32_t>(G2, 0xec) = lift_field<uint32_t>(C, 0x68);
     if (found != nullptr) {
         goto L_FD3E2;
@@ -3696,11 +3404,11 @@ L_FD3E2:
     }
     Lp = (lift_field<void*>(G2, 0x26c) != nullptr) ? static_cast<uint8_t*>(lift_field<void*>(G2, 0x26c)) + 8 : nullptr;
     vcall<void>(static_cast<uint8_t*>(found) + 8, 0x4, Lp, 0);
-    ext_00467030(EBP - 0x220, Gesi);
+    ext_00467030(EBP - 0x220, static_cast<DWORD>(reinterpret_cast<uintptr_t>(Gesi)));
     ext_006622C0(Gesi);
     do {
         vcall<void>(static_cast<uint8_t*>(found) + 8, 0x18, Gesi);
-    } while (ext_00661E80(Gesi) != 0);
+    } while (static_cast<uint8_t>(ext_00661E80(Gesi)) != 0);
     ext_00466910(EBP - 0x220);
     goto L_FD497;
 
@@ -3714,14 +3422,14 @@ L_FD482:
 
 L_FD497:
     rf = ext_005971D0(G2);
-    G = ext_00594000();
+    G = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     lift_field<uint32_t>(G, 0xec) = 0;
-    ext_0065D0A0(Gfc, fa);
+    ext_0065D0A0(Gfc, static_cast<FLOAT>(fa));
     {
         float inv = 1.0f / lift_field<float>(Gfc, 0x138);
         double val = static_cast<double>(rf) / static_cast<double>(inv) +
                      mem_00993828 * static_cast<double>(inv);
-        void* t = ext_006A6DE0(static_cast<float>(val));
+        void* t = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A6DE0(static_cast<double>(static_cast<float>(val)))));
         count = static_cast<int32_t>(reinterpret_cast<uintptr_t>(t));
     }
     ext_0065F260(Gfc);
@@ -3729,8 +3437,8 @@ L_FD497:
     {
         void* ebx2 = static_cast<uint8_t*>(Gfc) + 0x6c;
         ext_00662120(ebx2);
-        ext_00586AD0(static_cast<uint8_t*>(bx) + 4, 0x200000, 1, ebx2);
-        ext_00586A50(static_cast<uint8_t*>(bx) + 4, 0x200000, 1);
+        ext_00586AD0(static_cast<uint8_t*>(bx) + 4, 0x200000, 1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebx2)));
+        ext_00586A50(static_cast<uint8_t*>(bx) + 4, static_cast<DWORD>(0x200000), static_cast<DWORD>(1));
         if (lift_field<void*>(C, 0x424) != nullptr) {
             tmpA = std::string(mem_0094E150);
             vcall<void>(lift_field<void*>(C, 0x424), 0xc, &tmpA);
@@ -3742,31 +3450,31 @@ L_FD497:
             }
             ext_006620E0(ebx2);
         }
-        ext_00586AD0(static_cast<uint8_t*>(bx) + 4, 0x200000, 0, ebx2);
-        ext_00586A50(static_cast<uint8_t*>(bx) + 4, 0x200000, 0);
+        ext_00586AD0(static_cast<uint8_t*>(bx) + 4, 0x200000, 0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ebx2)));
+        ext_00586A50(static_cast<uint8_t*>(bx) + 4, static_cast<DWORD>(0x200000), static_cast<DWORD>(0));
     }
-    ext_004736B0(Y, count);
-    ext_00468920(X, count);
+    ext_004736B0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(Y)), static_cast<uint32_t>(count));
+    ext_00468920(X, static_cast<uint32_t>(count));
     if (lift_field<uint8_t>(C, 0x74) != 0) {
-        void* ed = ext_0047C380(L, 0, 0, 0, 0, 0);
+        void* ed = ext_0047C380(L, 0, 0, 0, 0, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
         vcall<void>(ed, 0x144, vcall<uint32_t>(static_cast<uint8_t*>(bx) + 4, 0x24));
         vcall<void>(ed, 0x138, 0);
         ext_0047D7C0(L, ed);
-        void* ed2 = ext_0047C380(L, 0, count, 0, 0, 0);
+        void* ed2 = ext_0047C380(L, 0, count, 0, 0, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
         vcall<void>(ed2, 0x144, vcall<uint32_t>(static_cast<uint8_t*>(bx) + 4, 0x24));
         ext_0047D7C0(L, ed2);
     }
 
     // FD663
     ext_00469530(X, 5, 0);
-    ext_004667A0(lift_field<void*>(S, 0x4), 1);
+    ext_004667A0(lift_field<void*>(S, 0x4), static_cast<int>(1));
     ext_0065C650(lift_field<void*>(EBP - 0x34, 0));
 
 L_FD685:
     {
-        void* xo = ext_00468660(X);
+        void* xo = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(X)));
         vcall<void>(xo, 0x64);
-        ext_0059B5A0(ext_00594000());
+        ext_0059B5A0(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000())));
     }
 
 L_FD6A5:
@@ -3790,7 +3498,7 @@ L_FD709:
     {
         void* endl_fn = mem_00924E90;
         void* cout_obj = mem_00924FA0;
-        void* os = ext_00435D00(cout_obj, mem_0094E0CC, static_cast<uint8_t*>(lift_field<void*>(EBP, -0x48)) + 0xc, endl_fn);
+        void* os = (static_cast<void>(static_cast<uint8_t*>(lift_field<void*>(EBP, -0x48)) + 0xc), static_cast<void>(endl_fn), ext_00435D00(cout_obj, mem_0094E0CC));
         void* after = reinterpret_cast<void* (*)(void*, void*)>(mem_00924E94)(os, nullptr);
         reinterpret_cast<void* (*)(void*)>(mem_00924E98)(after);
         vcall<void>(S, 0xac);

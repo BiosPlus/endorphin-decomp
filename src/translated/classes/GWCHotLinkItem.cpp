@@ -1,14 +1,13 @@
 // Translated C++20 unit: src/translated/classes/GWCHotLinkItem.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "GWCHotLinkItem.h"
 #include <cstdint>
 
 // [0x006AD810] sub_006AD810 (95 bytes)
 namespace lift_006AD810 {
 // Known callee 0x006B4440: sub_006B4440 (4B, thiscall, returns a value in eax)
-extern uint32_t ext_006B4440(void* self); // getIntField44
 // Known callee 0x006AD940: sub_006AD940 (4B, fastcall-style, returns a value in eax)
-extern uint32_t ext_006AD940(void* self); // getIntField2C
 // Known callees listed in metadata but not called by the disassembly bytes (address-only refs below).
 // IAT slot for USER32!SendMessageA
 extern void* mem_00925694;
@@ -48,8 +47,8 @@ void fn_006AD810(void* self, void* edx, uint8_t value) {
     *reinterpret_cast<uint8_t*>(target) = value;
     vslot(obj14, nullptr);
 
-    uint32_t r1 = ext_006B4440(self);
-    uint32_t r2 = ext_006AD940(reinterpret_cast<void*>(static_cast<uintptr_t>(r1)));
+    uint32_t r1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006B4440(self)));
+    uint32_t r2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006AD940(reinterpret_cast<void*>(static_cast<uintptr_t>(r1)))));
 
     using SendMessageAFn = intptr_t(__stdcall*)(HWND, UINT, WPARAM, LPARAM);
     auto sendMessage = reinterpret_cast<SendMessageAFn>(mem_00925694);
@@ -62,14 +61,10 @@ void fn_006AD810(void* self, void* edx, uint8_t value) {
 // [0x006B2EE0] GWCHotLinkItem::vfunc_9 (129 bytes)
 namespace lift_006B2EE0 {
 // Known callee 0x006ACE20: RectOwner::getClientRect (Forwards to computeClientRectWithOffsets on the object at +0x14, passing this, and returns the out RECT.)
-extern RECT* ext_006ACE20(void* self, void* edx, RECT* out); // RectOwner::getClientRect
 // Known callee 0x006B2D70: Unknown::measureTextIntoRect (Gets the window DC via self->+0x14->+0x20, selects the CDC wrapper with self+0x50, measures a text string into a stack size, restores the selection, releases the DC, copies in-record into out, inflates out by (-3,0) and sets out.left = out.right - text width; returns out.)
-extern void* ext_006B2D70(void* self, void* out, void* in); // GWCHotLinkItem::measureTextIntoRect
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
-extern void ext_006A5EDE(); // thunk_MFC80_ord_1084
 // Known callee 0x006A63D6: thunk_MFC80_ord_1063 (IAT jump thunk forwarding to MFC80!ord_1063.)
 // Caller pushes three dwords (0x2af8, 0xc, 0x2af8) and uses the returned eax as an HINSTANCE.
-extern void* ext_006A63D6(DWORD a, DWORD b, DWORD c); // thunk_MFC80_ord_1063
 // Metadata-only reference; not called in this function's disassembly.
 
 // USER32 imports are reached through their IAT slots (mem_ holds the resolved pointer).
@@ -118,8 +113,8 @@ BOOL fn_006B2EE0(void* self, POINT* pt) {
         return FALSE;
     }
 
-    ext_006A5EDE();
-    HINSTANCE inst = ext_006A63D6(0x2af8, 0xc, 0x2af8);
+    ext_006A5EDE(static_cast<void*>(nullptr));
+    HINSTANCE inst = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(0x2af8), ext_006A63D6(static_cast<uint32_t>(0x2af8), static_cast<uint32_t>(0xc)))));
     HCURSOR cursor = iat_slot<LoadCursorFn>(mem_0092571C)(inst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x2af8)));
     iat_slot<SetCursorFn>(mem_00925704)(cursor);
     return TRUE;
@@ -129,11 +124,8 @@ BOOL fn_006B2EE0(void* self, POINT* pt) {
 // [0x006B2E30] GWCHotLinkItem::vfunc_10 (141 bytes)
 namespace lift_006B2E30 {
 // Known callee 0x006ACE20: RectOwner::getClientRect (returns the out RECT; result unused here)
-extern RECT* __thiscall ext_006ACE20(void* self, RECT* out); // RectOwner::getClientRect
 // Known callee 0x006B2D70: Unknown::measureTextIntoRect (out = first stack arg, in = second)
-extern void* __thiscall ext_006B2D70(void* self, RECT* out, const RECT* in); // GWCHotLinkItem::measureTextIntoRect
 // Unlisted callee 0x006ACFB0 (4B); its eax result is forwarded as PostMessageA wParam
-extern uint32_t __thiscall ext_006ACFB0(void* self); // getIntField10
 
 // Win32 IAT slots (called through typed function pointers, see below)
 extern void* mem_00925628; // USER32!PtInRect
@@ -157,8 +149,8 @@ void __thiscall fn_006B2E30(void* self, const POINT* pt) {
 
     RECT clientRect{};
     RECT textRect{};
-    ext_006ACE20(self, &clientRect);
-    ext_006B2D70(self, &textRect, &clientRect);
+    ext_006ACE20(self, &clientRect, static_cast<RECT*>(nullptr));
+    ext_006B2D70(self, &textRect, const_cast<void*>(static_cast<const void*>(&clientRect)));
 
     if ((*reinterpret_cast<PtInRectFn*>(&mem_00925628))(&textRect, pt->x, pt->y) == 0) {
         return;
@@ -175,7 +167,7 @@ void __thiscall fn_006B2E30(void* self, const POINT* pt) {
 
     (*reinterpret_cast<SleepFn*>(&mem_00924248))(200);
 
-    uint32_t result = ext_006ACFB0(self);
+    uint32_t result = static_cast<uint32_t>(ext_006ACFB0(self));
 
     owner = lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_ownerObj);
     hwnd = lift_field<void*>(owner, 0x20);
@@ -191,14 +183,6 @@ namespace lift_006B2C20 {
 // @field GWCHotLinkItem +0x14 void* field_0x14
 // @field GWCHotLinkItem +0x54 uint32_t field_0x54
 
-extern void* ext_006ACE40(void* self, void* out, void* in); // copyRecordRebased
-extern uint32_t ext_006A7D30(void* ecx); // getDwordAt18C
-extern void ext_006A6172(void* ecx, void* arg, uint32_t value); // thunk_MFC80_ord_2264
-extern void* ext_006A7BF0(void* ecx); // getSubobjectAtDC
-extern void ext_006A5FFE(void* ecx, void* hfont); // thunk_MFC80_ord_1280
-extern uint32_t ext_006A7D10(void* ecx); // getDwordAt188
-extern void ext_006A6010(void* ecx, uint32_t arg); // thunk_MFC80_ord_5731
-extern void* ext_006AD010(void* self, void* arg1); // getDeviceContext
 
 // IAT slots (GDI32!GetObjectA, GDI32!CreateFontIndirectA, MFC80!ord_2902, MFC80!ord_876, MFC80!ord_578)
 extern int mem_00924094;
@@ -236,7 +220,7 @@ uint32_t fn_006B2C20(void* self, void* obj, uint32_t a2, uint32_t a3,
     out[2] = a4;
 
     uint32_t v7d30 = ext_006A7D30(lift_field<void*>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_ownerObj));
-    ext_006A6172(obj, out, v7d30);
+    ext_006A6172(obj, reinterpret_cast<const RECT*>(out), v7d30);
 
     uint8_t* ebpPtr = static_cast<uint8_t*>(self) + 0x50;
     if (ebpPtr == nullptr || lift_field<uint32_t>(self, lifted_layout::GWCHotLinkItem_Fields::kOffset_owner) == 0) {
@@ -291,7 +275,6 @@ uint32_t fn_006B2C20(void* self, void* obj, uint32_t a2, uint32_t a3,
 
 // [0x006ACDF0] GWCHotLinkItem::vfunc_5 (41 bytes)
 namespace lift_006ACDF0 {
-extern void __thiscall ext_006AC710(void* self, void* item, uint32_t value); // GWCHotLinkItem::relinkOwnerAndRefresh_006AC710
 
 // @name GWCHotLinkItem::vfunc_5
 // @class GWCHotLinkItem

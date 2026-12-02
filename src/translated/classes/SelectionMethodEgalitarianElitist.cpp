@@ -1,17 +1,14 @@
 // Translated C++20 unit: src/translated/classes/SelectionMethodEgalitarianElitist.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "SelectionMethodEgalitarianElitist.h"
 
 // [0x00518150] SelectionMethodEgalitarianElitist::vfunc_2 (563 bytes)
 namespace lift_00518150 {
 // Known callees (thiscall; ECX = this, remaining args on the stack).
-extern void __thiscall ext_00510BD0(void* self); // SelectionMethodEgalitarianElitist::summarizeAndSortEntries_00510BD0
 // Known callee 0x005084E0: copyChannelDataFrom (Copies RecordVector104 elements (at +0x20 of each pointer in +0x14..+0x18) and scalar fields (+0x20 double, +0x28 uint8_t) from src into *this.)
-extern void __thiscall ext_005084E0(void* self, const void* src); // copyChannelDataFrom
 // Known callee 0x00508570: Unknown::copyAndPerturbChildren (Copies RecordVector104 from each child of arg0 and perturbs each 0x68-byte record, then resets fields +0x20 and +0x28.)
-extern void __thiscall ext_00508570(void* self, void* arg0, double scale); // SelectionMethodEgalitarianElitist::copyAndPerturbChildren
 // Known callee 0x0050E350: stores into owner's data (see liftwork notes for this callee).
-extern void __thiscall ext_0050E350(void* self, void* arg0); // initVtable00950A74
 // MSVCR80!_invalid_parameter_noinfo import slot (used by MSVC _SCL_SECURE bounds checks).
 extern int mem_00925134; // "P{b"
 
@@ -69,7 +66,7 @@ extern void __thiscall fn_00518150(void* self, double scale) {
         const uint32_t src = vec_at(srcVec, i);
         for (uint32_t j = 0; j < q && m < n1; ++j) {
             const uint32_t child = vec_at(dstVec, m);
-            ext_00508570(as_ptr(child), as_ptr(src), scale);
+            ext_00508570(as_ptr(child), as_ptr(src), static_cast<uint32_t>(scale), static_cast<uint32_t>(0));
             ++m;
         }
     }
@@ -77,7 +74,7 @@ extern void __thiscall fn_00518150(void* self, double scale) {
     while (m < n1) {
         const uint32_t child = vec_at(dstVec, m);
         ++m;
-        ext_00508570(as_ptr(child), as_ptr(vec_at(srcVec, 0)), scale);
+        ext_00508570(as_ptr(child), as_ptr(vec_at(srcVec, 0)), static_cast<uint32_t>(scale), static_cast<uint32_t>(0));
     }
 
     // Swap begin/end/cap_end between this->child list and the owner's list.
@@ -88,6 +85,6 @@ extern void __thiscall fn_00518150(void* self, double scale) {
     }
 
     ext_00510BD0(self);
-    ext_0050E350(as_ptr(owner), as_ptr(vec_at(srcVec, 0)));
+    ext_0050E350(as_ptr(owner), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(as_ptr(vec_at(srcVec, 0)))));
 }
 } // namespace lift_00518150

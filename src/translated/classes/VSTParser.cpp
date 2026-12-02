@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/classes/VSTParser.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00579290]
 namespace lift_00579290 {
-extern uint32_t __thiscall ext_00577600(void* ecx, uint32_t arg1); // VSTParser::registerTransformFromSentinel
-extern uint32_t __thiscall ext_00579100(void* ecx, uint32_t arg1); // Container::buildHierarchyFromRecords
 
 // @name VSTParser::vfunc_1
 // @class VSTParser
@@ -19,7 +18,7 @@ uint32_t __thiscall fn_00579290(void* self, uint32_t arg1) {
     }
     if (mode == 1) {
         void* target = lift_field<void*>(self, 0x04);
-        return ext_00579100(target, arg1);
+        return (ext_00579100(target, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1))), static_cast<uint32_t>(0));
     }
     return 0;
 }

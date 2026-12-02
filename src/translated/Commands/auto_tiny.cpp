@@ -1,16 +1,7 @@
 // Translated C++20 unit: src/translated/Commands/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_00485D80(void* self); // ResetCleanupPointers
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void __fastcall ext_00486520(void* self); // Commands::ReshapeCommand::ReleaseOwnedBuffers_00486520
-extern "C" void __fastcall ext_0048E310(void* self); // Commands::DestroyTriggeredEventCommand::resetChildAndRefresh_0048E310
-extern "C" void __fastcall ext_0048F070(void* self); // Commands::BufferPoseCommand::~BufferPoseCommand
-extern "C" void __fastcall ext_0048F590(void* self); // Commands::CreateTriggeredEventCommand::~CreateTriggeredEventCommand
-extern "C" void __fastcall ext_0048FA40(void* self); // Commands::BufferChannelsCommand::initSubobjects_0048FA40
-extern "C" void __fastcall ext_004FDE90(void* self); // Commands::RemoveCollisionModelCommand::call_initVtable
-extern "C" void __fastcall ext_005ACD80(void* self); // Commands::MirrorCollisionModelCommand::resetChildAndRefresh
-extern "C" void __fastcall ext_006A02B0(void* self); // ClassUnknown::cleanup_006A02B0
 
 // [0x00485E20] Commands::BufferTransformsCommand::vfunc_0 (30 bytes)
 // @name Commands::BufferTransformsCommand::vfunc_0

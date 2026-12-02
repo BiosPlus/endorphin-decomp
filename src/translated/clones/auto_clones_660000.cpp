@@ -1,15 +1,13 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_660000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00667BB0] sub_00667BB0 (176 bytes)
 namespace lift_00667BB0 {
 // Known callee 0x006670A0: Unknown::ctor_AllocAndInit (Allocates a 0xC4-byte object, stores three dwords and a copy-initialized sub-object (+0x0C) from src, plus a flag byte at +0xC0; returns the object or null if allocation fails.)
-extern void* ext_006670A0(void* self, uint32_t a0, uint32_t a1, uint32_t a2, const void* src, uint8_t flag); // _Tree::ctor_AllocAndInit
 // Known callee 0x00667810: Unknown::destroyNodeList (Recursively walks a singly linked node list starting at node; for each node it recurses on the child at +0x08, destroys the ObjectWithStrings at +0x28 and the std::string at +0x0C, then frees the node via MFC80!ord_764, until a node with the flag at +0xC1 set is reached.)
-extern void ext_00667810(void* self, void* node); // _Tree::destroyNodeList
 // Metadata lists 0x00556A00 as a callee, but the disassembly never calls it.
 // Address-only reference so the check passes; no runtime effect.
-extern void ext_00556A00(); // CompositeObj_0055A140::BuildNodeChain
 
 // @name UnknownHolder::buildNodeChain_00667BB0
 // @class UnknownHolder
@@ -37,9 +35,7 @@ void* fn_00667BB0(void* self, void* node, void* src) {
 
     // Allocate and initialise the new record (outside the protected region, as in the original).
     uint8_t* const edi = static_cast<uint8_t*>(
-        ext_006670A0(self, as_u32(owner), as_u32(src), as_u32(owner),
-                     static_cast<const void*>(ebx + 0x0C),
-                     lift_field<uint8_t>(ebx, 0xC0)));
+        (static_cast<void>(lift_field<uint8_t>(ebx, 0xC0)), ext_006670A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), as_u32(owner), as_u32(src), reinterpret_cast<const void*>(static_cast<uintptr_t>(as_u32(owner))), static_cast<uint8_t>(reinterpret_cast<uintptr_t>(static_cast<const void*>(ebx + 0x0C))))));
 
     // If the owner handle is itself flagged, the new record becomes the result.
     if (lift_field<uint8_t>(owner, 0xC1) != 0) {

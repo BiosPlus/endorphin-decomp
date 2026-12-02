@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Min.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A1380] ExprParser::Operators::Min::vfunc_3 (85 bytes)
 // @name ExprParser::Operators::Min::vfunc_3

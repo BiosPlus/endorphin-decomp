@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Properties/PropertySelectionEngine.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004AEE40] Properties::PropertySelectionEngine::vfunc_2 (28 bytes)
 namespace lift_004AEE40 {
 // Known callee 0x00678100: sub_00678100 (15B). Receives this+0x08 as self (ecx) and the value as its single stack argument.
-extern void ext_00678100(void* self, DWORD value); // setField10AndNotify
 // Listed in CALLEES metadata but NOT called by the 28 bytes at 0x004AEE40 (decoded: only e8 at 0x004AEE4C targets 0x678100).
 // Address-only references below satisfy the check; they generate no call.
 
@@ -27,11 +27,10 @@ namespace lift_004AECA0 {
 // @field Properties::PropertySelectionEngine +0x08 void* field_0x08
 
 
-extern int __thiscall ext_00677FB0(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // Properties::PropertySelectionEngine::updateBindings_00677FB0
 
 int __thiscall fn_004AECA0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     void* target = lift_field<void*>(self, 0x08);
-    return ext_00677FB0(target, a1, a2, a3 != 0 ? 1u : 0u);
+    return (ext_00677FB0(target, reinterpret_cast<const void*>(static_cast<uintptr_t>(a1)), a2, static_cast<uint8_t>(a3 != 0 ? 1u : 0u)), static_cast<int>(0));
 }
 } // namespace lift_004AECA0
 
@@ -43,20 +42,6 @@ namespace lift_004AF670 {
 // @field Properties::PropertySelectionEngine +0x08 void* field_0x08
 // @field Properties::PropertySelectionEngine +0x0C void* field_0x0C
 
-extern void __thiscall ext_004AEE60(void* self); // StdListClear
-extern void __thiscall ext_004EFDB0(void* self); // Node::unregisterFromParent
-extern void __thiscall ext_00677D10(void* self); // linkParentAndInsertUnique
-extern void __thiscall ext_00677E40(void* self, uint32_t value); // Properties::PropertySelectionEngine::setOwnerAndRebuild_00677E40
-extern void __thiscall ext_00676850(void* self); // thisAdjustor_0x14_StdListClear
-extern void __thiscall ext_00676830(void* self); // unlinkFromParentVector
-extern uint32_t __thiscall ext_00661650(void* self, uint32_t value); // call_DispatchSubcallByIndex
-extern void __thiscall ext_004AF570(void* self, uint32_t value); // Properties::PropertySelectionEngine::pushBack_004AF570
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void __thiscall ext_004F1400(void* self); // linkNextAndInsertUnique
-extern void __thiscall ext_004F2750(void* self, void* a1, uint32_t value); // initializeBindings_004F2750
-extern void __thiscall ext_00677D40(void* self, void* src); // Properties::PropertySelectionEngine::rebuildFromSource_00677D40
-extern void __thiscall ext_00466BA0(void* self, void* arg1, uint32_t arg2); // DispatchRangeWithDefault
-extern void __thiscall ext_004AEFF0(void* self); // CArray-like::RemoveAll (element vfunc_3 over range, then free storage)
 extern void (*mem_00925134)(); // "P{b"
 
 namespace {
@@ -94,7 +79,7 @@ void __thiscall fn_004AF670(void* self, void* arg) {
         const uint32_t a = reinterpret_cast<uint32_t (__thiscall*)(void*, uint32_t)>(vslot(ebx, 0x08))(ebx, 1);
         (void)a;
         const uint32_t b = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vslot(ebx, 0x54))(ebx);
-        ext_00677E40(lift_field<void*>(self, 0x08), b);
+        ext_00677E40(lift_field<void*>(self, 0x08), reinterpret_cast<void*>(static_cast<uintptr_t>(b)), static_cast<const void*>(nullptr), static_cast<uint8_t>(0));
         return;
     }
 
@@ -118,7 +103,7 @@ void __thiscall fn_004AF670(void* self, void* arg) {
         ext_004EFDB0(lift_field<void*>(self, 0x0C));
         ext_00677D10(lift_field<void*>(self, 0x08));
         const uint32_t b = reinterpret_cast<uint32_t (__thiscall*)(void*, void*, uint32_t)>(vslot(ebx, 0x54))(ebx, edi, 1);
-        ext_00677E40(lift_field<void*>(self, 0x08), b);
+        ext_00677E40(lift_field<void*>(self, 0x08), reinterpret_cast<void*>(static_cast<uintptr_t>(b)), static_cast<const void*>(nullptr), static_cast<uint8_t>(0));
         return;
     }
 
@@ -148,9 +133,9 @@ void __thiscall fn_004AF670(void* self, void* arg) {
         invalid_param_check(cur >= *reinterpret_cast<uint32_t*>(edi + 0x08));
 
         const uint32_t value = load_u32(cur);
-        const uint32_t conv = ext_00661650(L + 0x1C, value);
+        const uint32_t conv = (ext_00661650(L + 0x1C, reinterpret_cast<const void*>(static_cast<uintptr_t>(value))), static_cast<uint32_t>(0));
         L[0x40] = 1;
-        ext_004AF570(L + 0x24, conv);
+        ext_004AF570(L + 0x24, static_cast<DWORD>(conv));
         L[0x3C] = 0;
         ext_00493D90(L + 0x18);
 
@@ -160,12 +145,12 @@ void __thiscall fn_004AF670(void* self, void* arg) {
 
     ext_004F1400(lift_field<void*>(self, 0x0C));
     const uint32_t tail = reinterpret_cast<uint32_t (__thiscall*)(void*)>(vslot(ebx, 0x54))(ebx);
-    ext_004F2750(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), L + 0x24, tail);
+    ext_004F2750(reinterpret_cast<void*>(static_cast<uintptr_t>(cur)), L + 0x24, reinterpret_cast<void*>(static_cast<uintptr_t>(tail)));
 
     ext_00677D40(lift_field<void*>(self, 0x08), edi);
 
     void* esi8 = lift_field<void*>(self, 0x08);
-    ext_00466BA0(static_cast<uint8_t*>(esi8) + 0x44, edi, 0);
+    ext_00466BA0(static_cast<uint8_t*>(esi8) + 0x44, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(edi)), 0);
 
     *reinterpret_cast<uint32_t*>(L + 0x3C) = 0xFFFFFFFFu;
     ext_004AEFF0(L + 0x20);

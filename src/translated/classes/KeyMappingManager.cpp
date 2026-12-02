@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/KeyMappingManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "KeyMappingManager.h"
 #include <cstdlib>
 #include <new>
@@ -25,8 +26,6 @@ std::string fn_0042E920(const void* /*self*/) {
 
 // [0x004272F0] KeyMappingManager::vfunc_9 (126 bytes)
 namespace lift_004272F0 {
-extern void ext_00663DB0(const char* filename); // ensureParentDirectories
-extern void ext_00663110(const char* filename, const void* data); // writeStringToFile
 
 extern uint32_t mem_00924FE8; // MSVCP80!basic_string::basic_string()
 extern uint32_t mem_00924FF4; // MSVCP80!basic_string::~basic_string()
@@ -49,7 +48,7 @@ extern void __fastcall fn_004272F0(void* self, void* edx, const char* filename, 
     const VFunc4Fn vfunc4 = *reinterpret_cast<VFunc4Fn*>(static_cast<uint8_t*>(vtable) + 0x10);
     vfunc4(self, nullptr, str_buf, 1);
 
-    ext_00663110(filename, str_buf);
+    ext_00663110(filename, reinterpret_cast<const std::string*>(str_buf));
 
     using StringDtorFn = void(__fastcall*)(void* self, void* edx);
     (*reinterpret_cast<StringDtorFn*>(&mem_00924FF4))(str_buf, nullptr);
@@ -65,11 +64,6 @@ namespace lift_00428470 {
 // @field KeyMappingManager +0x2c void* field_0x2C
 // @field KeyMappingManager +0x34 void* field_0x34
 
-extern void* __thiscall ext_00640110(void* self, uint32_t key); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void* __thiscall ext_00427BF0(void* self, void* arg0); // serializeFilteredEntries
-extern void __thiscall ext_00420680(void* self); // TreeIterator::increment
 
 extern uint32_t mem_00A9F5A8;
 extern uint32_t mem_00A9F018;
@@ -93,10 +87,10 @@ void* __thiscall fn_00428470(void* self, void* parent) {
     void* slot;
     const void* name_str;
     if (mem_00924FEC(str_obj)) {
-        slot = ext_00640110(parent, mem_00A9F5A8);
+        slot = ext_00640110(parent, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5A8)));
         name_str = mem_00ACDAB0;
     } else {
-        slot = ext_00640110(parent, mem_00A9F5A8);
+        slot = ext_00640110(parent, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5A8)));
         name_str = str_obj;
     }
     ext_00427550(&slot, mem_00924FF0(const_cast<void*>(name_str)));
@@ -161,18 +155,6 @@ extern void* mem_00924FD8;      // MSVCP80 string operator+= IAT slot
 extern void* mem_00924ED0;      // MSVCP80 string operator+= (const char*) IAT slot
 extern void* mem_00924FF0;      // MSVCP80 string c_str IAT slot
 
-extern uint32_t ext_0063EFE0(void* self, uint32_t key); // findItemByName
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
-extern void ext_0042BD00(void* self, void* a1, uint32_t a2, void* a3); // KeyMappingManager::insertMatchingEntries_0042BD00
-extern void ext_00428560(void* self, uint32_t a1, void* a2); // KeyMappingManager::populateAndValidateEntries
-extern void* ext_0042C600(void* self, const void* name, const void* value); // KeyMappingManager::insertUniqueBinding
-extern void ext_00428130(void* self, void* arg); // buildAcceleratorTable_00428130
-extern uint32_t ext_00420600(uint32_t arg); // StaticInitOnce_00420600
-extern void* ext_0041FF30(void* self, uint32_t arg1); // ConstructDecoratedExceptionMessage_0041FF30
-extern void ext_006A6DD2(void* exc, uint32_t throw_info); // thunk_MSVCR80__CxxThrowException
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
-extern void ext_006A5E60(void* p); // thunk_MFC80_ord_1123
 
 static inline void* as_ptr(uint32_t v) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
@@ -194,7 +176,7 @@ static inline uint32_t addr_of(const void* p) {
 // @field KeyMappingManager +0x34 std::string field_0x34
 void fn_0042E4B0(void* self, void* arg1) {
     // Resolve the named item from arg1 and assign its string into this+0x34.
-    uint32_t item0 = ext_0063EFE0(arg1, mem_00A9F5A8);
+    uint32_t item0 = ext_0063EFE0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F5A8)));
     ext_004275E0(static_cast<uint8_t*>(self) + 0x34, as_ptr(item0));
 
     // C = arg1 + 0x24: container whose [+4]=last, [+8]=end.
@@ -231,7 +213,7 @@ void fn_0042E4B0(void* self, void* arg1) {
 
         // key = item->vfunc[2]() for the item resolved from this slot's entry.
         uint32_t entry = lift_field<uint32_t>(as_ptr(slot), 0);
-        uint32_t item = ext_0063EFE0(as_ptr(entry), mem_00A9F838);
+        uint32_t item = ext_0063EFE0(as_ptr(entry), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         ext_004275E0(&key, as_ptr(item));
 
         // Virtual check on the embedded sub-object at this+0x24.
@@ -242,23 +224,23 @@ void fn_0042E4B0(void* self, void* arg1) {
 
         if (ok == 0) {
             // Throw path: build the exception object and raise it.
-            uint32_t guard = ext_00420600(0x00ACDAB0u);
+            uint32_t guard = (static_cast<void>(0x00ACDAB0u), ext_00420600());
             alignas(8) uint8_t exc[0x40] = {};
-            ext_0041FF30(exc, guard);
-            ext_006A6DD2(exc, 0x009D3748u);
+            ext_0041FF30(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(guard)), static_cast<const void*>(nullptr));
+            ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
             std::abort(); // ext_006A6DD2 never returns
         }
 
         // Build a temporary map-like container from the matched entries.
         alignas(8) uint8_t tmp40[0x24] = {};
-        ext_0042BD00(tmp40, self, ok, &key);
+        ext_0042BD00(tmp40, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self)), reinterpret_cast<void*>(static_cast<uintptr_t>(ok)), &key);
 
         if (slot >= lift_field<uint32_t>(C, 8)) {
             invalid_param_noinfo();
         }
-        ext_00428560(tmp40, entry, self);
+        ext_00428560(tmp40, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(entry)), self);
 
-        ext_0042C600(sub, &key, tmp40);
+        ext_0042C600(sub, reinterpret_cast<const std::string*>(&key), tmp40);
 
         // Cleanup of tmp40: its string at +0x14, then its 0x24-byte entry vector at +0x08..+0x10.
         reinterpret_cast<String*>(tmp40 + 0x14)->~String();

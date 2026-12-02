@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/MagnetJointData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_MagnetJointData.h"
 #include <cstddef>
 #include <cstdint>
@@ -30,8 +31,6 @@ namespace lift_005F0FA0 {
 // @field NMData::MagnetJointData +0x148 uint8_t field_0x148
 
 
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_005F0AE0(void* self); // NMData::MagnetJointData::ctor_005F0AE0
 
 extern void* __thiscall fn_005F0FA0(uint8_t* self_off_c) {
     uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x318));
@@ -84,9 +83,7 @@ namespace lift_005EE590 {
 // @field NMData::MagnetJointData +0x184 void* field_0x184
 // @field NMData::MagnetJointData +0x2FC uint32_t field_0x2FC
 // Known callee 0x005EDFD0: NMData::FixedPathJointData::vfunc_33 (thiscall, no stack args)
-extern void __thiscall ext_005EDFD0(void* self); // NMData::FixedPathJointData::vfunc_33
 // Known callee 0x00587920: sub_00587920 (thiscall, two stack args: (value, 0))
-extern void __thiscall ext_00587920(void* self, void* value, uint32_t flag); // Node::addChild
 
 // @field NMData::SkeletalJointData +0x17C void* field_0x17c
 // @field NMData::SkeletalJointData +0x180 void* field_0x180
@@ -108,17 +105,14 @@ void fn_005EE590(void* self) {
 
     lift_field<uint32_t>(self, 0x2FC) = 0x0;
 
-    ext_00587920(self, lift_field<void*>(self, 0x180), 0);
-    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), 0);
+    ext_00587920(self, lift_field<void*>(self, 0x180), static_cast<uint8_t>(0));
+    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), static_cast<uint8_t>(0));
 }
 } // namespace lift_005EE590
 
 // [0x005E2AB0] NMData::MagnetJointData::vfunc_54 (128 bytes)
 namespace lift_005E2AB0 {
 // Callees (signatures inferred from the call sites: __thiscall(this, arg) / cdecl(arg)).
-extern void ext_005B5780(void* self, uint32_t arg);   // sub_005B5780: static-object init, called with size 0xC
-extern void ext_005E0380(void* self, void* arg);      // sub_005E0380: called on this with &mem_00B45E10
-extern void ext_006A6C87(void* fn);                   // sub_006A6C87: registers 0x0091E470 (atexit-style)
 
 // Globals
 extern uint8_t mem_00B45E10;   // static object returned by this function
@@ -160,13 +154,9 @@ void* fn_005E2AB0(void* self) {
 namespace lift_005F3370 {
 // Callees (signatures taken from the call sites: stack args pushed in order, callee/caller cleanup as observed).
 // NMData::NullRelationshipData::vfunc_21: thiscall(this, arg), one stack arg, callee cleans (ret 4).
-extern void __thiscall ext_005F2970(void* self, void* arg); // NMData::NullRelationshipData::vfunc_21
 // sub_0063EFE0: thiscall(this=arg, const char* name), returns uint32 (found item or sentinel), callee cleans.
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // parseIntFromStringProp: cdecl(int* out, uint32_t* key); caller cleans 8 bytes (add esp,8 after the call).
-extern void ext_0053F5F0(int* out, uint32_t* key); // parseIntFromStringProp
 // sub_00587920: thiscall(this, a, b), two stack args, callee cleans (ret 8).
-extern void __thiscall ext_00587920(void* self, void* a, int b); // Node::addChild
 
 // .rdata string literals referenced by the function (contents not recovered here).
 extern const char mem_0096AFD8[]; // "fixedCoordsRaw"
@@ -205,11 +195,11 @@ static inline void call_vslot1(void* obj, size_t slot_off, void* arg) {
 extern void __thiscall fn_005F3370(void* self, void* arg) {
     uint8_t* const self_bytes = static_cast<uint8_t*>(self);
 
-    ext_005F2970(self, arg);
+    ext_005F2970(reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(arg));
 
     uint32_t found = ext_0063EFE0(arg, mem_0096AFD8);
     int out = 0;
-    ext_0053F5F0(&out, &found);
+    (static_cast<void>(&found), ext_0053F5F0(&out));
     lift_field<uint32_t>(self, 0x2FC) = static_cast<uint32_t>(out);
 
     // Object A = field_0x17c: vslot 0x54(arg).
@@ -240,8 +230,8 @@ extern void __thiscall fn_005F3370(void* self, void* arg) {
     mem_00924FF4(&tmp3);
 
     // sub_00587920(this=self, C, 0) then sub_00587920(this=A, D, 0).
-    ext_00587920(self, lift_field<void*>(self, 0x180), 0);
-    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), 0);
+    ext_00587920(self, lift_field<void*>(self, 0x180), static_cast<uint8_t>(0));
+    ext_00587920(lift_field<void*>(self, 0x17C), lift_field<void*>(self, 0x184), static_cast<uint8_t>(0));
 }
 } // namespace lift_005F3370
 
@@ -249,15 +239,10 @@ extern void __thiscall fn_005F3370(void* self, void* arg) {
 namespace lift_005EC320 {
 // Callees (x86 thiscall/cdecl conventions are preserved by argument order here).
 // ext_006404E0: thiscall(self=arg, const char* literal) -> returns object pointer.
-extern void* __thiscall ext_006404E0(void* self, const void* s); // createChild_006404E0
 // ext_005EB5A0 = NMData::RelationshipData::vfunc_22: thiscall(self, void* arg), result unused.
-extern void __thiscall ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
 // ext_00640110: thiscall(self, const void* value) -> returns object pointer.
-extern void* __thiscall ext_00640110(void* self, const void* value); // findOrCreateChild_00640110
 // Known callee 0x00640A80: ResetChildNameFromBool. Caller pushes (obj, flag).
-extern void ext_00640A80(void* obj, uint8_t flag); // ResetChildNameFromBool
 // Known callee 0x00640AA0: ResetChildFromFormattedId. Caller pushes (a, b).
-extern void ext_00640AA0(void* a, uint32_t b); // ResetChildFromFormattedId
 
 // Data referenced by the original asm.
 extern const char mem_0096AFE8[];   // literal pushed at 0x005EC329
@@ -278,10 +263,10 @@ using VFnThisBool = uint8_t (*)(void* self);              // vtable +0x70 (slot 
 // @field NMData::MagnetJointData +0x190 void* field_0x190
 // @field NMData::MagnetJointData +0x2FC uint32_t field_0x2FC
 void* fn_005EC320(void* self, void* arg) {
-    void* obj = ext_006404E0(arg, mem_0096AFE8);
+    void* obj = ext_006404E0(arg, reinterpret_cast<const char*>(mem_0096AFE8));
     ext_005EB5A0(self, obj);
 
-    void* r = ext_00640110(obj, mem_0096AFD8);
+    void* r = ext_00640110(obj, reinterpret_cast<const char*>(mem_0096AFD8));
     ext_00640AA0(r, lift_field<uint32_t>(self, 0x2FC));
 
     // Three child objects: each vtable slot 22 is invoked with (obj).
@@ -310,8 +295,8 @@ void* fn_005EC320(void* self, void* arg) {
             changed = lift_field<uint8_t>(peer, 0x178) != lift_field<uint8_t>(self, 0x178);
         }
         if (changed) {
-            void* e = ext_00640110(obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F724)));
-            ext_00640A80(e, lift_field<uint8_t>(self, 0x178));
+            void* e = ext_00640110(obj, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F724))));
+            (static_cast<void>(lift_field<uint8_t>(self, 0x178)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(e))));
         }
     }
 

@@ -1,17 +1,16 @@
 // Translated C++20 unit: src/translated/classes/NMCamIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0055D640] NMCamIO::vfunc_3 (37 bytes)
 namespace lift_0055D640 {
-extern void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
-extern void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
 extern const char mem_0092FE1C[]; // "NMCAM"
 
 // @name NMCamIO::vfunc_3
 // @class NMCamIO
 // @summary Auto-lifted identical-shape clone of 0x005731A0 (OBJIO::vfunc_3).
 void* fn_0055D640(void* self, void* arg) {
-    void* resolved = ext_00640390(arg, mem_0092FE1C, 0);
+    void* resolved = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, mem_0092FE1C, 0)));
     ext_00553720(self, resolved);
     return arg;
 }
@@ -25,25 +24,15 @@ struct MsvcString {
 };
 
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (operator new thunk into MFC80!ord_762)
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x005DDAE0: sub_005DDAE0 (thiscall, takes freshly allocated object)
-extern void* __thiscall ext_005DDAE0(void* self); // NMData::CameraData::CameraData
 // Known callee 0x00476DB0: sub_00476DB0 (thiscall, takes freshly allocated object)
-extern void* __thiscall ext_00476DB0(void* self); // NMCamIO::call_AnimatableTransform
 // Known callee 0x0067E650: Unknown::initTransformFromFloat (sets bottom row of 4x4 matrix at self)
-extern void __thiscall ext_0067E650(void* self); // initTransformFromFloat
 // Known callee 0x00587920: Node::addChild
-extern void __thiscall ext_00587920(void* self, void* child, int32_t addToList); // Node::addChild
 // Known callee 0x00468180: sub_00468180 (returns global pointer from mem_00AD7CD8)
-extern void* __cdecl ext_00468180(void); // getGlobal_00AD7CD8
 // Known callee 0x0058A200: Unknown::BuildLabelFromTableEntry_0058A200
-extern void* __thiscall ext_0058A200(void* self, void* out, int32_t idx); // BuildLabelFromTableEntry_0058A200
 // Known callee 0x00594000: sub_00594000 (returns global pointer from mem_00B40D08)
-extern void* __cdecl ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x005DF5C0: TreeMap::findValue
-extern void* __thiscall ext_005DF5C0(void* self, MsvcString key); // TreeMap::findValue
 // Known callee 0x0065C660: sub_0065C660 (stores address of mem_00928E8C into +0x0)
-extern void __thiscall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 extern const float mem_00957754; // 1.570796f
 extern uintptr_t mem_00B40640;
@@ -65,7 +54,7 @@ void fn_0055D770(void* self) {
     auto* edi = static_cast<uint8_t*>(self);
 
     // Allocate 0x2C8-byte object and wrap it; swap into self->+0x46c.
-    void* newObj = ext_006A5C62(0x2c8);
+    void* newObj = ext_006A5C62(static_cast<uint32_t>(0x2c8));
     uint8_t* ebp = nullptr;
     if (newObj != nullptr) {
         ebp = static_cast<uint8_t*>(ext_005DDAE0(newObj));
@@ -79,7 +68,7 @@ void fn_0055D770(void* self) {
 
     uint8_t* esi = nullptr;
     if (lift_field<uint8_t>(edi, 0x70) == 0) {
-        void* obj2 = ext_006A5C62(0x154);
+        void* obj2 = ext_006A5C62(static_cast<uint32_t>(0x154));
         if (obj2 != nullptr) {
             esi = static_cast<uint8_t*>(ext_00476DB0(obj2));
         }
@@ -88,7 +77,7 @@ void fn_0055D770(void* self) {
         void* p4 = lift_field<void*>(esi, 4);
         auto fn = reinterpret_cast<void*(*)(void*, float)>(lift_field<uintptr_t>(p4, 0xc));
         void* r = fn(reinterpret_cast<void*>(mem_00B40640), c);
-        ext_0067E650(r);
+        ext_0067E650(r, 0.0f);
 
         MsvcString keyA;
         reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(&keyA, mem_0095853C);
@@ -99,11 +88,11 @@ void fn_0055D770(void* self) {
 
         void* oldChild = lift_field<void*>(edi, 0x46c);
         lift_field<void*>(edi, 0x46c) = nullptr;
-        ext_00587920(esi, oldChild, 1);
+        ext_00587920(esi, oldChild, static_cast<uint8_t>(1));
     }
 
     // Shared tail: refresh the object at +0x158 from the vtable of the object reached via ext_00468180.
-    void* g = ext_00468180();
+    void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
     void* a = lift_field<void*>(g, 0x14);
     void* b = lift_field<void*>(a, 0x30);
     void** vt2 = *reinterpret_cast<void***>(b);
@@ -125,9 +114,9 @@ void fn_0055D770(void* self) {
             ext_0058A200(ebp, &label, i);
             MsvcString key;
             reinterpret_cast<void(__thiscall*)(void*, const void*)>(mem_00924FE0)(&key, &label);
-            void* sub = ext_00594000();
+            void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
             void* table = lift_field<void*>(sub, 0x26c);
-            void* found = ext_005DF5C0(static_cast<uint8_t*>(table) + 8, key);
+            void* found = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(key), ext_005DF5C0(static_cast<uint8_t*>(table) + 8))));
             if (found != nullptr) {
                 float inv = 1.0f / fv;
                 void** fvt = *reinterpret_cast<void***>(found);
@@ -142,13 +131,13 @@ void fn_0055D770(void* self) {
     esi = nullptr;
 
     if (lift_field<uint8_t>(edi, 0x70) == 0) {
-        void* sub = ext_00594000();
-        ext_00587920(sub, esi, 1);
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00587920(sub, esi, static_cast<uint8_t>(1));
     } else {
         void* old2 = lift_field<void*>(edi, 0x46c);
         lift_field<void*>(edi, 0x46c) = nullptr;
-        void* sub = ext_00594000();
-        ext_00587920(sub, old2, 1);
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        ext_00587920(sub, old2, static_cast<uint8_t>(1));
     }
 
     // Marker object at the stack slot: vptr-like header points at mem_0095841C.

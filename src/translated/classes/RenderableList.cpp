@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RenderableList.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0054C160]
 namespace lift_0054C160 {

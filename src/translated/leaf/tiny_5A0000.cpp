@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/leaf/tiny_5A0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 extern "C" int mem_0095EEC8;
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 extern "C" int mem_0095EEF4;
 
 // [0x005AA2A0] sub_005AA2A0 (11 bytes)

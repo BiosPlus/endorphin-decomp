@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/RangeDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "RangeDialog.h"
 #include <cstdint>
 
@@ -16,12 +17,6 @@ namespace lift_00449630 {
     extern void* mem_00924FF0; // MSVCP80!std::string::c_str
     extern void* mem_00924FF4; // MSVCP80!std::string::~basic_string
 
-    int __thiscall ext_004490F0(void* self);
-    int __thiscall ext_00449160(void* self);
-    void __thiscall ext_004491D0(void* self, int32_t* value);
-    void __thiscall ext_00449220(void* self, int32_t* value);
-    void* __cdecl ext_00404F00(void* out_str, int32_t value);
-    void __thiscall ext_006A5F50(void* cwnd, const char* text);
 
 void __thiscall fn_00449630(void* self, uint32_t control_id) {
     uint8_t* spin_base = reinterpret_cast<uint8_t*>(self);
@@ -52,12 +47,6 @@ void __thiscall fn_00449630(void* self, uint32_t control_id) {
 
 // [0x00449720]
 namespace lift_00449720 {
-int32_t __thiscall ext_004490F0(void* self);
-int32_t __thiscall ext_00449160(void* self);
-void __thiscall ext_004491D0(void* self, int32_t* value);
-void __thiscall ext_00449220(void* self, int32_t* value);
-void* __cdecl ext_00404F00(void* out_str, int32_t value);
-void __thiscall ext_006A5F50(void* self, const char* text);
 
 extern void* mem_00924FF0;
 extern void* mem_00924FF4;
@@ -73,7 +62,7 @@ void __thiscall fn_00449720(void* self, int32_t control_id) {
     uint8_t str_buf[28];
 
     if (control_id == 0x49B) {
-        int32_t val = ext_004490F0(dialog) + 1;
+        int32_t val = static_cast<int32_t>(ext_004490F0(dialog)) + 1;
         ext_004491D0(dialog, &val);
         void* s = ext_00404F00(str_buf, val);
         auto c_str_fn = reinterpret_cast<const char* (__thiscall*)(void*)>(mem_00924FF0);
@@ -81,7 +70,7 @@ void __thiscall fn_00449720(void* self, int32_t control_id) {
         auto dtor_fn = reinterpret_cast<void (__thiscall*)(void*)>(mem_00924FF4);
         dtor_fn(str_buf);
     } else if (control_id == 0x49C) {
-        int32_t val = ext_00449160(dialog) + 1;
+        int32_t val = static_cast<int32_t>(ext_00449160(dialog)) + 1;
         ext_00449220(dialog, &val);
         void* s = ext_00404F00(str_buf, val);
         auto c_str_fn = reinterpret_cast<const char* (__thiscall*)(void*)>(mem_00924FF0);
@@ -95,11 +84,6 @@ void __thiscall fn_00449720(void* self, int32_t control_id) {
 // [0x00449460]
 namespace lift_00449460 {
 // Thunks into MFC80 / helpers (direct calls).
-extern void ext_006A5FC8(); // thunk_MFC80_ord_4580
-extern void* ext_006A5EDE(); // thunk_MFC80_ord_1084
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
-extern void ext_006A5E4E(void* self, void* arg1, int a2, int a3, int a4, int a5, int a6); // thunk_MFC80_ord_6065
 
 // IAT slots.
 extern int mem_0092565C;  // IAT slot: USER32!LoadIconA
@@ -123,16 +107,16 @@ using StringDtorFn = void(__thiscall*)(void* self);
 // @field RangeDialog +0x128 int32_t field_0x128
 // @field RangeDialog +0x12C int32_t field_0x12c
 int fn_00449460(void* self) {
-    ext_006A5FC8();
+    ext_006A5FC8(static_cast<void*>(nullptr));
 
     // Big icon: LoadIconA(app->hInstance, MAKEINTRESOURCE(0xFC))
-    void* app = ext_006A5EDE();
+    void* app = ext_006A5EDE(static_cast<void*>(nullptr));
     void* hInst = lift_field<void*>(app, 0x8);
     auto loadIcon = reinterpret_cast<LoadIconFn>(static_cast<uintptr_t>(mem_0092565C));
     void* bigIcon = loadIcon(hInst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xFC)));
 
     // Small icon: LoadIconA(app->hInstance, MAKEINTRESOURCE(0xFD))
-    app = ext_006A5EDE();
+    app = ext_006A5EDE(static_cast<void*>(nullptr));
     hInst = lift_field<void*>(app, 0x8);
     void* smallIcon = loadIcon(hInst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xFD)));
 
@@ -169,9 +153,9 @@ int fn_00449460(void* self) {
 
     // Controls at +0xCC and +0x124 each get MFC call with the matching edit pointer, 6 stack args.
     void* ctrlC = lift_field<void*>(self, 0xCC);
-    ext_006A5E4E(ctrlC, static_cast<uint8_t*>(self) + 0x78, 0, 0, 0, 0, 3);
+    ext_006A5E4E(ctrlC, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x78)), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(3));
     void* ctrlD = lift_field<void*>(self, 0x124);
-    ext_006A5E4E(ctrlD, static_cast<uint8_t*>(self) + 0xD0, 0, 0, 0, 0, 3);
+    ext_006A5E4E(ctrlD, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0xD0)), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(3));
 
     return 1;
 }

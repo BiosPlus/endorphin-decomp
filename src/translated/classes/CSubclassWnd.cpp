@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CSubclassWnd.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CSubclassWnd.h"
 
 // [0x00458F00] CSubclassWnd::vfunc_1 (216 bytes)

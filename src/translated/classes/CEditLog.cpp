@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/classes/CEditLog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "CEditLog.h"
 
 // [0x004157D0] CEditLog::vfunc_4 (59 bytes)
 namespace lift_004157D0 {
 // Known callee 0x00458E10: Unknown::sendMessageToWindow (Sends the global message id mem_00AD3E2C to the window handle stored at +0x1C, passing self as lParam and 0 as wParam.)
-extern void ext_00458E10(void* self); // sendMessageToWindow
 // Known callee 0x00459100: Unknown::installSubclassWndProc (If not already subclassed and hwnd is a valid window, installs a trampoline as the window's WndProc. Returns TRUE on success, FALSE otherwise.)
-extern BOOL ext_00459100(void* self, HWND hwnd, BOOL notifyParentIfChild); // installSubclassWndProc
 // USER32!SendMessageA IAT slot (resolved at runtime).
 extern int mem_00925694;
 
@@ -107,10 +106,6 @@ namespace lift_00415CA0 {
 // @field CEditLog +0x28 uint8_t field_0x28
 
 
-extern void __thiscall ext_00415810(void* self); // thunk_sendMessageToWindow
-extern uint8_t __thiscall ext_00415820(void* self, uint32_t a1); // flushPendingText
-extern void __thiscall ext_00415C70(void* self, uint32_t a1); // commitPendingText
-extern int __thiscall ext_00458F00(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t* a4); // CSubclassWnd::vfunc_1
 
 extern uint32_t (__stdcall *mem_00925664)(uint32_t hWnd, uint32_t nIDEvent, uint32_t uElapse, void* lpTimerFunc);
 
@@ -126,7 +121,7 @@ extern int __thiscall fn_00415CA0(void* self, uint32_t a1, uint32_t a2, uint32_t
         if (lift_field<uint8_t>(self, 0x28) != 0) {
             return 1;
         }
-        return ext_00458F00(self, a1, a2, a3, a4);
+        return ext_00458F00(self, a1, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), a3, a4);
     }
 
     if (a1 == 0x113) {
@@ -135,7 +130,7 @@ extern int __thiscall fn_00415CA0(void* self, uint32_t a1, uint32_t a2, uint32_t
     }
 
     if (a1 == 0x5F4) {
-        if (ext_00415820(self, 0) == 0 && lift_field<uint32_t>(self, 0x20) == 0) {
+        if (static_cast<uint8_t>(ext_00415820(self, ((0) != 0))) == 0 && lift_field<uint32_t>(self, 0x20) == 0) {
             uint32_t hWnd = lift_field<uint32_t>(self, lifted_layout::CEditLog_Fields::kOffset_m_hWnd);
             uint32_t elapse = lift_field<uint32_t>(self, 0x24);
             lift_field<uint32_t>(self, 0x20) = mem_00925664(hWnd, 0x1267, elapse, nullptr);
@@ -143,6 +138,6 @@ extern int __thiscall fn_00415CA0(void* self, uint32_t a1, uint32_t a2, uint32_t
         return 1;
     }
 
-    return ext_00458F00(self, a1, a2, a3, a4);
+    return ext_00458F00(self, a1, reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), a3, a4);
 }
 } // namespace lift_00415CA0

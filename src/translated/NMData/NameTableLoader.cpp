@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/NMData/NameTableLoader.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void ext_004EBC80(void* self, void* a, void* b); // lookupNamedStringAndDispatch_004EBC80
 
 // [0x0049CCC0] NMData::NameTableLoader::vfunc_1 (20 bytes)
 // @name NMData::NameTableLoader::vfunc_1

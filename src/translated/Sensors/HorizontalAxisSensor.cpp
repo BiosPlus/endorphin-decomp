@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Sensors/HorizontalAxisSensor.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Sensors_HorizontalAxisSensor.h"
 #include <cmath>
 #include <cstdint>
@@ -10,7 +11,6 @@
 // @field Sensors::HorizontalAxisSensor +0x30 float[3] output_vec
 // @field Sensors::HorizontalAxisSensor +0x44 void* elements_begin
 // @field Sensors::HorizontalAxisSensor +0x48 void* elements_end
-extern "C" float* ext_0067B7F0(void* scratch); // normalizeVec3ReturnSelf
 // 32-bit target layout: pointer fields are stored as uint32_t so the
 // element stride is 0x10 even when compiled on a 64-bit host.
 struct HorizontalAxisElem {
@@ -43,8 +43,6 @@ struct Vec3 {
 using VFunc5 = Vec3* (__thiscall*)(void* self, void* arg);
 using InvalidParamFn = void (*)(void);
 
-extern Vec3* __thiscall ext_0067B7F0(Vec3* self); // normalizeVec3ReturnSelf
-extern void ext_006A7250(void); // thunk_MSVCR80__CIsqrt
 extern InvalidParamFn mem_00925134; // "P{b"
 extern uint32_t mem_00993838;
 
@@ -75,7 +73,7 @@ void __thiscall fn_0062BDC0(void* self) {
     float len = std::sqrt(sum.x * sum.x + sum.y * sum.y + sum.z * sum.z);
     float threshold = *reinterpret_cast<const float*>(&mem_00993838);
     if (len == threshold) {
-        Vec3* res = ext_0067B7F0(&sum);
+        Vec3* res = (ext_0067B7F0(&sum), static_cast<Vec3*>(nullptr));
         lift_field<float>(self, lifted_layout::Sensors_HorizontalAxisSensor_Fields::kOffset_output_vec) = res->x;
         lift_field<float>(self, 0x34) = res->y;
         lift_field<float>(self, 0x38) = res->z;

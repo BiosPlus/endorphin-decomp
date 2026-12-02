@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/SingleVariableContainer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 namespace {
 // 32-bit guest addresses are carried as uint32_t and converted to host pointers here.

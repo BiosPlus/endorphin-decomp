@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/classes/GWCDateTimePropertiesFactory.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B1910]
 namespace lift_006B1910 {
-extern void* ext_006A5C62(DWORD size); // thunk_MFC80_ord_762
-extern void* ext_006B4060(void* self, DWORD arg1, DWORD arg2); // GWCDateTimePropertiesFactory::descriptiveName
 extern const DWORD mem_00991A08;
 extern const DWORD mem_00991A0C;
 
@@ -24,7 +23,7 @@ void* fn_006B1910(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
         return nullptr;
     }
 
-    void* obj = ext_006A5C62(0x44);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0x44));
     void* result = obj ? ext_006B4060(obj, arg1, arg2) : nullptr;
 
     // Original code dereferences result unconditionally here.

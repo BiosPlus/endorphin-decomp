@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/RangeMarker.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00441D40] MultiTrackView::RangeMarker::vfunc_1 (228 bytes)
 namespace lift_00441D40 {
@@ -12,13 +13,9 @@ inline R lift_vcall(void* obj, A... args) {
 }
 
 // Known callee 0x00441020: GetStringLiteral_00440680 (Returns the address of the read-only string "$aj" in .rdata.)
-extern intptr_t ext_00441020(); // GetStringLiteral_00440680
 // Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (Adds the double constant at mem_0092BD70 to the double at this+0x58 and returns the result converted to a 32-bit int.)
-extern int32_t ext_00441040(void* self); // addConstantAndTruncateToInt
 // Known callee 0x0066A180 (145 bytes): thiscall, returns int32 in eax.
-extern int32_t ext_0066A180(void* self); // floatRgbToColorRef
 // Known callee 0x006A6172: thunk_MFC80_ord_2264 (IAT jump thunk forwarding to MFC80!ord_2264.)
-extern void ext_006A6172(void* self, int32_t* range, int32_t value); // thunk_MFC80_ord_2264
 // Rodata double constant read by fadd qword ptr [0x92BD70].
 extern const double mem_0092BD70; // 1e-11
 
@@ -29,7 +26,7 @@ extern const double mem_0092BD70; // 1e-11
 // @field MultiTrackView::RangeMarker +0x48 void* field_0x48
 // @field MultiTrackView::RangeMarker +0x70 void* field_0x70
 int32_t* fn_00441D40(void* self, int32_t* out, void* obj, int32_t* range) {
-    const int32_t lhs = static_cast<int32_t>(ext_00441020());
+    const int32_t lhs = static_cast<int32_t>(static_cast<intptr_t>(ext_00441020(static_cast<void*>(nullptr))));
     const int32_t rhs = ext_00441040(self);
     if (lhs == rhs) {
         lift_vcall<void, 2>(self, out, obj, range);
@@ -57,8 +54,8 @@ int32_t* fn_00441D40(void* self, int32_t* out, void* obj, int32_t* range) {
 
     // this for the callee is the first dword of the object at this->+0x70
     void* sub_this = lift_field<void*>(lift_field<void*>(self, 0x70), 0);
-    const int32_t sv = ext_0066A180(sub_this);
-    ext_006A6172(obj, &arr[1], sv);
+    const int32_t sv = static_cast<int32_t>(ext_0066A180(sub_this));
+    ext_006A6172(obj, reinterpret_cast<const RECT*>(&arr[1]), static_cast<uint32_t>(sv));
 
     out[0] = arr[0];
     out[1] = arr[1];

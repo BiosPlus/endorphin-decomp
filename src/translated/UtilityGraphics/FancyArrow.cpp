@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/FancyArrow.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00538D40] UtilityGraphics::FancyArrow::vfunc_22 (255 bytes)
 namespace lift_00538D40 {
-extern void ext_0063E02A(void* quad, GLdouble base, GLdouble top, GLdouble height, GLint slices, GLint stacks); // thunk_GLU32_gluCylinder
-extern void ext_0063E024(void* quad, GLdouble inner, GLdouble outer, GLint slices, GLint loops); // thunk_GLU32_gluDisk
 
 extern void (*mem_00925414)(void);                      // OPENGL32!glPushMatrix
 extern void (*mem_009253D0)(GLfloat, GLfloat, GLfloat); // OPENGL32!glTranslatef
@@ -32,13 +31,13 @@ void fn_00538D40(void* self, uint32_t stack_arg) {
     const double len1 = static_cast<double>(len) * mem_00955108;
     const double len2 = static_cast<double>(len) * mem_00955100;
 
-    ext_0063E02A(quad, 0.0, static_cast<GLdouble>(r1), len1, slices, 1);
+    ext_0063E02A(quad, static_cast<double>(0.0), static_cast<double>(static_cast<GLdouble>(r1)), static_cast<double>(len1), static_cast<int32_t>(slices), static_cast<int32_t>(1));
 
     mem_00925414(); // glPushMatrix
     mem_009253D0(0.0f, 0.0f, static_cast<GLfloat>(len1));
     ext_0063E024(quad, 0.0, static_cast<GLdouble>(r1), slices, 1);
 
-    ext_0063E02A(quad, 0.0, static_cast<GLdouble>(r2), len2, slices, 1);
+    ext_0063E02A(quad, static_cast<double>(0.0), static_cast<double>(static_cast<GLdouble>(r2)), static_cast<double>(len2), static_cast<int32_t>(slices), static_cast<int32_t>(1));
     mem_009253D0(0.0f, 0.0f, static_cast<GLfloat>(len2));
     ext_0063E024(quad, 0.0, static_cast<GLdouble>(r2), slices, 1);
     mem_00925404(); // glPopMatrix

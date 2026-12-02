@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_600000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Lifted WIP: lifted/wip/fn_006036B0.cpp -> lifted/leaf/tiny_600000.cpp
 extern "C" int mem_0096F81C;
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 // @name VirtualSlot19Thunk
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 19 (offset +0x4C) with the same this pointer.
 // @field VTable +0x4C void* slot19
@@ -18,9 +17,7 @@ void fn_00603680(void* self) {
     target(self);
 }
 extern "C" int mem_0097215C;
-extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
 
-extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
 // @name VirtualSlot15Thunk
 // @class VTable
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 15 (offset +0x3C) with the same this pointer; the callee's result is passed through.

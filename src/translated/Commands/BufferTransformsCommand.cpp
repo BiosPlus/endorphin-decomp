@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/BufferTransformsCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -12,10 +13,9 @@ namespace lift_004816E0 {
 // @field FolderDialog +0x68 uint8_t field_0x68
 
 
-extern uint32_t ext_00480B00(uintptr_t arg0); // Commands::BufferTransformsCommand::copyBlocksToChildrenAndFlag
 
 uint32_t __thiscall fn_004816E0(uintptr_t self) {
-    return ext_00480B00(self + 0x50);
+    return (ext_00480B00(reinterpret_cast<void*>(static_cast<uintptr_t>(self + 0x50)), static_cast<void*>(nullptr)), static_cast<uint32_t>(0));
 }
 } // namespace lift_004816E0
 
@@ -28,10 +28,9 @@ namespace lift_004816F0 {
 // @field FolderDialog +0x68 uint8_t field_0x68
 
 
-extern uint32_t ext_00480B00(uintptr_t arg0); // Commands::BufferTransformsCommand::copyBlocksToChildrenAndFlag
 
 uint32_t __thiscall fn_004816F0(uintptr_t self) {
-    return ext_00480B00(self + 0x40);
+    return (ext_00480B00(reinterpret_cast<void*>(static_cast<uintptr_t>(self + 0x40)), static_cast<void*>(nullptr)), static_cast<uint32_t>(0));
 }
 } // namespace lift_004816F0
 

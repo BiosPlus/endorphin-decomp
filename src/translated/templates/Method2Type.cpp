@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/templates/Method2Type.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005B7F50]
 namespace lift_005B7F50 {
@@ -9,8 +10,6 @@ namespace lift_005B7F50 {
 // @field Unknown +0x00 uintptr_t field_0x00
 // @field Unknown +0x04 uintptr_t field_0x04
 
-extern void __fastcall ext_005B72A0(void* self, void* edx, uintptr_t arg1, uintptr_t arg2); // forwardIfChild
-extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 extern uint32_t mem_00B599BC;
 
 using VSlot5ThreeArg = uintptr_t(__fastcall*)(void* self, void* edx, uintptr_t a, uintptr_t b, uintptr_t c);
@@ -36,7 +35,7 @@ extern uintptr_t __stdcall fn_005B7F50(uintptr_t arg1, uintptr_t arg2, uintptr_t
     uintptr_t r2 = fnA(objA, nullptr, arg2, r1);
 
     // this = A->field_0x00 (object), forward r2 and A
-    ext_005B72A0(reinterpret_cast<void*>(A[0]), nullptr, r2, arg2);
+    (static_cast<void>(arg2), ext_005B72A0(reinterpret_cast<void*>(A[0]), 0, static_cast<DWORD>(r2)));
 
     // Zero out[0] and store mem_00B599BC into out[1]
     ext_00671F30(reinterpret_cast<uint32_t*>(arg2));
@@ -49,10 +48,8 @@ extern uintptr_t __stdcall fn_005B7F50(uintptr_t arg1, uintptr_t arg2, uintptr_t
 namespace lift_005C48E0 {
 // Known callee 0x005C30D0: sub_005C30D0 (Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).)
 // Signature: void __thiscall(void* self, DWORD stackArg0, DWORD stackArg1)
-extern void ext_005C30D0(void* self, DWORD stackArg0, DWORD stackArg1); // forwardIfChild
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
 // Signature: void __cdecl(uint32_t* out)
-extern void ext_00671F30(void* out); // initOutputBufferWithGlobal
 
 // @name ExprParser::Method2Type::vfunc_49
 // @class ExprParser::Method2Type<NMData::CollisionModelDataBase, NM::Vector3 const &, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addImpulseAtPostion(class NM::Vector3 const &, NM::Vector3 const &), 0}>
@@ -80,7 +77,7 @@ void* fn_005C48E0(void* out, void* a1, DWORD a2, void* a3) {
                  static_cast<DWORD>(reinterpret_cast<uintptr_t>(a1)));
 
     // Initialize the out buffer; the function returns `out` in eax.
-    ext_00671F30(out);
+    ext_00671F30(reinterpret_cast<uint32_t*>(out));
     return out;
 }
 } // namespace lift_005C48E0
@@ -88,9 +85,7 @@ void* fn_005C48E0(void* out, void* a1, DWORD a2, void* a3) {
 // [0x005C4890] ExprParser::Method2Type<NMData::CollisionModelDataBase, NM::Vector3 const &, NM::Vector3 const &, {protected: void __thiscall NMData::CollisionModelDataBase::addForceAtPostion(class NM::Vector3 const &, NM::Vector3 const &), 0}>::vfunc_49 (75 bytes)
 namespace lift_005C4890 {
 // Known callee 0x005C3070: ext_005C3070 (Auto-lifted identical-shape clone of 0x005B7260 (Unknown::forwardIfChild).)
-extern void ext_005C3070(void* self, uint32_t stackArg0, uint32_t stackArg1); // forwardIfChild
 // Known callee 0x00671F30: ext_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(void* out); // initOutputBufferWithGlobal
 
 // Virtual slot +0x14 with three stack args (callee-cleans) and a uint32 result.
 using VirtualCall3 = uint32_t(__thiscall*)(void* self, uint32_t a, uint32_t b, uint32_t c);
@@ -133,9 +128,9 @@ void* fn_005C4890(void* out, void* a1, uint32_t a2, void* a3) {
 
     // ECX = *a1 (this for ext_005C3070), stack args: r2 and the zero local.
     void* self = ptrAt(a1, 0x00);
-    ext_005C3070(self, r2, 0u);
+    ext_005C3070(self, static_cast<DWORD>(r2), static_cast<DWORD>(0u));
 
-    ext_00671F30(out);
+    ext_00671F30(reinterpret_cast<uint32_t*>(out));
     return out;
 }
 } // namespace lift_005C4890
@@ -146,8 +141,6 @@ namespace lift_0066C060 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TS(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CD30(void* self, uint32_t stackArg0); // ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TS(class NM::Vector3 const &, NM::Vector3 const &)>::buildIdentityPairAndDispatch_0067CD30
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -179,7 +172,7 @@ extern uint32_t fn_0066C060(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     uint32_t r1 = callSlot5(obj, a4, 0);
     uint32_t r2 = callSlot5(obj, a4, r1);
 
-    ext_0067CD30(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2);
+    ext_0067CD30(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2, static_cast<uint32_t>(0));
     ext_00671F30(out);
 
     return a2;
@@ -192,8 +185,6 @@ namespace lift_0066C100 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CDC0(void* self, uint32_t stackArg0); // ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>::buildIdentityPairAndDispatch
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -225,7 +216,7 @@ extern uint32_t fn_0066C100(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     uint32_t r1 = callSlot5(obj, a4, 0);
     uint32_t r2 = callSlot5(obj, a4, r1);
 
-    ext_0067CDC0(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2);
+    ext_0067CDC0(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2, static_cast<uint32_t>(0));
     ext_00671F30(out);
 
     return a2;
@@ -238,8 +229,6 @@ namespace lift_0066C150 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_SE(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CE50(void* self, uint32_t stackArg0); // ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_SE(class NM::Vector3 const &, NM::Vector3 const &)>::buildIdentityPairAndDispatch
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -271,7 +260,7 @@ extern uint32_t fn_0066C150(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     uint32_t r1 = callSlot5(obj, a4, 0);
     uint32_t r2 = callSlot5(obj, a4, r1);
 
-    ext_0067CE50(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2);
+    ext_0067CE50(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2, static_cast<uint32_t>(0));
     ext_00671F30(out);
 
     return a2;
@@ -284,8 +273,6 @@ namespace lift_0066C1B0 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_E(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CEE0(void* self, uint32_t stackArg0); // ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_E(class NM::Vector3 const &, NM::Vector3 const &)>::buildIdentityPairFromAnglesAndDispatch_0067CEE0
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -317,7 +304,7 @@ extern uint32_t fn_0066C1B0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     uint32_t r1 = callSlot5(obj, a4, 0);
     uint32_t r2 = callSlot5(obj, a4, r1);
 
-    ext_0067CEE0(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2);
+    ext_0067CEE0(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2, static_cast<uint32_t>(0));
     ext_00671F30(out);
 
     return a2;
@@ -330,8 +317,6 @@ namespace lift_0066C200 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067C940(void* self, uint32_t stackArg0); // ObjectInitWithSeededFloatFrame_0067C940
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -376,8 +361,6 @@ namespace lift_0066C250 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAnglesAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CA30(void* self, uint32_t stackArg0); // ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAnglesAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::ObjectInitWithSeededFloatFrame
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -422,8 +405,6 @@ namespace lift_0066C2B0 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CB20(void* self, uint32_t stackArg0); // ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::ObjectInitWithSeededFloatFrame
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -468,8 +449,6 @@ namespace lift_0066C300 {
 // @class ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>
 // @summary Auto-lifted identical-shape clone of 0x005B7E80 (ExprParser::Method2Type::vfunc_49).
 
-extern void ext_0067CC10(void* self, uint32_t stackArg0); // EulerAnglesComposeAndExtract_0067CC10
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -501,7 +480,7 @@ extern uint32_t fn_0066C300(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     uint32_t r1 = callSlot5(obj, a4, 0);
     uint32_t r2 = callSlot5(obj, a4, r1);
 
-    ext_0067CC10(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2);
+    ext_0067CC10(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), reinterpret_cast<const void*>(static_cast<uintptr_t>(r2)), static_cast<const void*>(nullptr));
     ext_00671F30(out);
 
     return a2;
@@ -516,8 +495,6 @@ namespace lift_00692380 {
 // @field Unknown +0x00 uint32_t field_0x00
 // @field Unknown +0x04 uint32_t field_0x04
 
-extern void __thiscall ext_004ECA90(void* self, uint32_t arg); // ExprParser::Method2Type::assignAtChecked_004ECA90
-extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 extern uint32_t mem_00B599BC;
 
 namespace {
@@ -542,7 +519,7 @@ extern uint32_t __stdcall fn_00692380(void* self, uint32_t a1, uint32_t a2, uint
     uint32_t r = fn(obj, nullptr, a3, a4, target, 0);
 
     // ext_004ECA90 is invoked on target with r as its single argument.
-    ext_004ECA90(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), r);
+    ext_004ECA90(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), static_cast<int32_t>(r), static_cast<void*>(nullptr));
 
     // Zero the out buffer at target (first dword) and store the global second dword.
     uint32_t* out = reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(target));
@@ -558,8 +535,6 @@ namespace lift_0066CCD0 {
 // @class ExprParser::Method2Type
 // @summary Evaluates two arguments (Vector3 const& and float), calls radArbitraryRotateE on the target Vector3, and initializes the void return value.
 
-extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
-extern void __thiscall ext_0067C6B0(void* self, const void* vec, float angle); // ExprParser::Method2Type::composeAxisRotationIntoEuler_0067C6B0
 
 uint32_t* __thiscall sub_0066CCD0(void* self, uint32_t* out, uint32_t* targetPtr, void* argVec, void* argAngle) {
     (void)self;
@@ -575,7 +550,7 @@ uint32_t* __thiscall sub_0066CCD0(void* self, uint32_t* out, uint32_t* targetPtr
     using GetVecFn = const void*(__thiscall*)(void*, void*);
     const void* vec = reinterpret_cast<GetVecFn>(vecVtable[5])(vecType, argVec);
 
-    ext_0067C6B0(vecObj, vec, angle);
+    ext_0067C6B0(vecObj, reinterpret_cast<const float*>(vec), angle);
     ext_00671F30(out);
     return out;
 }
@@ -583,8 +558,6 @@ uint32_t* __thiscall sub_0066CCD0(void* self, uint32_t* out, uint32_t* targetPtr
 
 // [0x0066CC70]
 namespace lift_0066CC70 {
-extern void __thiscall ext_0067BA20(void* self, const void* axis, float angle); // rotateVec3ByAxisAngle_0067BA20
-extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, float, &NM::Vector3::radArbitraryRotate>::vfunc_49
 // @class ExprParser::Method2Type
@@ -604,7 +577,7 @@ uint32_t* __thiscall fn_0066CC70(void* self, uint32_t* out, void** target_ptr, v
     typedef const void* (__stdcall *GetVecFn)(void*);
     const void* axis = ((GetVecFn)vec_vt[5])(arg_vec);
 
-    ext_0067BA20(target, axis, angle);
+    ext_0067BA20(target, reinterpret_cast<const float*>(axis), angle);
     ext_00671F30(out);
     return out;
 }
@@ -612,8 +585,6 @@ uint32_t* __thiscall fn_0066CC70(void* self, uint32_t* out, void** target_ptr, v
 
 // [0x0066CD90]
 namespace lift_0066CD90 {
-void __cdecl ext_00671F30(uint32_t* out);
-void __thiscall ext_0067C810(void* self, void* vec, float angle);
 
 // @name ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, float, &NM::Vector3::radArbitraryRotateTSA>::vfunc_49
 // @class ExprParser::Method2Type
@@ -643,8 +614,6 @@ namespace lift_0066CD30 {
 // @class ExprParser::Method2Type
 // @summary Invokes NM::Vector3::radArbitraryRotateTS on the target vector with evaluated axis and angle arguments, then initializes the output expression value.
 
-extern void __thiscall ext_0067C760(void* self, void* axis, float angle); // Transform3x3::applyRotation
-extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 void* __thiscall fn_0066CD30(void* self, uint32_t* out, void** targetPtr, uint32_t* argAxis, uint32_t* argAngle) {
     (void)self;
@@ -673,7 +642,6 @@ namespace lift_005B7ED0 {
 // @summary Lazily initializes a static/global object at 0x00B43C84 and stores its address at offset +0x4 of the output argument.
 // @field OutArg +0x4 uint32_t* field_0x4
 
-extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B43C84;
 extern uint32_t mem_00B43C88;
 
@@ -699,13 +667,12 @@ namespace lift_005B7FA0 {
 extern uint32_t mem_00B43C90;
 extern uint32_t mem_00B43C8C;
 
-extern void __thiscall ext_0067A670(uint32_t self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005B7FA0(uint32_t self, uint32_t arg0) {
     (void)self;
     if ((mem_00B43C90 & 1u) == 0u) {
         mem_00B43C90 |= 1u;
-        ext_0067A670(0x00B43C8Cu);
+        ext_0067A670(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B43C8Cu)));
         mem_00B43C8C = 0x00961CBCu;
     }
     *reinterpret_cast<uint32_t*>(arg0 + 4u) = 0x00B43C8Cu;
@@ -719,7 +686,6 @@ namespace lift_0066D230 {
 // @summary Lazily initializes the static descriptor object at 0x00B59688 (once, guarded by bit 0 of 0x00B5968C) and stores its address at offset +0x4 of the output argument.
 // @field Unknown +0x04 uint32_t field_0x04
 
-extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern int mem_00B5968C;
 extern int mem_00B59688;
 
@@ -737,7 +703,6 @@ void __thiscall fn_0066D230(void* self, void* arg1) {
 
 // [0x0066D2B0] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::cartesianAtoB_TSA(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_40 (122 bytes)
 namespace lift_0066D2B0 {
-extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B59694; // one-time init guard word (bit 0 = initialized)
 extern uint32_t mem_00B59690; // function-local static object storage
 
@@ -748,7 +713,7 @@ extern uint32_t mem_00B59690; // function-local static object storage
 void fn_0066D2B0(void* self) {
     if ((mem_00B59694 & 1u) == 0) {
         mem_00B59694 |= 1u;
-        ext_0067A670();
+        ext_0067A670(static_cast<void*>(nullptr));
         mem_00B59690 = 0x009884CCu; // vtable pointer for the static object
     }
     lift_field<uint32_t>(self, 4) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00B59690));
@@ -762,7 +727,6 @@ namespace lift_0066D330 {
 // @summary Lazily constructs the function-local static type object at mem_00B59698 (guarded by mem_00B5969C) and stores its address at out+4.
 // @field Unknown +0x04 uint32_t field_0x04
 
-extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint8_t mem_00B5969C; // one-time initialization guard byte
 extern uint8_t mem_00B59698; // static object storage (vtable pointer at +0)
 
@@ -802,7 +766,6 @@ namespace lift_005C6130 {
 
 extern uint32_t mem_00B44448;
 extern uint32_t mem_00B4444C;
-void __thiscall ext_0067A670(void* self);
 
 void __thiscall fn_005C6130(void* self, void* arg0) {
     (void)self;
@@ -826,7 +789,6 @@ namespace lift_005C60B0 {
 
 extern uint32_t mem_00B44444;
 extern uint32_t mem_00B44440;
-extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 void __thiscall fn_005C60B0(void* self, void* arg0) {
     (void)self;
@@ -842,7 +804,6 @@ void __thiscall fn_005C60B0(void* self, void* arg0) {
 
 // [0x0066D4B0]
 namespace lift_0066D4B0 {
-extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern int mem_00B596B4;
 extern int mem_00B596B0;
 
@@ -853,7 +814,7 @@ extern int mem_00B596B0;
 void fn_0066D4B0(void* out) {
     if ((mem_00B596B4 & 1) == 0) {
         mem_00B596B4 |= 1;
-        ext_0067A670();
+        ext_0067A670(static_cast<void*>(nullptr));
         mem_00B596B0 = 0x00988B8C;
     }
     auto* slot = reinterpret_cast<uint32_t*>(static_cast<char*>(out) + 0x04);
@@ -863,7 +824,6 @@ void fn_0066D4B0(void* out) {
 
 // [0x0066D430] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationTwistSwingAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_40 (122 bytes)
 namespace lift_0066D430 {
-extern void ext_0067A670(uint32_t this_ecx); // ctor for mem_00B596A8, called with ecx = this
 extern uint32_t mem_00B596A8;                // static object storage (first dword = vtable)
 extern uint32_t mem_00B596AC;                // one-time-init guard word (bit 0 = initialized)
 
@@ -879,7 +839,7 @@ extern uint32_t mem_00B596AC;                // one-time-init guard word (bit 0 
 void fn_0066D430(void* arg) {
     if ((mem_00B596AC & 1u) == 0u) {
         mem_00B596AC |= 1u;
-        ext_0067A670(0x00B596A8u);
+        ext_0067A670(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00B596A8u)));
         mem_00B596A8 = 0x009889DCu;
     }
     auto* slot = reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arg) + 0x04);
@@ -892,7 +852,6 @@ namespace lift_0066D3B0 {
 // Callee 0x0067A670 (sub_0067A670): one-time initializer for the static at mem_00B596A0.
 // Receives the static's address as `this` (ecx). The stack slot the original wrote as 0
 // is the SEH try-level bookkeeping, not an argument, so it is not lifted.
-extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern int mem_00B596A4; // guard word for the function-local static (bit 0 = initialized)
 extern int mem_00B596A0; // function-local static object (its first dword is a vtable pointer)
 
@@ -925,8 +884,6 @@ namespace lift_005B7E80 {
 // @class ExprParser::Method2Type<NMData::MetaBodyData, NM::Vector3 const &, NM::Vector3 const &, {public: void __thiscall NMData::MetaBodyData::addForceAtPostion(class NM::Vector3 const &, NM::Vector3 const &), 0}>
 // @summary Auto-lifted identical-shape clone of 0x0066C2B0 (ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_49).
 
-extern void ext_005B7260(void* self, uint32_t stackArg0); // forwardIfChild
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 namespace {
 
@@ -958,7 +915,7 @@ extern uint32_t fn_005B7E80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
     uint32_t r1 = callSlot5(obj, a4, 0);
     uint32_t r2 = callSlot5(obj, a4, r1);
 
-    ext_005B7260(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), r2);
+    ext_005B7260(reinterpret_cast<void*>(static_cast<uintptr_t>(wrapped)), static_cast<DWORD>(r2), static_cast<DWORD>(0));
     ext_00671F30(out);
 
     return a2;
@@ -969,7 +926,6 @@ extern uint32_t fn_005B7E80(void* self, uint32_t a1, uint32_t a2, uint32_t a3, u
 namespace lift_0066DED0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
 // The disassembly passes only ECX (&mem_00B59748) and no stack arguments, so it is declared with self only.
-extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 extern uint32_t mem_00B5974C;
 extern uint32_t mem_00B59748;
 
@@ -991,7 +947,6 @@ void fn_0066DED0(void* holder) {
 // [0x0066DE50] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, float, &public: void __thiscall NM::Vector3::radArbitraryRotate(class NM::Vector3 const &, float)>::vfunc_40 (122 bytes)
 namespace lift_0066DE50 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 // One-time-init guard flag (bit 0) and the static accessor object bound to holder+0x04.
 extern DWORD mem_00B59744;
 extern DWORD mem_00B59740;
@@ -1005,7 +960,7 @@ void fn_0066DE50(void* holder) {
     if ((mem_00B59744 & 1u) == 0) {
         mem_00B59744 |= 1u;
         // Init call: ECX = &mem_00B59740, single stack argument 0.
-        ext_0067A670(&mem_00B59740, 0u);
+        (static_cast<void>(0u), ext_0067A670(&mem_00B59740));
         mem_00B59740 = 0x0098AAC4u; // vtable pointer for the accessor object
     }
     // Bind holder+0x04 to the static accessor object (both paths).
@@ -1016,7 +971,6 @@ void fn_0066DE50(void* holder) {
 // [0x0066D5B0] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_40 (122 bytes)
 namespace lift_0066D5B0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern DWORD ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern int mem_00B596C4;
 extern int mem_00B596C0;
 
@@ -1033,7 +987,7 @@ void fn_0066D5B0(void* self) {
         mem_00B596C4 |= 1;
         // Callee ext_0067A670 is passed the static object as ECX and a
         // zero stack argument (the asm stores 0 to the trylevel slot before the call).
-        ext_0067A670(&mem_00B596C0, 0);
+        (static_cast<void>(0), ext_0067A670(&mem_00B596C0));
         mem_00B596C0 = 0x988EEC;  // vtable pointer for the static accessor object
     }
     // Bind holder+0x04 to the static accessor object (address kept as a 32-bit value).
@@ -1044,7 +998,6 @@ void fn_0066D5B0(void* self) {
 // [0x0066DFD0] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, float, &public: void __thiscall NM::Vector3::radArbitraryRotateTSA(class NM::Vector3 const &, float)>::vfunc_40 (122 bytes)
 namespace lift_0066DFD0 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (thiscall, ECX = self, one stack argument; runs ext_00672000 on self, then stores the argument into the first DWORD of self.)
-extern DWORD __thiscall ext_0067A670(void* self, DWORD value); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B5975C; // init-guard flags (bit 0 = initialized/in-progress)
 extern DWORD mem_00B59758; // function-local static object storage (first DWORD = vtable 0x0098AFD4)
 
@@ -1056,7 +1009,7 @@ extern DWORD mem_00B59758; // function-local static object storage (first DWORD 
 void fn_0066DFD0(void* holder) {
     if ((mem_00B5975C & 1u) == 0) {
         mem_00B5975C |= 1u;
-        ext_0067A670(&mem_00B59758, 0u);
+        (static_cast<void>(0u), ext_0067A670(&mem_00B59758));
         mem_00B59758 = 0x0098AFD4u;
     }
     lift_field<DWORD>(holder, 0x04) = static_cast<DWORD>(reinterpret_cast<uintptr_t>(&mem_00B59758));
@@ -1066,7 +1019,6 @@ void fn_0066DFD0(void* holder) {
 // [0x0066DF50] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, float, &public: void __thiscall NM::Vector3::radArbitraryRotateTS(class NM::Vector3 const &, float)>::vfunc_40 (122 bytes)
 namespace lift_0066DF50 {
 // Known callee 0x0067A670: storeArgIntoFirstDword_006721B0 (Calls ext_00672000 on self (thiscall, ECX = self), then stores the single stack argument into the first DWORD of self; returns that value.)
-extern void ext_0067A670(); // storeArgIntoFirstDword_006721B0
 extern DWORD mem_00B59754;
 extern DWORD mem_00B59750;
 
@@ -1078,7 +1030,7 @@ void fn_0066DF50(void* holder) {
     // Guard bit 0 of mem_00B59754: initialise the static object only on first use.
     if ((mem_00B59754 & 1u) == 0) {
         mem_00B59754 |= 1u;
-        ext_0067A670();                       // storeArgIntoFirstDword on &mem_00B59750
+        ext_0067A670(static_cast<void*>(nullptr));                       // storeArgIntoFirstDword on &mem_00B59750
         mem_00B59750 = 0x0098AE24u;           // object's vtable pointer
     }
     // Bind holder+0x04 to the static object (both paths).
@@ -1089,7 +1041,6 @@ void fn_0066DF50(void* holder) {
 // [0x0066D530] ExprParser::Method2Type<NM::Vector3, NM::Vector3 const &, NM::Vector3 const &, &public: void __thiscall NM::Vector3::orientationShoulderEulersAtoB(class NM::Vector3 const &, NM::Vector3 const &)>::vfunc_40 (122 bytes)
 namespace lift_0066D530 {
 // Known callee 0x0067A670: thiscall, takes the static accessor object in ECX (no stack args).
-extern void ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 // Init guard (bit 0) and static accessor object storage.
 extern uint32_t mem_00B596BC;
 extern uint32_t mem_00B596B8;
@@ -1113,7 +1064,6 @@ void __stdcall fn_0066D530(void* self) {
 namespace lift_006923C0 {
 extern uint32_t mem_00B5BCC4;
 extern uint32_t mem_00B5BCC0;
-extern void __thiscall ext_0067A670(void* self); // storeArgIntoFirstDword_006721B0
 
 // @name ExprParser::Method2Type<ValuePtrArrayObject, int, ValuePtr const &, ValuePtrArrayObject::setElement>::vfunc_40
 // @class ExprParser::Method2Type

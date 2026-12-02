@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/SetTriggeredEventStartFrameCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x0048E920] Commands::SetTriggeredEventStartFrameCommand::vfunc_3 (163 bytes)
@@ -11,7 +12,6 @@ namespace lift_0048E920 {
 // @field Commands::SetPlaybackStartFrameCommand +0x14 int32_t field_0x14
 
 
-extern void* ext_00435D00(void*, const char*); // ostreamInsertCString
 extern void* (__thiscall *mem_00924E4C)(void*, int, int);
 extern void* (__thiscall *mem_00924E5C)(void*, int32_t);
 extern void* (__thiscall *mem_00924E54)(void*, void*);
@@ -30,9 +30,6 @@ void* __thiscall fn_0048E920(void* self, void* out) {
 
 // [0x0048EC40]
 namespace lift_0048EC40 {
-extern int32_t __cdecl ext_00468180(void); // getGlobal_00AD7CD8
-extern void __thiscall ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
 extern void (__cdecl *mem_00925134)(void); // "P{b"
 
 // @name Commands::SetTriggeredEventStartFrameCommand::vfunc_2
@@ -107,15 +104,10 @@ extern void __thiscall fn_0048EC40(void* self) {
 // [0x0048F380] Commands::SetTriggeredEventStartFrameCommand::vfunc_1 (172 bytes)
 namespace lift_0048F380 {
 // Known callee 0x0048EF20: Vector12::eraseRange (erases [first, last) from a 12-byte-element vector)
-extern void ext_0048EF20(void* self, uint32_t outIter, uint32_t firstCont, uint32_t firstPtr, uint32_t lastCont, uint32_t lastPtr); // Vector12::eraseRange
 // Known callee 0x0047D870: Unknown::validateElementRanges_0047D870
-extern void ext_0047D870(void* self, void* target); // validateElementRanges_0047D870
 // Known callee 0x00594000: sub_00594000 (returns global int32 from mem_00B40D08)
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull
-extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
 // Known callee 0x00468180: sub_00468180 (returns global int32 from mem_00AD7CD8)
-extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
 // MSVCR80!_invalid_parameter_noinfo IAT slot at 0x00925134
 extern uintptr_t mem_00925134; // "P{b"
 
@@ -154,7 +146,7 @@ uint32_t fn_0048F380(void* self) {
     }
 
     uint32_t retIter[2] = {0, 0};
-    ext_0048EF20(esi, as_u32(retIter), as_u32(esi), ebp, as_u32(esi), ebx);
+    ext_0048EF20(esi, reinterpret_cast<void*>(static_cast<uintptr_t>(as_u32(retIter))), reinterpret_cast<void*>(static_cast<uintptr_t>(as_u32(esi))), reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), reinterpret_cast<void*>(static_cast<uintptr_t>(as_u32(esi))), reinterpret_cast<void*>(static_cast<uintptr_t>(ebx)));
 
     void* p2c = lift_field<void*>(edi, 0x2C);
     ext_0047D870(p2c, esi);

@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/leaf/tiny_680000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 #include <string>
 
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_00682FD0(void* self); // DestroyObject
 extern "C" uintptr_t mem_00924FF4;
-extern "C" void __fastcall ext_00508680(void* self); // mersenneNextUInt32
 
 // @name VirtualSlot9Thunk
 // @class Object (unidentified; receiver is passed in ecx)
@@ -255,12 +254,11 @@ void fn_00687260(void* self, const std::string* src, std::string* dst, uint32_t 
 namespace lift_0068B7E0 {
 // @name OglRenderer::vfunc_115
 // @summary Auto-lifted identical-shape clone of 0x005356F0 (OglRenderer::vfunc_115).
-extern void ext_0068AE30(void* self); // OglRenderer::parseNodeProperties_0068AE30
 
 // @class OglRenderer
 // @field OglRenderer +0x37 uint8_t field_0x37
 void fn_0068B7E0(void* self) {
     lift_field<uint8_t>(self, 0x50) = 1;
-    ext_0068AE30(self);
+    ext_0068AE30(self, static_cast<void*>(nullptr));
 }
 } // namespace lift_0068B7E0

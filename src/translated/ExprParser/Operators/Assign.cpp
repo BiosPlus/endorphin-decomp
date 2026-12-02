@@ -1,11 +1,9 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Assign.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0067F630]
 namespace lift_0067F630 {
-void ext_00672040(void* self);
-void* __thiscall ext_004ECB40(void* self, void* out);
-void* __thiscall ext_0041CF50(void* self, void* other);
 
 // @name ExprParser::Operators::Assign::vfunc_3
 // @class ExprParser::Operators::Assign

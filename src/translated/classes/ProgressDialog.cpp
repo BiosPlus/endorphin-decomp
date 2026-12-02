@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/classes/ProgressDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ProgressDialog.h"
 
 // [0x00447FA0] ProgressDialog::vfunc_3_off_74 (26 bytes)
 namespace lift_00447FA0 {
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
 // Takes the receiver (this + 0x58) and one pointer-sized argument (const char*).
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // IAT slot 0x924FF0: MSVCP80 std::basic_string<char>::c_str (thiscall; string object is the receiver).
 extern void* mem_00924FF0;
 
@@ -32,12 +32,11 @@ namespace lift_00448000 {
 // @field ReloadCharacterDialog +0x78 uint32_t field_0x78
 
 
-extern void ext_006A5F44(uint32_t pDX, uint32_t nIDC, void* valuePtr); // thunk_MFC80_ord_1794
 
 void __thiscall fn_00448000(void* self, uint32_t pDX) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    ext_006A5F44(pDX, 0x169, base + 0x78);
-    ext_006A5F44(pDX, 0x16B, base + 0xCC);
+    ext_006A5F44(reinterpret_cast<void*>(static_cast<uintptr_t>(pDX)), static_cast<int>(0x169), base + 0x78);
+    ext_006A5F44(reinterpret_cast<void*>(static_cast<uintptr_t>(pDX)), static_cast<int>(0x16B), base + 0xCC);
 }
 } // namespace lift_00448000
 
@@ -45,7 +44,6 @@ void __thiscall fn_00448000(void* self, uint32_t pDX) {
 namespace lift_004481A0 {
 extern uint32_t mem_00924FF0;
     extern uint32_t mem_00925694;
-    void __thiscall ext_006A5F50(void* pThis, const char* str);
 
 // @name ProgressDialog::vfunc_4_off_74
 // @class ProgressDialog
@@ -72,10 +70,8 @@ void __thiscall fn_004481A0(void* pThis, uint32_t delta, void* text) {
 // [0x004480A0] ProgressDialog::vfunc_84 (203 bytes)
 namespace lift_004480A0 {
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8(); // thunk_MFC80_ord_4580
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
 // Returns a pointer to the application object; its +0x8 dword is the module instance handle.
-extern void* ext_006A5EDE(); // thunk_MFC80_ord_1084
 extern int mem_0092565C;  // IAT slot: USER32!LoadIconA
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA
 extern int mem_00924FE4;  // IAT slot: MSVCP80 std::string(const char*) ctor
@@ -95,16 +91,16 @@ using StringDtorFn = void(__thiscall*)(void* self);
 // @field ProgressDialog +0x20 void* hwnd
 // @field ProgressDialog +0x74 void** progressClientVtbl
 int fn_004480A0(void* self) {
-    ext_006A5FC8();
+    ext_006A5FC8(static_cast<void*>(nullptr));
 
     // Big icon: LoadIconA(app->hInstance, MAKEINTRESOURCE(0xFC))
-    void* app = ext_006A5EDE();
+    void* app = ext_006A5EDE(static_cast<void*>(nullptr));
     void* hInst = lift_field<void*>(app, 0x8);
     auto loadIcon = reinterpret_cast<LoadIconFn>(static_cast<uintptr_t>(mem_0092565C));
     void* bigIcon = loadIcon(hInst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xFC)));
 
     // Small icon: LoadIconA(app->hInstance, MAKEINTRESOURCE(0xFD))
-    app = ext_006A5EDE();
+    app = ext_006A5EDE(static_cast<void*>(nullptr));
     hInst = lift_field<void*>(app, 0x8);
     void* smallIcon = loadIcon(hInst, reinterpret_cast<const char*>(static_cast<uintptr_t>(0xFD)));
 

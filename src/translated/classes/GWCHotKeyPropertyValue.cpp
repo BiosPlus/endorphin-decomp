@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCHotKeyPropertyValue.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "GWCHotKeyPropertyValue.h"
 
 // [0x006B3DC0]

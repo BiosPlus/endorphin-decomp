@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/VMCActionDocTemplate.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004675E0]
 namespace lift_004675E0 {
@@ -8,8 +9,6 @@ namespace lift_004675E0 {
 // @summary Checks whether a document matching the given path is already open, otherwise delegates to CSingleDocTemplate::MatchDocType.
 // @field VMCActionDocTemplate +0x00 uint32_t* vtable
 
-    uint32_t __cdecl ext_006A6B02(uint32_t);
-    uint32_t __thiscall ext_006A6AFC(void* self, uint32_t arg1, uint32_t* arg2);
     extern uint32_t mem_00924300;
 
 uint32_t __thiscall fn_004675E0(void* self, uint32_t arg1, uint32_t* arg2) {

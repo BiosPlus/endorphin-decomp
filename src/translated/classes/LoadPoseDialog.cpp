@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/LoadPoseDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0042F5A0] LoadPoseDialog::vfunc_84 (169 bytes)
 namespace lift_0042F5A0 {
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.)
-extern uint32_t ext_006A5EDE(void); // thunk_MFC80_ord_1084
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8(void); // thunk_MFC80_ord_4580
 // IAT slots: USER32!LoadIconA and USER32!SendMessageA (addresses held in .rdata).
 extern uint32_t mem_0092565C;
 extern uint32_t mem_00925694;
@@ -22,15 +21,15 @@ extern uint32_t mem_00925694;
 uint32_t __thiscall fn_0042F5A0(uint32_t self) {
     auto* base = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(self));
 
-    ext_006A5FC8();
+    ext_006A5FC8(static_cast<void*>(nullptr));
 
-    uint32_t app1 = ext_006A5EDE();
+    uint32_t app1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EDE(static_cast<void*>(nullptr))));
     uint32_t hinst1 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(app1 + 0x8));
     auto loadIcon = reinterpret_cast<uint32_t(__stdcall*)(uint32_t, uint32_t)>(
         static_cast<uintptr_t>(mem_0092565C));
     uint32_t icon1 = loadIcon(hinst1, 0xfc);
 
-    uint32_t app2 = ext_006A5EDE();
+    uint32_t app2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EDE(static_cast<void*>(nullptr))));
     uint32_t hinst2 = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(app2 + 0x8));
     uint32_t icon2 = loadIcon(hinst2, 0xfd);
 

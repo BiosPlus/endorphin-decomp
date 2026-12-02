@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Max.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 namespace {
 // Vtable slot signatures as used by the original call sites.

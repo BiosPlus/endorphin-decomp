@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/Properties/AutoCompleteSupplier.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0041CC30]
 namespace lift_0041CC30 {
-extern uint32_t ext_00660280(void); // VectorBack
 extern uint32_t mem_00924FE4;
 
 // @name Properties::AutoCompleteSupplier::vfunc_2
@@ -28,7 +28,6 @@ uint32_t __thiscall fn_0041CC30(uint32_t self, uint32_t out_str) {
 
 // [0x0041CBF0]
 namespace lift_0041CBF0 {
-extern uint32_t ext_00660280(); // VectorBack
 extern uint32_t mem_00924FE4;
 extern uint8_t mem_00928B5D;
 
@@ -53,20 +52,12 @@ uint32_t __thiscall fn_0041CBF0(uint32_t /*this_ptr*/, uint32_t out_str) {
 // [0x0041E210]
 namespace lift_0041E210 {
 // Known callee 0x00660280: VectorBack (Returns the last element of the global vector at mem_00B59080..mem_00B59084, or 0 if empty; validates iterator range first.)
-extern void* ext_00660280(void); // VectorBack
 // Known callee 0x00673830: sub_00673830 (115B, thiscall, 3 stack args)
-extern void ext_00673830(void* self, void* a, uint32_t b, uint32_t c); // Properties::AutoCompleteSupplier::AutoCompleteSupplier
 // Known callee 0x0041DA50: getFirstVectorElementOrZero (stdcall, 2 stack args)
-extern uintptr_t ext_0041DA50(uint32_t zero, void* out); // getFirstVectorElementOrZero
 // Known callee 0x00660870: StringVector::erase (thiscall, 5 stack args; returns the updated checked iterator)
-extern void* ext_00660870(void* self, void* out_iter, void* first_container, uint8_t* first_ptr,
-                              void* last_container, uint8_t* last_ptr);
 // Known callee 0x0041E0D0: std::vector<32-byte element>::push_back_slow_or_fill (thiscall, 1 stack arg)
-extern void ext_0041E0D0(void* self, const uint8_t* item); // std::vector<32-byte element>::push_back_slow_or_fill
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764; frees a buffer)
-extern void ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // Known callee 0x006737B0: ExprParser::DeclarationsParser::~DeclarationsParser (base body) (thiscall dtor body)
-extern void ext_006737B0(void* self); // ExprParser::DeclarationsParser::~DeclarationsParser (base body)
 
 // MSVCP80 / MSVCR80 import slots (IAT entries; the slot value is the function pointer).
 extern void* mem_00924FE4;  // std::basic_string<char>::basic_string(const char*)
@@ -109,7 +100,7 @@ void fn_0041E210(uint32_t a1, uint32_t a2, void* target, const char* delim) {
     (void)a1;
     (void)a2;
 
-    uint8_t* v = static_cast<uint8_t*>(ext_00660280());
+    uint8_t* v = static_cast<uint8_t*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00660280())));
     if (v == nullptr) {
         return;
     }
@@ -118,12 +109,12 @@ void fn_0041E210(uint32_t a1, uint32_t a2, void* target, const char* delim) {
     reinterpret_cast<CtorCStrFn>(mem_00924FE4)(sep, delim);
 
     uint8_t obj[0x18]{};
-    ext_00673830(obj, sep, 0, 0);
+    ext_00673830(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sep)), 0, 0);
     reinterpret_cast<DtorFn>(mem_00924FF4)(sep);
 
     ElemVec tmp{};
     uint8_t aux[0x10]{};
-    uintptr_t first = ext_0041DA50(0, aux);
+    uintptr_t first = static_cast<uintptr_t>((static_cast<void>(0), static_cast<void>(aux), ext_0041DA50()));
 
     void** vtbl = *reinterpret_cast<void***>(v);
     VFn vf = reinterpret_cast<VFn>(vtbl[2]);

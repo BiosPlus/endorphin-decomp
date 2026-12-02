@@ -1,16 +1,9 @@
 // Translated C++20 unit: src/translated/classes/ImageExporter.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0046F6C0] ImageExporter::vfunc_15_off_4 (247 bytes)
 namespace lift_0046F6C0 {
-extern void ext_0046F5E0(DWORD* dst, DWORD value); // storePairWithLazyGlobal
-extern void ext_0046F600(DWORD* out, DWORD value); // storeValueAndStaticObjectAddr
-extern void ext_0046F620(DWORD* dst, DWORD value); // storePairWithGlobalObject_0046F620
-extern void ext_0046F640(DWORD* out, DWORD value); // fillStaticPair_0046F640
-extern void ext_0046F660(DWORD* out, DWORD value); // fillStaticPair_0046F660
-extern void ext_0046F680(DWORD* dst, DWORD value); // ImageExporter::StoreValueAndSingleton
-extern void ext_0046F6A0(DWORD* dst, DWORD value); // StoreValueAndSingleton
-extern void ext_00671F30(DWORD* out); // initOutputBufferWithGlobal
 
 // @name ImageExporter::vfunc_15_off_4
 // @class ImageExporter
@@ -41,7 +34,7 @@ DWORD* __thiscall fn_0046F6C0(void* self, DWORD* out, DWORD key) {
         ext_0046F640(out, value);
         break;
     default:
-        ext_00671F30(out);
+        ext_00671F30(reinterpret_cast<uint32_t*>(out));
         break;
     }
 
@@ -71,7 +64,6 @@ extern uint32_t mem_00924FF0; // MSVCP80 std::string::c_str()
 extern uint32_t mem_00924FF4; // MSVCP80 std::string::~basic_string()
 extern uint32_t mem_00929650; // .rdata string constant
 
-extern void* __cdecl ext_00662650(void* out_str, const void* arg1, const void* arg2, int32_t arg3, int32_t arg4); // formatIndexedFilename
 
 uint8_t __thiscall fn_0046C190(void* this_ptr) {
     if (lift_field<uint8_t>(this_ptr, 0x08) == 0) {

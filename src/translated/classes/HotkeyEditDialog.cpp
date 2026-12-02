@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/classes/HotkeyEditDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "HotkeyEditDialog.h"
 #include <cstdint>
 #include <string>
 
 namespace lift_00422130 {
 // Known callee 0x006A5F7A: thunk_MFC80_ord_5203 (IAT jump thunk forwarding to MFC80!ord_5203.)
-extern void ext_006A5F7A(); // thunk_MFC80_ord_5203
 extern int mem_009255F4;  // IAT slot: USER32!GetKeyState
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA
 
@@ -17,14 +17,14 @@ extern int mem_00925694;  // IAT slot: USER32!SendMessageA
 int fn_00422130(void* self, void* msg) {
     const uint32_t message = lift_field<uint32_t>(msg, 4);
     if (message != 0x100) {  // WM_KEYDOWN
-        ext_006A5F7A();
+        ext_006A5F7A(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
         return 0;
     }
 
     const uint32_t vkey = lift_field<uint32_t>(msg, 8);
     // Original: (vkey - 8) must be <= 0x88 (unsigned), otherwise defer to base.
     if (vkey - 8u > 0x88u) {
-        ext_006A5F7A();
+        ext_006A5F7A(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
         return 0;
     }
 
@@ -68,11 +68,6 @@ namespace lift_00421FB0 {
 // @field HotkeyEditDialog +0x1E8 uint8_t field_0x1e8
 
 
-    uint32_t ext_006A5FC8(void* self);
-    uint32_t ext_006A5EDE(void);
-    void ext_006A5F50(void* self, const char* text);
-    uint32_t ext_00428A40(void* self, void* key);
-    void ext_006A60D0(void* self);
 
     extern uint32_t mem_0092565C;
     extern uint32_t mem_00925694;
@@ -83,7 +78,7 @@ namespace lift_00421FB0 {
     extern uint8_t mem_0092E764; // "Command: "
 
 uint32_t fn_00421FB0(void* self) {
-    if (ext_006A5FC8(self) == 0) {
+    if ((ext_006A5FC8(self), static_cast<uint32_t>(0)) == 0) {
         return 0;
     }
 
@@ -94,11 +89,11 @@ uint32_t fn_00421FB0(void* self) {
     auto str_append = reinterpret_cast<void*(__thiscall*)(void*, const void*)>(mem_00924FD8);
     auto str_dtor = reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4);
 
-    uint32_t app1 = ext_006A5EDE();
+    uint32_t app1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EDE(static_cast<void*>(nullptr))));
     uint32_t hinst1 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(app1)), 0x8);
     uint32_t icon_big = load_icon(hinst1, 0xFC);
 
-    uint32_t app2 = ext_006A5EDE();
+    uint32_t app2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EDE(static_cast<void*>(nullptr))));
     uint32_t hinst2 = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(app2)), 0x8);
     uint32_t icon_small = load_icon(hinst2, 0xFD);
 
@@ -152,9 +147,6 @@ namespace lift_00422540 {
 // @field HotkeyEditDialog +0x74 uint8_t field_0x74
 
 
-extern void ext_006A6436(void* ctrl, void* out_cstring); // thunk_MFC80_ord_2802
-extern void ext_00422270(void* self, void* str_ptr); // parseStringFlagsAndToken
-extern void ext_006A5FB0(void* self); // thunk_MFC80_ord_4735
 
 extern const char* (*mem_00924300)(void* cstring);
 extern void (*mem_00924FE4)(void* str_ptr, const char* cstr);

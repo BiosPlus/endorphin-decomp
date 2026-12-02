@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/SensorData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_SensorData.h"
 
 // [0x0060E540]
@@ -21,10 +22,6 @@ extern uint32_t mem_00A9F164;
 extern uint32_t mem_00A9F380;
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9FA6C;
-void ext_004275E0();
-void ext_0046C0A0();
-void ext_0063EFE0();
-void ext_0063F530();
 
 extern void __thiscall fn_0060E540(uint8_t* self) {
     using ClearFn = void(__thiscall*)(void*);
@@ -65,11 +62,6 @@ extern uint32_t mem_00A9F164;
 extern uint32_t mem_00A9F058;
 extern uint32_t mem_00A9F380;
 
-extern void* __thiscall ext_00640110(void* self, uint32_t arg0); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg0); // createChild_006404E0
-extern void* __thiscall ext_00640390(void* self, uint32_t arg0, uint32_t arg1); // lookupOrCreateNamedEntry_00640390
-extern void __cdecl ext_00640BC0(void* node, float value); // setFloatValue
 
 void* __thiscall fn_0060E590(void* self, void* target) {
     using StringEmptyFn = bool (__thiscall*)(void*);
@@ -80,23 +72,23 @@ void* __thiscall fn_0060E590(void* self, void* target) {
 
     void* field_0x14 = static_cast<uint8_t*>(self) + 0x14;
     if (!is_empty(field_0x14)) {
-        void* child = ext_00640110(target, mem_00A9F838);
+        void* child = ext_00640110(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         ext_00427550(&child, c_str(field_0x14));
     }
 
     void* field_0x154 = static_cast<uint8_t*>(self) + 0x154;
     if (!is_empty(field_0x154)) {
-        void* child = ext_00640110(target, mem_00A9FA6C);
+        void* child = ext_00640110(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA6C)));
         ext_00427550(&child, c_str(field_0x154));
     }
 
     float val_174 = lift_field<float>(self, 0x174);
     float val_178 = lift_field<float>(self, 0x178);
     if (val_174 != mem_0093F7B8 || val_178 != 1.0f) {
-        void* group = ext_006404E0(target, mem_00A9F164);
-        void* node1 = ext_00640390(group, mem_00A9F058, 0);
+        void* group = ext_006404E0(target, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F164)));
+        void* node1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(group, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F058)), 0)));
         ext_00640BC0(node1, val_174);
-        void* node2 = ext_00640390(group, mem_00A9F380, 0);
+        void* node2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(group, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F380)), 0)));
         ext_00640BC0(node2, val_178);
     }
 
@@ -107,13 +99,9 @@ void* __thiscall fn_0060E590(void* self, void* target) {
 // [0x0060E890] NMData::SensorData::vfunc_21 (365 bytes)
 namespace lift_0060E890 {
 // Known callee 0x0063EFE0: sub_0063EFE0 (Searches a vector of item pointers at +0x3c for an item whose std::string at +0x04 matches the given C-string, returning it or a sentinel at 0x00B53A34.)
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, uint32_t obj); // assignVirtualString
 // Known callee 0x0063F530: sub_0063F530 (197B), __thiscall with three stack arguments, callee-cleaned.
-extern uint32_t __thiscall ext_0063F530(void* self, uint32_t a, uint32_t b, uint32_t c); // findNamedEntryValue_0063F530
 // Known callee 0x0046C0A0: parseFloatFromString (Calls ext_004275C0 to get a std::string, converts it with atof, and stores the float result.)
-extern void ext_0046C0A0(void* obj, float* out_val); // parseFloatFromString
 
 extern uint32_t mem_00A9F838;
 extern uint32_t mem_00A9FA6C;
@@ -167,11 +155,11 @@ void fn_0060E890(void* self, uint32_t arg) {
 
     // +0x14 <- assignVirtualString(lookup(arg, mem_00A9F838))
     uint32_t item = ext_0063EFE0(as_ptr(arg), as_cstr(mem_00A9F838));
-    ext_004275E0(base + 0x14, item);
+    ext_004275E0(base + 0x14, reinterpret_cast<void*>(static_cast<uintptr_t>(item)));
 
     // +0x154 <- assignVirtualString(lookup(arg, mem_00A9FA6C))
     item = ext_0063EFE0(as_ptr(arg), as_cstr(mem_00A9FA6C));
-    ext_004275E0(base + 0x154, item);
+    ext_004275E0(base + 0x154, reinterpret_cast<void*>(static_cast<uintptr_t>(item)));
 
     // Resolve a table entry; any sentinel result aborts the function.
     uint32_t cur = ext_0063F530(as_ptr(arg), mem_00A9F164, 0, 1);
@@ -184,13 +172,13 @@ void fn_0060E890(void* self, uint32_t arg) {
     if (is_lookup_sentinel(local)) {
         local = kSentinelB30;
     }
-    ext_0046C0A0(base + 0x174, reinterpret_cast<float*>(&local));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x174)), reinterpret_cast<float*>(&local));
 
     // Float from second table entry -> +0x178.
     local = ext_0063F530(as_ptr(cur), mem_00A9F380, 0, 1);
     if (is_lookup_sentinel(local)) {
         local = kSentinelB30;
     }
-    ext_0046C0A0(base + 0x178, reinterpret_cast<float*>(&local));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x178)), reinterpret_cast<float*>(&local));
 }
 } // namespace lift_0060E890

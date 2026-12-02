@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/RemoveCollisionModelCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -27,13 +28,9 @@ void* __thiscall fn_005AC750(void* self, void* out) {
 // [0x005ACC90] Commands::RemoveCollisionModelCommand::vfunc_1 (81 bytes)
 namespace lift_005ACC90 {
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
-extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
 // Known callee 0x00468F70: sub_00468F70 (Auto-lifted identical-shape clone of 0x00468F90 (Unknown::forwardFieldsToSub004AF4D0).)
-extern void ext_00468F70(void* self, uint32_t arg); // forwardFieldsToSub004AF4D0
 // Known callee 0x00528B60: sub_00528B60 (36B)
-extern void ext_00528B60(void* self); // releaseChildObject
 // Known callee 0x005BF4A0: sub_005BF4A0 (Auto-lifted identical-shape clone of 0x005BF460 (Owner::removeObjectByName).)
-extern void ext_005BF4A0(void* self, void* obj); // Commands::RemoveCollisionModelCommand::removeObjectByName
 
 // @name Commands::RemoveCollisionModelCommand::vfunc_1
 // @class Commands::RemoveCollisionModelCommand
@@ -75,8 +72,6 @@ void fn_005ACC90(void* self) {
 
 // [0x005ACCF0]
 namespace lift_005ACCF0 {
-extern void ext_005BF400(void* self, void* arg); // Registrar::attach
-extern void ext_00587180(void* self, void* arg); // dispatchGuarded_00587180
 
 // @name Commands::RemoveCollisionModelCommand::vfunc_2
 // @class Commands::RemoveCollisionModelCommand
@@ -96,7 +91,7 @@ void RemoveCollisionModelCommand_vfunc_2(void* self)
         if (prev != nullptr) {
             object = prev;
             previousObject = nullptr;
-            ext_005BF400(owner, prev);
+            ext_005BF400(owner, reinterpret_cast<void**>(prev));
             ext_00587180(owner, object);
         }
     }

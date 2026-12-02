@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/classes/NMFileIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void ext_00552B00(void* self, void* arg); // SerializeProperties_00552B00
 
 // [0x00553720] NMFileIO::vfunc_3 (36 bytes)
 // @name NMFileIO::vfunc_3
@@ -17,9 +17,6 @@ void* fn_00553720(void* self, void* arg) {
 
 // [0x00558D70] NMFileIO::vfunc_1 (280 bytes)
 namespace lift_00558D70 {
-extern void ext_00406FC0(void* self, void* arg); // call_assign
-extern void ext_00427A60(void* self); // advanceIteratorUntilMatch
-extern void ext_00554530(void* self, uint32_t arg); // DeserializeProperties_00554530
 extern uint32_t mem_00924FC0;
 extern uint32_t mem_00925134; // "P{b"
 extern uint32_t mem_00A9EFAC;
@@ -94,11 +91,11 @@ void fn_00558D70(void* self, void* arg) {
         if (strEq(nameStr, key)) {
             uint32_t value = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(elem));
             if (firstMatch) {
-                ext_00554530(self_b + 0x5C, value);
-                ext_00406FC0(self_b + 0x16C, self_b + 0x5C);
+                ext_00554530(self_b + 0x5C, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
+                ext_00406FC0(reinterpret_cast<uint8_t*>(self_b + 0x16C), reinterpret_cast<const uint8_t*>(self_b + 0x5C));
                 firstMatch = false;
             } else {
-                ext_00554530(self_b + 0x16C, value);
+                ext_00554530(self_b + 0x16C, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
             }
         }
 

@@ -1,17 +1,9 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyHotKeyFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B1C50] GWCPropertyHotKeyFeel::vfunc_5 (521 bytes)
 namespace lift_006B1C50 {
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
-extern void* ext_006B4C30(void* self); // GWCPropertyHotKeyFeel::call_thunk_MFC80_ord_572
-extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
-extern void* ext_006B4440(DWORD arg); // getIntField44
-extern DWORD* ext_006B4430(void* self); // getIntField40
-extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
-extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint); // thunk_MFC80_ord_4125
-extern void ext_006B4C20(void* self, DWORD arg); // setFieldAt0x54
-extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 extern DWORD mem_00B5D20C;
 extern void* mem_00925694; // USER32!SendMessageA
@@ -47,7 +39,7 @@ DWORD fn_006B1C50(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) 
     void* ctrl = lift_field<void*>(self, 0x04);
 
     if (ctrl == nullptr) {
-        void* raw = ext_006A5C62(0x60);
+        void* raw = ext_006A5C62(static_cast<uint32_t>(0x60));
         if (raw != nullptr) {
             ctrl = ext_006B4C30(raw);
         } else {
@@ -73,8 +65,8 @@ DWORD fn_006B1C50(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) 
         0
     );
 
-    void* helper = ext_006B4440(a5);
-    DWORD* valPtr = ext_006B4430(helper);
+    void* helper = ext_006B4440(reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
+    DWORD* valPtr = reinterpret_cast<DWORD*>(ext_006B4430(helper));
     DWORD val = *valPtr;
     WPARAM hotKey = ((val >> 8) & 0xFF00u) | (val & 0xFFu);
     sendMessage(lift_field<HWND>(ctrl, 0x20), 0x401, hotKey, 0);
@@ -109,6 +101,6 @@ DWORD fn_006B1C50(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) 
     ext_006A5E5A(ctrl, left, y, w, h, 1);
 
     ext_006B4C20(ctrl, a5);
-    return ext_006B0C10(self, a1, a2, a3, a4, a5);
+    return (static_cast<void>(a1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(a4), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_006B1C50

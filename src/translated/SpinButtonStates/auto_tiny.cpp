@@ -1,8 +1,7 @@
 // Translated C++20 unit: src/translated/SpinButtonStates/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_004584E0(void* self); // SpinButtonStates::SpinButtonState::initVtable
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // [0x00458720] SpinButtonStates::ClickedDownState::vfunc_0 (30 bytes)
 // @name SpinButtonStates::ClickedDownState::vfunc_0

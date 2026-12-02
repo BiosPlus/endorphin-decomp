@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ReloadCharacterDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00449F80]
 namespace lift_00449F80 {
@@ -10,7 +11,6 @@ namespace lift_00449F80 {
 // @field ReloadCharacterDialog +0x78 uint32_t field_0x78
 
 
-extern void ext_006A6610(uint32_t pDX, uint32_t nIDC, void* valuePtr); // thunk_MFC80_ord_1892
 
 void __thiscall fn_00449F80(void* self, uint32_t pDX) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -28,10 +28,6 @@ namespace lift_00449EC0 {
 
 
 extern int fn_006629B0(void* self);
-extern int __cdecl ext_006629B0(void* self); // fileExistsFromString
-extern int __cdecl ext_006A5E60(const char* lpszText, uint32_t nType, uint32_t nIDHelp); // thunk_MFC80_ord_1123
-extern void __thiscall ext_006A5FB0(void* self); // thunk_MFC80_ord_4735
-extern int __thiscall ext_006A608E(void* self, int bSaveAndValidate); // thunk_MFC80_ord_6236
 
 extern uintptr_t mem_00924300;
 extern uintptr_t mem_00924FE4;

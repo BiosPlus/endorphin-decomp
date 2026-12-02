@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/MultiTrackView/CompositeEventTrack.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "MultiTrackView_CompositeEventTrack.h"
 #include <string>
 
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
-extern "C" int32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Callee 0x00597630: sub_00597630 (99B, not yet lifted). Called with ecx = int32 result from
 // ext_00594000 and returns a pointer in eax, so modelled as thiscall returning an object pointer.
-extern "C" void* __thiscall ext_00597630(void* self); // findValueByKey
 
 // [0x004104E0] MultiTrackView::CompositeEventTrack::vfunc_2 (47 bytes)
 // @name MultiTrackView::CompositeEventTrack::vfunc_2
@@ -22,7 +21,7 @@ extern "C" int32_t __thiscall fn_004104E0(void* self) {
     (void)lift_field<uint32_t>(self, 0x14);
 
     const int32_t key = ext_00594000();
-    void* obj = ext_00597630(reinterpret_cast<void*>(static_cast<intptr_t>(key)));
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(reinterpret_cast<void*>(static_cast<intptr_t>(key)), static_cast<uint32_t>(0))));
 
     if (lift_field<uint8_t>(obj, 0x4E2) == 0) {
         return 0;
@@ -41,13 +40,9 @@ extern "C" int32_t __thiscall fn_004104E0(void* self) {
 // [0x004104A0] MultiTrackView::CompositeEventTrack::vfunc_1 (52 bytes)
 namespace lift_004104A0 {
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
-extern int32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Callee 0x00597630: sub_00597630 (99B, not yet lifted). ecx = int32 key, returns object pointer in eax.
-extern void* __thiscall ext_00597630(void* self); // findValueByKey
 // Callee 0x0059DC50: sub_0059DC50 (7B, not yet lifted). ecx = object pointer, returns uint32 in eax.
-extern uint32_t __thiscall ext_0059DC50(void* self); // getSubobject520
 // Callee 0x0052ADA0: sub_0052ADA0 (16B, not yet lifted). ecx = this, one stack arg, returns int32 in eax.
-extern int32_t __thiscall ext_0052ADA0(void* self, uint32_t arg); // lookupAndOffsetBy8
 // Global pointer loaded into esi (mem_00AED9D0 = 0x00AED9D0).
 extern void* mem_00AED9D0;
 
@@ -62,21 +57,20 @@ extern int32_t __thiscall fn_004104A0(void* self) {
 
     void* global_obj = mem_00AED9D0;
     const int32_t key = ext_00594000();
-    void* obj = ext_00597630(reinterpret_cast<void*>(static_cast<intptr_t>(key)));
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(reinterpret_cast<void*>(static_cast<intptr_t>(key)), static_cast<uint32_t>(0))));
 
     if (global_obj == nullptr || obj == nullptr) {
         return 0;
     }
 
     const uint32_t token = ext_0059DC50(obj);
-    return ext_0052ADA0(global_obj, token);
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(ext_0052ADA0(global_obj, reinterpret_cast<const void*>(static_cast<uintptr_t>(token)))));
 }
 } // namespace lift_004104A0
 
 // [0x00413020] MultiTrackView::CompositeEventTrack::vfunc_4 (524 bytes)
 namespace lift_00413020 {
 // Known callee 0x00412F80: findMaxByField28 (Returns the element pointer in the vector at +0x4 with the largest signed int32_t at +0x28, or nullptr if empty.)
-extern void* __thiscall ext_00412F80(void* self); // findMaxByField28
 // SetRect import slot (IAT entry); SetRect is inlined below as plain RECT stores.
 extern int mem_00925640;
 // _invalid_parameter_noinfo import slot: only guards debug-iterator asserts, so it is dropped.
@@ -183,25 +177,15 @@ namespace lift_00410B50 {
 // @field MultiTrackView::CompositeEventTrack +0x50 void* field_0x50
 
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8; result unused.)
-extern int32_t ext_00468180(); // getGlobal_00AD7CD8
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT thunk to MFC80!ord_762; used as operator new.)
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x00665DC0: Unknown::Construct (thiscall; initialises self from a string, returns self.)
-extern void* ext_00665DC0(void* self, const void* arg1, uint32_t arg2); // MultiTrackView::CompositeEventTrack::Construct
 // Known callee 0x00441020: GetStringLiteral_00440680 (thiscall; returns const char* "$aj".)
-extern const char* ext_00441020(void* self); // GetStringLiteral_00440680
 // Known callee 0x00441040: Unknown::addConstantAndTruncateToInt (thiscall; returns int32 truncated sum.)
-extern int32_t ext_00441040(void* self); // addConstantAndTruncateToInt
 // Known callee 0x004407A0: sub_004407A0 (thiscall; returns int32.)
-extern int32_t ext_004407A0(void* self); // ForwardSubObject0x250Value
 // Known callee 0x0045E930: sub_0045E930 (this-adjustor thunk, +0x258; one stack arg.)
-extern void* ext_0045E930(void* self, void* arg); // MultiTrackView::TriggeredEventView::thisAdjustor_0x258_LookupOrDefault
 // Known callee 0x00594000: sub_00594000 (returns a global pointer-sized value; object base used for +0x26C.)
-extern void* ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x0048F870: sub_0048F870 (thiscall with five stack args.)
-extern void* ext_0048F870(void* self, void* a1, const char* a2, int32_t a3, int32_t a4, int32_t a5); // MultiTrackView::CompositeEventTrack::construct_0048F870
 // Known callee 0x00666570: sub_00666570 (thiscall with one stack arg.)
-extern void ext_00666570(void* self, void* arg); // MultiTrackView::CompositeEventTrack::insertEventNode
 
 extern int mem_0092BE1C; // "Move markers"
 extern int mem_00924FE4;
@@ -227,7 +211,7 @@ void* fn_00410B50(void* self, void* vec, uint8_t flag) {
     (void)ext_00468180();
 
     void* result = nullptr;
-    void* obj = ext_006A5C62(0x48);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0x48));
     if (obj != nullptr) {
         std::string label(reinterpret_cast<const char*>(&mem_0092BE1C));
         result = ext_00665DC0(obj, &label, 0);
@@ -240,19 +224,19 @@ void* fn_00410B50(void* self, void* vec, uint8_t flag) {
         }
 
         void* marker = *it;
-        const char* tag = ext_00441020(marker);
+        const char* tag = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_00441020(marker)));
         int32_t trunc = ext_00441040(marker);
         int32_t slot = ext_004407A0(marker);
 
         void* owner = lift_field<void*>(self, 0x50);
-        void* r = ext_0045E930(owner, marker);
+        void* r = ((static_cast<void>(marker), ext_0045E930(owner)), static_cast<void*>(nullptr));
         if (r != nullptr) {
-            void* nobj = ext_006A5C62(0x50);
+            void* nobj = ext_006A5C62(static_cast<uint32_t>(0x50));
             void* ret48 = nullptr;
             if (nobj != nullptr) {
-                void* g = ext_00594000();
+                void* g = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
                 int32_t val = lift_field<int32_t>(g, 0x26C);
-                ret48 = ext_0048F870(nobj, r, tag, trunc, slot, val);
+                ret48 = ext_0048F870(nobj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(r)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tag)), static_cast<uint32_t>(trunc), static_cast<uint32_t>(slot), static_cast<uint32_t>(val));
             }
             ext_00666570(result, ret48);
         }
@@ -264,10 +248,6 @@ void* fn_00410B50(void* self, void* vec, uint8_t flag) {
 
 // [0x00410460] MultiTrackView::CompositeEventTrack::vfunc_11 (58 bytes)
 namespace lift_00410460 {
-extern int32_t ext_00468180(void); // getGlobal_00AD7CD8
-extern int32_t ext_0043CEB0(int32_t arg); // lerpByClientWidthRounded
-extern void ext_004686A0(void* self, int32_t arg); // forwardClampedAllocation_004686A0
-extern void* ext_00468660(void* self); // AVIIO::vfunc_23
 // Metadata-only references (CALLEES list / RDATA_CONSTANTS); the disassembly never calls or reads these.
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -292,10 +272,10 @@ void fn_00410460(void* self, int32_t arg0, int32_t arg1, int32_t arg2, int32_t a
 
     void* const owner = reinterpret_cast<void*>(
         static_cast<uintptr_t>(static_cast<uint32_t>(ext_00468180())));
-    const int32_t scaled = ext_0043CEB0(arg2);
+    const int32_t scaled = static_cast<int32_t>(ext_0043CEB0(static_cast<int>(arg2)));
     ext_004686A0(owner, scaled);
 
-    void* const obj = ext_00468660(owner);
+    void* const obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(owner)));
     void* const vptr = lift_field<void*>(obj, 0);
     auto const vfn = reinterpret_cast<void (*)(void*, int32_t)>(lift_field<void*>(vptr, 0x98));
     vfn(obj, 5);
@@ -305,20 +285,12 @@ void fn_00410460(void* self, int32_t arg0, int32_t arg1, int32_t arg2, int32_t a
 // [0x00412B20] MultiTrackView::CompositeEventTrack::vfunc_5 (227 bytes)
 namespace lift_00412B20 {
 // Known callee 0x00594000: sub_00594000 (cdecl, no args; returns global int32 mem_00B40D08).
-extern uint32_t __cdecl ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00597630: Unknown::findValueByKey. ecx = object pointer (from ext_00594000),
 // one stack arg = key (self+0x14). Returns the value pointer in eax.
-extern void* __thiscall ext_00597630(void* self, uintptr_t key); // findValueByKey
 // Known callee 0x0041A4F0: sub_0041A4F0 (thiscall, no stack args).
-extern void __thiscall ext_0041A4F0(void* self); // NMData::RealChannel::clear
 // Callee 0x00412720: sub_00412720 (1022B, not yet lifted). thiscall, six stack args.
-extern void __thiscall ext_00412720(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3,
-                                        uintptr_t a4, uintptr_t a5, uintptr_t a6);
 // Callee 0x0041AB80: sub_0041AB80 (349B, not yet lifted). thiscall, two stack args.
-extern void __thiscall ext_0041AB80(void* self, uintptr_t a1, uintptr_t a2); // MultiTrackView::CompositeEventTrack::emitTagBytesAndNotify_0041AB80
 // Callee 0x00410DD0: sub_00410DD0 (997B, not yet lifted). thiscall, four stack args.
-extern void __thiscall ext_00410DD0(void* self, uintptr_t a1, uintptr_t a2, uintptr_t a3,
-                                        uintptr_t a4);
 
 // @name MultiTrackView::CompositeEventTrack::vfunc_5
 // @class MultiTrackView::CompositeEventTrack
@@ -326,28 +298,27 @@ extern void __thiscall ext_00410DD0(void* self, uintptr_t a1, uintptr_t a2, uint
 // @field MultiTrackView::CompositeEventTrack +0x14 uint32_t field_0x14
 // @field MultiTrackView::CompositeEventTrack +0x30 void* field_0x30
 extern void __thiscall fn_00412B20(void* self, uint32_t a1, uint32_t a2) {
-    const uintptr_t ebx = ext_00594000();
+    const uintptr_t ebx = static_cast<uint32_t>(ext_00594000());
     const uintptr_t ebp = reinterpret_cast<uintptr_t>(
-        ext_00597630(reinterpret_cast<void*>(ebx), lift_field<uint32_t>(self, 0x14)));
+        reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(reinterpret_cast<void*>(ebx), static_cast<uint32_t>(lift_field<uint32_t>(self, 0x14))))));
     if (ebp == 0) {
         return;
     }
 
-    ext_0041A4F0(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap)) + 0x1B4);
+    ext_0041A4F0(reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap)) + 0x1B4));
 
     // Seven ext_00412720 calls: (this=self, a1, ebx, ebp, a2, k, flag).
-    ext_00412720(self, a1, ebx, ebp, a2, 0, 0);
-    ext_00412720(self, a1, ebx, ebp, a2, 2, 0);
-    ext_00412720(self, a1, ebx, ebp, a2, 4, 0);
-    ext_00412720(self, a1, ebx, ebp, a2, 6, 0);
-    ext_00412720(self, a1, ebx, ebp, a2, 0, 1);
-    ext_00412720(self, a1, ebx, ebp, a2, 2, 1);
-    ext_00412720(self, a1, ebx, ebp, a2, 4, 1);
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(0), static_cast<uint8_t>(0));
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(2), static_cast<uint8_t>(0));
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(4), static_cast<uint8_t>(0));
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(6), static_cast<uint8_t>(0));
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(0), static_cast<uint8_t>(1));
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(2), static_cast<uint8_t>(1));
+    ext_00412720(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(ebx), static_cast<uint32_t>(ebp), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), static_cast<int32_t>(4), static_cast<uint8_t>(1));
 
-    ext_0041AB80(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap)) + 0x1B4, a1,
-                 0x00453C3Cu);
+    ext_0041AB80(static_cast<uint8_t*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap)) + 0x1B4, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(0x00453C3Cu));
 
-    ext_00410DD0(self, a1, ebx, ebp, a2);
+    ext_00410DD0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(ebx)), reinterpret_cast<void*>(static_cast<uintptr_t>(ebp)), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)));
 }
 } // namespace lift_00412B20
 
@@ -360,33 +331,6 @@ namespace lift_004105F0 {
 // @field MultiTrackView::CompositeEventTrack +0x50 void* field_0x50
 
 
-void* __thiscall ext_0045E930(void* self, void* arg);
-void __thiscall ext_006A616C(void* self, uint32_t hMenu);
-int32_t __cdecl ext_00468180(void);
-uint8_t __thiscall ext_004409C0(void* self);
-int32_t __thiscall ext_004410C0(void* self);
-uint8_t __thiscall ext_00442430(void* self);
-uint8_t __thiscall ext_004424E0(void* self);
-int32_t __thiscall ext_0043C930(void* self, void* menu, void* pt);
-void __thiscall ext_004313A0(void* self);
-void __thiscall ext_004686A0(void* self, uint32_t arg);
-void* __thiscall ext_00468660(void* self);
-uint8_t __thiscall ext_00410370(void* self);
-void __thiscall ext_00468E80(void* self, void* esi, int32_t ebp, int32_t eax, uint32_t ecx);
-void __thiscall ext_00468D60(void* self, void* esi, int32_t ebp);
-void __thiscall ext_004409D0(void* self);
-void __thiscall ext_004409E0(void* self);
-void __thiscall ext_00468DF0(void* self, void* esi, uint32_t flag);
-void __thiscall ext_006A5F68(void* self, uint32_t a1, const char* a2, uint32_t a3, uint32_t a4, const char* a5, uint32_t a6, uint32_t a7);
-int32_t __thiscall ext_006A5F62(void* self);
-void* __thiscall ext_0040BF00(void* self);
-void __thiscall ext_006A5F5C(void* self, void* out_str);
-void* __cdecl ext_006A6E9E(void* ptr, uint32_t vfdelta, void* src_type, void* dst_type, uint32_t is_ref);
-void __thiscall ext_0040BF20(void* self);
-void __thiscall ext_006A5F56(void* self);
-void __thiscall ext_00486AF0(void* self, void* str);
-void __thiscall ext_004805E0(void* self, void* arg);
-void __thiscall ext_006A6166(void* self);
 
 extern uint32_t mem_00925630;
 extern uint32_t mem_00925638;
@@ -415,14 +359,14 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
     }
 
     int32_t pt[2] = { pt_x, pt_y };
-    void* obj = ext_0045E930(lift_field<void*>(self, 0x50), arg0);
+    void* obj = ((static_cast<void>(arg0), ext_0045E930(lift_field<void*>(self, 0x50))), static_cast<void*>(nullptr));
     void* view_obj = lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap);
     void* hwnd = lift_field<void*>(view_obj, 0x20);
     ((ClientToScreenFn)(uintptr_t)mem_00925630)(hwnd, pt);
 
     uint32_t menu_buf[2] = { 0x0092BD7C, 0 };
     uint32_t hmenu = ((CreatePopupMenuFn)(uintptr_t)mem_00925638)();
-    ext_006A616C(menu_buf, hmenu);
+    ext_006A616C(menu_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(hmenu)));
 
     void* doc = reinterpret_cast<void*>(ext_00468180());
     uint32_t item_type = lift_field<uint32_t>(arg0, 0x08);
@@ -435,10 +379,10 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
     }
 
     if (ext_004410C0(arg0) > 1) {
-        if (ext_00442430(arg0) != 0) {
+        if (static_cast<uint8_t>(ext_00442430(arg0)) != 0) {
             append_menu(menu_buf[1], 0, 0x69, "Send Event To &Back");
         }
-        if (ext_004424E0(arg0) != 0) {
+        if (static_cast<uint8_t>(ext_004424E0(arg0)) != 0) {
             append_menu(menu_buf[1], 0, 0x6A, "Send Event To &Front");
         }
     }
@@ -452,7 +396,7 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
     append_menu(menu_buf[1], 0x800, 0, nullptr);
     append_menu(menu_buf[1], 0, 0x6E, "&Delete Selected Events");
 
-    int32_t cmd = ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), menu_buf, pt);
+    int32_t cmd = ((static_cast<void>(pt), ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), reinterpret_cast<const DWORD*>(menu_buf))), static_cast<int32_t>(0));
     switch (cmd) {
         case 0x65: {
             ext_004313A0(reinterpret_cast<void*>(mem_00ACDB40));
@@ -466,12 +410,12 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
             ((StdStringConcatFn)(uintptr_t)mem_00924FD0)(str_buf, reinterpret_cast<void*>(0x00B593AC), reinterpret_cast<void*>(0x00AD7A88));
             const char* s1 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(str_buf);
             const char* s2 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(reinterpret_cast<void*>(0x00B59240));
-            ext_006A5F68(dlg_buf, 0, s2, 0, 0, s1, 0, 0);
-            if (ext_006A5F62(dlg_buf) == 1) {
+            ext_006A5F68(dlg_buf, static_cast<int>(0), s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0)), static_cast<unsigned int>(0), s1, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<unsigned int>(0));
+            if (static_cast<int32_t>(ext_006A5F62(dlg_buf)) == 1) {
                 ext_0040BF00(guard);
                 uint32_t cstr_buf[4];
                 ext_006A5F5C(dlg_buf, cstr_buf);
-                void* casted = ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A2E93C), 0);
+                void* casted = ext_006A6E9E(obj, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A2E93C), static_cast<int32_t>(0));
                 if (casted) {
                     void* sub = reinterpret_cast<uint8_t*>(casted) + 0x19C;
                     void* vt_obj = lift_field<void*>(casted, 0x19C);
@@ -481,7 +425,7 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
                     ((*reinterpret_cast<Vfn0**>(vt))[0])(sub, txt);
                 }
                 ((CStringDtorFn)(uintptr_t)mem_009242F4)(cstr_buf);
-                ext_0040BF20(guard);
+                (static_cast<void>(guard), ext_0040BF20());
             }
             ext_006A5F56(dlg_buf);
             ((StdStringDtorFn)(uintptr_t)mem_00924FF4)(str_buf);
@@ -494,12 +438,12 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
             ((StdStringConcatFn)(uintptr_t)mem_00924FD0)(str_buf, reinterpret_cast<void*>(0x00B593AC), reinterpret_cast<void*>(0x00AD7A88));
             const char* s1 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(str_buf);
             const char* s2 = ((StdStringCStrFn)(uintptr_t)mem_00924FF0)(reinterpret_cast<void*>(0x00B59240));
-            ext_006A5F68(dlg_buf, 1, s2, 0, 0x1004, s1, 0, 0);
-            if (ext_006A5F62(dlg_buf) == 1) {
+            ext_006A5F68(dlg_buf, static_cast<int>(1), s2, reinterpret_cast<const char*>(static_cast<uintptr_t>(0)), static_cast<unsigned int>(0x1004), s1, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<unsigned int>(0));
+            if (static_cast<int32_t>(ext_006A5F62(dlg_buf)) == 1) {
                 ext_0040BF00(guard);
                 uint32_t cstr_buf[4];
                 ext_006A5F5C(dlg_buf, cstr_buf);
-                void* casted = ext_006A6E9E(obj, 0, reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A2E93C), 0);
+                void* casted = ext_006A6E9E(obj, static_cast<int32_t>(0), reinterpret_cast<void*>(0x00A2E914), reinterpret_cast<void*>(0x00A2E93C), static_cast<int32_t>(0));
                 if (casted) {
                     void* d1 = reinterpret_cast<void*>(ext_00468180());
                     void* d1_14 = lift_field<void*>(d1, 0x14);
@@ -508,28 +452,28 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
                     ((*reinterpret_cast<Vfn30**>(d1_34))[0x30 / 4])(d1_34);
 
                     void* d2 = reinterpret_cast<void*>(ext_00468180());
-                    void* d2_sub = ext_00468660(d2);
+                    void* d2_sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(d2)));
                     typedef void (__thiscall *VfnD4)(void*);
                     ((*reinterpret_cast<VfnD4**>(d2_sub))[0xD4 / 4])(d2_sub);
 
                     const char* txt = ((CStringGetBufferFn)(uintptr_t)mem_00924300)(cstr_buf, 0);
                     uint8_t tmp_str[32];
                     ((StdStringCtorFn)(uintptr_t)mem_00924FE4)(tmp_str, txt);
-                    ext_00486AF0(casted, tmp_str);
+                    (static_cast<void>(tmp_str), ext_00486AF0(casted));
                     ((StdStringDtorFn)(uintptr_t)mem_00924FF4)(tmp_str);
 
                     void* d3 = reinterpret_cast<void*>(ext_00468180());
                     void* d3_14 = lift_field<void*>(d3, 0x14);
                     void* d3_34 = lift_field<void*>(d3_14, 0x34);
-                    ext_004805E0(d3_34, casted);
+                    (static_cast<void>(casted), ext_004805E0(d3_34));
 
                     void* d4 = reinterpret_cast<void*>(ext_00468180());
-                    void* d4_sub = ext_00468660(d4);
+                    void* d4_sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(d4)));
                     typedef void (__thiscall *VfnB4)(void*);
                     ((*reinterpret_cast<VfnB4**>(d4_sub))[0xB4 / 4])(d4_sub);
                 }
                 ((CStringDtorFn)(uintptr_t)mem_009242F4)(cstr_buf);
-                ext_0040BF20(guard);
+                (static_cast<void>(guard), ext_0040BF20());
             }
             ext_006A5F56(dlg_buf);
             ((StdStringDtorFn)(uintptr_t)mem_00924FF4)(str_buf);
@@ -537,20 +481,20 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
         }
         case 0x69: {
             uint32_t val = lift_field<uint32_t>(obj, 0x15C);
-            ext_004686A0(doc, val);
+            ext_004686A0(doc, static_cast<int32_t>(val));
             break;
         }
         case 0x6A: {
-            void* sub = ext_00468660(doc);
+            void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(doc)));
             typedef int32_t (__thiscall *Vfn9C)(void*);
             int32_t frame = ((*reinterpret_cast<Vfn9C**>(sub))[0x9C / 4])(sub);
-            if (ext_00410370(arg0) != 0) {
+            if (static_cast<uint8_t>(ext_00410370(arg0)) != 0) {
                 int32_t start = lift_field<int32_t>(obj, 0x15C);
                 int32_t end = lift_field<int32_t>(obj, 0x160);
                 uint32_t track_id = lift_field<uint32_t>(obj, 0x164);
-                ext_00468E80(doc, obj, frame, (end - start) + frame, track_id);
+                ext_00468E80(doc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), static_cast<uint32_t>(frame), static_cast<uint32_t>((end - start) + frame), track_id);
             } else {
-                ext_00468D60(doc, obj, frame);
+                ext_00468D60(doc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), static_cast<uint32_t>(frame));
             }
             break;
         }
@@ -563,7 +507,7 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
             break;
         }
         case 0x6E: {
-            void* sub = ext_00468660(doc);
+            void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(doc)));
             typedef void (__thiscall *Vfn1C4)(void*);
             ((*reinterpret_cast<Vfn1C4**>(sub))[0x1C4 / 4])(sub);
             break;
@@ -571,7 +515,7 @@ void __thiscall fn_004105F0(void* self, void* arg0, int32_t pt_x, int32_t pt_y) 
         case 0x6F: {
             if (obj) {
                 uint32_t flag = (lift_field<uint8_t>(obj, 0x17C) == 0) ? 1 : 0;
-                ext_00468DF0(doc, obj, flag);
+                ext_00468DF0(doc, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)), flag);
             }
             break;
         }
@@ -595,52 +539,6 @@ namespace lift_00411A80 {
 // @field MultiTrackView::CompositeEventTrack +0x37 uint8_t field_0x37
 
 
-    void* __cdecl ext_00594000(void);
-    void* __thiscall ext_00597630(void* self, uint32_t key);
-    void* __thiscall ext_00412EC0(void* self, const POINT* pt);
-    uint32_t __thiscall ext_00412D70(void* self, void* elem);
-    void __thiscall ext_0065D120(void* self);
-    void __thiscall ext_006A616C(void* self, void* hMenu);
-    void* __cdecl ext_00468180(void);
-    int32_t __thiscall ext_00412CC0(void* self);
-    uint8_t __thiscall ext_00410390(void* self);
-    uint8_t __thiscall ext_005A6130(void* self);
-    void __thiscall ext_0059D740(void* self, void* out_vec);
-    void* __cdecl ext_00404F00(void* out_str, int32_t value);
-    void __cdecl ext_006A5C5C(void* ptr);
-    uint32_t __thiscall ext_0043C930(void* self, void* menu, POINT* pt);
-    void* __thiscall ext_0042FE90(void* self);
-    void* __thiscall ext_0042FE70(void* self, void* item);
-    void __thiscall ext_00468F90(void* self, void* arg);
-    void __thiscall ext_0043A580(void* self, int32_t arg0, uint32_t arg1);
-    void* __thiscall ext_00468660(void* self);
-    int32_t __cdecl ext_006A5E60(uint32_t msg_id, uint32_t type, uint32_t parent);
-    void __thiscall ext_00469CC0(void* self);
-    void __thiscall ext_004684D0(void* self, void* item);
-    void __thiscall ext_00468550(void* self, void* item);
-    void __thiscall ext_00411680(void* self, uint32_t idx);
-    void* __thiscall ext_00412E60(void* self, uint32_t idx);
-    int32_t __thiscall ext_00410520(void* self);
-    void __thiscall ext_00469E30(void* self, void* item, uint32_t idx);
-    void __thiscall ext_004118A0(void* self, uint32_t idx);
-    void __thiscall ext_0043DE60(void* self, void* track);
-    void __thiscall ext_0043DEA0(void* self, void* track);
-    void __thiscall ext_0043DEE0(void* self);
-    void __thiscall ext_0043DFB0(void* self);
-    void __thiscall ext_00410540(void* self, void* mgr, void* item);
-    uint32_t* __thiscall ext_00489320(void* self, uint32_t* out);
-    uint32_t* __thiscall ext_00410D10(void* self, uint32_t* out);
-    uint8_t __thiscall ext_0049AD40(void* self, const void* other);
-    void** __thiscall ext_00492A50(void* self);
-    void __thiscall ext_00425E30(void* self);
-    void __thiscall ext_00449270(void* self, uint32_t a0, int32_t a1, uint32_t a2);
-    float __cdecl ext_00407870(float x);
-    int32_t __cdecl ext_006A6DE0(void);
-    void __thiscall ext_004490B0(void* self, uint32_t a0, int32_t a1);
-    void __thiscall ext_004490D0(void* self, uint32_t a0, int32_t a1);
-    int32_t __thiscall ext_006A5FA4(void* self);
-    void __thiscall ext_004493C0(void* self);
-    void __thiscall ext_006A6166(void* self);
 
     extern void* (__stdcall *mem_00925638)(void); // USER32!CreatePopupMenu
     extern const char* (__thiscall *mem_00924300)(void*); // MFC80!ord_876
@@ -657,22 +555,22 @@ namespace lift_00411A80 {
     extern int32_t (__stdcall *mem_00925688)(void*, void*, int32_t); // USER32!InvalidateRect
 
 void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
-    void* doc = ext_00594000();
-    void* item = ext_00597630(doc, lift_field<uint32_t>(self, 0x14));
+    void* doc = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00597630(doc, lift_field<uint32_t>(self, 0x14))));
     void* elem = ext_00412EC0(self, &pt);
     uint32_t elem_idx = 0;
     if (elem != nullptr) {
-        elem_idx = ext_00412D70(self, elem);
+        elem_idx = static_cast<uint32_t>(ext_00412D70(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem))));
     }
 
-    void* doc2 = ext_00594000();
+    void* doc2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     ext_0065D120(reinterpret_cast<uint8_t*>(doc2) + 0xFC);
 
     uint32_t menu_obj[2] = { 0x0092BD7C, 0 };
     void* hMenu = mem_00925638();
     ext_006A616C(menu_obj, hMenu);
 
-    void* mgr = ext_00468180();
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
     const char* track_name = mem_00924300(reinterpret_cast<uint8_t*>(self) + 0x1C);
     mem_00925634(menu_obj[1] ? reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])) : nullptr, 0x2, 0xFFFFFFFFu, track_name);
     mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
@@ -684,7 +582,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x76, "Hide Character");
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6F, "Add Event Track");
-        if (ext_00412CC0(self) > 1) {
+        if (static_cast<int32_t>(ext_00412CC0(self)) > 1) {
             mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x70, "Delete Event Track");
         }
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0x800, 0, nullptr);
@@ -741,7 +639,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6A, "Create Simulation Event");
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x6B, "Create Transition Event");
 
-        void* doc3 = ext_00594000();
+        void* doc3 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
         void* sub_obj = lift_field<void*>(doc3, 0x26C);
         uint32_t vec_begin = lift_field<uint32_t>(sub_obj, 0x34);
         if (vec_begin != 0) {
@@ -761,7 +659,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
         mem_00925634(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 0x7D, "Create All Keys With Simulation Events (All Characters)");
 
         uint32_t vec_data[4] = { 0, 0, 0, 0 };
-        ext_0059D740(item, vec_data);
+        ext_0059D740(item, static_cast<int32_t>(reinterpret_cast<uintptr_t>(vec_data)));
         if (vec_data[1] != 0 && ((static_cast<int32_t>(vec_data[2] - vec_data[1]) >> 2) != 0)) {
             uint32_t cstr1[1] = { 0 };
             uint32_t cstr2[1] = { 0 };
@@ -795,82 +693,82 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
     mem_0092562C(reinterpret_cast<void*>(static_cast<uintptr_t>(menu_obj[1])), 0, 1);
     void* hwnd = lift_field<void*>(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), 0x20);
     mem_00925630(hwnd, &pt);
-    uint32_t cmd = ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), menu_obj, &pt);
+    uint32_t cmd = ((static_cast<void>(&pt), ext_0043C930(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), reinterpret_cast<const DWORD*>(menu_obj))), static_cast<uint32_t>(0));
 
     switch (cmd) {
         case 0x65:
-            ext_0042FE90(mem_00ACDB40);
-            ext_0042FE70(mem_00ACDB40, item);
+            (static_cast<void>(mem_00ACDB40), ext_0042FE90());
+            (static_cast<void>(mem_00ACDB40), static_cast<void>(item), ext_0042FE70());
             break;
         case 0x66:
-            ext_0042FE90(mem_00ACDB40);
+            (static_cast<void>(mem_00ACDB40), ext_0042FE90());
             break;
         case 0x67:
-            ext_00468F90(mgr, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr);
-            ext_0043A580(mem_00ACDB40, frame, elem_idx);
+            ext_00468F90(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr)));
+            ext_0043A580(mem_00ACDB40, static_cast<uintptr_t>(frame), static_cast<uintptr_t>(elem_idx));
             break;
         case 0x68: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, uint32_t, int32_t, void*, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 2, frame, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(frame)) + 0x3C, elem_idx, 0);
             break;
         }
         case 0x69: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void*(__thiscall*)(void*, void*, uint32_t, int32_t, void*, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             void* res = reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 6, frame, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(frame)) + 0x3C, elem_idx, 0);
-            ext_00468F90(mgr, res);
+            ext_00468F90(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(res)));
             break;
         }
         case 0x6A: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, uint32_t, int32_t, void*, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 4, frame, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(frame)) + 0x3C, elem_idx, 0);
             break;
         }
         case 0x6B: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void*(__thiscall*)(void*, void*, uint32_t, int32_t, void*, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             void* res = reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 7, frame, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(frame)) + 0x3C, elem_idx, 0);
-            ext_00468F90(mgr, res);
+            ext_00468F90(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(res)));
             break;
         }
         case 0x6C: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void*(__thiscall*)(void*, void*, uint32_t, int32_t, int32_t, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             void* res = reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 0, frame, frame, 0, 0);
-            ext_00468F90(mgr, res);
+            ext_00468F90(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(res)));
             break;
         }
         case 0x6D: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void*(__thiscall*)(void*, void*, uint32_t, int32_t, void*, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             void* res = reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 9, frame, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(frame)) + 0xF, 0, 0);
-            ext_00468F90(mgr, res);
+            ext_00468F90(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(res)));
             break;
         }
         case 0x6E: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, uint32_t, int32_t, int32_t, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 3, frame, frame, elem_idx, 0);
             break;
         }
         case 0x6F: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, uint32_t, int32_t, int32_t, uint32_t, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0xE4 / 4])(target, item, 5, frame, frame, elem_idx, 0);
             break;
         }
         case 0x70:
-            if (ext_006A5E60(0x0092BED8, 0x104, 0) == 6) {
+            if ((ext_006A5E60(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092BED8)), 0x104, 0), static_cast<int32_t>(0)) == 6) {
                 ext_00469CC0(mgr);
             }
             break;
@@ -884,10 +782,10 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             ext_00411680(self, elem_idx + 1);
             break;
         case 0x74: {
-            void* el = ext_00412E60(self, elem_idx);
-            if (ext_00410520(el) == 0 || ext_006A5E60(0x0092BE90, 0x104, 0) == 6) {
-                ext_00469E30(mgr, item, elem_idx);
-                ext_004118A0(self, elem_idx);
+            void* el = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00412E60(self, static_cast<int32_t>(elem_idx))));
+            if (static_cast<int32_t>(ext_00410520(el)) == 0 || (ext_006A5E60(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092BE90)), 0x104, 0), static_cast<int32_t>(0)) == 6) {
+                ext_00469E30(mgr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(item)), elem_idx);
+                ext_004118A0(self, static_cast<int32_t>(elem_idx));
             }
             break;
         }
@@ -895,7 +793,7 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             ext_0043DE60(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), self);
             break;
         case 0x76:
-            ext_0043DEA0(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), self);
+            ext_0043DEA0(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap), static_cast<int32_t>(reinterpret_cast<uintptr_t>(self)));
             break;
         case 0x77:
             ext_0043DEE0(lift_field<void*>(self, lifted_layout::MultiTrackView_CompositeEventTrack_Fields::kOffset_tagCap));
@@ -911,21 +809,21 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             break;
         }
         case 0x7A: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0x188 / 4])(target, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr);
             break;
         }
         case 0x7B: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0x18C / 4])(target, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr, 0);
             break;
         }
         case 0x7C: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, uint32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0x18C / 4])(target, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr, 0);
@@ -936,10 +834,10 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             void* range_obj = reinterpret_cast<uint8_t*>(doc) + 0x238;
             uint32_t cur[2] = {};
             uint32_t end[2] = {};
-            ext_00489320(range_obj, cur);
+            ext_00489320(reinterpret_cast<uint32_t*>(range_obj), cur);
             while (ext_0049AD40(cur, ext_00410D10(range_obj, end)) != 0) {
-                void* obj = *ext_00492A50(cur);
-                void* target = ext_00468660(mgr);
+                void* obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(ext_00492A50(cur)));
+                void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
                 using VFn = void(__thiscall*)(void*, void*, uint32_t);
                 void** vtbl = lift_field<void**>(target, 0);
                 reinterpret_cast<VFn>(vtbl[0x18C / 4])(target, obj ? reinterpret_cast<uint8_t*>(obj) + 4 : nullptr, 0);
@@ -951,10 +849,10 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             void* range_obj = reinterpret_cast<uint8_t*>(doc) + 0x238;
             uint32_t cur[2] = {};
             uint32_t end[2] = {};
-            ext_00489320(range_obj, cur);
+            ext_00489320(reinterpret_cast<uint32_t*>(range_obj), cur);
             while (ext_0049AD40(cur, ext_00410D10(range_obj, end)) != 0) {
-                void* obj = *ext_00492A50(cur);
-                void* target = ext_00468660(mgr);
+                void* obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(ext_00492A50(cur)));
+                void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
                 using VFn = void(__thiscall*)(void*, void*, uint32_t);
                 void** vtbl = lift_field<void**>(target, 0);
                 reinterpret_cast<VFn>(vtbl[0x18C / 4])(target, obj ? reinterpret_cast<uint8_t*>(obj) + 4 : nullptr, 0);
@@ -964,23 +862,23 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
             break;
         }
         case 0x7F:
-            if (ext_006A5E60(0x0092BE60, 0x104, 0) == 6) {
-                void* target = ext_00468660(mgr);
+            if ((ext_006A5E60(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092BE60)), 0x104, 0), static_cast<int32_t>(0)) == 6) {
+                void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
                 using VFn = void(__thiscall*)(void*, void*, uint32_t, int32_t);
                 void** vtbl = lift_field<void**>(target, 0);
                 reinterpret_cast<VFn>(vtbl[0x190 / 4])(target, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr, 0, -1);
             }
             break;
         case 0x80:
-            if (ext_006A5E60(0x0092BE60, 0x104, 0) == 6) {
-                void* target = ext_00468660(mgr);
+            if ((ext_006A5E60(reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0092BE60)), 0x104, 0), static_cast<int32_t>(0)) == 6) {
+                void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
                 using VFn = void(__thiscall*)(void*, void*, int32_t, int32_t);
                 void** vtbl = lift_field<void**>(target, 0);
                 reinterpret_cast<VFn>(vtbl[0x190 / 4])(target, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr, frame, -1);
             }
             break;
         case 0x81: {
-            void* target = ext_00468660(mgr);
+            void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
             using VFn = void(__thiscall*)(void*, void*, int32_t, int32_t);
             void** vtbl = lift_field<void**>(target, 0);
             reinterpret_cast<VFn>(vtbl[0x190 / 4])(target, item ? reinterpret_cast<uint8_t*>(item) + 4 : nullptr, frame, frame);
@@ -988,19 +886,19 @@ void __thiscall fn_00411A80(void* self, POINT pt, int32_t frame) {
         }
         case 0x82: {
             uint8_t dlg[0x160] = {};
-            ext_00449270(dlg, 0, frame, 0);
-            void* doc4 = ext_00594000();
+            ext_00449270(dlg, 0, static_cast<uint32_t>(frame), 0);
+            void* doc4 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
             float scale = lift_field<float>(doc4, 0x234);
             void* sub_item = reinterpret_cast<uint8_t*>(item) + 4;
             using GetValFn = float(__thiscall*)(void*);
             void** vtbl = lift_field<void**>(sub_item, 0);
             float val = reinterpret_cast<GetValFn>(vtbl[0xE0 / 4])(sub_item);
             ext_00407870(static_cast<float>(val * scale + mem_00993828));
-            int32_t rounded = ext_006A6DE0();
-            ext_004490B0(dlg, 0, rounded);
-            ext_004490D0(dlg, 0, rounded);
+            int32_t rounded = ext_006A6DE0(0.0);
+            ext_004490B0(dlg, 0, static_cast<uint32_t>(rounded));
+            ext_004490D0(dlg, 0, static_cast<uint32_t>(rounded));
             if (ext_006A5FA4(dlg) == 1) {
-                void* target = ext_00468660(mgr);
+                void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(mgr)));
                 using VFn = void(__thiscall*)(void*, void*, int32_t, int32_t);
                 void** tvtbl = lift_field<void**>(target, 0);
                 int32_t p1 = lift_field<int32_t>(dlg, 0x13C);

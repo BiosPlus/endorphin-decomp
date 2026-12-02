@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/MeWorld.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0065BFC0]
 namespace lift_0065BFC0 {
@@ -17,12 +18,6 @@ namespace lift_0065BFC0 {
 // @field MeWorld +0x30 float field_0x30
 
 
-extern uint32_t __thiscall ext_0063EFE0(uint32_t self, uint32_t name); // findItemByName
-extern void ext_0046C0A0(float* out_val, uint32_t* in_prop); // parseFloatFromString
-extern void ext_0053F5F0(int* out_val, uint32_t* in_prop); // parseIntFromStringProp
-extern uint32_t __thiscall ext_0063F530(uint32_t self, uint32_t name, uint32_t arg2, uint32_t count); // findNamedEntryValue_0063F530
-extern uint32_t __thiscall ext_0045DFB0(uint32_t self, uint32_t name); // resolveNormalizedEntryValue
-extern void __thiscall ext_0067B930(void* self, uint32_t container); // loadThreeNamedFloats
 
 extern uint32_t mem_00A9FA28;
 extern uint32_t mem_00A9F980;
@@ -44,36 +39,36 @@ extern void __thiscall fn_0065BFC0(uint8_t* self, uint32_t node) {
         return;
     }
 
-    uint32_t prop = ext_0063EFE0(node, mem_00A9FA28);
-    ext_0046C0A0(reinterpret_cast<float*>(self + 0x08), &prop);
+    uint32_t prop = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA28)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<float*>(self + 0x08))), reinterpret_cast<float*>(&prop));
 
-    uint32_t fps_prop = ext_0063EFE0(node, mem_00A9F980);
+    uint32_t fps_prop = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F980)));
     if (!is_sentinel(fps_prop)) {
         int fps = 0;
-        ext_0053F5F0(&fps, &fps_prop);
+        (static_cast<void>(&fps_prop), ext_0053F5F0(&fps));
         lift_field<float>(self, 0x08) = 1.0f / static_cast<float>(fps);
     }
 
-    uint32_t prop_2c = ext_0063EFE0(node, mem_00A9FA80);
+    uint32_t prop_2c = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA80)));
     if (!is_sentinel(prop_2c)) {
-        ext_0046C0A0(reinterpret_cast<float*>(self + 0x2C), &prop_2c);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<float*>(self + 0x2C))), reinterpret_cast<float*>(&prop_2c));
     }
 
-    uint32_t prop_30 = ext_0063EFE0(node, mem_00A9FA84);
+    uint32_t prop_30 = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9FA84)));
     if (!is_sentinel(prop_30)) {
-        ext_0046C0A0(reinterpret_cast<float*>(self + 0x30), &prop_30);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<float*>(self + 0x30))), reinterpret_cast<float*>(&prop_30));
     }
 
-    uint32_t prop_0c = ext_0063EFE0(node, mem_00A9F7D8);
-    ext_0053F5F0(reinterpret_cast<int*>(self + 0x0C), &prop_0c);
+    uint32_t prop_0c = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7D8)));
+    (static_cast<void>(&prop_0c), ext_0053F5F0(reinterpret_cast<int*>(self + 0x0C)));
 
-    uint32_t prop_10 = ext_0063EFE0(node, mem_00A9F7E4);
-    ext_0053F5F0(reinterpret_cast<int*>(self + 0x10), &prop_10);
+    uint32_t prop_10 = ext_0063EFE0(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F7E4)));
+    (static_cast<void>(&prop_10), ext_0053F5F0(reinterpret_cast<int*>(self + 0x10)));
 
     lift_field<float>(self, 0x14) = mem_0093F7B8;
     lift_field<float>(self, 0x18) = mem_0093F7B8;
 
-    uint32_t grav_node = ext_0063F530(node, mem_00A9EF7C, 0, 1);
+    uint32_t grav_node = ext_0063F530(reinterpret_cast<void*>(static_cast<uintptr_t>(node)), mem_00A9EF7C, 0, 1);
     if (is_sentinel(grav_node)) {
         grav_node = 0x00B53B30;
     }
@@ -82,12 +77,12 @@ extern void __thiscall fn_0065BFC0(uint8_t* self, uint32_t node) {
         return;
     }
 
-    uint32_t grav_vec = ext_0045DFB0(grav_node, mem_00A9F3B8);
+    uint32_t grav_vec = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0045DFB0(reinterpret_cast<void*>(static_cast<uintptr_t>(grav_node)), mem_00A9F3B8)));
     if (is_sentinel(grav_vec)) {
-        ext_0046C0A0(reinterpret_cast<float*>(self + 0x24), &grav_node);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<float*>(self + 0x24))), reinterpret_cast<float*>(&grav_node));
         return;
     }
 
-    ext_0067B930(self + 0x20, grav_vec);
+    ext_0067B930(self + 0x20, reinterpret_cast<void*>(static_cast<uintptr_t>(grav_vec)));
 }
 } // namespace lift_0065BFC0

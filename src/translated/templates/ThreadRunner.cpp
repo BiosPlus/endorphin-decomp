@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/templates/ThreadRunner.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0046FAB0] ThreadRunner<RuntimeEngine>::vfunc_1 (13 bytes)
 namespace lift_0046FAB0 {

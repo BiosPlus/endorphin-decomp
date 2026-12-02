@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/ConstrainPi.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Constant pool (x87 qword loads from .rdata).
 extern const double mem_00990040; // 3.1415937410125734 (upper wrap test)

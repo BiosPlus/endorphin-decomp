@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_570000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
 extern "C" int mem_0095993C; // "`\\W"
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
 // @name VSTParser::~VSTParser
 // @summary Destructor tail-call: restores vtable mem_0095993C and tail-calls base destructor sub_0065C660.
@@ -91,7 +91,6 @@ namespace lift_00571DD0 {
 // @name CSMMotionIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_00558920(void* self); // ~Unknown_00558920
 extern int mem_00957BBC;
 extern int mem_00957BB0;
 
@@ -110,7 +109,6 @@ namespace lift_00573180 {
 // @name OBJIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_00558920(void* self); // ~Unknown_00558920
 extern int mem_00957CB4;
 extern int mem_00957CA8;
 
@@ -129,7 +127,6 @@ namespace lift_00579890 {
 // @name VSKIO::resetVtablesAndTailDestruct
 // @summary Auto-lifted identical-shape clone of 0x006B6090 (Unknown::resetVtablesAndTailDestruct).
 // Known callee 0x006B5090: sub_006B5090_dtor (Destructor that resets vtables, deletes member at +0xd4, destroys member at +0x68, destroys member at +0x5c via MFC80_ord_1934, and calls base destructor MFC80_ord_760.)
-extern void ext_005797D0(void* self); // ~Unknown_005797D0
 extern int mem_00957EA4;
 extern int mem_00957E98;
 

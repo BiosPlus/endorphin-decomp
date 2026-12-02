@@ -1,11 +1,11 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorSagittalPlane.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Sensors_CompoundSensorSagittalPlane.h"
 
 // IAT slot holding the MSVCR80 invalid-parameter handler (called on failed assertions).
 extern "C" void (*mem_00925134)(); // "P{b"
 // Callee 0x005B6930: returns a pointer to a 3-float vector for the object passed as self.
-extern "C" float* ext_005B6930(void* self); // getConstraintVec3OrFallback
 // Calls vtable slot +0x38 (index 14 on 32-bit) of obj, which returns a float[3] pointer.
 static float* call_vec3_slot_38(void* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
@@ -73,7 +73,7 @@ void fn_0062F100(void* self) {
     const float V1 = A2 * T0 - A0 * T2;
     const float V2 = A0 * T1 - A1 * T0;
 
-    float* pW = ext_005B6930(lift_field<void*>(self, 0x38));
+    float* pW = reinterpret_cast<float*>(ext_005B6930(lift_field<void*>(self, 0x38)));
     const float W0 = pW[0];
     const float W1 = pW[1];
     const float W2 = pW[2];

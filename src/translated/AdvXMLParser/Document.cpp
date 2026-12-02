@@ -1,16 +1,16 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Document.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
 namespace lift_006408B0 {
-extern void ext_00640840(uint32_t arg); // AllocInitAndForward_00640840
 
 // @name AdvXMLParser::Document::vfunc_4
 // @class AdvXMLParser::Document
 // @summary Auto-lifted identical-shape clone of 0x00551A10 (NMCamera::Orthogonal::vfunc_5).
 void fn_006408B0(uint32_t arg) {
-    ext_00640840(arg);
+    ext_00640840(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)));
 }
 } // namespace lift_006408B0
 
@@ -19,7 +19,6 @@ namespace lift_0063E940 {
 // @name AdvXMLParser::Document::vfunc_3
 // @class AdvXMLParser::Document
 // @summary Auto-lifted identical-shape clone of 0x0063E180 (AdvXMLParser::Text::vfunc_3).
-extern uint32_t ext_004701E0(void* self, uint32_t arg); // AnimatableTransform::vfunc_13_off_C
 
 // @field none (this function does not read or write any member of self)
 uint32_t fn_0063E940(void* self, uint32_t arg) {
@@ -41,8 +40,6 @@ namespace lift_006410D0 {
 // @field AdvXMLParser::Document +0x58 std::string field_0x58
 
 
-extern void __thiscall ext_00640940(void* self); // AppendNewlineOnce
-extern void __thiscall ext_00640EE0(void* self, uint32_t arg); // AdvXMLParser::NodeContainer::vfunc_5
 
 extern uint32_t mem_00924ED0;
 extern uint32_t mem_00924FD8;
@@ -77,7 +74,7 @@ extern void __thiscall fn_006410D0(void* self, void* ctx) {
     append_cstr(get_str(), "\"?>");
 
     ext_00640940(ctx);
-    ext_00640EE0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)));
+    ext_00640EE0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx)))));
 }
 } // namespace lift_006410D0
 
@@ -105,9 +102,7 @@ void* __thiscall fn_0065F5E0(void* self, void* out) {
 // [0x0063F070]
 namespace lift_0063F070 {
 // Known callee 0x00641E90: trimWhitespace (Trims leading and trailing whitespace characters from a std::string in-place.)
-extern void __cdecl ext_00641E90(void* str); // trimWhitespace
 // Known callee 0x00641F10: collapseWhitespace (Collapses contiguous runs of delimiter characters in a string into a single space.)
-extern void __cdecl ext_00641F10(uint32_t str_ptr); // collapseWhitespace
 
 // MSVCP80 import slot [0x924FE8]: std::basic_string<char>::basic_string() (thiscall).
 extern void (__thiscall* mem_00924FE8)(void* self);

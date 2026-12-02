@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/Input.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Input.h"
 #include <cstdlib>
 
 // [0x00530400]
 namespace lift_00530400 {
-extern void __thiscall ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
 
 // @name Input::vfunc_0_off_4
 // @class Input
@@ -38,7 +37,6 @@ void __thiscall fn_00530400(void* self, void* arg0) {
 // [0x005307A0] Input::vfunc_3 (122 bytes)
 namespace lift_005307A0 {
 // Known callee 0x006404E0: Unknown::createChild_006404E0 (Allocates and constructs a 0x64-byte child object with the given name, registers it via sub_00640240, and returns it (or 0x00B53B30 for sentinel receivers).)
-extern void* __thiscall ext_006404E0(void* self, const char* name); // createChild_006404E0
 
 // .data globals holding name pointers passed to createChild.
 extern const char* mem_00A9F25C;
@@ -92,7 +90,6 @@ void* fn_005307A0(void* self, void* arg) {
 
 // [0x005304B0]
 namespace lift_005304B0 {
-extern uint32_t __thiscall ext_005442D0(void* self); // updateClampedScaleFromVectorLength
 
 // @name Input::vfunc_1_off_8
 // @class Input
@@ -122,11 +119,6 @@ namespace lift_005315F0 {
 // @field Input +0x64 void* field_0x64
 // @field Input +0x68 void* field_0x68
 
-extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
-extern uint32_t __thiscall ext_0063F530(void* self, void* arg0, uint32_t arg1, uint32_t arg2); // findNamedEntryValue_0063F530
-extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void __thiscall ext_00543220(void* self, uint32_t index, uint32_t flag); // Container::setCurrentIndex
 
 extern void* mem_00925134; // "P{b"
 extern void* mem_00A9F25C;
@@ -199,7 +191,7 @@ void __thiscall fn_005315F0(void* self, void* xml_node) {
             void** vtable = *static_cast<void***>(obj);
             reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
 
-            uint32_t tag = ext_0063F530(elem, reinterpret_cast<void*>(0x009542F0u), 0, 1);
+            uint32_t tag = ext_0063F530(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(0x009542F0u))), 0, 1);
             if (is_known_type_tag(tag)) {
                 float vec4[4];
                 ext_0066A330(vec4, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -214,7 +206,7 @@ void __thiscall fn_005315F0(void* self, void* xml_node) {
             void** vtable = *static_cast<void***>(obj);
             reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
         } else if (str_eq(name_str, mem_00A9EF34)) {
-            ext_00543220(static_cast<uint8_t*>(self) + 0x38, 7, 0);
+            ext_00543220(static_cast<uint8_t*>(self) + 0x38, static_cast<int>(7), static_cast<uint8_t>(0));
             void* obj = lift_field<void*>(self, 0x4C);
             void** vtable = *static_cast<void***>(obj);
             reinterpret_cast<vfunc_2_fn>(vtable[2])(obj, elem);
@@ -228,7 +220,7 @@ void __thiscall fn_005315F0(void* self, void* xml_node) {
         ext_00427A60(&it);
     }
 
-    ext_00543220(static_cast<uint8_t*>(self) + 0x38, 1, 0);
+    ext_00543220(static_cast<uint8_t*>(self) + 0x38, static_cast<int>(1), static_cast<uint8_t>(0));
 }
 } // namespace lift_005315F0
 
@@ -245,8 +237,6 @@ namespace lift_005314D0 {
 // @field Input +0x94 uint8_t field_0x94
 
 
-extern void* __thiscall ext_00543210(void* self, void* arg0); // PoseTool::vfunc_28
-extern void __thiscall ext_005311E0(void* self); // Input::updateStateTransition
 extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_005314D0(void* self, void* selection) {
@@ -305,10 +295,10 @@ void __thiscall fn_005314D0(void* self, void* selection) {
 
     if (*reinterpret_cast<uint8_t*>(s + 0x73) != 0) {
         *reinterpret_cast<uint8_t*>(s + 0x72) = 1;
-        ext_00543210(s + 0x2c, selection);
+        (static_cast<void>(selection), ext_00543210(s + 0x2c));
     } else {
         ext_005311E0(s - 0x0c);
-        ext_00543210(s + 0x2c, selection);
+        (static_cast<void>(selection), ext_00543210(s + 0x2c));
     }
 }
 } // namespace lift_005314D0

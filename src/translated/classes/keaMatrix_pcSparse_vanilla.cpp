@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/classes/keaMatrix_pcSparse_vanilla.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "keaMatrix_pcSparse_vanilla.h"
 #include <cmath>
 #include <cstring>
 #include <vector>
 
 namespace lift_007FEFF0 {
-extern uint32_t ext_007D9680(uint32_t cursor, uint32_t n, uint32_t arg3, uint32_t arg4); // advanceBounded
 
 // @name keaMatrix_pcSparse_vanilla::vfunc_0
 // @class keaMatrix_pcSparse_vanilla
@@ -56,29 +56,29 @@ void __thiscall fn_007FEFF0(void* self, int32_t n, uint32_t cursor, uint32_t arg
     uint32_t size6 = static_cast<uint32_t>(aligned_b * 4);
     uint32_t size7 = static_cast<uint32_t>(aligned_b * 4);
 
-    uint32_t r1 = ext_007D9680(cursor, size1, 0x0099ee90u, arg3);
+    uint32_t r1 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size1, 0x0099ee90u, arg3), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, 0x18) = (r1 + 0xfu) & ~0xfu;
 
-    uint32_t r2 = ext_007D9680(cursor, size2, 0x0092f1e4u, arg3);
+    uint32_t r2 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size2, 0x0092f1e4u, arg3), static_cast<uint32_t>(0));
     uint32_t r2_aligned = (r2 + 0xfu) & ~0xfu;
     lift_field<uint32_t>(self, 0x0c) = r2_aligned;
 
-    uint32_t r3 = ext_007D9680(cursor, size2, 0x0099ee88u, arg3);
+    uint32_t r3 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size2, 0x0099ee88u, arg3), static_cast<uint32_t>(0));
     uint32_t r3_aligned = (r3 + 0xfu) & ~0xfu;
     lift_field<uint32_t>(self, 0x10) = r3_aligned;
     lift_field<uint32_t>(self, 0x28) = r3_aligned;
     lift_field<uint32_t>(self, 0x24) = r2_aligned;
 
-    uint32_t r4 = ext_007D9680(cursor, size4, 0x0099ee84u, arg3);
+    uint32_t r4 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size4, 0x0099ee84u, arg3), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, 0x1c) = r4;
 
-    uint32_t r5 = ext_007D9680(cursor, size5, 0x0099ee80u, arg3);
+    uint32_t r5 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size5, 0x0099ee80u, arg3), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_vanilla_Fields::kOffset_bias20) = r5;
 
-    uint32_t r6 = ext_007D9680(cursor, size6, 0x0099ee7cu, arg3);
+    uint32_t r6 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size6, 0x0099ee7cu, arg3), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, 0x2c) = r6;
 
-    uint32_t r7 = ext_007D9680(cursor, size7, 0x0099ee78u, arg3);
+    uint32_t r7 = (ext_007D9680(reinterpret_cast<void*>(static_cast<uintptr_t>(cursor)), size7, 0x0099ee78u, arg3), static_cast<uint32_t>(0));
     lift_field<uint32_t>(self, lifted_layout::keaMatrix_pcSparse_vanilla_Fields::kOffset_arr_30) = r7;
 }
 } // namespace lift_007FEFF0
@@ -414,8 +414,6 @@ void __thiscall fn_007FFED0(
 
 // [0x007FF8D0]
 namespace lift_007FF8D0 {
-extern void ext_006A6EC0(void);
-extern void ext_006A745E(void);
 extern uint32_t mem_00AA7E40;
 
 // @name keaMatrix_pcSparse_vanilla::vfunc_6
@@ -538,8 +536,6 @@ namespace lift_00800520 {
 // @field keaMatrix_pcSparse_vanilla +0x30 int32_t* field_0x30
 
 
-extern void ext_006A6EC0(void);
-extern void ext_006A745E(void);
 extern uint32_t mem_00AA7E40;
 
 extern void __thiscall fn_00800520(void* self) {

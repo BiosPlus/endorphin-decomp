@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ASFData/Bone.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00569FD0]
 namespace lift_00569FD0 {

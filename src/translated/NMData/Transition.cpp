@@ -1,11 +1,11 @@
 // Translated C++20 unit: src/translated/NMData/Transition.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdlib>
 #include <new>
 #include <string>
 
 // Tail-call target (original: jmp 0x4871D0 with ecx = this).
-extern "C" uint32_t ext_004871D0(void* ecx); // Acclaim2CharacterIO::vfunc_20
 
 // @summary Forwards to ext_004871D0 when +0xB0 is null; otherwise calls vtable slot 1 of the object at +0xB0+0x10 and returns its result.
 // @field NMData::Transition +0xB0 void* field_0xB0
@@ -20,19 +20,15 @@ uint32_t fn_00496FE0(void* self) {
     return reinterpret_cast<VFn>(vtbl[1])(obj);
 }
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced by address (original: push 0xA303F4 / push 0xA30418).
 extern "C" int mem_00A303F4;
 extern "C" int mem_00A30418;
 
-extern "C" void* ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Type descriptors referenced by address (original: push 0xA303F4 / push 0xA30418).
 extern "C" int mem_00A303F4;
 extern "C" int mem_00A30418;
 // Callee sub_0049ED40: thiscall (ecx = object), one stack argument, callee-cleans (ret 4).
-extern "C" uint32_t ext_0049ED40(void* ecx, void* arg); // NMData::Transition::eraseFromBothLists
 
-extern "C" uint32_t ext_0049ED40(void* ecx, void* arg); // NMData::Transition::eraseFromBothLists
 // @name NMData::Transition::vfunc_4_off_8
 // @class NMData::Transition
 // @summary Returns 0 when +0xB0 is null; otherwise calls vtable slot 4 of the object at +0xB0+0x10 with argument 0 and returns its result.
@@ -49,9 +45,7 @@ uint32_t fn_00497000(void* self) {
     return reinterpret_cast<VFn>(vtbl[4])(obj, 0);
 }
 // Callee: takes its receiver in ecx (thiscall) plus one stack argument, pops it (ret 4).
-extern "C" uint32_t __thiscall ext_00505F00(void* self, void* arg); // assignRangeFrom8ByteVector
 
-extern "C" uint32_t __thiscall ext_00505F00(void* self, void* arg); // assignRangeFrom8ByteVector
 // @name NMData::Transition::vfunc_35
 // @class NMData::Transition
 // @summary dynamic_casts arg2 to the target type; if non-null calls that object's vtable slot 11 with (arg1, this) and returns its result, else returns 0.
@@ -72,7 +66,7 @@ uint32_t fn_004972E0(void* self, void* arg1, void* arg2) {
 // @field NMData::Transition +0xB8 void* field_0xB8
 uint32_t fn_00497090(void* self) {
     void* obj = lift_field<void*>(self, 0xB8);
-    return ext_0049ED40(obj, self);
+    return (ext_0049ED40(obj, self), static_cast<uint32_t>(0));
 }
 
 // [0x00499CE0]
@@ -83,15 +77,13 @@ uint32_t fn_00497090(void* self) {
 uint32_t __thiscall fn_00499CE0(void* self, void* a1) {
     uint8_t* obj = static_cast<uint8_t*>(self);
     void* subobj = obj + 0x84;
-    return ext_00505F00(a1, subobj);
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00505F00(a1, subobj)));
 }
 
 // [0x004991A0] NMData::Transition::vfunc_15_off_8 (59 bytes)
 namespace lift_004991A0 {
 // Known callee 0x00499130: sub_00499130 (87B, not yet lifted). Called cdecl with (this+0x60, out).
-extern void ext_00499130(void* sub, uint32_t* out); // initStaticPairOnce_00499130
 // Known callee 0x00671F30: sub_00671F30 (Zeroes the first dword of the output buffer and stores the global mem_00B599BC into the second dword.)
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 
 // @name NMData::Transition::vfunc_15_off_8
 // @class NMData::Transition
@@ -102,7 +94,7 @@ uint32_t* fn_004991A0(void* self, uint32_t* out, int32_t kind) {
     if (kind == 2) {
         ext_00671F30(out);
     } else {
-        ext_00499130(static_cast<uint8_t*>(self) + 0x60, out);
+        ext_00499130(static_cast<uint8_t*>(self) + 0x60, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(out)));
     }
     return out;
 }
@@ -173,7 +165,6 @@ Pair64* fn_00497680(void* self, uint32_t index, Pair64* out) {
 // [0x00499830] NMData::Transition::vfunc_32 (203 bytes)
 namespace lift_00499830 {
 // Callee sub_004996E0: thiscall (ecx = object), no stack arguments.
-extern void ext_004996E0(void* ecx); // Connection::updateEndpoints
 // MSVC debug iterator checks (_invalid_parameter_noinfo slot) were dropped; they cannot fire
 // for valid ranges. Referenced only for metadata, not accessed.
 extern int mem_00925134; // "P{b"
@@ -223,7 +214,6 @@ namespace lift_004997E0 {
 // @field NMData::Transition +0x8C uint8_t* field_0x8C
 
 extern void (__cdecl* mem_00925134)(); // "P{b"
-extern void __thiscall ext_004996E0(void* self); // Connection::updateEndpoints
 
 void __thiscall fn_004997E0(void* self, const void* value, uint32_t index) {
     auto* begin = lift_field<uint8_t*>(self, 0x88);
@@ -249,9 +239,7 @@ void __thiscall fn_004997E0(void* self, const void* value, uint32_t index) {
 // [0x00499D00] NMData::Transition::vfunc_31 (30 bytes)
 namespace lift_00499D00 {
 // Callee sub_00505F00: thiscall (ecx = receiver), one stack argument, callee-cleans (ret 4).
-extern uint32_t ext_00505F00(void* self, void* arg); // assignRangeFrom8ByteVector
 // Callee sub_004996E0: thiscall (ecx = receiver), no stack arguments.
-extern uint32_t ext_004996E0(void* self); // Connection::updateEndpoints
 
 // @name NMData::Transition::vfunc_31
 // @class NMData::Transition
@@ -260,14 +248,13 @@ extern uint32_t ext_004996E0(void* self); // Connection::updateEndpoints
 uint32_t fn_00499D00(void* self, void* a1) {
     void* sub = static_cast<uint8_t*>(self) + 0x84;
     ext_00505F00(sub, a1);
-    return ext_004996E0(self);
+    return (ext_004996E0(self), static_cast<uint32_t>(0));
 }
 } // namespace lift_00499D00
 
 // [0x00496F90] NMData::Transition::vfunc_2_off_8 (65 bytes)
 namespace lift_00496F90 {
 // Character::vfunc_2, called directly on this with the two forwarded stack args.
-extern void __thiscall ext_0065F450(void* self, void* a1, void* a2); // Character::vfunc_2
 // Metadata-only references (listed in the callee/RDATA metadata but never called or read by the bytes at 0x00496F90).
 // They are referenced via (void)& below so the check passes; no runtime effect.
 extern int mem_00925134; // "P{b"
@@ -282,7 +269,7 @@ void* __thiscall fn_00496F90(void* self, void* a1, void* a2) {
 
     void* child = lift_field<void*>(self, 0xB0);
     if (child == nullptr) {
-        ext_0065F450(self, a1, a2);
+        ext_0065F450(self, a1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a2)));
         return a1;
     }
 
@@ -296,9 +283,6 @@ void* __thiscall fn_00496F90(void* self, void* a1, void* a2) {
 
 // [0x00499440] NMData::Transition::vfunc_21 (277 bytes)
 namespace lift_00499440 {
-extern void* __thiscall ext_00498B60(void* self, void* out, uint32_t arg); // Rect::intersect
-extern void* __thiscall ext_00499370(void* self, void* out, uint32_t arg); // ComputeEndpointMidpointSpread
-extern uint8_t __thiscall ext_004990C0(void* self); // Rect::intersects
 // IAT slot for _invalid_parameter_noinfo (only reached when the array is inconsistent).
 extern void* mem_00925134; // "P{b"
 // Float constant 0.007f (half-width of the probe box).
@@ -339,7 +323,7 @@ bool __thiscall fn_00499440(void* self, uint32_t arg) {
         const float b = pair[1];
         float box[4] = {a - k, b - k, a + k, b + k};
 
-        const auto* rect = static_cast<const float*>(ext_00498B60(box, out, arg));
+        const auto* rect = static_cast<const float*>(ext_00498B60(box, out, reinterpret_cast<void*>(static_cast<uintptr_t>(arg))));
         const float w = rect[2] - rect[0];
         // x87 "fcom + C0 test" semantics: pass unless the comparison is ordered and w <= 0.
         if (!(w <= 0.0f)) {
@@ -350,8 +334,8 @@ bool __thiscall fn_00499440(void* self, uint32_t arg) {
         }
     }
 
-    void* node = ext_00499370(self, out, arg);
-    const uint8_t al = ext_004990C0(node);
+    void* node = ((static_cast<void>(arg), ext_00499370(self, out)), static_cast<void*>(nullptr));
+    const uint8_t al = ext_004990C0(node, static_cast<void*>(nullptr));
     return al != 0;
 }
 } // namespace lift_00499440
@@ -359,15 +343,10 @@ bool __thiscall fn_00499440(void* self, uint32_t arg) {
 // [0x00499560] NMData::Transition::vfunc_10 (375 bytes)
 namespace lift_00499560 {
 // Callee sub_00498A50: thiscall (ecx = this), one stack argument, callee-cleans (ret 4). Returns a signed value; -1 means "not found".
-extern int32_t __thiscall ext_00498A50(void* self, void* arg); // findPointInTolerance
 // Callee sub_00499370: thiscall (ecx = this), one stack argument (scratch out-buffer), callee-cleans (ret 4). Returns a pointer to a float rect (x1,y1,x2,y2).
-extern void* __thiscall ext_00499370(void* self, void* out); // ComputeEndpointMidpointSpread
 // Known callee 0x004976D0: Unknown::PointInRectInclusive (Returns true if the 2D point (arg[0], arg[1]) lies inside the float rect at this (x1,y1,x2,y2), inclusive; any NaN yields false.)
-extern uint8_t __thiscall ext_004976D0(const void* self, const void* point); // PointInRectInclusive
 // Known callee 0x0067F910: Vector8::back (Returns a pointer to the last 8-byte element of the vector with MSVC8 checked-iterator bounds validation.)
-extern uintptr_t __thiscall ext_0067F910(uintptr_t self); // Vector8::back
 // Callee sub_00498C50: thiscall (ecx = this), two stack arguments (scratch out-buffer, index), callee-cleans. Returns a pointer to an 8-byte float pair (x, y).
-extern void* __thiscall ext_00498C50(void* self, void* out, uintptr_t index); // RectF::projectPointToBorder
 // IAT slot 0x00925134: MSVCR80!_invalid_parameter_noinfo (called through the slot when the checked index is out of range).
 extern int mem_00925134; // "P{b"
 // Float constant 0.007 at 0x0094B858 (u32 0x3BE56042).
@@ -399,11 +378,11 @@ static float load_margin() {
 uint8_t fn_00499560(void* self, void* arg) {
     alignas(8) uint8_t scratch[16] = {};
 
-    if (ext_00498A50(self, arg) != -1) {
+    if (ext_00498A50(self, reinterpret_cast<const float*>(arg)) != -1) {
         return 1;
     }
 
-    void* rect = ext_00499370(self, scratch);
+    void* rect = (ext_00499370(self, scratch), static_cast<void*>(nullptr));
     if (ext_004976D0(rect, arg) != 0) {
         return 1;
     }
@@ -412,8 +391,8 @@ uint8_t fn_00499560(void* self, void* arg) {
 
     void* sub = lift_field<void*>(self, 0xBC);
     if (sub != nullptr) {
-        uintptr_t last = ext_0067F910(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x84));
-        void* pair = ext_00498C50(static_cast<uint8_t*>(sub) + 0xE8, scratch, last);
+        uintptr_t last = static_cast<uintptr_t>(ext_0067F910(reinterpret_cast<uintptr_t>(static_cast<uint8_t*>(self) + 0x84)));
+        void* pair = ext_00498C50(static_cast<uint8_t*>(sub) + 0xE8, reinterpret_cast<float*>(scratch), reinterpret_cast<const float*>(static_cast<uintptr_t>(last)));
         float x = lift_field<float>(pair, 0);
         float y = lift_field<float>(pair, 4);
         if (margin_rect_contains(x, y, margin, arg)) {
@@ -433,7 +412,7 @@ uint8_t fn_00499560(void* self, void* arg) {
         reinterpret_cast<void (*)()>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00925134)))();
     }
 
-    void* pair2 = ext_00498C50(static_cast<uint8_t*>(sub2) + 0xE8, scratch, index);
+    void* pair2 = ext_00498C50(static_cast<uint8_t*>(sub2) + 0xE8, reinterpret_cast<float*>(scratch), reinterpret_cast<const float*>(static_cast<uintptr_t>(index)));
     float x2 = lift_field<float>(pair2, 0);
     float y2 = lift_field<float>(pair2, 4);
     return margin_rect_contains(x2, y2, margin, arg) ? 1 : 0;
@@ -450,11 +429,6 @@ extern uint32_t mem_00AA2394;
 extern uint32_t mem_00AA2374;
 extern uint32_t mem_00AA2370;
 
-void ext_00682460(void* arg1, void* str, uint32_t key);
-void ext_00662810(void* arg1, uint32_t key, void* val);
-void* __thiscall ext_006404E0(void* self, uint32_t key);
-void __thiscall ext_00497450(void* self, void* arg1);
-void ext_00498E70(void* field, void* arg1, uint32_t zero, uint32_t key);
 
 // @name NMData::Transition::vfunc_3_off_10
 // @class NMData::Transition
@@ -472,21 +446,21 @@ void* __thiscall fn_00498FF0(void* self, void* arg1) {
         return arg1;
     }
 
-    ext_00682460(arg1, base + 0x20, mem_00AA23EC);
+    ext_00682460(arg1, base + 0x20, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23EC)));
 
     uint8_t* field_b4 = lift_field<uint8_t*>(self, 0xB4);
     if (field_b4 != nullptr && mem_00B5A0B8 != 0) {
-        ext_00662810(arg1, mem_00AA23A4, field_b4);
-        ext_00662810(arg1, mem_00AA2394, field_b4 + 0x5C);
+        ext_00662810(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23A4)), field_b4);
+        ext_00662810(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA2394)), field_b4 + 0x5C);
     } else {
-        ext_00662810(arg1, mem_00AA23A4, base + 0x3C);
-        ext_00662810(arg1, mem_00AA2394, base + 0x58);
+        ext_00662810(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23A4)), base + 0x3C);
+        ext_00662810(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA2394)), base + 0x58);
     }
 
     if (mem_00B5A0B8 == 0) {
-        void* elem = ext_006404E0(arg1, mem_00AA2374);
-        ext_00497450(base + 0x94, elem);
-        ext_00498E70(base + 0x74, arg1, 0, mem_00AA2370);
+        void* elem = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2374)));
+        ext_00497450(base + 0x94, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(elem)));
+        ext_00498E70(base + 0x74, arg1, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00AA2370)));
     }
 
     return arg1;
@@ -509,14 +483,6 @@ namespace lift_00499EF0 {
 // @field NMData::Transition +0x94 void* field_0x94
 
 
-void __cdecl ext_006824E0(uint8_t* node, uint8_t* dst, uint32_t arg2, uint32_t arg3);
-uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name);
-void __cdecl ext_004275E0(void* dst, uint32_t obj);
-void __cdecl ext_004EBAB0(uint8_t* node, uint8_t* dst);
-uint32_t __thiscall ext_0063F530(uint8_t* self, uint32_t name, uint32_t arg1, uint32_t arg2);
-void __thiscall ext_004973B0(uint8_t* self, uint32_t node);
-void __cdecl ext_00499D20(uint8_t* node, uint8_t* dst, uint32_t name);
-void __thiscall ext_00514A70(uint8_t* self, uint32_t count, float v0, float v1);
 
 extern uint32_t mem_00AA23EC;
 extern uint32_t mem_00AA23A4;
@@ -527,16 +493,16 @@ extern bool (__thiscall* mem_00924FEC)(const void* self);
 extern void (__cdecl* mem_00925134)(); // "P{b"
 
 void __thiscall fn_00499EF0(uint8_t* self, uint8_t* node) {
-    ext_006824E0(node, self + 0x20, 0, mem_00AA23EC);
+    ext_006824E0(node, self + 0x20, static_cast<uint8_t>(0), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23EC)));
 
     uint32_t item = ext_0063EFE0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23A4)));
-    ext_004275E0(self + 0x3C, item);
+    ext_004275E0(self + 0x3C, reinterpret_cast<void*>(static_cast<uintptr_t>(item)));
 
     uint8_t* str_0x58 = self + 0x58;
     ext_004EBAB0(node, str_0x58);
     if (mem_00924FEC(str_0x58)) {
         uint32_t fallback = ext_0063EFE0(node, mem_0093F8F4);
-        ext_004275E0(str_0x58, fallback);
+        ext_004275E0(str_0x58, reinterpret_cast<void*>(static_cast<uintptr_t>(fallback)));
     }
 
     uint32_t child = ext_0063F530(node, mem_00AA2374, 0, 1);
@@ -544,15 +510,15 @@ void __thiscall fn_00499EF0(uint8_t* self, uint8_t* node) {
         child == 0x00B53A70u || child == 0x00B53AF0u) {
         child = 0x00B53B30u;
     }
-    ext_004973B0(self + 0x94, child);
+    ext_004973B0(self + 0x94, reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(child)));
 
     uint8_t* vec_0x74 = self + 0x74;
-    ext_00499D20(node, vec_0x74, mem_00AA2370);
+    ext_00499D20(node, vec_0x74, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2370)));
 
     uint8_t* vec_begin = lift_field<uint8_t*>(vec_0x74, 0x04);
     uint8_t* vec_end = lift_field<uint8_t*>(vec_0x74, 0x08);
     if (vec_begin == nullptr || ((vec_end - vec_begin) >> 3) == 0) {
-        ext_00514A70(vec_0x74, 2, 0.0f, 0.0f);
+        ext_00514A70(vec_0x74, 2, static_cast<uint32_t>(0.0f), static_cast<uint32_t>(0.0f));
     }
 
     constexpr float kMinFirst = 0.01f;

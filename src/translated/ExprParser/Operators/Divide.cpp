@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Divide.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A1540] ExprParser::Operators::Divide::vfunc_3 (103 bytes)
 // @name ExprParser::Operators::Divide::vfunc_3

@@ -1,204 +1,15 @@
 // Translated C++20 unit: src/translated/thunks/jmp_thunks.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void ext_00419700(void); // getConstantPtr0092D020
-extern "C" void ext_0043D360(void); // GetConstantString_0043D360
-extern "C" void ext_00440680(void); // GetStringLiteral_00440680
-extern "C" void ext_0045E4B0(void); // getGlobalPtr_00937FC8
-extern "C" void ext_00461650(void); // getGlobalPtr_00938918
-extern "C" void ext_004C28C0(void); // assignStringVectorAndNotify
-extern "C" void ext_00498A50(void); // findPointInTolerance
-extern "C" void ext_004C2760(void); // appendStringAndNotify
-extern "C" void ext_004DC370(void); // Owner::refreshSelectionMatches
-extern "C" void ext_004DCB90(void); // NMData::RigEventData::refreshSelectionFromString_004DCB90
-extern "C" void ext_004DE160(void); // computeField15cMinus9a0Plus1
-extern "C" void ext_004DE440(void); // ComputeRangeCountWithBias
-extern "C" void ext_00548390(void); // Camera::vfunc_1
-extern "C" void ext_00558D70(void); // NMFileIO::vfunc_1
-extern "C" void ext_00585170(void); // AnimatableTransform::vfunc_34
-extern "C" void ext_0058F630(void); // NMData::CollisionModelDataBase::vfunc_21
-extern "C" void ext_005AAB90(void); // NMData::RigNode::vfunc_21
-extern "C" void ext_0052F7D0(void); // DoubleVector::AllocAndConstruct
-extern "C" void ext_0052EFC0(void); // Geometry::SphereType::AllocAndConstruct
-extern "C" void ext_0052F610(void); // createAnimationDerived_0052F610
-extern "C" void ext_0052F770(void); // Geometry::PlaneType::createAnimationDerived_0052F770
-extern "C" void ext_0052F020(void); // Geometry::CylinderType::AllocAndConstruct
-extern "C" void ext_0052F080(void); // Geometry::SphylType::AllocAndConstruct
-extern "C" void ext_0052F0E0(void); // Geometry::FrustumType::AllocAndConstruct
-extern "C" void ext_005301F0(void); // Geometry::MarkerType::allocAndInitAnimation
-extern "C" void ext_0052FEB0(void); // Geometry::CameraFrustumType::createAnimationDerived
-extern "C" void ext_0052FFD0(void); // Geometry::SensorType::newAnimationDerived_0052FFD0
-extern "C" void ext_0052F830(void); // Geometry::RootType::AllocAndConstruct
-extern "C" void ext_00530070(void); // Geometry::HingeType::AllocAndConstruct
-extern "C" void ext_005300D0(void); // Geometry::NullRelationshipType::AllocAndConstruct
-extern "C" void ext_0052F210(void); // Geometry::SkeletalJointType::AllocAndConstruct
-extern "C" void ext_00530130(void); // Geometry::RPROType::AllocAndConstruct
-extern "C" void ext_0052F280(void); // allocAndInitAnimationDerived_0052F280
-extern "C" void ext_00530190(void); // Geometry::TwistLimitType::AllocAndConstruct
-extern "C" void ext_0052F2E0(void); // Geometry::RadiusLimitType::AllocAndConstruct
-extern "C" void ext_0052FCD0(void); // Geometry::HingeLimitType::AllocAndConstruct
-extern "C" void ext_0052F160(void); // Geometry::FileType::AllocAndConstruct
-extern "C" void ext_0052FDF0(void); // Geometry::ArrowType::AllocAndConstruct
-extern "C" void ext_0052FD90(void); // Geometry::NullType::allocAndInitAnimation_0052FD90
-extern "C" void ext_0052F480(void); // Geometry::BoneType::AllocAndConstruct
-extern "C" void ext_0052F4E0(void); // Geometry::AnimationType::AllocAndConstruct
-extern "C" void ext_00611200(void); // scaleVec3IntoSlotsAndDispatch
-extern "C" void ext_00480920(void); // getStaticMatrix4x4
-extern "C" void ext_005F2970(void); // NMData::NullRelationshipData::vfunc_21
-extern "C" void ext_006293D0(void); // updateEulerAngles_006293D0
-extern "C" void ext_00584B60(void); // AnimatableTransform::appendPath
-extern "C" void ext_00629460(void); // ObjectEulerAnglesFromChildMatrix
-extern "C" void ext_00629720(void); // Sensors::SensorCollisionPosition::refreshChainVec3
-extern "C" void ext_00401740(void); // Dialog::onApplyAndClose_00401740
-extern "C" void ext_00401840(void); // getStringConst928A98
-extern "C" void ext_00586140(void); // call_thunk_MSVCR80___RTDynamicCast
-extern "C" void ext_00584A80(void); // ObjectNode::vfunc_13_off_4
-extern "C" void ext_00401D20(void); // Object::~Object_scalar
-extern "C" void ext_004026E0(void); // std_vector_string_Tidy
-extern "C" void ext_00404C40(void); // GetConstant_006A5ED2
 extern "C" uintptr_t mem_009242F4;
-extern "C" void ext_004076E0(void); // getRdataConst92A0E0
-extern "C" void ext_006A5FD4(void); // thunk_MFC80_ord_3442
-extern "C" void ext_006A5EA8(void); // thunk_MFC80_ord_1903
-extern "C" void ext_00409060(void); // GetConstant_00409060
-extern "C" void ext_00409630(void); // GetConstant_00409630
-extern "C" void ext_0040A940(void); // CharacterDialog::vfunc_91
-extern "C" void ext_0040CDF0(void); // NewCharacterDialog::vfunc_92
-extern "C" void ext_0040D4D0(void); // getRdataConst92B0F4
-extern "C" void ext_0040D9B0(void); // GetConstant_0040D9B0
-extern "C" void ext_0040F5C0(void); // getStringConstAj92B968
-extern "C" void ext_006A613C(void); // thunk_MFC80_ord_3423
-extern "C" void ext_0040FED0(void); // getStringConstAj92BB20
-extern "C" void ext_00410350(void); // GetStringConstant_00410350
-extern "C" void ext_00414240(void); // getStringConstantKe
-extern "C" void ext_00415300(void); // MappedFile::cleanupResources
-extern "C" void ext_006A61C0(void); // thunk_MFC80_ord_3454
-extern "C" void ext_00415580(void); // getStringConstantAj
-extern "C" void ext_00458E10(void); // sendMessageToWindow
-extern "C" void ext_00416B60(void); // GetStringConstant_00416B60
-extern "C" void ext_00417300(void); // GetStringConstant_00417300
-extern "C" void ext_006A5ED8(void); // thunk_MFC80_ord_3441
-extern "C" void ext_0041B580(void); // getStringConstantCj
-extern "C" void ext_0041BFA0(void); // GetStringConstant_0041BFA0
-extern "C" void ext_00421AB0(void); // getConstantPtr0092E4B8
-extern "C" void ext_00422C60(void); // getStringConstantAj2
-extern "C" void ext_00424A10(void); // populateComboFromRendererItems
-extern "C" void ext_00425D80(void); // getConstantPtr0092ECB8
-extern "C" void ext_00428A60(void); // Vector_Tidy_0x24
-extern "C" void ext_006A6466(void); // thunk_MFC80_ord_3488
-extern "C" void ext_006A64A8(void); // thunk_MFC80_ord_3466
-extern "C" void ext_006A64D8(void); // thunk_MFC80_ord_4927
-extern "C" void ext_0042FE90(void); // MultiTrackView::CompositeEventTrack::thunkGetterVirtualSlot54
-extern "C" void ext_006A64E4(void); // thunk_MFC80_ord_4544
-extern "C" void ext_00434E30(void); // callSub00437DC0WithOne
-extern "C" void ext_004369D0(void); // destroyLinkedList
-extern "C" void ext_00437200(void); // initRecoveryState
-extern "C" void ext_0043AAF0(void); // GetConstant_0043AAF0
-extern "C" void ext_0043D710(void); // MultiTrackView::View::ReleasePointerArrayAndReset
-extern "C" void ext_0043E640(void); // call_thunk_MFC80_ord_764
 extern "C" uintptr_t mem_009256E0;
-extern "C" void ext_004473D0(void); // GetStringLiteral_004473D0
-extern "C" void ext_00447DA0(void); // GetStringLiteral_00447DA0
-extern "C" void ext_00447F90(void); // GetConstantAddress_00447F90
-extern "C" void ext_00448F20(void); // GetStringLiteral_00448F20
-extern "C" void ext_00449FB0(void); // GetConstantAddress_00449FB0
-extern "C" void ext_006A61CC(void); // thunk_MFC80_ord_3552
-extern "C" void ext_006A5DFA(void); // thunk_MFC80_ord_587
-extern "C" void ext_006A6646(void); // thunk_MFC80_ord_3429
-extern "C" void ext_0044AF30(void); // GetStringLiteral_0044AF30
-extern "C" void ext_006A6682(void); // thunk_MFC80_ord_3591
-extern "C" void ext_006A5CF8(void); // thunk_MFC80_ord_1964
-extern "C" void ext_006A6730(void); // thunk_MFC80_ord_1361
-extern "C" void ext_0044CB80(void); // getStringConstant6gj
-extern "C" void ext_0044D0B0(void); // getStringConstantKe2
-extern "C" void ext_004543E0(void); // getConstantPtr00935E44
-extern "C" void ext_00454510(void); // GetConstantAddress_00935E98
-extern "C" void ext_00454B90(void); // ButtonPanel::vfunc_0
-extern "C" void ext_00454B60(void); // ConsoleWnd::vfunc_107
-extern "C" void ext_00455C20(void); // CSizingControlBar::vfunc_0
-extern "C" void ext_00455060(void); // CSizingControlBarCF::vfunc_107
-extern "C" void ext_00455B50(void); // refreshAndSetOwnerFlagString
-extern "C" void ext_00455BD0(void); // getConstantPtr00936C08
-extern "C" void ext_00455BE0(void); // getGlobalPtr_00936CA0
-extern "C" void ext_006A6772(void); // thunk_MFC80_ord_3432
-extern "C" void ext_00457F50(void); // getGlobalPtr_00936F50
-extern "C" void ext_00458430(void); // ButtonPanel::vfunc_106
-extern "C" void ext_006A67F0(void); // thunk_MFC80_ord_3574
-extern "C" void ext_004589E0(void); // getGlobalPtr_009375C8
-extern "C" void ext_0045B670(void); // getGlobalPtr_00937BEC
-extern "C" void ext_006A6814(void); // thunk_MFC80_ord_3587
-extern "C" void ext_0045C2C0(void); // getGlobalPtr_00937E88
-extern "C" void ext_004605E0(void); // getGlobalPtr_00938378
-extern "C" void ext_004614A0(void); // getGlobalPtr_00938684
-extern "C" void ext_006A623E(void); // thunk_MFC80_ord_3440
-extern "C" void ext_006A6844(void); // thunk_MFC80_ord_1198
-extern "C" void ext_004622D0(void); // getGlobalPtr_00938B58
-extern "C" void ext_00462820(void); // getGlobalPtr_00938D48
-extern "C" void ext_00464370(void); // exportCollectedFramesToAvi
-extern "C" void ext_004645A0(void); // getGlobalPtr_00939338
-extern "C" void ext_006A6892(void); // thunk_MFC80_ord_593
-extern "C" void ext_006A69AC(void); // thunk_MFC80_ord_4189
-extern "C" void ext_00464DC0(void); // getGlobalPtr_00939948
-extern "C" void ext_00465450(void); // getGlobalPtr_009399F0
-extern "C" void ext_006A6A06(void); // thunk_MFC80_ord_3450
-extern "C" void ext_006A6A12(void); // thunk_MFC80_ord_1922
-extern "C" void ext_004658B0(void); // getGlobalPtr_00939BA8
-extern "C" void ext_00466970(void); // VMCActionDoc::runAppFromSelf_00466970
-extern "C" void ext_006A6B0E(void); // thunk_MFC80_ord_3459
-extern "C" void ext_00467F50(void); // getGlobalPtr_00939F5C
-extern "C" void ext_006246B0(void); // OwnedPointerRange::clearAndFreeChecked
-extern "C" void ext_0067B1F0(void); // closeHandlesAndCleanup
-extern "C" void ext_005A6650(void); // ReleaseOwnedNode
-extern "C" void ext_004825C0(void); // ToolEngine::teardownAndRelease_004825C0
-extern "C" void ext_0065C660(void); // LoadableFromXMLBase::initVtable
-extern "C" void ext_004A6A10(void); // OwnedPointerRange::destroyAndReset
-extern "C" void ext_00584C00(void); // getByteField68
-extern "C" void ext_00668D80(void); // SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0
-extern "C" void ext_004AEFF0(void); // CArray-like::RemoveAll (element vfunc_3 over range, then free storage)
-extern "C" void ext_004BBC90(void); // StringPtrVector::ClearAndFree
-extern "C" void ext_004CA0C0(void); // registerDefaultEntries_004CA0C0
-extern "C" void ext_004ED6B0(void); // destroyStringVectorAndBase
-extern "C" void ext_00495250(void); // NMData::RigNode::destructStringAndBase_00495250
-extern "C" void ext_004E7EC0(void); // clearSubobjectVectorAndResetFlags
-extern "C" void ext_004E9630(void); // SelectionBuffer::buildAndFree
-extern "C" void ext_004E96C0(void); // SelectionBuffer::buildAndFree
-extern "C" void ext_004ED9D0(void); // eraseMatchingRefsAndRebuildStrings_004ED9D0
 extern "C" uintptr_t mem_00924FF4;
-extern "C" void ext_0050B960(void); // DestroyElementsAndReset_0050B960
-extern "C" void ext_0051E560(void); // StateMachine::State::DestroyElementsAndReset
-extern "C" void ext_0051F6A0(void); // destroyRecordVectorAndReset
-extern "C" void ext_005261E0(void); // NMData::NetworkConnectorData::vfunc_27
-extern "C" void ext_005379C0(void); // ViewportWindow::getSingletonAndRender
-extern "C" void ext_005379A0(void); // ensureRendererWindowAndRender
-extern "C" void ext_00537250(void); // GetInitOnceObjectAndKickWorker
-extern "C" void ext_00532B40(void); // dtor_00532B40
-extern "C" void ext_0053A810(void); // dtor_0053A810
-extern "C" void ext_0054C6E0(void); // call_push_back
-extern "C" void ext_0054C640(void); // Container::removePointer
-extern "C" void ext_00505D00(void); // Interpreter::DestroyElementsAndFreeStorage_00505D00
-extern "C" void ext_00543350(void); // InitialVariableValues::ResetDefaults
 extern "C" uintptr_t mem_00925414; // ":tb"
 extern "C" uintptr_t mem_009253C8; // ".sb"
 extern "C" uintptr_t mem_009254B4; // "|vb"
 extern "C" uintptr_t mem_009253D4; // "Nsb"
 extern "C" uintptr_t mem_00925404;
-extern "C" void ext_00559C80(void); // destroyRecordVectorAndReset
-extern "C" void ext_00402DD0(void); // ReleaseOwnedNode
-extern "C" void ext_006D2160(void); // thunk_ResetAndFreeBuffer156
-extern "C" void ext_005B5AF0(void); // getStaticObject_00B435C8
-extern "C" void ext_005F09E0(void); // <ClassName> (unknown; `self` is the implicit ECX this pointer)::InitVtableAndForwardInit
-extern "C" void ext_0058CFE0(void); // ForwardFloat00ToSubobject2E0
-extern "C" void ext_0058D010(void); // ForwardFloatToSubobject2E0
-extern "C" void ext_0058D040(void); // ForwardFloatToSubobject2E0
-extern "C" void ext_0058AB30(void); // QueryFloatViaMemberCallback
-extern "C" void ext_0058AB60(void); // ReadFloatViaVirtualSlot4
-extern "C" void ext_0058AB90(void); // ForwardCallbackReturnFloat38
-extern "C" void ext_005877B0(void); // initState_005877B0
-extern "C" void ext_005EF450(void); // Object::destroyAndRelease
-extern "C" void ext_00665810(void); // Command::initVtable
-extern "C" void ext_0065F440(void); // SymbolSource::initVtable
-extern "C" void ext_005FF040(void); // destroyObjectAndFreeField
-extern "C" void ext_00602EF0(void); // EffectorBase::~EffectorBase
 extern "C" uintptr_t mem_00924120; // "$xb"
 extern "C" uintptr_t mem_00924124; // "6xb"
 extern "C" uintptr_t mem_00924128; // "Fxb"
@@ -214,30 +25,8 @@ extern "C" uintptr_t mem_0092411C;
 extern "C" uintptr_t mem_00924118;
 extern "C" uintptr_t mem_00924114;
 extern "C" uintptr_t mem_00924110;
-extern "C" void ext_0063E1A0(void); // AdvXMLParser::Text::allocateAndInit_0063E1A0
-extern "C" void ext_0063E0F0(void); // ResetVtableAndDestroyStringAt4
-extern "C" void ext_0063E310(void); // allocateAndConstructFromFlag
-extern "C" void ext_0063E500(void); // AdvXMLParser::Comment::createChild
-extern "C" void ext_0063E6C0(void); // CreateUnknownFromSelf
-extern "C" void ext_0063E890(void); // AdvXMLParser::CData::createDerived
-extern "C" void ext_006400A0(void); // AdvXMLParser::EntityRef::allocAndInitFromEntityKey_006400A0
-extern "C" void ext_00640740(void); // AdvXMLParser::Attribute::createAndRegister
-extern "C" void ext_006407C0(void); // AdvXMLParser::Element::createAndRegister_006407C0
-extern "C" void ext_0065A8E0(void); // resetAndInvokeCallback
-extern "C" void ext_0065D110(void); // applyMember6CToCC
 extern "C" uintptr_t mem_009252CC;
-extern "C" void ext_00663110(void); // writeStringToFile
-extern "C" void ext_006633B0(void); // readAndDecryptCompressedLicenseFile
-extern "C" void ext_00671C70(void); // registerNamedStringsOnContainer_00671C70
-extern "C" void ext_00672D10(void); // StdVectorStringTidy
-extern "C" void ext_00673750(void); // ExprParser::DeclarationsParser::destroyRecordVectorAndReset
-extern "C" void ext_004BBC20(void); // findValueAtIterator
-extern "C" void ext_00675430(void); // DestroyOwnedRangeAndFree
-extern "C" void ext_00679930(void); // initDualTreeContainerOnce
-extern "C" void ext_00401BB0(void); // DIBException::~DIBException
 extern "C" uintptr_t mem_00924244;
-extern "C" void ext_00688B50(void); // VectorOfStringRecords::ReleaseAndReset
-extern "C" void ext_0067C170(void); // Vector3::angleAxisTo
 extern "C" uintptr_t mem_00924014; // "`yb"
 extern "C" uintptr_t mem_00924018; // "nyb"
 extern "C" uintptr_t mem_00924010;
@@ -260,7 +49,6 @@ extern "C" uintptr_t mem_0092404C;
 extern "C" uintptr_t mem_00924050;
 extern "C" uintptr_t mem_00924054;
 extern "C" uintptr_t mem_00924058;
-extern "C" void ext_006632B0(void); // readFileToString
 extern "C" uintptr_t mem_00924E24;
 extern "C" uintptr_t mem_00924E20;
 extern "C" uintptr_t mem_00924E1C; // "@\t"
@@ -971,27 +759,6 @@ extern "C" uintptr_t mem_00924F28;
 extern "C" uintptr_t mem_00924F24;
 extern "C" uintptr_t mem_00924F20;
 extern "C" uintptr_t mem_00924F1C;
-extern "C" void ext_006A6784(void); // thunk_MFC80_ord_722
-extern "C" void ext_0087273C(void); // thunk_MFC80_ord_663
-extern "C" void ext_006ACDB0(void); // getGlobalPtr_00990D38
-extern "C" void ext_00872796(void); // thunk_MFC80_ord_3514
-extern "C" void ext_006ACDE0(void); // GWCPropertyItem::vfunc_0
-extern "C" void ext_006B1190(void); // getGlobalPtr_009914A0
-extern "C" void ext_006B1810(void); // getGlobalPtr_009916A8
-extern "C" void ext_006AEC60(void); // GWCCategoryItem::vfunc_0
-extern "C" void ext_006B4C00(void); // getGlobalPtr_00991BA8
-extern "C" void ext_006B4E00(void); // getGlobalPtr_00991DA0
-extern "C" void ext_006B4F80(void); // getGlobalPtr_00991F94
-extern "C" void ext_006B6050(void); // getGlobalPtr_0099216C
-extern "C" void ext_006A5F6E(void); // thunk_MFC80_ord_605
-extern "C" void ext_006B6960(void); // getGlobalPtr_00992540
-extern "C" void ext_006B7B70(void); // getGlobalPtr_00992780
-extern "C" void ext_006B7D90(void); // CObjectBase::UpdateSubobjects
-extern "C" void ext_006B81C0(void); // getGlobalPtr_00992A88
-extern "C" void ext_006B8450(void); // getGlobalPtr_00992C4C
-extern "C" void ext_006B8CC0(void); // getGlobalPtr_00992F5C
-extern "C" void ext_006B95B0(void); // getGlobalPtr_00992FC8
-extern "C" void ext_006B95E0(void); // NMCAutoCompleteEdit::vfunc_80
 extern "C" uintptr_t mem_0092578C;
 extern "C" uintptr_t mem_00925784;
 extern "C" uintptr_t mem_00925780;
@@ -1050,11 +817,7 @@ extern "C" uintptr_t mem_00925798;
 extern "C" uintptr_t mem_00925208;
 extern "C" uintptr_t mem_009251D8; // "&|b"
 extern "C" uintptr_t mem_00925290;
-extern "C" void ext_007C9F60(void); // transformVec3ThroughMatrixPair_007C9F60
-extern "C" void ext_007CC930(void); // unlinkListNode
-extern "C" void ext_007D8680(void); // allocAndInitStateBlock
 extern "C" uintptr_t mem_009242A0;
-extern "C" void ext_0063E970(void); // AdvXMLParser::Exception::initVtable
 extern "C" uintptr_t mem_00924C5C;
 extern "C" uintptr_t mem_00924C60;
 extern "C" uintptr_t mem_00924C64;
@@ -1086,7 +849,6 @@ extern "C" uintptr_t mem_00924CD0;
 extern "C" uintptr_t mem_00924CD4;
 extern "C" uintptr_t mem_00924CDC;
 extern "C" uintptr_t mem_00924CE0;
-extern "C" void ext_008728E2(void);
 extern "C" uintptr_t mem_00925274;
 extern "C" uintptr_t mem_00925288;
 
@@ -1135,7 +897,7 @@ extern "C" void fn_004616E0(void) {
 // @class NMData::AnimationEventData
 // @summary Pure jump thunk forwarding to sub_004C28C0.
 extern "C" void fn_0048DA40(void) {
-    ext_004C28C0();
+    ext_004C28C0(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x00499B90] NMData::Transition::vfunc_11 (5 bytes)
@@ -1143,7 +905,7 @@ extern "C" void fn_0048DA40(void) {
 // @class NMData::Transition
 // @summary Pure jump thunk forwarding to sub_00498A50.
 extern "C" void fn_00499B90(void) {
-    ext_00498A50();
+    ext_00498A50(static_cast<void*>(nullptr), static_cast<const float*>(nullptr));
 }
 
 // [0x004C8040] NMData::ForceEventData::vfunc_80 (5 bytes)
@@ -1151,7 +913,7 @@ extern "C" void fn_00499B90(void) {
 // @class NMData::ForceEventData
 // @summary Pure jump thunk forwarding to sub_004C2760.
 extern "C" void fn_004C8040(void) {
-    ext_004C2760();
+    ext_004C2760(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x004DCD70] NMData::RigEventData::vfunc_89 (5 bytes)
@@ -1159,7 +921,7 @@ extern "C" void fn_004C8040(void) {
 // @class NMData::RigEventData
 // @summary Pure jump thunk forwarding to sub_004DC370.
 extern "C" void fn_004DCD70(void) {
-    ext_004DC370();
+    ext_004DC370(static_cast<void*>(nullptr));
 }
 
 // [0x004DCE40] NMData::RigEventData::vfunc_81 (5 bytes)
@@ -1167,7 +929,7 @@ extern "C" void fn_004DCD70(void) {
 // @class NMData::RigEventData
 // @summary Pure jump thunk forwarding to sub_004DCB90.
 extern "C" void fn_004DCE40(void) {
-    ext_004DCB90();
+    ext_004DCB90(static_cast<void*>(nullptr), static_cast<const void*>(nullptr));
 }
 
 // [0x004DE170] NMData::AnimationEventData::vfunc_66 (5 bytes)
@@ -1175,7 +937,7 @@ extern "C" void fn_004DCE40(void) {
 // @class NMData::AnimationEventData
 // @summary Pure jump thunk forwarding to sub_004DE160.
 extern "C" void fn_004DE170(void) {
-    ext_004DE160();
+    ext_004DE160(static_cast<void*>(nullptr));
 }
 
 // [0x004DE450] NMData::AnimationEventData::vfunc_67 (5 bytes)
@@ -1183,7 +945,7 @@ extern "C" void fn_004DE170(void) {
 // @class NMData::AnimationEventData
 // @summary Pure jump thunk forwarding to sub_004DE440.
 extern "C" void fn_004DE450(void) {
-    ext_004DE440();
+    ext_004DE440(static_cast<void*>(nullptr));
 }
 
 // [0x00551A70] NMCamera::Orthogonal::vfunc_1 (5 bytes)
@@ -1191,7 +953,7 @@ extern "C" void fn_004DE450(void) {
 // @class NMCamera::Orthogonal
 // @summary Pure jump thunk forwarding to Camera::vfunc_1.
 extern "C" void fn_00551A70(void) {
-    ext_00548390();
+    ext_00548390(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x00584500] Acclaim2CharacterIO::vfunc_1 (5 bytes)
@@ -1199,7 +961,7 @@ extern "C" void fn_00551A70(void) {
 // @class Acclaim2CharacterIO
 // @summary Pure jump thunk forwarding to NMFileIO::vfunc_1.
 extern "C" void fn_00584500(void) {
-    ext_00558D70();
+    ext_00558D70(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x005A9C80] NMData::BackGroundData::vfunc_34_off_4 (5 bytes)
@@ -1207,7 +969,7 @@ extern "C" void fn_00584500(void) {
 // @class NMData::BackGroundData
 // @summary Pure jump thunk forwarding to AnimatableTransform::vfunc_34.
 extern "C" void fn_005A9C80(void) {
-    ext_00585170();
+    ext_00585170(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x005AAAA0] NMData::Characterization::vfunc_21 (5 bytes)
@@ -1215,7 +977,7 @@ extern "C" void fn_005A9C80(void) {
 // @class NMData::Characterization
 // @summary Pure jump thunk forwarding to NMData::CollisionModelDataBase::vfunc_21.
 extern "C" void fn_005AAAA0(void) {
-    ext_0058F630();
+    ext_0058F630(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x005AAD30] NMData::RigRoot::vfunc_21 (5 bytes)
@@ -1223,7 +985,7 @@ extern "C" void fn_005AAAA0(void) {
 // @class NMData::RigRoot
 // @summary Pure jump thunk forwarding to NMData::RigNode::vfunc_21.
 extern "C" void fn_005AAD30(void) {
-    ext_005AAB90();
+    ext_005AAB90(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x005B0E90] Geometry::MeshType::vfunc_6 (5 bytes)
@@ -1423,7 +1185,7 @@ extern "C" void fn_005B1000(void) {
 // @class NMData::DriveFrame
 // @summary Pure jump thunk forwarding to sub_00611200.
 extern "C" void fn_005EC050(void) {
-    ext_00611200();
+    ext_00611200(static_cast<void*>(nullptr), static_cast<const void*>(nullptr));
 }
 
 // [0x005EC090] NMData::Constraint::vfunc_75 (5 bytes)
@@ -1431,7 +1193,7 @@ extern "C" void fn_005EC050(void) {
 // @class NMData::Constraint
 // @summary Pure jump thunk forwarding to sub_00480920.
 extern "C" void fn_005EC090(void) {
-    ext_00480920();
+    ext_00480920(static_cast<void*>(nullptr), static_cast<uintptr_t>(0), static_cast<uintptr_t>(0));
 }
 
 // [0x005F30D0] NMData::FixedPathJointData::vfunc_21 (5 bytes)
@@ -1439,7 +1201,7 @@ extern "C" void fn_005EC090(void) {
 // @class NMData::FixedPathJointData
 // @summary Pure jump thunk forwarding to NMData::NullRelationshipData::vfunc_21.
 extern "C" void fn_005F30D0(void) {
-    ext_005F2970();
+    ext_005F2970(static_cast<uint8_t*>(nullptr), static_cast<uint8_t*>(nullptr));
 }
 
 // [0x005FF1E0] Sensors::SensorAbsoluteShoulderAlpha::vfunc_14 (5 bytes)
@@ -1447,7 +1209,7 @@ extern "C" void fn_005F30D0(void) {
 // @class Sensors::SensorAbsoluteShoulderAlpha
 // @summary Pure jump thunk forwarding to sub_006293D0.
 extern "C" void fn_005FF1E0(void) {
-    ext_006293D0();
+    ext_006293D0(static_cast<void*>(nullptr));
 }
 
 // [0x006114A0] NMData::Constraint::vfunc_29 (5 bytes)
@@ -1463,7 +1225,7 @@ extern "C" void fn_006114A0(void) {
 // @class Sensors::SensorAbsoluteGeneralEulers
 // @summary Pure jump thunk forwarding to sub_00629460.
 extern "C" void fn_006294C0(void) {
-    ext_00629460();
+    ext_00629460(static_cast<void*>(nullptr));
 }
 
 // [0x00629830] Sensors::SensorCollisionPosition::vfunc_14 (5 bytes)
@@ -1471,7 +1233,7 @@ extern "C" void fn_006294C0(void) {
 // @class Sensors::SensorCollisionPosition
 // @summary Pure jump thunk forwarding to sub_00629720.
 extern "C" void fn_00629830(void) {
-    ext_00629720();
+    ext_00629720(static_cast<void*>(nullptr));
 }
 
 // [0x00401830] sub_00401830 (5 bytes)
@@ -1479,7 +1241,7 @@ extern "C" void fn_00629830(void) {
 // @class Dialog
 // @summary Pure jump thunk forwarding to sub_00401740.
 extern "C" void fn_00401830(void) {
-    ext_00401740();
+    ext_00401740(static_cast<void*>(nullptr));
 }
 
 // [0x00401850] AdvRenderOptions::vfunc_12 (5 bytes)
@@ -1495,7 +1257,7 @@ extern "C" void fn_00401850(void) {
 // @class AnimatableTransform
 // @summary Pure jump thunk forwarding to sub_00586140.
 extern "C" void fn_00402020(void) {
-    ext_00586140();
+    ext_00586140(static_cast<void*>(nullptr), static_cast<const void*>(nullptr));
 }
 
 // [0x004020C0] AnimatableTransform::vfunc_13_off_4 (5 bytes)
@@ -1503,7 +1265,7 @@ extern "C" void fn_00402020(void) {
 // @class AnimatableTransform
 // @summary Pure jump thunk forwarding to ObjectNode::vfunc_13_off_4.
 extern "C" void fn_004020C0(void) {
-    ext_00584A80();
+    ext_00584A80(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x00402170] sub_00402170 (5 bytes)
@@ -1511,14 +1273,14 @@ extern "C" void fn_004020C0(void) {
 // @class Object
 // @summary Pure jump thunk forwarding to sub_00401D20.
 extern "C" void fn_00402170(void) {
-    ext_00401D20();
+    ext_00401D20(static_cast<void*>(nullptr));
 }
 
 // [0x004028D0] sub_004028D0 (5 bytes)
 // @name thunk_std_vector_string_Tidy
 // @summary Pure jump thunk forwarding to sub_004026E0.
 extern "C" void fn_004028D0(void) {
-    ext_004026E0();
+    ext_004026E0(static_cast<void*>(nullptr));
 }
 
 // [0x00404C50] CBaseTabCtrl::vfunc_12 (5 bytes)
@@ -1557,7 +1319,7 @@ extern "C" void fn_00407710(void) {
 // @name thunk_thunk_MFC80_ord_1903
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_1903.
 extern "C" void fn_00408040(void) {
-    ext_006A5EA8();
+    ext_006A5EA8(static_cast<void*>(nullptr));
 }
 
 // [0x00409070] BottomPanel::vfunc_12 (5 bytes)
@@ -1581,7 +1343,7 @@ extern "C" void fn_0040A8D0(void) {
 // @class AddCharacterDialog
 // @summary Pure jump thunk forwarding to CharacterDialog::vfunc_91.
 extern "C" void fn_0040B770(void) {
-    ext_0040A940();
+    ext_0040A940(static_cast<void*>(nullptr));
 }
 
 // [0x0040DFB0] AddCharacterDialog::vfunc_12 (5 bytes)
@@ -1589,7 +1351,7 @@ extern "C" void fn_0040B770(void) {
 // @class AddCharacterDialog
 // @summary Pure jump thunk forwarding to NewCharacterDialog::vfunc_92.
 extern "C" void fn_0040DFB0(void) {
-    ext_0040CDF0();
+    ext_0040CDF0(static_cast<void*>(nullptr));
 }
 
 // [0x0040E080] NewCharacterDialog::vfunc_12 (5 bytes)
@@ -1673,7 +1435,7 @@ extern "C" void fn_00415590(void) {
 // @name thunk_sendMessageToWindow
 // @summary Pure jump thunk forwarding to sub_00458E10.
 extern "C" void fn_00415810(void) {
-    ext_00458E10();
+    ext_00458E10(static_cast<void*>(nullptr));
 }
 
 // [0x00416B70] EventViewIndicator::vfunc_12 (5 bytes)
@@ -1735,7 +1497,7 @@ extern "C" void fn_00422C70(void) {
 // @name thunk_populateComboFromRendererItems
 // @summary Pure jump thunk forwarding to sub_00424A10.
 extern "C" void fn_00424F30(void) {
-    ext_00424A10();
+    ext_00424A10(static_cast<void*>(nullptr));
 }
 
 // [0x00425D90] ImportDialog::vfunc_12 (5 bytes)
@@ -1750,7 +1512,7 @@ extern "C" void fn_00425D90(void) {
 // @name thunk_Vector_Tidy_0x24
 // @summary Pure jump thunk forwarding to sub_00428A60.
 extern "C" void fn_00428FE0(void) {
-    ext_00428A60();
+    ext_00428A60(static_cast<void*>(nullptr));
 }
 
 // [0x0042EA30] sub_0042EA30 (5 bytes)
@@ -1800,14 +1562,14 @@ extern "C" void fn_00434E40(void) {
 // @name thunk_004369D0
 // @summary Pure jump thunk forwarding to sub_004369D0.
 extern "C" void fn_00436F20(void) {
-    ext_004369D0();
+    ext_004369D0(static_cast<void*>(nullptr));
 }
 
 // [0x004372C0] sub_004372C0 (5 bytes)
 // @name thunk_initRecoveryState
 // @summary Pure jump thunk forwarding to sub_00437200.
 extern "C" void fn_004372C0(void) {
-    ext_00437200();
+    ext_00437200(static_cast<uintptr_t>(0));
 }
 
 // [0x0043AB00] MainFrame::vfunc_12 (5 bytes)
@@ -1823,14 +1585,14 @@ extern "C" void fn_0043AB00(void) {
 // @class MultiTrackView::View
 // @summary Pure jump thunk forwarding to sub_0043D710.
 extern "C" void fn_0043DCC0(void) {
-    ext_0043D710();
+    ext_0043D710(static_cast<void*>(nullptr));
 }
 
 // [0x0043EB30] sub_0043EB30 (5 bytes)
 // @name thunk_call_thunk_MFC80_ord_764
 // @summary Pure jump thunk forwarding to sub_0043E640.
 extern "C" void fn_0043EB30(void) {
-    ext_0043E640();
+    ext_0043E640(static_cast<void*>(nullptr));
 }
 
 // [0x00442C60] thunk_USER32_ReleaseCapture (6 bytes)
@@ -1893,7 +1655,7 @@ extern "C" void fn_00449FD0(void) {
 // @name thunk_thunk_MFC80_ord_587
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_587.
 extern "C" void fn_00449FF0(void) {
-    ext_006A5DFA();
+    ext_006A5DFA(static_cast<void*>(nullptr));
 }
 
 // [0x0044A0B0] sub_0044A0B0 (5 bytes)
@@ -1923,7 +1685,7 @@ extern "C" void fn_0044B060(void) {
 // @class RenderView
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_1964.
 extern "C" void fn_0044B5A0(void) {
-    ext_006A5CF8();
+    ext_006A5CF8(static_cast<uint32_t>(0));
 }
 
 // [0x0044BF61] sub_0044BF61 (5 bytes)
@@ -1970,7 +1732,7 @@ extern "C" void fn_00454530(void) {
 // @class ButtonPanel
 // @summary Pure jump thunk forwarding to ButtonPanel::vfunc_0.
 extern "C" void fn_00454540(void) {
-    ext_00454B90();
+    ext_00454B90(static_cast<void*>(nullptr));
 }
 
 // [0x00454B70] CSizingControlBarCF::vfunc_12 (5 bytes)
@@ -1978,7 +1740,7 @@ extern "C" void fn_00454540(void) {
 // @class CSizingControlBarCF
 // @summary Pure jump thunk forwarding to ConsoleWnd::vfunc_107.
 extern "C" void fn_00454B70(void) {
-    ext_00454B60();
+    ext_00454B60(static_cast<void*>(nullptr));
 }
 
 // [0x00454B80] sub_00454B80 (5 bytes)
@@ -1994,14 +1756,14 @@ extern "C" void fn_00454B80(void) {
 // @class CSizingControlBarG
 // @summary Pure jump thunk forwarding to CSizingControlBarCF::vfunc_107.
 extern "C" void fn_00455230(void) {
-    ext_00455060();
+    ext_00455060(static_cast<void*>(nullptr));
 }
 
 // [0x00455B80] sub_00455B80 (5 bytes)
 // @name thunk_refreshAndSetOwnerFlagString
 // @summary Pure jump thunk forwarding to sub_00455B50.
 extern "C" void fn_00455B80(void) {
-    ext_00455B50();
+    ext_00455B50(static_cast<uint8_t*>(nullptr));
 }
 
 // [0x00455BF0] SceneNotesEditor::vfunc_12 (5 bytes)
@@ -2131,7 +1893,7 @@ extern "C" void fn_00462830(void) {
 // @name thunk_exportCollectedFramesToAvi
 // @summary Pure jump thunk forwarding to sub_00464370.
 extern "C" void fn_00464590(void) {
-    ext_00464370();
+    ext_00464370(static_cast<void*>(nullptr));
 }
 
 // [0x004645B0] VideoGeneratorDialog::vfunc_12 (5 bytes)
@@ -2146,14 +1908,14 @@ extern "C" void fn_004645B0(void) {
 // @name thunk_thunk_MFC80_ord_593
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_593.
 extern "C" void fn_00464600(void) {
-    ext_006A6892();
+    ext_006A6892(static_cast<void*>(nullptr));
 }
 
 // [0x004647C0] sub_004647C0 (5 bytes)
 // @name thunk_thunk_MFC80_ord_4189
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_4189.
 extern "C" void fn_004647C0(void) {
-    ext_006A69AC();
+    ext_006A69AC(static_cast<void*>(nullptr));
 }
 
 // [0x00465840] CAboutDlg::vfunc_12 (5 bytes)
@@ -2200,7 +1962,7 @@ extern "C" void fn_00465B50(void) {
 // @class VMCActionDoc
 // @summary Pure jump thunk forwarding to sub_00466970.
 extern "C" void fn_00466CF0(void) {
-    ext_00466970();
+    ext_00466970(static_cast<void*>(nullptr));
 }
 
 // [0x00467F20] sub_00467F20 (5 bytes)
@@ -2223,21 +1985,21 @@ extern "C" void fn_00468030(void) {
 // @class OwnedPointerRange
 // @summary Pure jump thunk forwarding to sub_006246B0.
 extern "C" void fn_0046AC30(void) {
-    ext_006246B0();
+    ext_006246B0(static_cast<void*>(nullptr));
 }
 
 // [0x0046F800] sub_0046F800 (5 bytes)
 // @name thunk_closeHandlesAndCleanup
 // @summary Pure jump thunk forwarding to sub_0067B1F0.
 extern "C" void fn_0046F800(void) {
-    ext_0067B1F0();
+    ext_0067B1F0(static_cast<void*>(nullptr));
 }
 
 // [0x0047D9E0] sub_0047D9E0 (5 bytes)
 // @name thunk_005A6650
 // @summary Pure jump thunk forwarding to sub_005A6650.
 extern "C" void fn_0047D9E0(void) {
-    ext_005A6650();
+    ext_005A6650(static_cast<void*>(nullptr));
 }
 
 // [0x00483090] ToolEngine::vfunc_36 (5 bytes)
@@ -2245,14 +2007,14 @@ extern "C" void fn_0047D9E0(void) {
 // @class ToolEngine
 // @summary Pure jump thunk forwarding to sub_004825C0.
 extern "C" void fn_00483090(void) {
-    ext_004825C0();
+    ext_004825C0(static_cast<void*>(nullptr));
 }
 
 // [0x0049AA70] sub_0049AA70 (5 bytes)
 // @name thunk_0065C660
 // @summary Pure jump thunk forwarding to sub_0065C660.
 extern "C" void fn_0049AA70(void) {
-    ext_0065C660();
+    ext_0065C660(static_cast<void*>(nullptr));
 }
 
 // [0x004A6C60] sub_004A6C60 (5 bytes)
@@ -2260,14 +2022,14 @@ extern "C" void fn_0049AA70(void) {
 // @class OwnedPointerRange
 // @summary Pure jump thunk forwarding to sub_004A6A10.
 extern "C" void fn_004A6C60(void) {
-    ext_004A6A10();
+    ext_004A6A10(static_cast<void*>(nullptr));
 }
 
 // [0x004A9A50] sub_004A9A50 (5 bytes)
 // @name thunk_00584C00
 // @summary Pure jump thunk forwarding to sub_00584C00.
 extern "C" void fn_004A9A50(void) {
-    ext_00584C00();
+    ext_00584C00(static_cast<void*>(nullptr));
 }
 
 // [0x004AD950] sub_004AD950 (5 bytes)
@@ -2275,7 +2037,7 @@ extern "C" void fn_004A9A50(void) {
 // @class SearchableMap<NM
 // @summary Pure jump thunk forwarding to SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0.
 extern "C" void fn_004AD950(void) {
-    ext_00668D80();
+    ext_00668D80(static_cast<void*>(nullptr), static_cast<const void*>(nullptr));
 }
 
 // [0x004AF2F0] sub_004AF2F0 (5 bytes)
@@ -2283,7 +2045,7 @@ extern "C" void fn_004AD950(void) {
 // @class CArray-like
 // @summary Pure jump thunk forwarding to sub_004AEFF0.
 extern "C" void fn_004AF2F0(void) {
-    ext_004AEFF0();
+    ext_004AEFF0(static_cast<void*>(nullptr));
 }
 
 // [0x004BC420] sub_004BC420 (5 bytes)
@@ -2291,7 +2053,7 @@ extern "C" void fn_004AF2F0(void) {
 // @class StringPtrVector
 // @summary Pure jump thunk forwarding to sub_004BBC90.
 extern "C" void fn_004BC420(void) {
-    ext_004BBC90();
+    ext_004BBC90(static_cast<void*>(nullptr));
 }
 
 // [0x004BFBD0] sub_004BFBD0 (5 bytes)
@@ -2305,7 +2067,7 @@ extern "C" void fn_004BFBD0(void) {
 // @name thunk_004ED6B0
 // @summary Pure jump thunk forwarding to sub_004ED6B0.
 extern "C" void fn_004C28A0(void) {
-    ext_004ED6B0();
+    ext_004ED6B0(static_cast<void*>(nullptr));
 }
 
 // [0x004D9590] sub_004D9590 (5 bytes)
@@ -2313,7 +2075,7 @@ extern "C" void fn_004C28A0(void) {
 // @class NMData::RigNode
 // @summary Pure jump thunk forwarding to sub_00495250.
 extern "C" void fn_004D9590(void) {
-    ext_00495250();
+    ext_00495250(static_cast<void*>(nullptr));
 }
 
 // [0x004E81C0] sub_004E81C0 (5 bytes)
@@ -2321,7 +2083,7 @@ extern "C" void fn_004D9590(void) {
 // @class ChangePrimarySelectionCommand
 // @summary Pure jump thunk forwarding to sub_004E7EC0.
 extern "C" void fn_004E81C0(void) {
-    ext_004E7EC0();
+    ext_004E7EC0(static_cast<void*>(nullptr));
 }
 
 // [0x004E9900] SelectionBuffer::vfunc_25 (5 bytes)
@@ -2329,7 +2091,7 @@ extern "C" void fn_004E81C0(void) {
 // @class SelectionBuffer
 // @summary Pure jump thunk forwarding to sub_004E9630.
 extern "C" void fn_004E9900(void) {
-    ext_004E9630();
+    ext_004E9630(static_cast<void*>(nullptr), static_cast<int>(0), static_cast<void*>(nullptr), static_cast<int>(0), static_cast<int>(0), static_cast<int>(0));
 }
 
 // [0x004E99A0] SelectionBuffer::vfunc_24 (5 bytes)
@@ -2337,14 +2099,14 @@ extern "C" void fn_004E9900(void) {
 // @class SelectionBuffer
 // @summary Pure jump thunk forwarding to sub_004E96C0.
 extern "C" void fn_004E99A0(void) {
-    ext_004E96C0();
+    ext_004E96C0(static_cast<void*>(nullptr), static_cast<int>(0), static_cast<void*>(nullptr), static_cast<int>(0), static_cast<int>(0), static_cast<int>(0));
 }
 
 // [0x004EDE20] sub_004EDE20 (5 bytes)
 // @name thunk_eraseMatchingRefsAndRebuildStrings_004ED9D0
 // @summary Pure jump thunk forwarding to sub_004ED9D0.
 extern "C" void fn_004EDE20(void) {
-    ext_004ED9D0();
+    ext_004ED9D0(static_cast<void*>(nullptr));
 }
 
 // [0x00504A70] thunk_MSVCP80_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ (6 bytes)
@@ -2360,7 +2122,7 @@ extern "C" void fn_00504A70(void) {
 // @name thunk_DestroyElementsAndReset_0050B960
 // @summary Pure jump thunk forwarding to sub_0050B960.
 extern "C" void fn_0050BFE0(void) {
-    ext_0050B960();
+    ext_0050B960(static_cast<void*>(nullptr));
 }
 
 // [0x0051E730] sub_0051E730 (5 bytes)
@@ -2368,14 +2130,14 @@ extern "C" void fn_0050BFE0(void) {
 // @class StateMachine::State
 // @summary Pure jump thunk forwarding to sub_0051E560.
 extern "C" void fn_0051E730(void) {
-    ext_0051E560();
+    ext_0051E560(static_cast<void*>(nullptr));
 }
 
 // [0x0051F830] sub_0051F830 (5 bytes)
 // @name thunk_destroyRecordVectorAndReset
 // @summary Pure jump thunk forwarding to sub_0051F6A0.
 extern "C" void fn_0051F830(void) {
-    ext_0051F6A0();
+    ext_0051F6A0(static_cast<void*>(nullptr));
 }
 
 // [0x00522150] ThreeLayerNet::vfunc_27 (5 bytes)
@@ -2383,7 +2145,7 @@ extern "C" void fn_0051F830(void) {
 // @class ThreeLayerNet
 // @summary Pure jump thunk forwarding to NMData::NetworkConnectorData::vfunc_27.
 extern "C" void fn_00522150(void) {
-    ext_005261E0();
+    ext_005261E0(static_cast<void*>(nullptr));
 }
 
 // [0x0052EDF0] sub_0052EDF0 (5 bytes)
@@ -2412,14 +2174,14 @@ extern "C" void fn_0052EE10(void) {
 // @name thunk_dtor_00532B40
 // @summary Pure jump thunk forwarding to sub_00532B40.
 extern "C" void fn_0052F1E0(void) {
-    ext_00532B40();
+    ext_00532B40(static_cast<void*>(nullptr));
 }
 
 // [0x0052F270] sub_0052F270 (5 bytes)
 // @name thunk_dtor_0053A810
 // @summary Pure jump thunk forwarding to sub_0053A810.
 extern "C" void fn_0052F270(void) {
-    ext_0053A810();
+    ext_0053A810(static_cast<void*>(nullptr));
 }
 
 // [0x00533DE0] ManagedDisplayList<RenderableList>::vfunc_3 (5 bytes)
@@ -2427,7 +2189,7 @@ extern "C" void fn_0052F270(void) {
 // @class ManagedDisplayList<RenderableList>
 // @summary Pure jump thunk forwarding to sub_0054C6E0.
 extern "C" void fn_00533DE0(void) {
-    ext_0054C6E0();
+    ext_0054C6E0(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x00533DF0] ManagedDisplayList<RenderableList>::vfunc_6 (5 bytes)
@@ -2435,7 +2197,7 @@ extern "C" void fn_00533DE0(void) {
 // @class ManagedDisplayList<RenderableList>
 // @summary Pure jump thunk forwarding to sub_0054C640.
 extern "C" void fn_00533DF0(void) {
-    ext_0054C640();
+    ext_0054C640(static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x00536530] sub_00536530 (5 bytes)
@@ -2443,7 +2205,7 @@ extern "C" void fn_00533DF0(void) {
 // @class Interpreter
 // @summary Pure jump thunk forwarding to sub_00505D00.
 extern "C" void fn_00536530(void) {
-    ext_00505D00();
+    ext_00505D00(static_cast<void*>(nullptr));
 }
 
 // [0x00545840] sub_00545840 (5 bytes)
@@ -2451,7 +2213,7 @@ extern "C" void fn_00536530(void) {
 // @class InitialVariableValues
 // @summary Pure jump thunk forwarding to sub_00543350.
 extern "C" void fn_00545840(void) {
-    ext_00543350();
+    ext_00543350(static_cast<void*>(nullptr));
 }
 
 // [0x0054E8C0] thunk_OPENGL32_glPushMatrix (6 bytes)
@@ -2503,21 +2265,21 @@ extern "C" void fn_0054E930(void) {
 // @name thunk_destroyRecordVectorAndReset
 // @summary Pure jump thunk forwarding to sub_00559C80.
 extern "C" void fn_0055AE90(void) {
-    ext_00559C80();
+    ext_00559C80(static_cast<void*>(nullptr));
 }
 
 // [0x0055D2B0] sub_0055D2B0 (5 bytes)
 // @name thunk_ReleaseOwnedNode
 // @summary Pure jump thunk forwarding to sub_00402DD0.
 extern "C" void fn_0055D2B0(void) {
-    ext_00402DD0();
+    ext_00402DD0(static_cast<void*>(nullptr));
 }
 
 // [0x0055E220] sub_0055E220 (5 bytes)
 // @name thunk_006D2160
 // @summary Pure jump thunk forwarding to sub_006D2160.
 extern "C" void fn_0055E220(void) {
-    ext_006D2160();
+    ext_006D2160(static_cast<void*>(nullptr));
 }
 
 // [0x00584B00] AnimatableTransform::vfunc_54 (5 bytes)
@@ -2532,7 +2294,7 @@ extern "C" void fn_00584B00(void) {
 // @name thunk_005F09E0
 // @summary Pure jump thunk forwarding to sub_005F09E0.
 extern "C" void fn_00585000(void) {
-    ext_005F09E0();
+    ext_005F09E0(static_cast<void*>(nullptr));
 }
 
 // [0x0058F5A0] sub_0058F5A0 (5 bytes)
@@ -2560,28 +2322,28 @@ extern "C" void fn_0058F5C0(void) {
 // @name thunk_QueryFloatViaMemberCallback
 // @summary Pure jump thunk forwarding to sub_0058AB30.
 extern "C" void fn_0058F5D0(void) {
-    ext_0058AB30();
+    ext_0058AB30(static_cast<void*>(nullptr));
 }
 
 // [0x0058F5E0] sub_0058F5E0 (5 bytes)
 // @name thunk_ReadFloatViaVirtualSlot4
 // @summary Pure jump thunk forwarding to sub_0058AB60.
 extern "C" void fn_0058F5E0(void) {
-    ext_0058AB60();
+    ext_0058AB60(static_cast<void*>(nullptr));
 }
 
 // [0x0058F5F0] sub_0058F5F0 (5 bytes)
 // @name thunk_ForwardCallbackReturnFloat38
 // @summary Pure jump thunk forwarding to sub_0058AB90.
 extern "C" void fn_0058F5F0(void) {
-    ext_0058AB90();
+    ext_0058AB90(static_cast<uint8_t*>(nullptr));
 }
 
 // [0x00593F10] sub_00593F10 (5 bytes)
 // @name thunk_initState_005877B0
 // @summary Pure jump thunk forwarding to sub_005877B0.
 extern "C" void fn_00593F10(void) {
-    ext_005877B0();
+    ext_005877B0(static_cast<void*>(nullptr));
 }
 
 // [0x0059D5A0] sub_0059D5A0 (5 bytes)
@@ -2589,28 +2351,28 @@ extern "C" void fn_00593F10(void) {
 // @class Object
 // @summary Pure jump thunk forwarding to sub_005EF450.
 extern "C" void fn_0059D5A0(void) {
-    ext_005EF450();
+    ext_005EF450(static_cast<void*>(nullptr));
 }
 
 // [0x005AC550] sub_005AC550 (5 bytes)
 // @name thunk_00665810
 // @summary Pure jump thunk forwarding to sub_00665810.
 extern "C" void fn_005AC550(void) {
-    ext_00665810();
+    ext_00665810(static_cast<void*>(nullptr));
 }
 
 // [0x005B1130] sub_005B1130 (5 bytes)
 // @name thunk_0065F440
 // @summary Pure jump thunk forwarding to sub_0065F440.
 extern "C" void fn_005B1130(void) {
-    ext_0065F440();
+    ext_0065F440(static_cast<void*>(nullptr));
 }
 
 // [0x005FF1B0] sub_005FF1B0 (5 bytes)
 // @name thunk_005FF040
 // @summary Pure jump thunk forwarding to sub_005FF040.
 extern "C" void fn_005FF1B0(void) {
-    ext_005FF040();
+    ext_005FF040(static_cast<void*>(nullptr));
 }
 
 // [0x006036F0] sub_006036F0 (5 bytes)
@@ -2618,7 +2380,7 @@ extern "C" void fn_005FF1B0(void) {
 // @class EffectorBase
 // @summary Pure jump thunk forwarding to sub_00602EF0.
 extern "C" void fn_006036F0(void) {
-    ext_00602EF0();
+    ext_00602EF0(static_cast<void*>(nullptr));
 }
 
 // [0x0063DFF4] thunk_GLU32_gluErrorString (6 bytes)
@@ -2761,14 +2523,14 @@ extern "C" void fn_0063E048(void) {
 // @class AdvXMLParser::Text
 // @summary Pure jump thunk forwarding to sub_0063E1A0.
 extern "C" void fn_0063E210(void) {
-    ext_0063E1A0();
+    ext_0063E1A0(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x0063E260] sub_0063E260 (5 bytes)
 // @name thunk_ResetVtableAndDestroyStringAt4
 // @summary Pure jump thunk forwarding to sub_0063E0F0.
 extern "C" void fn_0063E260(void) {
-    ext_0063E0F0();
+    ext_0063E0F0(static_cast<void*>(nullptr));
 }
 
 // [0x0063E380] AdvXMLParser::CharRef::vfunc_4 (5 bytes)
@@ -2776,7 +2538,7 @@ extern "C" void fn_0063E260(void) {
 // @class AdvXMLParser::CharRef
 // @summary Pure jump thunk forwarding to sub_0063E310.
 extern "C" void fn_0063E380(void) {
-    ext_0063E310();
+    ext_0063E310(static_cast<void*>(nullptr), static_cast<DWORD>(0));
 }
 
 // [0x0063E5A0] AdvXMLParser::Comment::vfunc_4 (5 bytes)
@@ -2784,7 +2546,7 @@ extern "C" void fn_0063E380(void) {
 // @class AdvXMLParser::Comment
 // @summary Pure jump thunk forwarding to sub_0063E500.
 extern "C" void fn_0063E5A0(void) {
-    ext_0063E500();
+    ext_0063E500(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x0063E760] AdvXMLParser::Pi::vfunc_4 (5 bytes)
@@ -2792,7 +2554,7 @@ extern "C" void fn_0063E5A0(void) {
 // @class AdvXMLParser::Pi
 // @summary Pure jump thunk forwarding to sub_0063E6C0.
 extern "C" void fn_0063E760(void) {
-    ext_0063E6C0();
+    ext_0063E6C0(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x0063E930] AdvXMLParser::CData::vfunc_4 (5 bytes)
@@ -2800,7 +2562,7 @@ extern "C" void fn_0063E760(void) {
 // @class AdvXMLParser::CData
 // @summary Pure jump thunk forwarding to sub_0063E890.
 extern "C" void fn_0063E930(void) {
-    ext_0063E890();
+    ext_0063E890(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x00640100] AdvXMLParser::EntityRef::vfunc_4 (5 bytes)
@@ -2808,7 +2570,7 @@ extern "C" void fn_0063E930(void) {
 // @class AdvXMLParser::EntityRef
 // @summary Pure jump thunk forwarding to sub_006400A0.
 extern "C" void fn_00640100(void) {
-    ext_006400A0();
+    ext_006400A0(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x006407B0] AdvXMLParser::Attribute::vfunc_4 (5 bytes)
@@ -2816,7 +2578,7 @@ extern "C" void fn_00640100(void) {
 // @class AdvXMLParser::Attribute
 // @summary Pure jump thunk forwarding to sub_00640740.
 extern "C" void fn_006407B0(void) {
-    ext_00640740();
+    ext_00640740(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x00640830] AdvXMLParser::Element::vfunc_4 (5 bytes)
@@ -2824,21 +2586,21 @@ extern "C" void fn_006407B0(void) {
 // @class AdvXMLParser::Element
 // @summary Pure jump thunk forwarding to sub_006407C0.
 extern "C" void fn_00640830(void) {
-    ext_006407C0();
+    ext_006407C0(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
 }
 
 // [0x0065A9A0] sub_0065A9A0 (5 bytes)
 // @name thunk_0065A8E0
 // @summary Pure jump thunk forwarding to sub_0065A8E0.
 extern "C" void fn_0065A9A0(void) {
-    ext_0065A8E0();
+    ext_0065A8E0(static_cast<void*>(nullptr));
 }
 
 // [0x0065D130] sub_0065D130 (5 bytes)
 // @name thunk_0065D110
 // @summary Pure jump thunk forwarding to sub_0065D110.
 extern "C" void fn_0065D130(void) {
-    ext_0065D110();
+    ext_0065D110(static_cast<void*>(nullptr));
 }
 
 // [0x006629E0] thunk_MSVCR80_remove (6 bytes)
@@ -2854,14 +2616,14 @@ extern "C" void fn_006629E0(void) {
 // @name thunk_writeStringToFile
 // @summary Pure jump thunk forwarding to sub_00663110.
 extern "C" void fn_006633A0(void) {
-    ext_00663110();
+    ext_00663110(static_cast<const char*>(nullptr), static_cast<const std::string*>(nullptr));
 }
 
 // [0x00663570] sub_00663570 (5 bytes)
 // @name thunk_readAndDecryptCompressedLicenseFile
 // @summary Pure jump thunk forwarding to sub_006633B0.
 extern "C" void fn_00663570(void) {
-    ext_006633B0();
+    ext_006633B0(static_cast<const char*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x00671F10] sub_00671F10 (5 bytes)
@@ -2875,7 +2637,7 @@ extern "C" void fn_00671F10(void) {
 // @name thunk_StdVectorStringTidy
 // @summary Pure jump thunk forwarding to sub_00672D10.
 extern "C" void fn_00672EB0(void) {
-    ext_00672D10();
+    ext_00672D10(static_cast<void*>(nullptr));
 }
 
 // [0x006737A0] sub_006737A0 (5 bytes)
@@ -2883,21 +2645,21 @@ extern "C" void fn_00672EB0(void) {
 // @class ExprParser::DeclarationsParser
 // @summary Pure jump thunk forwarding to sub_00673750.
 extern "C" void fn_006737A0(void) {
-    ext_00673750();
+    ext_00673750(static_cast<void*>(nullptr));
 }
 
 // [0x00675100] sub_00675100 (5 bytes)
 // @name thunk_findValueAtIterator
 // @summary Pure jump thunk forwarding to sub_004BBC20.
 extern "C" void fn_00675100(void) {
-    ext_004BBC20();
+    ext_004BBC20(static_cast<void*>(nullptr), static_cast<DWORD>(0));
 }
 
 // [0x00675650] sub_00675650 (5 bytes)
 // @name thunk_DestroyOwnedRangeAndFree
 // @summary Pure jump thunk forwarding to sub_00675430.
 extern "C" void fn_00675650(void) {
-    ext_00675430();
+    ext_00675430(static_cast<void*>(nullptr));
 }
 
 // [0x00675660] sub_00675660 (5 bytes)
@@ -2912,7 +2674,7 @@ extern "C" void fn_00675660(void) {
 // @class DIBException
 // @summary Pure jump thunk forwarding to sub_00401BB0.
 extern "C" void fn_0067AB80(void) {
-    ext_00401BB0();
+    ext_00401BB0(static_cast<void*>(nullptr));
 }
 
 // [0x0067ADA0] thunk_KERNEL32_GetCurrentThreadId (6 bytes)
@@ -2929,7 +2691,7 @@ extern "C" void fn_0067ADA0(void) {
 // @class VectorOfStringRecords
 // @summary Pure jump thunk forwarding to sub_00688B50.
 extern "C" void fn_00688ED0(void) {
-    ext_00688B50();
+    ext_00688B50(static_cast<void*>(nullptr));
 }
 
 // [0x006936C0] sub_006936C0 (5 bytes)
@@ -2937,7 +2699,7 @@ extern "C" void fn_00688ED0(void) {
 // @class Vector3
 // @summary Pure jump thunk forwarding to sub_0067C170.
 extern "C" void fn_006936C0(void) {
-    ext_0067C170();
+    ext_0067C170(static_cast<void*>(nullptr), static_cast<void*>(nullptr), static_cast<float*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x006A342A] thunk_AVIFIL32_AVIFileExit (6 bytes)
@@ -3142,7 +2904,7 @@ extern "C" void fn_006A34A8(void) {
 // @name thunk_readFileToString
 // @summary Pure jump thunk forwarding to sub_006632B0.
 extern "C" void fn_006A34D0(void) {
-    ext_006632B0();
+    ext_006632B0(static_cast<const char*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x006A5C5C] thunk_MFC80_ord_764 (6 bytes)
@@ -9539,14 +9301,14 @@ extern "C" void fn_006A793E(void) {
 // @name thunk_thunk_MFC80_ord_722
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_722.
 extern "C" void fn_006A7A40(void) {
-    ext_006A6784();
+    ext_006A6784(static_cast<void*>(nullptr));
 }
 
 // [0x006A7A50] sub_006A7A50 (5 bytes)
 // @name thunk_thunk_MFC80_ord_663
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_663.
 extern "C" void fn_006A7A50(void) {
-    ext_0087273C();
+    ext_0087273C(static_cast<void*>(nullptr));
 }
 
 // [0x006ACDC0] GWCPropertiesCtrl::vfunc_12 (5 bytes)
@@ -9632,7 +9394,7 @@ extern "C" void fn_006B6060(void) {
 // @name thunk_thunk_MFC80_ord_605
 // @summary Pure jump thunk forwarding to thunk_MFC80_ord_605.
 extern "C" void fn_006B60B0(void) {
-    ext_006A5F6E();
+    ext_006A5F6E(static_cast<void*>(nullptr));
 }
 
 // [0x006B6970] GWCPropInPlaceSpinEdit::vfunc_12 (5 bytes)
@@ -9656,7 +9418,7 @@ extern "C" void fn_006B7B80(void) {
 // @class NMCMultilineEditDlg
 // @summary Pure jump thunk forwarding to sub_006B7D90.
 extern "C" void fn_006B8080(void) {
-    ext_006B7D90();
+    ext_006B7D90(static_cast<void*>(nullptr));
 }
 
 // [0x006B81D0] NMCMultilineEditDlg::vfunc_12 (5 bytes)
@@ -10225,14 +9987,14 @@ extern "C" void fn_007C8DB0(void) {
 // @name thunk_transformVec3ThroughMatrixPair_007C9F60
 // @summary Pure jump thunk forwarding to sub_007C9F60.
 extern "C" void fn_007CA110(void) {
-    ext_007C9F60();
+    ext_007C9F60(static_cast<const void*>(nullptr), static_cast<const void*>(nullptr), static_cast<const void*>(nullptr), static_cast<void*>(nullptr));
 }
 
 // [0x007CA820] sub_007CA820 (5 bytes)
 // @name thunk_unlinkListNode
 // @summary Pure jump thunk forwarding to sub_007CC930.
 extern "C" void fn_007CA820(void) {
-    ext_007CC930();
+    ext_007CC930(static_cast<void*>(nullptr));
 }
 
 // [0x007D8840] sub_007D8840 (5 bytes)
@@ -10256,7 +10018,7 @@ extern "C" void fn_00862970(void) {
 // @class AdvXMLParser::Exception
 // @summary Pure jump thunk forwarding to sub_0063E970.
 extern "C" void fn_00870E00(void) {
-    ext_0063E970();
+    ext_0063E970(static_cast<void*>(nullptr));
 }
 
 // [0x0087273C] thunk_MFC80_ord_663 (6 bytes)

@@ -1,20 +1,11 @@
 // Translated C++20 unit: src/translated/leaf/tiny_660000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
-extern "C" void __fastcall ext_0065D570(void* self); // getBackListElement
-extern "C" void __fastcall ext_0065D6C0(void* self); // getFrontListElement
-extern "C" void __fastcall ext_0065DD60(void* self); // appendIndexAndIdentity_0065DD60
-extern "C" void __fastcall ext_0065E440(void* self); // appendUint32PropertyElement
-extern "C" void __fastcall ext_0065E260(void* self); // appendFloatPropertyElement
-extern "C" void __fastcall ext_0065DEE0(void* self); // addItem_0065DEE0
-extern "C" void __fastcall ext_0065D350(void* self); // getVectorElementAt0x34
-extern "C" void __fastcall ext_0065D2B0(void* self); // getVectorElementAt0x04
-extern "C" void __fastcall ext_0065D300(void* self); // getVectorElementAt0x14
 extern "C" int mem_00987A04;
 extern "C" int32_t mem_00B59420;
-extern "C" void __fastcall ext_006667A0(void* self); // releaseRefAndDispatch
 extern "C" int mem_0092DF34;
 
 // [0x00661A00] sub_00661A00 (8 bytes)
@@ -38,7 +29,7 @@ extern "C" void __fastcall fn_00661A60(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DD60.
 extern "C" void __fastcall fn_00661A70(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065DD60(delegate_obj);
+    ext_0065DD60(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661A80] sub_00661A80 (8 bytes)
@@ -46,7 +37,7 @@ extern "C" void __fastcall fn_00661A70(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E440.
 extern "C" void __fastcall fn_00661A80(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065E440(delegate_obj);
+    ext_0065E440(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661A90] sub_00661A90 (8 bytes)
@@ -54,7 +45,7 @@ extern "C" void __fastcall fn_00661A80(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065E260.
 extern "C" void __fastcall fn_00661A90(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065E260(delegate_obj);
+    ext_0065E260(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661AA0] sub_00661AA0 (8 bytes)
@@ -62,7 +53,7 @@ extern "C" void __fastcall fn_00661A90(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x4 and tail-calls sub_0065DEE0.
 extern "C" void __fastcall fn_00661AA0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x4);
-    ext_0065DEE0(delegate_obj);
+    ext_0065DEE0(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x00661AB0] sub_00661AB0 (8 bytes)

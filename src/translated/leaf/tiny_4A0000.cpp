@@ -1,15 +1,13 @@
 // Translated C++20 unit: src/translated/leaf/tiny_4A0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
 extern "C" int32_t mem_00A35B7C;
-extern "C" void __fastcall ext_004E81C0(void* self); // ChangePrimarySelectionCommand::thunk_clearAndReset_004E7EC0
 extern "C" int mem_00941484;
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // @name VirtualSlot8Thunk
 // @class VTable
 // @summary Virtual dispatch thunk: loads the object's vtable and tail-calls slot 8 (offset +0x20) with the same this pointer.
@@ -22,10 +20,6 @@ void fn_004AA580(void* self) {
     SlotFn target = reinterpret_cast<SlotFn>(vtable[8]);
     target(self);
 }
-extern "C" void __fastcall ext_00668D80(void* self); // SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0
-extern "C" void __fastcall ext_00678110(void* self); // SubObject
-extern "C" void __fastcall ext_00676C70(void* self); // SubObject
-extern "C" void __fastcall ext_004E78B0(void* self); // ContainerOwner::applyToChildren
 
 // @summary Returns global int32 value from mem_00A35B7C.
 extern "C" int32_t __cdecl fn_004A2490(void) {
@@ -53,7 +47,7 @@ extern "C" void __fastcall fn_004A96A0(void* self) {
 // @class SearchableMap<NM
 // @summary This-adjustor thunk: adjusts `this` by +0x10 and tail-calls SearchableMap<NM::Vector4, GetNameFromAttribute<NM::Vector4>>::vfunc_0.
 extern "C" void __fastcall fn_004AD960(void* self) {
-    ext_00668D80(static_cast<char*>(self) + 0x10);
+    ext_00668D80(static_cast<char*>(self) + 0x10, static_cast<const void*>(nullptr));
 }
 
 // [0x004AEC70] sub_004AEC70 (8 bytes)
@@ -61,7 +55,7 @@ extern "C" void __fastcall fn_004AD960(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x8 and tail-calls sub_00678110.
 extern "C" void __fastcall fn_004AEC70(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x8);
-    ext_00678110(delegate_obj);
+    ext_00678110(delegate_obj, static_cast<DWORD>(0));
 }
 
 // [0x004AEC80] sub_004AEC80 (8 bytes)
@@ -69,7 +63,7 @@ extern "C" void __fastcall fn_004AEC70(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x8 and tail-calls sub_00676C70.
 extern "C" void __fastcall fn_004AEC80(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x8);
-    ext_00676C70(delegate_obj);
+    ext_00676C70(delegate_obj, static_cast<DWORD>(0));
 }
 
 // [0x004AF860] sub_004AF860 (8 bytes)

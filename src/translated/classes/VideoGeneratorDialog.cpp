@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/VideoGeneratorDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "VideoGeneratorDialog.h"
 
 // [0x004636E0]
@@ -25,19 +26,12 @@ uint32_t __thiscall fn_004636E0(uint8_t* self, uint16_t minVal, uint16_t maxVal)
 // [0x00463F90] VideoGeneratorDialog::vfunc_84 (637 bytes)
 namespace lift_00463F90 {
 // Known callee 0x00404F00: formatIntToString (Formats an integer into a stack buffer via _snprintf and constructs a std::string.)
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 // Known callee 0x0041A920: sub_0041A920 (thiscall: ecx = container, arg = pointer to a 32-bit value to append)
-extern void ext_0041A920(void* container, const void* value); // push_back_0041A920
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk forwarding to MFC80!ord_1084.) Returns app-like pointer; +0x8 = instance handle.
-extern void* ext_006A5EDE(); // thunk_MFC80_ord_1084
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8(); // thunk_MFC80_ord_4580
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk; thiscall with ecx = object, one const char* arg.)
-extern void ext_006A5F50(void* obj, const char* text); // thunk_MFC80_ord_6067
 // Known callee 0x006A640C: thunk_MFC80_ord_3875 (IAT jump thunk; thiscall with ecx = object, four stack args.)
-extern void ext_006A640C(void* obj, int32_t a, int32_t b, int32_t c, int32_t d); // thunk_MFC80_ord_3875
 // Known callee 0x006A6DE0: sub_006A6DE0 (171B; stack int flag, double on FPU stack, returns int in eax.)
-extern int32_t ext_006A6DE0(int32_t flag, double value);
 
 // USER32!LoadIconA IAT slot
 extern void* mem_0092565C;
@@ -86,12 +80,12 @@ int fn_00463F90(void* self) {
     uint8_t* const self_b = static_cast<uint8_t*>(self);
 
     // Big (0xFC) and small (0xFD) icons, loaded from the instance handle at app+0x8.
-    ext_006A5FC8();
-    void* app = ext_006A5EDE();
+    ext_006A5FC8(static_cast<void*>(nullptr));
+    void* app = ext_006A5EDE(static_cast<void*>(nullptr));
     HINSTANCE inst = lift_field<HINSTANCE>(app, 8);
     HICON big_icon = (*reinterpret_cast<LoadIconAFn*>(&mem_0092565C))(
         inst, reinterpret_cast<LPCSTR>(static_cast<uintptr_t>(0xFC)));
-    app = ext_006A5EDE();
+    app = ext_006A5EDE(static_cast<void*>(nullptr));
     inst = lift_field<HINSTANCE>(app, 8);
     HICON small_icon = (*reinterpret_cast<LoadIconAFn*>(&mem_0092565C))(
         inst, reinterpret_cast<LPCSTR>(static_cast<uintptr_t>(0xFD)));
@@ -111,12 +105,12 @@ int fn_00463F90(void* self) {
     uint8_t* const ctrl = self_b + 0x2c4;
 
     int32_t width = rc.right - rc.left;
-    int32_t r1 = ext_006A6DE0(0, static_cast<double>(width) * scale);
+    int32_t r1 = (static_cast<void>(static_cast<double>(width) * scale), ext_006A6DE0(static_cast<double>(0)));
     ext_006A640C(ctrl, 0, static_cast<int32_t>(mem_00A9EEE8), 0, r1);
 
     // The original asm recomputes right - left here (same operands as above).
     width = rc.right - rc.left;
-    int32_t r2 = ext_006A6DE0(1, static_cast<double>(width) * scale);
+    int32_t r2 = (static_cast<void>(static_cast<double>(width) * scale), ext_006A6DE0(static_cast<double>(1)));
     ext_006A640C(ctrl, 1, static_cast<int32_t>(mem_00A9F188), 0, r2);
 
     // Format 25 into a std::string-sized scratch buffer and pass its c_str() to ord_6067.
@@ -130,7 +124,7 @@ int fn_00463F90(void* self) {
     uint8_t* const container = self_b + 0x414;
     auto reg = [&](ptrdiff_t off) {
         uintptr_t v = reinterpret_cast<uintptr_t>(self_b + off);
-        ext_0041A920(container, &v);
+        ext_0041A920(container, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&v)));
     };
     reg(0x21c);
     reg(0x1c8);

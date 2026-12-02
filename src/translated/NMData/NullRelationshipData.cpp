@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/NullRelationshipData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -34,9 +35,6 @@ namespace lift_005E1830 {
 // @summary One-time guarded initialisation (flag bit 0 of mem_00B45C2C), then calls ext_005E0380 on self and caches self+0x178 into mem_00B45C24.
 // @field NMData::NullRelationshipData +0x178 uint8_t field_0x178
 
-extern void ext_005B5780(void* ecx, uint32_t arg); // ctor_005B5780
-extern void ext_006A6C87(const void* arg);
-extern void ext_005E0380(void* ecx, void* arg); // applyStringsIfSubEnabled_005E0380
 extern uint32_t mem_00B45C2C;
 extern uint8_t mem_00B45C24;
 extern uint8_t mem_00B45BE0;
@@ -61,15 +59,11 @@ namespace lift_005EBE00 {
 // @field NMData::NullRelationshipData +0x178 uint8_t field_0x178
 // @field NMData::NullRelationshipData +0x190 void* field_0x190
 
-extern void* ext_006404E0(void* arg, uint32_t value); // createChild_006404E0
-extern void ext_005EB5A0(void* self, void* arg); // NMData::RelationshipData::vfunc_22
-extern uint32_t ext_00640110(void* self, uint32_t value); // findOrCreateChild_00640110
-extern void ext_00640A80(uint32_t value, uint8_t flag); // ResetChildNameFromBool
 extern uint32_t mem_00A9F118;
 extern uint32_t mem_00A9F724;
 
 void* fn_005EBE00(void* self, void* arg) {
-    void* const handle = ext_006404E0(arg, mem_00A9F118);
+    void* const handle = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F118)));
 
     ext_005EB5A0(self, handle);
 
@@ -90,8 +84,8 @@ void* fn_005EBE00(void* self, void* arg) {
     }
 
     if (doUpdate) {
-        const uint32_t r = ext_00640110(handle, mem_00A9F724);
-        ext_00640A80(r, selfFlag);
+        const uint32_t r = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00640110(handle, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F724)))));
+        (static_cast<void>(selfFlag), ext_00640A80(static_cast<uint8_t>(r)));
     }
 
     return arg;
@@ -120,19 +114,6 @@ namespace lift_005F2970 {
 // @field NMData::NullRelationshipData +0x238 int32_t field_0x238
 
 
-extern void __thiscall ext_0058F630(void* self, void* arg0); // NMData::CollisionModelDataBase::vfunc_21
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void __cdecl ext_00427640(void* out, void* obj); // checkStringEqualsConst
-extern void __cdecl ext_0053F5F0(int* out, void* obj); // parseIntFromStringProp
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
-extern float* __cdecl ext_0067EFD0(void* buf, uint32_t item); // lookupVec3ByKey
-extern void __thiscall ext_00412690(void* self, void* elem); // Container_EmplaceOrGrow_00412690
-extern void __thiscall ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern void* __cdecl ext_005F28D0(void* sub_item, void* mgr, void* self); // NMData::NullRelationshipData::initFromKeyedRecord_005F28D0
-extern void __thiscall ext_005A35D0(void* mgr, void* res); // Owner::attachChild
-extern void __thiscall ext_005EE9A0(void* self, void* res); // addChildNode_005EE9A0
-extern void __thiscall ext_005ED750(void* self); // Node::resolveLinkedTargets
 
 extern const char* mem_00A9F724;
 extern const char* mem_00A9F738;
@@ -175,17 +156,17 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     uint32_t item = ext_0063EFE0(arg0, mem_00A9F724);
     if (!is_sentinel(item)) {
         uint32_t tmp = ext_0063EFE0(arg0, mem_00A9F724);
-        ext_00427640(self + 0x178, &tmp);
+        ext_00427640(self + 0x178, &tmp, static_cast<uint8_t*>(nullptr));
     }
 
     {
         uint32_t tmp = ext_0063EFE0(arg0, mem_00A9F738);
-        ext_00427640(self + 0x179, &tmp);
+        ext_00427640(self + 0x179, &tmp, static_cast<uint8_t*>(nullptr));
     }
 
     {
         uint32_t tmp = ext_0063EFE0(arg0, mem_00A9F9AC);
-        ext_0053F5F0(reinterpret_cast<int*>(self + 0x238), &tmp);
+        (static_cast<void>(&tmp), ext_0053F5F0(reinterpret_cast<int*>(self + 0x238)));
     }
 
     std::string str;
@@ -194,7 +175,7 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     if (!is_sentinel(ext_0063EFE0(arg0, "jointIKType"))) {
         uint32_t tmp = ext_0063EFE0(arg0, "jointIKType");
         int val = 0;
-        ext_0053F5F0(&val, &tmp);
+        (static_cast<void>(&tmp), ext_0053F5F0(&val));
         lift_field<uint32_t>(self, 0x1e0) = static_cast<uint32_t>(val);
     }
 
@@ -204,7 +185,7 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     }
 
     uint8_t vec3_buf[16];
-    uint32_t v1 = ext_0063F530(arg0, "preRotation", 0, 1);
+    uint32_t v1 = ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>("preRotation")), 0, 1);
     if (is_sentinel(v1)) {
         v1 = 0x00B53B30u;
     }
@@ -213,7 +194,7 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     lift_field<float>(self, 0x214) = f1[1];
     lift_field<float>(self, 0x218) = f1[2];
 
-    uint32_t v2 = ext_0063F530(arg0, "postRotation", 0, 1);
+    uint32_t v2 = ext_0063F530(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>("postRotation")), 0, 1);
     if (is_sentinel(v2)) {
         v2 = 0x00B53B30u;
     }
@@ -229,7 +210,7 @@ void __thiscall fn_005F2970(uint8_t* self, uint8_t* arg0) {
     } else {
         for (size_t i = 0; i < str.size(); ++i) {
             PairElem elem{static_cast<int32_t>(str[i]) - 0x30, 0.0f};
-            ext_00412690(self + 0x168, &elem);
+            ext_00412690(self + 0x168, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&elem)));
         }
     }
 
@@ -300,8 +281,6 @@ namespace lift_005F17B0 {
 // @field NMData::NullRelationshipData +0x178 uint8_t field_0x178
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void __thiscall ext_005EEEF0(void* self); // ctor_005EEEF0
 
 extern uint32_t mem_00B40640;
 extern uint32_t mem_00924EAC;

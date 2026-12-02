@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/MirrorCollisionModelCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -27,11 +28,8 @@ void* __thiscall fn_005AC720(void* self, void* out) {
 // [0x005AC6E0] Commands::MirrorCollisionModelCommand::vfunc_2 (50 bytes)
 namespace lift_005AC6E0 {
 // Known callee 0x00468180: sub_00468180 (Returns global int32 value from mem_00AD7CD8.)
-extern int32_t ext_00468180(void* arg); // getGlobal_00AD7CD8
 // Known callee 0x00468F70: sub_00468F70 (Auto-lifted identical-shape clone of 0x00468F90 (Unknown::forwardFieldsToSub004AF4D0).)
-extern void ext_00468F70(void* self); // forwardFieldsToSub004AF4D0
 // Known callee 0x005BF460: Owner::removeObjectByName (If obj is non-null, notify it, then erase its name key from the map at +0x15C.)
-extern void ext_005BF460(void* self, void* obj); // Owner::removeObjectByName
 
 // @name Commands::MirrorCollisionModelCommand::vfunc_2
 // @class Commands::MirrorCollisionModelCommand
@@ -48,8 +46,8 @@ void __thiscall fn_005AC6E0(void* self) {
     }
 
     void* obj = lift_field<void*>(self, 0x10);
-    int32_t r = ext_00468180(obj);
-    ext_00468F70(reinterpret_cast<void*>(static_cast<intptr_t>(r)));
+    int32_t r = (static_cast<void>(obj), ext_00468180());
+    ext_00468F70(reinterpret_cast<void*>(static_cast<intptr_t>(r)), static_cast<uint32_t>(0));
 
     obj = lift_field<void*>(self, 0x10);
     void* owner = lift_field<void*>(self, 0x14);
@@ -62,19 +60,12 @@ void __thiscall fn_005AC6E0(void* self) {
 // [0x005ACB50] Commands::MirrorCollisionModelCommand::vfunc_1 (253 bytes)
 namespace lift_005ACB50 {
 // Known callee 0x00587180: sub_00587180 (140 bytes, unlifted). Called with (+0x14 object, +0x10 value).
-extern void ext_00587180(void* self, void* arg); // dispatchGuarded_00587180
 // Known callee 0x005AC560: Commands::MirrorCommand::vfunc_1 (Calls vfunc+0xA0 on the target at +0x14 with (+0x10 value, &+0x18), then vfunc+0x8C on the target, then vfunc+0x8C on the child at +0x94 and tail-calls vfunc+0x8C on its +0x94 child.)
-extern void ext_005AC560(void* self); // Commands::MirrorCommand::vfunc_1
 // Known callee 0x005AC9C0: sub_005AC9C0 (286 bytes, unlifted). Called with (+0x10 value, +0x18 value, &+0x20).
-extern void ext_005AC9C0(void* self, void* a, void* b, void* c); // Commands::MirrorCommand::initFromPeerAndMatrices
 // Known callee 0x005BF400: Registrar::attach (Registers an object: stores its name in the member at +0x15c, sets its owner back-pointer to this, and adds it.)
-extern void ext_005BF400(void* self, void* obj); // Registrar::attach
 // Known callee 0x005CC390: SubObject::construct (Constructor: runs base init, installs vtable and string/callback pointers, then calls follow-up init with the argument.)
-extern void* ext_005CC390(void* self, void* arg); // SubObject::construct
 // Known callee 0x00665810: sub_00665810 (Stores address of mem_00987A04 into field at offset +0x0.)
-extern void ext_00665810(void* self); // Command::initVtable
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762; allocates 0x1a0 bytes, returns pointer or null.)
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 
 // @name Commands::MirrorCollisionModelCommand::vfunc_1
 // @class Commands::MirrorCollisionModelCommand
@@ -93,7 +84,7 @@ void fn_005ACB50(void* self) {
     void* objA = frame + 0x0c;
     void* objB = frame + 0x18;
 
-    void* mem = ext_006A5C62(0x1a0);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0x1a0));
     void* edi = nullptr;
     if (mem != nullptr) {
         edi = ext_005CC390(mem, lift_field<void*>(self, 0x18));
@@ -111,13 +102,10 @@ void fn_005ACB50(void* self) {
     lift_field<void*>(self, 0x10) = edi;
     lift_field<void*>(self, 0x1c) = nullptr;
 
-    ext_005BF400(lift_field<void*>(self, 0x14), edi);
+    ext_005BF400(lift_field<void*>(self, 0x14), reinterpret_cast<void**>(edi));
     ext_00587180(lift_field<void*>(self, 0x14), lift_field<void*>(self, 0x10));
 
-    ext_005AC9C0(objB,
-                 lift_field<void*>(self, 0x10),
-                 lift_field<void*>(self, 0x18),
-                 static_cast<uint8_t*>(self) + 0x20);
+    ext_005AC9C0(objB, lift_field<void*>(self, 0x10), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, 0x18))), reinterpret_cast<const float*>(static_cast<uint8_t*>(self) + 0x20));
 
     ext_005AC560(objA);
     ext_00665810(objA);

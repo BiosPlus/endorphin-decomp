@@ -1,16 +1,13 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/AssignAdd.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006A0E20] ExprParser::Operators::AssignAdd::vfunc_3 (235 bytes)
 namespace lift_006A0E20 {
 // Known callee 0x0041CF00: Unknown::CopyFromSource_0041CF00 (thiscall; copies a (value, object) pair into self from src)
-extern void* ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50 (thiscall; self-assignment guarded copy, returns self)
-extern void* ext_0041CF50(void* self, void* other); // assignFromOther_0041CF50
 // Unnamed callee 0x004ECB40 (247 bytes): thiscall, takes an out-pointer and returns a value
-extern void* ext_004ECB40(void* self, void* out); // cloneAndQueryHandlePair
 // Known callee 0x00672040: sub_00672040 (auto-lifted clone of 0x0052EF20, CompoundRenderable::vfunc_7)
-extern void ext_00672040(void* self); // CompoundRenderable::vfunc_7
 
 // Calls virtual slot `offset` (byte offset into the vtable) on obj, passing obj as `this`.
 template <typename R, typename... A>

@@ -1,18 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_720000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_00722F80(void* self); // FbxImporter::ctor_00722F80
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void ext_007892B0(void); // FbxWriter::ReleaseOwnedObjects
-extern "C" void __fastcall ext_006E7460(void* self); // getField_0x0
-extern "C" void __fastcall ext_00755000(void* self); // thisAdjustor_0x8_getField_0x0
-extern "C" void __fastcall ext_0072B180(void* self); // FbxImporter::scalarDeletingDtor
-extern "C" void __fastcall ext_0072B2C0(void* self); // destructor
 extern "C" int mem_00996810;
-extern "C" void __fastcall ext_006D7910(void* self); // dtorWrapper_006D7910
 
-extern "C" void __fastcall ext_006D7910(void* self); // dtorWrapper_006D7910
 // @name FbxImporter::scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00722F80 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00722F60(void* self, int edx_unused, unsigned int flags) {
@@ -23,23 +15,19 @@ extern "C" void* __fastcall fn_00722F60(void* self, int edx_unused, unsigned int
     }
     return self;
 }
-extern "C" void __fastcall ext_0072B330(void* self); // setVtableAndChain_0072B330
 extern "C" int32_t mem_00B600A0;
 extern "C" int32_t mem_00B600B0;
 extern "C" int mem_00B600A8;
-extern "C" void __fastcall ext_0072B990(void* self); // resetChildren_0072B990
 extern "C" int32_t mem_00B60288;
 extern "C" int32_t mem_00B60298;
 extern "C" int mem_00B60290;
-extern "C" void __fastcall ext_0072CD20(void* self); // Destruct0072CD20
-extern "C" void __fastcall ext_0072CFB0(void* self); // FbxImporter::dtor_0072CFB0
 
 // [0x00723A30] sub_00723A30 (16 bytes)
 // @name FbxWriter::thunk_ReleaseOwnedObjects
 // @class FbxWriter
 // @summary Pure jump thunk forwarding to sub_007892B0.
 extern "C" void fn_00723A30(void) {
-    ext_007892B0();
+    ext_007892B0(static_cast<void*>(nullptr));
 }
 
 // [0x00728D30] sub_00728D30 (16 bytes)
@@ -193,13 +181,12 @@ extern "C" void* __fastcall fn_0072CF90(void* self, int edx_unused, unsigned int
 // [0x0072B840]
 namespace lift_0072B840 {
 extern uint8_t mem_00B600B8[];
-void ext_006B9D70(void);
 
 // @name tailCall_006B9D70_mem_00B600B8
 // @summary Loads global 0x00B600B8 into ECX and tail-calls sub_006B9D70.
 void fn_0072B840(void) {
     (void)mem_00B600B8;
-    ext_006B9D70();
+    ext_006B9D70(static_cast<void*>(nullptr));
 }
 } // namespace lift_0072B840
 
@@ -242,7 +229,6 @@ DWORD __thiscall fn_0072DC50(void* self, DWORD arg) {
 namespace lift_00726690 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_00789BE0(void* self); // FbxWriter::resetAndZeroIndexedEntries
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_00726690(void* self) {
@@ -376,31 +362,27 @@ extern void __fastcall fn_0072C050(void* self, int edx_unused, uint8_t value) {
 
 // [0x0072B860] sub_0072B860 (10 bytes)
 namespace lift_0072B860 {
-extern void __fastcall ext_00714570(void* self); // InitAndReturnSelf
 
 // @name call_InitAndReturnSelf
 // @summary Auto-lifted identical-shape clone of 0x007142C0 (sub_007142C0).
 
 
-void ext_00714570(void);
 
 extern uint8_t mem_00B60020[];
 
 extern void fn_0072B860(void) {
     (void)mem_00B60020;
-    ext_00714570();
+    ext_00714570(static_cast<void*>(nullptr));
 }
 } // namespace lift_0072B860
 
 // [0x0072B880] sub_0072B880 (10 bytes)
 namespace lift_0072B880 {
-extern void __fastcall ext_006D80A0(void* self); // noop
 
 // @name call_thunk_detachAndRelease
 // @summary Auto-lifted identical-shape clone of 0x007142C0 (sub_007142C0).
 
 
-void ext_006D80A0(void);
 
 extern uint8_t mem_00B60020[];
 

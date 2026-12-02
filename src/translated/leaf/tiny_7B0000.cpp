@@ -1,8 +1,7 @@
 // Translated C++20 unit: src/translated/leaf/tiny_7B0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_007B22B0(void* self); // TempFileDeleterList::~TempFileDeleterList
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // [0x007B2290] sub_007B2290 (30 bytes)
 // @name TempFileDeleterList::scalarDeletingDestructor
@@ -23,13 +22,12 @@ namespace lift_007B1E90 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_006B9D10(void);
 
 extern uint8_t mem_00B61D38[];
 
 extern void fn_007B1E90(void) {
     (void)mem_00B61D38;
-    ext_006B9D10();
+    ext_006B9D10(static_cast<void*>(nullptr));
 }
 } // namespace lift_007B1E90
 
@@ -39,13 +37,12 @@ namespace lift_007B1EB0 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_006B9D70(void);
 
 extern uint8_t mem_00B61D38[];
 
 extern void fn_007B1EB0(void) {
     (void)mem_00B61D38;
-    ext_006B9D70();
+    ext_006B9D70(static_cast<void*>(nullptr));
 }
 } // namespace lift_007B1EB0
 
@@ -55,13 +52,12 @@ namespace lift_007B1F70 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_007B1FA0(void);
 
 extern uint8_t mem_00B61D20[];
 
 extern void fn_007B1F70(void) {
     (void)mem_00B61D20;
-    ext_007B1FA0();
+    ext_007B1FA0(static_cast<uint8_t*>(nullptr));
 }
 } // namespace lift_007B1F70
 
@@ -71,13 +67,12 @@ namespace lift_007B1F90 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_007B1FC0(void);
 
 extern uint8_t mem_00B61D20[];
 
 extern void fn_007B1F90(void) {
     (void)mem_00B61D20;
-    ext_007B1FC0();
+    ext_007B1FC0(static_cast<void*>(nullptr));
 }
 } // namespace lift_007B1F90
 
@@ -87,13 +82,12 @@ namespace lift_007B2080 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_007B22B0(void);
 
 extern uint8_t mem_00B61D98[];
 
 extern void fn_007B2080(void) {
     (void)mem_00B61D98;
-    ext_007B22B0();
+    ext_007B22B0(static_cast<void*>(nullptr));
 }
 } // namespace lift_007B2080
 
@@ -170,7 +164,6 @@ namespace lift_007B8BA0 {
 // @summary Frees the linked list rooted at mem_00B61DB8 if it is non-empty; otherwise does nothing.
 
 extern DWORD mem_00B61DB8;   // list head pointer (global)
-void ext_007B8BB0();         // freeLinkedList_007B8BB0: frees all nodes and their buffers
 
 void sub_007B8BA0() {
     if (mem_00B61DB8 != 0) {

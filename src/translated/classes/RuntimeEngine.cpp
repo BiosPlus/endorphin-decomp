@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/classes/RuntimeEngine.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // Known callee 0x0046F930: sub_0046F930 (65B). Signature not recovered; passed the adjusted this.
-extern "C" void ext_0046F930(void* self); // RequestStop
 
 // [0x0046FA30] RuntimeEngine::vfunc_0_off_C (11 bytes)
 // @name RuntimeEngine::vfunc_0_off_C
@@ -19,8 +19,6 @@ namespace lift_004757A0 {
 // Known callees (signatures recovered from call sites):
 //   0x005A6300: thiscall, ecx = obj+4 subobject, one stack arg (pointer to a void* slot).
 //   0x0046F930: thiscall, ecx = adjusted this (RuntimeEngine).
-extern void ext_005A6300(void* self, void** slot); // Vector::insertUnique
-extern void ext_0046F930(void* self); // RequestStop
 
 // @name RuntimeEngine::vfunc_0_off_8
 // @class RuntimeEngine
@@ -41,7 +39,7 @@ void fn_004757A0(void* self, void* a1) {
     unsigned char* engine = esi - 8;
     void* slot = (engine != nullptr) ? static_cast<void*>(esi + 4) : nullptr;
 
-    ext_005A6300(static_cast<unsigned char*>(obj) + 4, &slot);
+    ext_005A6300(static_cast<unsigned char*>(obj) + 4, reinterpret_cast<const uint32_t*>(&slot));
     ext_0046F930(engine);
 }
 } // namespace lift_004757A0
@@ -50,19 +48,6 @@ void fn_004757A0(void* self, void* a1) {
 namespace lift_00473E70 {
 // Callees (original addresses). Signatures reflect the register/stack
 // convention observed in the disassembly; bodies are not lifted here.
-extern uint32_t ext_0063F530(void* self, uint32_t key, uint32_t a, uint32_t b); // thiscall, 3 stack args
-extern uint32_t ext_0063EFE0(void* self, uint32_t key);                        // thiscall, 1 stack arg
-extern void     ext_0067B930(void* self, uint32_t v);                          // thiscall, 1 stack arg
-extern void     ext_0059B800(void* self);                                      // thiscall
-extern void     ext_004BD0A0(void* self, uint32_t v);                          // thiscall, 1 stack arg
-extern void     ext_00473BE0(void* self, void* c);                             // thiscall (RuntimeEngine), 1 stack arg
-extern float    ext_0046F860(void* self);                                      // thiscall, returns float
-extern void     ext_0065D0A0(void* self, float f);                             // thiscall, 1 stack arg
-extern void     ext_0065D0F0(void* self, uint32_t a, uint32_t b);              // thiscall, 2 stack args
-extern void     ext_0046C600(void* self, uint32_t v);                          // thiscall, 1 stack arg
-extern void     ext_0053F5F0(void* a, void* b);                                // cdecl, 2 args (out-pointers)
-extern void     ext_0046C0A0(void* a, void* b);                                // cdecl, 2 args (out-pointers)
-extern void     ext_00427640(void* flag_out, void* value_in);                  // cdecl, 2 args
 
 // Data constants (.data/.rdata slots holding key values).
 extern uint32_t mem_00A9EE88;
@@ -131,7 +116,7 @@ void fn_00473E70(void* self, void* obj) {
     // Second chain: v2 = lookup(obj, M1); v3 = lookup(v2, M2).
     uint32_t v2 = norm(ext_0063F530(obj, mem_00A9EE88, 0, 1));
     uint32_t v3 = norm(ext_0063F530(as_ptr(v2), mem_00A9EF7C, 0, 1));
-    ext_0067B930(s + 0xFC, v3);
+    ext_0067B930(s + 0xFC, reinterpret_cast<void*>(static_cast<uintptr_t>(v3)));
 
     uint8_t* A = *reinterpret_cast<uint8_t**>(s + 0xCC);
     ext_0059B800(A);
@@ -139,7 +124,7 @@ void fn_00473E70(void* self, void* obj) {
 
     if (lift_field<uint8_t>(B, 0x530) == 0) {
         uint32_t v4 = norm(ext_0063F530(obj, mem_00A9EE88, 0, 1));
-        ext_004BD0A0(B + 0x1B0, v4);
+        ext_004BD0A0(B + 0x1B0, reinterpret_cast<void*>(static_cast<uintptr_t>(v4)));
     }
 
     uint8_t* C = B + 0x1B0;
@@ -159,26 +144,26 @@ void fn_00473E70(void* self, void* obj) {
     lift_field<uint32_t>(s, 0x174) = lift_field<uint32_t>(B, 0x1FC);
 
     // s20 = lookup(v5, M4); push to 53F5F0 along with the field at +0x288.
-    s20 = ext_0063EFE0(as_ptr(v5), mem_00A9F688);
-    ext_0053F5F0(s + 0x288, &s20);
+    s20 = ext_0063EFE0(as_ptr(v5), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F688)));
+    (static_cast<void>(&s20), ext_0053F5F0(reinterpret_cast<int*>(s + 0x288)));
 
     // s20 = lookup(v5, M5); out-value through 46C0A0 into s14.
-    s20 = ext_0063EFE0(as_ptr(v5), mem_00A9F8A8);
-    ext_0046C0A0(&s14, &s20);
+    s20 = ext_0063EFE0(as_ptr(v5), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F8A8)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&s14)), reinterpret_cast<float*>(&s20));
 
     B = *reinterpret_cast<uint8_t**>(A + 0x26C);
     if (lift_field<uint8_t>(B, 0x231) == 0) {
-        ext_0065D0A0(lift_field<void*>(s, 0xF8), std::bit_cast<float>(s14));
+        ext_0065D0A0(lift_field<void*>(s, 0xF8), static_cast<FLOAT>(std::bit_cast<float>(s14)));
     }
 
     uint32_t esi = norm(ext_0063F530(as_ptr(v5), 0x0093BD80u, 0, 1));
     if (!is_sentinel(esi)) {
         s20 = 0;
-        uint32_t r3 = ext_0063EFE0(as_ptr(esi), 0x0093BD70u);
+        uint32_t r3 = ext_0063EFE0(as_ptr(esi), reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093BD70u)));
         if (!is_sentinel(r3)) {
-            uint32_t r4 = ext_0063EFE0(as_ptr(esi), 0x0093BD70u);
+            uint32_t r4 = ext_0063EFE0(as_ptr(esi), reinterpret_cast<const char*>(static_cast<uintptr_t>(0x0093BD70u)));
             s14 = r4;
-            ext_00427640(&s20, &s14);
+            ext_00427640(&s20, &s14, static_cast<uint8_t*>(nullptr));
         }
 
         void* f8 = lift_field<void*>(s, 0xF8);
@@ -188,18 +173,18 @@ void fn_00473E70(void* self, void* obj) {
         uint32_t edi = v5;
         s20 = 1;
         s14 = 0x7FFFFFFFu;
-        uint32_t r5 = ext_0063EFE0(as_ptr(esi), mem_00A9F9B4);
+        uint32_t r5 = ext_0063EFE0(as_ptr(esi), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9B4)));
         if (!is_sentinel(r5)) {
-            uint32_t r6 = ext_0063EFE0(as_ptr(esi), mem_00A9F9B4);
+            uint32_t r6 = ext_0063EFE0(as_ptr(esi), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9B4)));
             s18 = r6;
-            ext_0053F5F0(&s20, &s18);
+            (static_cast<void>(&s18), ext_0053F5F0(reinterpret_cast<int*>(&s20)));
             ebx = static_cast<int32_t>(s20);
         }
 
-        uint32_t r7 = ext_0063EFE0(as_ptr(esi), mem_00A9F60C);
+        uint32_t r7 = ext_0063EFE0(as_ptr(esi), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F60C)));
         if (!is_sentinel(r7)) {
-            s20 = ext_0063EFE0(as_ptr(esi), mem_00A9F60C);
-            ext_0053F5F0(&s14, &s20);
+            s20 = ext_0063EFE0(as_ptr(esi), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F60C)));
+            (static_cast<void>(&s20), ext_0053F5F0(reinterpret_cast<int*>(&s14)));
             edi = s14;
         }
         // Signed clamp: edi = max(edi, ebx), then forward (ebx, edi) to f8.
@@ -211,15 +196,13 @@ void fn_00473E70(void* self, void* obj) {
 
     uint32_t r9 = norm(ext_0063F530(as_ptr(v5), mem_00A9EEB4, 0, 1));
     if (!is_sentinel(r9)) {
-        ext_0046C600(s + 0x180, r9);
+        ext_0046C600(s + 0x180, reinterpret_cast<void*>(static_cast<uintptr_t>(r9)));
     }
 }
 } // namespace lift_00473E70
 
 // [0x0046F9E0] RuntimeEngine::vfunc_14_off_4 (70 bytes)
 namespace lift_0046F9E0 {
-extern void* ext_0046F7D0(void* obj); // initAndReturnObject
-extern void ext_00661650(void* self, void* arg); // call_DispatchSubcallByIndex
 
 // @name RuntimeEngine::vfunc_14_off_4
 // @class RuntimeEngine

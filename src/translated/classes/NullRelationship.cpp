@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/classes/NullRelationship.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00645570] NullRelationship::vfunc_43 (49 bytes)
 namespace lift_00645570 {
 // Known callee 0x00647F00: sub_00647F00 (Auto-lifted identical-shape clone of 0x00648480 (GetIndirectField_0x5c_0x00).)
-extern uint32_t ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
-extern void ext_0067E990(void* self, uint32_t arg); // multiplyByInverse
 
 // @name NullRelationship::vfunc_43
 // @class NullRelationship
@@ -148,8 +147,6 @@ namespace lift_00645AD0 {
 // @field NullRelationship +0x6c float[16] field_0x6c
 
 
-extern uint32_t ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
-extern void* __thiscall ext_004875A0(void* self, void* out_tmp, void* rhs); // Matrix4x4::multiply
 
 void __thiscall fn_00645AD0(void* self, float* out_matrix) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -167,7 +164,7 @@ void __thiscall fn_00645AD0(void* self, float* out_matrix) {
 
     float tmp[16];
     const float* result = reinterpret_cast<const float*>(
-        ext_004875A0(base + 0x6C, tmp, out_matrix));
+        ext_004875A0(reinterpret_cast<const float*>(base + 0x6C), reinterpret_cast<float*>(tmp), reinterpret_cast<const float*>(out_matrix)));
     for (int i = 0; i < 16; ++i) {
         out_matrix[i] = result[i];
     }

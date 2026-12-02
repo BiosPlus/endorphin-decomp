@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/Operators/Print.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <iostream>
 #include <new>
 #include <string>
@@ -17,7 +18,6 @@ extern uint32_t mem_00924E98;  // IAT slot: ostream::operator<<(manipulator)
 extern uint32_t mem_00924FA0;  // IAT slot: std::cout
 extern uint32_t mem_00924FF4;  // IAT slot: basic_string::~basic_string
 
-uint32_t ext_0041CEB0(void* self, void* arg1);
 
 template <typename T>
 static inline T iat_fn(uint32_t slot_value) {
@@ -32,7 +32,7 @@ void __stdcall fn_006A1B10(void* arg0) {
     alignas(std::string) unsigned char buf[sizeof(std::string)];
     auto* text = new (buf) std::string();
 
-    ext_0041CEB0(arg0, text);
+    ext_0041CEB0(arg0, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(text)));
 
     using OpStrFn = void* (*)(void* os, const std::string* s);
     using OpManipFn = void* (*)(void* os, void* manip);

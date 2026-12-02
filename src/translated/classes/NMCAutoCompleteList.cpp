@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/classes/NMCAutoCompleteList.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B8AB0]
 namespace lift_006B8AB0 {
-extern uint32_t __stdcall ext_006A5DA0(uint32_t pMsg); // thunk_MFC80_ord_5214
 extern uintptr_t mem_009255A0;
 
 // @name NMCAutoCompleteList::PreTranslateMessage
@@ -29,6 +29,6 @@ uint32_t __thiscall fn_006B8AB0(void* self, uint32_t pMsg) {
             return 0;
         }
     }
-    return ext_006A5DA0(pMsg);
+    return static_cast<uint32_t>(ext_006A5DA0(reinterpret_cast<void*>(static_cast<uintptr_t>(pMsg)), static_cast<void*>(nullptr)));
 }
 } // namespace lift_006B8AB0

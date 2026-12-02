@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/Element.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "AdvXMLParser_Element.h"
 
 // [0x0063E3C0] AdvXMLParser::Element::vfunc_3 (23 bytes)
 namespace lift_0063E3C0 {
-extern int ext_004701E0(void* self, int arg); // AnimatableTransform::vfunc_13_off_C
 extern int mem_00924FE8;
 extern int mem_00925134; // "P{b"
 extern int mem_00924FD8;
@@ -28,14 +28,13 @@ int fn_0063E3C0(void* self, int arg) {
     }
     // Original stores eax (== arg) back to the stack slot before the jmp; that
     // is a no-op, so the argument is forwarded unchanged.
-    return ext_004701E0(self, arg);
+    return static_cast<int>(ext_004701E0(self, static_cast<uint32_t>(arg)));
 }
 } // namespace lift_0063E3C0
 
 // [0x0063EEF0] AdvXMLParser::Element::vfunc_2 (228 bytes)
 namespace lift_0063EEF0 {
 // Known callee 0x00641F80: sub_00641F80 (22B; cdecl, takes the std::string* out pointer).
-extern void ext_00641F80(void* str); // normalizeWhitespace
 
 // IAT slots the original asm used for MSVCP80 std::string ctor/operator+=/dtor and
 // MSVCR80 _invalid_parameter_noinfo. Replaced by typed calls through these slots.
@@ -107,10 +106,6 @@ void* fn_0063EEF0(void* self, void* ret) {
 // [0x00640FA0] AdvXMLParser::Element::vfunc_5 (304 bytes)
 namespace lift_00640FA0 {
 // Known callees from the original asm (direct calls, __thiscall lowered to plain C).
-extern void ext_00640CB0(void* ecx);            // IncrementAndFlushOnce(writer)
-extern void ext_00640930(void* self);           // decrement counter at +0x0C, set flag at +0x10
-extern void ext_00640EE0(void* self, void* arg); // NodeContainer::vfunc_5(this, writer): children
-extern void ext_00640CD0(void* self);           // flushOnceAndDecrementCount(writer)
 
 // IAT slots used by the original asm. Only the string-builder append operators and the
 // MSVCR80 invalid-parameter handler are referenced; they are reached through typed casts below.

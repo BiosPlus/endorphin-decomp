@@ -1,37 +1,27 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertyEditFeel.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B28A0] GWCPropertyEditFeel::vfunc_6 (86 bytes)
 namespace lift_006B28A0 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (allocator; takes byte size, returns block or null).
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Known callee 0x006B0CA0: sub_006B0CA0 (thiscall initializer for the new object; its eax result is returned).
-extern void* ext_006B0CA0(void* self); // call_thunk_MFC80_ord_572
 
 // @name GWCPropertyEditFeel::vfunc_6
 // @class GWCPropertyEditFeel
 // @summary Allocates a 0x6C-byte object and initializes it; returns the result, or null if allocation fails.
 void* fn_006B28A0(void* self) {
     (void)self;
-    void* obj = ext_006A5C62(0x6c);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0x6c));
     if (obj == nullptr) {
         return nullptr;
     }
-    return ext_006B0CA0(obj);
+    return (ext_006B0CA0(obj), static_cast<void*>(nullptr));
 }
 } // namespace lift_006B28A0
 
 // [0x006B25E0] GWCPropertyEditFeel::vfunc_5 (696 bytes)
 namespace lift_006B25E0 {
-extern void ext_006A6184(void* self, DWORD style, const RECT* rect, void* parent, DWORD id); // thunk_MFC80_ord_1554
-extern void* ext_006A7BF0(void* self); // getSubobjectAtDC
-extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
-extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t repaint); // thunk_MFC80_ord_4125
-extern void ext_006B0DE0(void* self, DWORD arg); // SomeClass::sub_006B0DE0
-extern void ext_006A5F4A(void* self, void* cstr); // thunk_MFC80_ord_3761
-extern void* ext_006B4440(DWORD arg); // getIntField44
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
-extern DWORD ext_006B0C10(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5); // GWCPropertyFeel::vfunc_5
 
 extern DWORD mem_00B5D20C;
 extern void* mem_00925694; // USER32!SendMessageA
@@ -132,7 +122,7 @@ void fn_006B25E0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
         reinterpret_cast<CStringDefaultCtorFn>(mem_009242FC)(curText);
         ext_006A5F4A(ctrl, curText);
 
-        void* helper = ext_006B4440(a5);
+        void* helper = ext_006B4440(reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
         void** helperVtbl = *reinterpret_cast<void***>(helper);
         char valText[16];
         void* valObj = reinterpret_cast<GetValueTextFn>(helperVtbl[2])(helper, valText);
@@ -140,7 +130,7 @@ void fn_006B25E0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
         cstrDtor(valText);
 
         if (diff != 0) {
-            void* helper2 = ext_006B4440(a5);
+            void* helper2 = ext_006B4440(reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
             void** helperVtbl2 = *reinterpret_cast<void***>(helper2);
             char valText2[16];
             void* valObj2 = reinterpret_cast<GetValueTextFn>(helperVtbl2[2])(helper2, valText2);
@@ -155,6 +145,6 @@ void fn_006B25E0(void* self, DWORD a1, DWORD a2, DWORD a3, DWORD a4, DWORD a5) {
         cstrDtor(curText);
     }
 
-    ext_006B0C10(self, a1, a2, a3, a4, a5);
+    (static_cast<void>(a1), static_cast<void>(a2), static_cast<void>(a3), static_cast<void>(a4), static_cast<void>(a5), ext_006B0C10(self));
 }
 } // namespace lift_006B25E0

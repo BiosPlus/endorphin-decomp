@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_5F0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005F35C0] sub_005F35C0 (5 bytes)
 // @name VirtualSlot22Dispatch

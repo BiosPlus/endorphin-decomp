@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/classes/MetaBodySelection.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004EE010] MetaBodySelection::vfunc_1_off_18 (30 bytes)
 namespace lift_004EE010 {
-extern void ext_004EDC90(void* self); // rebindVector8FromRecords
 
 // @name MetaBodySelection::vfunc_1_off_18
 // @class MetaBodySelection

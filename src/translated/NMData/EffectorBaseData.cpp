@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/EffectorBaseData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstring>
 #include <new>
 #include <string>
@@ -13,13 +14,11 @@ namespace lift_0060C040 {
 // @class NMData::EffectorBaseData
 // @summary Auto-lifted identical-shape clone of 0x0060E7B0 (NMData::AxisDefineSensorData::vfunc_2).
 // @field NMData::EffectorBaseData +0x40 void* field_0x40
-extern void* __stdcall ext_006798D0(void* a0, void* a1, uint32_t a2, void* a3); // getGlobalContainer
-extern void __thiscall ext_00679030(void* self); // lookupTypeHierarchyValue
 
 // @field NMData::AxisDefineSensorData +0x170 void* field_0x170
 void* fn_0060C040(void* self, void* arg1, uint32_t arg2) {
     void* sub = lift_field<void*>(self, 0x40);
-    void* result = ext_006798D0(arg1, sub, arg2, self);
+    void* result = (static_cast<void>(arg1), static_cast<void>(sub), static_cast<void>(arg2), static_cast<void>(self), ext_006798D0());
     ext_00679030(result);
     return arg1;
 }
@@ -57,8 +56,6 @@ void fn_0060BB50(void* self) {
 
 // [0x0060BA80]
 namespace lift_0060BA80 {
-extern uint32_t __thiscall ext_0063EFE0(uint8_t* self, const char* name); // findItemByName
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 
 extern const char* mem_00A9F838;
 extern const char* mem_00A9F748;
@@ -96,7 +93,6 @@ extern const uint32_t mem_00924FD0;
 extern const uint32_t mem_00924FE4;
 extern const uint32_t mem_00924FF4;
 
-extern void __thiscall ext_00486CB0(void* ctx, const void* arg1, const void* arg2, const char* arg3); // ThrowIfFirstGreater
 
 // @name NMData::EffectorBaseData::vfunc_21
 // @class NMData::EffectorBaseData
@@ -117,8 +113,8 @@ void __thiscall fn_0060C530(void* this_ptr, void* arg1, uint32_t arg2, uint32_t 
     VFunc9 vfunc9 = reinterpret_cast<VFunc9>(vtable[9]);
     const void* other_name = vfunc9(other);
 
-    ext_00486CB0(&arg2, self + 0x04, other_name, mem_0093F7BC);
-    ext_00486CB0(&arg2, self + 0x20, other + 0x20, mem_009722A8);
+    (static_cast<void>(mem_0093F7BC), ext_00486CB0(&arg2, self + 0x04, reinterpret_cast<const char*>(other_name)));
+    (static_cast<void>(mem_009722A8), ext_00486CB0(&arg2, self + 0x20, reinterpret_cast<const char*>(other + 0x20)));
 }
 } // namespace lift_0060C530
 

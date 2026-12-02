@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_420000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <new>
 #include <string>
@@ -9,15 +10,12 @@ extern "C" int mem_0092EA38; // "$aj"
 extern "C" int mem_0092ECB8;
 extern "C" uintptr_t mem_00924FF4;
 extern "C" int mem_0092E8F4; // "t\\j"
-extern "C" void __fastcall ext_006A5DFA(void* self); // thunk_MFC80_ord_587
 
-extern "C" void __fastcall ext_006A5DFA(void* self); // thunk_MFC80_ord_587
 // @name thunk_MFC80_ord_3641
 // @summary Returns the address of the global constant mem_0092E4B8 (initialised to 0x006A5FCE).
 extern "C" int* fn_00421AB0() {
     return &mem_0092E4B8;
 }
-extern "C" void __fastcall ext_00584A10(void* self); // getStringFieldOrFallback_00584A10
 
 // @name getStringConstantAj2
 // @summary Returns the address of the global constant mem_0092EA38 (string "$aj").
@@ -73,7 +71,6 @@ void fn_00422CE0(void* self, DWORD value) {
 namespace lift_0042FC20 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0044B5E0(void* self); // withCriticalSectionLockedCall
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0042FC20(void* self) {
@@ -88,7 +85,6 @@ void fn_0042FC20(void* self) {
 namespace lift_0042FEC0 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0044B6B0(void* self); // notifyChildAndForward
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0042FEC0(void* self) {

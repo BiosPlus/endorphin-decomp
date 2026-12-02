@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ValuePtrArrayObject.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ValuePtrArrayObject.h"
 
 // [0x00692A80]
@@ -11,10 +12,6 @@ namespace lift_00692A80 {
 // @field ValuePtrArrayObject +0x0C uint8_t* m_end
 
 
-extern void* __fastcall ext_00682EE0(void* self, void* target); // ValuePtrArrayObject::ctor
-extern void* __fastcall ext_006404E0(void* self, const char* name); // createChild_006404E0
-extern void* __fastcall ext_00682A00(void* self, void* arg); // NMData::ValuePtrData::vfunc_3_off_8
-extern void __fastcall ext_00682FD0(void* self); // DestroyObject
 
 extern const char* mem_00A9F3AC;
 extern void (*mem_00925134)(); // "P{b"
@@ -56,12 +53,6 @@ extern void* __fastcall fn_00692A80(void* self, void* arg) {
 
 // [0x00692DD0]
 namespace lift_00692DD0 {
-extern void ext_00490960(void* self, void* out, uint32_t first, uint32_t dest, uint32_t check, uint32_t last); // moveRangeToDestAndDestroyTail_00490960
-extern void ext_00427A60(void* iter); // advanceIteratorUntilMatch
-extern void ext_00683620(void* self); // NMData::ValuePtrData::ctor_00683620
-extern void ext_006863A0(void* self, void* xmlNode); // NMData::ValuePtrData::vfunc_1_off_8
-extern void ext_004E3D30(void* self, void* value); // Vector8::push_back
-extern void ext_00682FD0(void* self); // DestroyObject
 
 extern uint32_t mem_00925134; // "P{b"
 

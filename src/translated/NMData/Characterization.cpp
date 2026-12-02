@@ -1,16 +1,15 @@
 // Translated C++20 unit: src/translated/NMData/Characterization.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 extern "C" uint32_t mem_00A9ED9C;
-extern "C" void* ext_006404E0(void* arg, uint32_t value); // createChild_006404E0
-extern "C" void ext_0058F650(void* self, void* arg); // NMData::CollisionModelDataBase::vfunc_22
 
 // [0x005AAA70] NMData::Characterization::vfunc_22 (36 bytes)
 // @name NMData::Characterization::vfunc_22
 // @class NMData::Characterization
 // @summary Passes the argument and a global u32 to sub_006404E0, forwards its result to NMData::CollisionModelDataBase::vfunc_22 on this, and returns that result.
 void* fn_005AAA70(void* self, void* arg) {
-    void* result = ext_006404E0(arg, mem_00A9ED9C);
+    void* result = ext_006404E0(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ED9C)));
     ext_0058F650(self, result);
     return result;
 }
@@ -27,8 +26,6 @@ namespace lift_005ABEA0 {
 // @field NMData::Characterization +0x150 uint32_t vptr_150
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void __thiscall ext_0058F2F0(void* self, void* src); // AnimatableTransform::AnimatableTransform
 
 extern void* __thiscall fn_005ABEA0(uint8_t* self_off_C) {
     uint8_t* obj = static_cast<uint8_t*>(ext_006A5C62(0x154));

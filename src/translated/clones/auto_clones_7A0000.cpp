@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_7A0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -10,8 +11,6 @@ namespace lift_007AE070 {
 // @summary Calls ext_007AE080 and tail-calls ext_007AE090
 
 
-extern void ext_007AE080(void); // call_InitAndReturnSelf
-extern void ext_007AE090(void); // registerAtExit
 
 void fn_007AE070(void) {
     ext_007AE080();
@@ -20,8 +19,6 @@ void fn_007AE070(void) {
 } // namespace lift_007AE070
 
 namespace lift_007AE0B0 {
-extern void ext_007AE0C0(void); // call_thunk_detachAndRelease
-extern void ext_007AE0D0(void); // registerAtExit
 
 // @name callPair7AE0C0
 // @summary Calls sub_007AE0C0 and tail-calls sub_007AE0D0.
@@ -138,8 +135,6 @@ void fn_007ADFC0(void) {
 namespace lift_007AE0F0 {
 // @name detachAndRegisterAtExit
 // @summary Auto-lifted identical-shape clone of 0x00713CD0 (sub_00713CD0).
-extern void ext_007AE100(void); // call_thunk_detachAndRelease
-extern void ext_007AE110(void); // registerAtExit
 
 void fn_007AE0F0(void) {
     ext_007AE100();
@@ -150,9 +145,7 @@ void fn_007AE0F0(void) {
 // [0x007ABF40] sub_007ABF40 (73 bytes)
 namespace lift_007ABF40 {
 // Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
-extern void __fastcall ext_007AA710(void* self); // Scene3dsImporter::Unknown_007AA710
 // Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
-extern void __fastcall ext_007AC040(void* self); // initSlots_007AC040
 
 // @name ObjectInitWithVtable_007ABF40
 // @summary Runs the first base-init helper on self, stamps self's vtable pointer to 0x009983DC, then runs the second helper; the SEH frame in the asm only guards these calls and is not reproduced.
@@ -169,9 +162,7 @@ namespace lift_007AC1C0 {
 // @name ObjectInitWithVtable
 // @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
 // Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
-extern void __fastcall ext_007AA710(void* self); // Scene3dsImporter::Unknown_007AA710
 // Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
-extern void __fastcall ext_007AC300(void* self); // initSlots_007AC300
 
 // @field ObjectInitWithVtable +0x00 void* vptr
 void fn_007AC1C0(void* self) {

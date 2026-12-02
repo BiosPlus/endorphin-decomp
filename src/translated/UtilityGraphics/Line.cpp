@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Line.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00538E40]
 namespace lift_00538E40 {

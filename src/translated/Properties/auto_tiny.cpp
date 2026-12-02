@@ -1,29 +1,17 @@
 // Translated C++20 unit: src/translated/Properties/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_0041CAB0(void* self); // Properties::PropertiesControl::setFlagAndDispatch
-extern "C" void __fastcall ext_0041CB00(void* self); // Properties::PropertiesControl::DispatchDerefPair
-extern "C" void __fastcall ext_0041CB80(void* self); // DispatchSubobjectDynamicCast
-extern "C" void __fastcall ext_0041CCA0(void* self); // ReleaseSubobjectAndChainDestructor
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name Properties::PropertiesControl::vfunc_86
 // @class Properties::PropertiesControl
 // @summary Member forwarding thunk: loads subobject pointer at +0x1A0 and tail-calls sub_0041CAB0.
 // @field Properties::PropertiesControl +0x1A0 void* delegate_0x1A0
 extern "C" void __fastcall fn_0041CFB0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x1A0);
-    ext_0041CAB0(delegate_obj);
+    ext_0041CAB0(delegate_obj, static_cast<void*>(nullptr), static_cast<void*>(nullptr));
 }
-extern "C" void __fastcall ext_0041DAD0(void* self); // Properties::PropertiesControl::setItemPropertyById
-extern "C" void __fastcall ext_0041DB60(void* self); // resolveAndSelectItem
-extern "C" void __fastcall ext_004482A0(void* self); // Properties::PropertySpinbuttonEditFeel::~PropertySpinbuttonEditFeel
-extern "C" void __fastcall ext_00448540(void* self); // ConstructSubobjects_00448540
-extern "C" void __fastcall ext_00462380(void* self); // Properties::ValidatingValue::~ValidatingValue
-extern "C" void __fastcall ext_004AEF60(void* self); // releaseMembers_004AEF60
-extern "C" void __fastcall ext_004F1210(void* self); // scalarDeletingDestructor
 
 // [0x0041CFC0] Properties::PropertiesControl::vfunc_87 (11 bytes)
 // @name Properties::PropertiesControl::vfunc_87
@@ -32,7 +20,7 @@ extern "C" void __fastcall ext_004F1210(void* self); // scalarDeletingDestructor
 // @field Properties::PropertiesControl +0x1A0 void* delegate_0x1A0
 extern "C" void __fastcall fn_0041CFC0(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x1A0);
-    ext_0041CB00(delegate_obj);
+    ext_0041CB00(delegate_obj, static_cast<uint32_t>(0), static_cast<uint32_t>(0));
 }
 
 // [0x0041CFD0] Properties::PropertiesControl::vfunc_89 (11 bytes)
@@ -65,7 +53,7 @@ extern "C" void* __fastcall fn_0041D940(void* self, int edx_unused, unsigned int
 // @field Properties::PropertiesControl +0x1A0 void* delegate_0x1A0
 extern "C" void __fastcall fn_0041DD20(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x1A0);
-    ext_0041DAD0(delegate_obj);
+    ext_0041DAD0(delegate_obj, static_cast<uint32_t>(0));
 }
 
 // [0x0041DD30] Properties::PropertiesControl::vfunc_88 (11 bytes)
@@ -75,7 +63,7 @@ extern "C" void __fastcall fn_0041DD20(void* self) {
 // @field Properties::PropertiesControl +0x1A0 void* delegate_0x1A0
 extern "C" void __fastcall fn_0041DD30(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x1A0);
-    ext_0041DB60(delegate_obj);
+    ext_0041DB60(delegate_obj, static_cast<void*>(nullptr));
 }
 
 // [0x004482B0] Properties::PropertySpinbuttonEditFeel::vfunc_1 (30 bytes)
@@ -135,7 +123,7 @@ extern "C" void* __fastcall fn_004AF040(void* self, int edx_unused, unsigned int
 // @class Properties::TargetSelectionProxy
 // @summary This-adjustor thunk: adjusts `this` by -0x4 and tail-calls sub_004F1210.
 extern "C" void __fastcall fn_004F0B00(void* self) {
-    ext_004F1210(static_cast<char*>(self) - 0x4);
+    ext_004F1210(static_cast<char*>(self) - 0x4, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x00681B20]

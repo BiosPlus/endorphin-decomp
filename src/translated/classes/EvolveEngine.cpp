@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/EvolveEngine.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "EvolveEngine.h"
 
 // [0x005013A0] EvolveEngine::vfunc_2_off_10 (73 bytes)
@@ -8,17 +9,14 @@ namespace lift_005013A0 {
 // @class EvolveEngine
 // @summary Auto-lifted identical-shape clone of 0x0051EBB0 (StateMachine::State::vfunc_2).
 // @field EvolveEngine +0x68 uint8_t field_0x158 (sub-object; only its address is field_0x68
-extern uint32_t __thiscall ext_00501140(void* self, uint32_t arg); // ValidatedCursorAdvance_00501140
-extern void ext_006721F0(void* arg0, uint32_t arg1); // InitFirstDwordSeedSecondAndStore_006721F0
-extern void __thiscall ext_0065F450(void* self, void* arg); // Character::vfunc_2
 
 // @field StateMachine::State +0x158 uint8_t field_0x158 (sub-object; only its address is taken)
 void* fn_005013A0(void* self, void* a1, uint32_t a2) {
-    uint32_t sel = ext_00501140(static_cast<uint8_t*>(self) + 0x68, a2);
+    uint32_t sel = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00501140(static_cast<uint8_t*>(self) + 0x68, static_cast<DWORD>(a2))));
     if (sel != 0) {
-        ext_006721F0(a1, sel);
+        ext_006721F0(a1, static_cast<DWORD>(sel));
     } else {
-        ext_0065F450(self, a1);
+        ext_0065F450(self, a1, static_cast<uint32_t>(0));
     }
     return a1;
 }
@@ -34,9 +32,6 @@ namespace lift_0067AF30 {
 // @field EvolveEngine +0x0C void* field_0x0c
 
 
-extern void __thiscall ext_0065C640(void* self); // CriticalSectionLock::enter
-extern bool __thiscall ext_0067AE20(void* self); // EvolveEngine::hasActiveEntry
-extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
 extern void* mem_009241E0;
 
 extern void __thiscall fn_0067AF30(void* self) {
@@ -58,32 +53,13 @@ extern void __thiscall fn_0067AF30(void* self) {
 // [0x005032D0] EvolveEngine::vfunc_1 (1266 bytes)
 namespace lift_005032D0 {
 // Known callee 0x0067AE00: ThreadController::setLowestPriorityIfMode2 (Sets the thread priority to lowest (-2) when the argument equals 2.)
-extern void ext_0067AE00(void* self, DWORD mode); // ThreadController::setLowestPriorityIfMode2
-extern void ext_005030C0(void* self); // EvolveEngine::resetAndRebuild_005030C0
 // Known callee 0x0066A720: Unknown::AllocCountedBuffer (Allocates a count-byte buffer into this, sets length 0 and capacity count, and NUL-terminates both ends (count==0 clears the record).)
-extern void ext_0066A720(void* self, DWORD count); // AllocCountedBuffer
 // Known callee 0x0050E9F0: sub_0050E9F0 (Loads a double from a sub-object pointed to by this+0x08 at offset +0x10 and returns it on the x87 stack.)
-extern double ext_0050E9F0(void* self); // getSubObjectDouble10
 // Known callee 0x004FDA90: sub_004FDA90 (This-adjustor thunk: adjusts `this` by +0x44 and tail-calls sub_0050F0B0.)
-extern bool ext_004FDA90(void* self); // thisAdjustor_0x44_compareAfterVirtualStep_0050F0B0
-extern void ext_0066A8B0(void* out, const char* fmt, DWORD i, double v); // appendFormat
-extern void* ext_006AD940(void* self); // getIntField2C
 // Known callee 0x005172A0: Unknown::invokeVirtual24OnRange (Iterates the 4-byte element range [+0x14, +0x18) of self; for each element pointer, calls its vtable slot 24 (offset 0x60) with arg. Iterator-debug guards from the original are omitted.)
-extern void ext_005172A0(void* self, void* arg); // invokeVirtual24OnRange
-extern void* ext_00435D00(void* os, const void* value); // ostreamInsertCString
-extern void ext_0066AA10(void* self, const char* s); // resetAndAppendCString
-extern void ext_0066A820(void* out, const char* fmt, DWORD v); // appendFormat
-extern void* ext_006690D0(); // getStaticObject_00B59548
 // Known callee 0x006629F0: Unknown::relativePathOrFallback_006629F0 (Computes the path of `to` relative to the directory `from` and assigns it to the std::string at `out`; if no relative path can be produced, assigns `to` unchanged. Returns `out`.)
-extern void* ext_006629F0(void* out, const char* from, const char* to); // relativePathOrFallback_006629F0
-extern void* ext_00504230(void* self, void* obj, double d, void* out); // EvolveEngine::emitValueSummary_00504230
-extern void ext_0066AAB0(void* self, DWORD n); // String::expandTabs
-extern void ext_00491030(void* self); // sweepRangeTrackers_00491030
 // Known callee 0x00679C60: sub_00679C60 (Calls the static-object initializer 0x00679BE0 and then passes its result as `this` to 0x00679A60.)
-extern void* ext_00679C60(const void* arg); // initStaticObject
-extern void* ext_006955D0(); // getStaticInstance00B5BDB8
 // Known callee 0x0066A760: sub_0066A760 (Auto-lifted identical-shape clone of 0x0046FAC0 (sub_0046FAC0).)
-extern void ext_0066A760(void* self); // call_thunk_MFC80_ord_764
 extern int mem_00AEDC30;
 extern int mem_00987B44;
 extern int mem_00924ECC;
@@ -189,7 +165,7 @@ void fn_005032D0(void* self) {
     bool f43 = false;
     if (lift_field<uint8_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_ownedA) != 0) {
         for (;;) {
-            f43 = ext_004FDA90(self);
+            f43 = (ext_004FDA90(self), false);
             const float f44b = static_cast<float>(ext_0050E9F0(sub44));
             cfg = lift_field<void*>(self, lifted_layout::EvolveEngine_Fields::kOffset_values_begin);
             const double d80 = static_cast<double>(f44b);
@@ -213,7 +189,7 @@ void fn_005032D0(void* self) {
                 void* const ptr = ext_006AD940(sub44);
                 if (ptr != nullptr) {
                     ext_005172A0(ptr, &out48);
-                    void* os = ext_00435D00(cout_obj, out48);
+                    void* os = ext_00435D00(cout_obj, reinterpret_cast<const char*>(out48));
                     op_manip(os, endl_fn);
 
                     ext_0066AA10(buf4c, str_cstr(&lift_field<uint8_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_str_0x8C)));
@@ -256,8 +232,8 @@ void fn_005032D0(void* self) {
                     ext_0066AA10(buf4c, str_cstr(a4));
                     str_dtor(a4);
 
-                    ext_0066AAB0(buf4c, 8);
-                    os = ext_00435D00(cout_obj, out48);
+                    ext_0066AAB0(buf4c, static_cast<int32_t>(8));
+                    os = ext_00435D00(cout_obj, reinterpret_cast<const char*>(out48));
                     op_manip(os, endl_fn);
 
                     ofs_dtor(ofs);
@@ -280,7 +256,7 @@ void fn_005032D0(void* self) {
             cfg = lift_field<void*>(self, lifted_layout::EvolveEngine_Fields::kOffset_values_begin);
             const int32_t cap = lift_field<int32_t>(cfg, 0x20);
             if (cap > 0 && lift_field<int32_t>(self, 0x58) >= cap) {
-                ext_00679C60(mem_0094EFA0);
+                ext_00679C60(static_cast<DWORD>(reinterpret_cast<uintptr_t>(mem_0094EFA0)));
                 break;
             }
             if (!(f43 && lift_field<uint8_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_ownedA) != 0)) {
@@ -290,9 +266,9 @@ void fn_005032D0(void* self) {
     }
 
     // Post-loop: mark the helper object, print a line, and refresh the status sub-object.
-    void* const helper = ext_006955D0();
+    void* const helper = ext_006955D0(static_cast<void*>(nullptr));
     lift_field<uint8_t>(helper, 0x9d4) = 0;
-    void* os3 = ext_00435D00(cout_obj, mem_0094EF8C);
+    void* os3 = ext_00435D00(cout_obj, reinterpret_cast<const char*>(mem_0094EF8C));
     op_manip(os3, endl_fn);
 
     void* const m1c = &lift_field<uint8_t>(self, lifted_layout::EvolveEngine_Fields::kOffset_range);

@@ -1,12 +1,12 @@
 // Translated C++20 unit: src/translated/NMData/EffectorWithModesData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
 // [0x0060C490] NMData::EffectorWithModesData::vfunc_19 (48 bytes)
 namespace lift_0060C490 {
 // Known callee 0x0060BDF0: NMData::EffectorData::vfunc_19 (Runs the base-class vfunc_19, clears the dword at +0x44, then tail-calls the sub-object initializer at this+0x48.)
-extern void ext_0060BDF0(void* self); // NMData::EffectorData::vfunc_19
 // IAT slot for MSVCP80 std::string::operator=(const char*); the portable std::string assignment below replaces the indirect call.
 extern void* mem_00924FD4;
 // .rdata string literal pushed as the std::string assignment source (0x009719C4).
@@ -68,15 +68,9 @@ std::string* fn_0060C3D0(void* self, std::string* ret, void* unused) {
 // [0x0060DC00] NMData::EffectorWithModesData::vfunc_15 (184 bytes)
 namespace lift_0060DC00 {
 // Known callee 0x00608350: Unknown::ctor_00608350 (runs base ctor, sets vtable, builds members; returns this).
-extern void* ext_00608350(void* self); // NMData::EffectorWithModesData::ctor_00608350
 // Known callee 0x0060CDE0: NMData::EffectorData::vfunc_15 (fills and returns a 0x60-byte object stored at this+0x40).
-extern void* ext_0060CDE0(void* self, void* arg1, uint32_t arg2, void* arg3); // NMData::EffectorData::vfunc_15
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762 = operator new).
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Unlifted callees (thiscall-style: ecx = self, remaining args on the stack).
-extern void ext_0063D5D0(void* self, int32_t value); // EnvelopeBuffer::resize
-extern void ext_0063D460(void* self, void* str); // NMData::EffectorWithModesData::call_fillShape
-extern void ext_0063D480(void* self, float value); // NMData::EffectorWithModesData::call_fillShape
 
 // @name NMData::EffectorWithModesData::vfunc_15
 // @class NMData::EffectorWithModesData
@@ -87,14 +81,14 @@ extern void ext_0063D480(void* self, float value); // NMData::EffectorWithModesD
 // @field NMData::EffectorWithModesData +0x80 float field_0x80
 void* fn_0060DC00(void* self, void* arg1, uint32_t arg2, uint32_t /*arg3: stack slot popped by callee, never read*/) {
     // Allocate the new object (operator new(0xB4)) and construct it if allocation succeeded.
-    void* obj = ext_006A5C62(0xB4);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0xB4));
     void* esi = nullptr;
     if (obj != nullptr) {
         esi = ext_00608350(obj);
     }
 
     // Setup calls on the new object, driven by this's fields.
-    ext_0063D5D0(esi, lift_field<int32_t>(self, 0x5C));
+    ext_0063D5D0(esi, static_cast<uint32_t>(lift_field<int32_t>(self, 0x5C)));
     ext_0063D460(esi, static_cast<uint8_t*>(self) + 0x60);
     ext_0063D480(esi, lift_field<float>(self, 0x80));
 
@@ -107,15 +101,10 @@ void* fn_0060DC00(void* self, void* arg1, uint32_t arg2, uint32_t /*arg3: stack 
 // [0x0060C9C0] NMData::EffectorWithModesData::vfunc_13 (328 bytes)
 namespace lift_0060C9C0 {
 // Known callee 0x004275E0: assignVirtualString (Calls vtable[2] on obj to obtain a temporary std::string, assigns it to dst, and destroys the temporary.)
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x0046C0A0: parseFloatFromString (Calls ext_004275C0 to get a std::string, converts it with atof, and stores the float result.)
-extern void ext_0046C0A0(void* dst, uint32_t* key); // parseFloatFromString
 // Known callee 0x0053F5F0: parseIntFromStringProp (Calls ext_004275C0 to get a string, converts it with atoi, and stores the integer at *out.)
-extern void ext_0053F5F0(void* dst, uint32_t* key); // parseIntFromStringProp
 // Known callee 0x0060C640: NMData::EffectorData::vfunc_13 (Initializes base data from arg1, then reads float/int/bool attributes (names from mem_ globals) into this+0x44..+0x58.)
-extern void ext_0060C640(void* self, void* arg1); // NMData::EffectorData::vfunc_13
 // Callee 0x0063F530 (thiscall-style, callee cleans 3 stack args; returns a status/value compared against sentinels).
-extern uint32_t ext_0063F530(void* self, uint32_t key, int zero, int one); // findNamedEntryValue_0063F530
 extern uint32_t mem_00A9F0BC;
 extern uint32_t mem_00A9F408;
 extern uint32_t mem_00A9F40C;
@@ -143,34 +132,29 @@ static uint32_t normalize_result(uint32_t v) {
 // @field NMData::EffectorWithModesData +0x7C float field_0x7C
 // @field NMData::EffectorWithModesData +0x80 float field_0x80
 void fn_0060C9C0(void* self, void* arg1) {
-    ext_0060C640(self, arg1);
+    ext_0060C640(reinterpret_cast<uint8_t*>(self), reinterpret_cast<uint8_t*>(arg1));
 
     uint8_t* base = static_cast<uint8_t*>(self);
 
-    uint32_t v = normalize_result(ext_0063F530(arg1, mem_00A9F0BC, 0, 1));
-    ext_0053F5F0(base + 0x5C, &v);
+    uint32_t v = normalize_result(ext_0063F530(arg1, mem_00A9F0BC, static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
+    (static_cast<void>(&v), ext_0053F5F0(reinterpret_cast<int*>(base + 0x5C)));
 
-    v = normalize_result(ext_0063F530(arg1, mem_00A9F408, 0, 1));
+    v = normalize_result(ext_0063F530(arg1, mem_00A9F408, static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
     ext_004275E0(base + 0x60, reinterpret_cast<void*>(static_cast<uintptr_t>(v)));
 
-    v = normalize_result(ext_0063F530(arg1, mem_00A9F40C, 0, 1));
-    ext_0046C0A0(base + 0x80, &v);
+    v = normalize_result(ext_0063F530(arg1, mem_00A9F40C, static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x80)), reinterpret_cast<float*>(&v));
 
-    v = normalize_result(ext_0063F530(arg1, mem_00A9F094, 0, 1));
-    ext_0046C0A0(base + 0x7C, &v);
+    v = normalize_result(ext_0063F530(arg1, mem_00A9F094, static_cast<uint32_t>(0), static_cast<uint32_t>(1)));
+    ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x7C)), reinterpret_cast<float*>(&v));
 }
 } // namespace lift_0060C9C0
 
 // [0x0060CF00] NMData::EffectorWithModesData::vfunc_22 (184 bytes)
 namespace lift_0060CF00 {
 // __thiscall helpers: self = ecx, remaining args pushed (callee pops).
-extern void ext_0060C820(void* self, void* a1, void* a2, void* a3); // NMData::EffectorLinearData::validateEqual
-extern void ext_0060C070(void* self, void* p0, void* p1, const char* name); // assertIntsEqualOrThrow
 // Known callee 0x00486CB0: ThrowIfFirstGreater (If arg1 > arg2 (std::string comparison), builds a temporary std::string from arg3 and throws an exception object constructed from (arg1, arg2, temp). Otherwise returns without effect.)
-extern void ext_00486CB0(void* self, const void* arg1, const void* arg2, const char* arg3); // ThrowIfFirstGreater
-extern void ext_00487A30(void* self, float p0, float p1, const char* name); // checkRangeOrThrow
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (cdecl, 5 args).
-extern void* ext_006A6E9E(void* inptr, ptrdiff_t vfDelta, void* srcType, void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 extern int mem_00A94EF0;
 extern int mem_00A93790;
 extern int mem_00972380; // "m_memorySpan"
@@ -189,21 +173,15 @@ void fn_0060CF00(void* self, void* arg1, void* arg2, void* arg3) {
     // Scratch object passed as `this` to the thiscall helpers (ecx = esp+0x20 in the original).
     alignas(8) uint8_t tmp[0x40] = {};
 
-    ext_0060C820(self, arg1, arg2, arg3);
+    ext_0060C820(self, arg1, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg3)));
 
-    void* other = ext_006A6E9E(arg1, 0, &mem_00A93790, &mem_00A94EF0, 1);
+    void* other = ext_006A6E9E(arg1, static_cast<int32_t>(0), &mem_00A93790, &mem_00A94EF0, static_cast<int32_t>(1));
 
     int selfField5C = lift_field<int>(self, 0x5C);
     int otherField5C = lift_field<int>(other, 0x5C);
-    ext_0060C070(tmp,
-                 &selfField5C,
-                 &otherField5C,
-                 reinterpret_cast<const char*>(&mem_00972380));
+    (static_cast<void>(reinterpret_cast<const char*>(&mem_00972380)), ext_0060C070(reinterpret_cast<const int32_t*>(tmp), reinterpret_cast<const int32_t*>(&selfField5C), reinterpret_cast<const char*>(&otherField5C)));
 
-    ext_00486CB0(tmp,
-                 static_cast<uint8_t*>(self) + 0x60,
-                 static_cast<uint8_t*>(other) + 0x60,
-                 reinterpret_cast<const char*>(&mem_009723BC));
+    (static_cast<void>(reinterpret_cast<const char*>(&mem_009723BC)), ext_00486CB0(tmp, static_cast<uint8_t*>(self) + 0x60, reinterpret_cast<const char*>(static_cast<uint8_t*>(other) + 0x60)));
 
     float selfField7C = lift_field<float>(self, 0x7C);
     float otherField7C = lift_field<float>(other, 0x7C);

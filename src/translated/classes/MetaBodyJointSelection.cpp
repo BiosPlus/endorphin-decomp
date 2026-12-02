@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/MetaBodyJointSelection.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004EC700] MetaBodyJointSelection::vfunc_0_off_18 (159 bytes)
 namespace lift_004EC700 {
 // Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (Tests whether any bit in mask is set in the dword at [this]; if that boolean differs from the byte flag argument, XORs mask into the dword.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 
 // @name MetaBodyJointSelection::vfunc_0_off_18
 // @class MetaBodyJointSelection
@@ -44,8 +43,6 @@ namespace lift_004EE600 {
 // @summary Loads XML via base CharacterSelection::vfunc_1_off_4 and refreshes joint selection items.
 
 
-void __thiscall ext_004EC660(void* self, void* arg1);
-void __thiscall ext_004EE200(void* self);
 
 void __thiscall fn_004EE600(void* self, void* arg1) {
     ext_004EC660(self, arg1);
@@ -76,12 +73,6 @@ struct Range28 {
     uint8_t* end;
 };
 
-extern void ext_0048AE00(uint8_t* first, uint8_t* last, int32_t count); // introsortStringRange
-extern void __thiscall ext_004EDC90(void* self); // rebindVector8FromRecords
-extern void __thiscall ext_00596660(void* self, void* out, void* a2, uint32_t* first, void* a4, uint32_t* last); // eraseInt32Range
-extern void __thiscall ext_0041A920(void* self, uint32_t* valuePtr); // push_back_0041A920
-extern void __thiscall ext_005A63F0(void* self, PtrVec* filterVec, PtrVec* outVec); // collectUnmatchedNamedObjects
-extern void ext_004AC4B0(uint32_t* first, uint32_t* last, int32_t ideal, uint32_t pred); // IntrosortRange
 extern void (*mem_00925134)(); // "P{b"
 
 void __thiscall fn_004EE080(void* self, void* arg1) {
@@ -115,7 +106,7 @@ void __thiscall fn_004EE080(void* self, void* arg1) {
         mem_00925134();
     }
     void* outPair[2] = {nullptr, nullptr};
-    ext_00596660(vec, outPair, vec, vFirst, vec, vLast);
+    ext_00596660(vec, reinterpret_cast<void**>(outPair), vec, reinterpret_cast<int32_t*>(vFirst), vec, reinterpret_cast<int32_t*>(vLast));
 
     using Vfunc14Fn = PtrVec* (__thiscall*)(void*);
     PtrVec* vecB = reinterpret_cast<Vfunc14Fn>(arg1Vtbl[0x14 / 4])(arg1);
@@ -145,7 +136,7 @@ void __thiscall fn_004EE080(void* self, void* arg1) {
             using CheckFn = uint8_t (__thiscall*)(void*);
             if (reinterpret_cast<CheckFn>(vtbl[0x14 / 4])(esi) != 0) {
                 local20 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi));
-                ext_0041A920(vec, &local20);
+                ext_0041A920(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&local20)));
                 break;
             }
             using NextFn = void* (__thiscall*)(void*, uint32_t);

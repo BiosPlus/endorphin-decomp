@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/CSizingControlBar.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00456370] CSizingControlBar::vfunc_102 (275 bytes)
 namespace lift_00456370 {
 // Known callee 0x006A63B2: thunk_MFC80_ord_5733 (IAT jump thunk forwarding to MFC80!ord_5733.)
-extern void ext_006A63B2(void* self, int32_t a, int32_t b, int32_t c, int32_t d); // thunk_MFC80_ord_5733
 extern int mem_00925670;
 
 // @name CSizingControlBar::vfunc_102
@@ -34,13 +34,13 @@ void fn_00456370(void* self, LiftRect* rect, uint32_t code) {
     local.left += 3;
     local.right -= 3;
     local.bottom -= 3;
-    ext_006A63B2(self, 3, 5, 3, 3);
+    ext_006A63B2(self, static_cast<uint32_t>(3), static_cast<uint32_t>(5), static_cast<uint32_t>(3), static_cast<uint32_t>(3));
 
     if (code != 0xE81F) {
         local.left += 2;
         local.right -= 2;
         local.bottom -= 2;
-        ext_006A63B2(self, 5, 5, 5, 5);
+        ext_006A63B2(self, static_cast<uint32_t>(5), static_cast<uint32_t>(5), static_cast<uint32_t>(5), static_cast<uint32_t>(5));
     }
 
     // Switch on code - 0xE81B (cases 0..3 set one flag bit each).

@@ -1,14 +1,7 @@
 // Translated C++20 unit: src/translated/AdvXMLParser/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_0063E0F0(void* self); // ResetVtableAndDestroyStringAt4
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void __fastcall ext_0063E970(void* self); // AdvXMLParser::Exception::initVtable
-extern "C" void __fastcall ext_0063E9E0(void* self); // AdvXMLParser::CData::DestroyStringThenCallback_0063E9E0
-extern "C" void __fastcall ext_0063F3B0(void* self); // PtrVectorOwner::~PtrVectorOwner
-extern "C" void __fastcall ext_0063F750(void* self); // destroyStringsThenBase_0063F750
-extern "C" void __fastcall ext_0063F9C0(void* self); // PtrVectorOwnerDerived::~PtrVectorOwnerDerived
-extern "C" void __fastcall ext_00870E30(void* self); // AdvXMLParser::Parser::initVtable
 
 // [0x0063EA30] AdvXMLParser::CharRef::vfunc_0 (30 bytes)
 // @name AdvXMLParser::CharRef::vfunc_0

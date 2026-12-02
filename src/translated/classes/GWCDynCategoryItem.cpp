@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/GWCDynCategoryItem.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x006B02F0]
 namespace lift_006B02F0 {
@@ -12,11 +13,6 @@ namespace lift_006B02F0 {
 // @field GWCDynCategoryItem +0x94 uint32_t field_0x94
 // @field GWCDynCategoryItem +0xb0 void* field_0xb0
 
-extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2); // measureTextPairIntoRects
-extern void* __thiscall ext_006A7C00(void* self); // getIntField54
-extern void* __thiscall ext_006ACFD0(void* self); // getField0x1COrZero
-extern void __cdecl ext_006A5EDE(void); // thunk_MFC80_ord_1084
-extern uint32_t __stdcall ext_006A63D6(uint32_t arg1, uint32_t arg2); // thunk_MFC80_ord_1063
 
 extern uint32_t mem_00925628;
 extern uint32_t mem_0092571C;
@@ -49,7 +45,7 @@ int32_t __thiscall fn_006B02F0(void* self, const Point32* pt) {
     ext_006B0770(self, &rect1, &rect2);
 
     lift_field<void*>(self, 0xb0) = nullptr;
-    void* obj = ext_006A7C00(lift_field<void*>(self, 0x14));
+    void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006A7C00(lift_field<void*>(self, 0x14))));
     if ((obj != nullptr && ext_006ACFD0(obj) == self) || obj == self) {
         lift_field<void*>(self, 0xb0) = obj;
     }
@@ -66,7 +62,7 @@ int32_t __thiscall fn_006B02F0(void* self, const Point32* pt) {
         return 0;
     }
 
-    ext_006A5EDE();
+    ext_006A5EDE(static_cast<void*>(nullptr));
     uint32_t hInst = ext_006A63D6(0x2af8, 0xc);
     auto loadCursorA = reinterpret_cast<LoadCursorAFn>(static_cast<uintptr_t>(mem_0092571C));
     uint32_t hCursor = loadCursorA(hInst, 0x2af8);
@@ -88,8 +84,6 @@ namespace lift_006B03D0 {
 // @field GWCDynCategoryItem +0xb0 void* field_0xb0
 
 
-extern void __thiscall ext_006B0770(void* self, void* arg1, void* arg2); // measureTextPairIntoRects
-extern void __thiscall ext_006AEC70(void* self, uint8_t expanded); // TreeListItem::setExpanded
 
 extern uint32_t mem_00925628;
 extern uint32_t mem_00925694;

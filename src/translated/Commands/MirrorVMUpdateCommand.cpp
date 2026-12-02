@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Commands/MirrorVMUpdateCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 

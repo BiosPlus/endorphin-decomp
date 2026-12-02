@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Primitives/SkeletalJoint.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Primitives_SkeletalJoint.h"
 
 // [0x0053DE20] Primitives::SkeletalJoint::vfunc_25 (117 bytes)
 namespace lift_0053DE20 {
-extern void ext_0053DC50(void* self, void* a1, void* a2, void* a3); // Primitives::Hinge::vfunc_25
 
 static inline uint32_t& u32_at(void* base, size_t off) {
     return *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(base) + off);
@@ -17,7 +17,7 @@ static inline uint32_t& u32_at(void* base, size_t off) {
 // @field Primitives::SkeletalJoint +0xcc uint32_t field_0xcc
 // @field Primitives::SkeletalJoint +0xd0 uint32_t field_0xd0
 void fn_0053DE20(void* self, void* a1, void* a2, void* a3) {
-    ext_0053DC50(self, a1, a2, a3);
+    ext_0053DC50(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a1)), a2, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a3)));
 
     // Copy two dwords from the 2nd argument (a2 + 0x88 / + 0x8c).
     u32_at(self, 0xcc) = u32_at(a2, 0x88);
@@ -37,10 +37,8 @@ void fn_0053DE20(void* self, void* a1, void* a2, void* a3) {
 // [0x0053D0D0] Primitives::SkeletalJoint::vfunc_28 (271 bytes)
 namespace lift_0053D0D0 {
 // Known callee 0x0053CB60: Primitives::Hinge::vfunc_28 (Draws the hinge's line-segment marker and, when flag 0x20000 is set, its quad outline, then draws two attached sub-objects via vtable slot 0x58 inside a GL attribute/matrix push-pop.)
-extern void ext_0053CB60(void* self); // Primitives::Hinge::vfunc_28
 // Known callee 0x0053DC50: Primitives::Hinge::vfunc_25 (Initializes Hinge primitive flags, scaled dimensions, and registers resource at +0xbc.) Listed as a callee; not invoked by this function's disassembly.
 // Known callee 0x0063E02A: thunk_GLU32_gluCylinder (IAT jump thunk forwarding to GLU32!gluCylinder.)
-extern void ext_0063E02A(void* quadric, double base, double top, double height, uint32_t slices, uint32_t stacks); // thunk_GLU32_gluCylinder
 
 // .rdata constants referenced by the original code
 extern const double mem_0092A280; // 0.009999999776482582 (scale for width)
@@ -94,13 +92,12 @@ void fn_0053D0D0(void* self, uint32_t arg1) {
     const uint32_t slices = lift_field<uint32_t>(self, 0xCC);
     const uint32_t stacks = lift_field<uint32_t>(self, 0xD0);
 
-    ext_0063E02A(quadric, 0.0, static_cast<double>(width), static_cast<double>(radius),
-                 slices, stacks);
+    ext_0063E02A(quadric, 0.0, static_cast<double>(width), static_cast<double>(radius), static_cast<int32_t>(slices), static_cast<int32_t>(stacks));
 
     reinterpret_cast<PFN_v_fff>(mem_009253D0)(0.0f, 0.0f, radius); // glTranslatef(0, 0, radius)
 
     const double cap_height = static_cast<double>(radius) * mem_0092C508;
-    ext_0063E02A(quadric, static_cast<double>(width), 0.0, cap_height, slices, stacks);
+    ext_0063E02A(quadric, static_cast<double>(width), 0.0, cap_height, static_cast<int32_t>(slices), static_cast<int32_t>(stacks));
 
     reinterpret_cast<PFN_v>(mem_00925404)();            // glPopMatrix()
     reinterpret_cast<PFN_v>(mem_0092552C)();            // glPopAttrib()

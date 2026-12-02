@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CColorButton.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0040FAE0]
 namespace lift_0040FAE0 {
@@ -11,17 +12,7 @@ namespace lift_0040FAE0 {
 // @field CColorButton +0x5C uint32_t field_0x5C
 // @field CColorButton +0x60 uint32_t field_0x60
 
-extern void* __stdcall fn_006A6004(void* hDC);
-extern void __thiscall fn_006A5F4A(void* self, void* pStr);
-extern void __thiscall fn_0040F0F0(void* self, void* pDC, RECT rc, uint32_t color);
-extern void __thiscall fn_0040F5D0(void* self, void* pDC, RECT rc, uint32_t flags);
-extern void __thiscall fn_0040F7D0(void* self, void* pDC, RECT rc, void* strObj, uint32_t color);
 
-#define ext_006A6004 fn_006A6004
-#define ext_006A5F4A fn_006A5F4A
-#define ext_0040F0F0 fn_0040F0F0
-#define ext_0040F5D0 fn_0040F5D0
-#define ext_0040F7D0 fn_0040F7D0
 
 extern uint32_t mem_00925670;
 extern uint32_t mem_0092564C;
@@ -71,7 +62,7 @@ void __thiscall fn_0040FAE0(void* self, void* lpDrawItemStruct)
 
     uint32_t disabled = itemState & 4;
     uint32_t bgColor = disabled ? lift_field<uint32_t>(self, 0x60) : lift_field<uint32_t>(self, 0x58);
-    ext_0040F0F0(self, pDC, rc2, bgColor);
+    ext_0040F0F0(pDC, rc2, bgColor);
 
     uint32_t frameFlags;
     if (disabled) {
@@ -83,7 +74,7 @@ void __thiscall fn_0040FAE0(void* self, void* lpDrawItemStruct)
     } else {
         frameFlags = 6;
     }
-    ext_0040F5D0(self, pDC, rc2, frameFlags);
+    ext_0040F5D0(self, pDC, rc2.left, rc2.top, rc2.right, rc2.bottom, frameFlags);
 
     uint32_t textColor;
     RECT textRc;
@@ -97,7 +88,15 @@ void __thiscall fn_0040FAE0(void* self, void* lpDrawItemStruct)
 
     uint32_t strCopy = 0;
     ((CStringCopyCtor_t)(uintptr_t)mem_00924494)(&strCopy, &strStorage);
-    ext_0040F7D0(self, pDC, textRc, (void*)(uintptr_t)strCopy, textColor);
+    ext_0040F7D0(
+        self,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pDC)),
+        static_cast<uint32_t>(textRc.left),
+        reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(textRc.top))),
+        static_cast<uint32_t>(textRc.right),
+        static_cast<int32_t>(textRc.bottom),
+        reinterpret_cast<void*>(static_cast<uintptr_t>(strCopy)),
+        textColor);
 
     ((CStringDtor_t)(uintptr_t)mem_009242F4)(&strStorage);
 }

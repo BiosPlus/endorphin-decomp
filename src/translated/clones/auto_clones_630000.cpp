@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_630000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -16,13 +17,9 @@ namespace lift_00633400 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -83,13 +80,9 @@ namespace lift_006334B0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -150,13 +143,9 @@ namespace lift_00633560 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -217,13 +206,9 @@ namespace lift_00633900 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -284,13 +269,9 @@ namespace lift_006339B0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -351,13 +332,9 @@ namespace lift_00633B70 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -418,13 +395,9 @@ namespace lift_00633C20 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -485,13 +458,9 @@ namespace lift_00633EE0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -552,13 +521,9 @@ namespace lift_00633F90 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -619,13 +584,9 @@ namespace lift_00634200 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -686,13 +647,9 @@ namespace lift_006342B0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -753,13 +710,9 @@ namespace lift_00634490 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -820,13 +773,9 @@ namespace lift_00634540 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -887,13 +836,9 @@ namespace lift_00634710 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -954,13 +899,9 @@ namespace lift_006347C0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1021,13 +962,9 @@ namespace lift_00634AF0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1088,13 +1025,9 @@ namespace lift_00634BA0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1155,13 +1088,9 @@ namespace lift_00634C50 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1222,13 +1151,9 @@ namespace lift_00634DD0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1289,13 +1214,9 @@ namespace lift_00634E80 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1356,13 +1277,9 @@ namespace lift_00635690 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTimeDelay(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1423,13 +1340,9 @@ namespace lift_006370C0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1490,13 +1403,9 @@ namespace lift_00637240 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1557,13 +1466,9 @@ namespace lift_006372F0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1624,13 +1529,9 @@ namespace lift_00637650 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1691,13 +1592,9 @@ namespace lift_00637700 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getLinearForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1758,13 +1655,9 @@ namespace lift_00637960 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1825,13 +1718,9 @@ namespace lift_00637A10 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1892,13 +1781,9 @@ namespace lift_00637CC0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -1959,13 +1844,9 @@ namespace lift_00637D70 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2026,13 +1907,9 @@ namespace lift_006380B0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2093,13 +1970,9 @@ namespace lift_00638160 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getSwingForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2160,13 +2033,9 @@ namespace lift_006384B0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2227,13 +2096,9 @@ namespace lift_00638560 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistStiffness(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2294,13 +2159,9 @@ namespace lift_00638750 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistDamping(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2361,13 +2222,9 @@ namespace lift_00638AF0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2428,13 +2285,9 @@ namespace lift_00638BA0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTwistForceLimit(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2495,13 +2348,9 @@ namespace lift_00639190 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTimeDelay(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2562,13 +2411,9 @@ namespace lift_00639240 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTimeDelay(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)
@@ -2629,13 +2474,9 @@ namespace lift_006392F0 {
 // @class ExprParser::ReadMethodType<EffectorSkeletal, float, &public: float __thiscall EffectorSkeletal::getTimeDelay(void) const, 0>
 // @summary Auto-lifted identical-shape clone of 0x004B7DE0 (ExprParser::ReadMethodType<NMData::EngineData>::vfunc_44).
 // Known callee 0x00672080: sub_00672080 (18B). Called as thiscall(this = &other.field_0x04, float value).
-extern void ext_00672080(); // call_call_initStaticObjectTable
 // Known callee 0x0041CF50: Unknown::assignFromOther_0041CF50. Called as thiscall(self, other).
-extern void ext_0041CF50(); // assignFromOther_0041CF50
 // Known callee 0x0046C3C0: DerivedException::DerivedException. Only on the null-source path.
-extern void ext_0046C3C0(); // DerivedException::DerivedException
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException. Only on the null-source path.
-extern void ext_006A6DD2(); // thunk_MSVCR80__CxxThrowException
 extern int mem_009DEC1C;
 
 // @field ExprParser::ReadMethodType +0x00 void* source (pointer to the source value object)

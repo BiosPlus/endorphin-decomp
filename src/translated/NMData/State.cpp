@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/State.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_State.h"
 #include <cstdint>
 #include <cstring>
@@ -47,7 +48,6 @@ namespace lift_0049E000 {
 // @field NMData::State +0xE0 float field_0xE0
 
 
-extern void* __thiscall ext_00498B60(void* self, void* out_rect, void* arg0); // Rect::intersect
 
 uint8_t __thiscall fn_0049E000(void* self, void* arg0) {
     float buf[4];
@@ -66,11 +66,8 @@ uint8_t __thiscall fn_0049E000(void* self, void* arg0) {
 // [0x0049DF50] NMData::State::vfunc_14_off_10 (77 bytes)
 namespace lift_0049DF50 {
 // Known callee 0x0046F7D0: sub_00467320 (Auto-lifted identical-shape clone of 0x00437DE0 (callSub00437DC0WithOne).)
-extern void ext_0046F7D0(DWORD arg); // initAndReturnObject
 // Known callee 0x0049D360: sub_0049D360 (35B), takes one stack arg (callee pops), returns in EAX.
-extern DWORD ext_0049D360(DWORD arg); // getStaticObject_00ADD81C
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
-extern void* ext_0055DA20(void* self, DWORD a, DWORD b); // initDwordPair
 
 // @name NMData::State::vfunc_14_off_10
 // @class NMData::State
@@ -86,11 +83,11 @@ DWORD fn_0049DF50(void* self, DWORD arg1, DWORD arg2) {
 
         // Original pushes eax and the caller's saved ESI as the two stack DWORDs.
         // The caller's ESI is not recoverable here; 0 is a placeholder.
-        ext_0055DA20(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)), t, 0);
+        ext_0055DA20(reinterpret_cast<DWORD*>(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2))), t, 0);
         return arg2;
     }
 
-    ext_0046F7D0(arg1);
+    ext_0046F7D0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)));
     return arg1;
 }
 } // namespace lift_0049DF50
@@ -107,7 +104,6 @@ namespace lift_0049FC80 {
 
 
 extern uint32_t mem_00925134; // "P{b"
-extern void __thiscall ext_0040ECB0(void* self, uint32_t arg); // PushBackString_0040ECB0
 
 void __thiscall fn_0049FC80(void* self, void* arg1) {
     uint8_t* esi = static_cast<uint8_t*>(self) + 0x10C;
@@ -134,7 +130,7 @@ void __thiscall fn_0049FC80(void* self, void* arg1) {
         void** vtable = *reinterpret_cast<void***>(elem);
         auto vfunc = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtable[0x24 / 4]);
         uint32_t res = vfunc(elem);
-        ext_0040ECB0(arg1, res);
+        ext_0040ECB0(arg1, reinterpret_cast<const void*>(static_cast<uintptr_t>(res)));
 
         if (edi >= *reinterpret_cast<uint32_t**>(esi + 0x08)) {
             invalid_param();
@@ -170,7 +166,6 @@ void* fn_0049FA70(void* dst) {
 // [0x0049ABE0] NMData::State::vfunc_35_off_8 (56 bytes)
 namespace lift_0049ABE0 {
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* __cdecl ext_006A6E9E(void* inptr, int32_t vfDelta, const void* srcType, const void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0046F7D0: initAndReturnObject (Initializes an object via ext_00661620 and returns it.)
 // Known callee 0x0055DA20: initDwordPair (Stores two stack-passed DWORDs into the object at ECX and returns that object pointer (callee pops 8 bytes).)
 
@@ -196,9 +191,6 @@ void __thiscall fn_0049ABE0(void* self, void* arg1, void* arg2) {
 
 // [0x0049E860]
 namespace lift_0049E860 {
-extern uint32_t __thiscall ext_0049E2F0(void* self, uint32_t target_str); // findByName
-extern void* __thiscall ext_0041CF00(void* self, void* src); // CopyFromSource_0041CF00
-extern void __cdecl ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 extern int mem_00925134; // "P{b"
 
 // @name NMData::State::lookupValue
@@ -233,7 +225,6 @@ void* __thiscall fn_0049E860(void* self, void* out, void* unused) {
 
 // [0x0049FCF0]
 namespace lift_0049FCF0 {
-extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 extern char mem_00925134; // "P{b"
 
 // @name NMData::State::vfunc_6_off_10
@@ -265,7 +256,6 @@ void fn_0049FCF0(void* self, void* out) {
 // [0x0049E0D0] NMData::State::vfunc_31_off_8 (182 bytes)
 namespace lift_0049E0D0 {
 // Known callee 0x00414D30: Rect2D::initNormalized (Initializes a 2D bounding box from four floats and normalizes min/max X and Y)
-extern void* ext_00414D30(void* self, float x0, float y0, float x1, float y1); // Rect2D::initNormalized
 extern int mem_00925134; // "P{b"
 
 // @name NMData::State::setRectFromFirstPoint
@@ -313,11 +303,8 @@ void __thiscall fn_0049E0D0(void* self, void* pts) {
 // [0x0049F140] NMData::State::vfunc_14_off_8 (252 bytes)
 namespace lift_0049F140 {
 // Known callee 0x0049F040: searches the intrusive list at this+0xdc for key; returns node+8 (value pointer) or null.
-extern void* __thiscall ext_0049F040(void* self, uint32_t arg); // NMData::State::findListValueByKey
 // Known callee 0x0049BEE0: walks a sentinel-terminated list and writes the matching {node, value} pair to out; returns out.
-extern void* ext_0049BEE0(void* out, void* sentinel, void* key, void* sentinel2, void* head, uint32_t arg); // FindFirstMatchInList
 // Known callee 0x0049F0C0: searches a sentinel-terminated list for the first node matching arg; returns node+8 or nullptr.
-extern void* __thiscall ext_0049F0C0(void* self, uint32_t arg); // FindMatchingItemInList
 // Metadata lists these as callees, but the 252 bytes never call them; only address is taken below.
 // Import slot for _invalid_parameter_noinfo (MSVC iterator-debug guard); the asm reads it, the portable body omits the guard.
 extern int mem_00925134; // "P{b"
@@ -334,7 +321,7 @@ void* __thiscall fn_0049F140(void* self, uint32_t arg) {
     // Adjusted base: the state object is embedded 8 bytes into its owner.
     void* const base = static_cast<uint8_t*>(self) - 8;
 
-    if (void* hit = ext_0049F040(base, arg)) {
+    if (void* hit = ext_0049F040(base, static_cast<DWORD>(arg))) {
         return static_cast<uint8_t*>(hit) + 8;
     }
 
@@ -344,7 +331,7 @@ void* __thiscall fn_0049F140(void* self, uint32_t arg) {
     void* const key = lift_field<void*>(head, 0);
 
     void* pair[2] = {nullptr, nullptr};
-    void** found = static_cast<void**>(ext_0049BEE0(pair, sentinel, key, sentinel, head, arg));
+    void** found = static_cast<void**>(ext_0049BEE0(pair, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel)), key, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sentinel)), head, arg));
     void* node = found[0];
     void* value = found[1];
     (void)node;
@@ -376,7 +363,6 @@ namespace lift_0049E190 {
 // @field NMData::State +0xE8 float field_0xE8
 // @field NMData::State +0xEC float field_0xEC
 
-extern float* __thiscall ext_0049CE90(float* self, float* out, float* other); // NMData::State::addPairsAndOrder
 
 void __thiscall fn_0049E190(void* self, const float* delta)
 {
@@ -475,7 +461,6 @@ int32_t __thiscall fn_0049CD30(const void* self, const void* point) {
 
 // [0x008702F0]
 namespace lift_008702F0 {
-extern void __fastcall ext_006829A0(void* self); // ReleaseHandleAtOffset88
 
 // @name NMData::State::vfunc_1_off_18
 // @class NMData::State
@@ -490,7 +475,6 @@ void __thiscall fn_008702F0(void* self, void* arg1, void* arg2) {
 // [0x0049AFD0] NMData::State::vfunc_26_off_8 (188 bytes)
 namespace lift_0049AFD0 {
 // Known callee 0x0049ACB0: descriptiveName: allFourFloatsInUnitRange (Returns true if all four float components at p[0..3] lie in [0.0, 1.0]; NaN fails.)
-extern bool ext_0049ACB0(const float* p); // descriptiveName: allFourFloatsInUnitRange
 // Listed in the original callee metadata (sub_00498B60); not called in this function's disasm.
 extern int mem_0094B858;
 
@@ -533,11 +517,6 @@ void fn_0049AFD0(void* self, const float* p, uint32_t arg2) {
 
 // [0x004A0150]
 namespace lift_004A0150 {
-extern void ext_00671F30(void* out); // initOutputBufferWithGlobal
-extern void ext_0049FB70(void* out, void* base, uint32_t prop_id); // dispatchObjectPropertyToBuffer
-extern void* ext_00499130(void* out, uint32_t value); // initStaticPairOnce_00499130
-extern void* ext_0049E440(void* self, uint32_t arg2); // initObjectWithStaticBase_0049E440
-extern void* ext_0049D390(void* dst, uint32_t value); // initPairWithStaticHandle
 
 // @name NMData::State::getProperty_004A0150
 // @class NMData::State
@@ -559,7 +538,7 @@ void* __thiscall fn_004A0150(void* self, void* out, uint32_t prop_id) {
             ext_0049D390(out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x54)));
             return out;
         }
-        ext_00671F30(out);
+        ext_00671F30(reinterpret_cast<uint32_t*>(out));
         return out;
     }
 
@@ -574,7 +553,7 @@ void* __thiscall fn_004A0150(void* self, void* out, uint32_t prop_id) {
             ext_00499130(out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x98)));
             return out;
         case 0x232:
-            ext_0049E440(out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x58)));
+            ext_0049E440(out, static_cast<DWORD>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x58))));
             return out;
         case 0x256:
             ext_0049D390(out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base + 0x54)));
@@ -597,14 +576,6 @@ extern const float mem_009324A4; // 0.5f
 extern const double mem_00993828; // 0.5
 extern const double mem_0092BD70; // 1e-11
 
-extern void __cdecl ext_00435D00(void* oss, const char* str); // ostreamInsertCString
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
-extern void __thiscall ext_0049A0D0(void* self, void* ctx, int32_t index); // Connection::draw
-extern uint8_t __thiscall ext_0049ABC0(void* self); // getByteAt09OfPtr12C
-extern void __thiscall ext_0049CCE0(void* self, const std::string* label, void* field, void* oss); // streamLabeledStringIfNonEmpty
-extern void __thiscall ext_0049E070(void* self, void* ctx); // NMData::State::walkListDraw_0049E070
-extern void __thiscall ext_004A0780(void* self, void* oss); // dumpDebugInfo
-extern float* __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
 
 // @name NMData::State::vfunc_20_off_8
 // @class NMData::State
@@ -638,7 +609,7 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
         *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(edi) + 0x10));
     if (vfunc10(edi) != 0) {
         float tmp[4];
-        float* p = ext_0066A330(tmp, mem_00940634, 0.0f, 0.0f, 1.0f);
+        float* p = (ext_0066A330(tmp, mem_00940634, 0.0f, 0.0f, 1.0f), static_cast<float*>(nullptr));
         color[0] = p[0];
         color[1] = p[1];
         color[2] = p[2];
@@ -649,7 +620,7 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
 
     if (ext_0049ABC0(edi - 8) != 0) {
         float tmp[4];
-        float* p = ext_0066A330(tmp, 0.0f, 0.0f, mem_00940634, 1.0f);
+        float* p = (ext_0066A330(tmp, 0.0f, 0.0f, mem_00940634, 1.0f), static_cast<float*>(nullptr));
         color[0] = p[0];
         color[1] = p[1];
         color[2] = p[2];
@@ -660,7 +631,7 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
 
     if (*reinterpret_cast<uint8_t*>(edi + 0x5D) != 0) {
         float tmp[4];
-        float* p = ext_0066A330(tmp, 0.0f, mem_009324A4, 0.0f, 1.0f);
+        float* p = (ext_0066A330(tmp, 0.0f, mem_009324A4, 0.0f, 1.0f), static_cast<float*>(nullptr));
         color[0] = p[0];
         color[1] = p[1];
         color[2] = p[2];
@@ -804,7 +775,7 @@ void __thiscall fn_004A09E0(void* self, void* ctx) {
         void* list2Sentinel = *reinterpret_cast<void**>(edi + 0xD8);
         uint8_t* node2 = *reinterpret_cast<uint8_t**>(list2Head);
         while (node2 != list2Sentinel) {
-            ext_0049E070(node2 + 8, esi);
+            ext_0049E070(node2 + 8, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));
             using NodeVFunc50 = void(__thiscall*)(void*, void*);
             NodeVFunc50 vfunc50 = reinterpret_cast<NodeVFunc50>(
                 *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(node2 + 0x10) + 0x50));
@@ -873,18 +844,6 @@ extern uint32_t mem_00AA238C;
 extern uint32_t mem_00AA2390;
 extern void* mem_00925134; // "P{b"
 
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void __thiscall ext_00497450(void* self, void* arg1); // feedFieldsToChild_00497450
-extern void __cdecl ext_0049D1C0(void* arg0, void* node, uint32_t arg2, uint32_t arg3); // appendChildrenFromList_0049D1C0
-extern void __cdecl ext_0049D270(void* arg0, void* node, uint32_t arg2, uint32_t arg3, uint32_t arg4); // createNamedChildrenFromRange_0049D270
-extern void __cdecl ext_005006E0(void* arg0, void* node, uint32_t arg2, uint32_t arg3, uint32_t arg4); // dispatchToChildren_005006E0
-extern void* __thiscall ext_00640110(void* self, uint32_t arg1); // findOrCreateChild_00640110
-extern void* __thiscall ext_00640390(void* self, uint32_t arg1, uint32_t arg2); // lookupOrCreateNamedEntry_00640390
-extern void* __thiscall ext_006404E0(void* self, uint32_t arg1); // createChild_006404E0
-extern void __cdecl ext_00640A50(void* unused, int a1); // FormatAndAssignChildName
-extern void __cdecl ext_00640A80(void* unused, uint8_t flag); // ResetChildNameFromBool
-extern void __cdecl ext_00662810(void* node, uint32_t arg1, void* arg2); // setChildNameFromStr_00662810
-extern void __cdecl ext_00682460(void* node, void* arg1, uint32_t arg2); // UpdateChildFromNameOrColor
 
 void* __thiscall fn_0049DBF0(void* self, void* node) {
     if (lift_field<uint8_t>(self, 0x65) != 0 && mem_00B5A0B8 != 0) {
@@ -892,58 +851,58 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
     }
 
     if (lift_field<uint8_t>(self, 0x64) != 0) {
-        ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), mem_00AA23DC);
-        void* tmp = ext_00640110(node, mem_00AA23BC);
+        ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
+        void* tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23BC)));
         using c_str_fn = const char* (__thiscall*)(void*);
         const char* str = reinterpret_cast<c_str_fn>(mem_00924FF0)(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x48));
         ext_00427550(&tmp, str);
-        ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_0xC4), node, mem_00AA2388, mem_00AA2384);
+        ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_0xC4), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2388)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2384)));
         if (mem_00B5A0B8 != 0) {
             return node;
         }
-        void* sub = ext_00640390(node, mem_00AA2374, 0);
-        ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), sub);
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2374)), 0)));
+        ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub)));
         return node;
     }
 
-    ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), mem_00AA23DC);
+    ext_00682460(node, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x1C), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
     const char* str_ptr = (lift_field<uint32_t>(self, 0x68) != 0)
         ? "0"
         : "1";
-    void* tmp = ext_00640110(node, mem_00AA23A8);
+    void* tmp = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23A8)));
     ext_00427550(&tmp, str_ptr);
 
     if (mem_00B5A0B8 == 0) {
-        void* a = ext_00640110(node, mem_00AA23C0);
-        ext_00640A80(a, lift_field<uint8_t>(self, 0x6C));
-        void* b = ext_00640110(node, mem_00AA23CC);
-        ext_00640A80(b, lift_field<uint8_t>(self, 0x65));
+        void* a = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23C0)));
+        (static_cast<void>(lift_field<uint8_t>(self, 0x6C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(a))));
+        void* b = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23CC)));
+        (static_cast<void>(lift_field<uint8_t>(self, 0x65)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(b))));
     }
 
     if (lift_field<uint32_t>(self, 0xFC) == 0) {
-        void* c = ext_00640110(node, mem_00AA2408);
+        void* c = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2408)));
         ext_00640A50(c, lift_field<int>(self, 0x130));
-        ext_0049D270(&lift_field<uint8_t>(self, 0x38), node, mem_00A9F1F4, mem_00A9F104, 0);
+        ext_0049D270(&lift_field<uint8_t>(self, 0x38), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F1F4)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F104)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     }
 
     uint8_t* ptr_12c = lift_field<uint8_t*>(self, 0x12C);
     void* third_arg = nullptr;
     if (ptr_12c != nullptr && mem_00B5A0B8 != 0) {
-        ext_00662810(node, mem_00AA23B0, ptr_12c + 0xC);
-        ext_00662810(node, mem_00AA23AC, lift_field<uint8_t*>(self, 0x12C) + 0x68);
+        ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23B0)), ptr_12c + 0xC);
+        ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23AC)), lift_field<uint8_t*>(self, 0x12C) + 0x68);
         third_arg = lift_field<uint8_t*>(self, 0x12C) + 0xC4;
     } else {
-        ext_00662810(node, mem_00AA23B0, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x70));
-        ext_00662810(node, mem_00AA23AC, &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x8C));
+        ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23B0)), &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x70));
+        ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23AC)), &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0x8C));
         third_arg = &lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_str_0xA8);
     }
-    ext_00662810(node, mem_00AA23B4, third_arg);
+    ext_00662810(node, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00AA23B4)), third_arg);
 
-    ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_0xC4), node, mem_00AA2388, mem_00AA2384);
-    ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_head), node, mem_00AA2358, mem_00AA2384);
+    ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_0xC4), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2388)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2384)));
+    ext_0049D1C0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_list_head), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2358)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2384)));
 
     if (lift_field<uint32_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_y1) != 0) {
-        void* list_node_root = ext_00640390(node, mem_00AA2380, 0);
+        void* list_node_root = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2380)), 0)));
         void* head = lift_field<void*>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x1);
         void* it = lift_field<void*>(head, 0);
         while (it != head) {
@@ -951,7 +910,7 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
                 reinterpret_cast<void(*)()>(mem_00925134)();
             }
             uint32_t tag = (lift_field<uint8_t>(it, 0x6C) != 0) ? mem_00AA2368 : mem_00AA237C;
-            void* v = ext_006404E0(list_node_root, tag);
+            void* v = ext_006404E0(list_node_root, reinterpret_cast<const char*>(static_cast<uintptr_t>(tag)));
             void* obj = &lift_field<uint8_t>(it, 0x8);
             uint8_t* vtbl_base = lift_field<uint8_t*>(it, 0x8);
             using vfn_t = void(__thiscall*)(void*, void*);
@@ -962,13 +921,13 @@ void* __thiscall fn_0049DBF0(void* self, void* node) {
     }
 
     if (mem_00B5A0B8 == 0) {
-        void* sub = ext_00640390(node, mem_00AA2374, 0);
-        ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), sub);
-        void* c2 = ext_00640110(node, 0x009404B0u);
+        void* sub = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2374)), 0)));
+        ext_00497450(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_rect_x2), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub)));
+        void* c2 = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009404B0u)));
         ext_00640A50(c2, lift_field<int>(self, 0xF8));
     }
 
-    ext_005006E0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_overrideObj), node, mem_00AA2390, mem_00AA238C, 0);
+    ext_005006E0(&lift_field<uint8_t>(self, lifted_layout::NMData_State_Fields::kOffset_overrideObj), node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2390)), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA238C)), reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     return node;
 }
 } // namespace lift_0049DBF0
@@ -1038,30 +997,6 @@ namespace lift_004A1A40 {
     extern void (__thiscall *mem_00924FE4)(void*, const char*);
     extern void (__cdecl *mem_00925134)(void); // "P{b"
 
-    void* __thiscall ext_00403560(void* self, const void* src);
-    void __cdecl ext_004275E0(void* dst, void* obj);
-    void __cdecl ext_00427640(void* out, void* obj);
-    void __thiscall ext_00427A60(void* self);
-    void* __thiscall ext_0045DFB0(void* self, uint32_t name);
-    void __thiscall ext_004973B0(void* self, void* node);
-    void* __thiscall ext_0049AA80(void* self, void* out);
-    uint32_t __thiscall ext_0049D0F0(void* self, uint32_t n);
-    void __thiscall ext_0049DFA0(void* self, uint32_t arg);
-    void __cdecl ext_0049F540(void* node, void* dst, uint32_t key, uint32_t flag);
-    void __thiscall ext_0049F8D0(void* self);
-    void __cdecl ext_0049FE40(void* node, void* dst, uint32_t key, uint32_t flag);
-    void __thiscall ext_0049FF90(void* self);
-    void __thiscall ext_004A0270(void* self, uint32_t arg);
-    void __cdecl ext_004A1100(void* node, void* dst, uint32_t key);
-    void* __thiscall ext_004A17C0(void* self, void* head, void* prev, void* val);
-    void __cdecl ext_004A22A0(void* node, void* dst, uint32_t key);
-    void __cdecl ext_004EBAB0(void* node, void* dst);
-    void __cdecl ext_0053F5F0(void* out, void* obj);
-    void* __thiscall ext_0063EFE0(void* self, uint32_t name);
-    void* __thiscall ext_0063F530(void* self, uint32_t name, uint32_t a, uint32_t b);
-    void __fastcall ext_0065C660(void* self);
-    void __cdecl ext_006824E0(void* node, void* dst, uint32_t a, uint32_t b);
-    void __stdcall ext_006A6DD2(void* exc, void* throw_info);
 
 static void* normalize_sentinel(void* p) {
     uintptr_t v = reinterpret_cast<uintptr_t>(p);
@@ -1081,11 +1016,11 @@ void __thiscall fn_004A1A40(void* self, void* node) {
     uint8_t* n = static_cast<uint8_t*>(node);
 
     if (mem_00924FC0(n + 4, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA237C)))) {
-        ext_006824E0(n, s + 0x1C, 1, mem_00AA23DC);
+        ext_006824E0(n, s + 0x1C, static_cast<uint8_t>(1), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
 
         uint8_t tmp_str[32];
         mem_00924FE8(tmp_str);
-        void* item = ext_0063EFE0(n, mem_00AA23A8);
+        void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23A8)))));
         ext_004275E0(tmp_str, item);
 
         uint32_t flag = 1;
@@ -1096,47 +1031,47 @@ void __thiscall fn_004A1A40(void* self, void* node) {
         }
         *reinterpret_cast<uint32_t*>(s + 0x68) = flag;
 
-        item = ext_0063EFE0(n, mem_00AA23C0);
-        ext_00427640(s + 0x6C, &item);
+        item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23C0)))));
+        ext_00427640(s + 0x6C, &item, static_cast<uint8_t*>(nullptr));
 
-        item = ext_0063EFE0(n, mem_00AA23CC);
-        ext_00427640(s + 0x65, &item);
+        item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23CC)))));
+        ext_00427640(s + 0x65, &item, static_cast<uint8_t*>(nullptr));
 
-        item = ext_0063EFE0(n, mem_00AA2408);
+        item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2408)))));
         if (is_sentinel(item)) {
             *reinterpret_cast<uint32_t*>(s + 0x130) = 1;
         } else {
-            ext_0053F5F0(s + 0x130, &item);
+            (static_cast<void>(&item), ext_0053F5F0(reinterpret_cast<int*>(s + 0x130)));
         }
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00AA2360, 0, 1));
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2360, 0, 1))));
         ext_004EBAB0(item, s + 0x70);
         if (mem_00924FEC(s + 0x70)) {
-            ext_004275E0(s + 0x70, ext_0063EFE0(n, mem_00AA23B0));
+            ext_004275E0(s + 0x70, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23B0))))));
         }
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00AA235C, 0, 1));
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA235C, 0, 1))));
         ext_004EBAB0(item, s + 0x8C);
         if (mem_00924FEC(s + 0x8C)) {
-            ext_004275E0(s + 0x8C, ext_0063EFE0(n, mem_00AA23AC));
+            ext_004275E0(s + 0x8C, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23AC))))));
         }
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00AA2364, 0, 1));
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2364, 0, 1))));
         ext_004EBAB0(item, s + 0xA8);
         if (mem_00924FEC(s + 0xA8)) {
-            ext_004275E0(s + 0xA8, ext_0063EFE0(n, mem_00AA23B4));
+            ext_004275E0(s + 0xA8, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23B4))))));
         }
 
         if (*(s + 0x64) == 0) {
             void* sub = ext_0045DFB0(n, mem_00AA2388);
-            ext_004A1100(sub, s + 0xC4, mem_00AA2384);
+            ext_004A1100(sub, s + 0xC4, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2384)));
         }
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00AA2358, 0, 1));
-        ext_004A1100(item, s + 0xD0, mem_00AA2384);
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2358, 0, 1))));
+        ext_004A1100(item, s + 0xD0, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2384)));
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00AA2380, 0, 1));
-        ext_004A22A0(item, s + 0xDC, mem_00AA237C);
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2380, 0, 1))));
+        ext_004A22A0(item, s + 0xDC, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA237C)));
 
         struct CheckedVecIter {
             void* container1;
@@ -1144,7 +1079,7 @@ void __thiscall fn_004A1A40(void* self, void* node) {
             uint32_t* ptr;
         };
 
-        void* list_node = normalize_sentinel(ext_0063F530(n, mem_00AA2380, 0, 1));
+        void* list_node = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2380, 0, 1))));
         uint8_t* ln = static_cast<uint8_t*>(list_node);
         uint32_t* begin_ptr = *reinterpret_cast<uint32_t**>(ln + 0x28);
         uint32_t* end_ptr = *reinterpret_cast<uint32_t**>(ln + 0x2C);
@@ -1154,7 +1089,7 @@ void __thiscall fn_004A1A40(void* self, void* node) {
         CheckedVecIter it{ln + 0x24, ln + 0x24, begin_ptr};
         ext_00427A60(&it);
 
-        list_node = normalize_sentinel(ext_0063F530(n, mem_00AA2380, 0, 1));
+        list_node = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2380, 0, 1))));
         ln = static_cast<uint8_t*>(list_node);
         uint32_t* end_begin = *reinterpret_cast<uint32_t**>(ln + 0x28);
         uint32_t* end_end = *reinterpret_cast<uint32_t**>(ln + 0x2C);
@@ -1185,7 +1120,7 @@ void __thiscall fn_004A1A40(void* self, void* node) {
                 fn_004A1A40(sub_state, elem);
                 uint8_t* head = *reinterpret_cast<uint8_t**>(s + 0xE0);
                 void* head_prev = *reinterpret_cast<void**>(head + 4);
-                uint8_t* new_node = static_cast<uint8_t*>(ext_004A17C0(s + 0xDC, head, head_prev, sub_state));
+                uint8_t* new_node = static_cast<uint8_t*>((static_cast<void>(sub_state), ext_004A17C0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0xDC)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(head_prev)))));
                 ext_0049D0F0(s + 0xDC, 1);
                 *reinterpret_cast<uint8_t**>(head + 4) = new_node;
                 *reinterpret_cast<uint8_t**>(*reinterpret_cast<void**>(new_node + 4)) = new_node;
@@ -1202,12 +1137,12 @@ void __thiscall fn_004A1A40(void* self, void* node) {
         if (*(s + 0x64) == 0) {
             *reinterpret_cast<uint32_t*>(s + 0xFC) = 0;
         }
-        ext_004A0270(s, *reinterpret_cast<uint32_t*>(s + 0xFC));
+        ext_004A0270(s, reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0xFC))));
         ext_0049DFA0(s, *reinterpret_cast<uint32_t*>(s + 0x130));
 
         if (*(s + 0x64) == 0) {
-            item = normalize_sentinel(ext_0063F530(n, mem_00AA2374, 0, 1));
-            ext_004973B0(s + 0xE8, item);
+            item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2374, 0, 1))));
+            ext_004973B0(reinterpret_cast<uint8_t*>(s + 0xE8), reinterpret_cast<uint8_t*>(item));
         }
 
         float w = *reinterpret_cast<float*>(s + 0xF0) - *reinterpret_cast<float*>(s + 0xE8);
@@ -1219,14 +1154,14 @@ void __thiscall fn_004A1A40(void* self, void* node) {
             *reinterpret_cast<float*>(s + 0xF4) = mem_00940690;
         }
 
-        item = ext_0063EFE0(n, 0x009404B0u);
-        ext_0053F5F0(s + 0xF8, &item);
+        item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009404B0u)))));
+        (static_cast<void>(&item), ext_0053F5F0(reinterpret_cast<int*>(s + 0xF8)));
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00AA2390, 0, 1));
-        ext_0049FE40(item, s + 0x11C, mem_00AA238C, 1);
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00AA2390, 0, 1))));
+        ext_0049FE40(item, s + 0x11C, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA238C)), ((1) != 0));
 
-        item = normalize_sentinel(ext_0063F530(n, mem_00A9F1F4, 0, 1));
-        ext_0049F540(item, s + 0x38, mem_00A9F104, 0);
+        item = normalize_sentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(n, mem_00A9F1F4, 0, 1))));
+        ext_0049F540(item, s + 0x38, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F104)), reinterpret_cast<const char*>(static_cast<uintptr_t>(0)));
 
         mem_00924FF4(tmp_str);
         return;
@@ -1234,10 +1169,10 @@ void __thiscall fn_004A1A40(void* self, void* node) {
 
     if (mem_00924FC0(n + 4, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2368)))) {
         *(s + 0x64) = 1;
-        ext_004275E0(s + 0x48, ext_0063EFE0(n, mem_00AA23BC));
-        ext_004973B0(s + 0xE8, ext_0045DFB0(n, mem_00AA2374));
+        ext_004275E0(s + 0x48, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(n, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23BC))))));
+        ext_004973B0(reinterpret_cast<uint8_t*>(s + 0xE8), reinterpret_cast<uint8_t*>(ext_0045DFB0(n, mem_00AA2374)));
         void* sub = ext_0045DFB0(n, mem_00AA2388);
-        ext_004A1100(sub, s + 0xC4, mem_00AA2384);
+        ext_004A1100(sub, s + 0xC4, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2384)));
 
         uint8_t s2[32];
         mem_00924FE8(s2);
@@ -1256,7 +1191,7 @@ void __thiscall fn_004A1A40(void* self, void* node) {
         fn8(&local_obj, cstr, 0);
         mem_00924FF4(tmp_str2);
 
-        ext_006824E0(n, s + 0x1C, 1, mem_00AA23DC);
+        ext_006824E0(n, s + 0x1C, static_cast<uint8_t>(1), reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
         ext_0065C660(&local_obj);
         mem_00924FF4(s2);
         return;
@@ -1282,10 +1217,6 @@ namespace lift_004A0350 {
 
 
 extern uint32_t mem_00925134; // "P{b"
-extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last); // eraseInt32Range
-extern void ext_0041A920(void* self, uint32_t valuePtr); // push_back_0041A920
-extern void ext_004A02D0(void* self, void* arg1, void* arg2); // NMData::State::collectMatchingChildren
-extern void ext_0059A140(void* self, void* out, void* a2, uint32_t pos, void* valuePtr); // vectorRangeInsertHelper
 
 bool __thiscall fn_004A0350(void* self, void* arg1, void* arg2) {
     void* outPair[2] = {nullptr, nullptr};
@@ -1338,7 +1269,7 @@ bool __thiscall fn_004A0350(void* self, void* arg1, void* arg2) {
                 }
             }
             uint32_t vecEndVal = lift_field<uint32_t>(arg2, 0x8);
-            ext_0059A140(arg2, outPair, arg2, vecEndVal, &val);
+            ext_0059A140(arg2, outPair, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg2)), vecEndVal, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&val)));
         }
         node = lift_field<void*>(node, 0x0);
     }

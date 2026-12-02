@@ -1,13 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_780000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
-extern "C" void ext_00782D30(void); // OwnedPtrArray::clearAndFree
-extern "C" void __fastcall ext_00783270(void* self); // FileStreamRefOwner::~FileStreamRefOwner
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name incrementCounterAt1C
 // @class UnknownObject
 // @summary Increments the 32-bit counter at offset +0x1C of the object passed in ecx; no other effect.
@@ -16,24 +13,15 @@ extern "C" void __fastcall fn_0078CBD0(void* self) {
     int32_t* counter = reinterpret_cast<int32_t*>(static_cast<unsigned char*>(self) + 0x1C);
     ++(*counter);
 }
-extern "C" void ext_00784720(void); // StructReset_00784720
-extern "C" void __fastcall ext_00785430(void* self); // InitZeroAndDelegate
-extern "C" void __fastcall ext_00785890(void* self); // destructor
 extern "C" int mem_00996F00; // "pXx"
-extern "C" void __fastcall ext_007862F0(void* self); // destructor
 extern "C" int mem_00996F30;
-extern "C" void __fastcall ext_00787860(void* self); // destructor
 extern "C" int mem_00996F6C; // "@xx"
-extern "C" void __fastcall ext_007892B0(void* self); // FbxWriter::ReleaseOwnedObjects
-extern "C" void __fastcall ext_00723A30(void* self); // FbxWriter::thunk_ReleaseOwnedObjects
-extern "C" void __fastcall ext_0078BB30(void* self); // destructor
 extern "C" int mem_00997028;
-extern "C" void __fastcall ext_0078D850(void* self); // resetPointers
 
 // @name OwnedPtrArray::thunk_clearAndFree
 // @summary Pure jump thunk forwarding to sub_00782D30.
 extern "C" void fn_00782D20(void) {
-    ext_00782D30();
+    ext_00782D30(static_cast<void*>(nullptr));
 }
 
 // [0x00783250] sub_00783250 (30 bytes)
@@ -53,7 +41,7 @@ extern "C" void* __fastcall fn_00783250(void* self, int edx_unused, unsigned int
 // @name thunk_StructReset_00784720
 // @summary Pure jump thunk forwarding to sub_00784720.
 extern "C" void fn_00784640(void) {
-    ext_00784720();
+    ext_00784720(static_cast<void*>(nullptr));
 }
 
 // [0x00785410] sub_00785410 (30 bytes)
@@ -222,13 +210,12 @@ namespace lift_00780290 {
 // @summary Auto-lifted identical-shape clone of 0x007AE0A0 (sub_007AE0A0).
 
 
-void ext_00780250(void);
 
 extern uint8_t mem_00B608A0[];
 
 extern void fn_00780290(void) {
     (void)mem_00B608A0;
-    ext_00780250();
+    ext_00780250(static_cast<void*>(nullptr));
 }
 } // namespace lift_00780290
 
@@ -318,11 +305,10 @@ namespace lift_00785430 {
 // @summary Auto-lifted identical-shape clone of 0x006F8AC0 (Unknown::InitZeroAndDelegate).
 // @field Unknown +0x00 uint32_t field_0x00
 
-extern void* ext_007641C0(void* ecx); // FbxImporter::thisAdjustor_0x8_thunk_detachAndRelease
 
 void* fn_00785430(void* ecx) {
     *static_cast<uint32_t*>(ecx) = 10055388;
-    return ext_007641C0(static_cast<uint8_t*>(ecx) + 32);
+    return (ext_007641C0(static_cast<uint8_t*>(ecx) + 32), static_cast<void*>(nullptr));
 }
 } // namespace lift_00785430
 
@@ -432,7 +418,6 @@ __cdecl uint32_t fn_0078D1C0(int32_t n) {
 
 // [0x00788D10]
 namespace lift_00788D10 {
-extern void ext_00788E20(void* self); // FileFindCursor::closeFind
 
 // @name FileFindCursor::closeFindIfOpen
 // @class FileFindCursor

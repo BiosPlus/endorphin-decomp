@@ -1,8 +1,7 @@
 // Translated C++20 unit: src/translated/StateMachine/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_0051FBB0(void* self); // destroy_0051FBB0
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // [0x00520420] StateMachine::State::vfunc_0 (30 bytes)
 // @name StateMachine::State::vfunc_0

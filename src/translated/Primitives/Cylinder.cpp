@@ -1,18 +1,15 @@
 // Translated C++20 unit: src/translated/Primitives/Cylinder.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Primitives_Cylinder.h"
 #include <string>
 
 // [0x0053BA60] Primitives::Cylinder::vfunc_28 (308 bytes)
 namespace lift_0053BA60 {
 // Known callee 0x005B11D0: sub_005B11D0 (thiscall on the object at +0x20, one stack arg; returns float* into that object)
-extern float* ext_005B11D0(void* obj, int flag); // getElementPtr
 // Known callee 0x0063E01E: thunk_GLU32_gluQuadricOrientation (IAT jump thunk forwarding to GLU32!gluQuadricOrientation.)
-extern void ext_0063E01E(void* quad, GLenum orientation); // thunk_GLU32_gluQuadricOrientation
 // Known callee 0x0063E024: thunk_GLU32_gluDisk (IAT jump thunk forwarding to GLU32!gluDisk.)
-extern void ext_0063E024(void* quad, GLdouble inner, GLdouble outer, GLint slices, GLint loops); // thunk_GLU32_gluDisk
 // Known callee 0x0063E02A: thunk_GLU32_gluCylinder (IAT jump thunk forwarding to GLU32!gluCylinder.)
-extern void ext_0063E02A(void* quad, GLdouble base, GLdouble top, GLdouble height, GLint slices, GLint stacks); // thunk_GLU32_gluCylinder
 
 // IAT slots (OPENGL32 imports) and rdata constant used by this function.
 extern void (*mem_00925414)(void);                        // OPENGL32!glPushMatrix
@@ -41,34 +38,29 @@ void fn_0053BA60(void* self, uint32_t stack_arg) {
 
     // Translate by -height/2 along Z so the cylinder is centred.
     {
-        const double h = static_cast<double>(*ext_005B11D0(part, 1));
+        const double h = static_cast<double>(*reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(1))));
         const double half = mem_00993828;
         mem_009253D0(0.0f, 0.0f, static_cast<GLfloat>(-h * half));
     }
 
     if (caps != 0) {
         ext_0063E01E(quad, 100021); // GLU_INSIDE
-        const double r = static_cast<double>(*ext_005B11D0(part, 0));
+        const double r = static_cast<double>(*reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(0))));
         ext_0063E024(quad, 0.0, r, slices, 1);
         ext_0063E01E(quad, 100020); // GLU_OUTSIDE
     }
 
     // Fetch height (flag 1), then top and base radii (flag 0), in that call order.
-    float* const height_p = ext_005B11D0(part, 1);
-    float* const top_p = ext_005B11D0(part, 0);
-    float* const base_p = ext_005B11D0(part, 0);
-    ext_0063E02A(quad,
-                 static_cast<GLdouble>(*base_p),
-                 static_cast<GLdouble>(*top_p),
-                 static_cast<GLdouble>(*height_p),
-                 slices,
-                 stacks);
+    float* const height_p = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(1)));
+    float* const top_p = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(0)));
+    float* const base_p = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(0)));
+    ext_0063E02A(quad, static_cast<double>(static_cast<GLdouble>(*base_p)), static_cast<double>(static_cast<GLdouble>(*top_p)), static_cast<double>(static_cast<GLdouble>(*height_p)), static_cast<int32_t>(slices), static_cast<int32_t>(stacks));
 
     if (caps != 0) {
         // Translate to the top end (+height) and draw the top cap.
-        const double h = static_cast<double>(*ext_005B11D0(part, 1));
+        const double h = static_cast<double>(*reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(1))));
         mem_009253D0(0.0f, 0.0f, static_cast<GLfloat>(h));
-        const double r = static_cast<double>(*ext_005B11D0(part, 0));
+        const double r = static_cast<double>(*reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(part)), static_cast<uint32_t>(0))));
         ext_0063E024(quad, 0.0, r, slices, 1);
     }
 
@@ -88,7 +80,6 @@ namespace lift_0053DAA0 {
 // @field Primitives::Cylinder +0x45 uint8_t field_0x45
 
 // Plane::vfunc_25 (thiscall, 3 stack args).
-void __thiscall ext_0053A610(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
 
 // std::basic_string<char>::operator[](size_type) const (MSVCP80 import slot).
 extern const char& (__thiscall* mem_00924FFC)(void* self, uint32_t index);

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/Cuboid.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0053B4F0]
 namespace lift_0053B4F0 {
@@ -10,7 +11,6 @@ namespace lift_0053B4F0 {
 // @field Primitives::Cuboid +0x3C float[3] field_0x3C
 
 
-extern void __thiscall ext_0053B4B0(void* self); // Primitives::Cuboid::ScaleInlineArrayByTable
 
 extern uint32_t mem_00925488;
 extern uint32_t mem_00925490;

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_520000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 

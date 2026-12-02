@@ -1,17 +1,14 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/DragSelectState.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <algorithm>
 
 // [0x00443520] MultiTrackView::MultiTrackViewStates::DragSelectState::vfunc_18 (174 bytes)
 namespace lift_00443520 {
 // Callee 0x006A6010: thunk_MFC80_ord_5731 (IAT jump thunk; ecx = first arg, one stack arg).
-extern void ext_006A6010(void* self, int a0); // thunk_MFC80_ord_5731
 // Callee 0x0066A330: Unknown::SetFloat4 (thiscall; four float stack args copied to self+0x00..+0x0C; returns self in eax).
-extern void* ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
 // Callee 0x00419EF0: thiscall, five stack args (first pushed last).
-extern void ext_00419EF0(void* self, void* a0, void* a1, void* a2, int a3, int a4); // call_call_drawStyledRect
 // Callee 0x00493D90: AddCharacterDialog::vfunc_3 (1 byte body).
-extern void ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 // SEH scope table referenced by the frame setup (not needed by the portable lift).
 extern int mem_0087BA58;
 
@@ -23,7 +20,7 @@ extern int mem_0087BA58;
 bool fn_00443520(void* self, void* arg) {
     (void)mem_0087BA58;
 
-    ext_006A6010(arg, 1);
+    ext_006A6010(arg, static_cast<uint32_t>(1));
 
     // Stack-resident float slots {1.0, 1.0, 1.0, 1.0} from the original frame.
     float frame[4] = {1.0f, 1.0f, 1.0f, 1.0f};
@@ -39,11 +36,11 @@ bool fn_00443520(void* self, void* arg) {
 
     // Vector4 object filled by SetFloat4 with 1.0 in each component.
     float vec[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    void* vecPtr = ext_0066A330(vec, 1.0f, 1.0f, 1.0f, 1.0f);
+    void* vecPtr = (ext_0066A330(vec, 1.0f, 1.0f, 1.0f, 1.0f), static_cast<void*>(nullptr));
 
     // Child update: receiver is self+0x08 + 0x1B4.
     uint8_t* owner = lift_field<uint8_t*>(self, 0x08);
-    ext_00419EF0(owner + 0x1B4, arg, &frame[3], vecPtr, 1, 2);
+    ext_00419EF0(owner + 0x1B4, arg, &frame[3], static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecPtr)), static_cast<uint32_t>(1), static_cast<uint32_t>(2));
 
     ext_00493D90(snap);
 
@@ -54,25 +51,15 @@ bool fn_00443520(void* self, void* arg) {
 // [0x00443750] MultiTrackView::MultiTrackViewStates::DragSelectState::vfunc_4 (528 bytes)
 namespace lift_00443750 {
 // Callee 0x0041C880: StateManager::setStateByIndex (Switches the active object at +0x8 to the element at index in the vector at +0x4.)
-extern uint8_t ext_0041C880(void* self, uint32_t index); // StateManager::setStateByIndex
 // Callee 0x0043C9B0: Unknown::forwardVirtual150WithSubobject80 (forwards arg to virtual slot 0x150 on self, passing self+0x80.)
-extern uintptr_t ext_0043C9B0(void* self, uintptr_t arg); // forwardVirtual150WithSubobject80
 // Callee 0x0043CDD0: pixelToTime (converts a client-area pixel x to a time/value).
-extern double ext_0043CDD0(void* self, int32_t x); // pixelToTime
 // Callee 0x0043D620: returns an object pointer (or null) for the sub-object at self; out-param arg.
-extern void* ext_0043D620(void* self, int32_t* out); // findItemAtPoint
 // Callee 0x0043DD60: Unknown::clampAndDispatchFloatPair (clamps and stores two doubles).
-extern void ext_0043DD60(void* self, double arg1, double arg2); // clampAndDispatchFloatPair
 // Callee 0x0043F2E0: fills the selection list from four ints and a list out-pointer.
-extern void ext_0043F2E0(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, void* list); // MultiTrackView::MultiTrackViewStates::DragSelectState::collectOverlapping_0043F2E0
 // Callee 0x0043F490: per-element dispatch for a selected object.
-extern void ext_0043F490(void* self, void* elem); // toggleDragSelectObject
 // Callee 0x0043F4C0: finalizes the selection list.
-extern void ext_0043F4C0(void* self, void* list); // MultiTrackView::MultiTrackViewStates::DragSelectState::replaceAllObjects
 // Callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, one stack arg).
-extern void ext_006A5C5C(void* a0); // thunk_MFC80_ord_764
 // Callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk, ecx = this).
-extern void ext_006A60D0(void* self); // thunk_MFC80_ord_5833
 // Data/IAT slots referenced by the original frame and call sites.
 extern int mem_0087BA98;
 extern int mem_00925134; // "P{b"
@@ -118,14 +105,14 @@ bool fn_00443750(void* self, uint32_t flags, int32_t a, int32_t b) {
             for (void** it = list.begin; it != list.end; ++it) {
                 ext_0043F490(obj8, *it);
             }
-            ext_0043C9B0(obj8, 0);
+            ext_0043C9B0(obj8, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
         } else if ((flags & 0x4) != 0) {
             for (void** it = list.begin; it != list.end; ++it) {
                 void* elem = *it;
                 if (lift_field<uint8_t>(elem, 0x88) == 0) {
                     ext_0043F490(obj8, elem);
                 }
-                ext_0043C9B0(obj8, 0);
+                ext_0043C9B0(obj8, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
             }
         } else {
             void* r = ext_0043D620(obj8, &a);
@@ -137,7 +124,7 @@ bool fn_00443750(void* self, uint32_t flags, int32_t a, int32_t b) {
             }
             if (dl || list.begin != list.end) {
                 ext_0043F4C0(obj8, &list);
-                ext_0043C9B0(obj8, 0);
+                ext_0043C9B0(obj8, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
             }
         }
     }
@@ -149,7 +136,7 @@ bool fn_00443750(void* self, uint32_t flags, int32_t a, int32_t b) {
     using InvalidateRectFn = int(__stdcall*)(void*, const void*, int);
     (*reinterpret_cast<InvalidateRectFn*>(&mem_00925688))(hwnd, nullptr, 1);
 
-    ext_0041C880(view, 0);
+    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(view)), 0);
 
     if (list.begin != nullptr) {
         ext_006A5C5C(list.begin);

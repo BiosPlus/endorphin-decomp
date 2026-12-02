@@ -1,17 +1,13 @@
 // Translated C++20 unit: src/translated/leaf/tiny_550000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
 extern "C" int mem_00957534;
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_004026E0(void* self); // std_vector_string_Tidy
-extern "C" void __fastcall ext_00406FC0(void* self); // call_assign
-extern "C" void __fastcall ext_0055B720(void* self); // RecordWithArrays::ResetContainers
 extern "C" int mem_0095841C;
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // @name HandleGraphic::initVtable
 // @summary Stores address of mem_00957534 into field at offset +0x0.
 extern "C" void __fastcall fn_00552850(void* self) {
@@ -44,14 +40,14 @@ extern "C" void __fastcall fn_00557270(void* self) {
 // @name thisAdjustor_0x5C_call_assign
 // @summary This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.
 extern "C" void __fastcall fn_00558A10(void* self) {
-    ext_00406FC0(static_cast<char*>(self) + 0x5C);
+    ext_00406FC0(reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x5C), static_cast<const uint8_t*>(nullptr));
 }
 
 // [0x00558A20] sub_00558A20 (11 bytes)
 // @name thisAdjustor_0x16C_call_assign
 // @summary This-adjustor thunk: adjusts `this` by +0x16C and tail-calls sub_00406FC0.
 extern "C" void __fastcall fn_00558A20(void* self) {
-    ext_00406FC0(static_cast<char*>(self) + 0x16C);
+    ext_00406FC0(reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x16C), static_cast<const uint8_t*>(nullptr));
 }
 
 // [0x0055B770] sub_0055B770 (8 bytes)

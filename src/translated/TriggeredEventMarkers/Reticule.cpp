@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/TriggeredEventMarkers/Reticule.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0045A570]
 namespace lift_0045A570 {
@@ -11,11 +12,6 @@ namespace lift_0045A570 {
 // @field TriggeredEventMarkers::Reticule +0x74 float** field_0x74
 // @field TriggeredEventMarkers::Reticule +0x88 uint8_t field_0x88
 
-uint32_t __thiscall ext_0066A180(void* self);
-uint32_t __thiscall ext_0041AEE0(void* self, uint32_t color, uint32_t width, uint32_t dashed);
-void __thiscall ext_0066A4E0(void* self);
-void __thiscall ext_00412690(void* self, uint32_t arg1);
-void __thiscall ext_00493D90(void* self);
 
 struct Point2i {
     int32_t x;

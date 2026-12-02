@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/HasRelativeTMPtr.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00532240] HasRelativeTMPtr::vfunc_13 (73 bytes)
 namespace lift_00532240 {
@@ -33,14 +34,12 @@ namespace lift_0053A770 {
 // @field HasRelativeTMPtr +0x04 uint32_t field_0x04
 // @field HasRelativeTMPtr +0x08 void* field_0x08
 
-extern void* __thiscall ext_004875A0(void* self, void* buf, uint32_t arg1); // Matrix4x4::multiply
-extern void __thiscall ext_004F9950(void* self, float* out); // copyVec3WithZeroW_004F9950
 
 void* __thiscall fn_0053A770(void* self, float* out) {
     uint32_t field_04 = lift_field<uint32_t>(self, 0x04);
     void* field_08 = lift_field<void*>(self, 0x08);
     uint8_t buf[0x40];
-    void* res = ext_004875A0(field_08, buf, field_04);
+    void* res = ext_004875A0(reinterpret_cast<const float*>(field_08), reinterpret_cast<float*>(buf), reinterpret_cast<const float*>(static_cast<uintptr_t>(field_04)));
     ext_004F9950(res, out);
     return out;
 }
@@ -48,8 +47,6 @@ void* __thiscall fn_0053A770(void* self, float* out) {
 
 // [0x0053A7C0] HasRelativeTMPtr::vfunc_3
 namespace lift_0053A7C0 {
-extern void* ext_004875A0(void* obj, float* tmp, void* arg1, float* out); // Matrix4x4::multiply
-extern void ext_0067DAD0(void* obj); // extractMat3FromMat4
 
 // @name HasRelativeTMPtr::vfunc_3
 // @class HasRelativeTMPtr
@@ -66,8 +63,8 @@ float* HasRelativeTMPtr_vfunc_3(void* self, float* out) {
     out[0] = 1.0f;
     out[4] = 1.0f;
     out[8] = 1.0f;
-    void* res = ext_004875A0(field_08, tmp, field_04, out);
-    ext_0067DAD0(res);
+    void* res = (static_cast<void>(out), ext_004875A0(reinterpret_cast<const float*>(field_08), tmp, reinterpret_cast<const float*>(field_04)));
+    ext_0067DAD0(res, static_cast<float*>(nullptr));
     return out;
 }
 } // namespace lift_0053A7C0

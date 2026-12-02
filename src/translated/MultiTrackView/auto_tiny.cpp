@@ -1,12 +1,9 @@
 // Translated C++20 unit: src/translated/MultiTrackView/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
-extern "C" void ext_0045F5F0(); // MultiTrackView::TriggeredEventView::vfunc_0_off_248
-extern "C" void __fastcall ext_00411590(void* self); // ResourceHolder::destroyObjectAndFreeField
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 // @name MultiTrackView::TriggeredEventView::vfunc_0_off_24C
 // @class MultiTrackView::TriggeredEventView
 // @summary Secondary-base thunk: rebases this from the ContainerObserver<TriggeredEventData> subobject (+0x24C) to the +0x248 subobject and tail-calls the primary implementation.
@@ -17,23 +14,6 @@ void fn_00460300(void* self) {
     void* adjusted = static_cast<char*>(self) - 4;
     reinterpret_cast<ThisImpl>(ext_0045F5F0)(adjusted);
 }
-extern "C" void __fastcall ext_00413480(void* self); // dtor_00413480
-extern "C" void __fastcall ext_0043BBD0(void* self); // MultiTrackView::MarkerTrack::~MarkerTrack
-extern "C" void __fastcall ext_0043C620(void* self); // MultiTrackView::Frame::ReleaseSubobjectAndChainDestructor
-extern "C" void __fastcall ext_0043E800(void* self); // MultiTrackView::View::destroyAndReleaseState_0043E800
-extern "C" void __fastcall ext_004406C0(void* self); // call_vfunc_3
-extern "C" void __fastcall ext_004409F0(void* self); // MultiTrackView::TriangleMarker::~TriangleMarker
-extern "C" void __fastcall ext_00440A00(void* self); // MultiTrackView::DiamondMarker::~DiamondMarker
-extern "C" void __fastcall ext_00440A10(void* self); // MultiTrackView::SimpleRangeMarker::~SimpleRangeMarker
-extern "C" void __fastcall ext_00440ED0(void* self); // MultiTrackView::RangeMarker::~RangeMarker
-extern "C" void __fastcall ext_0043CD80(void* self); // KillOwnerTimer
-extern "C" void __fastcall ext_00442980(void* self); // MultiTrackView::MultiTrackViewStates::MultiTrackViewState::~MultiTrackViewState
-extern "C" void __fastcall ext_00459250(void* self); // MultiTrackView::TimeRulerMarkerTrack::~TimeRulerMarkerTrack
-extern "C" void __fastcall ext_00459E80(void* self);
-extern "C" void __fastcall ext_0045F150(void* self); // MultiTrackView::TriggeredEventView::rebuildEntriesAndInvalidate_0045F150
-extern "C" void __fastcall ext_00460450(void* self); // MultiTrackView::TriggeredEventView::vfunc_1
-extern "C" void __fastcall ext_0045F600(void* self); // MultiTrackView::TriggeredEventView::vfunc_1_off_248
-extern "C" void __fastcall ext_00460310(void* self); // MultiTrackView::TriggeredEventView::destructorBody_00460310
 // USER32 import: BOOL InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase)
 extern "C" BOOL __stdcall InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase);
 
@@ -79,9 +59,7 @@ extern "C" void* __fastcall fn_004136E0(void* self, int edx_unused, unsigned int
     return self;
 }
 // Known callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk forwarding to MFC80!ord_5833.)
-extern "C" void ext_006A60D0(); // thunk_MFC80_ord_5833
 
-extern "C" void ext_006A60D0(); // thunk_MFC80_ord_5833
 // @name MultiTrackView::MarkerTrack::vfunc_0
 // @class MultiTrackView::MarkerTrack
 // @summary MSVC scalar deleting destructor: calls sub_0043BBD0 and frees memory when (flags & 1) is set.
@@ -247,7 +225,7 @@ extern "C" void __fastcall fn_0045F600(void* self) {
 // @class MultiTrackView::TriggeredEventView
 // @summary This-adjustor thunk: adjusts `this` by -0x254 and tail-calls MultiTrackView::TriggeredEventView::vfunc_1.
 extern "C" void __fastcall fn_004602E0(void* self) {
-    ext_00460450(static_cast<char*>(self) - 0x254);
+    ext_00460450(static_cast<char*>(self) - 0x254, static_cast<int>(0), static_cast<unsigned int>(0));
 }
 
 // [0x004602F0] MultiTrackView::TriggeredEventView::vfunc_1_off_24C (8 bytes)
@@ -301,14 +279,12 @@ void fn_004554C0(void* self) {
     // Inner object field at +0x20 (type unknown; field_0x20 by convention).
     auto* obj = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(target));
     if (*reinterpret_cast<uint32_t*>(obj + 0x20) != 0) {
-        ext_006A60D0();
+        ext_006A60D0(static_cast<void*>(nullptr));
     }
 }
 
 // [0x00460450] MultiTrackView::TriggeredEventView::vfunc_1 (30 bytes)
 namespace lift_00460450 {
-extern void __fastcall ext_00460310(void* self); // MultiTrackView::TriggeredEventView::destructorBody_00460310
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 
 // @name MultiTrackView::TriggeredEventView::vfunc_1
 // @class MultiTrackView::TriggeredEventView

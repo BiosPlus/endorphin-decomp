@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Sensors/SensorTreeCentreOfMassVelocity.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstring>
 
 // [0x005FF200] Sensors::SensorTreeCentreOfMassVelocity::vfunc_14 (51 bytes)
 namespace lift_005FF200 {
-extern void ext_00629B10(); // computeWeightedNormal
 
 // @name Sensors::SensorTreeCentreOfMassVelocity::vfunc_14
 // @class Sensors::SensorTreeCentreOfMassVelocity
@@ -18,7 +18,7 @@ extern void ext_00629B10(); // computeWeightedNormal
 void fn_005FF200(void* self) {
     auto* base = static_cast<unsigned char*>(self);
 
-    ext_00629B10();
+    ext_00629B10(static_cast<void*>(nullptr));
 
     float v[3];
     std::memcpy(&v[0], base + 0x60, sizeof(float));

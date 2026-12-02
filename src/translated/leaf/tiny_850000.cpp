@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/leaf/tiny_850000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
-extern "C" void ext_00868180(void); // initDynamicModule
 
 // [0x0085DA80] sub_0085DA80 (16 bytes)
 // @name noop
@@ -35,7 +35,6 @@ extern "C" void __cdecl fn_0085F730(void) {
 
 // [0x008523A4]
 namespace lift_008523A4 {
-extern void ext_0084A145();
 
 // @name adjustStackAndTailCall_0084A145
 // @summary Adjusts the stack pointer by 4 bytes and tail-calls ext_0084A145.

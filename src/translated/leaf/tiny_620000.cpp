@@ -1,13 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_620000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_005DFEB0(void* self); // forwardStringToSubobject_005DFEB0
-extern "C" void __fastcall ext_005E0130(void* self); // forwardStringToSubobject
 extern "C" int mem_00977734; // "`nb"
-extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
 
-extern "C" void __fastcall ext_0060BA10(void* self); // ~UnknownClass
 // @name VirtualDispatchThunk_Slot17
 // @class Object (unidentified; receiver is passed in ecx)
 // @summary Virtual dispatch thunk: loads the vtable pointer from the receiver and returns the code address stored at vtable byte offset 0x44 (slot 17 on x86). The original tail-jumps to that address; this lift returns it so the caller can perform the call.
@@ -30,14 +27,14 @@ void* fn_0062A580(void* self) {
 // @name thisAdjustor_0x28_forwardStringToSubobject_005DFEB0
 // @summary This-adjustor thunk: adjusts `this` by +0x28 and tail-calls sub_005DFEB0.
 extern "C" void __fastcall fn_006244C0(void* self) {
-    ext_005DFEB0(static_cast<char*>(self) + 0x28);
+    ext_005DFEB0(static_cast<char*>(self) + 0x28, static_cast<uint32_t>(0), static_cast<const void*>(nullptr));
 }
 
 // [0x006244D0] sub_006244D0 (8 bytes)
 // @name thisAdjustor_0x38_forwardStringToSubobject
 // @summary This-adjustor thunk: adjusts `this` by +0x38 and tail-calls sub_005E0130.
 extern "C" void __fastcall fn_006244D0(void* self) {
-    ext_005E0130(static_cast<char*>(self) + 0x38);
+    ext_005E0130(static_cast<char*>(self) + 0x38, static_cast<uint32_t>(0), static_cast<const void*>(nullptr));
 }
 
 // [0x006268F0] sub_006268F0 (11 bytes)

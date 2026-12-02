@@ -1,14 +1,11 @@
 // Translated C++20 unit: src/translated/classes/MainFrame.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "MainFrame.h"
 #include <cstdint>
 
 // [0x00435FA0]
 namespace lift_00435FA0 {
-extern void ext_00434E30(void); // callSub00437DC0WithOne
-extern uint32_t ext_006A5EDE(void); // thunk_MFC80_ord_1084
-extern void __thiscall ext_006A6328(uint32_t self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // thunk_MFC80_ord_6305
-extern void __thiscall ext_006A5CF8(uint32_t self); // thunk_MFC80_ord_1964
 
 extern uint32_t mem_0093A08C;
 extern uint32_t mem_0093A080;
@@ -23,10 +20,10 @@ void __thiscall fn_00435FA0(uint32_t self) {
         ext_00434E30();
     }
 
-    uint32_t app = ext_006A5EDE();
+    uint32_t app = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5EDE(static_cast<void*>(nullptr))));
     uint32_t target = *(uint32_t*)(uintptr_t)(app + 0x4);
     uint32_t val = (*(uint8_t*)(uintptr_t)(self + 0xf5) != 0) ? 1u : 0u;
-    ext_006A6328(target, mem_0093A080, mem_0093A08C, val);
+    ext_006A6328(reinterpret_cast<void*>(static_cast<uintptr_t>(target)), mem_0093A080, mem_0093A08C, val);
 
     ext_006A5CF8(self);
 }
@@ -35,15 +32,10 @@ void __thiscall fn_00435FA0(uint32_t self) {
 // [0x004330B0] MainFrame::vfunc_66 (284 bytes)
 namespace lift_004330B0 {
 // Known callee 0x00433080: handleEscapeKey (returns nonzero when the message is an Escape key press and it was handled).
-extern uint32_t ext_00433080(void* self, void* arg0); // handleEscapeKey
 // Known callee 0x006A5E00: thunk_MFC80_ord_2372 (MFC CWnd::FromHandle-style lookup, HWND -> CWnd*).
-extern void* ext_006A5E00(uint32_t hwnd); // thunk_MFC80_ord_2372
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast.
-extern void* ext_006A6E9E(void* pv, int32_t vfDelta, void* srcType, void* targetType, int32_t isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (thiscall, takes msg, returns BOOL-like).
-extern uint32_t ext_006A5DA0(void* self, void* msg); // thunk_MFC80_ord_5214
 // Known callee 0x006A6520: thunk_MFC80_ord_5205 (thiscall, takes msg, returns the forwarded result).
-extern uint32_t ext_006A6520(void* self, void* msg); // thunk_MFC80_ord_5205
 
 // Import slots (IAT) holding the Win32 entry points USER32!GetFocus and USER32!GetKeyState.
 extern uint32_t mem_00925654;
@@ -73,7 +65,7 @@ uint32_t fn_004330B0(void* self, void* msg) {
     void* const rttiTarget = reinterpret_cast<void*>(uintptr_t{0x00A2E4A4});
 
     const uint32_t focus = getFocus();
-    void* const focusedWnd = ext_006A5E00(focus);
+    void* const focusedWnd = ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(focus)));
     void* const dynCast = ext_006A6E9E(focusedWnd, 0, rttiSrc, rttiTarget, 0);
     if (dynCast == nullptr) {
         if (getFocus() != lift_field<uint32_t>(self, lifted_layout::MainFrame_Fields::kOffset_HWND)) {
@@ -98,7 +90,7 @@ uint32_t fn_004330B0(void* self, void* msg) {
     }
 
     if (dispatch) {
-        return ext_006A5DA0(self, msg) != 0 ? 1u : 0u;
+        return static_cast<uint32_t>(ext_006A5DA0(self, msg)) != 0 ? 1u : 0u;
     }
     return 0;
 }
@@ -106,18 +98,6 @@ uint32_t fn_004330B0(void* self, void* msg) {
 
 // [0x004337A0]
 namespace lift_004337A0 {
-extern void ext_006A652C(void* self, void* arg); // thunk_MFC80_ord_567
-extern void ext_006A61A2(void* self); // thunk_MFC80_ord_347
-extern void ext_006A6190(void* self, uint32_t hdc); // thunk_MFC80_ord_1279
-extern void ext_006A5FFE(void* self, uint32_t obj); // thunk_MFC80_ord_1280
-extern uint32_t ext_006A6196(uint32_t dc, uint32_t obj); // thunk_MFC80_ord_5637
-extern void* ext_006A611E(uint32_t size); // thunk_MFC80_ord_265
-extern void ext_006A6118(void* p); // thunk_MFC80_ord_266
-extern uint32_t ext_0042FFE0(void* self, void* a, uint32_t b, void* c); // MainFrame::captureDibFromBitmap_0042FFE0
-extern void ext_00529190(void* self, uint32_t hdc, uint32_t flags, uint32_t one); // writeDibToBmpFile
-extern void ext_006A5FF2(void* self, uint32_t obj); // thunk_MFC80_ord_1934
-extern void ext_006A619C(void* self); // thunk_MFC80_ord_602
-extern void ext_006A6526(void* self); // thunk_MFC80_ord_758
 
 extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC (import slot)
 extern uint32_t mem_00925690; // USER32!GetWindowRect (import slot)
@@ -160,7 +140,7 @@ void fn_004337A0(void* self, uint32_t /*unused stdcall arg*/) {
     HDC memDc = reinterpret_cast<CreateDCFn>(static_cast<uintptr_t>(mem_009240AC))(winDc);
 
     uint32_t a34[2] = {0, 0};
-    ext_006A6190(a34, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(memDc)));
+    ext_006A6190(a34, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(memDc)))));
 
     HWND hwnd = lift_field<HWND>(frame, 0x20);
     RECT rc{};
@@ -169,9 +149,9 @@ void fn_004337A0(void* self, uint32_t /*unused stdcall arg*/) {
     int width = rc.right - rc.left;
 
     HBITMAP bmp = reinterpret_cast<CreateBitmapFn>(static_cast<uintptr_t>(mem_0092408C))(winDc, width, height);
-    ext_006A5FFE(&local14, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bmp)));
+    ext_006A5FFE(&local14, reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(bmp)))));
 
-    uint32_t oldBmp = ext_006A6196(a34[0], local14);
+    uint32_t oldBmp = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A6196(reinterpret_cast<void*>(static_cast<uintptr_t>(a34[0])), reinterpret_cast<void*>(static_cast<uintptr_t>(local14)))));
     reinterpret_cast<BitBltFn>(static_cast<uintptr_t>(mem_009240F8))(
         memDc, 0, 0, width, height, winDc, 0, 0, 0xCC0020u);
 
@@ -189,7 +169,7 @@ void fn_004337A0(void* self, uint32_t /*unused stdcall arg*/) {
         *reinterpret_cast<uint16_t*>(pal + 2) = static_cast<uint16_t>(n);
         palette = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
             reinterpret_cast<CreatePaletteFn>(static_cast<uintptr_t>(mem_009240B4))(pal)));
-        ext_006A5FFE(&local1c, palette);
+        ext_006A5FFE(&local1c, reinterpret_cast<void*>(static_cast<uintptr_t>(palette)));
         ext_006A6118(pal);
     }
 
@@ -200,21 +180,21 @@ void fn_004337A0(void* self, uint32_t /*unused stdcall arg*/) {
         result = *reinterpret_cast<uint32_t*>(oldBmp + 4);
     }
 
-    ext_006A6196(a34[0], result);
+    ext_006A6196(reinterpret_cast<void*>(static_cast<uintptr_t>(a34[0])), reinterpret_cast<void*>(static_cast<uintptr_t>(result)));
 
     uint32_t tmp18 = local18;
-    uint32_t selRes = ext_0042FFE0(frame, &tmp18, ebx, &tmp18);
+    uint32_t selRes = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0042FFE0(frame, &tmp18, static_cast<int32_t>(ebx), &tmp18)));
     if (selRes != ebx) {
-        ext_00529190(&local18, selRes, flags, 1);
+        (static_cast<void>(1), ext_00529190(reinterpret_cast<const char*>(&local18), reinterpret_cast<const void*>(static_cast<uintptr_t>(selRes)), static_cast<uint8_t>(flags)));
     }
 
     reinterpret_cast<GlobalFreeFn>(static_cast<uintptr_t>(mem_009241E8))(
         reinterpret_cast<HGLOBAL>(static_cast<uintptr_t>(selRes)));
 
     uint32_t sentinel = mem_0092A23C;
-    ext_006A5FF2(&local18, sentinel);
+    (static_cast<void>(sentinel), ext_006A5FF2(&local18));
     ext_006A619C(a30);
     ext_006A6526(a44);
-    ext_006A5FF2(&local10, 0xFFFFFFFFu);
+    (static_cast<void>(0xFFFFFFFFu), ext_006A5FF2(&local10));
 }
 } // namespace lift_004337A0

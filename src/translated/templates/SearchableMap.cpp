@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/templates/SearchableMap.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0042E7B0]
 namespace lift_0042E7B0 {
@@ -8,7 +9,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_004280C0(void* self, const void* key); // TreeMap::findInsertPoint
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -26,7 +26,8 @@ void* fn_0042E7B0(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_004280C0(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_004280C0(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -59,7 +60,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0048BBA0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -74,7 +74,8 @@ void* fn_0048BC10(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_0048BBA0(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_0048BBA0(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -107,7 +108,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_004A7440(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -122,7 +122,8 @@ void* fn_004A74B0(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_004A7440(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_004A7440(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -155,7 +156,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_004EC380(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -170,7 +170,8 @@ void* fn_004EC3F0(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_004EC380(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_004EC380(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -203,7 +204,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0052EBA0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -218,7 +218,8 @@ void* fn_0052EC10(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_0052EBA0(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_0052EBA0(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -251,7 +252,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_005A07A0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -266,7 +266,8 @@ void* fn_0059B070(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_005A07A0(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_005A07A0(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -299,7 +300,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0059B170(void* self, const void* key); // StdMapString::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -314,7 +314,8 @@ void* fn_0059B1E0(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_0059B170(mapPtr, key);
+    TreeMapLookupResult r{};
+    reinterpret_cast<void* (*)(void*, void*, const void*)>(ext_0059B170)(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -347,7 +348,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_0059B2E0(void* self, const void* key); // TreeMap::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -362,7 +362,8 @@ void* fn_0059B350(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_0059B2E0(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_0059B2E0(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -395,7 +396,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_00667EA0(void* self, const void* key); // StdMapString::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -410,7 +410,8 @@ void* fn_00667F10(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_00667EA0(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_00667EA0(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();
@@ -443,7 +444,6 @@ struct TreeMapLookupResult {
     void* first;
     void* second;
 };
-extern TreeMapLookupResult ext_00668D10(void* self, const void* key); // Tree::find
 // MSVCRT _invalid_parameter_noinfo import slot (0x00925134)
 extern void (*mem_00925134)(); // "P{b"
 
@@ -458,7 +458,8 @@ void* fn_00668D80(void* self, const void* key) {
     }
 
     char* mapPtr = base + 0x04;
-    TreeMapLookupResult r = ext_00668D10(mapPtr, key);
+    TreeMapLookupResult r{};
+    ext_00668D10(mapPtr, &r, key);
 
     if (r.first == nullptr || r.first != mapPtr) {
         mem_00925134();

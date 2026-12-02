@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/SubComponentType.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_SubComponentType.h"
 
 // Virtual slots used by this function (indices into the object's vtable):
@@ -216,7 +217,6 @@ namespace lift_0066BE90 {
 // @summary Calls virtual slot 0 on this to obtain an object and out-pointer, forwards the object to ext_0041CEB0 with arg1, then releases the out-pointer via its virtual slot 30 if non-null; returns arg1.
 // @field ExprParser::SubComponentType +0x00 void* vptr
 
-extern uint32_t ext_0041CEB0(void* self, uint32_t arg1); // forwardToSubobjectSlot4
 
 namespace {
 
@@ -261,8 +261,6 @@ namespace lift_00671B60 {
 // @field ExprParser::SubComponentType +0x08 void* field_0x08
 
 
-void __thiscall ext_00672060(void* self);
-uint32_t __cdecl ext_00671AA0(void* arg0, void* arg1);
 
 struct SubComponentPair {
     void* f0;
@@ -275,7 +273,7 @@ void __thiscall fn_00671B60(void* self, void* out) {
     pair.f4 = lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_identified);
     ext_00672060(&pair);
 
-    uint32_t res = ext_00671AA0(pair.f4, lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_last));
+    uint32_t res = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00671AA0(static_cast<DWORD>(reinterpret_cast<uintptr_t>(pair.f4)), static_cast<DWORD>(reinterpret_cast<uintptr_t>(lift_field<void*>(self, lifted_layout::ExprParser_SubComponentType_Fields::kOffset_last))))));
     lift_field<uint32_t>(out, 0x04) = res;
 
     if (pair.f4 != nullptr) {

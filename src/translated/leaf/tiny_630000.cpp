@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_630000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 extern "C" int mem_0097CC34;
 
@@ -143,7 +144,6 @@ extern int mem_00924FF4;
 
 // Indirect import slot at 0x00924FF4 (holds 0x00628FF0, an import stub that
 // forwards to the MSVCP80 std::basic_string<char> destructor).
-extern void __fastcall ext_00924FF4(void* self);
 
 // @name ResetVtableAndDestroyStringAt4
 // @class AdvXMLParser::XMLNode

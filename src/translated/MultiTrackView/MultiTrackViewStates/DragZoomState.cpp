@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/MultiTrackView/MultiTrackViewStates/DragZoomState.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // USER32!InvalidateRect, imported through IAT slot mem_00925688.
 extern "C" BOOL __stdcall ext_InvalidateRect(HWND hWnd, const RECT* lpRect, BOOL bErase);
@@ -31,11 +32,8 @@ BOOL fn_00443440(void* self) {
 // [0x00443460] MultiTrackView::MultiTrackViewStates::DragZoomState::vfunc_7 (158 bytes)
 namespace lift_00443460 {
 // Known callee 0x0043CDD0: pixelToTime (thiscall, self + int x -> double)
-extern double ext_0043CDD0(void* self, INT x); // pixelToTime
 // Known callee 0x0043DD60: Unknown::clampAndDispatchFloatPair (thiscall, self + double arg1 + double arg2)
-extern void ext_0043DD60(void* self, double arg1, double arg2); // clampAndDispatchFloatPair
 // Known callee 0x0041C880: StateManager::setStateByIndex (thiscall, self + index)
-extern UCHAR ext_0041C880(void* self, UINT index); // StateManager::setStateByIndex
 
 // USER32!InvalidateRect, imported through IAT slot mem_00925688.
 extern void* mem_00925688;
@@ -56,8 +54,8 @@ UCHAR fn_00443460(void* self, DWORD flags, INT arg2, INT arg3) {
     if ((flags & 0x4) != 0) {
         // [[self+4]+0xC] is a dword inside the state manager object.
         INT anchor = lift_field<INT>(stateMgr, 0x0C);
-        double t1 = ext_0043CDD0(owner, anchor);
-        double t2 = ext_0043CDD0(owner, arg2);
+        double t1 = ext_0043CDD0(owner, static_cast<int32_t>(anchor));
+        double t2 = ext_0043CDD0(owner, static_cast<int32_t>(arg2));
 
         // Order the pair: lo = min, hi = max. Unordered (NaN) keeps t1 first.
         double lo = t1;
@@ -77,7 +75,7 @@ UCHAR fn_00443460(void* self, DWORD flags, INT arg2, INT arg3) {
         }
     }
 
-    ext_0041C880(stateMgr, 0);
+    ext_0041C880(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(stateMgr)), static_cast<uint32_t>(0));
     return 1;
 }
 } // namespace lift_00443460

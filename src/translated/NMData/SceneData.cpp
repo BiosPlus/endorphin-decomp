@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/SceneData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_SceneData.h"
 #include <cstdint>
 #include <cstdlib>
@@ -51,28 +52,6 @@ namespace lift_00478D50 {
 // @field NMData::SceneData +0x534 int32_t field_0x534
 // @field NMData::SceneData +0x558 void* field_0x558
 
-void* __thiscall ext_00640110(void* self, void* name);
-void __cdecl ext_00640A50(void* node, int32_t val);
-uint32_t __thiscall ext_005861D0(void* self);
-void __thiscall ext_00673C20(void* iter);
-void __cdecl ext_00640A80(void* node, uint8_t flag);
-const char* __cdecl ext_00679D80(void);
-void __thiscall ext_0063F8D0(void* self);
-void __thiscall ext_00640270(void* self, void* name);
-void* __thiscall ext_00640390(void* self, void* name, uint32_t arg);
-void __thiscall ext_004BAC60(void* self, void* node);
-void __thiscall ext_00477EC0(void* self, void* node);
-void* __thiscall ext_006404E0(void* self, void* name);
-void* __cdecl ext_00594000(void);
-void __thiscall ext_00585FF0(void* self, void* node);
-void __thiscall ext_0059B5A0(void* self);
-void __cdecl ext_00478A10(void* field, void* node, void* name, uint32_t arg, void* progress);
-void __thiscall ext_004C45F0(void* self, void* node, void* progress);
-void __thiscall ext_004B4890(void* self, void* node);
-void __thiscall ext_004D0530(void* self, void* node);
-uint32_t __thiscall ext_00493F20(void* self, void* node);
-void __thiscall ext_00675020(void* self, void* node);
-void __thiscall ext_004C43E0(void* self, void* node);
 
 extern void* mem_00A9F558;
 extern void* mem_00925134; // "P{b"
@@ -119,11 +98,11 @@ void report_progress_step(void* progress, uint32_t step, const char* msg) {
 void* __thiscall fn_00478D50(void* self, void* xml_node) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
-    void* child = ext_00640110(xml_node, mem_00A9F558);
-    ext_00640A50(child, lift_field<int32_t>(base, 0x534));
+    void* child = ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9F558));
+    ext_00640A50(child, static_cast<int>(lift_field<int32_t>(base, 0x534)));
 
     void* obj_24 = lift_field<void*>(base, 0x24);
-    uint32_t sum1 = ext_005861D0(static_cast<uint8_t*>(obj_24) + 4);
+    uint32_t sum1 = ext_005861D0(reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(obj_24) + 4));
     uint32_t val_10 = lift_field<uint32_t>(base, 0x10);
     uint32_t sum2 = 0;
     uint32_t sum3 = 0;
@@ -137,7 +116,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         }
         uint8_t* item = lift_field<uint8_t*>(iter1.node, 0x28);
         if (lift_field<uint8_t>(item, 0x4E2) != 0) {
-            sum2 += ext_005861D0(item + 4);
+            sum2 += ext_005861D0(reinterpret_cast<uint8_t*>(item + 4));
         } else {
             sum2 += 3;
         }
@@ -167,9 +146,9 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         report_progress_str(progress, "Saving world...");
     }
 
-    ext_00640A80(ext_00640110(xml_node, mem_00A9FAB0), lift_field<uint8_t>(base, 0x531));
+    (static_cast<void>(lift_field<uint8_t>(base, 0x531)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9FAB0))))));
 
-    void* node_f58c = ext_00640110(xml_node, mem_00A9F58C);
+    void* node_f58c = ext_00640110(xml_node, reinterpret_cast<const char*>(mem_00A9F58C));
     const char* str_val = ext_00679D80();
     ext_0063F8D0(node_f58c);
     uint8_t str_buf[32];
@@ -177,21 +156,21 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     ext_00640270(node_f58c, str_buf);
     reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(str_buf);
 
-    ext_004BAC60(base + 0x1B0, ext_00640390(xml_node, mem_00A9EE88, 0));
+    ext_004BAC60(base + 0x1B0, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EE88), 0))));
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
         report_progress_str(progress, "Saving timeline events...");
     }
 
-    ext_00477EC0(base, ext_00640390(xml_node, mem_00A9EE9C, 0));
+    ext_00477EC0(base, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EE9C), 0))));
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
         report_progress_step(progress, 0, "Saving environment...");
     }
 
-    void* node_ee90 = ext_00640390(xml_node, mem_00A9EE90, 0);
+    void* node_ee90 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EE90), 0)));
     obj_24 = lift_field<void*>(base, 0x24);
     void** obj_24_vtable = *reinterpret_cast<void***>(obj_24);
     reinterpret_cast<void(__thiscall*)(void*, void*)>(obj_24_vtable[3])(obj_24, node_ee90);
@@ -202,11 +181,11 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     }
 
     if (lift_field<uint32_t>(base, 0x20) != 0) {
-        void* list1_xml = ext_00640390(xml_node, mem_00A9EDA0, 0);
+        void* list1_xml = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EDA0), 0)));
         iter1 = ListIter{list1_container, *static_cast<void**>(lift_field<void*>(list1_container, 0x4))};
         while (iter1.node != lift_field<void*>(list1_container, 0x4)) {
             void* item = lift_field<void*>(iter1.node, 0x28);
-            void* item_xml = ext_006404E0(list1_xml, mem_00A9ED98);
+            void* item_xml = ext_006404E0(list1_xml, reinterpret_cast<const char*>(mem_00A9ED98));
             void** item_vtable = *reinterpret_cast<void***>(item);
             reinterpret_cast<void(__thiscall*)(void*, void*)>(item_vtable[3])(item, item_xml);
 
@@ -214,7 +193,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
             if (progress != nullptr) {
                 uint8_t* item_bytes = lift_field<uint8_t*>(iter1.node, 0x28);
                 uint32_t step = (lift_field<uint8_t>(item_bytes, 0x4E2) != 0)
-                                    ? ext_005861D0(item_bytes + 4)
+                                    ? ext_005861D0(reinterpret_cast<uint8_t*>(item_bytes + 4))
                                     : 3;
                 report_progress_step(progress, step, "Saving characters...");
             }
@@ -222,14 +201,14 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         }
     }
 
-    void* mgr = ext_00594000();
+    void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
         report_progress_step(progress, 0, "Saving world...");
     }
 
     if (mgr != nullptr) {
-        ext_00585FF0(mgr, ext_00640390(xml_node, mem_00A9F414, 0));
+        ext_00585FF0(mgr, reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9F414), 0))));
     }
 
     progress = lift_field<void*>(base, 0x558);
@@ -241,10 +220,10 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         ext_0059B5A0(mgr);
     }
 
-    void* list2_xml = ext_006404E0(xml_node, mem_00A9F1AC);
+    void* list2_xml = ext_006404E0(xml_node, reinterpret_cast<const char*>(mem_00A9F1AC));
     iter2 = ListIter{list2_container, *static_cast<void**>(lift_field<void*>(list2_container, 0x4))};
     while (iter2.node != lift_field<void*>(list2_container, 0x4)) {
-        void* item_xml = ext_006404E0(list2_xml, mem_00A9F1A4);
+        void* item_xml = ext_006404E0(list2_xml, reinterpret_cast<const char*>(mem_00A9F1A4));
         void* item = lift_field<void*>(iter2.node, 0x28);
         void** item_vtable = *reinterpret_cast<void***>(item);
         reinterpret_cast<void(__thiscall*)(void*, void*)>(item_vtable[3])(item, item_xml);
@@ -263,7 +242,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
         report_progress_step(progress, 0, "Saving import-export options...");
     }
 
-    ext_00478A10(base + 0x518, xml_node, mem_00A9EFB0, 0, lift_field<void*>(base, 0x558));
+    ext_00478A10(base + 0x518, xml_node, mem_00A9EFB0, reinterpret_cast<void*>(static_cast<uintptr_t>(0)), lift_field<void*>(base, 0x558));
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
@@ -271,7 +250,7 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
                              "Saving animation channels...");
     }
 
-    ext_004C45F0(base + 0x8, xml_node, lift_field<void*>(base, 0x558));
+    ext_004C45F0(base + 0x8, xml_node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(base, 0x558))));
 
     progress = lift_field<void*>(base, 0x558);
     if (progress != nullptr) {
@@ -279,15 +258,15 @@ void* __thiscall fn_00478D50(void* self, void* xml_node) {
     }
 
     if (lift_field<void*>(base, 0x514) != nullptr) {
-        ext_004B4890(lift_field<void*>(base, 0x514), ext_00640390(xml_node, mem_00A9EF6C, 0));
+        ext_004B4890(lift_field<void*>(base, 0x514), reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EF6C), 0))));
     }
 
     ext_004D0530(base + 0x238, xml_node);
 
     if (mgr != nullptr) {
         uint8_t* mgr_bytes = static_cast<uint8_t*>(mgr);
-        ext_00493F20(mgr_bytes + 0x258, ext_00640390(xml_node, mem_00A9F084, 0));
-        ext_00675020(lift_field<void*>(mgr_bytes, 0x274), ext_00640390(xml_node, mem_00A9EEC8, 0));
+        ext_00493F20(reinterpret_cast<void**>(mgr_bytes + 0x258), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9F084), 0))))));
+        ext_00675020(lift_field<void*>(mgr_bytes, 0x274), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(xml_node, reinterpret_cast<const char*>(mem_00A9EEC8), 0))))));
     }
 
     ext_004C43E0(lift_field<void*>(base, 0x28), xml_node);
@@ -323,61 +302,6 @@ namespace lift_0047DD50 {
 // @field NMData::SceneData +0x558 void* progressCallback
 
 
-    void* __cdecl ext_00404F00(void* out_str, int32_t value);
-    void __thiscall ext_0041A920(void* self, void* arg);
-    void* __thiscall ext_004275C0(void* self, void* out_str);
-    void __cdecl ext_004275E0(void* dst, void* obj);
-    void __cdecl ext_00427640(void* out, void* obj);
-    void __thiscall ext_00427A60(void* self);
-    void __thiscall ext_004796D0(void* self, std::string name, void* obj);
-    void __thiscall ext_004797D0(void* self, void* str_ptr, void* iter_ptr);
-    void __thiscall ext_00479890(void* self, std::string name, void* obj);
-    void __thiscall ext_00479990(void* self, std::string name, void* obj);
-    void __thiscall ext_0047A040(void* self, void* node, int32_t version);
-    void __cdecl ext_0047B1E0(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047B370(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047B500(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047B6A0(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047B830(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047B9C0(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047BB50(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047BCE0(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __cdecl ext_0047BE70(void* node, void* map_ptr, const char* name, int32_t flag);
-    void __thiscall ext_0047C0B0(void* self);
-    void __thiscall ext_0047C190(void* self, void* out_str);
-    void __thiscall ext_0047C480(void* self, void* arg);
-    void __thiscall ext_0047CAD0(void* self);
-    void __thiscall ext_0047D300(void* self, void* arg);
-    void __thiscall ext_0047D720(void* self);
-    uint32_t __thiscall ext_00493F40(void* self, void* node);
-    void* __thiscall ext_004AC5A0(void* self, void* arg0, int32_t arg1, int32_t arg2, int32_t arg3, const char* arg4);
-    void __thiscall ext_004B58C0(void* self, void* node);
-    void __thiscall ext_004BD0A0(void* self, void* node);
-    void __thiscall ext_004C4440(void* self, void* node);
-    void __thiscall ext_004C4A40(void* self, void* node, void* progress);
-    void __thiscall ext_004D0760(void* self, void* node);
-    void __cdecl ext_0053F5F0(int32_t* out, void* prop);
-    void* __cdecl ext_00559790(void* arg);
-    void __thiscall ext_00587450(void* self, void* arg);
-    void __thiscall ext_00589D40(void* self, void* node);
-    void* __cdecl ext_00594000(void);
-    void __thiscall ext_0059A8D0(void* self, void* str_ptr, void* arg);
-    void __thiscall ext_005A0910(void* self, void* arg0, void* arg1, void* arg2, void* arg3);
-    void* __thiscall ext_005A9110(void* self);
-    void __thiscall ext_005AE480(void* self, void* node);
-    void* __thiscall ext_005B0CA0(void* self);
-    uint8_t __thiscall ext_0063EA50(void* self);
-    void* __thiscall ext_0063EFE0(void* self, const char* name);
-    void* __thiscall ext_0063F530(void* self, const char* name, int32_t a, int32_t b);
-    void* __thiscall ext_00668150(void* self, int32_t index, const void* key);
-    void* __cdecl ext_006690D0(void);
-    void* __thiscall ext_00669370(void* self, void* out_str, void* key_str);
-    void* __thiscall ext_00669A90(void* self, void* out_str, void* arg1, void* arg2);
-    void __thiscall ext_00673C20(void* self);
-    void __thiscall ext_006755F0(void* self, void* node);
-    const char* __cdecl ext_00679D80(void);
-    void* __cdecl ext_006A5C62(size_t size);
-    void* __cdecl ext_006A6E9E(void* ptr, int32_t vfdelta, void* src_type, void* dst_type, int32_t is_ref);
 
 extern uint8_t mem_00924FD4[];
 extern uint8_t mem_00924FDC[];
@@ -511,17 +435,17 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         reportProgress(progress, 0, reinterpret_cast<const char*>(mem_0093C288));
     }
 
-    void* ver_prop = ext_0063EFE0(xmlNode, mem_00A9F8E8);
+    void* ver_prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F8E8)));
     int32_t version = 0;
-    ext_0053F5F0(&version, ver_prop);
+    (static_cast<void>(ver_prop), ext_0053F5F0(reinterpret_cast<int*>(&version)));
     lift_field<int32_t>(self, lifted_layout::NMData_SceneData_Fields::kOffset_version) = version;
 
-    void* p1 = ext_0063EFE0(xmlNode, mem_00A9FAB0);
+    void* p1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9FAB0)));
     if (!isSentinelNode(p1)) {
-        ext_00427640(&lift_field<uint8_t>(self, 0x531), &p1);
+        ext_00427640(&lift_field<uint8_t>(self, 0x531), &p1, static_cast<uint8_t*>(nullptr));
     }
 
-    void* p2 = ext_0063EFE0(xmlNode, mem_00A9F58C);
+    void* p2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F58C)));
     if (!isSentinelNode(p2)) {
         ext_004275E0(&lift_field<std::string>(self, lifted_layout::NMData_SceneData_Fields::kOffset_str_0x53C), p2);
     } else {
@@ -529,8 +453,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     }
 
     lift_field<uint8_t>(self, 0x530) = 0;
-    void* env_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE88, 0, 1));
-    if (!ext_0063EA50(env_node)) {
+    void* env_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE88)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
+    if (!static_cast<uint8_t>(ext_0063EA50(env_node))) {
         ext_004BD0A0(lift_ptr<void>(self, 0x1B0), env_node);
         lift_field<uint8_t>(self, 0x530) = 1;
     }
@@ -541,7 +465,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     }
 
     void* global_mgr = ext_006690D0();
-    void* bg_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE90, 0, 1));
+    void* bg_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE90)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     void* bg_obj = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_taken);
     if (!isSentinelNode(bg_node)) {
         void** vt = *reinterpret_cast<void***>(bg_obj);
@@ -551,7 +475,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         std::string s_bg(reinterpret_cast<const char*>(mem_00934424));
         std::string s_key(mem_00A9ED58);
         std::string s_res;
-        ext_00669A90(global_mgr, &s_res, &s_key, &s_bg);
+        ext_00669A90(global_mgr, static_cast<DWORD>(reinterpret_cast<uintptr_t>(&s_res)), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&s_key)), static_cast<DWORD>(reinterpret_cast<uintptr_t>(&s_bg)));
         void** vt = *reinterpret_cast<void***>(bg_obj);
         auto fn_set = reinterpret_cast<void(__thiscall*)(void*, std::string*)>(vt[7]);
         fn_set(bg_obj, &s_res);
@@ -576,12 +500,12 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         void* head = lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_flag_1c);
         void* first = lift_field<void*>(head, 0);
         void* m18 = lift_ptr<void>(self, 0x18);
-        ext_005A0910(m18, m18, first, m18, head);
+        (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m18)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m18)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m18))));
         clearTreeMap(m18);
     }
 
-    void* chars_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9ED98, 0, 1));
-    void* poses_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EDA0, 0, 1));
+    void* chars_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9ED98)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
+    void* poses_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EDA0)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
 
     if (!isSentinelNode(chars_node) && isSentinelNode(poses_node)) {
         ext_0047A040(self, chars_node, version);
@@ -603,12 +527,12 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         void* found = ext_00668150(global_mgr, 0, &key);
         if (lift_field<int32_t>(found, 0x0C) != 0) {
             void* first_item = *lift_field<void**>(found, 8);
-            void* raw = ext_006A5C62(0x65C);
+            void* raw = ext_006A5C62(static_cast<uint32_t>(0x65C));
             void* char_obj = raw ? ext_005A9110(raw) : nullptr;
 
             std::string empty_s(reinterpret_cast<const char*>(mem_00928B5D));
             std::string out_s;
-            ext_00669370(lift_ptr<void>(first_item, 0x28), &out_s, &empty_s);
+            (static_cast<void>(&empty_s), ext_00669370(lift_ptr<void>(first_item, 0x28), reinterpret_cast<const std::string*>(&out_s)));
             void** vt = *reinterpret_cast<void***>(char_obj);
             auto fn_init = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[7]);
             fn_init(char_obj, &out_s);
@@ -617,7 +541,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
 
             std::string empty_s2(reinterpret_cast<const char*>(mem_00928B5D));
             std::string out_s2;
-            ext_00669370(lift_ptr<void>(first_item, 0x28), &out_s2, &empty_s2);
+            (static_cast<void>(&empty_s2), ext_00669370(lift_ptr<void>(first_item, 0x28), reinterpret_cast<const std::string*>(&out_s2)));
             lift_field<std::string>(char_obj, 0x490) = out_s2;
 
             void* sub = lift_ptr<void>(char_obj, 4);
@@ -635,11 +559,11 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         void* head = lift_field<void*>(self, 0x528);
         void* first = lift_field<void*>(head, 0);
         void* m524 = lift_ptr<void>(self, 0x524);
-        ext_005A0910(m524, m524, first, m524, head);
+        (static_cast<void>(head), ext_005A0910(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m524)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m524)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m524))));
         clearTreeMap(m524);
     }
 
-    void* events_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F1AC, 0, 1));
+    void* events_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F1AC)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     if (!isSentinelNode(events_node)) {
         void* vec = lift_ptr<void>(events_node, 0x24);
         CheckedVecIter it{vec, vec, lift_field<void*>(vec, 4)};
@@ -647,14 +571,14 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         CheckedVecIter end{vec, vec, lift_field<void*>(vec, 8)};
         ext_00427A60(&end);
         while (it.ptr != end.ptr) {
-            void* raw = ext_006A5C62(0x84);
+            void* raw = ext_006A5C62(static_cast<uint32_t>(0x84));
             void* ev = raw ? ext_005B0CA0(raw) : nullptr;
             void* node_elem = *reinterpret_cast<void**>(it.ptr);
             void** vt = *reinterpret_cast<void***>(ev);
             auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[1]);
             fn_load(ev, node_elem);
             std::string ev_name(lift_field<std::string>(ev, 0x64));
-            ext_00479990(lift_ptr<void>(self, 0x524), ev_name, ev);
+            ext_00479990(lift_ptr<void>(self, 0x524), &ev_name, ev);
             it.ptr = static_cast<uint8_t*>(it.ptr) + 4;
             ext_00427A60(&it);
         }
@@ -663,9 +587,9 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
             reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C240));
         }
     } else {
-        void* ev_node2 = normalizeSentinel(ext_0063F530(events_node, mem_00A9F1A4, 0, 1));
+        void* ev_node2 = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(events_node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F1A4)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         if (!isSentinelNode(ev_node2)) {
-            void* raw = ext_006A5C62(0x84);
+            void* raw = ext_006A5C62(static_cast<uint32_t>(0x84));
             void* ev = raw ? ext_005B0CA0(raw) : nullptr;
             void** vt = *reinterpret_cast<void***>(ev);
             auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[1]);
@@ -680,7 +604,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
                 auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*)>(ch_vt[0x24 / 4]);
                 ev_name = *fn_get(ch_sub);
             }
-            ext_00479990(lift_ptr<void>(self, 0x524), ev_name, ev);
+            ext_00479990(lift_ptr<void>(self, 0x524), &ev_name, ev);
         }
         if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
             int32_t diff = lift_field<int32_t>(events_node, 0x5C) - lift_field<int32_t>(events_node, 0x50);
@@ -688,94 +612,94 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         }
     }
 
-    void* terrain_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F1C0, 0, 1));
+    void* terrain_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F1C0)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     void* terrain_obj = nullptr;
     if (!isSentinelNode(terrain_node)) {
         std::string path;
         if (version < 5) {
-            void* prop = ext_0063EFE0(terrain_node, mem_00A9F838);
+            void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(terrain_node, mem_00A9F838)));
             void** vt = *reinterpret_cast<void***>(prop);
             auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*, std::string*)>(vt[2]);
             std::string tmp;
             path = *fn_get(prop, &tmp);
         } else {
-            void* prop = ext_0063EFE0(terrain_node, mem_00A9F480);
+            void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(terrain_node, mem_00A9F480)));
             void** vt = *reinterpret_cast<void***>(prop);
             auto fn_get = reinterpret_cast<std::string*(__thiscall*)(void*, std::string*)>(vt[2]);
             std::string tmp;
             path = *fn_get(prop, &tmp);
         }
         if (!path.empty()) {
-            void* raw = ext_006A5C62(0x3E8);
-            terrain_obj = raw ? ext_004AC5A0(raw, &path, 0, 0x14, 0, mem_00ADF3CC.c_str()) : nullptr;
-            void* t_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F1C0, 0, 1));
+            void* raw = ext_006A5C62(static_cast<uint32_t>(0x3E8));
+            terrain_obj = raw ? ext_004AC5A0(raw, &path, static_cast<uint32_t>(0), static_cast<uint32_t>(0x14), static_cast<uint32_t>(0), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00ADF3CC.c_str()))) : nullptr;
+            void* t_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F1C0)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
             void** vt = *reinterpret_cast<void***>(terrain_obj);
             auto fn_load = reinterpret_cast<void(__thiscall*)(void*, void*)>(vt[0x54 / 4]);
             fn_load(terrain_obj, t_node);
             struct { void* obj; uint32_t zero; } pair{terrain_obj, 0};
-            ext_0041A920(lift_ptr<void>(self, 0x30), &pair);
+            ext_0041A920(lift_ptr<void>(self, 0x30), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pair)));
         }
     }
 
     int32_t max_t = 0;
     int32_t min_t = 0x7FFFFFFF;
     {
-        void* n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F244, 0, 1));
+        void* n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F244)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         int32_t v = lift_field<int32_t>(n, 0x5C);
         if (v >= max_t) max_t = v;
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F244, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F244)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x50);
         if (v <= min_t) min_t = v;
 
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EF2C, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EF2C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x5C);
         if (v >= max_t) max_t = v;
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EF2C, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EF2C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x50);
         if (v <= min_t) min_t = v;
 
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F318, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F318)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x5C);
         if (v >= max_t) max_t = v;
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F318, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F318)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x50);
         if (v <= min_t) min_t = v;
 
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F270, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F270)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x5C);
         if (v >= max_t) max_t = v;
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F270, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F270)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x50);
         if (v <= min_t) min_t = v;
 
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x5C);
         if (v >= max_t) max_t = v;
-        n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1));
+        n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         v = lift_field<int32_t>(n, 0x50);
         if (v <= min_t) min_t = v;
     }
 
     void* m30 = lift_ptr<void>(self, 0x30);
     if (version < 0x12) {
-        ext_0047B1E0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9F358, 0);
-        ext_0047B370(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9EFB8, 0);
-        ext_0047B500(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F244, 0, 1)), m30, mem_00A9F240, 0);
-        ext_0047B6A0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EF2C, 0, 1)), m30, mem_00A9EF28, 0);
-        ext_0047B830(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F318, 0, 1)), m30, mem_00A9F314, 0);
+        ext_0047B1E0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F358, static_cast<uint8_t>(0));
+        ext_0047B370(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9EFB8, static_cast<uint8_t>(0));
+        ext_0047B500(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F244)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F240, static_cast<uint8_t>(0));
+        ext_0047B6A0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EF2C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9EF28, static_cast<uint8_t>(0));
+        ext_0047B830(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F318)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F314, static_cast<uint8_t>(0));
         const char* k = (version < 5) ? mem_00A9ED64 : mem_00A9F274;
-        ext_0047B9C0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F270, 0, 1)), m30, k, 0);
+        ext_0047B9C0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F270)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, k, ((0) != 0), static_cast<void*>(nullptr));
     } else {
-        ext_0047B1E0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9F358, 0);
-        ext_0047B370(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9EFB8, 0);
-        ext_0047B500(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9F240, 0);
-        ext_0047B6A0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9EF28, 0);
-        ext_0047B830(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9F314, 0);
-        ext_0047B9C0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9F274, 0);
+        ext_0047B1E0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F358, static_cast<uint8_t>(0));
+        ext_0047B370(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9EFB8, static_cast<uint8_t>(0));
+        ext_0047B500(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F240, static_cast<uint8_t>(0));
+        ext_0047B6A0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9EF28, static_cast<uint8_t>(0));
+        ext_0047B830(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F314, static_cast<uint8_t>(0));
+        ext_0047B9C0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F274, ((0) != 0), static_cast<void*>(nullptr));
     }
-    ext_0047BB50(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9F218, 0);
-    ext_0047BCE0(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9EE2C, 0);
-    ext_0047BE70(normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EE9C, 0, 1)), m30, mem_00A9ED30, 0);
+    ext_0047BB50(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9F218, ((0) != 0));
+    ext_0047BCE0(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, const_cast<void*>(static_cast<const void*>(mem_00A9EE2C)), static_cast<uintptr_t>(0));
+    ext_0047BE70(normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EE9C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1))))), m30, mem_00A9ED30, static_cast<uint8_t>(0));
 
     ext_0047C0B0(self);
 
@@ -835,7 +759,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         }
     }
 
-    void* g594 = ext_00594000();
+    void* g594 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     if (g594) {
         std::string s_key(mem_00A9EE9C);
         ext_0059A8D0(g594, &s_key, lift_ptr<void>(self, 0x50));
@@ -858,21 +782,21 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     } else if (version < 4) {
         lift_field<int32_t>(self, 0x534) = 3;
     } else {
-        void* prop = ext_0063EFE0(xmlNode, mem_00A9F558);
+        void* prop = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(xmlNode, mem_00A9F558)));
         std::string tmp;
-        std::string* s = reinterpret_cast<std::string*>(ext_004275C0(&prop, &tmp));
+        std::string* s = reinterpret_cast<std::string*>(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_004275C0(&prop, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp))))));
         lift_field<int32_t>(self, 0x534) = std::atoi(s->c_str());
     }
 
-    void* world_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F414, 0, 1));
+    void* world_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F414)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), 0, reinterpret_cast<const char*>(mem_0093C20C));
 
     if (terrain_obj && !isSentinelNode(world_node)) {
-        void* sub_w = normalizeSentinel(ext_0063F530(world_node, mem_00A9EDAC, 0, 1));
+        void* sub_w = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(world_node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EDAC)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         ext_00589D40(terrain_obj, sub_w);
     }
 
-    void* chans_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EFB0, 0, 1));
+    void* chans_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EFB0)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     void* chans_vec = lift_ptr<void>(chans_node, 0x24);
     CheckedVecIter c_it{chans_vec, chans_vec, lift_field<void*>(chans_vec, 4)};
     ext_00427A60(&c_it);
@@ -891,7 +815,7 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         reportProgress(lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback), diff, reinterpret_cast<const char*>(mem_0093C1F8));
     }
 
-    void* anim_node = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9ED2C, 0, 1));
+    void* anim_node = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9ED2C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
     ext_004C4A40(lift_ptr<void>(self, 8), anim_node, lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback));
 
     if (lift_field<void*>(self, lifted_layout::NMData_SceneData_Fields::kOffset_progressCallback)) {
@@ -903,20 +827,20 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
     }
 
     if (lift_field<void*>(self, 0x514)) {
-        void* n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EF6C, 0, 1));
+        void* n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EF6C)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
         ext_004B58C0(lift_field<void*>(self, 0x514), n);
     }
 
     {
-        void* n = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F3DC, 0, 1));
-        ext_004D0760(lift_ptr<void>(self, 0x238), n);
+        void* n = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F3DC)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
+        ext_004D0760(lift_ptr<void>(self, 0x238), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(n)));
     }
 
     if (terrain_obj) {
-        void* n1 = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9F084, 0, 1));
-        ext_00493F40(lift_ptr<void>(terrain_obj, 0x258), n1);
-        void* n2 = normalizeSentinel(ext_0063F530(xmlNode, mem_00A9EEC8, 0, 1));
-        ext_006755F0(lift_field<void*>(terrain_obj, 0x274), n2);
+        void* n1 = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F084)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
+        ext_00493F40(reinterpret_cast<void**>(lift_ptr<void>(terrain_obj, 0x258)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(n1)));
+        void* n2 = normalizeSentinel(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(xmlNode, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9EEC8)), static_cast<uint32_t>(0), static_cast<uint32_t>(1)))));
+        ext_006755F0(lift_field<void*>(terrain_obj, 0x274), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(n2)));
     }
 
     {
@@ -925,8 +849,8 @@ void __thiscall fn_0047DD50(void* self, void* xmlNode) {
         CheckedTreeIter t_it{m18, lift_field<void*>(head, 0)};
         while (t_it.node != head) {
             void* ch = lift_field<void*>(t_it.node, 0x28);
-            ext_0047D300(self, ch);
-            ext_0047C480(self, lift_field<void*>(t_it.node, 0x28));
+            ext_0047D300(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ch)));
+            ext_0047C480(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lift_field<void*>(t_it.node, 0x28))));
             ext_00673C20(&t_it);
         }
     }

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/clones/auto_clones_790000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 #include <new>
@@ -230,8 +231,6 @@ void __cdecl fn_0079BB80(void)
 
 // [0x0079B9C0]
 namespace lift_0079B9C0 {
-extern void* __fastcall ext_007052F0(void* self); // ctorInitThreeArrays_007052F0
-extern void __fastcall ext_0079BAA0(void* self); // initCallbacks_0079BAA0
 
 // @name ctor_0079B9C0
 // @class Scene3dsImporter
@@ -315,9 +314,7 @@ namespace lift_0079F290 {
 // @name Scene3dsImporter::ObjectInitWithVtable
 // @summary Auto-lifted identical-shape clone of 0x007ABF40 (ObjectInitWithVtable_007ABF40).
 // Known callee 0x007AA710: sub_007AA710 (thiscall, self in ecx)
-extern void __fastcall ext_007AA710(void* self); // Scene3dsImporter::Unknown_007AA710
 // Known callee 0x007AC040: sub_007AC040 (thiscall, self in ecx)
-extern void __fastcall ext_0079F390(void* self); // Scene3dsImporter::initIndexedSlots_0079F390
 
 // @class Scene3dsImporter
 // @field ObjectInitWithVtable +0x00 void* vptr

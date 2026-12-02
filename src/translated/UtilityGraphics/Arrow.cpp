@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/UtilityGraphics/Arrow.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00538F20]
 namespace lift_00538F20 {
@@ -10,8 +11,6 @@ namespace lift_00538F20 {
 // @field UtilityGraphics::Arrow +0x18 void* field_0x18
 
 
-extern void __thiscall ext_00538E40(void* self, uint32_t arg0); // UtilityGraphics::Line::vfunc_22
-extern void __stdcall ext_0063E02A(void* quad, double base, double top, double height, int32_t slices, int32_t stacks); // thunk_GLU32_gluCylinder
 
 extern void (__stdcall *mem_00925414)(); // ":tb"
 extern void (__stdcall *mem_009253D0)(float x, float y, float z); // 9.04122e-39f

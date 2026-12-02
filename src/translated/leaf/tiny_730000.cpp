@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_730000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00732CB0] sub_00732CB0 (16 bytes)
 // @name noop

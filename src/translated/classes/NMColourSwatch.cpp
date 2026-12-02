@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMColourSwatch.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMColourSwatch.h"
 
 // [0x0044A570] NMColourSwatch::vfunc_84 (188 bytes)
@@ -10,13 +11,9 @@ namespace lift_0044A570 {
 // @field NMColourSwatch +0x20 HWND hwnd
 
 // Known callee 0x006A5FC8: thunk_MFC80_ord_4580 (IAT jump thunk forwarding to MFC80!ord_4580.)
-extern void ext_006A5FC8(void* self); // thunk_MFC80_ord_4580
 // Known callee 0x006A5EDE: thunk_MFC80_ord_1084 (IAT jump thunk; returns object whose +0x8 is the instance handle.)
-extern void* ext_006A5EDE(void* self); // thunk_MFC80_ord_1084
 // Known callee 0x006A5F50: thunk_MFC80_ord_6067 (IAT jump thunk forwarding to MFC80!ord_6067.)
-extern void ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 // Known callee 0x006A5E5A: thunk_MFC80_ord_4125 (IAT jump thunk forwarding to MFC80!ord_4125.)
-extern void ext_006A5E5A(void* self, int32_t x, int32_t y, int32_t w, int32_t h, int32_t flag); // thunk_MFC80_ord_4125
 
 extern int mem_0092565C;
 extern int mem_00934120; // "Colour"

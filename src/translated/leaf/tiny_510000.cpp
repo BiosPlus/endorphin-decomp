@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_510000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 extern "C" int mem_00951934; // "pXQ"
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 
-extern "C" void __fastcall ext_0065F440(void* self); // SymbolSource::initVtable
 // @name setField_0x40
 // @summary Setter storing float argument into field at offset +0x40.
 extern "C" void __fastcall fn_00511290(void* self, int edx_unused, float value) {
@@ -13,16 +12,13 @@ extern "C" void __fastcall fn_00511290(void* self, int edx_unused, float value) 
     lift_field<float>(self, 0x40) = value;
 }
 extern "C" int mem_0094F084;
-extern "C" void __fastcall ext_00503CD0(void* self); // Evaluator::call_thunk_MFC80_ord_764
 
-extern "C" void __fastcall ext_00503CD0(void* self); // Evaluator::call_thunk_MFC80_ord_764
 // @name setField_0x44
 // @summary Setter storing float argument into field at offset +0x44.
 extern "C" void __fastcall fn_005112A0(void* self, int edx_unused, float value) {
     (void)edx_unused;
     lift_field<float>(self, 0x44) = value;
 }
-extern "C" void __fastcall ext_00680800(void* self); // ExprParser::initStaticRegistries_00680800
 
 // [0x00515820] sub_00515820 (11 bytes)
 // @name NMData::EvolverRuntimeOptions::~EvolverRuntimeOptions
@@ -53,7 +49,6 @@ extern "C" void __fastcall fn_0051DDD0(void* self) {
 // [0x00515840] sub_00515840 (14 bytes)
 namespace lift_00515840 {
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_00508BA0(void* self); // vfunc_9
 
 // @name call_vfunc_9
 // @summary Loads the pointer at this+0x04 and tail-calls ext_00508BA0 with (that pointer + 0xA4) as this; returns its result.

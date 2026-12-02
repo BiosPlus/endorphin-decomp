@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/TriggeredEventData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x004BFBA0] NMData::TriggeredEventData::vfunc_1_off_154 (42 bytes)
@@ -61,15 +62,6 @@ namespace lift_004C24C0 {
 // @field NMData::TriggeredEventData +0x17C uint8_t field_0x17C
 
 
-void __thiscall ext_0058F630(void* self, void* node);
-uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
-void __cdecl ext_0053F5F0(void* out, void* prop);
-void __cdecl ext_00427640(void* out, void* prop);
-uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b);
-void __cdecl ext_0049F540(uint32_t prop, void* out, const char* key, uint32_t flags);
-void __cdecl ext_004275E0(void* dst, uint32_t prop);
-uint32_t __thiscall ext_0047A4A0(void* mgr, void* str);
-uint32_t __thiscall ext_0047A880(void* mgr, void* obj);
 
 extern const char* mem_00A9F9B8;
 extern const char* mem_00A9F610;
@@ -97,15 +89,15 @@ void __thiscall fn_004C24C0(void* self, void* node) {
     ext_0058F630(self, node);
 
     uint32_t prop = ext_0063EFE0(node, mem_00A9F9B8);
-    ext_0053F5F0(reinterpret_cast<uint8_t*>(self) + 0x15C, &prop);
+    (static_cast<void>(&prop), ext_0053F5F0(reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(self) + 0x15C)));
 
     prop = ext_0063EFE0(node, mem_00A9F610);
-    ext_0053F5F0(reinterpret_cast<uint8_t*>(self) + 0x160, &prop);
+    (static_cast<void>(&prop), ext_0053F5F0(reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(self) + 0x160)));
 
     uint32_t check = ext_0063EFE0(node, mem_00944DFC);
     if (!is_sentinel(check)) {
         prop = ext_0063EFE0(node, mem_00944DFC);
-        ext_0053F5F0(reinterpret_cast<uint8_t*>(self) + 0x164, &prop);
+        (static_cast<void>(&prop), ext_0053F5F0(reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(self) + 0x164)));
     } else if (mem_00AE29D0 != nullptr && lift_field<int32_t>(mem_00AE29D0, 0x538) < 10) {
         using VFunc174 = void(__thiscall*)(void*);
         void** vtable = *reinterpret_cast<void***>(self);
@@ -115,14 +107,14 @@ void __thiscall fn_004C24C0(void* self, void* node) {
     check = ext_0063EFE0(node, mem_00A9F604);
     if (!is_sentinel(check)) {
         prop = ext_0063EFE0(node, mem_00A9F604);
-        ext_00427640(reinterpret_cast<uint8_t*>(self) + 0x17C, &prop);
+        ext_00427640(reinterpret_cast<uint8_t*>(self) + 0x17C, &prop, static_cast<uint8_t*>(nullptr));
     }
 
-    uint32_t val = ext_0063F530(node, mem_00A9F144, 0, 1);
+    uint32_t val = ext_0063F530(node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F144)), 0, 1);
     if (is_sentinel(val)) {
         val = 0x00B53B30;
     }
-    ext_0049F540(val, reinterpret_cast<uint8_t*>(self) + 0x16C, mem_00A9F140, 0);
+    ext_0049F540(reinterpret_cast<void*>(static_cast<uintptr_t>(val)), reinterpret_cast<uint8_t*>(self) + 0x16C, mem_00A9F140, reinterpret_cast<const char*>(static_cast<uintptr_t>(0)));
 
     using VFunc16C = void(__thiscall*)(void*);
     void** vtable = *reinterpret_cast<void***>(self);
@@ -132,14 +124,14 @@ void __thiscall fn_004C24C0(void* self, void* node) {
     mem_00924FE8(str_buf);
 
     uint32_t name_prop = ext_0063EFE0(node, mem_00A9F554);
-    ext_004275E0(str_buf, name_prop);
+    ext_004275E0(str_buf, reinterpret_cast<void*>(static_cast<uintptr_t>(name_prop)));
 
     if (mem_00AE29D0 != nullptr) {
         uint32_t res = 0;
         if (!mem_00924FEC(str_buf)) {
-            res = ext_0047A4A0(mem_00AE29D0, str_buf);
+            res = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_0047A4A0(mem_00AE29D0, str_buf)));
         } else {
-            res = ext_0047A880(mem_00AE29D0, self);
+            res = static_cast<uint32_t>(ext_0047A880(mem_00AE29D0, self));
         }
         lift_field<uint32_t>(self, 0x168) = res;
 
@@ -163,14 +155,6 @@ void __thiscall fn_004C24C0(void* self, void* node) {
 
 // [0x004C1DE0] NMData::TriggeredEventData::vfunc_22 (432 bytes)
 namespace lift_004C1DE0 {
-extern void __thiscall ext_0058F650(void* self, void* xmlNode); // NMData::CollisionModelDataBase::vfunc_22
-extern void* __thiscall ext_00640110(void* xmlNode, uint32_t key); // findOrCreateChild_00640110
-extern void __cdecl ext_00640A50(void* xmlNode, int32_t value); // FormatAndAssignChildName
-extern void __cdecl ext_00640A80(void* xmlNode, uint32_t value); // ResetChildNameFromBool
-extern void __thiscall ext_00427550(void* nodeRef, const char* value); // ResetChildAndAssignName
-extern void* __thiscall ext_006404E0(void* xmlNode, uint32_t key); // createChild_006404E0
-extern void __thiscall ext_0063F8D0(void* xmlNode); // clearOwnedObjects
-extern void __thiscall ext_00640270(void* xmlNode, void* strObj); // assignOrCreateChild
 
 extern uint32_t mem_00A9F9B8;
 extern uint32_t mem_00A9F610;
@@ -220,21 +204,21 @@ void* __thiscall fn_004C1DE0(void* self, void* xmlNode) {
 
     ext_0058F650(self, xmlNode);
 
-    void* attrNode = ext_00640110(xmlNode, mem_00A9F9B8);
-    ext_00640A50(attrNode, lift_field<int32_t>(self, 0x15C));
+    void* attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F9B8)));
+    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, 0x15C)));
 
-    attrNode = ext_00640110(xmlNode, mem_00A9F610);
-    ext_00640A50(attrNode, lift_field<int32_t>(self, 0x160));
+    attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F610)));
+    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, 0x160)));
 
-    attrNode = ext_00640110(xmlNode, 0x00944DFCu);
-    ext_00640A50(attrNode, lift_field<int32_t>(self, 0x164));
+    attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x00944DFCu)));
+    ext_00640A50(attrNode, static_cast<int>(lift_field<int32_t>(self, 0x164)));
 
-    attrNode = ext_00640110(xmlNode, mem_00A9F604);
-    ext_00640A80(attrNode, lift_field<uint8_t>(self, 0x17C));
+    attrNode = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F604)));
+    (static_cast<void>(lift_field<uint8_t>(self, 0x17C)), ext_00640A80(static_cast<uint8_t>(reinterpret_cast<uintptr_t>(attrNode))));
 
     void* target = lift_field<void*>(self, 0x168);
     if (target != nullptr) {
-        void* targetAttr = ext_00640110(xmlNode, mem_00A9F554);
+        void* targetAttr = ext_00640110(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F554)));
         void* iface = static_cast<uint8_t*>(target) + 0x4;
         void** vtable = lift_field<void**>(iface, 0x0);
         auto getName = reinterpret_cast<GetNameFn>(vtable[9]);
@@ -242,11 +226,11 @@ void* __thiscall fn_004C1DE0(void* self, void* xmlNode) {
         ext_00427550(&targetAttr, str_c_str(nameStr));
     }
 
-    void* listNode = ext_006404E0(xmlNode, mem_00A9F144);
+    void* listNode = ext_006404E0(xmlNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F144)));
     uint8_t* it = lift_field<uint8_t*>(self, 0x170);
     uint8_t* end = lift_field<uint8_t*>(self, 0x174);
     for (; it != end; it += 0x1C) {
-        void* itemNode = ext_006404E0(listNode, mem_00A9F140);
+        void* itemNode = ext_006404E0(listNode, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F140)));
         const char* itemCStr = str_c_str(it);
         ext_0063F8D0(itemNode);
         alignas(4) uint8_t tempStr[28];

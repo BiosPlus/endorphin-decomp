@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/PhysicalEvaluator.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00517DF0] PhysicalEvaluator::vfunc_1 (26 bytes)
 namespace lift_00517DF0 {
 // Known callee 0x0046F7F0: sub_0046F7F0 (Returns global int32 value from mem_00AD89B8.)
-extern int32_t ext_0046F7F0(void); // getGlobal_00AD89B8
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (thiscall on self)
-extern void __thiscall ext_00472350(void* self); // Object::ReleaseAndStopTimer
 
 // @name PhysicalEvaluator::vfunc_1
 // @class PhysicalEvaluator
@@ -31,16 +30,6 @@ namespace lift_00517E10 {
 // @field PhysicalEvaluator +0x28 double field_0x28
 // @field PhysicalEvaluator +0x30 int32_t field_0x30
 
-    int32_t __cdecl ext_0046F7F0(void);
-    void __thiscall ext_00472350(void* self);
-    int32_t __thiscall ext_0046FBE0(void* self, float value);
-    void __thiscall ext_00594750(void* self, int32_t arg);
-    void __thiscall ext_00473280(void* self, int32_t arg);
-    int32_t __cdecl ext_00468180(void);
-    uint32_t __thiscall ext_00468660(void* self);
-    void __thiscall ext_00472E30(void* self);
-    void* __cdecl ext_00435D00(void* os, const char* str);
-    uint8_t __thiscall ext_00503A20(void* self);
 
     extern float mem_0093E990; // 1000f
     extern uint8_t mem_00AEB918;
@@ -68,7 +57,7 @@ double __thiscall fn_00517E10(void* self, int32_t arg1, double arg2) {
         }
 
         ext_00594750(lift_field<void*>(sim, 0xcc), arg1);
-        ext_00473280(sim, 0);
+        ext_00473280(sim, static_cast<uint32_t>(0));
 
         if (flag != 0 && ext_00468180() != 0 && mem_00AEB918 == 0) {
             void* mgr = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));

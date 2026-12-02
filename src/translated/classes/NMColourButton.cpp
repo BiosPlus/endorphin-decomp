@@ -1,12 +1,9 @@
 // Translated C++20 unit: src/translated/classes/NMColourButton.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0044A470]
 namespace lift_0044A470 {
-extern void* ext_006A6004(HDC hdc); // thunk_MFC80_ord_2367
-extern void ext_006A6172(void* pDC, const RECT* lpRect, COLORREF clr); // thunk_MFC80_ord_2264
-extern void ext_006A5F4A(void* self, void* str); // thunk_MFC80_ord_3761
-extern int ext_006A6010(void* pDC, int nBkMode); // thunk_MFC80_ord_5731
 
 extern uint32_t mem_009256C8; // USER32!DrawFrameControl
 extern uint32_t mem_00925658; // USER32!GetDC
@@ -47,13 +44,13 @@ void fn_0044A470(void* self, void* lpDrawItemStruct) {
     void* pDC = ext_006A6004(wndDc);
 
     COLORREF bgColour = *reinterpret_cast<COLORREF*>(base + 0x54);
-    ext_006A6172(pDC, rcItem, bgColour);
+    ext_006A6172(pDC, rcItem, static_cast<uint32_t>(bgColour));
 
     alignas(8) uint8_t strText[16] = {};
     reinterpret_cast<CtorFn>(static_cast<uintptr_t>(mem_009242FC))(strText);
     ext_006A5F4A(self, strText);
 
-    int oldBkMode = ext_006A6010(pDC, 1);
+    int oldBkMode = (ext_006A6010(pDC, static_cast<uint32_t>(1)), static_cast<int>(0));
 
     auto** vtable = *reinterpret_cast<void***>(pDC);
     auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
@@ -70,7 +67,7 @@ void fn_0044A470(void* self, void* lpDrawItemStruct) {
     setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
     setTextColor(pDC, oldTextColor);
 
-    ext_006A6010(pDC, oldBkMode);
+    ext_006A6010(pDC, static_cast<uint32_t>(oldBkMode));
 
     reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_009242F4))(strText);
 }

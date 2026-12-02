@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_4D0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x004D0AE0] sub_004D0AE0 (13 bytes)
 // @name setField_0x194

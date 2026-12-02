@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/VersionControlDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "VersionControlDialog.h"
 
 // [0x00462560]
@@ -12,11 +13,6 @@ namespace lift_00462560 {
 // @field VersionControlDialog +0x98 void* combo_hwnd
 // @field VersionControlDialog +0xCC uint8_t field_0xCC[1]
 
-extern void __thiscall ext_006A5FC8(void* self); // thunk_MFC80_ord_4580
-extern uint8_t __thiscall ext_00462D10(void* self, int32_t mode); // VersionControlDialog::getByteByMode_00462D10
-extern void __cdecl ext_004A9720(void* arg0, void* out_str); // assignStringFromTableOrDefault
-extern void __thiscall ext_006A6238(void* self, intptr_t index, void* cstr_out); // thunk_MFC80_ord_2899
-extern void __thiscall ext_006A5FDA(void* self, int32_t enable); // thunk_MFC80_ord_2164
 
 extern int mem_00924FE8; // MSVCP80!std::string::string()
 extern int mem_00925694; // USER32!SendMessageA

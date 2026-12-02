@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ViewportManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -42,43 +43,24 @@ namespace lift_00541F30 {
 // @field ViewportManager +0x13e uint8_t field_0x13e
 
 // Known callee 0x0063F530: named-entry finder (node, name, a, b) -> entry pointer or sentinel
-extern void* __thiscall ext_0063F530(void* self, const char* name, uint32_t a, uint32_t b); // findNamedEntryValue_0063F530
 // Known callee 0x0063EFE0: vector lookup by name (self, name) -> item pointer or sentinel
-extern void* __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
 // Known callee 0x0053F5F0: parseIntFromStringProp (out)
-extern void __cdecl ext_0053F5F0(int* out); // parseIntFromStringProp
 // Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
-extern void __thiscall ext_00541220(void* self, DWORD arg1); // ViewportManager::setSplitViewAndRelayout
 // Known callee 0x00427640: checkStringEqualsConst
-extern void __cdecl ext_00427640(void* arg0, void* obj, uint8_t* out); // checkStringEqualsConst
 // Known callee 0x004D0260: sub_004D0260 (self, container)
-extern void ext_004D0260(void* self, void* container); // ViewportManager::parseTwoNamedInts
 // Known callee 0x00427A60: advanceIteratorUntilMatch
-extern void __thiscall ext_00427A60(void* self); // advanceIteratorUntilMatch
 // Known callee 0x005DF5C0: TreeMap::findValue
-extern void* __thiscall ext_005DF5C0(void* self, const char* key); // TreeMap::findValue
 // Known callee 0x00548790: sub_00548790 (self, arg)
-extern void __thiscall ext_00548790(void* self, uint32_t arg); // ViewportManager::loadNamedFloatBlocks_00548790
 // Known callee 0x004275E0: assignVirtualString (dst, obj)
-extern void __cdecl ext_004275E0(void* dst, void* obj); // assignVirtualString
 // Known callee 0x00665010: StringBeginEndDispatch (self)
-extern void* __thiscall ext_00665010(void* self); // StringBeginEndDispatch
 // Known callee 0x006A5C62: thunk_MFC80_ord_762
-extern void* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x00552170: sub_00552170
-extern void __thiscall ext_00552170(void* self, void* a, void* b, void* c); // ViewportManager::ViewportManager
 // Known callee 0x004276D0: sub_004276D0
-extern uint32_t __thiscall ext_004276D0(void* self, void* a, void* b); // derefCheckedIterator
 // Known callee 0x005519A0: sub_005519A0
-extern void __thiscall ext_005519A0(void* self, uint32_t arg); // ViewportManager::InitWithStringF8AndLoadBlocks
 // Known callee 0x005319E0: sub_005319E0 (self, out, str)
-extern void* __thiscall ext_005319E0(void* self, void* out, void* arg_str); // validateStateAndDelegate
 // Known callee 0x004275C0: sub_00421AB0 -> const char* of global mem_0092E4B8
-extern int* __cdecl ext_004275C0(); // getDefaultConstantPtr
 // Known callee 0x00541580: sub_00541580 (self, arg0)
-extern void* __thiscall ext_00541580(void* self, const void* arg0); // ViewportManager::ResolveOrThrowMissing
 // Known callee 0x00540E10: setValueAndNotifyExtent (self, value)
-extern void __thiscall ext_00540E10(void* self, int32_t value); // ViewportManager::setValueAndNotifyExtent
 
 // Data constants / IAT slots
 extern const char* mem_00A9ED84;
@@ -150,22 +132,22 @@ void __thiscall fn_00541F30(void* self, void* xmlNode) {
     }
 
     // Pane list lookup
-    void* listNode = ext_0063F530(node, mem_00A9F3DC, 0, 1);
+    void* listNode = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9F3DC)), 0, 1)));
     listNode = resolve_entry(listNode);
-    void* listEntry = ext_0063EFE0(listNode, mem_00A9FAD0);
+    void* listEntry = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(listNode, mem_00A9FAD0)));
     (void)listEntry;
     ext_0053F5F0(reinterpret_cast<int*>(vm + 0xF8));
     ext_0063EFE0(listNode, mem_00A9F444);
     ext_0053F5F0(reinterpret_cast<int*>(vm + 0x130));
 
     // Split view flag and pane list
-    void* sv = ext_0063EFE0(listNode, mem_00A9F73C);
+    void* sv = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(listNode, mem_00A9F73C)));
     ext_00541220(vm, static_cast<DWORD>(reinterpret_cast<uintptr_t>(sv)));
     ext_00427640(vm + 0x04, sv, vm + 0x1C);
-    void* sv2 = ext_0063EFE0(listNode, mem_00A9F68C);
+    void* sv2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(listNode, mem_00A9F68C)));
     (void)sv2;
 
-    void* item = ext_0063F530(node, mem_00A9ED8C, 0, 1);
+    void* item = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063F530(node, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00A9ED8C)), 0, 1)));
     item = resolve_entry(item);
     ext_004D0260(vm + 0x100, item);
 
@@ -183,18 +165,18 @@ void __thiscall fn_00541F30(void* self, void* xmlNode) {
     }
 
     // Per-pane flags
-    void* sentinel = ext_005DF5C0(vm + 0x10C, mem_00A9ED7C);
+    void* sentinel = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(mem_00A9ED7C), ext_005DF5C0(vm + 0x10C))));
     if (sentinel != nullptr) {
-        ext_00548790(sentinel, 0);
+        ext_00548790(sentinel, reinterpret_cast<void*>(static_cast<uintptr_t>(0)));
     } else {
         ext_00540E10(vm + 0x08, 1);
-        ext_00552170(vm, vm + 0x04, vm + 0x13E, nullptr);
+        ext_00552170(vm, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vm + 0x04)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vm + 0x13E)), 0);
     }
 
     ext_005319E0(vm, vm + 0x44, nullptr);
     ext_00540E10(vm + 0x80, 0);
     ext_00540E10(vm + 0xBC, 0);
-    (void)ext_004275C0();
+    (void)ext_004275C0(static_cast<void*>(nullptr), static_cast<uint32_t>(0));
     (void)mem_00A9F838;
     (void)mem_00A9FA6C;
     (void)mem_00A9F3D8;

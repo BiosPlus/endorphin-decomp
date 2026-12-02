@@ -1,13 +1,10 @@
 // Translated C++20 unit: src/translated/classes/ToolsPropertyPage.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x0045B150]
 namespace lift_0045B150 {
-extern void ext_006A6226(void); // thunk_MFC80_ord_4867
-extern void* ext_00664840(void* out_str, float value); // formatFloatTrimmedString
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
-extern void __thiscall ext_006A5F50(void* self, const char* text); // thunk_MFC80_ord_6067
 
 extern int mem_00925694;  // IAT slot: USER32!SendMessageA
 extern int mem_00924FF0;  // IAT slot: MSVCP80 std::string::c_str
@@ -31,7 +28,7 @@ Fn get_vfunc(void* obj, size_t offset) {
 void set_float_text(void* self, void* data, size_t vfuncOffset, size_t ctrlOffset) {
     float val = get_vfunc<GetFloatFn>(data, vfuncOffset)(data);
     alignas(8) uint8_t strBuf[0x1C];
-    void* s = ext_00664840(strBuf, val);
+    void* s = ext_00664840(reinterpret_cast<std::string*>(strBuf), val);
     auto cStr = reinterpret_cast<CStrFn>(static_cast<uintptr_t>(mem_00924FF0));
     auto strDtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));
     ext_006A5F50(static_cast<char*>(self) + ctrlOffset, cStr(s));

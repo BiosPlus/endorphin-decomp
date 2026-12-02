@@ -1,13 +1,10 @@
 // Translated C++20 unit: src/translated/leaf/tiny_490000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
-extern "C" void __fastcall ext_00491A90(void* self); // destroyAndUnregister
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
 extern "C" int mem_0093EB28;
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 
-extern "C" void __fastcall ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
 // @name scalarDeletingDestructor
 // @summary MSVC scalar deleting destructor: calls sub_00491A90 and frees memory when (flags & 1) is set.
 extern "C" void* __fastcall fn_00491FC0(void* self, int edx_unused, unsigned int flags) {
@@ -19,7 +16,6 @@ extern "C" void* __fastcall fn_00491FC0(void* self, int edx_unused, unsigned int
     return self;
 }
 extern "C" uintptr_t mem_00924FDC;
-extern "C" void __fastcall ext_0049EB50(void* self); // NMData::State::removeNodesMatchingKey
 
 // [0x004947D0] sub_004947D0 (11 bytes)
 // @name Loader<NMData::RigRoot>::~RigRoot>
@@ -44,7 +40,7 @@ extern "C" void __fastcall fn_00496F00(void* self) {
 // @class NMData::State
 // @summary This-adjustor thunk: adjusts `this` by +0xC4 and tail-calls sub_0049EB50.
 extern "C" void __fastcall fn_0049ED30(void* self) {
-    ext_0049EB50(static_cast<char*>(self) + 0xC4);
+    ext_0049EB50(static_cast<char*>(self) + 0xC4, static_cast<uint32_t>(0));
 }
 
 // [0x00492540]
@@ -660,7 +656,6 @@ uintptr_t fn_00493E30(void* self) {
 // [0x00493F00] sub_00493F00 (24 bytes)
 namespace lift_00493F00 {
 // Known callee 0x005304E0: Unknown::DispatchUnlessGated (Returns early if the +0x4C object's vtable slot 14 or the +0x10 object's vtable slot 49 reports true; otherwise tail-dispatches the +0x4C object's vtable slot 32.)
-extern uint32_t ext_005304E0(void* self); // DispatchUnlessGated
 
 // Vtable slot 45 (+0xB4) of the object pointed to by self's first field.
 extern uint32_t ext_vcall_slot45(void* obj);

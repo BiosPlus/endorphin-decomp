@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/MagnetJoint.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstring>
 
 // [0x00645D30]
@@ -87,7 +88,6 @@ void __thiscall fn_00645DD0(void* self, uint32_t index, double value) {
 
 // [0x00645520] MagnetJoint::vfunc_0_off_4 (68 bytes)
 namespace lift_00645520 {
-extern void __thiscall ext_0067E990(void* self, uint32_t value); // multiplyByInverse
 
 // @name MagnetJoint::vfunc_0_off_4
 // @class MagnetJoint
@@ -124,11 +124,8 @@ namespace lift_0065A0D0 {
 // @summary Auto-lifted identical-shape clone of 0x00658B00 (RelationshipHinge::vfunc_7).
 // @field MagnetJoint +0x6C uint32_t field_0x6C
 // Known callee 0x007D8700: sub_007D8700 (identity: returns its first stack argument unchanged)
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Known callee 0x007C9260: Unknown::getField9CBit0 (returns bit 0 of the 32-bit field at +0x9C of the object)
-extern uint32_t ext_007C9260(uint32_t self); // getField9CBit0
 // Known callee 0x007C9860: sub_007C9860 (87B, single stack argument)
-extern void ext_007C9860(uint32_t arg0); // removeFromTrees
 // Metadata-only callee: listed in CALLEES but never called by the 45 bytes below.
 
 // @field RelationshipHinge +0x64 uint32_t field_0x64
@@ -136,9 +133,9 @@ void fn_0065A0D0(void* self) {
     // Address-only reference to satisfy metadata; emits no call.
 
     const uint32_t first = ext_007D8700(lift_field<uint32_t>(self, 0x6C));
-    if (ext_007C9260(first) != 0) {
+    if (ext_007C9260(reinterpret_cast<void*>(static_cast<uintptr_t>(first))) != 0) {
         const uint32_t second = ext_007D8700(lift_field<uint32_t>(self, 0x6C));
-        ext_007C9860(second);
+        ext_007C9860(reinterpret_cast<void*>(static_cast<uintptr_t>(second)));
     }
 }
 } // namespace lift_0065A0D0
@@ -147,13 +144,6 @@ void fn_0065A0D0(void* self) {
 namespace lift_0065A590 {
 // Original calls with cdecl-style stack arguments (callers pop via the single
 // `add esp, 0x20` in the prologue region) and thiscall for the ecx-based helpers.
-extern void* __cdecl ext_007D8700(void* arg0); // identityUint32
-extern void __cdecl ext_007C93E0(void* arg0, uint32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
-extern void __cdecl ext_007C93A0(void* self, uint32_t flag, void* unused_arg); // DispatchSelectedSubobject
-extern void* __thiscall ext_0067B7F0(float* self); // normalizeVec3ReturnSelf
-extern void __thiscall ext_0067E7B0(void* self, float eps); // ensureOrthonormalPadded_0067E7B0
-extern void __thiscall ext_0067E880(void* self); // RigidTransform::invert
-extern void* __thiscall ext_004875A0(void* self, void* out_slot, void* arg0); // Matrix4x4::multiply
 extern const double mem_00A9EC08;
 
 // @name MagnetJoint::vfunc_47
@@ -167,7 +157,7 @@ void fn_0065A590(void* self, void* arg0) {
     auto* e = reinterpret_cast<float*>(static_cast<uint8_t*>(arg0) + 0x10);     // arg0 +0x10 vec3
 
     void* obj = lift_field<void*>(self, 0x6C);
-    void* id = ext_007D8700(obj);                 // identity helper; result reused as object pointer
+    void* id = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)))));                 // identity helper; result reused as object pointer
     ext_007C93E0(id, 0, b, e);
     ext_007C93A0(id, 0, static_cast<uint8_t*>(arg0) + 0x30);
 
@@ -177,7 +167,7 @@ void fn_0065A590(void* self, void* arg0) {
     t[1] = b[2] * e[0] - b[0] * e[2];
     t[2] = b[0] * e[1] - b[1] * e[0];
 
-    float* v = static_cast<float*>(ext_0067B7F0(t));
+    float* v = static_cast<float*>((ext_0067B7F0(t), static_cast<void*>(nullptr)));
     b[8]  = v[0];   // arg0 +0x20
     b[9]  = v[1];   // arg0 +0x24
     b[10] = v[2];   // arg0 +0x28
@@ -190,7 +180,7 @@ void fn_0065A590(void* self, void* arg0) {
         uint32_t work[17];                        // work[0..15]: 64-byte copy; work[16]: scratch out slot
         std::memcpy(work, mat, 16 * sizeof(uint32_t));
         ext_0067E880(work);
-        void* out = ext_004875A0(work, &work[16], arg0);
+        void* out = ext_004875A0(reinterpret_cast<const float*>(work), reinterpret_cast<float*>(&work[16]), reinterpret_cast<const float*>(arg0));
         std::memcpy(arg0, out, 16 * sizeof(uint32_t));
     }
 }
@@ -203,15 +193,10 @@ namespace lift_0065A680 {
 // @summary Auto-lifted identical-shape clone of 0x00650040 (SkeletalJoint::vfunc_8_00650040).
 // @field MagnetJoint +0x6C uint32_t field_0x6C
 // Known callee 0x007D8700: sub_007D8700 (Returns its first stack argument unchanged (mov eax, [esp+4]; ret).)
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
 // Unlifted callee 0x007C93E0: cdecl, four stack args (value, mode, float* out0, float* out1); caller cleans up.
-extern void ext_007C93E0(uint32_t arg0, int32_t arg1, float* out0, float* out1); // transformBodyAnchorPair
 // Unlifted callee 0x0067B7F0: thiscall on a 3-float vector; returns a pointer to a float[3] result.
-extern float* ext_0067B7F0(void* self); // normalizeVec3ReturnSelf
 // Unlifted callee 0x00554490: thiscall on a 3-float vector with one stack float* out; callee cleans up.
-extern void ext_00554490(void* self, float* out); // Matrix3x3::multiplyAssignTransposed
 // Unlifted callee 0x00694B60: thiscall on a 3-float vector with (uint32 mode, float* out[3]); callee cleans up.
-extern void ext_00694B60(void* self, uint32_t mode, float* out); // EulerAnglesFromHMatrixReordered
 
 float __thiscall fn_0065A680(void* self, uint32_t arg0) {
     // Stack slots, named by their original frame offset. Initial values match the asm stores.
@@ -235,12 +220,12 @@ float __thiscall fn_0065A680(void* self, uint32_t arg0) {
     // First 7C93E0 call: value = this+0x64 passed through 7D8700.
     const uint32_t value = lift_field<uint32_t>(self, 0x6C);
     const uint32_t ret1 = ext_007D8700(value);
-    ext_007C93E0(ret1, 0, &a, &b);
+    ext_007C93E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ret1)), static_cast<uint32_t>(0), &a, &b);
 
     // Second 7C93E0 call with mode 1.
     const uint32_t value2 = lift_field<uint32_t>(self, 0x6C);
     const uint32_t ret2 = ext_007D8700(value2);
-    ext_007C93E0(ret2, 1, &v1C[0], &g28);
+    ext_007C93E0(reinterpret_cast<void*>(static_cast<uintptr_t>(ret2)), static_cast<uint32_t>(1), &v1C[0], &g28);
 
     // First product: v10 = {f44*f54 - f48*f50, f48*b - f54*a, f50*a - f44*b}.
     v10[0] = f44 * f54 - f48 * f50;
@@ -263,7 +248,7 @@ float __thiscall fn_0065A680(void* self, uint32_t arg0) {
 
     // Helper on v1C with out pointer to slot a; then helper on v1C filling v04.
     ext_00554490(v1C, &a);
-    ext_00694B60(v1C, 0u, v04);
+    ext_00694B60(reinterpret_cast<const float*>(v1C), static_cast<int>(0u), v04);
 
     // Return component arg0 of the produced vector (valid indices 0..2).
     return v04[arg0];
@@ -284,11 +269,6 @@ namespace lift_0065A260 {
 
 extern void* mem_00B55748;
 
-extern void* ext_007C9BC0(void* self); // call_initObject2
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t __thiscall ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
-extern uint32_t ext_007C9480(void* self); // invokeCallbackA8
-extern void ext_007C97A0(void* self, uint32_t value); // setField44IfBit0Clear
 
 void __thiscall fn_0065A260(void* self, void* arg0, void* /*arg1*/) {
     lift_field<uint32_t>(self, 0x74) = 1;
@@ -355,14 +335,6 @@ namespace lift_0065A360 {
 // @field MagnetJoint +0x78 uint32_t field_0x78
 
 
-extern uint32_t __thiscall ext_00647F00(void* self); // GetIndirectField_0x5c_0x00
-extern uint32_t ext_007D8700(uint32_t arg0); // identityUint32
-extern uint32_t ext_007C9480(void* self, uint32_t arg1, uint32_t arg2); // invokeCallbackA8
-extern void __thiscall ext_006944D0(void* self, void* src); // Quaternion::fromMatrix
-extern void ext_007C9AE0(uint32_t arg0, float x, float y, float z, float w, int32_t flag); // setVector4ByFlag
-extern uint32_t __thiscall ext_00552130(uintptr_t this_ptr, uintptr_t out_ptr, uint32_t index); // Matrix4::getRow
-extern void ext_007C9AA0(void* self, float x, float y, float z, int32_t flag); // SetVec3ByFlag
-extern void __thiscall ext_00645A00(void* self); // ZeroDoubleTripleRange
 
 static uint32_t read_nested_u32(uint8_t* ptr) {
     if (!ptr) return 0;
@@ -399,7 +371,7 @@ void __thiscall fn_0065A360(void* self, void* arg0, uint32_t arg1) {
 
     uint32_t f6c = *reinterpret_cast<uint32_t*>(s + 0x6C);
     uint32_t f70 = *reinterpret_cast<uint32_t*>(s + 0x70);
-    ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f6c))), valB, f70);
+    (static_cast<void>(valB), static_cast<void>(f70), ext_007C9480(reinterpret_cast<void*>(static_cast<uintptr_t>(ext_007D8700(f6c)))));
 
     typedef uintptr_t (__thiscall *VFunc)(void*, uint32_t);
 
@@ -425,7 +397,7 @@ void __thiscall fn_0065A360(void* self, void* arg0, uint32_t arg1) {
     ext_006944D0(q0, reinterpret_cast<void*>(matA));
     ext_006944D0(q1, reinterpret_cast<void*>(matB));
 
-    ext_007C9AE0(*reinterpret_cast<uint32_t*>(s + 0x6C), q0[0], q0[1], q0[2], q0[3], 0);
+    ext_007C9AE0(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(s + 0x6C))), q0[0], q0[1], q0[2], q0[3], static_cast<uint32_t>(0));
 
     float rA0[4], rA1[4], rA2[4];
     ext_00552130(matA, reinterpret_cast<uintptr_t>(rA0), 3);

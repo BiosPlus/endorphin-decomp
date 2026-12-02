@@ -1,9 +1,7 @@
 // Translated C++20 unit: src/translated/TriggeredEventMarkers/auto_tiny.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" void __fastcall ext_004592F0(void* self); // TriggeredEventMarkers::IncarnationMarker::~IncarnationMarker
-extern "C" void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern "C" void __fastcall ext_004593A0(void* self); // TriggeredEventMarkers::Reticule::~Reticule
 
 // [0x00459A70] TriggeredEventMarkers::IncarnationMarker::vfunc_0 (30 bytes)
 // @name TriggeredEventMarkers::IncarnationMarker::vfunc_0

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_500000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <cstring>
 
@@ -100,7 +101,6 @@ extern void __thiscall fn_0050E350(void* self, uint32_t value) {
 namespace lift_0050AD20 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0050AB00(void* self); // applyVectorEntries
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050AD20(void* self) {
@@ -115,7 +115,6 @@ void fn_0050AD20(void* self) {
 namespace lift_0050F180 {
 // @name ForwardToSubobject158
 // @summary Auto-lifted identical-shape clone of 0x005B72E0 (Unknown::ForwardToSubobject158).
-extern void ext_0050F100(void* self); // dumpEntriesAndNotify_0050F100
 
 // @field Unknown +0x158 DWORD field_0x158
 void fn_0050F180(void* self) {
@@ -164,13 +163,12 @@ double fn_0050FA20(void* self) {
 namespace lift_00508C10 {
 // Known callee 0x005087F0: sub_005087F0 (10 bytes). Tail-jumped to with the
 // (possibly rewritten) stack argument still in place.
-extern void __stdcall ext_005087F0(DWORD arg); // setFieldAt0xc
 
 // @name ForwardArgIfAtMost2
 // @summary Forwards its single stdcall argument to sub_005087F0 (tail call) when the argument is <= 2 unsigned; otherwise returns immediately, popping the 4-byte argument.
 void __stdcall fn_00508C10(DWORD arg) {
     if (arg <= 2u) {
-        ext_005087F0(arg);
+        ext_005087F0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg)), static_cast<uint32_t>(0));
         return;
     }
     // Out-of-range: plain stdcall return (callee pops 4 bytes, handled by convention).
@@ -295,7 +293,6 @@ double fn_0050EA10(void* self) {
 // [0x00507EB0] sub_00507EB0 (25 bytes)
 namespace lift_00507EB0 {
 // Known callee 0x005179E0: RangeOwner::destroyOwnedRange (Re-stamps this object's vtable slots, releases the owned pointer range at +0x10, then finalizes the object via ext_0065C660.)
-extern void ext_005179E0(void* self); // RangeOwner::destroyOwnedRange
 extern int mem_0094F860;
 extern int mem_0094F854;
 extern int mem_0094F7FC;

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/leaf/tiny_7E0000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x007EFED0]
 namespace lift_007EFED0 {

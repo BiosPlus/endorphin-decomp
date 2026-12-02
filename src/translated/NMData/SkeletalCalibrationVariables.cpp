@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/SkeletalCalibrationVariables.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -27,7 +28,6 @@ void fn_00622380(std::string* out, void* unused) {
 // [0x006229C0]
 namespace lift_006229C0 {
 // Known callee 0x00487A30: helper taking (out buffer, float a, float b); called once per field.
-extern void ext_00487A30(); // checkRangeOrThrow
 // Key strings passed to the virtual getter (addresses only).
 extern int mem_009771E0; // "m_linearDamping"
 extern int mem_009771CC; // "m_linearStiffness"
@@ -81,9 +81,7 @@ void fn_006229C0(void* self, void* obj) {
 // [0x006224A0] NMData::SkeletalCalibrationVariables::vfunc_26 (310 bytes)
 namespace lift_006224A0 {
 // Known callee 0x006404E0: sub_006404E0 (224B). Thiscall-style: this = arg1 (ecx), one stack arg, returns object pointer in eax.
-extern void* ext_006404E0(void* self, uint32_t a); // createChild_006404E0
 // Known callee 0x0067EF60: sub_0067EF60 (107B). cdecl, four args: (obj, float, uint32, uint32), caller cleans.
-extern void ext_0067EF60(void* obj, float v, uint32_t a, uint32_t b); // setNamedFloatChildren_0067EF60
 
 extern int mem_00A9F27C;
 extern int mem_00A9F780;
@@ -114,7 +112,7 @@ extern int mem_00A9F514;
 // @field NMData::SkeletalCalibrationVariables +0x24 float field_0x24
 // @field NMData::SkeletalCalibrationVariables +0x28 float field_0x28
 void* fn_006224A0(void* self, void* arg1) {
-    void* obj = ext_006404E0(arg1, static_cast<uint32_t>(mem_00A9F27C));
+    void* obj = ext_006404E0(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(mem_00A9F27C))));
 
     ext_0067EF60(obj, lift_field<float>(self, 0x04),
                  static_cast<uint32_t>(mem_00A9F4AC), static_cast<uint32_t>(mem_00A9F780));

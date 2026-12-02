@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/CharacterUpgrader.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x005AA450]
 namespace lift_005AA450 {
@@ -10,21 +11,6 @@ namespace lift_005AA450 {
 // @field CharacterUpgrader +0x48 std::string field_0x48
 
 // SEH frame handler pushed by the prologue; frame setup only, not called in portable code.
-void ext_008A21F9();
-void* ext_0063EFE0(void* self, const char* name);
-bool ext_0045DB50(void* self);
-void* ext_0045DFB0(void* self, uint32_t key);
-void ext_005A9110(void* self);
-void ext_005AA2C0(void* self, void* element);
-void ext_00401D00(void* self, void* str);
-void* ext_006404E0(void* self, const char* name);
-void* ext_005A2FB0(void* self, void* node);
-void* ext_00640110(void* self, const char* name);
-void ext_00427550(void* self, const char* name);
-void ext_00662810(void* self, const void* arg, void* name_obj);
-void ext_0065C660(void* self);
-void ext_005A9970(void* self);
-void* ext_00678500(void* self, void* a, void* b);
 
 extern uint32_t mem_00924FC0;
 extern uint32_t mem_00A9ED98;
@@ -85,15 +71,15 @@ void* fn_005AA450(void* self, void* elem, void* arg2) {
 
     // Look up element by key, fetch its string via vtable slot +8 and compare with this->+0x48.
     {
-        void* obj = ext_0063EFE0(elem, cstr(mem_00A9F838));
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(elem, cstr(mem_00A9F838))));
         void** vt = *reinterpret_cast<void***>(obj);
         reinterpret_cast<vfunc2_fn>(vt[2])(obj, tmp30);
     }
     if (!str_eq(tmp30, s + 0x48)) goto fail_tmp30;
 
-    if (ext_0045DB50(ext_0045DFB0(elem, mem_00A9F288))) {
-        void* o = ext_0063EFE0(elem, cstr(mem_00A9F6C8));
-        if (!ext_0045DB50(o)) goto fail_tmp30;
+    if (((ext_0045DB50(ext_0045DFB0(elem, mem_00A9F288))) != 0)) {
+        void* o = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(elem, cstr(mem_00A9F6C8))));
+        if (!((ext_0045DB50(o)) != 0)) goto fail_tmp30;
     }
 
     {
@@ -120,7 +106,7 @@ void* fn_005AA450(void* self, void* elem, void* arg2) {
         item_slot = item;
         ext_00427550(&item_slot, str_c_str(tmp30));
 
-        void* obj = ext_0063EFE0(elem, cstr(mem_00A9F88C));
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0063EFE0(elem, cstr(mem_00A9F88C))));
         void** vt = *reinterpret_cast<void***>(obj);
         void* name_obj = reinterpret_cast<vfunc2_fn>(vt[2])(obj, tmp4c);
         ext_00662810(child, cstr(mem_00A9F88C), name_obj);
@@ -139,6 +125,6 @@ void* fn_005AA450(void* self, void* elem, void* arg2) {
 fail_tmp30:
     str_dtor(tmp30);
 fail_no_tmp:
-    return ext_00678500(self, elem, arg2);
+    return (static_cast<void>(arg2), ext_00678500(self, elem));
 }
 } // namespace lift_005AA450

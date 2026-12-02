@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/XMLConverter.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00678500]
 namespace lift_00678500 {
@@ -10,7 +11,6 @@ namespace lift_00678500 {
 
 
 extern const char* (__thiscall *mem_00924FF0)(const void*);
-void* __thiscall ext_006404E0(void* self, const char* name);
 
 void* __stdcall fn_00678500(void* self, void* target) {
     const char* name = mem_00924FF0(static_cast<const char*>(self) + 0x4);

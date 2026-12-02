@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/NMMatrixStackManager.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMMatrixStackManager.h"
 #include <cstring>
 
@@ -195,7 +196,6 @@ void fn_0054EBB0(void* self, const float* src) {
 // [0x0054EEF0] NMMatrixStackManager::vfunc_2 (88 bytes)
 namespace lift_0054EEF0 {
 // Known callee 0x00484E90: Vector::PushBack64Block_00484E90 (Appends one 64-byte block to a Vector of 64-byte elements: if capacity allows, calls the slot helper at the end pointer and advances end by 0x40; otherwise validates the range and calls the grow/insert helper.)
-extern void ext_00484E90(void* self, const void* block); // Vector::PushBack64Block_00484E90
 // IAT slot for MSVCR80!_invalid_parameter_noinfo (value read at runtime).
 extern int mem_00925134; // "P{b"
 
@@ -229,7 +229,7 @@ void fn_0054EEF0(void* self) {
                 sizeof(block));
 
     void* vec = static_cast<uint8_t*>(self) + 4;
-    ext_00484E90(vec, block);
+    ext_00484E90(vec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(block)));
 }
 } // namespace lift_0054EEF0
 
@@ -237,7 +237,6 @@ void fn_0054EEF0(void* self) {
 namespace lift_0054EA80 {
 extern uintptr_t mem_00925134; // "P{b"
 extern uintptr_t mem_009254B4; // "|vb"
-extern void* __thiscall ext_004875A0(void* self, void* out_buf, const void* mat); // Matrix4x4::multiply
 
 // @name NMMatrixStackManager::vfunc_4
 // @class NMMatrixStackManager
@@ -278,7 +277,7 @@ void __thiscall fn_0054EA80(void* self, void* mat) {
     }
 
     uint32_t temp_buf[16];
-    void* res = ext_004875A0(mat, temp_buf, reinterpret_cast<const void*>(static_cast<uintptr_t>(top)));
+    void* res = ext_004875A0(reinterpret_cast<const float*>(mat), reinterpret_cast<float*>(temp_buf), reinterpret_cast<const float*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(top))));
     std::memcpy(reinterpret_cast<void*>(static_cast<uintptr_t>(top2)), res, 0x40);
 
     uint32_t end3 = lift_field<uint32_t>(self, lifted_layout::NMMatrixStackManager_Fields::kOffset_end);

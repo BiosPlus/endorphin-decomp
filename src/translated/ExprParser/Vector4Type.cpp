@@ -1,9 +1,8 @@
 // Translated C++20 unit: src/translated/ExprParser/Vector4Type.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ExprParser_Vector4Type.h"
 
-extern "C" void ext_00672150(void* self, const char* src, int flag); // call_initStaticObjectTable
-extern "C" void ext_0053B470(); // scaleVec4
 
 // [0x0066B860] ExprParser::Vector4Type::vfunc_43 (57 bytes)
 // @name ExprParser::Vector4Type::vfunc_43
@@ -125,7 +124,6 @@ void fn_0066B8E0(void* ecx_unused, void* arg1, void* ctx) {
 
 // [0x0066D190] ExprParser::Vector4Type::vfunc_50 (49 bytes)
 namespace lift_0066D190 {
-extern void ext_004D02B0(void* self, float* dst, const float* src, const char* name); // ExprParser::Vector4Type::checkVec4AgainstLimitWithContext
 extern const char mem_0098B18C[]; // "Vector4Value"
 
 // @name ExprParser::Vector4Type::vfunc_50
@@ -152,7 +150,7 @@ void fn_0066D190(void* dstHolder, void* srcHolder, void* c, void* d) {
 
     // Hand off to the helper; the original passes the address of the third
     // argument slot as its implicit `this`.
-    ext_004D02B0(&c, dst, src, mem_0098B18C);
+    (static_cast<void>(mem_0098B18C), ext_004D02B0(&c, dst, src));
 }
 } // namespace lift_0066D190
 
@@ -164,7 +162,6 @@ namespace lift_0066B990 {
 // @field ExprParser::Vector4Type +0x00 float* data
 
 // sub_00547820: thiscall (ecx = dst float*), stack args: &temp, source value; returns const float* to 4 floats.
-extern float* ext_00547820(float* self, float* temp, const float* value); // Vec3::cross
 
 // Stdcall: arg1 = this (Vector4Type*), arg2 = source operand; ret 8.
 // Source operand field +0x04 is the inner object whose vtable slot 6 (+0x18) yields a const float*.
@@ -187,16 +184,14 @@ void __stdcall ExprParser_Vector4Type_vfunc_46(void* self, void* src) {
 
 // [0x006710B0] ExprParser::Vector4Type::vfunc_0 (35 bytes)
 namespace lift_006710B0 {
-extern void __thiscall ext_00672150(void* self, int32_t value); // call_initStaticObjectTable
 
 // @name ExprParser::Vector4Type::vfunc_0
 // @class ExprParser::Vector4Type
 // @summary Auto-lifted identical-shape clone of 0x0066AE10 (ExprParser::IntType::vfunc_0).
-extern void ext_00672150(void* self, int32_t value, int32_t zero); // call_initStaticObjectTable
 
 void* fn_006710B0(void* self, const int32_t* src) {
     const int32_t value = *src;
-    ext_00672150(self, value, 0);
+    (static_cast<void>(0), ext_00672150(self, reinterpret_cast<void*>(static_cast<uintptr_t>(value))));
     return self;
 }
 } // namespace lift_006710B0

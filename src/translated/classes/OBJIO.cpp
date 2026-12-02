@@ -1,10 +1,9 @@
 // Translated C++20 unit: src/translated/classes/OBJIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // sub_00640390: thiscall(ecx=object, key, flags) -> resolved pointer (eax)
-extern "C" void* ext_00640390(void* object, const char* key, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 // NMFileIO::vfunc_3: thiscall(ecx=this, arg) (stdcall-style, callee cleans stack)
-extern "C" void ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
 // String constant pushed at 0x92FE24
 extern "C" const char mem_0092FE24[]; // "OBJ"
 
@@ -13,7 +12,7 @@ extern "C" const char mem_0092FE24[]; // "OBJ"
 // @class OBJIO
 // @summary Resolves a pointer from the argument object via sub_00640390 using the constant key at 0x92FE24, forwards it to NMFileIO::vfunc_3 on this, and returns the argument.
 void* fn_005731A0(void* self, void* arg) {
-    void* resolved = ext_00640390(arg, mem_0092FE24, 0);
+    void* resolved = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, mem_0092FE24, 0)));
     ext_00553720(self, resolved);
     return arg;
 }
@@ -27,19 +26,6 @@ void* fn_005731A0(void* self, void* arg) {
 // @field OBJIO +0x3d0 uint32_t field_0x3d0
 // @field OBJIO +0x420 uint32_t field_0x420
 
-extern "C" uint32_t ext_00403560(uint32_t, uint32_t); // StringExceptionWithMember::ctor
-extern "C" uint32_t ext_00435D00(uint32_t, uint32_t); // ostreamInsertCString
-extern "C" float ext_00554D40(uint32_t, float); // UnitScaleDivideByField
-extern "C" void ext_00573550(uint32_t, uint32_t, uint32_t); // OBJIO::splitAndDispatchKey_00573550
-extern "C" uint8_t ext_00573EB0(uint32_t, uint32_t, uint32_t); // ObjLoader::parseObjStream
-extern "C" void ext_00587920(uint32_t, uint32_t, uint32_t); // Node::addChild
-extern "C" uint32_t ext_005B11D0(uint32_t, uint32_t); // getElementPtr
-extern "C" void ext_005B18E0(uint32_t, uint32_t); // AssignStringAndSetFlag
-extern "C" void ext_005B5A70(uint32_t, uint32_t); // setKindByName_005B5A70
-extern "C" uint32_t ext_006201B0(uint32_t); // ctor_006201B0
-extern "C" void ext_0067E650(uint32_t); // initTransformFromFloat
-extern "C" uint32_t ext_006A5C62(uint32_t); // thunk_MFC80_ord_762
-extern "C" void ext_006A6DD2(uint32_t, uint32_t); // thunk_MSVCR80__CxxThrowException
 
 extern uint32_t mem_00924E90;
 extern uint32_t mem_00924E98;
@@ -86,22 +72,22 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
         uint32_t res = reinterpret_cast<str_concat_pchar_str_fn>(static_cast<uintptr_t>(mem_00924FCC))(tmp_ptr, 0x00959848, arg0);
         reinterpret_cast<str_concat_str_pchar_fn>(static_cast<uintptr_t>(mem_00924ECC))(msg_ptr, res, 0x00941F08);
         reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_ptr);
-        ext_00403560(exc_ptr, msg_ptr);
+        ext_00403560(reinterpret_cast<void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(msg_ptr)));
         *reinterpret_cast<uint32_t*>(exc_buf) = 0x009570DC;
-        ext_006A6DD2(exc_ptr, 0x009F8908);
+        ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009F8908)));
         return;
     }
 
-    uint32_t os = ext_00435D00(mem_00924FA0, 0x009598EC);
+    uint32_t os = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_00435D00(reinterpret_cast<void*>(static_cast<uintptr_t>(mem_00924FA0)), reinterpret_cast<const char*>(static_cast<uintptr_t>(0x009598EC)))));
     using ostream_manip_fn = uint32_t (__thiscall*)(uint32_t, uint32_t);
     reinterpret_cast<ostream_manip_fn>(static_cast<uintptr_t>(mem_00924E98))(os, mem_00924E90);
 
-    float scale = ext_00554D40(this_ptr + 0x5C, 1.0f);
+    float scale = ext_00554D40(reinterpret_cast<void*>(static_cast<uintptr_t>(this_ptr + 0x5C)), 1.0f);
 
-    uint32_t raw_obj = ext_006A5C62(0x1A0);
-    uint32_t obj = (raw_obj != 0) ? ext_006201B0(raw_obj) : 0;
+    uint32_t raw_obj = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006A5C62(0x1A0)));
+    uint32_t obj = (raw_obj != 0) ? static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_006201B0(reinterpret_cast<void*>(static_cast<uintptr_t>(raw_obj))))) : 0;
 
-    ext_00573550(this_ptr, obj, arg0);
+    (static_cast<void>(arg0), ext_00573550(reinterpret_cast<void*>(static_cast<uintptr_t>(this_ptr)), obj));
 
     uint32_t vtable = *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(obj));
     using get_sub_fn = uint32_t (__thiscall*)(uint32_t);
@@ -111,18 +97,18 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
     uint32_t str_ptr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(str_buf));
 
     reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, "Mesh");
-    ext_005B5A70(sub, str_ptr);
+    ext_005B5A70(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)), reinterpret_cast<const char*>(static_cast<uintptr_t>(str_ptr)));
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 
-    *reinterpret_cast<float*>(static_cast<uintptr_t>(ext_005B11D0(sub, 2))) = scale;
-    *reinterpret_cast<float*>(static_cast<uintptr_t>(ext_005B11D0(sub, 1))) = scale;
-    *reinterpret_cast<float*>(static_cast<uintptr_t>(ext_005B11D0(sub, 0))) = scale;
+    *reinterpret_cast<float*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005B11D0(static_cast<uintptr_t>(sub), 2))))) = scale;
+    *reinterpret_cast<float*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005B11D0(static_cast<uintptr_t>(sub), 1))))) = scale;
+    *reinterpret_cast<float*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ext_005B11D0(static_cast<uintptr_t>(sub), 0))))) = scale;
 
     reinterpret_cast<str_ctor_fn>(static_cast<uintptr_t>(mem_00924FE4))(str_ptr, "meshImport");
-    ext_005B18E0(sub, str_ptr);
+    ext_005B18E0(reinterpret_cast<void*>(static_cast<uintptr_t>(sub)), reinterpret_cast<const void*>(static_cast<uintptr_t>(str_ptr)));
     reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(str_ptr);
 
-    uint8_t ok = ext_00573EB0(this_ptr, sub, ifs);
+    uint8_t ok = static_cast<uint8_t>(ext_00573EB0(reinterpret_cast<void*>(static_cast<uintptr_t>(this_ptr)), reinterpret_cast<void*>(static_cast<uintptr_t>(sub)), reinterpret_cast<void*>(static_cast<uintptr_t>(ifs))));
     using ifstream_dtor_fn = void (__thiscall*)(uint32_t);
     using ifstream_close_fn = void (__thiscall*)(uint32_t);
     reinterpret_cast<ifstream_close_fn>(static_cast<uintptr_t>(mem_009250C8))(ifs);
@@ -138,9 +124,9 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
         uint32_t res = reinterpret_cast<str_concat_pchar_str_fn>(static_cast<uintptr_t>(mem_00924FCC))(tmp_ptr, 0x00959898, arg0);
         reinterpret_cast<str_concat_str_pchar_fn>(static_cast<uintptr_t>(mem_00924ECC))(msg_ptr, res, 0x00941F08);
         reinterpret_cast<str_dtor_fn>(static_cast<uintptr_t>(mem_00924FF4))(tmp_ptr);
-        ext_00403560(exc_ptr, msg_ptr);
+        ext_00403560(reinterpret_cast<void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(msg_ptr)));
         *reinterpret_cast<uint32_t*>(exc_buf) = 0x009570DC;
-        ext_006A6DD2(exc_ptr, 0x009F8908);
+        ext_006A6DD2(reinterpret_cast<const void*>(static_cast<uintptr_t>(exc_ptr)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009F8908)));
         return;
     }
 
@@ -153,10 +139,10 @@ extern "C" void fn_005746E0(uint32_t this_ptr, uint32_t arg0) {
             *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr + 0x420)),
             mem_00957768
         );
-        ext_0067E650(res);
+        ext_0067E650(reinterpret_cast<void*>(static_cast<uintptr_t>(res)), 0.0f);
     }
 
-    ext_00587920(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr + 0x3D0)), obj, 1);
+    ext_00587920(reinterpret_cast<void*>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(this_ptr + 0x3D0)))), reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), static_cast<uint8_t>(1));
 
     reinterpret_cast<ifstream_dtor_fn>(static_cast<uintptr_t>(mem_009250CC))(ifs);
 }

@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/classes/GWCPropertiesCtrl.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "GWCPropertiesCtrl.h"
 
 // [0x006A7A60] GWCPropertiesCtrl::vfunc_22 (37 bytes)
 namespace lift_006A7A60 {
 // Known callee 0x006A5CE0: thunk_MFC80_ord_5200 (IAT jump thunk forwarding to MFC80!ord_5200.)
-extern void ext_006A5CE0(void* self); // thunk_MFC80_ord_5200
 // Known callee 0x006A5EA2: thunk_MFC80_ord_4115 (IAT jump thunk forwarding to MFC80!ord_4115.)
-extern void ext_006A5EA2(void* self, uint32_t a, uint32_t b, uint32_t c); // thunk_MFC80_ord_4115
 
 // @name GWCPropertiesCtrl::vfunc_22
 // @class GWCPropertiesCtrl
@@ -38,12 +37,6 @@ namespace lift_006A83E0 {
     extern uint32_t mem_009242F4; // MFC80!ord_578 (CStringT::~CStringT)
     extern uint32_t mem_00925620; // USER32!ReleaseDC
 
-    int32_t* __thiscall ext_004077E0(void* self, int32_t* out_size, void* str);
-    void* __thiscall ext_006A5EC6(void* self, void* obj);
-    void __thiscall ext_006A6190(void* self, void* hdc);
-    void __thiscall ext_006A619C(void* self);
-    void __thiscall ext_006A61A2(void* self);
-    void* __thiscall ext_00872778(void* self);
 
 void __thiscall fn_006A83E0(void* self) {
     if (lift_field<int32_t>(self, 0xE8) != -1) {
@@ -92,8 +85,6 @@ namespace lift_006AC160 {
 // @field GWCPropertiesCtrl +0x54 uint32_t field_0x54
 // @field GWCPropertiesCtrl +0x100 int32_t field_0x100
 
-extern void __thiscall ext_006A8980(void* self); // releaseMember100
-extern void __thiscall ext_006AA920(void* self, uint32_t* pArg1); // updateNodeClientRect
 
 using InvalidateRect_t = int32_t(__stdcall*)(void* hWnd, const void* lpRect, int32_t bErase);
 extern InvalidateRect_t mem_00925688;
@@ -121,16 +112,10 @@ void __thiscall fn_006AC160(void* self, uint32_t arg1, uint8_t arg2) {
 // [0x006AC020] GWCPropertiesCtrl::vfunc_66 (305 bytes)
 namespace lift_006AC020 {
 // Known callee 0x006AD120: get_field_0x20 (Returns the 32-bit field at offset 0x20, or 0 if self is null.)
-extern uint32_t ext_006AD120(uint32_t self); // get_field_0x20
 // Known callee 0x006AD110: sub_006AD110_getField24 (Returns the 32-bit value at offset +0x24 if the pointer is non-null, otherwise 0.)
-extern uint32_t ext_006AD110(uint32_t self); // getField24OrZero
 // Known callee 0x006ABF70: RectOwner::setOwnerAndRefresh (Swaps the owner object at +0x54 (releasing the old one via sub_006ACF90 and re-acquiring the new one), refreshes its client-rect bookkeeping, then invalidates the window at +0x20 if present.)
-extern void ext_006ABF70(void* self, uint32_t arg); // RectOwner::setOwnerAndRefresh
 // Known callee 0x006A60D0: thunk_MFC80_ord_5833 (IAT jump thunk forwarding to MFC80!ord_5833.)
-extern void ext_006A60D0(uint32_t self); // thunk_MFC80_ord_5833
-extern uint8_t ext_006AD0D0(uint32_t self); // getByteField41
 // Known callee 0x006A5DA0: thunk_MFC80_ord_5214 (IAT jump thunk forwarding to MFC80!ord_5214.)
-extern int32_t ext_006A5DA0(void* self, void* arg); // thunk_MFC80_ord_5214
 extern int mem_00925694;
 extern int mem_009256E4;
 extern int mem_00B5D1F4;
@@ -178,7 +163,7 @@ int fn_006AC020(void* self, void* msg) {
                 r = ext_006AD120(f54);
                 fallback = lift_field<uint32_t>(self, 0x58);
             }
-            ext_006ABF70(self, r != 0 ? r : fallback);
+            ext_006ABF70(self, reinterpret_cast<void*>(static_cast<uintptr_t>(r != 0 ? r : fallback)));
 
             uint32_t w = lift_field<uint32_t>(self, 0x100);
             if (w != 0) {
@@ -188,7 +173,7 @@ int fn_006AC020(void* self, void* msg) {
                 if (res != -1) {
                     uint32_t w2 = lift_field<uint32_t>(self, 0x100);
                     lift_field<uint32_t>(msg, 0) = (w2 != 0) ? lift_field<uint32_t>(P(w2), 0x20) : 0;
-                    ext_006A60D0(lift_field<uint32_t>(self, 0x100));
+                    ext_006A60D0(reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x100))));
                 }
             }
             return 1;
@@ -196,7 +181,7 @@ int fn_006AC020(void* self, void* msg) {
     } else if (lift_field<uint32_t>(msg, 4) == 0x20a) {
         // WM_MOUSEWHEEL
         uint32_t f54 = lift_field<uint32_t>(self, 0x54);
-        if (f54 != 0 && ext_006AD0D0(f54) != 0) {
+        if (f54 != 0 && ext_006AD0D0(reinterpret_cast<void*>(static_cast<uintptr_t>(f54))) != 0) {
             uint32_t w = lift_field<uint32_t>(self, 0x100);
             lift_field<uint32_t>(msg, 0) = (w != 0) ? lift_field<uint32_t>(P(w), 0x20) : 0;
         }
@@ -208,13 +193,6 @@ int fn_006AC020(void* self, void* msg) {
 
 // [0x006AACE0]
 namespace lift_006AACE0 {
-extern uint8_t __thiscall ext_006AD090(void* self); // ReadF8ObjectByte12C
-extern uint32_t __thiscall ext_006ACFB0(void* self); // getIntField10
-extern void* __thiscall ext_006A89B0(void* self, uint32_t targetId); // findItemByIdInArray
-extern void __thiscall ext_006A6790(void* self, int32_t nNewSize, int32_t nGrowBy); // thunk_MFC80_ord_6005
-extern void __thiscall ext_006A8980(void* self); // releaseMember100
-extern void __thiscall ext_006AA2E0(void* self); // TreeListView::updateScrollBarAndSelection
-extern void ext_006A60EE(void); // thunk_MFC80_ord_1185
 
 extern int (__stdcall *mem_0092557C)(void* hWnd, int nBar, int nPos, int bRedraw);
 extern int (__stdcall *mem_00925688)(void* hWnd, const void* lpRect, int bErase);
@@ -256,7 +234,7 @@ void __thiscall fn_006AACE0(void* self) {
     int32_t count1 = lift_field<int32_t>(self, 0x7C);
     for (int32_t i = 0; i < count1; ++i) {
         if (i < 0 || i >= lift_field<int32_t>(self, 0x7C)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
         void** arr1 = lift_field<void**>(self, 0x78);
@@ -271,16 +249,16 @@ void __thiscall fn_006AACE0(void* self) {
     int32_t count2 = lift_field<int32_t>(self, 0x90);
     for (int32_t j = 0; j < count2; ++j) {
         if (j < 0 || j >= lift_field<int32_t>(self, 0x90)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
         void** arr2 = lift_field<void**>(self, 0x8C);
         void* elem = arr2[j];
-        uint32_t id = ext_006ACFB0(elem);
+        uint32_t id = static_cast<uint32_t>(ext_006ACFB0(elem));
         ext_006A89B0(self, id);
 
         if (j >= lift_field<int32_t>(self, 0x90)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
             return;
         }
         void* elem2 = lift_field<void**>(self, 0x8C)[j];
@@ -311,27 +289,6 @@ void __thiscall fn_006AACE0(void* self) {
 
 // [0x006AAE10]
 namespace lift_006AAE10 {
-extern void* __cdecl ext_006AEC60(void); // GWCCategoryItem::vfunc_0
-extern int __thiscall ext_006A63BE(void* self, void* runtimeClass); // thunk_MFC80_ord_3952
-extern void* __cdecl ext_006B2AB0(void); // GWCHotLinkItem::vfunc_0
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void* __thiscall ext_006B2AF0(void* self, const void* src); // CopyCtor_006B2AF0
-extern void* __thiscall ext_006AD2E0(void* self, void* src); // copyConstructWithRefs
-extern void __thiscall ext_006A6796(void* self, int32_t index, void* elem); // thunk_MFC80_ord_5714
-extern void* __thiscall ext_006AD100(void* self); // getIntField28
-extern void* __thiscall ext_006AD010(void* self, void* outStr); // getDeviceContext
-extern void __thiscall ext_00872784(void* self, int32_t index, int32_t count); // thunk_MFC80_ord_5444
-extern void __thiscall ext_006A67E4(void* self, int32_t index, void* elem, int32_t count); // thunk_MFC80_ord_3863
-extern uint8_t __thiscall ext_006AD090(void* self); // ReadF8ObjectByte12C
-extern void* __thiscall ext_006ACFD0(void* self); // getField0x1COrZero
-extern void* __thiscall ext_006AD190(void* self); // SymbolContainer::vfunc_11
-extern void __cdecl ext_006A60EE(void); // thunk_MFC80_ord_1185
-extern void __thiscall ext_006AD0E0(void* self, int32_t value); // setField28IfNonNull
-extern void __thiscall ext_006AD0F0(void* self, uint32_t value); // setField2C
-extern void __thiscall ext_006AD070(void* self, uint32_t value); // setDwordField20IfNonNull
-extern void __thiscall ext_006AD080(void* self, int32_t value); // setField24IfNonNull
-extern void __thiscall ext_006A8980(void* self); // releaseMember100
-extern void __thiscall ext_006AA2E0(void* self); // TreeListView::updateScrollBarAndSelection
 
 extern uint32_t mem_00924300;
 extern uint32_t mem_00924C90;
@@ -368,7 +325,7 @@ void __thiscall fn_006AAE10(void* self) {
     *(void**)(s + 0x70) = tail;
 
     while (item != nullptr) {
-        if (ext_006A63BE(item, ext_006AEC60()) != 0) {
+        if (static_cast<int>(ext_006A63BE(item, ext_006AEC60())) != 0) {
             if (ext_006AD090(item) != 0) {
                 item = ext_006AD100(item);
                 continue;
@@ -389,7 +346,7 @@ void __thiscall fn_006AAE10(void* self) {
         }
 
         void* copy = nullptr;
-        if (ext_006A63BE(item, ext_006B2AB0()) != 0) {
+        if (static_cast<int>(ext_006A63BE(item, ext_006B2AB0())) != 0) {
             void* mem = ext_006A5C62(0x5C);
             if (mem != nullptr) {
                 copy = ext_006B2AF0(mem, item);
@@ -412,14 +369,14 @@ void __thiscall fn_006AAE10(void* self) {
         for (int32_t j = 0; j < innerLimit; ++j) {
             int32_t arrCount = *(int32_t*)(s + 0x90);
             if (j < 0 || j >= arrCount) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             void** arrData = *(void***)(s + 0x8C);
             void* item0 = arrData[j];
 
             int32_t j1 = j + 1;
             if (j1 < 0 || j1 >= *(int32_t*)(s + 0x90)) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             arrData = *(void***)(s + 0x8C);
             void* item1 = arrData[j1];
@@ -453,7 +410,7 @@ void __thiscall fn_006AAE10(void* self) {
 
     for (int32_t idx = 0; idx < *(int32_t*)(s + 0x90); ++idx) {
         if (idx < 0 || idx >= *(int32_t*)(s + 0x90)) {
-            ext_006A60EE();
+            ext_006A60EE(static_cast<void*>(nullptr));
         }
         void* cur = (*(void***)(s + 0x8C))[idx];
 
@@ -466,29 +423,29 @@ void __thiscall fn_006AAE10(void* self) {
         if (idx < *(int32_t*)(s + 0x90) - 1) {
             int32_t nextIdx = idx + 1;
             if (nextIdx < 0 || nextIdx >= *(int32_t*)(s + 0x90)) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             void* nextItem = (*(void***)(s + 0x8C))[nextIdx];
-            ext_006AD0E0(cur, (int32_t)(uintptr_t)nextItem);
+            ext_006AD0E0(cur, reinterpret_cast<void*>(static_cast<uintptr_t>((int32_t)(uintptr_t)nextItem)));
         }
 
         if (idx > 0) {
             int32_t prevIdx = idx - 1;
             if (prevIdx < 0 || prevIdx >= *(int32_t*)(s + 0x90)) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             void* prevItem = (*(void***)(s + 0x8C))[prevIdx];
-            ext_006AD0F0(cur, (uint32_t)(uintptr_t)prevItem);
+            ext_006AD0F0(cur, static_cast<DWORD>((uint32_t)(uintptr_t)prevItem));
         }
 
         for (int32_t k = idx + 1; k < *(int32_t*)(s + 0x90); ++k) {
             if (k < 0 || k >= *(int32_t*)(s + 0x90)) {
-                ext_006A60EE();
+                ext_006A60EE(static_cast<void*>(nullptr));
             }
             void* cand = (*(void***)(s + 0x8C))[k];
             if (ext_006AD090(cand) != 0) {
                 ext_006AD070(cur, (uint32_t)(uintptr_t)cand);
-                ext_006AD080(cand, (int32_t)(uintptr_t)cur);
+                ext_006AD080(cand, static_cast<uint32_t>((int32_t)(uintptr_t)cur));
                 break;
             }
         }

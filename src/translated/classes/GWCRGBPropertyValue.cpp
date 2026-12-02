@@ -1,12 +1,11 @@
 // Translated C++20 unit: src/translated/classes/GWCRGBPropertyValue.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdio>
 
 // [0x006B3C40]
 namespace lift_006B3C40 {
 extern uint32_t mem_0092563C;
-extern void ext_006A6172(void); // thunk_MFC80_ord_2264
-extern void ext_006A61C6(void); // thunk_MFC80_ord_2075
 
 // @name GWCRGBPropertyValue::vfunc_1
 // @class GWCRGBPropertyValue
@@ -59,8 +58,6 @@ namespace lift_006B3AC0 {
 // @field GWCRGBPropertyValue +0x34 uint8_t field_0x34
 // @field GWCRGBPropertyValue +0x40 uint32_t* field_0x40
 
-extern void ext_006A5C5C(uint32_t arg); // thunk_MFC80_ord_764
-extern uint32_t* ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 
 struct GWCRGBPropertyValue_vfunc5_view {
     uint8_t  pad0[0x04];
@@ -74,14 +71,14 @@ struct GWCRGBPropertyValue_vfunc5_view {
 void GWCRGBPropertyValue_vfunc_5(GWCRGBPropertyValue_vfunc5_view* self, uint32_t arg1, uint8_t arg2)
 {
     if (self->field_0x34 == 1 && self->field_0x04 == 0x64) {
-        ext_006A5C5C(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->field_0x40)));
+        ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self->field_0x40)))));
     }
 
     self->field_0x34 = arg2;
 
     if (arg2 != 0) {
         if (self->field_0x04 == 0x64) {
-            uint32_t* p = ext_006A5C62(4);
+            uint32_t* p = reinterpret_cast<uint32_t*>(ext_006A5C62(4));
             if (p != nullptr) {
                 *p = 0;
                 self->field_0x40 = p;

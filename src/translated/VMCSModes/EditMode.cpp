@@ -1,13 +1,11 @@
 // Translated C++20 unit: src/translated/VMCSModes/EditMode.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "VMCSModes_EditMode.h"
 
 // [0x004F2F90] VMCSModes::EditMode::vfunc_109 (137 bytes)
 namespace lift_004F2F90 {
 // Known callee 0x00530290: Unknown::selectIndex3Adjusted (Selects index arg0 (remapping 3 to 7 when the field at +0x88 already equals 3), stores it at +0x70, updates the container at +0x38, then invokes vtable slot 0x154 on the object at +0x10.)
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern void* ext_006AD190(void* self); // SymbolContainer::vfunc_11
-extern void ext_00666120(void* self); // clearAndDestroyObject
 extern int mem_009542B8;
 
 // Vtable-dispatched member signatures (thiscall on MSVC; empty macro on portable builds).
@@ -66,12 +64,6 @@ namespace lift_004F38D0 {
 // @summary Renders or updates edit mode geometry with optional highlight color under a scoped lock/stop-request guard.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec4); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern uint8_t mem_00AD89B4[];
 extern uint8_t mem_009324A4[];
@@ -97,7 +89,7 @@ void fn_004F38D0(void* self, uint32_t arg0) {
         0.0f,
         1.0f,
     };
-    ext_005B5810(geom, 4, color1);
+    ext_005B5810(geom, static_cast<uint32_t>(4), reinterpret_cast<const float*>(color1));
 
     if ((arg0 & 0xFFu) != 0) {
         float color2[4] = {
@@ -109,7 +101,7 @@ void fn_004F38D0(void* self, uint32_t arg0) {
         ext_005B1B60(geom, color2);
     }
 
-    ext_004F3690(self, geom, arg0, 0);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), arg0, static_cast<uint8_t>(0));
     ext_005B1870(geom);
 
     if (guard_obj != nullptr) {
@@ -135,12 +127,6 @@ extern const float mem_009324A4; // 0.5f
 extern const float mem_00940694; // 0.2f
 extern const float mem_0094CBE0; // 0.25f
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t type, const float* params); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const float* vec4); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg1, int32_t arg2); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 void fn_004F39F0(void* self, uint32_t arg1) {
     void* field08 = lift_field<void*>(self, 0x08);
@@ -156,14 +142,14 @@ void fn_004F39F0(void* self, uint32_t arg1) {
 
     alignas(16) uint8_t geom[0x4C];
     float params[3] = { mem_009324A4, 1.0f, 1.0f };
-    ext_005B5810(geom, 5, params);
+    ext_005B5810(geom, static_cast<uint32_t>(5), params);
 
     if ((arg1 & 0xFFu) != 0) {
         float color[4] = { mem_00940694, mem_0094CBE0, mem_0094CBE0, 1.0f };
-        ext_005B1B60(geom, color);
+        ext_005B1B60(geom, static_cast<const void*>(color));
     }
 
-    ext_004F3690(self, geom, arg1, 0);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), arg1, static_cast<uint8_t>(0));
     ext_005B1870(geom);
 
     if (controller != nullptr) {
@@ -179,10 +165,6 @@ void fn_004F39F0(void* self, uint32_t arg1) {
 // [0x004F48D0] VMCSModes::EditMode::vfunc_23 (159 bytes)
 namespace lift_004F48D0 {
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_004732F0(void* self); // VMCSModes::EditMode::lockedDispatch_004732F0
-extern void ext_0046F930(void* self); // RequestStop
 extern int32_t mem_00AD89B4;
 
 // @name VMCSModes::EditMode::vfunc_23
@@ -221,10 +203,6 @@ namespace lift_004F4970 {
 // @summary Auto-lifted identical-shape clone of 0x004F48D0 (VMCSModes::EditMode::vfunc_23).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_00473430(void* self); // VMCSModes::EditMode::lockedDispatch
-extern void ext_0046F930(void* self); // RequestStop
 extern int32_t mem_00AD89B4;
 
 // @field VMCSModes::EditMode +0x08 void* field_0x08
@@ -260,10 +238,6 @@ namespace lift_004F4A10 {
 // @summary Auto-lifted identical-shape clone of 0x004F48D0 (VMCSModes::EditMode::vfunc_23).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_00473390(void* self); // lockedDispatch_00473390
-extern void ext_0046F930(void* self); // RequestStop
 extern int32_t mem_00AD89B4;
 
 // @field VMCSModes::EditMode +0x08 void* field_0x08
@@ -299,10 +273,6 @@ namespace lift_004F4AB0 {
 // @summary Auto-lifted identical-shape clone of 0x004F48D0 (VMCSModes::EditMode::vfunc_23).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_004734D0(void* self); // lockedDispatch
-extern void ext_0046F930(void* self); // RequestStop
 extern int32_t mem_00AD89B4;
 
 // @field VMCSModes::EditMode +0x08 void* field_0x08
@@ -334,12 +304,6 @@ void fn_004F4AB0(void* self) {
 // [0x004F3B10] VMCSModes::EditMode::vfunc_125 (278 bytes)
 namespace lift_004F3B10 {
 // Callees and globals referenced by the original asm.
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec3); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
 extern const float mem_009324A4;  // 0.5f
@@ -372,7 +336,7 @@ void fn_004F3B10(void* self) {
     lift_field<float>(frame, 0x18) = 1.0f;
     lift_field<float>(frame, 0x1c) = 1.0f;
     lift_field<uint32_t>(frame, 0x84) = 0;
-    ext_005B5810(frame + 0x30, 2, frame + 0x14);
+    ext_005B5810(frame + 0x30, static_cast<uint32_t>(2), reinterpret_cast<const float*>(frame + 0x14));
 
     // Flag word is read back after the constructor call.
     uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
@@ -387,7 +351,7 @@ void fn_004F3B10(void* self) {
         ext_005B1B60(frame + 0x28, frame + 0x18);
     }
 
-    ext_004F3690(self, frame + 0x28, ebx, 1);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame + 0x28)), ebx, static_cast<uint8_t>(1));
 
     // Tear down the temporary.
     lift_field<uint8_t>(frame, 0x7c) = 0;
@@ -411,12 +375,6 @@ namespace lift_004F3C30 {
 // @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
 // Callees and globals referenced by the original asm.
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec3); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
 extern const float mem_009324A4;  // 0.5f
@@ -446,7 +404,7 @@ void fn_004F3C30(void* self) {
     lift_field<float>(frame, 0x18) = 1.0f;
     lift_field<float>(frame, 0x1c) = 1.0f;
     lift_field<uint32_t>(frame, 0x84) = 0;
-    ext_005B5810(frame + 0x30, 1, frame + 0x14);
+    ext_005B5810(frame + 0x30, static_cast<uint32_t>(1), reinterpret_cast<const float*>(frame + 0x14));
 
     // Flag word is read back after the constructor call.
     uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
@@ -461,7 +419,7 @@ void fn_004F3C30(void* self) {
         ext_005B1B60(frame + 0x28, frame + 0x18);
     }
 
-    ext_004F3690(self, frame + 0x28, ebx, 1);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame + 0x28)), ebx, static_cast<uint8_t>(1));
 
     // Tear down the temporary.
     lift_field<uint8_t>(frame, 0x7c) = 0;
@@ -485,12 +443,6 @@ namespace lift_004F3D50 {
 // @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
 // Callees and globals referenced by the original asm.
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec3); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
 extern const float mem_009324A4;  // 0.5f
@@ -520,7 +472,7 @@ void fn_004F3D50(void* self) {
     lift_field<float>(frame, 0x18) = 1.0f;
     lift_field<float>(frame, 0x1c) = 1.0f;
     lift_field<uint32_t>(frame, 0x84) = 0;
-    ext_005B5810(frame + 0x30, 4, frame + 0x14);
+    ext_005B5810(frame + 0x30, static_cast<uint32_t>(4), reinterpret_cast<const float*>(frame + 0x14));
 
     // Flag word is read back after the constructor call.
     uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
@@ -535,7 +487,7 @@ void fn_004F3D50(void* self) {
         ext_005B1B60(frame + 0x28, frame + 0x18);
     }
 
-    ext_004F3690(self, frame + 0x28, ebx, 1);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame + 0x28)), ebx, static_cast<uint8_t>(1));
 
     // Tear down the temporary.
     lift_field<uint8_t>(frame, 0x7c) = 0;
@@ -559,12 +511,6 @@ namespace lift_004F3E70 {
 // @summary Auto-lifted identical-shape clone of 0x004F3B10 (VMCSModes::EditMode::vfunc_125).
 // @field VMCSModes::EditMode +0x8 void* field_0x08
 // Callees and globals referenced by the original asm.
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec3); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern int32_t mem_00AD89B4;      // nesting counter for the owner enter/leave pair
 extern const float mem_009324A4;  // 0.5f
@@ -594,7 +540,7 @@ void fn_004F3E70(void* self) {
     lift_field<float>(frame, 0x18) = 1.0f;
     lift_field<float>(frame, 0x1c) = 1.0f;
     lift_field<uint32_t>(frame, 0x84) = 0;
-    ext_005B5810(frame + 0x30, 5, frame + 0x14);
+    ext_005B5810(frame + 0x30, static_cast<uint32_t>(5), reinterpret_cast<const float*>(frame + 0x14));
 
     // Flag word is read back after the constructor call.
     uint32_t ebx = lift_field<uint32_t>(frame, 0x84);
@@ -609,7 +555,7 @@ void fn_004F3E70(void* self) {
         ext_005B1B60(frame + 0x28, frame + 0x18);
     }
 
-    ext_004F3690(self, frame + 0x28, ebx, 1);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(frame + 0x28)), ebx, static_cast<uint8_t>(1));
 
     // Tear down the temporary.
     lift_field<uint8_t>(frame, 0x7c) = 0;
@@ -637,12 +583,6 @@ namespace lift_004F3220 {
 extern int mem_00AD89B4;   // global nesting depth
 extern int mem_009542B8;   // rdata constant (low dword of 50.12387...)
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_0046F930(void* self); // RequestStop
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void* ext_006AD190(void* self); // SymbolContainer::vfunc_11
 
 // Load the function pointer stored at byte offset `off` in the vtable of `obj`.
 static inline void* vslot(void* obj, ptrdiff_t off) {
@@ -711,12 +651,6 @@ namespace lift_004F3330 {
 extern int mem_00AD89B4;   // global nesting depth
 extern int mem_009542B8;   // rdata constant (low dword of 50.12387...)
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_0046F930(void* self); // RequestStop
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void* ext_006AD190(void* self); // SymbolContainer::vfunc_11
 
 // Load the function pointer stored at byte offset `off` in the vtable of `obj`.
 static inline void* vslot(void* obj, ptrdiff_t off) {
@@ -774,9 +708,6 @@ void fn_004F3330(void* self) {
 
 // [0x004F4260] VMCSModes::EditMode::vfunc_122
 namespace lift_004F4260 {
-extern void ext_004F40C0(void* self, void* geom, void* arg); // VMCSModes::EditMode::editSequence_004F40C0
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_005B5810(void* geom, const float* v, int n); // ctorFromVector_005B5810
 extern const float mem_00940694; // 0.2f
 extern const float mem_00940690; // 0.3f
 extern const float mem_0094CBE0; // 0.25f
@@ -791,8 +722,8 @@ void fn_004F4260(void* self, void* arg) {
     v[1] = mem_00940690;
     v[2] = mem_0094CBE0;
     alignas(8) unsigned char geom[0x50];
-    ext_005B5810(geom, v, 4);
-    ext_004F40C0(self, geom, arg);
+    ext_005B5810(geom, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v)), reinterpret_cast<const float*>(static_cast<uintptr_t>(4)));
+    ext_004F40C0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
     ext_005B1870(geom);
 }
 } // namespace lift_004F4260
@@ -808,11 +739,6 @@ namespace lift_004F3020 {
 extern uint32_t mem_00AD89B4;
 extern uint32_t mem_009542B8;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_00485A10(void* self); // VMCSModes::EditMode::dispatchElementTable_00485A10
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern void ext_0046F930(void* self); // RequestStop
 
 void fn_004F3020(void* self) {
     void* field08 = lift_field<void*>(self, 0x08);
@@ -876,11 +802,6 @@ namespace lift_004F3120 {
 extern uint32_t mem_00AD89B4;
 extern uint32_t mem_009542B8;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_004857A0(void* self); // VMCSModes::EditMode::buildAndDispatchStrings_004857A0
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern void ext_0046F930(void* self); // RequestStop
 
 void fn_004F3120(void* self) {
     void* field08 = lift_field<void*>(self, 0x08);
@@ -935,9 +856,7 @@ void fn_004F3120(void* self) {
 // [0x004F2E20] VMCSModes::EditMode::vfunc_142 (26 bytes)
 namespace lift_004F2E20 {
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (thiscall; takes the object in ECX)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Callee 0x00666120: sub_00666120 (65B, reached via tail jmp; thiscall)
-extern void ext_00666120(void* self); // clearAndDestroyObject
 
 // @name VMCSModes::EditMode::vfunc_142
 // @class VMCSModes::EditMode
@@ -957,11 +876,8 @@ void __thiscall fn_004F2E20(void* self) {
 // [0x004F4C70] VMCSModes::EditMode::vfunc_6 (170 bytes)
 namespace lift_004F4C70 {
 // Known callee 0x004667A0: Unknown::selectIndexAndDispatch (Selects entry `index` of the pointer vector at +0x24 (if different from the current index), notifies the current and newly selected objects via vtable slots, then calls vtable slot 0 of every object in the range [+0x14, +0x18) passing the newly selected object.)
-extern void ext_004667A0(void* self, uint32_t index, uint32_t* selected); // selectIndexAndDispatch
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_0046F930(void* self); // RequestStop
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 extern int mem_00AD89B4;
 
 // @name VMCSModes::EditMode::vfunc_6
@@ -983,7 +899,7 @@ void fn_004F4C70(void* self) {
     }
 
     void* sub = lift_field<void*>(self, lifted_layout::VMCSModes_EditMode_Fields::kOffset_releasable);
-    ext_004667A0(sub, 2, &selected);
+    (static_cast<void>(&selected), ext_004667A0(sub, static_cast<int>(2)));
 
     void* dispatcher = lift_field<void*>(sub, 0x0c);
     void* vtable = *reinterpret_cast<void**>(dispatcher);
@@ -1005,12 +921,8 @@ void fn_004F4C70(void* self) {
 namespace lift_004F4400 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
 // Note: the caller dereferences the return value (mov eax,[eax+0x26c]), so it is treated as a pointer here.
-extern void* ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_0046F930(void* self); // RequestStop
 extern int mem_00AD89B4;
 
 // Load the function pointer stored at byte offset `off` in the vtable of `obj`.
@@ -1038,7 +950,7 @@ void fn_004F4400(void* self) {
 
     ext_00666120(lift_field<void*>(obj8, 0x38));     // obj8->+0x38
 
-    void* p = ext_00594000();
+    void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* q = lift_field<void*>(p, 0x26C);           // ret->+0x26C
     lift_field<uint8_t>(q, 0x04) = 1;                // q->+0x04 = 1
 
@@ -1062,11 +974,8 @@ void fn_004F4400(void* self) {
 // [0x004F4690] VMCSModes::EditMode::vfunc_20 (180 bytes)
 namespace lift_004F4690 {
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_0046F930(void* self); // RequestStop
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x00472650: Object::startTimerWithSettings (Stores the stick/scale settings, refreshes the timer state, and starts either the multimedia timer or the timer-wait variant depending on the second stack argument.)
-extern void ext_00472650(void* self, std::uint8_t a, std::uint8_t b); // Object::startTimerWithSettings
 extern int32_t mem_00AD89B4;
 
 // Vtable-dispatched member helpers (thiscall on MSVC; plain call on portable builds).
@@ -1122,11 +1031,8 @@ void fn_004F4690(void* self) {
 // [0x004F4750] VMCSModes::EditMode::vfunc_21 (181 bytes)
 namespace lift_004F4750 {
 // Known callee 0x0046F930: Unknown::RequestStop (Marks stop-requested flags and signals the event at this+0x160 using index this+0x148 if active.)
-extern void ext_0046F930(void* self); // RequestStop
 // Known callee 0x00472350: Object::ReleaseAndStopTimer (Optionally runs cleanup on sub-object +0xcc, releases/clears state at +0x150 and +0x290..+0x292, stops the timer at +0x10c under the lock at +0x170, and invokes the vtable method of the object at +0xa8.)
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x00472650: Object::startTimerWithSettings (Stores the stick/scale settings, refreshes the timer state, and starts either the multimedia timer or the timer-wait variant depending on the second stack argument.)
-extern void ext_00472650(void* self, std::uint8_t a, std::uint8_t b); // Object::startTimerWithSettings
 extern int mem_00AD89B4;
 
 // @name VMCSModes::EditMode::vfunc_21
@@ -1171,10 +1077,6 @@ void fn_004F4750(void* self) {
 namespace lift_004F44D0 {
 extern int32_t mem_00AD89B4;
 
-extern void __thiscall ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void __thiscall ext_00666120(void* self); // clearAndDestroyObject
-extern int32_t __cdecl ext_00594000(void); // getGlobal_00B40D08
-extern void __thiscall ext_0046F930(void* self); // RequestStop
 
 // @name VMCSModes::EditMode::vfunc_130
 // @class VMCSModes::EditMode
@@ -1238,12 +1140,6 @@ namespace lift_004F3440 {
 extern int mem_00AD89B4;
 extern int mem_009542B8;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_0046F930(void* self); // RequestStop
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void* ext_006AD190(void* self); // SymbolContainer::vfunc_11
 
 static inline void* vslot(void* obj, ptrdiff_t off) {
     void* vt = lift_field<void*>(obj, 0);
@@ -1308,14 +1204,6 @@ namespace lift_004F3560 {
 
 extern uint32_t mem_00AD89B4;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void* ext_00594000(void); // getGlobal_00B40D08
-extern void* ext_006AD190(void* self); // SymbolContainer::vfunc_11
-extern void ext_00469040(void* self); // dispatchAndQuerySymbolRoot
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
-extern void ext_0046F930(void* self); // RequestStop
 
 void fn_004F3560(void* self) {
     void* field08 = lift_field<void*>(self, 0x08);
@@ -1341,7 +1229,7 @@ void fn_004F3560(void* self) {
     void* lock = (*reinterpret_cast<void* (**)(void*)>(lift_field<uint8_t*>(obj30, 0x00) + 0x1D8))(obj30);
     ext_0065C640(lock);
 
-    void* global_obj = ext_00594000();
+    void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* sub26c = lift_field<void*>(global_obj, 0x26C);
     lift_field<uint8_t>(sub26c, 0x04) = 1;
 
@@ -1381,13 +1269,9 @@ namespace lift_004F4810 {
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 
 // Known callee 0x00472350: Object::ReleaseAndStopTimer
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
 // Known callee 0x00666120: sub_00666120 (65B, unnamed)
-extern void ext_00666120(void* self); // clearAndDestroyObject
 // Known callee 0x00473570: Unknown::lockedDispatchWithKey_00473570
-extern void ext_00473570(void* self, int32_t arg); // VMCSModes::EditMode::lockedDispatchWithKey_00473570
 // Known callee 0x0046F930: Unknown::RequestStop
-extern void ext_0046F930(void* self); // RequestStop
 extern int32_t mem_00AD89B4;
 
 void fn_004F4810(void* self, int32_t arg) {
@@ -1422,9 +1306,6 @@ void fn_004F4810(void* self, int32_t arg) {
 
 // [0x004F42F0] VMCSModes::EditMode::vfunc_123
 namespace lift_004F42F0 {
-extern void ext_004F40C0(void* self, void* geom, void* arg); // VMCSModes::EditMode::editSequence_004F40C0
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_005B5810(void* geom, const float* v, int n); // ctorFromVector_005B5810
 extern const float mem_00940694; // 0.2f
 
 // @name VMCSModes::EditMode::vfunc_123
@@ -1437,17 +1318,14 @@ void fn_004F42F0(void* self, void* arg) {
     v[1] = mem_00940694;
     v[2] = mem_00940694;
     alignas(8) unsigned char geom[0x50];
-    ext_005B5810(geom, v, 1);
-    ext_004F40C0(self, geom, arg);
+    ext_005B5810(geom, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v)), reinterpret_cast<const float*>(static_cast<uintptr_t>(1)));
+    ext_004F40C0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
     ext_005B1870(geom);
 }
 } // namespace lift_004F42F0
 
 // [0x004F41E0] VMCSModes::EditMode::vfunc_121
 namespace lift_004F41E0 {
-extern void ext_004F40C0(void* self, void* geom, void* arg); // VMCSModes::EditMode::editSequence_004F40C0
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_005B5810(void* geom, const float* v, int n); // ctorFromVector_005B5810
 extern const float mem_0094CBDC; // 0.15f
 extern const float mem_0093F8EC; // 0.1f
 
@@ -1461,17 +1339,14 @@ void fn_004F41E0(void* self, void* arg) {
     v[1] = mem_0093F8EC;
     v[2] = mem_0093F8EC;
     alignas(8) unsigned char geom[0x50];
-    ext_005B5810(geom, v, 5);
-    ext_004F40C0(self, geom, arg);
+    ext_005B5810(geom, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v)), reinterpret_cast<const float*>(static_cast<uintptr_t>(5)));
+    ext_004F40C0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
     ext_005B1870(geom);
 }
 } // namespace lift_004F41E0
 
 // [0x004F4370] VMCSModes::EditMode::vfunc_124
 namespace lift_004F4370 {
-extern void ext_004F40C0(void* self, void* geom, void* arg); // VMCSModes::EditMode::editSequence_004F40C0
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_005B5810(void* geom, const float* v, int n); // ctorFromVector_005B5810
 extern const float mem_009324A4; // 0.5f
 extern const float mem_00940690; // 0.3f
 extern const float mem_00940694; // 0.2f
@@ -1486,19 +1361,14 @@ void fn_004F4370(void* self, void* arg) {
     v[1] = mem_00940690;
     v[2] = mem_00940694;
     alignas(8) unsigned char geom[0x50];
-    ext_005B5810(geom, v, 2);
-    ext_004F40C0(self, geom, arg);
+    ext_005B5810(geom, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(v)), reinterpret_cast<const float*>(static_cast<uintptr_t>(2)));
+    ext_004F40C0(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg)));
     ext_005B1870(geom);
 }
 } // namespace lift_004F4370
 
 // [0x004F45B0] VMCSModes::EditMode::vfunc_131 (212 bytes)
 namespace lift_004F45B0 {
-extern void* ext_00594000(void); // getGlobal_00B40D08
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern void ext_00485700(void* self); // VMCSModes::EditMode::createAndRegisterCamera_00485700
-extern void ext_0046F930(void* self); // RequestStop
 extern int mem_00AD89B4;
 
 static inline void* vslot(void* obj, ptrdiff_t off) {
@@ -1527,7 +1397,7 @@ void fn_004F45B0(void* self) {
 
     ext_00666120(lift_field<void*>(obj8, 0x38));
 
-    void* p = ext_00594000();
+    void* p = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
     void* q = lift_field<void*>(p, 0x26C);
     lift_field<uint8_t>(q, 0x04) = 1;
 
@@ -1556,12 +1426,6 @@ namespace lift_004F37C0 {
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec4); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern uint8_t mem_00AD89B4[];
 extern uint8_t mem_009324A4[];
@@ -1582,7 +1446,7 @@ void fn_004F37C0(void* self, uint32_t arg0) {
     alignas(16) uint8_t geom[0x60]{};
     const float base_val = *reinterpret_cast<const float*>(mem_009324A4);
     float color1[4] = {base_val, base_val, base_val, 0.0f};
-    ext_005B5810(geom, 1, color1);
+    ext_005B5810(geom, static_cast<uint32_t>(1), reinterpret_cast<const float*>(color1));
 
     if ((arg0 & 0xFFu) != 0) {
         const float hi_val = *reinterpret_cast<const float*>(mem_0094CBDC);
@@ -1590,7 +1454,7 @@ void fn_004F37C0(void* self, uint32_t arg0) {
         ext_005B1B60(geom, color2);
     }
 
-    ext_004F3690(self, geom, arg0, 0);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), arg0, static_cast<uint8_t>(0));
     ext_005B1870(geom);
 
     if (guard_obj != nullptr) {
@@ -1605,12 +1469,6 @@ void fn_004F37C0(void* self, uint32_t arg0) {
 
 // [0x004F2E70] VMCSModes::EditMode::vfunc_43 (280 bytes)
 namespace lift_004F2E70 {
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void* ext_006AD190(void* self); // SymbolContainer::vfunc_11
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void ext_00472420(void* self); // initOrResetStage_00472420
-extern void ext_00469410(void* self, uint32_t index); // toggleFlagAndNotify
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 extern int mem_00AD89B4;
 
 // @name VMCSModes::EditMode::vfunc_43
@@ -1680,12 +1538,6 @@ namespace lift_004F4B50 {
 // @summary Renders or updates edit mode geometry with a white base color and optional highlight color under a scoped lock/stop-request guard.
 // @field VMCSModes::EditMode +0x08 void* field_0x08
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_005B5810(void* self, int32_t count, const void* vec4); // ctorFromVector_005B5810
-extern void ext_005B1B60(void* self, const void* src); // copyVec4AndSetFlag04
-extern void ext_004F3690(void* self, void* geom, uint32_t arg0, uint32_t arg1); // VMCSModes::EditMode::runNestedEditTransaction_004F3690
-extern void ext_005B1870(void* self); // Geometry::~Geometry
-extern void ext_0046F930(void* self); // RequestStop
 
 extern uint8_t mem_00AD89B4[];
 extern uint8_t mem_00932478[];
@@ -1706,7 +1558,7 @@ void fn_004F4B50(void* self, uint32_t arg0) {
 
     alignas(16) uint8_t geom[0x60]{};
     float color1[4] = {1.0f, 1.0f, 1.0f, 0.0f};
-    ext_005B5810(geom, 2, color1);
+    ext_005B5810(geom, static_cast<uint32_t>(2), reinterpret_cast<const float*>(color1));
 
     if ((arg0 & 0xFFu) != 0) {
         const float r = *reinterpret_cast<const float*>(mem_00932478);
@@ -1716,7 +1568,7 @@ void fn_004F4B50(void* self, uint32_t arg0) {
         ext_005B1B60(geom, color2);
     }
 
-    ext_004F3690(self, geom, arg0, 0);
+    ext_004F3690(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(geom)), arg0, static_cast<uint8_t>(0));
     ext_005B1870(geom);
 
     if (guard_obj != nullptr) {
@@ -1741,13 +1593,6 @@ namespace lift_004F3F90 {
 extern int32_t mem_00AD89B4;
 extern uint32_t mem_009542B8;
 
-extern void ext_00472350(void* self); // Object::ReleaseAndStopTimer
-extern void ext_00666120(void* self); // clearAndDestroyObject
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
-extern void ext_00480A10(void* self); // VMCSModes::EditMode::removeFromSceneOwner_00480A10
-extern void ext_00482660(void* self); // VMCSModes::EditMode::buildPropertyEntries_00482660
-extern void ext_00530290(void* self, uint32_t arg0); // selectIndex3Adjusted
-extern void ext_0046F930(void* self); // RequestStop
 
 static inline void* vslot(void* obj, ptrdiff_t off) {
     void* vt = lift_field<void*>(obj, 0);

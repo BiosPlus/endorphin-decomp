@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/EditBox.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "EditBox.h"
 
 // [0x004154A0]
@@ -17,8 +18,6 @@ namespace lift_004154A0 {
 #define __thiscall
 #endif
 
-void __thiscall ext_00415430(void* self);
-int32_t __thiscall ext_006A5DA0(void* self, void* pMsg);
 extern uintptr_t mem_00925694;
 
 using SendMessageFn = int32_t (__stdcall *)(void* hWnd, uint32_t msg, uintptr_t wParam, intptr_t lParam);

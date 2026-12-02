@@ -1,7 +1,7 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorHorizontalPlane.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
-extern "C" const float* __thiscall ext_005B6930(void* self); // getConstraintVec3OrFallback
 extern "C" void (*mem_00925134)();   // CRT _invalid_parameter_noinfo (IAT slot)
 // @name Sensors::CompoundSensorHorizontalPlane::vfunc_27
 // @class Sensors::CompoundSensorHorizontalPlane
@@ -74,7 +74,7 @@ void fn_0062F360(void* self) {
     const Vec3 v = cross(p0, m);
 
     // Reference offset W from the sub-object at +0x38.
-    const Vec3 w = load_vec3(ext_005B6930(lift_field<void*>(self, 0x38)));
+    const Vec3 w = load_vec3(reinterpret_cast<const float*>(ext_005B6930(lift_field<void*>(self, 0x38))));
 
     // A = M + W ; B = V + W
     const Vec3 a{m.x + w.x, m.y + w.y, m.z + w.z};

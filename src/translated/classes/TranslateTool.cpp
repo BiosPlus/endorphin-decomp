@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/classes/TranslateTool.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x00547110] TranslateTool::vfunc_31 (142 bytes)
 namespace lift_00547110 {
 // Early-out predicate (returns nonzero to skip the body).
-extern uint8_t ext_005434C0(void* self); // checkOrDispatchSlot8
 
 // OpenGL imports (IAT slots).
 extern void (*mem_00925414)();              // glPushMatrix
@@ -82,8 +82,6 @@ namespace lift_00547590 {
 // @field TranslateTool +0xB4 float[4] field_0xB4
 // @field TranslateTool +0xC4 float field_0xC4
 
-void __thiscall ext_00547080(const float* a, float* out, const float* b);
-float* __thiscall ext_0047FFA0(float* out, const float* a, const float* b);
 
 uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, uint32_t arg3) {
     (void)arg1;
@@ -128,7 +126,7 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
         vecA[3] = lift_field<float>(self, 0x40);
 
         ext_00547080(reinterpret_cast<const float*>(static_cast<char*>(self) + 0xB4), vecB, vecA);
-        float* res = ext_0047FFA0(hit, vecA, vecB);
+        float* res = (ext_0047FFA0(hit, vecA, vecB), static_cast<float*>(nullptr));
         delta[0] = res[0];
         delta[1] = res[1];
         delta[2] = res[2];
@@ -174,7 +172,7 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
             vecB[3] = lift_field<float>(self, 0x40);
 
             ext_00547080(reinterpret_cast<const float*>(static_cast<char*>(self) + 0xB4), vecA, vecB);
-            float* res = ext_0047FFA0(hit, vecB, vecA);
+            float* res = (ext_0047FFA0(hit, vecB, vecA), static_cast<float*>(nullptr));
             delta[0] = res[0];
             delta[1] = res[1];
             delta[2] = res[2];
@@ -199,9 +197,6 @@ uint8_t __thiscall fn_00547590(void* self, int32_t arg1, const int32_t* arg2, ui
 
 // [0x005472E0]
 namespace lift_005472E0 {
-extern void __thiscall ext_00552860(void* self, int32_t index); // SetIndexInRange
-extern float* __thiscall ext_0047FFA0(const float* a, float* out, const float* b); // Vector4Subtract_0047FFA0
-extern void* __thiscall ext_0043B3E0(void* self, const void* src); // CopyFloat4Assign
 
 // @name TranslateTool::vfunc_28
 // @class TranslateTool
@@ -253,7 +248,7 @@ void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
         vec_1C[2] = lift_field<float>(self, 0x3C);
         vec_1C[3] = lift_field<float>(self, 0x40);
 
-        float* res = ext_0047FFA0(vec_0C, vec_2C, vec_1C);
+        float* res = (ext_0047FFA0(vec_0C, vec_2C, vec_1C), static_cast<float*>(nullptr));
         lift_field<float>(self, 0xB4) = res[0];
         lift_field<float>(self, 0xB8) = res[1];
         lift_field<float>(self, 0xBC) = res[2];
@@ -282,7 +277,7 @@ void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
         vec_2C[2] = lift_field<float>(self, 0x3C);
         vec_2C[3] = lift_field<float>(self, 0x40);
 
-        float* res = ext_0047FFA0(vec_0C, vec_1C, vec_2C);
+        float* res = (ext_0047FFA0(vec_0C, vec_1C, vec_2C), static_cast<float*>(nullptr));
         lift_field<float>(self, 0xB4) = res[0];
         lift_field<float>(self, 0xB8) = res[1];
         lift_field<float>(self, 0xBC) = res[2];
@@ -308,7 +303,7 @@ void __thiscall fn_005472E0(void* self, const int32_t* pt, int32_t index) {
             vec_2C[2] = lift_field<float>(self, 0x3C);
             vec_2C[3] = lift_field<float>(self, 0x40);
 
-            float* res = ext_0047FFA0(vec_0C, vec_1C, vec_2C);
+            float* res = (ext_0047FFA0(vec_0C, vec_1C, vec_2C), static_cast<float*>(nullptr));
             ext_0043B3E0(&lift_field<uint8_t>(self, 0xB4), res);
         } else {
             lift_field<float>(self, 0xB4) = 0.0f;

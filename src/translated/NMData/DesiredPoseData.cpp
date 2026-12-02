@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/NMData/DesiredPoseData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 #include <string>
 
@@ -28,15 +29,6 @@ extern uint32_t mem_00A9EE28;
 extern uint32_t mem_00924FE4;
 extern uint32_t mem_00924FF0;
 
-uint32_t __thiscall ext_0063EFE0(void* self, const char* name);
-void __cdecl ext_004275E0(void* dst, void* obj);
-void __thiscall ext_00427A60(void* self);
-uint32_t __thiscall ext_0063F530(void* self, const char* name, uint32_t a2, uint32_t a3);
-void __cdecl ext_0046C0A0(uint32_t arg, float* out_val);
-void __thiscall ext_00623600(void* self, void* key, void* vec3);
-void* __cdecl ext_0067F080(void* out_vec3, uint32_t attr);
-void* __cdecl ext_006690D0(void* out_str, void* a, void* b);
-void __thiscall ext_00669AD0(void* self);
 
 namespace {
 
@@ -93,19 +85,19 @@ void __thiscall fn_006239D0(uint8_t* self, uint8_t* xml_node) {
             key = *vfunc2(found_ptr, &tmp);
 
             uint32_t attr = normalize_sentinel(
-                ext_0063F530(elem, reinterpret_cast<const char*>(mem_00A9EE24), 0, 1));
+                ext_0063F530(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const char*>(mem_00A9EE24))), 0, 1));
             if (attr != 0x00B53B30u) {
                 uint32_t attr2 = normalize_sentinel(
-                    ext_0063F530(elem, reinterpret_cast<const char*>(mem_00A9EE24), 0, 1));
+                    ext_0063F530(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const char*>(mem_00A9EE24))), 0, 1));
                 float vec3[3] = {0.0f, 0.0f, 0.0f};
                 ext_0046C0A0(attr2, &vec3[0]);
-                ext_00623600(self + 0x24, &key, vec3);
+                ext_00623600(self + 0x24, reinterpret_cast<const std::string*>(&key), vec3);
             } else {
                 uint32_t attr2 = normalize_sentinel(
-                    ext_0063F530(elem, reinterpret_cast<const char*>(mem_00A9EE34), 0, 1));
+                    ext_0063F530(elem, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const char*>(mem_00A9EE34))), 0, 1));
                 float vec3_buf[3];
                 void* vec3_ptr = ext_0067F080(vec3_buf, attr2);
-                ext_00623600(self + 0x24, &key, vec3_ptr);
+                ext_00623600(self + 0x24, reinterpret_cast<const std::string*>(&key), vec3_ptr);
             }
         } else if (*elem_name == reinterpret_cast<const char*>(mem_00A9EEE8)) {
             uint32_t found1 = ext_0063EFE0(elem, reinterpret_cast<const char*>(mem_00A9F644));
@@ -118,8 +110,8 @@ void __thiscall fn_006239D0(uint8_t* self, uint8_t* xml_node) {
 
             std::string prefix(reinterpret_cast<const char*>(mem_00A9EE28));
             std::string combined;
-            void* tmp_str = ext_006690D0(&combined, &prefix, self + 0x34);
-            ext_00669AD0(tmp_str);
+            void* tmp_str = (static_cast<void>(&combined), static_cast<void>(&prefix), static_cast<void>(self + 0x34), ext_006690D0());
+            ext_00669AD0(tmp_str, static_cast<int>(0), static_cast<int>(0), static_cast<int>(0));
 
             using vfunc8_t = void (__thiscall*)(void*, const char*, const char*);
             vfunc8_t vfunc8 = reinterpret_cast<vfunc8_t>((*reinterpret_cast<uint32_t**>(self))[8]);
@@ -145,12 +137,6 @@ namespace lift_00623150 {
 
 
 
-extern void* __thiscall ext_006404E0(void* self, uint32_t tag); // createChild_006404E0
-extern void* __thiscall ext_00640110(void* self, uint32_t tag); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void* __thiscall ext_00640390(void* self, uint32_t tag, uint32_t zero, void* val); // lookupOrCreateNamedEntry_00640390
-extern void ext_0067F0F0(void* arg); // setNamedVec4Children
-extern void __thiscall ext_00667030(void* self); // advanceCursorSkipFlagged
 
 extern uint32_t mem_00A9EE28;
 extern uint32_t mem_00A9F838;
@@ -167,8 +153,8 @@ struct TreeIter {
 };
 
 void* __thiscall fn_00623150(void* self, void* parent) {
-    void* node = ext_006404E0(parent, mem_00A9EE28);
-    void* attr = ext_00640110(node, mem_00A9F838);
+    void* node = ext_006404E0(parent, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE28)));
+    void* attr = ext_00640110(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
     const char* name_cstr = mem_00924FF0(reinterpret_cast<const uint8_t*>(self) + 0x08);
     ext_00427550(&attr, name_cstr);
 
@@ -183,23 +169,23 @@ void* __thiscall fn_00623150(void* self, void* parent) {
             if (it.ptr == head) {
                 break;
             }
-            void* child = ext_006404E0(node, mem_00A9EE6C);
+            void* child = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE6C)));
             if (!it.cont || it.ptr == lift_field<void*>(it.cont, 0x04)) {
                 mem_00925134();
             }
-            void* child_attr = ext_00640110(child, mem_00A9F838);
+            void* child_attr = ext_00640110(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
             const char* item_name = mem_00924FF0(reinterpret_cast<const uint8_t*>(it.ptr) + 0x0C);
             ext_00427550(&child_attr, item_name);
             if (it.ptr == lift_field<void*>(it.cont, 0x04)) {
                 mem_00925134();
             }
-            void* sub_attr = ext_00640390(child, mem_00A9EE34, 0, reinterpret_cast<uint8_t*>(it.ptr) + 0x28);
+            void* sub_attr = reinterpret_cast<void*>(static_cast<uintptr_t>((static_cast<void>(reinterpret_cast<uint8_t*>(it.ptr) + 0x28), ext_00640390(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EE34)), 0))));
             ext_0067F0F0(sub_attr);
             ext_00667030(&it);
         }
     } else {
-        void* child = ext_006404E0(node, mem_00A9EEE8);
-        void* child_attr = ext_00640110(child, mem_00A9F644);
+        void* child = ext_006404E0(node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9EEE8)));
+        void* child_attr = ext_00640110(child, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F644)));
         const char* pose_cstr = mem_00924FF0(reinterpret_cast<const uint8_t*>(self) + 0x34);
         ext_00427550(&child_attr, pose_cstr);
     }

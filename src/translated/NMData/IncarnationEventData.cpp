@@ -1,9 +1,9 @@
 // Translated C++20 unit: src/translated/NMData/IncarnationEventData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
-extern "C" void* __thiscall ext_006404E0(void* self, void* arg); // createChild_006404E0
 extern "C" void* mem_00A9EFB8;
 
 // @name NMData::IncarnationEventData::vfunc_59
@@ -13,21 +13,17 @@ extern "C" void* mem_00A9EFB8;
 extern "C" void __thiscall fn_004CE710(void* self, void* a) {
     using VFn = void(__thiscall*)(void* self, void* arg);
     void* g = mem_00A9EFB8;
-    void* r = ext_006404E0(a, g);
+    void* r = ext_006404E0(a, reinterpret_cast<const char*>(g));
     void** vt = *reinterpret_cast<void***>(self);
     reinterpret_cast<VFn>(vt[22])(self, r);
 }
 // thiscall helper at 0x004CE8D0 (sub_004CE8D0): takes the object as `this`.
-extern "C" void ext_004CE8D0(void* self); // detachAndResetChildTree
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764).
 // cdecl, single pointer argument (pushed as edi, then add esp,4).
-extern "C" void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
 // Used here as operator new(size_t): called cdecl with the allocation size (0x190).
-extern "C" void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 // Callee 0x004CFB10: constructor-style initializer, thiscall (this in ECX), one stack arg.
-extern "C" void* ext_004CFB10(void* self, void* owner); // NMData::IncarnationEventData::call_AnimationEventData
 
 // @field NMData::IncarnationEventData +0x184 void* field_0x184
 void fn_004CFCA0(void* self) {
@@ -51,7 +47,7 @@ void fn_004CFCA0(void* self) {
 // @summary Allocates a 0x190-byte object and initializes it with the owner at this-0xC; returns the result or null if allocation fails.
 // Note: the function's fs:[0] SEH frame setup/teardown is compiler scaffolding and is omitted.
 void* fn_004CFC30(void* self) {
-    void* mem = ext_006A5C62(0x190);
+    void* mem = ext_006A5C62(static_cast<uint32_t>(0x190));
     if (mem == nullptr) {
         return nullptr;
     }
@@ -68,10 +64,6 @@ namespace lift_004CFE90 {
 // @field NMData::IncarnationEventData +0x188 uint8_t field_0x188
 
 
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
-extern void __cdecl ext_006A5C5C(void* ptr); // thunk_MFC80_ord_764
-extern void __thiscall ext_004CE8D0(void* self); // detachAndResetChildTree
-extern void __thiscall ext_004CFCE0(void* self, void* owner); // NMData::IncarnationEventData::updateIndexedAndDispatch
 
 extern void __thiscall fn_004CFE90(void* self) {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
@@ -98,13 +90,12 @@ extern void __thiscall fn_004CFE90(void* self) {
 
 // [0x004CE830] NMData::IncarnationEventData::vfunc_14 (32 bytes)
 namespace lift_004CE830 {
-extern void __thiscall ext_004C2070(void* self, void* a, void* b); // NMData::SeverEventData::vfunc_14
 
 // @name NMData::IncarnationEventData::vfunc_14
 // @class NMData::IncarnationEventData
 // @summary Auto-lifted identical-shape clone of 0x005E2A90 (NMData::HingeData::vfunc_14).
 void* __thiscall fn_004CE830(void* self, void* a, void* b) {
-    ext_004C2070(self, a, b);
+    ext_004C2070(self, a, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(b)));
     return a;
 }
 } // namespace lift_004CE830
@@ -112,9 +103,7 @@ void* __thiscall fn_004CE830(void* self, void* a, void* b) {
 // [0x004CE860] NMData::IncarnationEventData::vfunc_0_off_154 (87 bytes)
 namespace lift_004CE860 {
 // Known callee 0x00494000: setDwordTriple (Stores three stack arguments into the first three DWORD slots of the object at ECX and returns that object.)
-extern void* ext_00494000(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3); // setDwordTriple
 // Known callee 0x004940E0: Unknown::ToggleMaskIfTestMismatch (Tests whether any bit in mask is set in the dword at [this]; XORs mask into it when that differs from flag.)
-extern void ext_004940E0(void* self, uint32_t mask, uint8_t flag); // ToggleMaskIfTestMismatch
 // Listed in CALLEES metadata but NOT called by the 87-byte disassembly (metadata mismatch).
 // Referenced by address only, so no call is made and behavior is unchanged.
 
@@ -146,13 +135,9 @@ void fn_004CE860(uint32_t* out, uint32_t* out2) {
 // [0x004CFE20] NMData::IncarnationEventData::vfunc_15 (105 bytes)
 namespace lift_004CFE20 {
 // Known callee 0x004C3410: NMData::DesiredPoseEventData::vfunc_15 (thiscall; self in ecx, out + key on stack)
-extern DWORD* __thiscall ext_004C3410(void* self, DWORD* out, DWORD key); // NMData::DesiredPoseEventData::vfunc_15
 // Known callee 0x004CFDC0: storeValueAndCalleeResult (cdecl; writes value to out[0..3] and ext_004CF910(0) to out[4..7])
-extern void ext_004CFDC0(uint8_t* out, uint32_t value); // storeValueAndCalleeResult
 // Known callee 0x004CFDE0: storeStaticObjectPair_004CFDE0 (cdecl; stores value into out[0] and the static object address into out[1])
-extern void ext_004CFDE0(DWORD* out, DWORD value); // storeStaticObjectPair_004CFDE0
 // Known callee 0x00671F30: sub_00671F30 (cdecl; zeroes out[0] and stores global mem_00B599BC into out[1])
-extern void ext_00671F30(uint32_t* out); // initOutputBufferWithGlobal
 // Listed in CALLEES metadata (NMData::SeverEventData::vfunc_14) but NOT called by the 105-byte body.
 // Taking its address only; it does not run and does not change behavior.
 
@@ -186,15 +171,10 @@ DWORD* __thiscall fn_004CFE20(void* self, DWORD* out, DWORD key) {
 // [0x004CFF00] NMData::IncarnationEventData::vfunc_81 (209 bytes)
 namespace lift_004CFF00 {
 // Known callee 0x00406510: Unknown::copyStringRangeTruncate (Copies a std::string range through sub_00406090, destroys the old tail past the new end, stores the new end at this+0x08 and writes {a2, a3} to the sret pair at a1.)
-extern void ext_00406510(void* self, void** sret, void* a2, void* a3, void* a4, void* a5); // copyStringRangeTruncate
 // Known callee 0x0040ECB0: Unknown::PushBackString_0040ECB0 (push_back of one 28-byte std::string onto a vector-like {begin,end,capacity} container; fast path constructs in place, slow path defers to ext_0040EBF0.)
-extern void ext_0040ECB0(void* self, const void* value); // PushBackString_0040ECB0
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(); // getGlobal_00B40D08
 // Known callee 0x00594640: sub_00594640 (Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A580.)
-extern void* ext_00594640(void* self); // forwardMember_0x26C
 // Known callee 0x00586A50: forwardToChildAndRecurseRange (Forwards (arg0, arg1) to the sub-object at this+0x0C via 0x00528BB0, then recursively calls itself on each DWORD pointer in the range [this->field_0x80, this->field_0x84).)
-extern void ext_00586A50(void* self, DWORD arg0, DWORD arg1); // forwardToChildAndRecurseRange
 extern uint32_t mem_009849C0;
 extern int mem_00925134; // "P{b"
 
@@ -213,7 +193,7 @@ void fn_004CFF00(void* self) {
     uint8_t* end   = lift_field<uint8_t*>(container, 0x8);
 
     void* pair[2] = {nullptr, nullptr};
-    ext_00406510(container, pair, container, begin, container, end);
+    ext_00406510(container, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pair)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(begin)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(container)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(end)));
     ext_0040ECB0(container, pair[0]);
 
     end   = lift_field<uint8_t*>(container, 0x8);
@@ -224,7 +204,7 @@ void fn_004CFF00(void* self) {
 
     // Original pushes the begin value before the call to ext_00594000; that push is not consumed by the callee.
     void* const owner_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
-    void* sub = ext_00594640(owner_obj);
+    void* sub = (ext_00594640(owner_obj), static_cast<void*>(nullptr));
     lift_field<void*>(self, 0x168) = sub;
 
     uint8_t* const global = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
@@ -246,12 +226,6 @@ namespace lift_004CE5F0 {
 // @field NMData::IncarnationEventData +0x180 uint32_t field_0x180
 // @field NMData::IncarnationEventData +0x18c float field_0x18c
 
-extern void __thiscall ext_004C24C0(void* self, void* arg); // NMData::TriggeredEventData::vfunc_21
-extern uint32_t __thiscall ext_0063EFE0(void* self, const char* name); // findItemByName
-extern void ext_004275E0(void* dst, void* obj); // assignVirtualString
-extern int32_t ext_004CE590(const void* str); // findStringTableIndex
-extern void ext_0046C0A0(float* out, void* itemref); // parseFloatFromString
-extern void ext_0053F5F0(int32_t* out, void* itemref); // parseIntFromStringProp
 extern uint32_t mem_00A9F898;
 // std::string ctor/dtor IAT slots: replaced by the real std::string local below; referenced only for provenance.
 extern void* mem_00924FE8;
@@ -280,14 +254,14 @@ extern void __thiscall fn_004CE5F0(void* self, void* arg) {
         lift_field<float>(self, 0x18C) = 1.0f;
     } else {
         uint32_t tmp = found;
-        ext_0046C0A0(&lift_field<float>(self, 0x18C), &tmp);
+        ext_0046C0A0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&lift_field<float>(self, 0x18C))), reinterpret_cast<float*>(&tmp));
     }
 
     if (lift_field<uint32_t>(self, 0x180) == 7u) {
         uint32_t item2 = ext_0063EFE0(arg, key);
         uint32_t tmp = item2;
         int32_t out = 0;
-        ext_0053F5F0(&out, &tmp);
+        (static_cast<void>(&tmp), ext_0053F5F0(reinterpret_cast<int*>(&out)));
         if (out == 3) {
             out = 6;
         }
@@ -312,20 +286,16 @@ extern uint8_t mem_00AE29D0[];
 
 extern void* (__thiscall* const mem_00924FF0)(void* str); // std::string::c_str
 
-extern void* __thiscall ext_00640110(void* self, const void* key); // findOrCreateChild_00640110
-extern void __thiscall ext_00427550(void* self, const char* name); // ResetChildAndAssignName
-extern void __cdecl ext_00640BC0(void* node, float value); // setFloatValue
-extern void __thiscall ext_004C1DE0(void* self, void* arg); // NMData::TriggeredEventData::saveToXML
 
 void* __thiscall fn_004CE740(void* self, void* arg) {
-    void* node = ext_00640110(arg, reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F898)));
+    void* node = ext_00640110(arg, reinterpret_cast<const char*>(reinterpret_cast<const void*>(static_cast<uintptr_t>(mem_00A9F898))));
 
     uint32_t idx = lift_field<uint32_t>(self, 0x180);
     void* str_ptr = mem_00AE51C8 + idx * 28;
     const char* cstr = static_cast<const char*>(mem_00924FF0(str_ptr));
     ext_00427550(&node, cstr);
 
-    void* momentum_node = ext_00640110(arg, mem_009473C0);
+    void* momentum_node = ext_00640110(arg, reinterpret_cast<const char*>(mem_009473C0));
     float momentum_scale = lift_field<float>(self, 0x18C);
     ext_00640BC0(momentum_node, momentum_scale);
 
@@ -344,7 +314,6 @@ namespace lift_004CF320 {
 // @field NMData::IncarnationEventData +0x184 void* field_0x184
 // @field NMData::IncarnationEventData +0x188 uint8_t field_0x188
 
-extern void __thiscall ext_004CEAC0(void* self, void* arg); // NMData::IncarnationEventData::copyFloatAndClearFlag_004CEAC0
 
 extern void __thiscall fn_004CF320(void* self) {
     uint8_t flag = lift_field<uint8_t>(self, 0x17C);

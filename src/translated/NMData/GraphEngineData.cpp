@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/NMData/GraphEngineData.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "NMData_GraphEngineData.h"
 
 // [0x004B48E0] NMData::GraphEngineData::vfunc_13 (69 bytes)
 namespace lift_004B48E0 {
 // Callee 0x004B4710 (sub_004B4710): thiscall on the same object, returns a DWORD value.
-extern int ext_004B4710(void* self); // getStaticObject_00AE0D48
 // Callee 0x0055DA20 (sub_0055DA20): thiscall on arg1, takes (int value, void* subobject), ret 8.
-extern void ext_0055DA20(void* self, int value, void* subobject); // initDwordPair
 // Global lazy-init flag (bit 0 = initialized/in-progress) and cached value.
 extern int mem_00AE0D6C;
 extern int mem_00AE0D68;
@@ -25,7 +24,7 @@ void* fn_004B48E0(void* self, void* unused_arg0, void* arg1) {
     }
 
     void* subobject = static_cast<uint8_t*>(self) + 8;
-    ext_0055DA20(arg1, mem_00AE0D68, subobject);
+    ext_0055DA20(reinterpret_cast<DWORD*>(arg1), static_cast<DWORD>(mem_00AE0D68), static_cast<DWORD>(reinterpret_cast<uintptr_t>(subobject)));
     return arg1;
 }
 } // namespace lift_004B48E0
@@ -33,8 +32,6 @@ void* fn_004B48E0(void* self, void* unused_arg0, void* arg1) {
 // [0x004B5940] NMData::GraphEngineData::vfunc_0_off_4 (649 bytes)
 namespace lift_004B5940 {
 // Non-boilerplate externs referenced by the original asm.
-extern void ext_0059A140(void* tmp_this, void* out_iter, void* tmp_arg, int32_t* pos, int32_t* key); // vectorRangeInsertHelper
-extern void ext_006A5C5C(void* ptr);   // IAT thunk to MFC80!ord_764 (operator delete)
 extern int mem_00925134;               // MSVCR80!_invalid_parameter_noinfo (boilerplate range checks)
 extern int32_t mem_00A372AC;           // table length (0x0C)
 extern int32_t mem_00A372B0[];         // table of int32 values, indices [0, mem_00A372AC)
@@ -66,7 +63,7 @@ void fn_004B5940(void* self, void* out, void* /*unused stack argument (ret 8)*/)
     for (uint8_t** cur = entries_first; cur != entries_last; ++cur) {
         int32_t key = lift_field<int32_t>(*cur, 0x20);
         int32_t* pos = std::lower_bound(tmp.begin, tmp.end, key);
-        ext_0059A140(&tmp, &out_iter, &tmp, pos, &key);
+        ext_0059A140(&tmp, &out_iter, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&tmp)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pos)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&key)));
     }
 
     // Phase 2: seed value = table[(count - 1) % len], or table[0] when there are no entries.

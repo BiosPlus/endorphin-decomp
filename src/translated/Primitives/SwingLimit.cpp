@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Primitives/SwingLimit.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <vector>
 
@@ -12,20 +13,11 @@ namespace lift_0053E650 {
 // @field SwingLimit +0x3c int segments
 // @field SwingLimit +0x40 float scale
 
-extern void ext_0053B470(); // scaleVec4
-extern void ext_0053E570(); // VectorVec3::resize
-extern void ext_005B11F0(); // OglRenderer::vfunc_118
-extern void ext_0067B7F0(); // normalizeVec3ReturnSelf
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk forwarding to MFC80!ord_764.)
-extern void ext_006A5C5C(); // thunk_MFC80_ord_764
 // Known callee 0x006A6EA4: thunk_MSVCR80__CIatan2 (IAT jump thunk forwarding to MSVCR80!_CIatan2.)
-extern void ext_006A6EA4(); // thunk_MSVCR80__CIatan2
 // Known callee 0x006A6EAA: thunk_MSVCR80__CIcos (IAT jump thunk forwarding to MSVCR80!_CIcos.)
-extern void ext_006A6EAA(); // thunk_MSVCR80__CIcos
 // Known callee 0x006A6EB0: thunk_MSVCR80__CIsin (IAT jump thunk forwarding to MSVCR80!_CIsin.)
-extern void ext_006A6EB0(); // thunk_MSVCR80__CIsin
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
-extern void ext_006A7250(); // thunk_MSVCR80__CIsqrt
 extern int mem_009324A4;
 extern int mem_00955D38;
 extern int mem_00955D34;

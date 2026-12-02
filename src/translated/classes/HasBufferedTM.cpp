@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/HasBufferedTM.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <new>
 #include <string>
 
@@ -8,7 +9,6 @@ namespace lift_0065D190 {
 // @name HasBufferedTM::vfunc_2
 // @class HasBufferedTM
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-extern void ext_006A6C87(const void* arg);
 extern const char mem_009213A0;
 extern int mem_00B58EE0;
 extern float mem_00B58EA0;
@@ -63,7 +63,6 @@ namespace lift_0065D220 {
 // @name HasBufferedTM::vfunc_1
 // @class HasBufferedTM
 // @summary Auto-lifted identical-shape clone of 0x00593D90 (IdentityNode::initIdentityMatrixOnce).
-extern void ext_006A6C87(const void* arg);
 extern const char mem_009213B0;
 extern int mem_00B58F28;
 extern float mem_00B58EE8;

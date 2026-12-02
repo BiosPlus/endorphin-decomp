@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/SelectionMethodSteadyStateGrid.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cmath>
 #include <cstdint>
 
@@ -17,13 +18,6 @@ namespace lift_005196C0 {
 // @field SelectionMethodSteadyStateGrid +0x4c int32_t field_0x4c
 
 
-int32_t __cdecl ext_006A6DE0(double val);
-void __thiscall ext_0050E350(void* self, uint32_t arg);
-void* __thiscall ext_0071F100(void* self);
-void __thiscall ext_00514A70(void* self, uint32_t n, uint32_t val0, uint32_t val1);
-void __thiscall ext_005184B0(void* out, uint32_t a, uint32_t b);
-double __thiscall ext_0050FA20(void* self);
-void* __cdecl ext_00435D00(void* os, const char* str);
 
 extern void* mem_00925134; // "P{b"
 extern void* mem_00924E90;
@@ -97,13 +91,8 @@ void __thiscall fn_005196C0(void* self) {
 
 // [0x00519AE0] SelectionMethodSteadyStateGrid::vfunc_2 (284 bytes)
 namespace lift_00519AE0 {
-extern void* __thiscall ext_006955D0(void* self); // getStaticInstance00B5BDB8
 // Known callee 0x00435D00: ostreamInsertCString (Inserts a null-terminated C-string into an ostream with width padding and error state handling.)
-extern void* ext_00435D00(void* os, const char* str); // ostreamInsertCString
-extern void __thiscall ext_005193A0(void* self, uint32_t arg); // SelectionMethodSteadyStateGrid::selectBestChildAndReport
 // Known callee 0x00695240: Unknown::twistMersenneState_00695240 (MT19937 state regeneration: twists the 624-word state at this, then sets left=624 and next=this.)
-extern void __thiscall ext_00695240(void* self); // twistMersenneState_00695240
-extern void __thiscall ext_00519820(void* self); // SelectionMethodSteadyStateGrid::sampleAndCopyGroupRecords_00519820
 extern int mem_00924E90; // std::endl (function address value)
 extern int mem_00924FA0; // std::cout
 extern int mem_00924E5C; // basic_ostream<char>::operator<<(int) (thiscall)
@@ -138,7 +127,7 @@ void __thiscall fn_00519AE0(void* self, uint32_t arg0, uint32_t arg1) {
         op_manip(os, endl_ptr);
 
         for (int32_t j = 0; j < lift_field<int32_t>(self, 0x48); ++j) {
-            ext_005193A0(self, 0);
+            ext_005193A0(self, static_cast<int32_t>(0));
             if (*reinterpret_cast<const uint8_t*>(&mem_00AEB918) != 0) {
                 return;
             }

@@ -1,13 +1,11 @@
 // Translated C++20 unit: src/translated/classes/GridPropertyPage.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0041BBB0] sub_0041BBB0 (64 bytes)
 namespace lift_0041BBB0 {
 extern uint32_t mem_0092561C; // IAT slot for USER32!IsWindow
 
-extern void ext_006A608E(void* self, int arg); // thiscall thunk -> MFC80!ord_6236
-extern void* ext_0052EE00(void);               // jump thunk -> sub_005379A0
-extern void ext_006A61E4(void* self);          // tail-jump thunk -> MFC80!ord_4736
 
 // @name GridPropertyPage::vfunc_86
 // @class GridPropertyPage
@@ -50,9 +48,7 @@ namespace lift_0041C3A0 {
 
 
 extern void (__thiscall* ext_006A6226)(void*);
-extern void* ext_00664840(void* out_str, float value); // formatFloatTrimmedString
 extern void (__thiscall* ext_006A5F50)(void*, const char* text);
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString
 extern const char* (__thiscall* mem_00924FF0)(void*);
 extern void (__thiscall* mem_00924FF4)(void*);
 
@@ -83,8 +79,8 @@ extern int32_t __fastcall fn_0041C3A0(void* self)
     if (grid != nullptr) {
         uint8_t str_buf[32];
 
-        set_formatted_text(base + 0x8c, str_buf, ext_00664840(str_buf, call_vfunc<float>(grid, 0xd4)));
-        set_formatted_text(base + 0xe0, str_buf, ext_00664840(str_buf, call_vfunc<float>(grid, 0xd0)));
+        set_formatted_text(base + 0x8c, str_buf, ext_00664840(reinterpret_cast<std::string*>(str_buf), call_vfunc<float>(grid, 0xd4)));
+        set_formatted_text(base + 0xe0, str_buf, ext_00664840(reinterpret_cast<std::string*>(str_buf), call_vfunc<float>(grid, 0xd0)));
         set_formatted_text(base + 0x134, str_buf, ext_00404F00(str_buf, call_vfunc<int32_t>(grid, 0xdc)));
         set_formatted_text(base + 0x188, str_buf, ext_00404F00(str_buf, call_vfunc<int32_t>(grid, 0xd8)));
     }
@@ -104,9 +100,6 @@ namespace lift_0041BFB0 {
 // @field GridPropertyPage +0x188 uint8_t field_0x188
 
 
-extern void ext_006A5F4A(void); // thunk_MFC80_ord_3761
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
-extern void ext_006A5F50(void); // thunk_MFC80_ord_6067
 
 extern uint32_t mem_009242FC;
 extern uint32_t mem_00924300;
@@ -167,9 +160,6 @@ namespace lift_0041C190 {
 // @field GridPropertyPage +0x188 uint8_t field_0x188
 
 
-extern void ext_006A5F4A(void); // thunk_MFC80_ord_3761
-extern void* __cdecl ext_00404F00(void* out_str, int32_t value); // formatIntToString
-extern void ext_006A5F50(void); // thunk_MFC80_ord_6067
 
 extern uint32_t mem_009242FC;
 extern uint32_t mem_00924300;

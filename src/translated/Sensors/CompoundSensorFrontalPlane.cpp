@@ -1,8 +1,8 @@
 // Translated C++20 unit: src/translated/Sensors/CompoundSensorFrontalPlane.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 extern "C" int mem_00925134;                                  // MSVCR80!_invalid_parameter_noinfo IAT slot
-extern "C" const void* __thiscall ext_005B6930(void* self);   // sub_005B6930: returns const float[3]*
 
 // [0x0062EEC0] Sensors::CompoundSensorFrontalPlane::vfunc_27 (561 bytes)
 // @name Sensors::CompoundSensorFrontalPlane::vfunc_27

@@ -1,10 +1,10 @@
 // Translated C++20 unit: src/translated/Commands/SetPlaybackStartFrameCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x0048E070] Commands::SetPlaybackStartFrameCommand::vfunc_1 (13 bytes)
 namespace lift_0048E070 {
-extern void ext_00473670(void* ecxArg, uint32_t stackArg); // Object::setStartFrameAndUpdateBounds
 
 // @name Commands::SetPlaybackStartFrameCommand::vfunc_1
 // @class Commands::SetPlaybackStartFrameCommand
@@ -20,7 +20,6 @@ void fn_0048E070(void* self) {
 
 // [0x0048E080] Commands::SetPlaybackStartFrameCommand::vfunc_2 (13 bytes)
 namespace lift_0048E080 {
-extern void ext_00473670(void* ecx_this, uintptr_t arg0); // Object::setStartFrameAndUpdateBounds
 
 // @name Commands::SetPlaybackStartFrameCommand::vfunc_2
 // @class Commands::SetPlaybackStartFrameCommand
@@ -30,7 +29,7 @@ extern void ext_00473670(void* ecx_this, uintptr_t arg0); // Object::setStartFra
 void fn_0048E080(void* self) {
     void* receiver = lift_field<void*>(self, 0x10);
     uintptr_t arg = lift_field<uintptr_t>(self, 0x18);
-    ext_00473670(receiver, arg);
+    ext_00473670(receiver, static_cast<uint32_t>(arg));
 }
 } // namespace lift_0048E080
 
@@ -42,7 +41,6 @@ namespace lift_0048E4D0 {
 // @field Commands::SetPlaybackStartFrameCommand +0x14 int32_t field_0x14
 
 
-extern void* ext_00435D00(void*, const char*); // ostreamInsertCString
 extern void* (__thiscall *mem_00924E4C)(void*, int, int);
 extern void* (__thiscall *mem_00924E5C)(void*, int32_t);
 extern void* (__thiscall *mem_00924E54)(void*, void*);

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ToolGraphics/TranslateHandleGraphic.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0054A8F0]
 namespace lift_0054A8F0 {
@@ -30,7 +31,6 @@ extern void (__stdcall* mem_009254B8)(uint32_t pname, float* params); // glGetFl
 extern void (__stdcall* mem_009254B4)(const float* m); // glLoadMatrixf
 extern void (__stdcall* mem_0092552C)(); // glPopAttrib
 
-extern void __thiscall ext_00549950(void* self, float radius, float height); // ToolGraphics::TranslateHandleGraphic::call_thunk_GLU32_gluCylinder
 
 // @name ToolGraphics::TranslateHandleGraphic::vfunc_4
 // @class ToolGraphics::TranslateHandleGraphic

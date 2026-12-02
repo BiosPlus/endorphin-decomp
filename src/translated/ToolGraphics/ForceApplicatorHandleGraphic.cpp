@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ToolGraphics/ForceApplicatorHandleGraphic.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ToolGraphics_ForceApplicatorHandleGraphic.h"
 
 // [0x0054A160]
@@ -34,7 +35,6 @@ extern void* mem_00925404;
 extern void* mem_0092552C;
 extern void* mem_00925524;
 
-extern void __stdcall ext_0063E02A(void* quad, double base, double top, double height, int32_t slices, int32_t stacks); // thunk_GLU32_gluCylinder
 
 using glPushAttrib_t = void (__stdcall*)(uint32_t mask);
 using glLineWidth_t = void (__stdcall*)(float width);

@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/ExprParser/ExpressionContainer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 
 // [0x0069A1F0]
 namespace lift_0069A1F0 {
@@ -10,16 +11,13 @@ namespace lift_0069A1F0 {
 // @field ExprParser::ExpressionContainer +0x1C uint8_t* field_0x1c
 // @field ExprParser::ExpressionContainer +0x20 uint8_t* field_0x20
 
-uint32_t* __thiscall ext_0057CCE0(void* self, uint32_t key);
-void* __cdecl ext_006721F0(void* out, void* elem);
-void __cdecl ext_00671F30(void* out);
 extern void (__cdecl* mem_00925134)(); // "P{b"
 
 void* __thiscall fn_0069A1F0(void* self, void* out, uint32_t key) {
     uint8_t* base = static_cast<uint8_t*>(self);
-    uint32_t* idx_ptr = ext_0057CCE0(base + 0x08, key);
+    uint32_t* idx_ptr = reinterpret_cast<uint32_t*>(ext_0057CCE0(base + 0x08, key));
     if (!idx_ptr) {
-        ext_00671F30(out);
+        ext_00671F30(reinterpret_cast<uint32_t*>(out));
         return out;
     }
 
@@ -36,7 +34,7 @@ void* __thiscall fn_0069A1F0(void* self, void* out, uint32_t key) {
     }
 
     vec_begin = lift_field<uint8_t*>(base, 0x1C);
-    ext_006721F0(out, vec_begin + idx * 8);
+    ext_006721F0(out, static_cast<DWORD>(reinterpret_cast<uintptr_t>(vec_begin + idx * 8)));
     return out;
 }
 } // namespace lift_0069A1F0
@@ -54,18 +52,14 @@ extern int mem_00A2E2F8;
 extern int mem_00AA3D80;
 
 // Known callee 0x006A6E9E: thunk_MSVCR80___RTDynamicCast (IAT jump thunk forwarding to MSVCR80!__RTDynamicCast.)
-extern void* ext_006A6E9E(void* inptr, int vfDelta, const void* srcType, const void* targetType, int isReference); // thunk_MSVCR80___RTDynamicCast
 // Known callee 0x0069A590: sub_0069A590 (366B)
-extern void __thiscall ext_0069A590(void* self, void* other); // RecordVector44::assignFrom
 // Known callee 0x00490C80: sub_00490C80 (317B)
-extern void __thiscall ext_00490C80(void* self, void* other); // assignRange8_00490C80
 // Known callee 0x00491150: sub_00491150 (82B)
-extern void __thiscall ext_00491150(void* self, void* other); // ExprParser::ExpressionContainer::assignFields_00491150
 
 // Lifted from ExprParser::ExpressionContainer::vfunc_10 (0x0069B070), 0x78 bytes, __thiscall with one stack arg.
 void __thiscall fn_0069B070(void* self, void* arg) {
     uint8_t* self_b = static_cast<uint8_t*>(self);
-    uint8_t* esi = static_cast<uint8_t*>(ext_006A6E9E(arg, 0, &mem_00A2E2F8, &mem_00AA3D80, 0));
+    uint8_t* esi = static_cast<uint8_t*>(ext_006A6E9E(arg, static_cast<int32_t>(0), &mem_00A2E2F8, &mem_00AA3D80, static_cast<int32_t>(0)));
     if (esi == nullptr) {
         return;
     }
@@ -238,21 +232,6 @@ void __thiscall fn_0069ACC0(uint8_t* self, uint8_t* xml_node) {
 
 // [0x00699E90] ExprParser::ExpressionContainer::vfunc_3_off_4 (265 bytes)
 namespace lift_00699E90 {
-void __thiscall ext_00427550(void* self, const char* name);
-void* __thiscall ext_00640110(void* self, uint32_t tag);
-void* __thiscall ext_006404E0(void* self, uint32_t tag);
-void __cdecl ext_00640A50(void* prop, int32_t value);
-void __cdecl ext_00682460(void* xml_node, void* expr_entry, uint32_t tag);
-void ext_004275C0();
-void ext_00427A60();
-void ext_004E3D30();
-void ext_0053F5F0();
-void ext_0063EFE0();
-void ext_00671100();
-void ext_00671490();
-void ext_0067FAB0();
-void ext_006824E0();
-void ext_0069ABD0();
 
 extern uint32_t mem_00AA23B8;
 extern uint32_t mem_00AA2354;
@@ -279,7 +258,7 @@ extern int mem_00B599BC;
 void* __thiscall fn_00699E90(void* self, void* xml_node) {
     uint8_t* base = static_cast<uint8_t*>(self);
 
-    void* name_prop = ext_00640110(xml_node, mem_00AA23B8);
+    void* name_prop = ext_00640110(xml_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23B8)));
     const char* container_name = mem_00924FF0(base + 0x24);
     ext_00427550(&name_prop, container_name);
 
@@ -298,27 +277,27 @@ void* __thiscall fn_00699E90(void* self, void* xml_node) {
             break;
         }
 
-        void* expr_node = ext_006404E0(xml_node, mem_00AA2354);
+        void* expr_node = ext_006404E0(xml_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2354)));
         if (it >= lift_field<uint8_t*>(vec_base, 0x08)) {
             mem_00925134();
         }
-        ext_00682460(expr_node, it, mem_00AA23DC);
+        ext_00682460(expr_node, it, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23DC)));
 
         if (it >= lift_field<uint8_t*>(vec_base, 0x08)) {
             mem_00925134();
         }
         void* val_obj = lift_field<void*>(it, 0x20);
-        void* val_prop = ext_00640110(expr_node, mem_00AA2404);
+        void* val_prop = ext_00640110(expr_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA2404)));
         using GetIntFn = int32_t (__thiscall*)(void*);
         uintptr_t* vtable = *reinterpret_cast<uintptr_t**>(val_obj);
         int32_t val = reinterpret_cast<GetIntFn>(vtable[0x30 / 4])(val_obj);
-        ext_00640A50(val_prop, val);
+        ext_00640A50(val_prop, static_cast<int>(val));
 
         if (it >= lift_field<uint8_t*>(vec_base, 0x08)) {
             mem_00925134();
         }
-        void* type_prop = ext_00640110(expr_node, mem_00AA23D0);
-        ext_00640A50(type_prop, lift_field<int32_t>(it, 0x1C));
+        void* type_prop = ext_00640110(expr_node, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00AA23D0)));
+        ext_00640A50(type_prop, static_cast<int>(lift_field<int32_t>(it, 0x1C)));
 
         if (it >= lift_field<uint8_t*>(vec_base, 0x08)) {
             mem_00925134();

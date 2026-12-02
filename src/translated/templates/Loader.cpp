@@ -1,11 +1,10 @@
 // Translated C++20 unit: src/translated/templates/Loader.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstdint>
 
 // [0x004947E0] Loader<NMData::RigRoot>::vfunc_0 (36 bytes)
 namespace lift_004947E0 {
-extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern char mem_0093EB28[];
 
 // @name Loader<NMData::RigRoot>::vfunc_0
@@ -30,8 +29,6 @@ void* __thiscall fn_004947E0(void* self, uint8_t flags) {
 
 // [0x0055D680] Loader<NMData::CameraData>::vfunc_0 (36 bytes)
 namespace lift_0055D680 {
-extern void ext_0065C660(void* self); // LoadableFromXMLBase::initVtable
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 extern char mem_0095841C[];
 
 // @name Loader<NMData::CameraData>::vfunc_0
@@ -64,7 +61,6 @@ namespace lift_00494C70 {
 // @field Loader<NMData::CameraData> +0x08 void* field_0x08
 // @field Loader<NMData::CameraData> +0x0C void* field_0x0C
 
-extern unsigned int ext_0063F530(void* p, int a, int b); // findNamedEntryValue_0063F530
 
 static unsigned int normalize_0x00494C70(unsigned int v) {
     if (v == 0xB53A34u || v == 0xB53B30u || v == 0xB53AB0u ||
@@ -78,11 +74,11 @@ unsigned int fn_00494C70(void* self, unsigned int arg) {
     char* base = reinterpret_cast<char*>(self);
     void* p8 = *reinterpret_cast<void**>(base + 0x8);
     if (p8) {
-        arg = normalize_0x00494C70(ext_0063F530(p8, 0, 1));
+        arg = normalize_0x00494C70(static_cast<unsigned int>(ext_0063F530(p8, static_cast<uint32_t>(0), static_cast<uint32_t>(1), static_cast<uint32_t>(0))));
     }
     void* pC = *reinterpret_cast<void**>(base + 0xC);
     if (pC) {
-        arg = normalize_0x00494C70(ext_0063F530(pC, 0, 1));
+        arg = normalize_0x00494C70(static_cast<unsigned int>(ext_0063F530(pC, static_cast<uint32_t>(0), static_cast<uint32_t>(1), static_cast<uint32_t>(0))));
     }
     void* target = *reinterpret_cast<void**>(base + 0x4);
     void** vt = *reinterpret_cast<void***>(target);

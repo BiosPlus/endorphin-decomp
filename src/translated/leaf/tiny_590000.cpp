@@ -1,19 +1,11 @@
 // Translated C++20 unit: src/translated/leaf/tiny_590000.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
 extern "C" int32_t mem_00B40D08;
-extern "C" void __fastcall ext_00642650(void* self); // callGlobalThunk00430D40
-extern "C" void __fastcall ext_00642620(void* self); // forwardMember_0xC
-extern "C" void __fastcall ext_006425C0(void* self); // forwardMember_0xC
-extern "C" void __fastcall ext_0047A4A0(void* self); // Object::getByName
-extern "C" void __fastcall ext_0047A4E0(void* self); // findByName_0047A4E0
-extern "C" void __fastcall ext_0047A580(void* self); // Object::getByNameOrThrow
-extern "C" void __fastcall ext_004969D0(void* self); // loadAndCopyTransformsLoop_004969D0
-extern "C" void __fastcall ext_00496D00(void* self); // findMatchAndRebuild_00496D00
-extern "C" void __fastcall ext_006750B0(void* self); // Object::forEachConditionalInitDispatch
 
 // @name getGlobal_00B40D08
 // @summary Returns global int32 value from mem_00B40D08.
@@ -70,7 +62,7 @@ extern "C" void __fastcall fn_005945E0(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4A0.
 extern "C" void __fastcall fn_00594620(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
-    ext_0047A4A0(delegate_obj);
+    ext_0047A4A0(delegate_obj, static_cast<const void*>(nullptr));
 }
 
 // [0x00594630] sub_00594630 (11 bytes)
@@ -78,7 +70,7 @@ extern "C" void __fastcall fn_00594620(void* self) {
 // @summary Member forwarding thunk: loads subobject pointer at +0x26C and tail-calls sub_0047A4E0.
 extern "C" void __fastcall fn_00594630(void* self) {
     void* delegate_obj = lift_field<void*>(self, 0x26C);
-    ext_0047A4E0(delegate_obj);
+    ext_0047A4E0(delegate_obj, static_cast<void*>(nullptr));
 }
 
 // [0x00594640] sub_00594640 (11 bytes)
@@ -157,12 +149,11 @@ namespace lift_005946C0 {
 // @name call_vfunc_9
 // @summary Auto-lifted identical-shape clone of 0x00515840 (sub_00511290).
 // Known callee 0x00508BA0: sub_00508BA0 (Auto-lifted identical-shape clone of 0x0051BED0 (NMData::RealChannel::vfunc_9).)
-extern int __thiscall ext_004C49C0(void* self); // TreeMap::getFloatValue
 
 // @field unknown +0x04 void* field_0x04
 extern int __thiscall fn_005946C0(void* self) {
     void* inner = lift_field<void*>(self, 0x26C);
-    return ext_004C49C0(static_cast<uint8_t*>(inner) + 0x8);
+    return static_cast<int>(ext_004C49C0(static_cast<uint8_t*>(inner) + 0x8, static_cast<const void*>(nullptr)));
 }
 } // namespace lift_005946C0
 

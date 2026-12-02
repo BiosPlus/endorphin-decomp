@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ImportDialog.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ImportDialog.h"
 #include <memory>
 #include <string>
@@ -57,14 +58,6 @@ void __thiscall fn_006A5F4A(void* self, void* outCStr);
 void __thiscall fn_006A5FB0(void* self);
 void __thiscall fn_006A6238(void* self, int index, void* outCStr);
 
-#define ext_0045BC70 fn_0045BC70
-#define ext_00422C80 fn_00422C80
-#define ext_00594000 fn_00594000
-#define ext_006781B0 fn_006781B0
-#define ext_006A5E60 fn_006A5E60
-#define ext_006A5F4A fn_006A5F4A
-#define ext_006A5FB0 fn_006A5FB0
-#define ext_006A6238 fn_006A6238
 
 extern uint32_t mem_009242F0;
 extern uint32_t mem_009242F4;
@@ -239,7 +232,7 @@ void __thiscall fn_00423B50(void* self) {
         MsvcString pathStr{};
         ext_0045BC70(base + 0xBB0, &pathStr);
         if (strEmpty(&pathStr)) {
-            ext_006A5E60(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_0092EC78)), 0x30, 0);
+            ext_006A5E60(reinterpret_cast<const char*>(&mem_0092EC78), 0x30, 0);
             strDtor(&pathStr);
             cstrDtor(&str0);
             return;
@@ -247,7 +240,7 @@ void __thiscall fn_00423B50(void* self) {
 
         MsvcString argCopy{};
         strCopyCtor(&argCopy, &pathStr);
-        ext_00422C80(lift_field<void*>(base, 0x78), argCopy);
+        ext_00422C80(lift_field<void*>(base, 0x78), &argCopy);
 
         int32_t checked2 = sendMsg(lift_field<void*>(base, 0xA80), 0xF0, 0, 0);
         settings = lift_field<void*>(base, 0x78);
@@ -344,30 +337,6 @@ void __thiscall fn_00423B50(void* self) {
 // [0x00424F40] ImportDialog::vfunc_84 (3640 bytes)
 namespace lift_00424F40 {
 // ---- Callees (lifted functions and MFC80 thunks) ----
-extern int32_t ext_006A5FC8(void* self);                 // thunk_MFC80_ord_4580
-extern void ext_004237D0(void* self);                    // Dialog::initFontAndTitle
-extern void* ext_006A5EDE(void);                         // thunk_MFC80_ord_1084 (returns app object)
-extern void ext_006A644E(void* self, int32_t arg);       // thunk_MFC80_ord_2168
-extern uint8_t ext_00430380(void* obj);                  // isGlobalObjectField60Is1
-extern void* ext_00664840(void* out_str, float value);   // formatFloatTrimmedString (sret std::string)
-extern void ext_006A5F50(void* self, const char* text);  // thunk_MFC80_ord_6067
-extern void ext_006A5FDA(void* self, int32_t enable);    // thunk_MFC80_ord_2164
-extern void* ext_00404F00(void* out_str, int32_t value); // formatIntToString (sret std::string)
-extern void ext_004238A0(void* self);                    // ResolveCompanionFileIfEnabled
-extern void ext_004248F0(void* self);                    // sub_004248F0
-extern void ext_00424A10(void* self);                    // populateComboFromRendererItems
-extern uint32_t ext_0045C5F0(void* self, uint32_t arg0); // CTreeCtrl_ResetAndPopulate
-extern void ext_00423AD0(void* self, intptr_t arg0);     // sub_00423AD0
-extern void ext_006A6442(void* self, intptr_t a0, int32_t a1, int32_t a2, int32_t a3,
-                             int32_t a4, int32_t a5, int32_t a6, int32_t a7); // thunk_MFC80_ord_5868
-extern uint32_t ext_0045C620(void* self, int32_t value); // CTreeCtrl::findItemByPath
-extern void ext_0045C1C0(void* self);                    // CTreeCtrl::clearAllItemStates
-extern void* ext_00594000(void);                         // sub_00594000 (returns object)
-extern float ext_00678130(void* self, float value);      // sub_00678130
-extern void ext_00424520(void* self);                    // SyncCheckStateAndPost
-extern void ext_00424600(void* self);                    // updateCheckStateDisplay
-extern void ext_004246E0(void* self);                    // sub_004246E0
-extern void ext_00424320(void* self);                    // sub_00424320
 
 // ---- Import slots (IAT / RDATA / globals) ----
 extern int mem_0087862F;      // SEH frame token pushed in prologue (not modeled)
@@ -527,9 +496,9 @@ int32_t fn_00424F40(void* self) {
     ext_004237D0(self);
 
     // Icons: LoadIconA(app->hInst, 0xfc) for big, 0xfd for small; WM_SETICON.
-    void* hInst = lift_field<void*>(ext_006A5EDE(), 8);
+    void* hInst = lift_field<void*>(ext_006A5EDE(static_cast<void*>(nullptr)), 8);
     void* hIconBig = loadIconRes(hInst, 0xfc);
-    hInst = lift_field<void*>(ext_006A5EDE(), 8);
+    hInst = lift_field<void*>(ext_006A5EDE(static_cast<void*>(nullptr)), 8);
     void* hIconSmall = loadIconRes(hInst, 0xfd);
     sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_m_hWnd), 0x80, 1, asLp(hIconBig));
     sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_m_hWnd), 0x80, 0, asLp(hIconSmall));
@@ -548,11 +517,11 @@ int32_t fn_00424F40(void* self) {
 
     // Block A: vfunc 0xac and global check -> formatted float into editCtrl5.
     if (vcallU8(pred, 0xac) != 0 &&
-        ext_00430380(*reinterpret_cast<void**>(&mem_00ACDB40)) == 0) {
+        (static_cast<void>(*reinterpret_cast<void**>(&mem_00ACDB40)), ext_00430380()) == 0) {
         void* settings = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_settings);
         float v = lift_field<float>(settings, 0x8);
         alignas(std::string) unsigned char buf[sizeof(std::string)];
-        auto* s2 = static_cast<std::string*>(ext_00664840(buf, v));
+        auto* s2 = static_cast<std::string*>(ext_00664840(reinterpret_cast<std::string*>(buf), v));
         ext_006A5F50(lift_addr(self, 0x574), s2->c_str());
         std::destroy_at(s2);
     } else {
@@ -673,7 +642,7 @@ int32_t fn_00424F40(void* self) {
         float divisor = lift_field<float>(settings, 0x24);
         float q = 1.0f / divisor;
         alignas(std::string) unsigned char buf[sizeof(std::string)];
-        auto* s = static_cast<std::string*>(ext_00664840(buf, q));
+        auto* s = static_cast<std::string*>(ext_00664840(reinterpret_cast<std::string*>(buf), q));
         ext_006A5F50(lift_addr(self, 0x1d8), s->c_str());
         std::destroy_at(s);
     }
@@ -762,9 +731,9 @@ int32_t fn_00424F40(void* self) {
         r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
         sendMsg(lift_field<void*>(self, 0xbd0), 0x110b, 9, r);
         r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
-        ext_006A6442(cb, r, 8, 0, 0, 0, 2, 2, 0);
+        ext_006A6442(cb, static_cast<uint32_t>(r), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(2), static_cast<uint32_t>(2), static_cast<uint32_t>(0));
         r = sendMsg(lift_field<void*>(self, 0xbd0), 0x110a, 0, 0);
-        ext_006A6442(cb, r, 8, 0, 0, 0, 0x10, 0x10, 0);
+        ext_006A6442(cb, static_cast<uint32_t>(r), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0));
 
         // Vector at p80+0x7c holding exactly one tree item pointer.
         void* vecOwner = p80;
@@ -773,11 +742,11 @@ int32_t fn_00424F40(void* self) {
         if (vbegin != 0 && ((vend - vbegin) >> 2) == 1) {
             void* firstObj = *reinterpret_cast<void**>(vbegin);
             int32_t v = vcallI32(firstObj, 0x24);
-            uint32_t item = ext_0045C620(cb, v);
+            uint32_t item = ext_0045C620(cb, reinterpret_cast<const void*>(static_cast<uintptr_t>(v)));
             ext_0045C1C0(cb);
             sendMsg(lift_field<void*>(self, 0xbd0), 0x110b, 9, static_cast<intptr_t>(item));
-            ext_006A6442(cb, static_cast<intptr_t>(item), 8, 0, 0, 0, 2, 2, 0);
-            ext_006A6442(cb, static_cast<intptr_t>(item), 8, 0, 0, 0, 0x10, 0x10, 0);
+            ext_006A6442(cb, static_cast<uint32_t>(static_cast<intptr_t>(item)), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(2), static_cast<uint32_t>(2), static_cast<uint32_t>(0));
+            ext_006A6442(cb, static_cast<uint32_t>(static_cast<intptr_t>(item)), static_cast<uint32_t>(8), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0x10), static_cast<uint32_t>(0));
         }
 
         void* settings = lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_settings);
@@ -799,10 +768,10 @@ int32_t fn_00424F40(void* self) {
         sendMsg(lift_field<void*>(self, lifted_layout::ImportDialog_Fields::kOffset_hwndCheck1), 0xf1,
                 lift_field<uint8_t>(settings, 0x76), 0);
         float a = lift_field<float>(settings, 0x7c);
-        void* obj = ext_00594000();
-        float b = ext_00678130(lift_addr(obj, 0x2e0), a);
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        float b = (ext_00678130(lift_addr(obj, 0x2e0), a), 0.0f);
         alignas(std::string) unsigned char buf[sizeof(std::string)];
-        auto* s = static_cast<std::string*>(ext_00664840(buf, b));
+        auto* s = static_cast<std::string*>(ext_00664840(reinterpret_cast<std::string*>(buf), b));
         mfcAssign(lift_addr(self, 0xc8), s->c_str());
         std::destroy_at(s);
         ext_006A5F50(lift_addr(self, 0x2d4), mfcStr(lift_addr(self, 0xc8)));
@@ -823,21 +792,21 @@ int32_t fn_00424F40(void* self) {
                 lift_field<uint8_t>(settings, 0x78), 0);
 
         float a = lift_field<float>(settings, 0x80);
-        void* obj = ext_00594000();
-        float b = ext_00678130(lift_addr(obj, 0x2e0), a);
+        void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        float b = (ext_00678130(lift_addr(obj, 0x2e0), a), 0.0f);
         {
             alignas(std::string) unsigned char buf[sizeof(std::string)];
-            auto* s = static_cast<std::string*>(ext_00664840(buf, b));
+            auto* s = static_cast<std::string*>(ext_00664840(reinterpret_cast<std::string*>(buf), b));
             mfcAssign(lift_addr(self, 0xcc), s->c_str());
             std::destroy_at(s);
         }
 
         float c = lift_field<float>(settings, 0x84);
-        obj = ext_00594000();
-        float d = ext_00678130(lift_addr(obj, 0x2e0), c);
+        obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00594000()));
+        float d = (ext_00678130(lift_addr(obj, 0x2e0), c), 0.0f);
         {
             alignas(std::string) unsigned char buf2[sizeof(std::string)];
-            auto* s2 = static_cast<std::string*>(ext_00664840(buf2, d));
+            auto* s2 = static_cast<std::string*>(ext_00664840(reinterpret_cast<std::string*>(buf2), d));
             mfcAssign(lift_addr(self, 0xd0), s2->c_str());
             std::destroy_at(s2);
         }

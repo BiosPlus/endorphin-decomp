@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/ChangeSecondarySelectionCommand.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "ChangeSecondarySelectionCommand.h"
 #include <new>
 #include <string>
@@ -27,7 +28,6 @@ void* __thiscall fn_004AFDE0(void* self, void* out) {
 
 // [0x004AF870] sub_004AF870: thiscall helper; ecx = this+0x10, args (this+0x14, this+0x74, this+0x54); callee pops args.
 namespace lift_004AFE10 {
-extern void __thiscall ext_004AF870(void* self, void* a14, uint32_t v74, void* a54); // ChangeSecondarySelectionCommand::assignAndDispatch_004AF870
 
 // [0x004AFE10] ChangeSecondarySelectionCommand::vfunc_1 (21 bytes)
 // @name ChangeSecondarySelectionCommand::vfunc_1
@@ -42,14 +42,13 @@ void __thiscall fn_004AFE10(void* self) {
     void* a14 = reinterpret_cast<uint8_t*>(self) + 0x14;
     void* a54 = reinterpret_cast<uint8_t*>(self) + 0x54;
     uint32_t v74 = lift_field<uint32_t>(self, 0x74);
-    ext_004AF870(child, a14, v74, a54);
+    ext_004AF870(child, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a14)), v74, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a54)));
 }
 } // namespace lift_004AFE10
 
 // [0x004AFE30] ChangeSecondarySelectionCommand::vfunc_2 (21 bytes)
 namespace lift_004AFE30 {
 // Known callee 0x004AF870: Unknown::assignAndDispatch_004AF870 (Copies a1 into the +0x08 sub-object, stores a1 at +0x04, copies a2 into the +0x104 sub-object, calls slot 1 on the object at +0x04 passing the +0x104 sub-object, then dispatches slots 10/9 on +0x104 with the u32 at +0x120.)
-extern void ext_004AF870(void* self, uint32_t a1, uint32_t a2, uint32_t a3); // ChangeSecondarySelectionCommand::assignAndDispatch_004AF870
 
 // @name ChangeSecondarySelectionCommand::vfunc_2
 // @class ChangeSecondarySelectionCommand

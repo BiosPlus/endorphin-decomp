@@ -1,13 +1,12 @@
 // Translated C++20 unit: src/translated/SeverEventTypes/Enable.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "SeverEventTypes_Enable.h"
 
 // [0x004C7BB0]
 namespace lift_004C7BB0 {
 // Known callee 0x00594000: sub_00594000 (Returns global int32 value from mem_00B40D08.)
-extern int32_t ext_00594000(void); // getGlobal_00B40D08
 // Known callee 0x00528BF0: forwardVirtual0x30IfNonNull (If this->field_0x04 is non-null, tail-calls its vtable slot 12 (+0x30) with the same stack arguments; otherwise returns popping 0xC bytes.)
-extern void ext_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2); // forwardVirtual0x30IfNonNull
 
 extern int mem_00925134; // "P{b"
 

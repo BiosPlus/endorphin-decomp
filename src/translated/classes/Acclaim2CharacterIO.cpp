@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/Acclaim2CharacterIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Acclaim2CharacterIO.h"
 #include <cstdint>
 #include <string>
@@ -33,9 +34,6 @@ int fn_0056B8C0(void* self) {
 // [0x0056B770] Acclaim2CharacterIO::vfunc_3 (131 bytes)
 namespace lift_0056B770 {
 // Known callee 0x00553720: NMFileIO::vfunc_3 (Forwards the single argument to sub_00552B00 on two embedded sub-objects (+0x5C and +0x16C) and returns it.)
-extern void* ext_00553720(void* self, void* arg); // NMFileIO::vfunc_3
-extern uint32_t ext_0063F530(void* self, uint32_t value, uint32_t flags, uint32_t flag2); // findNamedEntryValue_0063F530
-extern void* ext_00640390(void* self, uint32_t value, uint32_t flags); // lookupOrCreateNamedEntry_00640390
 extern uint32_t mem_00A9ECE8;
 
 // @name Acclaim2CharacterIO::vfunc_3
@@ -55,7 +53,7 @@ void* fn_0056B770(void* self, void* arg) {
     // Forward the converted result only for the recognized status codes.
     if (status == 0xB53A34u || status == 0xB53B30u || status == 0xB53AB0u ||
         status == 0xB53A70u || status == 0xB53AF0u) {
-        void* result = ext_00640390(arg, mem_00A9ECE8, 0);
+        void* result = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(arg, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9ECE8)), 0)));
         ext_00553720(self, result);
     }
 
@@ -65,11 +63,6 @@ void* fn_0056B770(void* self, void* arg) {
 
 // [0x0056BD50]
 namespace lift_0056BD50 {
-void __thiscall ext_0056B360(void* self);
-void* __thiscall ext_0057BB20(void* self, void* value);
-void __thiscall ext_0056B3F0(void* self, void* arg);
-void __thiscall ext_0056BC30(void* self, void* arg1, void* arg2);
-void __fastcall ext_00421C00(void* self);
 
 extern void* (__thiscall* mem_00924FE4)(void* self, const char* str);
 extern void (__thiscall* mem_00924FF4)(void* self);
@@ -101,8 +94,8 @@ int __thiscall fn_0056BD50(void* self, void* arg0) {
     ext_0056B360(version_ptr);
 
     uint8_t local_obj[0x28];
-    ext_0057BB20(local_obj, version_ptr);
-    ext_0056B3F0(local_obj, arg0);
+    ext_0057BB20(local_obj, static_cast<DWORD>(reinterpret_cast<uintptr_t>(version_ptr)));
+    ext_0056B3F0(local_obj, reinterpret_cast<const std::string*>(arg0));
 
     void* sub = s + 0x27c;
     using Vfn0 = void (__thiscall*)(void*);
@@ -159,17 +152,6 @@ int __thiscall fn_0056BD50(void* self, void* arg0) {
 
 // [0x0056D620]
 namespace lift_0056D620 {
-void __thiscall ext_00493D90(void* self);
-uint32_t __thiscall ext_00566FE0(void* self, uint32_t value);
-void __thiscall ext_00567910(void* self);
-void __thiscall ext_005679D0(void* self);
-void __thiscall ext_00568460(void* self, void* arg1);
-void __thiscall ext_0056B360(void* self);
-void __thiscall ext_0056D3B0(void* self, void* arg1);
-void* __thiscall ext_00584A10(void* self);
-void __thiscall ext_005A3610(void* self);
-void __thiscall ext_00662120(void* self);
-void __thiscall ext_00673C20(void* self);
 
 extern uintptr_t mem_00924FC0;
 extern uintptr_t mem_00924FDC;
@@ -268,13 +250,13 @@ void __thiscall fn_0056D620(void* self, void* arg1) {
     }
 
     lift_field<uint8_t>(base, 0x4F0) = 1;
-    ext_005A3610(lift_field<void*>(base, 0x414));
+    (static_cast<void>(lift_field<void*>(base, 0x414)), ext_005A3610());
 
     uint32_t local_writer[4] = {};
     ext_00566FE0(local_writer, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(field_46c)));
     ext_005679D0(field_46c);
     ext_00567910(field_46c);
-    ext_00568460(local_writer, arg1);
+    ext_00568460(local_writer, reinterpret_cast<const std::string*>(arg1));
 
     str_assign(lift_field<uint8_t*>(base, 0x414) + 0x4AC, arg1);
     ext_00493D90(local_writer);
@@ -306,15 +288,6 @@ namespace lift_0056C9C0 {
 // @field Acclaim2CharacterIO +0x4F0 uint8_t field_0x4f0
 
 
-void __thiscall ext_00421C00(void* self);
-void __thiscall ext_0056B3F0(void* self, void* arg0);
-void __thiscall ext_0056BA90(void* self, void* arg0);
-void __thiscall ext_0056C5B0(void* self, void* arg0, void* arg1);
-void* __thiscall ext_0057BB20(void* self, uint32_t value);
-void __thiscall ext_005A3580(void* self, void* arg0);
-void* __thiscall ext_005EF640(void* self);
-void __thiscall ext_00673C20(void* self);
-void* __cdecl ext_006A5C62(uint32_t size);
 
 extern uint32_t mem_00B37F40;
 extern float mem_00955998; // 2f
@@ -337,8 +310,8 @@ void __thiscall fn_0056C9C0(void* self, void* arg0) {
 
     if (*reinterpret_cast<uint8_t*>(s + 0x4F0) == 0) {
         uint8_t local_buf[0x24];
-        ext_0057BB20(local_buf, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x46C)));
-        ext_0056B3F0(local_buf, arg0);
+        ext_0057BB20(local_buf, static_cast<DWORD>(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s + 0x46C))));
+        ext_0056B3F0(local_buf, reinterpret_cast<const std::string*>(arg0));
         ext_00421C00(local_buf);
     }
 

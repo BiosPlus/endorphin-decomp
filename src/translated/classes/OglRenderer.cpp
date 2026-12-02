@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/OglRenderer.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "OglRenderer.h"
 #include <cstdint>
 
@@ -13,7 +14,6 @@ namespace lift_00536E80 {
 
 
 extern int (__stdcall* mem_009253E0)(void* hdc, void* hglrc);
-extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
 
 void __thiscall fn_00536E80(void* self) {
     uint8_t* base = static_cast<uint8_t*>(self);
@@ -32,8 +32,6 @@ namespace lift_005330D0 {
 // @field OglRenderer +0x30 uint32_t field_0x30
 
 
-extern void __thiscall ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
 
 void __thiscall fn_005330D0(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
@@ -67,7 +65,6 @@ void OglRenderer_vfunc_12(void* self) {
 // [0x00533D10] sub_00533D10 (44 bytes)
 namespace lift_00533D10 {
 // Callee: setFieldsFromArg (stores one stack argument into four dword fields of the object at ECX).
-void ext_00540F60(void* self, DWORD unused_arg0, DWORD value);
 
 // @name OglRenderer::vfunc_40
 // @class OglRenderer
@@ -171,9 +168,7 @@ void __thiscall OglRenderer_vfunc_18(void* self, uint32_t value) {
 // [0x00533090] OglRenderer::vfunc_116 (55 bytes)
 namespace lift_00533090 {
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the critical section referenced at offset 0x00 of the object.)
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 // IAT slot for KERNEL32!GetCurrentThreadId
 extern DWORD(__stdcall* mem_00924244)();
 // IAT slot for OPENGL32!wglMakeCurrent
@@ -211,9 +206,6 @@ namespace lift_005365A0 {
 // @summary Acquires the renderer's critical section lock, invokes sub_005364D0, and releases the lock.
 
 
-extern void* __thiscall ext_0065C640(void* self); // CriticalSectionLock::enter
-extern void __thiscall ext_0065C650(void* self); // CriticalSectionLock::leave
-extern void __thiscall ext_005364D0(void* self); // OglRenderer::call_Vector_eraseTailChecked
 
 void __thiscall sub_005365A0(void* self) {
     uint32_t* vtable = *reinterpret_cast<uint32_t**>(self);
@@ -230,7 +222,6 @@ void __thiscall sub_005365A0(void* self) {
 // [0x005373F0] sub_005373F0 (63 bytes)
 namespace lift_005373F0 {
 // Known callee 0x00537380: Unknown::startTimerOrInitRecord (thiscall, one stack argument; defaults to 0x21 when passed 0.)
-extern void __thiscall ext_00537380(void* self, uint32_t arg); // OglRenderer::startTimerOrInitRecord
 
 // Virtual method signature used for slots 0x1C4 and 0x1D4 on the vtable.
 using OglVirtualFn = void(__thiscall*)(void* self);
@@ -291,9 +282,7 @@ void __thiscall fn_005333C0(void* self, uint32_t val) {
 // [0x00533910] OglRenderer::vfunc_20 (57 bytes)
 namespace lift_00533910 {
 // Known callee 0x0054C7F0: DeleteGlobalDisplayListRange (Deletes the 0x60-entry block of GL display lists starting at the global base list id.)
-extern void __thiscall ext_0054C7F0(void* self); // DeleteGlobalDisplayListRange
 // Known callee 0x0054C770: Unknown::BuildFontDisplayLists (Creates a 96-glyph bitmap display-list font (ASCII 32..127) from the name string at +0x08 and the height at +0x04, selected into the given DC.)
-extern void __thiscall ext_0054C770(void* self, HDC hdc); // OglRenderer::BuildFontDisplayLists
 
 // @name OglRenderer::vfunc_20
 // @class OglRenderer
@@ -307,7 +296,7 @@ void fn_00533910(void* self, uint32_t arg) {
     void* sub = static_cast<uint8_t*>(self) + 0x1DC;
 
     lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_baseFontHeight) = arg;
-    ext_0054C7F0(sub);
+    (static_cast<void>(sub), ext_0054C7F0());
 
     HDC hdc = lift_field<HDC>(self, lifted_layout::OglRenderer_Fields::kOffset_hdc);
     lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_fontPrimaryHeight) = arg;
@@ -324,8 +313,6 @@ extern const char* (__thiscall* mem_00924FF0)(void* self);            // basic_s
 extern void* (__thiscall* mem_00924FD4)(void* self, const char* s);   // basic_string::operator=(const char*)
 
 // Callees (thiscall, this in ECX).
-extern void __thiscall ext_0054C7F0(void* self);            // DeleteGlobalDisplayListRange
-extern void __thiscall ext_0054C770(void* self, HDC hdc);   // Unknown::BuildFontDisplayLists
 
 // @name OglRenderer::vfunc_19
 // @class OglRenderer
@@ -341,7 +328,7 @@ void __thiscall fn_005338B0(void* self, void* src) {
     mem_00924FDC(base + 0x39C, src);
 
     void* subobject = base + 0x1DC;
-    ext_0054C7F0(subobject);
+    (static_cast<void>(subobject), ext_0054C7F0());
 
     const char* text = mem_00924FF0(src);
     mem_00924FD4(base + 0x1E4, text);
@@ -413,19 +400,16 @@ namespace lift_00534D20 {
 // @summary Creates or retrieves an object via ext_005343A0, initializes it via ext_0053AFA0, and links its +0x38 field into the object returned by ext_00532E90 at +0x1C.
 
 
-extern uint8_t* __thiscall ext_005343A0(uint8_t* self, uint32_t arg1, uint32_t arg3, uint32_t arg4); // OglRenderer::dispatchRequest_005343A0
-extern uint32_t __thiscall ext_0053AFA0(uint8_t* self, uint32_t arg2); // ReplaceOwnedObjectAndDispatch
-extern uint8_t* __thiscall ext_00532E90(uint8_t* self, uint32_t arg4); // OglRenderer::lookupAndBuild_00532E90
 
 uint8_t* __thiscall fn_00534D20(uint8_t* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
-    uint8_t* obj = ext_005343A0(self, arg1, arg3, arg4);
+    uint8_t* obj = reinterpret_cast<uint8_t*>((static_cast<void>(arg4), ext_005343A0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), reinterpret_cast<void*>(static_cast<uintptr_t>(arg3)))));
     if (!obj) {
         return nullptr;
     }
 
-    ext_0053AFA0(obj, arg2);
+    (static_cast<void>(arg2), ext_0053AFA0(obj));
 
-    uint8_t* target = ext_00532E90(self, arg4);
+    uint8_t* target = reinterpret_cast<uint8_t*>(ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg4))));
     if (target) {
         lift_field<uint32_t>(target, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     }
@@ -436,20 +420,17 @@ uint8_t* __thiscall fn_00534D20(uint8_t* self, uint32_t arg1, uint32_t arg2, uin
 
 // [0x00534D70]
 namespace lift_00534D70 {
-extern void* ext_005343A0(void* self, uint32_t a1, uint32_t a4, uint32_t a5); // OglRenderer::dispatchRequest_005343A0
-extern void* ext_0053AFF0(void* self, uint32_t a2, uint32_t a3); // SlotHolder::ReplaceChild
-extern void* ext_00532E90(void* self, uint32_t a5); // OglRenderer::lookupAndBuild_00532E90
 
 // @name OglRenderer::vfunc_95
 // @class OglRenderer
 // @summary Creates/looks up an object via sub_005343A0, initializes it with (a2,a3), and copies its +0x38 into +0x1C of the entry found by sub_00532E90(a5).
 void* fn_00534D70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
-    uint8_t* obj = (uint8_t*)ext_005343A0(self, a1, a4, a5);
+    uint8_t* obj = (uint8_t*)(static_cast<void>(a5), ext_005343A0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a4))));
     if (!obj)
         return nullptr;
-    ext_0053AFF0(obj, a2, a3);
-    uint8_t* entry = (uint8_t*)ext_00532E90(self, a5);
+    (static_cast<void>(a2), static_cast<void>(a3), ext_0053AFF0(obj));
+    uint8_t* entry = (uint8_t*)ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
     if (entry)
         lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     return obj;
@@ -463,19 +444,16 @@ namespace lift_00535C30 {
 // @summary Auto-lifted identical-shape clone of 0x00534D20 (OglRenderer::vfunc_96).
 
 
-extern uint8_t* __thiscall ext_00534E60(uint8_t* self, uint32_t arg1, uint32_t arg3, uint32_t arg4); // OglRenderer::attachOrCreateChild_00534E60
-extern uint32_t __thiscall ext_0053AFA0(uint8_t* self, uint32_t arg2); // ReplaceOwnedObjectAndDispatch
-extern uint8_t* __thiscall ext_00532E90(uint8_t* self, uint32_t arg4); // OglRenderer::lookupAndBuild_00532E90
 
 uint8_t* __thiscall fn_00535C30(uint8_t* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
-    uint8_t* obj = ext_00534E60(self, arg1, arg3, arg4);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(ext_00534E60(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), reinterpret_cast<void*>(static_cast<uintptr_t>(arg3)), arg4));
     if (!obj) {
         return nullptr;
     }
 
-    ext_0053AFA0(obj, arg2);
+    (static_cast<void>(arg2), ext_0053AFA0(obj));
 
-    uint8_t* target = ext_00532E90(self, arg4);
+    uint8_t* target = reinterpret_cast<uint8_t*>(ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg4))));
     if (target) {
         lift_field<uint32_t>(target, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     }
@@ -491,19 +469,16 @@ namespace lift_00535C80 {
 // @summary Auto-lifted identical-shape clone of 0x00534D20 (OglRenderer::vfunc_96).
 
 
-extern uint8_t* __thiscall ext_00534E60(uint8_t* self, uint32_t arg1, uint32_t arg3, uint32_t arg4); // OglRenderer::attachOrCreateChild_00534E60
-extern uint32_t __thiscall ext_0053B040(uint8_t* self, uint32_t arg2); // HasBufferedTMPtr::SwapPendingObject
-extern uint8_t* __thiscall ext_00532E90(uint8_t* self, uint32_t arg4); // OglRenderer::lookupAndBuild_00532E90
 
 uint8_t* __thiscall fn_00535C80(uint8_t* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4) {
-    uint8_t* obj = ext_00534E60(self, arg1, arg3, arg4);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(ext_00534E60(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), reinterpret_cast<void*>(static_cast<uintptr_t>(arg3)), arg4));
     if (!obj) {
         return nullptr;
     }
 
-    ext_0053B040(obj, arg2);
+    (static_cast<void>(arg2), ext_0053B040(obj));
 
-    uint8_t* target = ext_00532E90(self, arg4);
+    uint8_t* target = reinterpret_cast<uint8_t*>(ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg4))));
     if (target) {
         lift_field<uint32_t>(target, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     }
@@ -517,17 +492,14 @@ namespace lift_00535CD0 {
 // @name OglRenderer::vfunc_98
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00534D70 (OglRenderer::vfunc_95).
-extern void* ext_00534E60(void* self, uint32_t a1, uint32_t a4, uint32_t a5); // OglRenderer::attachOrCreateChild_00534E60
-extern void* ext_0053B090(void* self, uint32_t a2, uint32_t a3); // HasCustomBufferedTMPtr::ReplaceOwned_0053B090
-extern void* ext_00532E90(void* self, uint32_t a5); // OglRenderer::lookupAndBuild_00532E90
 
 void* fn_00535CD0(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
-    uint8_t* obj = (uint8_t*)ext_00534E60(self, a1, a4, a5);
+    uint8_t* obj = (uint8_t*)ext_00534E60(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a4)), a5);
     if (!obj)
         return nullptr;
-    ext_0053B090(obj, a2, a3);
-    uint8_t* entry = (uint8_t*)ext_00532E90(self, a5);
+    (static_cast<void>(a2), static_cast<void>(a3), ext_0053B090(obj));
+    uint8_t* entry = (uint8_t*)ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
     if (entry)
         lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     return obj;
@@ -539,17 +511,14 @@ namespace lift_00535D20 {
 // @name OglRenderer::vfunc_100
 // @class OglRenderer
 // @summary Auto-lifted identical-shape clone of 0x00534D70 (OglRenderer::vfunc_95).
-extern void* ext_00534E60(void* self, uint32_t a1, uint32_t a4, uint32_t a5); // OglRenderer::attachOrCreateChild_00534E60
-extern void* ext_0053AFF0(void* self, uint32_t a2, uint32_t a3); // SlotHolder::ReplaceChild
-extern void* ext_00532E90(void* self, uint32_t a5); // OglRenderer::lookupAndBuild_00532E90
 
 void* fn_00535D20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
-    uint8_t* obj = (uint8_t*)ext_00534E60(self, a1, a4, a5);
+    uint8_t* obj = (uint8_t*)ext_00534E60(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a4)), a5);
     if (!obj)
         return nullptr;
-    ext_0053AFF0(obj, a2, a3);
-    uint8_t* entry = (uint8_t*)ext_00532E90(self, a5);
+    (static_cast<void>(a2), static_cast<void>(a3), ext_0053AFF0(obj));
+    uint8_t* entry = (uint8_t*)ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a5)));
     if (entry)
         lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     return obj;
@@ -559,9 +528,7 @@ void* fn_00535D20(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
 // [0x00534350] OglRenderer::vfunc_104 (34 bytes)
 namespace lift_00534350 {
 // Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
-extern void ext_00532DD0(void* self, void* arg); // ForwardOptionalArgAndSetFlag_00532DD0
 // Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
-extern void ext_00532DB0(void* self, void* arg); // CompoundRenderable::vfunc_3
 
 // @name OglRenderer::vfunc_104
 // @class OglRenderer
@@ -583,7 +550,6 @@ void fn_00534350(void* self, void* arg) {
 // [0x00536E50] OglRenderer::vfunc_119 (33 bytes)
 namespace lift_00536E50 {
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x00532DD0: ForwardOptionalArgAndSetFlag_00532DD0 (If arg is non-null, forward it to ext_0054C6E0 on the subobject at this+0x460; then always set the byte at this+0x464 to 1.)
 // Known callee 0x00532DB0: sub_00532DB0 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
 // IAT slot for OPENGL32!wglMakeCurrent (call dword ptr [0x9253e0]).
@@ -616,16 +582,14 @@ void fn_00536E50(void* self) {
 // [0x0052EEB0] OglRenderer::vfunc_103 (95 bytes)
 namespace lift_0052EEB0 {
 // Known callee 0x0053A3E0: Unknown::ctor_0053A3E0 (Initializes self's base state, stores the source object pointer at +0x14, invokes the source's vtable slot 1 with ext_0053A360, then erases the global float3 range [begin, end) from the global vector at mem_00AEFEBC and returns self.)
-extern void* ext_0053A3E0(void* self, void* src); // UtilityGraphics::PhysicsDebug::ctor_0053A3E0
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* ext_006A5C62(size_t size); // thunk_MFC80_ord_762
 
 // @name OglRenderer::vfunc_103
 // @class OglRenderer
 // @summary Allocates a 0x18-byte object and constructs it from src; returns the object, or NULL if allocation fails.
 void* fn_0052EEB0(void* self, void* src) {
     (void)self;  // this is not read; the original only used ecx as scratch
-    void* obj = ext_006A5C62(0x18);
+    void* obj = ext_006A5C62(static_cast<uint32_t>(0x18));
     if (obj == nullptr) {
         return nullptr;
     }
@@ -636,13 +600,9 @@ void* fn_0052EEB0(void* self, void* src) {
 // [0x00533100] OglRenderer::vfunc_87 (174 bytes)
 namespace lift_00533100 {
 // Known callee 0x00532C90: sub_00532C90 (This-adjustor thunk: adjusts `this` by +0x9C and tail-calls sub_00541000.)
-extern void __thiscall ext_00532C90(void* self, uint32_t arg1, uint32_t arg2); // thisAdjustor_0x9C_LayoutViewports
 // Known callee 0x0065C640: CriticalSectionLock::enter (Enters the CRITICAL_SECTION whose pointer is stored at offset 0 of self.)
-extern void __fastcall ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x0065C650: CriticalSectionLock::leave (Releases the critical section pointed to by the first field)
-extern void __fastcall ext_0065C650(void* self); // CriticalSectionLock::leave
 // Known callee 0x0067ADD0: sub_0067AEE8 (Pops the return address into edi and returns, releasing 4 bytes of stack arguments.)
-extern void __cdecl ext_0067ADD0(uint32_t arg); // popReturnToEdiAndRet4
 
 // @name OglRenderer::vfunc_87
 // @class OglRenderer
@@ -667,7 +627,7 @@ void fn_00533100(void* self, uint32_t arg1, uint32_t arg2) {
         ext_0067ADD0(5);
     }
 
-    ext_00532C90(self, arg1, arg2);
+    (static_cast<void>(arg1), static_cast<void>(arg2), ext_00532C90(self));
 
     // Vtable slots 0x1E0 and 0x154: no arguments.
     vt = lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_vtable);
@@ -682,7 +642,6 @@ void fn_00533100(void* self, uint32_t arg1, uint32_t arg2) {
 // [0x00536D90] OglRenderer::vfunc_8 (23 bytes)
 namespace lift_00536D90 {
 // Known callee 0x00541B50: Unknown::applyVec4ToNodeList (Stores a flag at +0x13D, computes two values from the element selected by index field_0xF8, then walks the list at +0x10C and forwards those values to each node's +0x28 object.)
-extern void ext_00541B50(void* self, uint8_t flag); // OglRenderer::applyVec4ToNodeList
 
 // @name OglRenderer::vfunc_8
 // @class OglRenderer
@@ -698,7 +657,6 @@ void fn_00536D90(void* self) {
 // [0x00533250] OglRenderer::vfunc_51 (68 bytes)
 namespace lift_00533250 {
 // Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
-extern void* __thiscall ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
 
 // @name OglRenderer::vfunc_51
 // @class OglRenderer
@@ -721,19 +679,16 @@ namespace lift_00534DC0 {
 // @class OglRenderer
 // @summary Creates an object via ext_005343A0; if non-null, runs ext_0053B040 on it and links its +0x38 field into the object returned by ext_00532E90 at +0x1C. Returns the created object (null on failure).
 
-extern uint8_t* __thiscall ext_005343A0(uint8_t* self, uint32_t arg1, uint32_t arg4, uint32_t arg5); // OglRenderer::dispatchRequest_005343A0
-extern void __thiscall ext_0053B040(uint8_t* self, uint32_t arg1); // HasBufferedTMPtr::SwapPendingObject
-extern uint8_t* __thiscall ext_00532E90(uint8_t* self, uint32_t arg5); // OglRenderer::lookupAndBuild_00532E90
 
 uint8_t* __thiscall fn_00534DC0(uint8_t* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5) {
-    uint8_t* obj = ext_005343A0(self, arg1, arg4, arg5);
+    uint8_t* obj = reinterpret_cast<uint8_t*>((static_cast<void>(arg5), ext_005343A0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)), reinterpret_cast<void*>(static_cast<uintptr_t>(arg4)))));
     if (!obj) {
         return nullptr;
     }
 
-    ext_0053B040(obj, arg1);
+    (static_cast<void>(arg1), ext_0053B040(obj));
 
-    uint8_t* target = ext_00532E90(self, arg5);
+    uint8_t* target = reinterpret_cast<uint8_t*>(ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(arg5))));
     if (target) {
         lift_field<uint32_t>(target, 0x1C) = lift_field<uint32_t>(obj, 0x38);
     }
@@ -744,9 +699,6 @@ uint8_t* __thiscall fn_00534DC0(uint8_t* self, uint32_t arg1, uint32_t arg2, uin
 
 // [0x00534E10]
 namespace lift_00534E10 {
-extern void* ext_005343A0(void* self, uint32_t a1, uint32_t a5, uint32_t a6); // OglRenderer::dispatchRequest_005343A0
-extern uint32_t ext_0053B0E0(void* self, uint32_t a1, uint32_t a3); // HasRelativeToBufferTMPtr::ReplaceField38
-extern void* ext_00532E90(void* self, uint32_t a6); // OglRenderer::lookupAndBuild_00532E90
 
 // @name OglRenderer::vfunc_93
 // @class OglRenderer
@@ -758,13 +710,13 @@ void* fn_00534E10(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
     (void)a2;
     (void)a4;
 
-    uint8_t* obj = (uint8_t*)ext_005343A0(self, a1, a5, a6);
+    uint8_t* obj = (uint8_t*)(static_cast<void>(a6), ext_005343A0(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a5))));
     if (!obj)
         return nullptr;
 
-    ext_0053B0E0(obj, a1, a3);
+    (static_cast<void>(a1), static_cast<void>(a3), ext_0053B0E0(obj));
 
-    uint8_t* entry = (uint8_t*)ext_00532E90(self, a6);
+    uint8_t* entry = (uint8_t*)ext_00532E90(self, reinterpret_cast<void*>(static_cast<uintptr_t>(a6)));
     if (entry)
         lift_field<uint32_t>(entry, 0x1C) = lift_field<uint32_t>(obj, 0x38);
 
@@ -775,21 +727,13 @@ void* fn_00534E10(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4
 // [0x00534450] OglRenderer::vfunc_97 (281 bytes)
 namespace lift_00534450 {
 // Known callee 0x006A5C62: thunk_MFC80_ord_762 (IAT jump thunk forwarding to MFC80!ord_762.)
-extern void* __cdecl ext_006A5C62(uint32_t size); // thunk_MFC80_ord_762
 // Known callee 0x0053C910: Unknown::initDerivedWithSubobject_0053C910 (Base-initializes self via 0x0053B240, installs two vtable pointers, calls 0x00537E50 on the subobject at +0x40, and clears the int at +0x5C.)
-extern void* __thiscall ext_0053C910(void* self); // OglRenderer::initDerivedWithSubobject_0053C910
 // Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
-extern void* __thiscall ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
 // Known callee 0x0053B040: Unknown::SwapPendingObject (Allocates an 8-byte object (vtable 0x009553F4, tag -1), swaps it into this+0x38)
-extern void __thiscall ext_0053B040(void* self, void* arg); // HasBufferedTMPtr::SwapPendingObject
 // Known callee 0x005B3500: Unknown::ctor_005B3500 (Runs ext_00661980 on this, sets flag +0x04, installs vtable 0x0095F88C, zeroes +0x0C/+0x48, default-constructs a std::string at +0x28, and zeroes the float block +0x10..+0x24.)
-extern void* __thiscall ext_005B3500(void* self); // ctor_005B3500
 // Known callee 0x00532E40: sub_00532E40 (Auto-lifted identical-shape clone of 0x00537A00 (CompoundRenderable::vfunc_3).)
-extern void __thiscall ext_00532E40(void* self, void* arg); // CompoundRenderable::vfunc_3
 // Known callee 0x00532E90: Unknown::lookupAndBuild_00532E90 (Allocates a 0x20-byte object; if non-null, looks up a fixed key in the SearchableMap at self+0x300 and initialises the object with the result. Always runs the post-step on self and returns the object (null when arg is null or allocation fails).)
-extern void* __thiscall ext_00532E90(void* self, void* arg); // OglRenderer::lookupAndBuild_00532E90
 // Known callee 0x005B1870: Geometry::~Geometry (Destructor: sets the Geometry vptr, destroys the embedded std::string at +0x28, deletes the object at +0x0C through its virtual deleting destructor (slot 0) if non-null, then runs the base-class teardown ext_0065F440.)
-extern void __thiscall ext_005B1870(void* self); // Geometry::~Geometry
 
 // MSVCP80 imports, called through their IAT slots (see asm: call dword ptr [0x924fe4] / [0x924ff4]).
 extern int mem_00924FE4; // basic_string<char>::basic_string(const char*)
@@ -810,7 +754,7 @@ extern void* __thiscall fn_00534450(void* self, void* a1, void* a2, void* a3, vo
     void* esi = nullptr;
     void* raw = ext_006A5C62(0x64);
     if (raw != nullptr) {
-        esi = ext_0053C910(raw);
+        esi = (ext_0053C910(raw), static_cast<void*>(nullptr));
     }
 
     // Build std::string key from the literal, look it up, then destroy the key.
@@ -827,7 +771,7 @@ extern void* __thiscall fn_00534450(void* self, void* a1, void* a2, void* a3, vo
 
     // Store lookup result and swap in the pending object.
     *reinterpret_cast<void**>(static_cast<uint8_t*>(esi) + 0x24) = looked_up;
-    ext_0053B040(esi, a1);
+    (static_cast<void>(a1), ext_0053B040(esi));
     *reinterpret_cast<void**>(static_cast<uint8_t*>(esi) + 0x3C) = a3;
 
     // Construct a local Geometry-like helper, call slot 0x64 of esi's vtable on it, then tear it down.
@@ -859,10 +803,6 @@ namespace lift_00535400 {
 // @field OglRenderer +0x300 uint8_t field_0x300
 // @field OglRenderer +0x430 uint8_t field_0x430
 
-extern void* __thiscall ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
-extern void __thiscall ext_0066A330(void* self, float a0, float a1, float a2, float a3); // SetFloat4
-extern void __thiscall ext_005305E0(void* self, void* arg); // setGlobalFloat4
-extern void __thiscall ext_00493D90(void* self); // AddCharacterDialog::vfunc_3
 
 extern uint32_t mem_00924FC0;
 extern uint32_t mem_00A44154;
@@ -926,11 +866,6 @@ extern void* mem_00924FA0;
 extern void* mem_00924E98;
 extern const char mem_00954D68[]; // "OglRenderer::shutdown"
 
-extern void* ext_005371F0(); // InitOnceGuarded_005371F0
-extern void* ext_00435D00(void* os, const char* str); // ostreamInsertCString
-extern void ext_0067B050(void* self); // SubObject::ClearFlagThenVirtualSlot2
-extern void ext_00532CC0(void* self); // destroyWindowContext
-extern void ext_0054C7F0(void* self); // DeleteGlobalDisplayListRange
 
 void fn_005372F0(void* self) {
     ext_005371F0();
@@ -945,8 +880,8 @@ void fn_005372F0(void* self) {
 
     if (lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_initialized) != 0) {
         ext_00532CC0(self);
-        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x1DC);
-        ext_0054C7F0(static_cast<uint8_t*>(self) + 0x200);
+        (static_cast<void>(static_cast<uint8_t*>(self) + 0x1DC), ext_0054C7F0());
+        (static_cast<void>(static_cast<uint8_t*>(self) + 0x200), ext_0054C7F0());
     }
 
     lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_initialized) = 0;
@@ -961,8 +896,6 @@ extern int mem_00924FF0; // std::string::c_str()
 extern int mem_009547D4; // "userMaterial"
 extern int mem_00A9F06C;
 
-extern void* ext_006690D0(); // getStaticObject_00B59548
-extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3); // forwardTo_00669140
 
 // @name OglRenderer::vfunc_110
 // @class OglRenderer
@@ -1014,8 +947,6 @@ extern int mem_00924FDC; // std::string::operator=(const std::string&)
 extern int mem_009547E4; // "userRenderer"
 extern int mem_00A9F208;
 
-extern void* ext_006690D0(); // getStaticObject_00B59548
-extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3); // forwardTo_00669140
 
 // @name OglRenderer::vfunc_79
 // @class OglRenderer
@@ -1072,9 +1003,6 @@ extern int mem_00B53AB0;
 extern int mem_00B53A70;
 extern int mem_00B53AF0;
 
-extern void* ext_006690D0(); // getStaticObject_00B59548
-extern int __thiscall ext_00669AD0(void* self, int arg1, int arg2, int arg3); // forwardTo_00669140
-extern void __thiscall ext_0052AF80(void* self, void* src, uint32_t arg2); // populateMapFromEntries_0052AF80
 
 // @name OglRenderer::vfunc_112
 // @class OglRenderer
@@ -1133,13 +1061,11 @@ namespace lift_005360B0 {
 // @field OglRenderer +0x3C void* field_0x3C
 // @field OglRenderer +0x370 uint32_t field_0x370
 
-extern double __fastcall ext_00679A50(void* self); // forwardMember_0x0
-extern void __fastcall ext_00534F30(void* self); // ViewportWindow::renderFrame
 
 extern uint8_t __fastcall fn_005360B0(void* self) {
     uint8_t* tickable = static_cast<uint8_t*>(self);
     uint32_t threshold = *reinterpret_cast<uint32_t*>(tickable + 0x358);
-    double elapsed = ext_00679A50(tickable + 0x24);
+    double elapsed = (ext_00679A50(tickable + 0x24), 0.0);
     if (static_cast<double>(threshold) <= elapsed) {
         ext_00534F30(tickable - 0x18);
     }
@@ -1157,8 +1083,6 @@ namespace lift_005360F0 {
 // @field OglRenderer +0x49C uint8_t field_0x49C
 
 
-extern double __fastcall ext_00679A50(void* self); // forwardMember_0x0
-extern void __fastcall ext_00534F30(void* self); // ViewportWindow::renderFrame
 
 extern void __fastcall fn_005360F0(void* self, uint32_t /*edx*/, uint8_t flag) {
     lift_field<uint8_t>(self, 0x49C) = 1;
@@ -1168,7 +1092,7 @@ extern void __fastcall fn_005360F0(void* self, uint32_t /*edx*/, uint8_t flag) {
     }
 
     uint32_t val = lift_field<uint32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_timerInterval);
-    double threshold = ext_00679A50(static_cast<uint8_t*>(self) + 0x3C);
+    double threshold = (ext_00679A50(static_cast<uint8_t*>(self) + 0x3C), 0.0);
     if (static_cast<double>(val) <= threshold) {
         ext_00534F30(self);
     }
@@ -1194,8 +1118,6 @@ namespace lift_00533BC0 {
 // @field OglRenderer +0x42C uint8_t field_0x42C
 
 
-extern void __thiscall ext_0054D0D0(void* self); // initViewAndCameraDefaults
-extern void __thiscall ext_00538FA0(void* self, float f0, float f1, uint32_t d0, uint32_t d1); // SetFloatPairAndDwordPair
 
 void __thiscall fn_00533BC0(void* self, uint32_t /*unused*/) {
     auto* base = static_cast<uint8_t*>(self);
@@ -1215,20 +1137,16 @@ void __thiscall fn_00533BC0(void* self, uint32_t /*unused*/) {
     uint32_t d0 = lift_field<uint32_t>(sub, offset + 0x08);
     uint32_t d1 = lift_field<uint32_t>(sub, offset + 0x0C);
 
-    ext_00538FA0(base + 0x42C, f0, f1, d0, d1);
+    ext_00538FA0(base + 0x42C, f0, f1, static_cast<DWORD>(d0), static_cast<DWORD>(d1));
 }
 } // namespace lift_00533BC0
 
 // [0x00537950] OglRenderer::vfunc_1_off_8 (78 bytes)
 namespace lift_00537950 {
 // Known callee 0x00537870 (sub_00537870, 213B): called with the OglRenderer object (self - 8).
-extern void ext_00537870(void* self); // OglRenderer::createWindowAndInit
 // Known callee 0x00534F30 (sub_00534F30, 552B): called with the OglRenderer object (self - 8).
-extern void ext_00534F30(void* self); // ViewportWindow::renderFrame
 // Known callee 0x0067AEB0: Unknown::SetEventAtIndex (Signals the event handle stored at the given index of the vector referenced by this+0x0C; invalid index returns FALSE.)
-extern int ext_0067AEB0(void* self, int index); // Unknown_SetEventAtIndex
 // Known callee 0x005331B0: pumpWindowsMessage (Peeks a single Windows message and translates/dispatches it if present.)
-extern void ext_005331B0(void* self); // pumpWindowsMessage
 // KERNEL32!Sleep import slot (IAT entry at 0x00924248).
 extern int mem_00924248;
 
@@ -1246,7 +1164,7 @@ void fn_00537950(void* self) {
     ext_00534F30(obj);
 
     int index = lift_field<int>(self, lifted_layout::OglRenderer_Fields::kOffset_event_index);
-    ext_0067AEB0(self, index);
+    ext_0067AEB0(self, static_cast<int32_t>(index));
 
     if (lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_running_flag) == 0) {
         return;
@@ -1266,10 +1184,7 @@ void fn_00537950(void* self) {
 
 // [0x00533480] OglRenderer::vfunc_109 (560 bytes)
 namespace lift_00533480 {
-extern void __thiscall ext_0052B1A0(void* self); // ColorPalette::initDefaultColors_0052B1A0
 // Known callee 0x0052AD00: Unknown::lookupOrThrow_0052AD00 (Looks up key in the SearchableMap at self+0x04; if missing, retries with the literal at 0x00928CE0 and, if still missing, builds a decorated exception and throws it.)
-extern void* __thiscall ext_0052AD00(void* self, const void* key); // lookupOrThrow_0052AD00
-extern void* __thiscall ext_0052ADA0(void* self, const void* str); // lookupAndOffsetBy8
 extern void* mem_00A44154;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
@@ -1403,21 +1318,13 @@ namespace lift_00535D70 {
 // @field OglRenderer +0x1A4 uint32_t field_0x1A4
 
 // Known callee 0x0065C640: CriticalSectionLock::enter
-extern void ext_0065C640(void* self); // CriticalSectionLock::enter
 // Known callee 0x00534F30: sub_00534F30
-extern void ext_00534F30(void* self); // ViewportWindow::renderFrame
 // Known callee 0x00532C90: sub_00532C90 (this-adjustor thunk)
-extern void ext_00532C90(void* self, int32_t w, int32_t h); // thisAdjustor_0x9C_LayoutViewports
 // Known callee 0x005348E0: sub_005348E0
-extern void ext_005348E0(void* self, void* pane, uint32_t flags); // SceneRenderer::renderScene
 // Known callee 0x00534060: sub_00534060
-extern void ext_00534060(void* self, void* pane, uint32_t flags); // drawTimecodeOverlay
 // Known callee 0x005409C0: ViewportLayout::drawCrosshairAndActiveQuad
-extern void ext_005409C0(void* self); // ViewportLayout::drawCrosshairAndActiveQuad
 // Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
-extern void ext_00541220(void* self, uint32_t arg1); // ViewportManager::setSplitViewAndRelayout
 // Known callee 0x0065C650: CriticalSectionLock::leave
-extern void ext_0065C650(void* self); // CriticalSectionLock::leave
 
 // OpenGL / CRT imports reached through their IAT slots.
 extern void (__stdcall *mem_00925474)(GLenum pname, GLint* params);      // glGetIntegerv
@@ -1472,7 +1379,7 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
 
     mem_0092544C(0x0405);                 // glReadBuffer(GL_BACK)
     mem_00925440(0x4100);                 // glClear(COLOR | DEPTH)
-    ext_00532C90(self, w, h);
+    (static_cast<void>(w), static_cast<void>(h), ext_00532C90(self));
 
     // Pane index; its value is mirrored into +0x198.
     const uint32_t idx = lift_field<uint32_t>(self, 0x194);
@@ -1500,7 +1407,7 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
         reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt2, 0x10))(obj);
 
         ext_005348E0(self, pane, 0x1C00);
-        ext_00534060(self, pane, 0x1C00);
+        ext_00534060(self, pane, static_cast<int32_t>(0x1C00));
     } else {
         for (uint32_t k = 0; k < 4; ++k) {
             uint8_t* rect = sub + 60u * k;
@@ -1521,7 +1428,7 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
             reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt2, 0x10))(obj);
 
             ext_005348E0(self, pane, 0x1C00);
-            ext_00534060(self, pane, 0x1C00);
+            ext_00534060(self, pane, static_cast<int32_t>(0x1C00));
         }
     }
 
@@ -1530,8 +1437,8 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
     mem_0092544C(0x0405);
     mem_00925470(0, 0, w, h, 0x80E0, 0x1401, static_cast<uint8_t*>(buf) + 0x28);
 
-    ext_00541220(sub, mode);
-    ext_00532C90(self, vp[2], vp[3]);
+    ext_00541220(sub, static_cast<DWORD>(mode));
+    (static_cast<void>(vp[2]), static_cast<void>(vp[3]), ext_00532C90(self));
 
     vt = lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_vtable);
     reinterpret_cast<void (*)(void*)>(lift_field<uintptr_t>(vt, 0x1E0))(self);
@@ -1546,23 +1453,13 @@ void* fn_00535D70(void* self, int32_t a1, int32_t a2) {
 // [0x005366B0] OglRenderer::vfunc_107 (886 bytes)
 namespace lift_005366B0 {
 // Known callee 0x00536600: VectorU8::resize (resizes a std::vector<uint8_t> to n bytes, filling with value)
-extern void ext_00536600(void* vec, uint32_t n, uint8_t value); // VectorU8::resize
 // Known callee 0x00532C90: this-adjustor thunk (this += 0x9C) tail-calling sub_00541000 (relayout of viewport manager)
-extern void __thiscall ext_00532C90(void* self, int32_t w, int32_t h); // thisAdjustor_0x9C_LayoutViewports
 // Unnamed thiscall helpers (sub_005348E0 / sub_00534060): draw one pane's contents with a state mask
-extern void __thiscall ext_005348E0(void* self, uint8_t* pane, uint32_t mask); // SceneRenderer::renderScene
-extern void __thiscall ext_00534060(void* self, uint8_t* pane, uint32_t mask); // drawTimecodeOverlay
 // Known callee 0x005409C0: ViewportLayout::drawCrosshairAndActiveQuad
-extern void __thiscall ext_005409C0(void* vm); // ViewportLayout::drawCrosshairAndActiveQuad
 // Unnamed thiscall (sub_005297C0): writes the captured RGB buffer to the given path
-extern void __thiscall ext_005297C0(void* writer, const char* path, int32_t w, int32_t h,
-                                        int32_t bpp, int32_t a6, int32_t a7, uint8_t* pixels);
 // Known callee 0x00435D00: ostreamInsertCString (inserts a C-string into an ostream, returns the stream)
-extern void* ext_00435D00(void* os, const char* s); // ostreamInsertCString
 // Known callee 0x00541220: ViewportManager::setSplitViewAndRelayout
-extern void __thiscall ext_00541220(void* vm, uint32_t splitFlag); // ViewportManager::setSplitViewAndRelayout
 // Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk, used here to free the pixel buffer)
-extern void ext_006A5C5C(void* p); // thunk_MFC80_ord_764
 
 // IAT slots (OPENGL32 / KERNEL32 / MSVCR80 / MSVCP80 imports).
 extern int mem_00925474;
@@ -1637,7 +1534,7 @@ void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const cha
     const int32_t splitFlag = lift_field<int32_t>(self, lifted_layout::OglRenderer_Fields::kOffset_split_view_flag);
     iat_fn<void(__stdcall*)(uint32_t)>(mem_0092544C)(0x0405);  // glReadBuffer(GL_BACK)
     iat_fn<void(__stdcall*)(uint32_t)>(mem_00925440)(0x4100);  // glClear(COLOR|DEPTH)
-    ext_00532C90(self, width, height);
+    (static_cast<void>(width), static_cast<void>(height), ext_00532C90(self));
     iat_fn<void(__stdcall*)(uint32_t)>(mem_00924248)(50);      // Sleep(50)
 
     const uint32_t active = lift_field<uint32_t>(self, 0x194);
@@ -1662,14 +1559,14 @@ void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const cha
         uint8_t* b = paneAt(active);
         drawPane(b);
         ext_005348E0(self, b, 0x1C00);
-        ext_00534060(self, b, 0x1C00);
+        ext_00534060(self, b, static_cast<int32_t>(0x1C00));
     } else {
         for (uint32_t i = 0; i < 4; ++i) {
             uint8_t* b = paneAt(i);
             lift_field<uint32_t>(self, 0x198) = i;
             drawPane(b);
             ext_005348E0(self, b, 0x1C00);
-            ext_00534060(self, b, 0x1C00);
+            ext_00534060(self, b, static_cast<int32_t>(0x1C00));
         }
     }
 
@@ -1684,7 +1581,7 @@ void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const cha
     data = pixels.begin;
     if (!(data < pixels.end)) iat_fn<void(__cdecl*)(void)>(mem_00925134)();  // _invalid_parameter_noinfo
 
-    ext_005297C0(static_cast<uint8_t*>(self) + 0x418, path, width, height, 0x18, 0, 0, data);
+    (static_cast<void>(data), ext_005297C0(reinterpret_cast<const char*>(static_cast<uint8_t*>(self) + 0x418), static_cast<int32_t>(reinterpret_cast<uintptr_t>(path)), width, static_cast<uint32_t>(height), static_cast<uint32_t>(0x18), static_cast<uint32_t>(0), reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(0))));
 
     void* cout = iat_ptr(mem_00924FA0);
     void* endlFn = iat_ptr(mem_00924E90);
@@ -1693,8 +1590,8 @@ void __thiscall fn_005366B0(void* self, int32_t width, int32_t height, const cha
     s = ext_00435D00(s, mem_00954B18);
     iat_fn<void*(__thiscall*)(void*, void*)>(mem_00924E98)(s, endlFn);  // << std::endl
 
-    ext_00541220(vm, static_cast<uint32_t>(splitFlag));
-    ext_00532C90(self, vp[2], vp[3]);
+    ext_00541220(vm, static_cast<DWORD>(static_cast<uint32_t>(splitFlag)));
+    (static_cast<void>(vp[2]), static_cast<void>(vp[3]), ext_00532C90(self));
     vcall_slot(self, 0x1E0);  // this->vfunc_120()
 
     if (pixels.begin) ext_006A5C5C(pixels.begin);
@@ -1710,7 +1607,6 @@ namespace lift_00532F60 {
 // @field OglRenderer +0x48 TimerHandle timer_handle
 
 
-extern void __fastcall ext_0067B410(void* self); // TimerHandle::stop
 extern int(__stdcall* mem_00925660)(void* hWnd, uintptr_t uIDEvent);
 
 extern void __fastcall fn_00532F60(void* self) {

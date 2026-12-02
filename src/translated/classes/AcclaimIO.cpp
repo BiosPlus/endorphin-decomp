@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/classes/AcclaimIO.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "AcclaimIO.h"
 #include <cstddef>
 #include <cstdint>
@@ -127,10 +128,6 @@ uint32_t fn_005846F0(void* self) {
 
 
 extern "C" int mem_00924FDC; // MSVCP80 std::basic_string<char>::operator=(const basic_string&)
-extern "C" void __thiscall ext_00521350(void* self, void* arg); // thisAdjustor_0x8_mem_00924FDC
-extern "C" void __thiscall ext_00553750(void* self, void* arg); // thisAdjustor_0x24_mem_00924FDC
-extern "C" void __thiscall ext_00558A20(void* self, void* arg); // thisAdjustor_0x16C_call_assign
-extern "C" void __thiscall ext_00559180(void* self, uint32_t arg); // setBoundsAndForward
 
 extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
     using StringAssignFn = void* (__thiscall*)(void* dst, const void* src);
@@ -147,10 +144,10 @@ extern "C" uint32_t __thiscall fn_00584730(void* self, uint32_t arg) {
     lift_field<uint32_t>(dst_block, 0x3C) = lift_field<uint32_t>(src_block, 0x3C);
 
     void* const subobjA = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_called);
-    ext_00521350(subobjA, &lift_field<uint8_t>(self, 0x08));
-    ext_00553750(subobjA, &lift_field<uint8_t>(self, 0x24));
-    ext_00558A20(subobjA, &lift_field<uint8_t>(self, 0x16C));
-    ext_00559180(subobjA, lift_field<uint32_t>(self, 0x418));
+    (static_cast<void>(&lift_field<uint8_t>(self, 0x08)), ext_00521350(subobjA));
+    (static_cast<void>(&lift_field<uint8_t>(self, 0x24)), ext_00553750(subobjA));
+    (static_cast<void>(&lift_field<uint8_t>(self, 0x16C)), ext_00558A20(subobjA));
+    ext_00559180(subobjA, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418))));
 
     lift_field<uint32_t>(self, 0x88C) = lift_field<uint32_t>(self, 0x420);
 
@@ -169,7 +166,6 @@ namespace lift_00584610 {
 // @field AcclaimIO +0x46C uint8_t subobjA       (embedded object; vtable slot at +0x38 called)
 // @field AcclaimIO +0x6E8 uint8_t field_0x6E8   (embedded object; vtable slot at +0x24 called)
 
-extern void ext_005557A0(void* self, void* a, void* b); // buildAnimatableTransformHierarchy
 
 namespace {
 
@@ -201,12 +197,7 @@ int fn_00584610(void* self, DWORD arg) {
 
 // [0x005847C0] AcclaimIO::vfunc_10 (147 bytes)
 namespace lift_005847C0 {
-extern void __thiscall ext_00406FC0(void* self, void* arg); // call_assign
-extern void __thiscall ext_0055D2C0(void* self, uint32_t arg); // buildTreeFromNodeList_0055D2C0
-extern void __thiscall ext_0055D600(void* self); // Tree_clear_0055D600
 // Known callee 0x00558A10: sub_00558A10 (This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.)
-extern void __thiscall ext_00558A10(void* self, void* arg); // thisAdjustor_0x5C_call_assign
-extern void __thiscall ext_00559180(void* self, uint32_t arg); // setBoundsAndForward
 
 // @name AcclaimIO::vfunc_10
 // @class AcclaimIO
@@ -227,8 +218,8 @@ extern void __thiscall fn_005847C0(void* self, uint32_t arg) {
     void* sub_5c = &lift_field<uint8_t>(self, 0x5C);
     void* subobjA = &lift_field<uint8_t>(self, lifted_layout::AcclaimIO_Fields::kOffset_called);
 
-    ext_00558A10(subobjA, sub_5c);
-    ext_00559180(subobjA, lift_field<uint32_t>(self, 0x418));
+    (static_cast<void>(sub_5c), ext_00558A10(subobjA));
+    ext_00559180(subobjA, reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418))));
 
     lift_field<uint32_t>(self, 0x880) = lift_field<uint32_t>(self, 0x414);
     void* sub_42c = &lift_field<uint8_t>(self, 0x42C);
@@ -242,21 +233,17 @@ extern void __thiscall fn_005847C0(void* self, uint32_t arg) {
     virt(subobjA, arg);
 
     ext_0055D2C0(sub_42c, lift_field<uint32_t>(self, 0x880));
-    ext_00406FC0(sub_5c, &lift_field<uint8_t>(self, 0x4C8));
-    ext_00406FC0(&lift_field<uint8_t>(self, 0x16C), sub_5c);
+    ext_00406FC0(reinterpret_cast<uint8_t*>(sub_5c), reinterpret_cast<const uint8_t*>(&lift_field<uint8_t>(self, 0x4C8)));
+    ext_00406FC0(reinterpret_cast<uint8_t*>(&lift_field<uint8_t>(self, 0x16C)), reinterpret_cast<const uint8_t*>(sub_5c));
 }
 } // namespace lift_005847C0
 
 // [0x00584510] AcclaimIO::vfunc_11 (247 bytes)
 namespace lift_00584510 {
 // Known callee 0x00558A10: sub_00558A10 (This-adjustor thunk: adjusts `this` by +0x5C and tail-calls sub_00406FC0.)
-extern void ext_00558A10(uint32_t self, uint32_t arg); // thisAdjustor_0x5C_call_assign
 // Known callee 0x00559180: sub_00559180 (31 bytes)
-extern void ext_00559180(uint32_t self, uint32_t arg); // setBoundsAndForward
 // Known callee 0x005576F0: sub_005576F0 (20 bytes)
-extern void ext_005576F0(uint32_t self); // forwardKeyedFieldsTo_005576F0
 // Metadata-only callee (see note at end of fn_00584510).
-extern void ext_005557A0(); // buildAnimatableTransformHierarchy
 // MSVCP80 std::basic_string<char> ctor (from c-string) and dtor import slots.
 extern int mem_00924FE4;
 extern int mem_00924FF4;
@@ -296,8 +283,8 @@ void fn_00584510(void* self, uint32_t arg) {
     uint32_t self_addr = lift_addr(self);
     uint32_t sub_b = lift_addr(s + 0x964);
 
-    ext_00558A10(sub_b, lift_addr(s + 0x5C));
-    ext_00559180(sub_b, lift_field<uint32_t>(self, 0x418));
+    (static_cast<void>(lift_addr(s + 0x5C)), ext_00558A10(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_b))));
+    ext_00559180(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_b)), reinterpret_cast<void*>(static_cast<uintptr_t>(lift_field<uint32_t>(self, 0x418))));
 
     lift_field<uint32_t>(self, 0xD78) = lift_field<uint32_t>(self, 0x414);
     lift_field<uint32_t>(self, 0xD84) = lift_field<uint32_t>(self, 0x420);
@@ -323,7 +310,7 @@ void fn_00584510(void* self, uint32_t arg) {
     reinterpret_cast<vfn_fn>(static_cast<uintptr_t>(lift_vslot(sub_b, 0x38)))(sub_b, arg);
     reinterpret_cast<vfn_fn>(static_cast<uintptr_t>(lift_vslot(sub_b, 0x2C)))(sub_b, arg);
 
-    ext_005576F0(self_addr);
+    ext_005576F0(reinterpret_cast<void*>(static_cast<uintptr_t>(self_addr)));
     lift_field<uint32_t>(self, 0xD9C) = 0;
 
     // Metadata lists ext_005557A0 as a callee, but no `call` in the original bytes reaches it

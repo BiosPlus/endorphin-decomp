@@ -1,5 +1,6 @@
 // Translated C++20 unit: src/translated/Properties/MultiSelectProxy.cpp
 #include "lift_compat.h"
+#include "symbols_fwd.h"
 #include "Properties_MultiSelectProxy.h"
 
 // [0x004EFC40] Properties::MultiSelectProxy::vfunc_1 (356 bytes)
@@ -14,19 +15,11 @@ namespace lift_004EFC40 {
 // @field Properties::MultiSelectProxy +0x234 uint8_t prop_map
 
 
-extern void* fn_0041A190(void* self, void* out_iter, const void* key);
-extern void* fn_0041CF50(void* self, void* other);
-extern void* fn_00666320(void* self, void* arg1, const void* arg2);
-extern void __fastcall fn_006667D0(void* self);
 
 extern void* mem_00925134; // "P{b"
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-#define ext_0041A190 fn_0041A190
-#define ext_0041CF50 fn_0041CF50
-#define ext_00666320 fn_00666320
-#define ext_006667D0 fn_006667D0
 
 struct TreeIter_004EFC40 {
     void* proxy;
@@ -36,7 +29,7 @@ struct TreeIter_004EFC40 {
 void __thiscall fn_004EFC40(void* self, void* arg0, void* arg1) {
     uint8_t* prop_map = reinterpret_cast<uint8_t*>(self) + 0x234;
     TreeIter_004EFC40 it{};
-    ext_0041A190(prop_map, &it, &arg0);
+    ext_0041A190(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(prop_map)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&it)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&arg0)));
 
     void* proxy = it.proxy;
     void* header = lift_field<void*>(prop_map, 0x04);
@@ -110,14 +103,13 @@ namespace lift_004F27A0 {
 // @field Properties::MultiSelectProxy +0x48 uint32_t field_0x48
 
 
-extern void __thiscall ext_004F2750(void* self, void* arg1, uint32_t arg2); // initializeBindings_004F2750
 
 void __thiscall fn_004F27A0(void* self, uint32_t event_type) {
     if (event_type == 1) {
         uint32_t val = lift_field<uint32_t>(self, 0x44);
         void* ptr = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + 0x34);
         void* base_self = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) - 0x4);
-        ext_004F2750(base_self, ptr, val);
+        ext_004F2750(base_self, ptr, reinterpret_cast<void*>(static_cast<uintptr_t>(val)));
     }
 }
 } // namespace lift_004F27A0
@@ -130,10 +122,9 @@ namespace lift_004EF2D0 {
 // @field Properties::MultiSelectProxy +0x5C uint8_t field_0x5C
 
 
-extern uint32_t ext_00675DD0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4); // formatPropertyValueToString
 
 uint32_t __thiscall fn_004EF2D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     uint32_t field_5c = lift_field<uint8_t>(self, 0x5C);
-    return ext_00675DD0(a1, a2, a3, field_5c);
+    return ((static_cast<void>(field_5c), ext_00675DD0(reinterpret_cast<void*>(static_cast<uintptr_t>(a1)), reinterpret_cast<void*>(static_cast<uintptr_t>(a2)), reinterpret_cast<void*>(static_cast<uintptr_t>(a3)))), static_cast<uint32_t>(0));
 }
 } // namespace lift_004EF2D0
