@@ -14170,3 +14170,375 @@ void fn_00436B20(void* self) {
     ext_00504A70(str);
 }
 } // namespace lift_00436B20
+
+// [0x0043FA70]
+namespace lift_0043FA70 {
+// @name TimelineView::onPaint
+// @class TimelineView
+// @summary Renders timeline entries, grid lines, and hover tooltip into a backbuffer DC and blits to the target DC.
+// @field TimelineView +0x20 HWND hWnd
+// @field TimelineView +0x64 uint8_t field_0x64
+// @field TimelineView +0x90 uint8_t field_0x90
+// @field TimelineView +0x94 int32_t* hitElementsBegin
+// @field TimelineView +0x98 int32_t* hitElementsEnd
+// @field TimelineView +0xb0 uint8_t entriesDeque
+// @field TimelineView +0xbc uint32_t entriesStartIdx
+// @field TimelineView +0xc0 uint32_t entriesCount
+// @field TimelineView +0xc4 uint32_t bgColor
+// @field TimelineView +0xd8 uint32_t lineColor1
+// @field TimelineView +0xdc uint32_t lineColor2
+// @field TimelineView +0xe0 uint32_t highlightColor
+// @field TimelineView +0xfc int32_t maxEntryWidth
+// @field TimelineView +0x164 uint8_t showTooltip1
+// @field TimelineView +0x165 uint8_t showTooltip2
+// @field TimelineView +0x174 int32_t tooltipPadding
+// @field TimelineView +0x194 uint8_t backbufferBitmap
+// @field TimelineView +0x1ac int32_t backbufferWidth
+// @field TimelineView +0x1b0 int32_t backbufferHeight
+// @field TimelineView +0x1b4 uint8_t penCache
+// @field TimelineView +0x218 uint8_t defaultPen
+// @field TimelineView +0x220 uint8_t tooltipBrush
+// @field TimelineView +0x230 uint8_t defaultFont
+
+
+    extern uint32_t mem_0092566C; // USER32!GetClientRect
+    extern uint32_t mem_009240AC; // GDI32!CreateCompatibleDC
+    extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+    extern uint32_t mem_00925718; // USER32!GetCursorPos
+    extern uint32_t mem_0092570C; // USER32!ScreenToClient
+    extern uint32_t mem_00924FE0; // MSVCP80!basic_string copy ctor
+    extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
+    extern uint32_t mem_009242F0; // MFC80!ord_304 (CString ctor)
+    extern uint32_t mem_009242F4; // MFC80!ord_578 (CString dtor)
+    extern uint32_t mem_00924FF4; // MSVCP80!basic_string dtor
+    extern uint32_t mem_00924858; // MFC80!ord_3934
+    extern uint32_t mem_0092431C; // MFC80!ord_2902
+    extern uint32_t mem_00924300; // MFC80!ord_876
+    extern uint32_t mem_00924080; // GDI32!GetTextExtentPoint32A
+    extern uint32_t mem_0092564C; // USER32!OffsetRect
+    extern uint32_t mem_00925640; // USER32!SetRect
+    extern uint32_t mem_009240F8; // GDI32!BitBlt
+
+uint32_t __thiscall ext_0066A180(void* self);
+void __cdecl ext_006A61A2(void);
+void __cdecl ext_006A6190(void);
+void __cdecl ext_006A6196(void);
+void __thiscall ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+void __thiscall ext_0041A430(void* self);
+void __cdecl ext_006A5EC6(void);
+void __thiscall ext_0043DAD0(void* self);
+void __thiscall ext_0043DB90(void* self, void* pDC);
+void __thiscall ext_0043CA30(void* self);
+uint32_t __cdecl ext_006A660A(void);
+int32_t __thiscall ext_0043CE40(void* self, int32_t arg0);
+void __cdecl ext_006A63A6(void);
+void __cdecl ext_006A6010(void);
+uint32_t __thiscall ext_0041AEE0(void* self, uint32_t color, uint32_t width, uint32_t dashed);
+void __thiscall ext_00412690(void* self, void* arg1);
+void __thiscall ext_0041A990(void* self, void* arg1);
+uint32_t __thiscall ext_0041C6F0(void* self, void* arg1);
+void* __thiscall ext_0043D620(void* self, const void* pt);
+void __thiscall ext_0043F9E0(void* self, void* value);
+void* __thiscall ext_0043E5D0(void* self, void* out_iter, void* first_container, void* first_ptr, void* last_container, void* last_ptr);
+void* __thiscall ext_0043D900(void* self, const void* pt);
+void* __thiscall ext_00412EC0(void* self, const void* pt);
+void __thiscall ext_0066A310(void* self);
+void __stdcall ext_00669E40(void* self, float a0, float a1, float a2, float a3);
+void __cdecl ext_006A6376(void);
+void __thiscall ext_00419EF0(void* self, void* dc, void* rect, uintptr_t color, uint32_t a4, uint32_t a5);
+void __thiscall ext_00493D90(void* self);
+void __cdecl ext_006A5C5C(void);
+void __cdecl ext_006A619C(void);
+
+struct Rect32 {
+    int32_t left;
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+};
+
+struct Point32 {
+    int32_t x;
+    int32_t y;
+};
+
+struct LineSegment {
+    int32_t x1;
+    int32_t y1;
+};
+
+static inline void* deque_at(uint8_t* dequeBase, uint32_t idx) {
+    uint32_t blockIdx = idx >> 2;
+    uint32_t elemIdx = idx & 3;
+    uint32_t mapCap = *reinterpret_cast<uint32_t*>(dequeBase + 0x08);
+    if (blockIdx >= mapCap) {
+        blockIdx -= mapCap;
+    }
+    uint8_t** mapPtr = *reinterpret_cast<uint8_t***>(dequeBase + 0x04);
+    uint8_t* block = mapPtr[blockIdx];
+    return reinterpret_cast<void**>(block)[elemIdx];
+}
+
+void __thiscall fn_0043FA70(void* self_ptr, void* pDC) {
+    uint8_t* self = reinterpret_cast<uint8_t*>(self_ptr);
+
+    Rect32 clientRect;
+    reinterpret_cast<void(__stdcall*)(void*, Rect32*)>(mem_0092566C)(
+        *reinterpret_cast<void**>(self + 0x20), &clientRect);
+
+    void** pDCVtable = *reinterpret_cast<void***>(pDC);
+    uint32_t bgColor = ext_0066A180(self + 0xc4);
+    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(pDCVtable[0x34 / 4])(pDC, bgColor);
+
+    uint8_t memDC[32] = {};
+    reinterpret_cast<void(__thiscall*)(void*)>(ext_006A61A2)(memDC);
+
+    void* targetHDC = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pDC) + 0x04);
+    void* compatHDC = reinterpret_cast<void*(__stdcall*)(void*)>(mem_009240AC)(targetHDC);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(ext_006A6190)(memDC, compatHDC);
+
+    void* bmpHandle = *reinterpret_cast<void**>(self + 0x194 + 0x04);
+    void* memDC_HDC = *reinterpret_cast<void**>(memDC + 0x04);
+    void* oldBmp = reinterpret_cast<void*(__stdcall*)(void*, void*)>(ext_006A6196)(memDC_HDC, bmpHandle);
+
+    void* tmpEraseOut[2] = {};
+    ext_00596660(
+        self + 0x90,
+        tmpEraseOut,
+        self + 0x90,
+        *reinterpret_cast<int32_t**>(self + 0x94),
+        self + 0x90,
+        *reinterpret_cast<int32_t**>(self + 0x98));
+
+    ext_0041A430(self + 0x1b4);
+
+    void* oldPen = reinterpret_cast<void*(__thiscall*)(void*, void*)>(ext_006A5EC6)(memDC, self + 0x218);
+
+    ext_0043DAD0(self);
+    ext_0043DB90(self, memDC);
+    ext_0043CA30(self);
+
+    uint32_t scrollVal = reinterpret_cast<uint32_t(__thiscall*)(void*, int32_t)>(ext_006A660A)(self, 1);
+    int32_t negY = -ext_0043CE40(self, static_cast<int32_t>(scrollVal));
+
+    reinterpret_cast<void(__thiscall*)(void*, int32_t)>(ext_006A63A6)(memDC, 0);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(ext_006A5EC6)(memDC, self + 0x230);
+    void* oldFont = reinterpret_cast<void*(__thiscall*)(void*, int32_t)>(ext_006A6010)(memDC, 1);
+
+    uint8_t* entriesDeque = self + 0xb0;
+    uint32_t startIdx = *reinterpret_cast<uint32_t*>(self + 0xbc);
+    uint32_t dequeStart = *reinterpret_cast<uint32_t*>(entriesDeque + 0x0c);
+    uint32_t dequeSize = *reinterpret_cast<uint32_t*>(entriesDeque + 0x10);
+    uint32_t dequeEnd = dequeStart + dequeSize;
+
+    if (startIdx > dequeEnd) {
+        reinterpret_cast<void(__cdecl*)(void)>(mem_00925134)();
+    }
+
+    Rect32 drawRect = {};
+    drawRect.top = 0;
+    drawRect.left = negY;
+    drawRect.bottom = clientRect.top;
+    drawRect.right = clientRect.bottom;
+
+    for (uint32_t idx = startIdx; idx != dequeEnd; ++idx) {
+        uint8_t* entry = reinterpret_cast<uint8_t*>(deque_at(entriesDeque, idx));
+        if (entry[0x34] != 0) {
+            void** entryVtable = *reinterpret_cast<void***>(entry);
+            reinterpret_cast<void(__thiscall*)(void*, void*, Rect32*)>(entryVtable[0x10 / 4])(entry, memDC, &drawRect);
+            drawRect.top += *reinterpret_cast<int32_t*>(entry + 0x4c);
+        }
+    }
+
+    uint32_t color1 = ext_0066A180(self + 0xd8);
+    uint32_t pen1 = ext_0041AEE0(self + 0x1b4, color1, 1, 0);
+    uint32_t color2 = ext_0066A180(self + 0xdc);
+    uint32_t pen2 = ext_0041AEE0(self + 0x1b4, color2, 1, 0);
+
+    dequeStart = *reinterpret_cast<uint32_t*>(entriesDeque + 0x0c);
+    dequeSize = *reinterpret_cast<uint32_t*>(entriesDeque + 0x10);
+    dequeEnd = dequeStart + dequeSize;
+
+    for (uint32_t idx = dequeStart; idx != dequeEnd; ++idx) {
+        uint8_t* entry = reinterpret_cast<uint8_t*>(deque_at(entriesDeque, idx));
+        if (entry[0x34] != 0) {
+            int32_t x0 = *reinterpret_cast<int32_t*>(entry + 0x3c);
+            int32_t y0 = *reinterpret_cast<int32_t*>(entry + 0x40);
+            int32_t x1 = *reinterpret_cast<int32_t*>(entry + 0x44);
+            int32_t y1 = *reinterpret_cast<int32_t*>(entry + 0x48);
+
+            LineSegment segA = { y1 - 1, x0 };
+            LineSegment segB = { 0, y0 - 1 };
+            ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segA);
+            ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segB);
+
+            void** entryVtable = *reinterpret_cast<void***>(entry);
+            uint8_t hasFlag = reinterpret_cast<uint8_t(__thiscall*)(void*)>(entryVtable[0x0c / 4])(entry);
+            if (hasFlag == 0) {
+                int32_t maxW = *reinterpret_cast<int32_t*>(self + 0xfc);
+                LineSegment segC = { maxW, y1 - 1 };
+                LineSegment segD = { maxW, y0 - 1 };
+                ext_00412690(reinterpret_cast<uint8_t*>(pen2) + 8, &segC);
+                ext_00412690(reinterpret_cast<uint8_t*>(pen2) + 8, &segD);
+            }
+
+            LineSegment segE = { x1 - 1, y1 - 1 };
+            LineSegment segF = { x1 - 1, y0 - 1 };
+            ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segE);
+            ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segF);
+
+            if (idx == dequeStart) {
+                LineSegment segG = { 0, y0 };
+                LineSegment segH = { negY, y0 };
+                ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segG);
+                ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segH);
+            }
+
+            LineSegment segI = { y1, 0 };
+            LineSegment segJ = { negY, y1 };
+            ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segI);
+            ext_00412690(reinterpret_cast<uint8_t*>(pen1) + 8, &segJ);
+        }
+    }
+
+    ext_0041A990(self + 0x1b4, memDC);
+    ext_0041C6F0(self + 0x64, memDC);
+
+    if (self[0x164] != 0 && self[0x165] != 0) {
+        uint32_t strVec[3] = { 0, 0, 0 };
+        Point32 pt;
+        reinterpret_cast<void(__stdcall*)(Point32*)>(mem_00925718)(&pt);
+        reinterpret_cast<void(__stdcall*)(void*, Point32*)>(mem_0092570C)(
+            *reinterpret_cast<void**>(self + 0x20), &pt);
+
+        uint8_t* item = reinterpret_cast<uint8_t*>(ext_0043D620(self, &pt));
+        if (item != nullptr) {
+            uint8_t* strIt = *reinterpret_cast<uint8_t**>(item + 0x24);
+            uint8_t* strEnd = *reinterpret_cast<uint8_t**>(item + 0x28);
+            while (strIt != strEnd) {
+                uint8_t tmpStdStr[28];
+                reinterpret_cast<void(__thiscall*)(void*, void*)>(mem_00924FE0)(tmpStdStr, strIt);
+                const char* cstr = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924FF0)(tmpStdStr);
+                void* tmpCStr = nullptr;
+                reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_009242F0)(&tmpCStr, cstr);
+                ext_0043F9E0(strVec, &tmpCStr);
+                reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4)(&tmpCStr);
+                reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(tmpStdStr);
+                strIt += 0x1c;
+            }
+
+            if (pt.x > *reinterpret_cast<int32_t*>(self + 0xfc) && item[0x37] == 0) {
+                void* dummyOut[2] = {};
+                ext_0043E5D0(strVec, dummyOut, strVec, reinterpret_cast<void*>(strVec[0]), strVec, reinterpret_cast<void*>(strVec[1]));
+                void* hit = ext_0043D900(self, &pt);
+                ext_00412EC0(item, &pt);
+                if (hit != nullptr) {
+                    void** selfVtable = *reinterpret_cast<void***>(self);
+                    reinterpret_cast<void(__thiscall*)(void*, void*, uint32_t*)>(selfVtable[0x158 / 4])(self, hit, strVec);
+                }
+            }
+
+            if (strVec[0] != 0 && (static_cast<int32_t>(strVec[1] - strVec[0]) >> 2) != 0) {
+                uint8_t isEmpty = reinterpret_cast<uint8_t(__thiscall*)(void*)>(mem_00924858)(reinterpret_cast<void*>(strVec[0]));
+                if (isEmpty == 0) {
+                    uint8_t vec4[16];
+                    ext_0066A310(vec4);
+                    ext_00669E40(vec4, 0.0f, 0.0f, 0.0f, 1.0f);
+
+                    reinterpret_cast<void(__thiscall*)(void*, void*)>(ext_006A5EC6)(memDC, self + 0x220);
+                    uint32_t vec4Color = ext_0066A180(vec4);
+                    reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(ext_006A6376)(memDC, vec4Color);
+
+                    int32_t pad = *reinterpret_cast<int32_t*>(self + 0x174);
+                    int32_t maxLineW = 0;
+                    int32_t maxLineH = 0;
+                    int32_t totalH = pad;
+                    int32_t totalW = pad;
+
+                    for (uint32_t* s = reinterpret_cast<uint32_t*>(strVec[0]); s != reinterpret_cast<uint32_t*>(strVec[1]); ++s) {
+                        int32_t sz[2] = { 0, 0 };
+                        int32_t len = reinterpret_cast<int32_t(__thiscall*)(void*)>(mem_0092431C)(s);
+                        const char* txt = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924300)(s);
+                        reinterpret_cast<void(__stdcall*)(void*, const char*, int32_t, int32_t*)>(mem_00924080)(
+                            memDC_HDC, txt, len, sz);
+                        int32_t curPad = *reinterpret_cast<int32_t*>(self + 0x174);
+                        totalH += sz[1] + curPad;
+                        if (maxLineW < sz[0]) maxLineW = sz[0];
+                        totalW += sz[0] + 2 * curPad;
+                        if (maxLineH < sz[1]) maxLineH = sz[1];
+                    }
+
+                    Rect32 tipRect = { pt.x + 16, pt.y + 16, pt.x + 16 + maxLineW + 4 * pad, pt.y + 16 + totalH + 2 * pad };
+                    Rect32 wndRect;
+                    reinterpret_cast<void(__stdcall*)(void*, Rect32*)>(mem_0092566C)(
+                        *reinterpret_cast<void**>(self + 0x20), &wndRect);
+
+                    int32_t wndH = wndRect.bottom - wndRect.top;
+                    bool horizontalMode = false;
+                    if (wndH < tipRect.bottom) {
+                        if (2 * tipRect.top - tipRect.bottom >= 0) {
+                            reinterpret_cast<void(__stdcall*)(Rect32*, int32_t, int32_t)>(mem_0092564C)(
+                                &tipRect, -16, tipRect.top - tipRect.bottom - 16);
+                        } else {
+                            reinterpret_cast<void(__stdcall*)(Rect32*, int32_t, int32_t)>(mem_0092564C)(
+                                &tipRect, 0, -16);
+                            reinterpret_cast<void(__stdcall*)(Rect32*, int32_t, int32_t, int32_t, int32_t)>(mem_00925640)(
+                                &tipRect, tipRect.left, tipRect.top, tipRect.left + totalW, tipRect.top + maxLineH + 2 * pad);
+                            horizontalMode = true;
+                        }
+                    }
+
+                    uint32_t hlColor = *reinterpret_cast<uint32_t*>(self + 0xe0);
+                    if (hlColor != 0) {
+                        ext_00419EF0(self + 0x1b4, memDC, &tipRect, hlColor, 1, 3);
+                    }
+                    ext_00419EF0(self + 0x1b4, memDC, &tipRect, reinterpret_cast<uintptr_t>(vec4), 1, 0);
+
+                    int32_t curX = tipRect.left + 2 * (*reinterpret_cast<int32_t*>(self + 0x174));
+                    int32_t curY = tipRect.top + (*reinterpret_cast<int32_t*>(self + 0x174));
+                    void** memDCVtable = *reinterpret_cast<void***>(memDC);
+
+                    for (uint32_t* s = reinterpret_cast<uint32_t*>(strVec[0]); s != reinterpret_cast<uint32_t*>(strVec[1]); ++s) {
+                        int32_t len = reinterpret_cast<int32_t(__thiscall*)(void*)>(mem_0092431C)(s);
+                        const char* txt = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924300)(s);
+                        reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t, const char*, int32_t)>(memDCVtable[0x64 / 4])(
+                            memDC, curX, curY, txt, len);
+                        reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(ext_006A6376)(memDC, vec4Color);
+
+                        int32_t sz[2] = { 0, 0 };
+                        len = reinterpret_cast<int32_t(__thiscall*)(void*)>(mem_0092431C)(s);
+                        txt = reinterpret_cast<const char*(__thiscall*)(void*)>(mem_00924300)(s);
+                        reinterpret_cast<void(__stdcall*)(void*, const char*, int32_t, int32_t*)>(mem_00924080)(
+                            memDC_HDC, txt, len, sz);
+                        if (horizontalMode) {
+                            curX += sz[0] + *reinterpret_cast<int32_t*>(self + 0x174);
+                        } else {
+                            curY += sz[1] + *reinterpret_cast<int32_t*>(self + 0x174);
+                        }
+                    }
+
+                    ext_00493D90(vec4);
+                }
+            }
+        }
+
+        if (strVec[0] != 0) {
+            for (uint32_t* s = reinterpret_cast<uint32_t*>(strVec[0]); s != reinterpret_cast<uint32_t*>(strVec[1]); ++s) {
+                reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4)(s);
+            }
+            reinterpret_cast<void(__cdecl*)(void*)>(ext_006A5C5C)(reinterpret_cast<void*>(strVec[0]));
+        }
+    }
+
+    int32_t bbW = *reinterpret_cast<int32_t*>(self + 0x1ac);
+    int32_t bbH = *reinterpret_cast<int32_t*>(self + 0x1b0);
+    reinterpret_cast<void(__stdcall*)(void*, int32_t, int32_t, int32_t, int32_t, void*, int32_t, int32_t, uint32_t)>(mem_009240F8)(
+        targetHDC, 0, 0, bbW, bbH, memDC_HDC, 0, 0, 0x00CC0020u);
+
+    void* oldBmpHandle = oldBmp ? *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(oldBmp) + 0x04) : nullptr;
+    reinterpret_cast<void(__stdcall*)(void*, void*)>(ext_006A6196)(memDC_HDC, oldBmpHandle);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(ext_006A6010)(memDC, oldFont);
+    reinterpret_cast<void(__thiscall*)(void*, void*)>(ext_006A5EC6)(memDC, oldPen);
+    reinterpret_cast<void(__thiscall*)(void*)>(ext_006A619C)(memDC);
+}
+} // namespace lift_0043FA70
