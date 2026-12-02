@@ -11668,3 +11668,114 @@ extern uint8_t __thiscall fn_007AB920(void* self, void* a1, void* a2, int32_t st
     return 1;
 }
 } // namespace lift_007AB920
+
+// [0x007AE830]
+namespace lift_007AE830 {
+// @name KeyframeTrack::spliceRange
+// @class KeyframeTrack
+// @summary Splices track b over track a by timestamp range into dst, trimming/splitting boundary Bezier segments.
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
+extern void __fastcall ext_006CA2F0(void* self);
+extern void __thiscall ext_006CA500(void* self, int32_t n);
+extern void __thiscall ext_006C9BF0(void* self, void* src);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern uint32_t __thiscall ext_006C9CD0(void* self);
+extern double __thiscall ext_006CDDB0(void* self, int64_t ts, int32_t flag);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern double __thiscall ext_006CDB40(void* self, int64_t ts, int32_t flag);
+extern void __thiscall ext_006C9C40(void* self, uint32_t arg);
+extern void __thiscall ext_006C9D00(void* self, uint32_t arg);
+extern float __thiscall ext_006C9DC0(void* self, int32_t idx);
+extern uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+extern void __thiscall ext_006CE720(void* self, void* src, uint32_t flag);
+
+extern double (__cdecl *mem_0092520C)(double);
+extern double (__cdecl *mem_009251DC)(double);
+
+extern void __cdecl fn_007AE830(void* a, void* b, void* dst) {
+    int32_t countA = ext_006CA6A0(a);
+    int32_t countB = ext_006CA6A0(b);
+
+    if (countA <= 0) {
+        if (countB > 0) {
+            ext_006CE720(dst, b, 1);
+        }
+        return;
+    }
+    if (countB <= 0) {
+        ext_006CE720(dst, a, 1);
+        return;
+    }
+
+    int64_t a_first = 0;
+    int64_t a_last = 0;
+    int64_t b_first = 0;
+    int64_t b_last = 0;
+
+    ext_006C9F00(ext_006CA020(a, 0), reinterpret_cast<uint32_t*>(&a_first));
+    ext_006C9F00(ext_006CA020(a, countA - 1), reinterpret_cast<uint32_t*>(&a_last));
+    ext_006C9F00(ext_006CA020(b, 0), reinterpret_cast<uint32_t*>(&b_first));
+    ext_006C9F00(ext_006CA020(b, countB - 1), reinterpret_cast<uint32_t*>(&b_last));
+
+    if (b_first <= a_first && b_last >= a_last) {
+        ext_006CE720(dst, b, 1);
+        return;
+    }
+
+    int32_t idx0 = static_cast<int32_t>(mem_0092520C(ext_006CAEF0(a, b_first, nullptr)));
+    int32_t idx1 = static_cast<int32_t>(mem_009251DC(ext_006CAEF0(a, b_last, nullptr)));
+    int32_t total = countA + (idx0 - idx1) + countB - 1;
+
+    ext_006CA2F0(dst);
+    ext_006CA500(dst, total);
+
+    int32_t dstIdx = 0;
+    for (int32_t i = 0; i < idx0; ++i, ++dstIdx) {
+        ext_006C9BF0(ext_006CA020(dst, dstIdx), ext_006CA020(a, i));
+    }
+    int32_t lastA_beforeB = dstIdx - 1;
+
+    for (int32_t i = 0; i < countB; ++i, ++dstIdx) {
+        ext_006C9BF0(ext_006CA020(dst, dstIdx), ext_006CA020(b, i));
+    }
+    int32_t lastB_inDst = dstIdx - 1;
+
+    for (int32_t i = idx1 + 1; i < countA; ++i, ++dstIdx) {
+        ext_006C9BF0(ext_006CA020(dst, dstIdx), ext_006CA020(a, i));
+    }
+
+    int32_t prevA = idx0 - 1;
+    if (prevA >= 0 && idx0 < countA) {
+        void* entry = ext_006CA020(a, prevA);
+        if (ext_006C9C30(entry) == 8) {
+            uint32_t flags = ext_006C9CD0(entry);
+            if (flags == 0x400 || flags == 0xC00) {
+                double val = ext_006CDDB0(a, b_first, 0);
+                ext_006C9DF0(ext_006CA020(dst, lastA_beforeB), 1, static_cast<float>(val));
+            }
+        }
+    }
+
+    if (idx1 >= 0 && idx1 < countA) {
+        void* entry = ext_006CA020(a, idx1);
+        if (ext_006C9C30(entry) == 8) {
+            uint32_t flags = ext_006C9CD0(entry);
+            if (flags == 0x400 || flags == 0xC00) {
+                double val = ext_006CDB40(a, b_last, 0);
+                void* dstEntry = ext_006CA020(dst, lastB_inDst);
+                ext_006C9C40(dstEntry, 8);
+                ext_006C9D00(dstEntry, 0xC00);
+                ext_006C9DF0(dstEntry, 0, static_cast<float>(val));
+                float v1 = ext_006C9DC0(ext_006CA020(a, idx1), 1);
+                ext_006C9DF0(dstEntry, 1, v1);
+            }
+        }
+    }
+
+    ext_006CA540(dst, static_cast<uint32_t>(total));
+}
+} // namespace lift_007AE830
