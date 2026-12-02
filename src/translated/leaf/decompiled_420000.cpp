@@ -8102,3 +8102,100 @@ extern void* __thiscall fn_00422E20(
     return self;
 }
 } // namespace lift_00422E20
+
+// [0x004248F0] sub_004248F0 (284 bytes)
+namespace lift_004248F0 {
+// Known callee 0x00558220: Unknown::refreshFilteredFileList_00558220 (__thiscall; takes the renderer-provided vector pointer, returns the string vector at the sret/result pointer.)
+extern void* ext_00558220(void* self, void* arg);
+// Known callee 0x006A5FDA: thunk_MFC80_ord_2164 (IAT jump thunk forwarding to MFC80!ord_2164; __thiscall with one flag argument.)
+extern void ext_006A5FDA(void* self, int32_t flag);
+extern uint32_t mem_00925694; // USER32!SendMessageA
+extern uint32_t mem_00925134; // MSVCR80!_invalid_parameter_noinfo
+extern uint32_t mem_00924FF0; // MSVCP80!basic_string::c_str
+extern uint32_t mem_00924FC4; // MSVCP80!operator==(const basic_string&, const basic_string&)
+
+// @name Unknown::refreshComboFromEntryList_004248F0
+// @class Unknown
+// @summary Clears combo +0x9d8, fills it with every string from the list returned by refreshFilteredFileList(+0x74, +0xa0), selects the entry equal to +0x78+0xd8 (index 0 if none), then enables/disables the window at +0x9b8 based on whether check box +0x78c is checked.
+// @field Unknown +0x74 void* field_0x74
+// @field Unknown +0x78 void* field_0x78
+// @field Unknown +0x9b8 uint8_t field_0x9b8
+// @field Unknown +0x9d8 uint32_t field_0x9d8
+// @field Unknown +0xa0 uint8_t field_0xa0
+// @field Unknown +0x78c uint32_t field_0x78c
+void __thiscall fn_004248F0(void* self) {
+    using SendMessageFn = int32_t(__stdcall*)(uint32_t, uint32_t, uint32_t, uint32_t);
+    using StdStrCStrFn = const char*(__thiscall*)(void* self);
+    using StdStrEqFn = bool(__cdecl*)(const void* lhs, const void* rhs);
+    using InvalidParamFn = void(__cdecl*)();
+
+    constexpr uint32_t kCbAddString = 0x143;
+    constexpr uint32_t kCbResetContent = 0x14B;
+    constexpr uint32_t kCbSetCurSel = 0x14E;
+    constexpr uint32_t kBmGetCheck = 0xF0;
+    constexpr size_t kStdStringSize = 0x1C;
+
+    auto send_msg = reinterpret_cast<SendMessageFn>(static_cast<uintptr_t>(mem_00925694));
+    auto std_str_cstr = reinterpret_cast<StdStrCStrFn>(static_cast<uintptr_t>(mem_00924FF0));
+    auto std_str_eq = reinterpret_cast<StdStrEqFn>(static_cast<uintptr_t>(mem_00924FC4));
+    auto invalid_param = reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134));
+
+    const uint32_t combo = lift_field<uint32_t>(self, 0x9d8);
+
+    // Clear the combo box.
+    send_msg(combo, kCbResetContent, 0, 0);
+
+    // Build the entry vector {begin at +4, end at +8}.
+    uint8_t* const vec = static_cast<uint8_t*>(
+        ext_00558220(lift_field<void*>(self, 0x74), static_cast<uint8_t*>(self) + 0xa0));
+
+    uint32_t selected = 0;
+    uint32_t index = 0;
+    uint8_t* it = lift_field<uint8_t*>(vec, 4);
+    if (it > lift_field<uint8_t*>(vec, 8)) {
+        invalid_param();
+    }
+
+    for (;;) {
+        uint8_t* const end = lift_field<uint8_t*>(vec, 8);
+        if (lift_field<uint8_t*>(vec, 4) > end) {
+            invalid_param();
+        }
+        if (it == end) {
+            break;
+        }
+        if (!(it < lift_field<uint8_t*>(vec, 8))) {
+            invalid_param();
+        }
+
+        // Add this entry's text to the combo.
+        const char* text = std_str_cstr(it);
+        send_msg(combo, kCbAddString, 0,
+                 static_cast<uint32_t>(reinterpret_cast<uintptr_t>(text)));
+
+        if (!(it < lift_field<uint8_t*>(vec, 8))) {
+            invalid_param();
+        }
+
+        // Remember the entry equal to the stored key at this+0x78 + 0xd8.
+        uint8_t* const key = lift_field<uint8_t*>(self, 0x78) + 0xd8;
+        if (std_str_eq(it, key)) {
+            selected = index;
+        }
+
+        if (!(it < lift_field<uint8_t*>(vec, 8))) {
+            invalid_param();
+        }
+        it += kStdStringSize;
+        ++index;
+    }
+
+    // Select the matched entry (index 0 by default).
+    send_msg(combo, kCbSetCurSel, selected, 0);
+
+    // Enable the dependent window when the check box is checked (BST_CHECKED == 1).
+    const uint32_t check_state = send_msg(lift_field<uint32_t>(self, 0x78c), kBmGetCheck, 0, 0);
+    const int32_t enable = (check_state == 1) ? 1 : 0;
+    ext_006A5FDA(static_cast<uint8_t*>(self) + 0x9b8, enable);
+}
+} // namespace lift_004248F0
