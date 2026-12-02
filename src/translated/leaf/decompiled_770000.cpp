@@ -5860,3 +5860,21 @@ void* fn_0077FE50(uint32_t index) {
     return reinterpret_cast<void*>(static_cast<uintptr_t>(addr));
 }
 } // namespace lift_0077FE50
+
+// [0x0077FE90] sub_0077FE90 (32 bytes)
+namespace lift_0077FE90 {
+// Known callee 0x007802A0: InitParameterTable (Initializes the global parameter descriptor table once if not already initialized and returns its base pointer.)
+extern void* ext_007802A0();
+
+// @name ParameterTable::getEntryValue
+// @summary Returns the uint32 at offset 0x104 of entry `index` (304-byte stride) in the table whose pointer lives at base+0x04.
+// @field ParameterTable +0x04 uint8_t* field_0x04
+// @field ParameterTableEntry +0x104 uint32_t field_0x104
+uint32_t fn_0077FE90(uint32_t index) {
+    void* base = ext_007802A0();
+    uint8_t* table = lift_field<uint8_t*>(base, 0x04);
+    // 304 == 19 * 16: the asm computes (index + 2*9*index) << 4.
+    uint32_t offset = index * 304u;
+    return lift_field<uint32_t>(table, static_cast<ptrdiff_t>(offset + 0x104u));
+}
+} // namespace lift_0077FE90

@@ -8,6 +8,7 @@
 // Recovered field layout for ParameterTable:
 namespace lifted_layout {
 struct ParameterTable_Fields {
-    // +0x4   uint32_t                 field_0x04  (evidence: 0x0077FE50)
+    // +0x4   uint32_t                 field_0x04  (evidence: 0x0077FE50) // CONFLICT: multiple definitions at +0x4
+    // +0x4   uint8_t*                 field_0x04  (evidence: 0x0077FE90) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
