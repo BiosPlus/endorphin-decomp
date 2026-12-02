@@ -6495,3 +6495,49 @@ void* __thiscall sub_0051E3D0(void* self) {
     return ext_00680800(base + 0xC);
 }
 } // namespace lift_0051E3D0
+
+// [0x0051E360]
+namespace lift_0051E360 {
+// @name Unknown::dispatchFirstActiveElem_0051E360
+// @class Unknown
+// @summary Scans the 0xC0-byte element vector at +0x134/+0x138, and for the first element where ext_0051E000 returns non-zero, calls ext_0051DDD0 on it and tail-calls ext_0051E3D0 with its +0xB8 field.
+// @field Unknown +0x134 uint8_t* elems_begin
+// @field Unknown +0x138 uint8_t* elems_end
+// @field Element +0xb8 void* field_0xb8
+
+extern void (*mem_00925134)(void);
+extern uint8_t __thiscall ext_0051E000(void* self);
+extern void __thiscall ext_0051DDD0(void* self);
+extern void __thiscall ext_0051E3D0(void* self);
+
+extern void __thiscall fn_0051E360(void* self) {
+    uint8_t* cur = lift_field<uint8_t*>(self, 0x134);
+    if (cur > lift_field<uint8_t*>(self, 0x138)) {
+        mem_00925134();
+    }
+
+    for (;;) {
+        uint8_t* const end = lift_field<uint8_t*>(self, 0x138);
+        if (lift_field<uint8_t*>(self, 0x134) > end) {
+            mem_00925134();
+        }
+        if (cur == end) {
+            return;
+        }
+        if (cur >= end) {
+            mem_00925134();
+        }
+
+        if (ext_0051E000(cur) != 0) {
+            ext_0051DDD0(cur);
+            ext_0051E3D0(lift_field<void*>(cur, 0xb8));
+            return;
+        }
+
+        if (cur >= lift_field<uint8_t*>(self, 0x138)) {
+            mem_00925134();
+        }
+        cur += 0xc0;
+    }
+}
+} // namespace lift_0051E360

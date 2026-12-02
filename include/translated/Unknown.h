@@ -4455,6 +4455,7 @@ struct Unknown_Fields {
     // +0x130 DWORD                    itemBegin  (evidence: 0x004091D0) // CONFLICT: multiple definitions at +0x130
     // +0x130 void* field_0x130 (embedded object; address only, passed as this)  (evidence: 0x0072B0A0) // CONFLICT: multiple definitions at +0x130
     // +0x130 uint32_t                 vecBegin  (evidence: 0x004094D0) // CONFLICT: multiple definitions at +0x130
+    // +0x134 uint8_t*                 elems_begin  (evidence: 0x0051E360) // CONFLICT: multiple definitions at +0x134
     // +0x134 float                    field_0x134  (evidence: 0x0058B1E0, 0x007C8490, 0x007C9AA0, 0x007C9F60, 0x007CAF70) // CONFLICT: multiple definitions at +0x134
     // +0x134 int32_t                  field_0x134  (evidence: 0x00409120, 0x00540890) // CONFLICT: multiple definitions at +0x134
     // +0x134 std::uint32_t            field_0x134  (evidence: 0x004545D0) // CONFLICT: multiple definitions at +0x134
@@ -4474,6 +4475,7 @@ struct Unknown_Fields {
     // +0x134 int32_t field_0x134 (registered index; -1 means unregistered)  (evidence: 0x0049E580) // CONFLICT: multiple definitions at +0x134
     // +0x134 uint32_t                 vecEnd  (evidence: 0x004094D0) // CONFLICT: multiple definitions at +0x134
     // +0x138 uint8_t field_0x138 (array, 0x12 bytes, stride 1)  (evidence: 0x007AA710) // CONFLICT: multiple definitions at +0x138
+    // +0x138 uint8_t*                 elems_end  (evidence: 0x0051E360) // CONFLICT: multiple definitions at +0x138
     // +0x138 UINT                     field_0x138  (evidence: 0x0043CD80) // CONFLICT: multiple definitions at +0x138
     // +0x138 float                    field_0x138  (evidence: 0x00468730, 0x0046C110, 0x00594700, 0x0059DE20, 0x00648930, 0x0065F100, 0x00661A30, 0x007C9F60) // CONFLICT: multiple definitions at +0x138
     // +0x138 float[4]                 field_0x138  (evidence: 0x0058B2A0) // CONFLICT: multiple definitions at +0x138
