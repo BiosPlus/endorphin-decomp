@@ -4036,3 +4036,35 @@ extern uint8_t __thiscall fn_00766B00(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00766B00
+
+// [0x007646E0] sub_007646E0 (96 bytes)
+namespace lift_007646E0 {
+extern bool __thiscall ext_00764620(void* self, void* arg);
+extern void __thiscall ext_00764670(void* self, void* arg);
+extern bool __thiscall ext_007648B0(void* self, void* arg);
+extern int32_t __thiscall ext_006C2860(void* self, uint32_t recursive);
+extern void* __thiscall ext_006C28D0(void* self, int32_t index);
+
+// @name processNodeHierarchy
+// @summary Recursively processes a node and its direct children, conditionally updating state and flags on self.
+// (no direct field accesses in this function; all data is reached through the callees above)
+
+bool __thiscall fn_007646E0(void* self, void* node) {
+    if (!node) {
+        return false;
+    }
+
+    if (ext_00764620(self, node)) {
+        ext_00764670(self, node);
+        ext_007648B0(self, node);
+    }
+
+    const int32_t count = ext_006C2860(node, 0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* child = ext_006C28D0(node, i);
+        fn_007646E0(self, child);
+    }
+
+    return true;
+}
+} // namespace lift_007646E0
