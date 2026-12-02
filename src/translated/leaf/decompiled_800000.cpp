@@ -10941,3 +10941,165 @@ uint32_t fn_0080FAE0(void* hMem) {
     return 0;
 }
 } // namespace lift_0080FAE0
+
+// [0x00805A20]
+namespace lift_00805A20 {
+// @name hasp_read
+// @summary Validates a HASP handle, checks key type, and dispatches classic file read/write/size/rtc with TLS logging.
+// @field HaspHandleEntry +0x00 uint32_t field_0x00
+// @field HaspHandleEntry +0x18 uint32_t field_0x18
+
+extern void __cdecl ext_0080A6A0(const char* src);
+extern uint32_t __cdecl ext_0080AA80(uint32_t packed, uint32_t* out);
+extern void __cdecl ext_0080A800(uint32_t fmt, uint32_t arg1);
+extern uint32_t __cdecl ext_00806940(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t __cdecl ext_00806CC0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
+extern uint32_t __cdecl ext_00807280(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
+extern uint32_t __cdecl ext_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_value);
+extern uint32_t __cdecl ext_00807330(uint32_t ctx, uint32_t out);
+
+extern const char mem_00AB3864[];
+extern const char mem_00AB3878[];
+extern const char mem_00AB3898[];
+extern const char mem_00AB38B8[];
+extern const char mem_00AB38D8[];
+extern const char mem_00AB38EC[];
+extern const char mem_00AB390C[];
+extern const char mem_00AB392C[];
+extern const char mem_00AB394C[];
+extern const char mem_00AB3964[];
+extern const char mem_00AB3988[];
+extern const char mem_00AB39AC[];
+extern const char mem_00AB39D0[];
+extern const char mem_00AB39E4[];
+extern const char mem_00AB3A04[];
+extern const char mem_00AB3A24[];
+
+static inline uint32_t log_addr(const char* s) {
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(s));
+}
+
+uint32_t __stdcall fn_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer) {
+    ext_0080A6A0(mem_00AB3864);
+
+    uint32_t entry_addr = 0;
+    uint32_t status = ext_0080AA80(handle, &entry_addr);
+    if (status != 0) {
+        ext_0080A800(log_addr(mem_00AB3878), status);
+        return status;
+    }
+
+    const uint8_t* entry = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(entry_addr));
+    uint32_t field_18 = lift_field<uint32_t>(entry, 0x18);
+    uint32_t field_00 = lift_field<uint32_t>(entry, 0x00);
+    uint32_t masked = field_18 & 0xFFFF0000u;
+
+    if (masked == 0xFFFF0000u) {
+        uint32_t is_exact = (field_18 == 0xFFFF0000u) ? 1u : 0u;
+        status = ext_00806940(field_00, entry_addr, fileid, offset, length, buffer, is_exact);
+        ext_0080A800(log_addr(mem_00AB3898), status);
+        return status;
+    }
+
+    if (masked == 0xFFFE0000u) {
+        status = 0x2BAu;
+        ext_0080A800(log_addr(mem_00AB3898), status);
+        return status;
+    }
+
+    ext_0080A800(log_addr(mem_00AB38B8), 0x2BAu);
+    return 0x2BAu;
+}
+
+uint32_t __stdcall hasp_write_00805AF0(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer) {
+    ext_0080A6A0(mem_00AB38D8);
+
+    uint32_t entry_addr = 0;
+    uint32_t status = ext_0080AA80(handle, &entry_addr);
+    if (status != 0) {
+        ext_0080A800(log_addr(mem_00AB38EC), status);
+        return status;
+    }
+
+    const uint8_t* entry = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(entry_addr));
+    uint32_t field_18 = lift_field<uint32_t>(entry, 0x18);
+    uint32_t field_00 = lift_field<uint32_t>(entry, 0x00);
+    uint32_t masked = field_18 & 0xFFFF0000u;
+
+    if (masked == 0xFFFF0000u) {
+        uint32_t is_exact = ((field_18 & 0xFFFF00FFu) == 0xFFFF0000u) ? 1u : 0u;
+        status = ext_00806CC0(field_00, entry_addr, fileid, offset, length, buffer, is_exact);
+        ext_0080A800(log_addr(mem_00AB390C), status);
+        return status;
+    }
+
+    if (masked == 0xFFFE0000u) {
+        status = 0x2BAu;
+        ext_0080A800(log_addr(mem_00AB390C), status);
+        return status;
+    }
+
+    ext_0080A800(log_addr(mem_00AB392C), 0x2BAu);
+    return 0x2BAu;
+}
+
+uint32_t __stdcall hasp_get_size_00805BC0(uint32_t handle, uint32_t fileid, uint32_t size_out) {
+    ext_0080A6A0(mem_00AB394C);
+
+    uint32_t entry_addr = 0;
+    uint32_t status = ext_0080AA80(handle, &entry_addr);
+    if (status != 0) {
+        ext_0080A800(log_addr(mem_00AB3964), status);
+        return status;
+    }
+
+    const uint8_t* entry = reinterpret_cast<const uint8_t*>(static_cast<uintptr_t>(entry_addr));
+    uint32_t field_18 = lift_field<uint32_t>(entry, 0x18);
+    uint32_t field_00 = lift_field<uint32_t>(entry, 0x00);
+    uint32_t masked = field_18 & 0xFFFF0000u;
+
+    if (masked == 0xFFFF0000u) {
+        uint32_t is_exact = (field_18 == 0xFFFF0000u) ? 1u : 0u;
+        status = ext_00807280(field_00, entry_addr, fileid, size_out, is_exact);
+        ext_0080A800(log_addr(mem_00AB3988), status);
+        return status;
+    }
+
+    if (masked == 0xFFFE0000u) {
+        status = 0x2BAu;
+        ext_0080A800(log_addr(mem_00AB3988), status);
+        return status;
+    }
+
+    ext_0080A800(log_addr(mem_00AB39AC), 0x2BAu);
+    return 0x2BAu;
+}
+
+uint32_t __stdcall hasp_get_rtc_00805C80(uint32_t handle, uint32_t time_out) {
+    ext_0080A6A0(mem_00AB39D0);
+
+    uint32_t out_state = 0;
+    uint32_t out_value = 0;
+    uint32_t status = ext_0080A9D0(handle, &out_state, &out_value);
+    if (status != 0) {
+        ext_0080A800(log_addr(mem_00AB39E4), status);
+        return status;
+    }
+
+    uint32_t masked = out_state & 0xFFFF0000u;
+    if (masked == 0xFFFF0000u) {
+        status = ext_00807330(out_value, time_out);
+        ext_0080A800(log_addr(mem_00AB3A04), status);
+        return status;
+    }
+
+    if (masked == 0xFFFE0000u) {
+        status = 0x2BAu;
+        ext_0080A800(log_addr(mem_00AB3A04), status);
+        return status;
+    }
+
+    ext_0080A800(log_addr(mem_00AB3A24), 0x2BAu);
+    return 0x2BAu;
+}
+} // namespace lift_00805A20
