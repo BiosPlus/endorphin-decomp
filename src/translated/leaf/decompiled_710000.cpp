@@ -8988,3 +8988,114 @@ extern void __thiscall fn_00715790(void* self, void* arg0) {
     }
 }
 } // namespace lift_00715790
+
+// [0x0071CF00]
+namespace lift_0071CF00 {
+// @name Unknown::initPropertyNodes_0071CF00
+// @class Unknown
+// @summary Initializes 7 scalar property nodes and 3 axis property nodes on the target object, optionally binding them to child nodes, and sets their default values and colors.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+
+
+    void __stdcall ext_00732CB0(void* a1);
+    void* __fastcall ext_006C9360(void* self);
+    const char* __fastcall ext_006C9330(void* self);
+    void* __fastcall ext_006DE9D0(void* self, void* /*edx*/, uint32_t key, uint8_t createValue);
+    uint32_t __fastcall ext_00708000(void* self, void* /*edx*/, const char* name);
+    void* __fastcall ext_006C9520(void* self);
+    void* __fastcall ext_006C9530(void* self);
+    void* __fastcall ext_006C9540(void* self);
+    void* __fastcall ext_006C9550(void* self);
+    void* __fastcall ext_006C9560(void* self);
+    void* __fastcall ext_006C9570(void* self);
+    void* __fastcall ext_006C9580(void* self);
+    void* __fastcall ext_006C9590(void* self);
+    void* __fastcall ext_006C95B0(void* self);
+    void* __fastcall ext_006C95D0(void* self);
+    void __fastcall ext_006DD1D0(void* self, void* /*edx*/, uint32_t a1, uint32_t a2, void* a3);
+    uint32_t __fastcall ext_006CD330(void* self, void* /*edx*/, uint32_t value);
+    void* __fastcall ext_0071CB00(void* self, void* /*edx*/, void* out);
+    void __cdecl ext_006D80A0();
+    void __fastcall ext_006CA2D0(void* self, void* /*edx*/, const uint32_t* src);
+
+    extern int (__cdecl *mem_009251D0)(const char* s1, const char* s2);
+
+void __thiscall fn_0071CF00(void* self, void* arg1) {
+    ext_00732CB0(arg1);
+    void* container = ext_006C9360(arg1);
+    const char* typeName = ext_006C9330(arg1);
+    bool isMatch = ((*mem_009251D0)(typeName, reinterpret_cast<const char*>(0x00AA8CB0)) == 0);
+
+    using GetterFn = void* (__fastcall*)(void*);
+    struct ScalarPropDesc {
+        uint32_t keyAddr;
+        uint32_t lookupAddr;
+        GetterFn getter;
+        uint32_t defaultVal;
+        uint32_t color[3];
+    };
+
+    static const ScalarPropDesc kScalarProps[7] = {
+        { 0x00AA8D10u, 0x00AA8D10u, ext_006C9520, 0x41C8EB85u, { 0x3F0CCCCDu, 0x3F0CCCCDu, 0x3F4F5C29u } },
+        { 0x00AA8D1Cu, 0x00AA8D10u, ext_006C9530, 0x42200000u, { 0x3D75C28Fu, 0x3D75C28Fu, 0x3F70A3D7u } },
+        { 0x00AA8D2Cu, 0x00AA8D10u, ext_006C9540, 0x42200000u, { 0x3D23D70Au, 0x3D23D70Au, 0x3ECCCCCDu } },
+        { 0x00AA8D3Cu, 0x00AA8D10u, ext_006C9550, 0x00000000u, { 0x3F000000u, 0x3F6147AEu, 0x3F3AE148u } },
+        { 0x00AA8D4Cu, 0x00AA8D10u, ext_006C9560, 0x00000000u, { 0x3E051EB8u, 0x3F0F5C29u, 0x3EAE147Bu } },
+        { 0x00AA8D5Cu, 0x00AA8D5Cu, ext_006C9570, 0x00000000u, { 0x3E051EB8u, 0x3E3851ECu, 0x3ECCCCCDu } },
+        { 0x00AA8D64u, 0x00AA8D64u, ext_006C9580, 0x00000000u, { 0x3ECCCCCDu, 0x3E051EB8u, 0x3E3851ECu } },
+    };
+
+    for (const auto& prop : kScalarProps) {
+        ext_006DE9D0(container, nullptr, prop.keyAddr, 1);
+        uint32_t child = ext_00708000(lift_field<void*>(self, 0x0C), nullptr, reinterpret_cast<const char*>(prop.lookupAddr));
+        if (isMatch) {
+            void* node = prop.getter(arg1);
+            ext_006DD1D0(lift_field<void*>(self, 0x04), nullptr, child, 0, node);
+        }
+    }
+
+    void* vecContainer = ext_006DE9D0(container, nullptr, 0x00AA8D70u, 0);
+    uint32_t vecChild = ext_00708000(lift_field<void*>(self, 0x0C), nullptr, reinterpret_cast<const char*>(0x00AA8D70u));
+
+    struct AxisPropDesc {
+        uint32_t keyAddr;
+        GetterFn getter;
+        uint32_t color[3];
+    };
+
+    static const AxisPropDesc kAxisProps[3] = {
+        { 0x00AA8CA8u, ext_006C9590, { 0x3F800000u, 0x00000000u, 0x00000000u } },
+        { 0x00AA8CA4u, ext_006C95B0, { 0x00000000u, 0x3F800000u, 0x00000000u } },
+        { 0x00AA8CA0u, ext_006C95D0, { 0x00000000u, 0x00000000u, 0x3F800000u } },
+    };
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006DE9D0(vecContainer, nullptr, kAxisProps[i].keyAddr, 1);
+        if (isMatch) {
+            void* node = kAxisProps[i].getter(arg1);
+            ext_006DD1D0(lift_field<void*>(self, 0x04), nullptr, vecChild, i, node);
+        }
+    }
+
+    for (const auto& prop : kScalarProps) {
+        ext_006CD330(prop.getter(arg1), nullptr, prop.defaultVal);
+    }
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        double quad[4];
+        double* outQuad = static_cast<double*>(ext_0071CB00(self, nullptr, quad));
+        float val = static_cast<float>(outQuad[i]);
+        ext_006CD330(kAxisProps[i].getter(arg1), nullptr, std::bit_cast<uint32_t>(val));
+        ext_006D80A0();
+    }
+
+    for (const auto& prop : kScalarProps) {
+        ext_006CA2D0(prop.getter(arg1), nullptr, prop.color);
+    }
+
+    for (const auto& axis : kAxisProps) {
+        ext_006CA2D0(axis.getter(arg1), nullptr, axis.color);
+    }
+}
+} // namespace lift_0071CF00
