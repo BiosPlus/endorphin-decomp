@@ -1167,29 +1167,6 @@ extern void* fn_00464760() {
 } // namespace lift_0042FBC0
 } // namespace lift_00464760
 
-// [0x00465B40] sub_00465B40 (12 bytes)
-namespace lift_00465B40 {
-// @name getGlobalField0x58AndCall00469040
-// @summary Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).
-namespace lift_00430330 {
-// @name getGlobalField0x58AndCall00469040
-// @summary Auto-lifted identical-shape clone of 0x00430360 (getGlobalField0x58AndCall00469040).
-namespace lift_00430360 {
-// @name getGlobalField0x58AndCall00469040
-// @summary Calls get_global_field_0x58 and tail-calls ext_00469040 with the returned pointer in ECX.
-
-
-extern int32_t __cdecl ext_00465B30(void);
-extern void __thiscall ext_00468660(int32_t self);
-
-extern void __cdecl fn_00465B40(void) {
-    int32_t obj = ext_00465B30();
-    ext_00468660(obj);
-}
-} // namespace lift_00430360
-} // namespace lift_00430330
-} // namespace lift_00465B40
-
 // [0x004663D0] sub_004663D0 (89 bytes)
 namespace lift_004663D0 {
 // @name GWCPropertyEditFeel::vfunc_6
@@ -1413,31 +1390,6 @@ void __thiscall sub_0046C2F0(void* self, float value) {
 }
 } // namespace lift_0046C2F0
 
-// [0x0046F830]
-namespace lift_0046F830 {
-// @name VMCSModes::RunEvolutionMode::SignalEventAndResetSubObject
-// @class VMCSModes::RunEvolutionMode
-// @summary Clears a flag at +0x12C, signals the event at index +0x148 on subobject +0x160, and tail-calls ClearFlagThenVirtualSlot2 on subobject +0x128.
-// @field Unknown +0x128 SubObject subObject_0x128
-// @field Unknown +0x12C uint8_t field_0x12C
-// @field Unknown +0x148 int32_t field_0x148
-// @field Unknown +0x160 Unknown eventContainer_0x160
-
-
-extern BOOL __thiscall ext_0067AEB0(void* self, INT index);
-extern void __thiscall ext_0067B050(void* self);
-extern void ext_006A5C62(void);
-
-void __thiscall fn_0046F830(void* self) {
-    if (false) ext_006A5C62();
-    auto* base = static_cast<uint8_t*>(self);
-    int32_t index = lift_field<int32_t>(base, 0x148);
-    lift_field<uint8_t>(base, 0x12C) = 0;
-    ext_0067AEB0(base + 0x160, index);
-    ext_0067B050(base + 0x128);
-}
-} // namespace lift_0046F830
-
 // [0x00462D10] sub_00462D10 (43 bytes)
 namespace lift_00462D10 {
 // Known callee 0x00462A60: GetInnerByte1C (Returns the byte at +0x1C of the object pointed to by this+0x00.)
@@ -1578,61 +1530,6 @@ void fn_00465960(void* self) {
     lift_field<std::string>(self, 0xBC) = text;
 }
 } // namespace lift_00465960
-
-// [0x00469530]
-namespace lift_00469530 {
-extern void (__cdecl *mem_00925134)(void);
-extern BOOL __thiscall ext_0067AEB0(void* self, INT index);
-extern void __thiscall ext_0067B050(void* self);
-
-// @name dispatchToChildAtIndex
-// @summary Bounds-checks an index into the pointer vector at +0x54 and calls virtual slot 1 of that element with the given argument.
-// @field Unknown +0x54 void** children_begin
-// @field Unknown +0x58 void** children_end
-void __thiscall Unknown_dispatchToChildAtIndex(void* self, unsigned int index, int arg) {
-    if (false) { ext_0067AEB0(self, 0); ext_0067B050(self); }
-    void** begin = lift_field<void**>(self, 0x54);
-    void** end = lift_field<void**>(self, 0x58);
-    if (begin == nullptr || index >= (unsigned int)(end - begin)) {
-        mem_00925134();
-    }
-    void* child = lift_field<void**>(self, 0x54)[index];
-    void** vtbl = *(void***)child;
-    ((void(__thiscall*)(void*, int))vtbl[1])(child, arg);
-}
-} // namespace lift_00469530
-
-// [0x004629E0]
-namespace lift_004629E0 {
-// @name Handler::call_TailCallFnPtrAtOffset4
-// @class Handler
-// @summary Prompts with a Yes/No MessageBoxA unless mode is 0 (skip) or 2 (force), then passes arg1->c_str() to this->field_0x00 via ext_004474F0
-// @field Unknown +0x00 void* field_0x00
-
-
-    int __stdcall mem_009255E0(void* hWnd, const char* lpText, const char* lpCaption, uint32_t uType);
-    const char* __thiscall mem_00924FF0(void* std_string_this);
-    uint32_t __thiscall ext_004474F0(void* self, uint32_t arg);
-    void __thiscall ext_00447510(void* self, uint32_t arg1);
-
-void __thiscall sub_004629E0(void* self, void* arg1, uint32_t arg2) {
-    if (false) {
-        ext_00447510(nullptr, 0);
-    }
-    if (arg2 == 0) {
-        return;
-    }
-    if (arg2 != 2) {
-        int res = mem_009255E0(nullptr, reinterpret_cast<const char*>(0x00938DD4), reinterpret_cast<const char*>(0x00938D28), 4);
-        if (res != 6) {
-            return;
-        }
-    }
-    const char* cstr = mem_00924FF0(arg1);
-    void* target = *reinterpret_cast<void**>(self);
-    ext_004474F0(target, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cstr)));
-}
-} // namespace lift_004629E0
 
 // [0x0046C490]
 namespace lift_0046C490 {
@@ -4876,39 +4773,6 @@ void fn_00463400(void* self) {
     (*reinterpret_cast<void (**)(void*)>(&mem_009242F4))(&a);
 }
 } // namespace lift_00463400
-
-// [0x00469500]
-namespace lift_00469500 {
-extern void* __thiscall ext_005B11F0(void* self);
-extern void __thiscall ext_004B0DD0(void* self, void* range);
-extern int32_t __cdecl ext_004658C0(void);
-extern void __cdecl ext_00465B40(void);
-extern int32_t __thiscall ext_006679D0(void* self);
-
-// @name processSubobjectRange_00469500
-// @class NodeView
-// @summary If field_0x1c is non-null, fetches a range via field_0x14->field_0x34->ext_005B11F0()->vfunc[6]() and passes it to ext_004B0DD0 on field_0x1c.
-// @field Unknown +0x14 void* field_0x14
-// @field Unknown +0x1c void* field_0x1c
-extern void __thiscall fn_00469500(void* self) {
-    void* target = lift_field<void*>(self, 0x1c);
-    if (target == nullptr) {
-        return;
-    }
-    void* sub = lift_field<void*>(self, 0x14);
-    void* renderer = lift_field<void*>(sub, 0x34);
-    void* obj = ext_005B11F0(renderer);
-    void** vtable = *reinterpret_cast<void***>(obj);
-    using VFunc6 = void* (__thiscall*)(void*);
-    void* range = reinterpret_cast<VFunc6>(vtable[6])(obj);
-    ext_004B0DD0(target, range);
-    if (false) {
-        (void)ext_004658C0();
-        ext_00465B40();
-        (void)ext_006679D0(self);
-    }
-}
-} // namespace lift_00469500
 
 // [0x00462730]
 namespace lift_00462730 {
@@ -11132,3 +10996,16 @@ BOOL __thiscall fn_00466A30(void* self, const char* name) {
     }
 }
 } // namespace lift_00466A30
+
+// [0x00465B40]
+namespace lift_00465B40 {
+// @name getAVIIOField0x54
+// @summary Tail-calls AVIIO::vfunc_23 on the object returned by sub_00465B30.
+
+
+extern uint32_t ext_00468660(void* self);
+
+uint32_t fn_00465B40() {
+    return ext_00468660(nullptr);
+}
+} // namespace lift_00465B40
