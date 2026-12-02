@@ -7465,3 +7465,37 @@ const void* __thiscall fn_006E50C0(void* self, uint32_t a1, uint32_t a2, const v
     return ptr;
 }
 } // namespace lift_006E50C0
+
+// [0x006E61B0]
+namespace lift_006E61B0 {
+// @name sub_006E61B0
+// @summary Selects key 0xAA944C on arg1, allocates and initializes a 0xa0-byte object from arg2, loads it with arg1 and arg3, and finalizes arg1.
+
+void* __thiscall ext_006B9D10(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+void* __cdecl ext_006DDD50(void* src);
+void __thiscall ext_006DEC60(void* self, void* value, uint8_t release_old);
+int32_t __thiscall ext_006DECD0(void* self);
+void __thiscall ext_006DECE0(void* self, int32_t value);
+void __thiscall ext_006E5A60(void* self, void* arg1, void* arg3, int32_t flag1, int32_t flag2);
+void __thiscall ext_00726840(void* self);
+void __thiscall ext_006B9D70(void* self);
+
+extern void* __cdecl fn_006E61B0(void* arg1, void* arg2, void* arg3) {
+    uint8_t local_buf[0x4C];
+    ext_006B9D10(local_buf);
+
+    void* result = nullptr;
+    if (ext_00726770(arg1, 0xAA944Cu)) {
+        result = ext_006DDD50(arg2);
+        ext_006DEC60(arg2, result, 0);
+        int32_t val = ext_006DECD0(arg2);
+        ext_006DECE0(result, val);
+        ext_006E5A60(result, arg1, arg3, 1, 0);
+        ext_00726840(arg1);
+    }
+
+    ext_006B9D70(local_buf);
+    return result;
+}
+} // namespace lift_006E61B0
