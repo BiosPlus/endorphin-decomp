@@ -7397,3 +7397,43 @@ void fn_007A5F80(void* self, uint32_t index, void** outCamera) {
     }
 }
 } // namespace lift_007A5F80
+
+// [0x007A9BE0]
+namespace lift_007A9BE0 {
+extern void ext_007A9950(void* self);
+
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name Scene3ds::FindNodeByNameAndType
+// @class Scene3ds
+// @summary Builds the 3DS object/node table if needed and looks up a node entry matching the given name and type/tag.
+// @field Scene3ds +0x10 void* nodes
+void* sub_007A9BE0(void* self, uint32_t /*unused*/, const char* name, uint32_t type) {
+    ext_007A9950(self);
+    if (mem_00B61218 != 0 && mem_00B61219 == 0) {
+        return nullptr;
+    }
+
+    void* nodes = lift_field<void*>(self, 0x10);
+    uint32_t count = *reinterpret_cast<const uint32_t*>(nodes);
+    if (count == 0) {
+        return nullptr;
+    }
+
+    uintptr_t entries = *reinterpret_cast<const uintptr_t*>(
+        reinterpret_cast<const uint8_t*>(nodes) + 0x04);
+    for (uint32_t i = 0; i < count; ++i) {
+        uintptr_t entry = entries + static_cast<uintptr_t>(i) * 0x08;
+        void* entryData = *reinterpret_cast<void* const*>(entry + 0x04);
+        if (*reinterpret_cast<const uint32_t*>(entryData) == type) {
+            const char* entryName = *reinterpret_cast<const char* const*>(entry);
+            if (std::strcmp(name, entryName) == 0) {
+                return entryData;
+            }
+        }
+    }
+
+    return nullptr;
+}
+} // namespace lift_007A9BE0

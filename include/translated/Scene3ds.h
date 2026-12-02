@@ -14,5 +14,6 @@ struct Scene3ds_Fields {
     // +0x8   uint32_t                 objectList  (evidence: 0x007A67C0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objects  (evidence: 0x007A94F0) // CONFLICT: multiple definitions at +0x8
     // +0x8   void*                    objectsArray  (evidence: 0x007A5F80, 0x007A9360) // CONFLICT: multiple definitions at +0x8
+    // +0x10  void*                    nodes  (evidence: 0x007A9BE0)
 };
 } // namespace lifted_layout
