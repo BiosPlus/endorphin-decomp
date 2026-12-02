@@ -11105,3 +11105,105 @@ void* __thiscall fn_00704C40(void* self, uint32_t arg1, const char* arg2) {
     return self;
 }
 } // namespace lift_00704C40
+
+// [0x0070AF60] sub_0070AF60 (187 bytes)
+namespace lift_0070AF60 {
+// @name Unknown::constructWithSubObject_0070AF60
+// @class Unknown
+// @summary Initializes base object, sub-objects at +0xF4 and +0x140, sets vtable 0x995B04, allocates/initializes 0x500-byte child at +0xF0, and calls reset/default helpers.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0xF4 uint8_t field_0xF4
+// @field Unknown +0x140 uint8_t field_0x140
+
+
+extern void ext_008BC3EF();
+extern void* __thiscall ext_006DC200(void* self, uint32_t arg1, uint32_t arg2, void* arg3);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006E73B0(void* self, uint32_t arg1, uint32_t arg2);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_0070A620(void* self, void* arg);
+extern void __thiscall ext_006DCB40(void* self);
+extern void __thiscall ext_0070C860(void* self);
+
+extern int mem_00AABD70;
+extern int mem_00995B04;
+
+void* __thiscall fn_0070AF60(void* self, uint32_t arg1, uint32_t arg2) {
+    (void)&ext_008BC3EF;
+    uint8_t* base = static_cast<uint8_t*>(self);
+    void* sub_obj_140 = base + 0x140;
+    ext_006DC200(self, arg1, arg2, sub_obj_140);
+
+    ext_006B9D10(base + 0xF4);
+
+    (void)&mem_00AABD70;
+    ext_006E73B0(sub_obj_140, 0x00AABD70u, 1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x00995B04u;
+    (void)&mem_00995B04;
+
+    void* payload = ext_006A5C62(0x500);
+    void* child = nullptr;
+    if (payload != nullptr) {
+        child = ext_0070A620(payload, self);
+    }
+    lift_field<void*>(self, 0xF0) = child;
+
+    ext_006DCB40(self);
+    ext_0070C860(self);
+    return self;
+}
+} // namespace lift_0070AF60
+
+// [0x00702010] sub_00702010 (244 bytes)
+namespace lift_00702010 {
+// @name TextureVideoClip::TextureVideoClip
+// @class TextureVideoClip
+// @summary Constructor: calls base initializer with args and 0xB5E770, initializes 4 subobjects and 2 zeroed 4-dword structs, sets vtable to 0x99549C, allocates and initializes 0x6F8-byte properties object at +0x268, and calls post-init helpers.
+// @field TextureVideoClip +0x00 uint32_t vtable
+// @field TextureVideoClip +0x114 void* field_0x114
+// @field TextureVideoClip +0x160 void* field_0x160
+// @field TextureVideoClip +0x1AC void* field_0x1AC
+// @field TextureVideoClip +0x1F8 void* field_0x1F8
+// @field TextureVideoClip +0x248 void* field_0x248
+// @field TextureVideoClip +0x258 void* field_0x258
+// @field TextureVideoClip +0x268 void* field_0x268
+
+extern void* __thiscall ext_006DC200(void* self, uint32_t arg1, const char* arg2, void* arg3);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_0077FAB0(void* self);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_00701480(void* self, void* arg1);
+extern void __thiscall ext_006DCB40(void* self);
+extern void __thiscall ext_007039C0(void* self);
+
+extern int mem_0099549C;
+extern int mem_00B5E770;
+
+void* __thiscall fn_00702010(void* self, uint32_t arg1, const char* arg2) {
+    ext_006DC200(self, arg1, arg2, &mem_00B5E770);
+
+    char* base = static_cast<char*>(self);
+    ext_006B9D10(base + 0x114);
+    ext_006B9D10(base + 0x160);
+    ext_006B9D10(base + 0x1AC);
+    ext_006B9D10(base + 0x1F8);
+    ext_0077FAB0(base + 0x248);
+    ext_0077FAB0(base + 0x258);
+
+    lift_field<uint32_t>(self, 0x00) = 0x99549Cu;
+    (void)&mem_0099549C;
+
+    void* payload = ext_006A5C62(0x6F8);
+    void* result = nullptr;
+    if (payload != nullptr) {
+        result = ext_00701480(payload, self);
+    }
+    lift_field<void*>(self, 0x268) = result;
+
+    ext_006DCB40(self);
+    ext_007039C0(self);
+    return self;
+}
+} // namespace lift_00702010
