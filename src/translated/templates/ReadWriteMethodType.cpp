@@ -9660,43 +9660,6 @@ void fn_005F8030(void** target, void* src) {
 } // namespace lift_005F5DC0
 } // namespace lift_005F8030
 
-// [0x00618010] ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getZ(void) const, float, &public: void __thiscall NM::Vector3::setZ(float)>::vfunc_41 (63 bytes)
-namespace lift_00618010 {
-// @name ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getZ(void) const, float, &public: void __thiscall NM::Vector3::setZ(float)>::vfunc_41
-// @class ExprParser::ReadWriteMethodType<NM::Vector3, float, &public: float __thiscall NM::Vector3::getZ(void) const, float, &public: void __thiscall NM::Vector3::setZ(float)>
-// @summary Auto-lifted identical-shape clone of 0x006059A0 (ExprParser::ReadWriteMethodType<Effector,float,getGradient,setGradient>::vfunc_41).
-namespace lift_006059A0 {
-extern void ext_0046C3C0();
-// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2();
-
-// Virtual slot 1 of the object at ctx+0x04: float (this, ctx).
-typedef float (*ReadMethodSlot1Fn)(void* self, void* ctx);
-
-// @name ExprParser::ReadWriteMethodType<Effector,float,getGradient,setGradient>::vfunc_41
-// @class ExprParser::ReadWriteMethodType<Effector, float, &public: float __thiscall Effector::getGradient(void) const, float, &public: void __thiscall Effector::setGradient(float)>
-// @summary Reads a float from the wrapped expression object and stores it into Effector::gradient; throws if the target Effector is null.
-// @field ExprParser::ValuePtrType +0x00 void* target
-// @field Effector +0x4c float gradient
-// @field field_0x04 void* object (ctx+0x04; vtable slot 1 is invoked with ctx as argument)
-void fn_00618010(void* self, void* ctx) {
-    uint8_t* effector = *reinterpret_cast<uint8_t**>(self);
-    if (effector == nullptr) {
-        ext_0046C3C0();
-        ext_006A6DD2();
-        return;
-    }
-
-    uint8_t* obj = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(ctx) + 0x04);
-    void** vtbl = *reinterpret_cast<void***>(obj);
-    ReadMethodSlot1Fn read = reinterpret_cast<ReadMethodSlot1Fn>(vtbl[1]);
-    float value = read(obj, ctx);
-
-    *reinterpret_cast<float*>(effector + 0x8) = value;
-}
-} // namespace lift_006059A0
-} // namespace lift_00618010
-
 // [0x006331A0] ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPositionNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredPositionNormalized(class NM::Vector3 const &)>::vfunc_41 (68 bytes)
 namespace lift_006331A0 {
 // @name ExprParser::ReadWriteMethodType<EffectorSkeletal, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall EffectorSkeletal::getDesiredPositionNormalized(void) const, NM::Vector3 const &, &public: void __thiscall EffectorSkeletal::setDesiredPositionNormalized(class NM::Vector3 const &)>::vfunc_41
@@ -20150,3 +20113,34 @@ void __stdcall fn_005B5DF0(void* holder, const void* arg2) {
 }
 } // namespace lift_004D5500
 } // namespace lift_005B5DF0
+
+// [0x00618010]
+namespace lift_00618010 {
+// @name ExprParser::ReadWriteMethodType<NM::Vector3,float,getZ,setZ>::vfunc_41
+// @class ExprParser::ReadWriteMethodType<NM::Vector3,float,getZ,setZ>
+// @summary Dereferences the first pointer in self; if non-null, calls vtable slot 1 of arg's sub-object and stores the float result at target+0x08; throws if null.
+// @field ValuePtrType +0x00 void* ptr
+// @field Unknown +0x04 void* field_0x04
+// @field NM::Vector3 +0x08 float z
+
+extern void ext_0046C3C0(void* exc);
+extern void __stdcall ext_006A6DD2(void* pExceptionObject, uint32_t pThrowInfo);
+extern uint32_t mem_00AEBB48;
+
+extern void __stdcall fn_00618010(void* const* self, void* arg) {
+    (void)mem_00AEBB48;
+    uint8_t* target = static_cast<uint8_t*>(*self);
+    if (target) {
+        void* sub = *reinterpret_cast<void* const*>(static_cast<uint8_t*>(arg) + 4);
+        void* const* vtbl = *reinterpret_cast<void* const* const*>(sub);
+        using SlotFn = float (__thiscall*)(void* thisPtr, void* a);
+        SlotFn slot = reinterpret_cast<SlotFn>(vtbl[1]);
+        float result = slot(sub, arg);
+        *reinterpret_cast<float*>(target + 0x08) = result;
+        return;
+    }
+    alignas(16) uint8_t exc[0x28];
+    ext_0046C3C0(exc + 4);
+    ext_006A6DD2(exc + 4, 0x009DEC1Cu);
+}
+} // namespace lift_00618010
