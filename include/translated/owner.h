@@ -11,7 +11,25 @@ struct owner_Fields {
     // +0x20  DWORD                    hwnd  (evidence: 0x00443390) // CONFLICT: multiple definitions at +0x20
     // +0x20  void*                    hwnd  (evidence: 0x00444120) // CONFLICT: multiple definitions at +0x20
     // +0xA0  void*                    view  (evidence: 0x00444120)
-    // +0xE8  double                   field_0xE8  (evidence: 0x00443390)
+    // +0xA8  MemoryChunk              chunk_0xA8  (evidence: 0x007C7A70)
+    // +0xC8  MemoryChunk              chunk_0xC8  (evidence: 0x007C7A70)
+    // +0xE8  MemoryChunk              chunk_0xE8  (evidence: 0x007C7A70) // CONFLICT: multiple definitions at +0xE8
+    // +0xE8  double                   field_0xE8  (evidence: 0x00443390) // CONFLICT: multiple definitions at +0xE8
     // +0xF0  double                   field_0xF0  (evidence: 0x00443390)
+    // +0x134 MemoryChunk              chunk_0x134  (evidence: 0x007C7A70)
+    // +0x19C MemoryChunk              chunk_0x19C  (evidence: 0x007C7A70)
+    // +0x1DC uint8_t                  field_0x1DC  (evidence: 0x007C7A70)
+    // +0x208 float                    field_0x208  (evidence: 0x007C7A70)
+    // +0x248 uint32_t                 debugFlags  (evidence: 0x007C7A70)
+    // +0x260 float                    dt  (evidence: 0x007C7A70)
+    // +0x268 float                    field_0x268  (evidence: 0x007C7A70)
+    // +0x288 void*                    field_0x288  (evidence: 0x007C7A70)
+    // +0x28C int32_t                  field_0x28C  (evidence: 0x007C7A70)
+    // +0x294 uint8_t                  field_0x294  (evidence: 0x007C7A70)
+    // +0x29C int32_t                  field_0x29C  (evidence: 0x007C7A70)
+    // +0x5C8 int32_t                  field_0x5C8  (evidence: 0x007C7A70)
+    // +0x5D0 int32_t                  solverMode  (evidence: 0x007C7A70)
+    // +0x5D4 void*                    field_0x5D4  (evidence: 0x007C7A70)
+    // +0x5F0 void*                    field_0x5F0  (evidence: 0x007C7A70)
 };
 } // namespace lifted_layout

@@ -8731,3 +8731,285 @@ void fn_007CCE40(void* self, void* arg2, void* arg3) {
     }
 }
 } // namespace lift_007CCE40
+
+// [0x007C7A70]
+namespace lift_007C7A70 {
+// @name sub_007C7A70
+// @summary Integrates rigid body transforms, allocates solver buffers, dispatches constraint and block-blend solvers, and updates object transforms and debug callbacks.
+// @field listPtr +0x00 void* field_0x00
+// @field listPtr +0x04 int32_t* field_0x04
+// @field listPtr +0x08 int32_t* field_0x08
+// @field listPtr +0x14 int32_t* field_0x14
+// @field listPtr +0x18 int32_t* field_0x18
+// @field listPtr +0x1C int32_t* field_0x1C
+// @field listPtr +0x28 int32_t* field_0x28
+// @field owner +0xA8 MemoryChunk chunk_0xA8
+// @field owner +0xC8 MemoryChunk chunk_0xC8
+// @field owner +0xE8 MemoryChunk chunk_0xE8
+// @field owner +0x134 MemoryChunk chunk_0x134
+// @field owner +0x19C MemoryChunk chunk_0x19C
+// @field owner +0x1DC uint8_t field_0x1DC
+// @field owner +0x208 float field_0x208
+// @field owner +0x248 uint32_t debugFlags
+// @field owner +0x260 float dt
+// @field owner +0x268 float field_0x268
+// @field owner +0x288 void* field_0x288
+// @field owner +0x28C int32_t field_0x28C
+// @field owner +0x294 uint8_t field_0x294
+// @field owner +0x29C int32_t field_0x29C
+// @field owner +0x5C8 int32_t field_0x5C8
+// @field owner +0x5D0 int32_t solverMode
+// @field owner +0x5D4 void* field_0x5D4
+// @field owner +0x5F0 void* field_0x5F0
+
+
+static inline void* byte_off(void* base, ptrdiff_t off) {
+    return static_cast<uint8_t*>(base) + off;
+}
+
+struct Vec3U32 {
+    uint32_t a, b, c;
+};
+
+struct Vec4U32 {
+    uint32_t a, b, c, d;
+};
+
+struct Buf56 {
+    uint32_t words[14];
+};
+
+struct Buf48 {
+    uint32_t words[12];
+};
+
+struct Buf184 {
+    uint32_t words[46];
+};
+
+struct Buf52 {
+    uint32_t words[13];
+};
+
+void* ext_007D62D0(void* self, int32_t new_size);
+void* ext_007D6DD0(void* self, int32_t count, int32_t a3, int32_t a4);
+uint32_t ext_007D66B0(void* obj, int32_t startIdx, int32_t endIdx, float dt, void* vec, const float* params, void* outTransforms, void* solverCtx, void* arg8, void* arg9);
+int32_t ext_007DA220(Vec3U32 v, int32_t a4, int32_t a5, int32_t a6);
+void ext_007D71D0(void* outDesc, void* outPtr, void* chunk, int32_t a4, int32_t a5, int32_t a6, void* a7);
+void ext_007D7700(void* outDesc1, void* outDesc2, void* outPtr1, void* chunk, int32_t a5, int32_t a6, int32_t a7, int32_t a8, void* a9);
+void ext_007D6AA0(void* a1, void* a2, void* a3, int32_t a4);
+void ext_007D6B00(void* outList, void* a2, void* a3, void* a4, void* a5);
+void ext_007DA2D0(void* a1, void* a2, void* a3, void* a4, int32_t count, float dt);
+void ext_00493D90(int32_t zero);
+void ext_007D7A50(Buf48 a1, int32_t zero, Buf56 a3, void* a4, void* a5);
+void ext_007D7990(Vec3U32 a1, uint32_t a2, uint32_t a3, Vec3U32 a4, uint32_t a5, void* a6);
+void ext_007D8F60(Buf48 a1, Buf184 a2, Buf56 a3, void* a4, void* a5);
+void ext_007D8EB0(void* a1, Vec3U32 a2, int32_t count);
+void ext_007C79E0(void* owner, int32_t idx);
+void ext_007D8E80(void* bodies, void* out_matrices, uint32_t count, Buf52 params);
+void ext_007D6360(void* chunk, void* ptr);
+void ext_007D6980(const void* srcMatrices, int32_t idx, void* ctx);
+int32_t ext_007D6CF0(int32_t idx, void* obj, Vec4U32 v4, Vec3U32 v3, void* w, void* flag);
+void ext_007C7750(void* listPtr, int32_t listIdx, uint32_t flags, void* cbCtx);
+
+void fn_007C7A70(void* listPtr, void* owner, int32_t startIdx, int32_t endIdx, float dt) {
+    int32_t totalSum = 0;
+    int32_t sum08 = 0;
+    int32_t sum28 = 0;
+    int32_t zero30 = 0;
+    int32_t zero34 = 0;
+
+    if (startIdx < endIdx) {
+        int32_t* arr28 = lift_field<int32_t*>(listPtr, 0x28);
+        int32_t* arr08 = lift_field<int32_t*>(listPtr, 0x08);
+        int32_t* arr1C = lift_field<int32_t*>(listPtr, 0x1C);
+        ptrdiff_t diffBytes = reinterpret_cast<uint8_t*>(arr1C) - reinterpret_cast<uint8_t*>(arr08);
+
+        int32_t* p28 = arr28 + 3 * startIdx;
+        uint8_t* p08 = reinterpret_cast<uint8_t*>(arr08 + startIdx);
+        int32_t count = endIdx - startIdx;
+        do {
+            totalSum += *reinterpret_cast<int32_t*>(p08 + diffBytes);
+            sum08 += *reinterpret_cast<int32_t*>(p08);
+            sum28 += *p28;
+            p28 += 3;
+            p08 += 4;
+            --count;
+        } while (count != 0);
+    }
+
+    int32_t rangeCount = endIdx - startIdx;
+    void* chunk134Ptr = ext_007D62D0(byte_off(owner, 0x134), totalSum << 6);
+    void* solverBuf = ext_007D6DD0(byte_off(owner, 0x19C), rangeCount, zero30, sum28);
+
+    void* f5F0 = lift_field<void*>(owner, 0x5F0);
+    int32_t solverMode = lift_field<int32_t>(owner, 0x5D0);
+    ext_007D66B0(
+        listPtr,
+        startIdx,
+        endIdx,
+        dt,
+        byte_off(owner, 0x1DC),
+        static_cast<float*>(byte_off(owner, 0x260)),
+        solverBuf,
+        chunk134Ptr,
+        f5F0,
+        nullptr);
+
+    lift_field<float>(owner, 0x268) = lift_field<float>(owner, 0x208);
+    lift_field<float>(owner, 0x260) = dt;
+
+    int32_t* arr14 = lift_field<int32_t*>(listPtr, 0x14);
+    int32_t* arr18 = lift_field<int32_t*>(listPtr, 0x18);
+    void* ptr14 = arr14 + arr18[startIdx];
+
+    int32_t sumAligned = 0;
+    int32_t cnt68 = lift_field<int32_t>(solverBuf, 0x68);
+    if (cnt68 != 0) {
+        int32_t* arr64 = lift_field<int32_t*>(solverBuf, 0x64);
+        for (int32_t i = 0; i < cnt68; ++i) {
+            int32_t v = arr64[i];
+            if (v != 0) {
+                int32_t rem = v % 4;
+                v = (v - rem) + 4;
+            }
+            sumAligned += v;
+        }
+    }
+
+    Buf56 buf56{};
+    Buf48 buf48{};
+    Buf184 buf184{};
+    void* outPtrA = nullptr;
+    void* outPtrB = nullptr;
+    void* outPtrC = nullptr;
+    int32_t arg2C = 0;
+    int32_t arg1C = 0;
+
+    if (solverMode == 0) {
+        Vec3U32 v3{
+            lift_field<uint32_t>(solverBuf, 0x7C),
+            lift_field<uint32_t>(solverBuf, 0x80),
+            lift_field<uint32_t>(solverBuf, 0x84)
+        };
+        int32_t wsSize = ext_007DA220(v3, arg2C, totalSum, lift_field<int32_t>(owner, 0x29C));
+        void* wsPtr = ext_007D62D0(byte_off(owner, 0xA8), wsSize);
+        lift_field<void*>(owner, 0x288) = wsPtr;
+        lift_field<int32_t>(owner, 0x28C) = wsSize;
+    } else if (solverMode == 1) {
+        ext_007D71D0(&buf184, &outPtrC, byte_off(owner, 0xC8), arg2C, totalSum, arg1C, f5F0);
+    }
+
+    ext_007D7700(
+        &buf48,
+        &outPtrB,
+        &outPtrA,
+        byte_off(owner, 0xE8),
+        arg2C,
+        sum08,
+        totalSum,
+        lift_field<int32_t>(solverBuf, 0x74),
+        f5F0);
+
+    ext_007D6AA0(&outPtrB, &buf48, outPtrA, totalSum);
+
+    int32_t* arr08 = lift_field<int32_t*>(listPtr, 0x08);
+    int32_t* arr04 = lift_field<int32_t*>(listPtr, 0x04);
+    ext_007D6B00(
+        &buf56,
+        lift_field<void*>(listPtr, 0x00),
+        arr04 + startIdx,
+        arr08 + startIdx,
+        solverBuf);
+
+    lift_field<int32_t>(solverBuf, 0x08) = totalSum;
+    lift_field<int32_t>(solverBuf, 0xA0) = totalSum;
+
+    ext_007DA2D0(&outPtrB, &outPtrA, outPtrA, outPtrB, totalSum, lift_field<float>(owner, 0x260));
+
+    int32_t* arr1C = lift_field<int32_t*>(listPtr, 0x1C);
+    lift_field<int32_t*>(solverBuf, 0x94) = arr1C + startIdx;
+    lift_field<int32_t>(solverBuf, 0x98) = sum08;
+    ext_00493D90(0);
+
+    if (solverMode == 0) {
+        ext_007D7A50(buf48, 0, buf56, byte_off(owner, 0x294), f5F0);
+    } else if (solverMode == 1) {
+        Vec3U32 v3a{
+            lift_field<uint32_t>(solverBuf, 0x7C),
+            lift_field<uint32_t>(solverBuf, 0x80),
+            lift_field<uint32_t>(solverBuf, 0x84)
+        };
+        Vec3U32 v3b{0, 0, 0};
+        ext_007D7990(
+            v3b,
+            0,
+            lift_field<uint32_t>(solverBuf, 0xB0),
+            v3a,
+            lift_field<uint32_t>(solverBuf, 0xA8),
+            f5F0);
+        ext_007D8F60(buf48, buf184, buf56, byte_off(owner, 0x294), f5F0);
+    }
+
+    Vec3U32 v3_eb0{0, 0, 0};
+    ext_007D8EB0(ptr14, v3_eb0, totalSum);
+
+    if (lift_field<int32_t>(owner, 0x5C8) != 0) {
+        for (int32_t i = startIdx; i < endIdx; ++i) {
+            if (arr08[i] > 0) {
+                ext_007C79E0(owner, i);
+            }
+        }
+    }
+
+    Buf52 params52{};
+    std::memcpy(&params52, byte_off(owner, 0x260), sizeof(params52));
+    ext_007D8E80(outPtrA, outPtrB, static_cast<uint32_t>(totalSum), params52);
+
+    if (lift_field<int32_t>(owner, 0x5D0) == 0) {
+        ext_007D6360(byte_off(owner, 0xA8), lift_field<void*>(owner, 0x288));
+    }
+    if (lift_field<int32_t>(owner, 0x5D0) == 1) {
+        ext_007D6360(byte_off(owner, 0xC8), outPtrC);
+    }
+    ext_007D6360(byte_off(owner, 0xE8), outPtrA);
+
+    for (int32_t i = startIdx; i < endIdx; ++i) {
+        int32_t offset = (arr18[i] - arr18[startIdx]) << 6;
+        ext_007D6980(static_cast<const uint8_t*>(chunk134Ptr) + offset, i, listPtr);
+    }
+
+    ext_007D6360(byte_off(owner, 0x134), chunk134Ptr);
+
+    Vec4U32 v4_cf0{
+        lift_field<uint32_t>(solverBuf, 0x00),
+        lift_field<uint32_t>(solverBuf, 0x04),
+        lift_field<uint32_t>(solverBuf, 0x08),
+        lift_field<uint32_t>(solverBuf, 0x0C)
+    };
+    uint8_t* p64 = lift_field<uint8_t*>(solverBuf, 0x64);
+    uint32_t p68 = lift_field<uint32_t>(solverBuf, 0x68);
+    uint32_t p6C = lift_field<uint32_t>(solverBuf, 0x6C);
+    uint8_t* wPtr = nullptr;
+    int32_t j = 0;
+
+    for (int32_t i = startIdx; i < endIdx; ++i) {
+        if (arr08[i] > 0) {
+            Vec3U32 v3_cf0{static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p64)), p68, p6C};
+            ext_007D6CF0(i, listPtr, v4_cf0, v3_cf0, wPtr, lift_field<void*>(owner, 0x5D4));
+            int32_t idx88 = lift_field<int32_t*>(solverBuf, 0x88)[j];
+            int32_t idx70 = lift_field<int32_t*>(solverBuf, 0x70)[j];
+            wPtr += idx88 * 4;
+            p64 += idx70 * 4;
+            ++j;
+
+            uint32_t dbgFlags = lift_field<uint32_t>(owner, 0x248);
+            if ((dbgFlags & 0x3) != 0) {
+                ext_007C7750(listPtr, i, dbgFlags, f5F0);
+            }
+        }
+    }
+
+    ext_007D6360(byte_off(owner, 0x19C), solverBuf);
+}
+} // namespace lift_007C7A70
