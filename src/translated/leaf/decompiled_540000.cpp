@@ -1333,26 +1333,6 @@ void __thiscall sub_005432A0(void* self, uint32_t arg0) {
 }
 } // namespace lift_005432A0
 
-// [0x005404B0]
-namespace lift_005404B0 {
-// @name copyFloat14
-// @summary Copy 14 floats (56 bytes) from src to this and return this.
-
-extern void __thiscall ext_005D9EF0(void* self);
-
-void* __thiscall fn_005404B0(void* self, const void* src) {
-    if (false) {
-        ext_005D9EF0(self);
-    }
-    auto* dst = static_cast<float*>(self);
-    const auto* s = static_cast<const float*>(src);
-    for (int i = 0; i < 14; ++i) {
-        dst[i] = s[i];
-    }
-    return self;
-}
-} // namespace lift_005404B0
-
 // [0x0054C700]
 namespace lift_0054C700 {
 extern uint8_t mem_00956DFC[];
@@ -7563,3 +7543,15 @@ void fn_0054D2A0(void* self) {
     lift_field<uint8_t>(self, 0xD8) = 1;
 }
 } // namespace lift_0054D2A0
+
+// [0x005404B0] sub_005404B0 (91 bytes)
+namespace lift_005404B0 {
+// @name copyFloats14
+// @summary Copies 14 consecutive 32-bit floats (56 bytes) from src to dst and returns dst.
+float* fn_005404B0(float* dst, const float* src) {
+    for (int i = 0; i < 14; ++i) {
+        dst[i] = src[i];
+    }
+    return dst;
+}
+} // namespace lift_005404B0
