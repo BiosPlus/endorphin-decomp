@@ -5609,7 +5609,7 @@ void fn_0079C080(void* self) {
     ext_007AE020(base + 0xF50);
 
     // Base helper receives the outer base pointer only when it is non-null.
-    void* baseArg = (base - 0x4 != nullptr) ? self : nullptr;
+    void* baseArg = (reinterpret_cast<uintptr_t>(base) != 0x4) ? self : nullptr;
     ext_00722F80(baseArg);
 }
 } // namespace lift_0079C080

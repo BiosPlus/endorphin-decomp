@@ -84,7 +84,7 @@ void* __thiscall fn_005004C0(void* self, void* ret_buf, const void* name) {
         return ret_buf;
     }
     if (mem_00924FC0(name, mem_00A9EFC0)) {
-        void* arg = (base + 0xD8 != nullptr) ? (base + 0xE4) : nullptr;
+        void* arg = (base != nullptr) ? (base + 0xE4) : nullptr;
         ext_00661650(ret_buf, arg);
         return ret_buf;
     }

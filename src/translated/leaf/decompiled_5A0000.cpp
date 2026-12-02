@@ -1496,6 +1496,7 @@ void* fn_005A0640(void* self, const void* arg0) {
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    return nullptr;
 }
 } // namespace lift_00479620
 } // namespace lift_005A0640
@@ -1549,6 +1550,7 @@ void* fn_005A06F0(void* self, const void* arg0) {
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    return nullptr;
 }
 } // namespace lift_00479620
 } // namespace lift_005A06F0
@@ -1602,6 +1604,7 @@ void* fn_005A1F90(void* self, const void* arg0) {
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    return nullptr;
 }
 } // namespace lift_00479620
 } // namespace lift_005A1F90
@@ -2433,11 +2436,9 @@ extern const char* mem_00A2E458;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A1C90(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2488,11 +2489,9 @@ extern const char* mem_00A2E45C;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A1D90(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2544,11 +2543,9 @@ extern const char* mem_00A2E460;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A1E90(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2599,11 +2596,9 @@ extern const char* mem_00A2E464;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A2040(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2655,11 +2650,9 @@ extern const char* mem_00A2E468;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A2140(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2710,11 +2703,9 @@ extern const char* mem_00AC74E4;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A2340(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2765,11 +2756,9 @@ extern const char* mem_00A2E470;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A2440(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2821,11 +2810,9 @@ extern const char* mem_00A9FB00;
 extern void* mem_00924FE4;
 extern void* mem_00924FF4;
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void* fn_005A2540(void* self, void* out, MsvcString arg_str) {
     using CopyCtorFn = void (*)(void*, const void*);
@@ -2860,11 +2847,9 @@ extern void* fn_005A2540(void* self, void* out, MsvcString arg_str) {
 
 // [0x005A34C0] sub_005A34C0 (50 bytes)
 namespace lift_005A34C0 {
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 // Known callee 0x005A1E90: sub_005A1E90 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
 extern void* ext_005A1E90(void* self, void* out, MsvcString arg_str);
@@ -3010,11 +2995,9 @@ namespace lift_005A3500 {
 // @name forwardVirtualStringToMember
 // @summary Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).
 namespace lift_005A34C0 {
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 // Known callee 0x005A1E90: sub_005A1E90 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
 extern void* ext_005A2440(void* self, void* out, MsvcString arg_str);
@@ -3050,11 +3033,9 @@ namespace lift_005A3540 {
 // @name forwardVirtualStringToMember
 // @summary Auto-lifted identical-shape clone of 0x005A34C0 (Unknown::forwardVirtualStringToMember_005A34C0).
 namespace lift_005A34C0 {
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 // Known callee 0x005A1E90: sub_005A1E90 (Auto-lifted identical-shape clone of 0x004796D0 (sub_004796D0).)
 extern void* ext_005A1D90(void* self, void* out, MsvcString arg_str);
@@ -11960,7 +11941,7 @@ void __thiscall fn_005A1640(void* self, uint32_t arg0) {
         if (it.node == head) {
             break;
         }
-        if (it.container == nullptr || it.node != lift_field<void*>(static_cast<uint8_t*>(it.container), 0x4) && false) {
+        if (it.container == nullptr || (it.node != lift_field<void*>(static_cast<uint8_t*>(it.container), 0x4) && false)) {
             mem_00925134();
         }
         void* obj = lift_field<void*>(static_cast<uint8_t*>(it.node), 0x28);

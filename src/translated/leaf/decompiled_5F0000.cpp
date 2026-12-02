@@ -2564,6 +2564,7 @@ void* fn_005F1D20(void* p) {
     alignas(8) unsigned char exc[0x28];
     ext_00403560(exc, combined);
     ext_006A6DD2(exc, mem_009D47A4);
+    return nullptr;
 }
 } // namespace lift_005F1D20
 

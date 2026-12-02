@@ -2445,6 +2445,7 @@ void* fn_00585CF0(void* arg) {
     alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
     ext_00403560(excObj, msg);
     ext_006A6DD2(excObj, &mem_009D47A4);
+    return nullptr;
 }
 } // namespace lift_00585CF0
 

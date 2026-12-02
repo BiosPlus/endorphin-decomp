@@ -614,7 +614,7 @@ extern void ext_007AB740(void* self, double a1);
 // @field Unknown +0xb2 uint8_t field_0xb2
 
 uint8_t fn_0074A300(void* self, void* owner, uint32_t n, void* recs, const float* scale) {
-    uint8_t tmp[0x40];          // local array object; 8-byte elements, addressed via ext_006D23F0
+    uint8_t tmp[0x40] = {};          // local array object; 8-byte elements, addressed via ext_006D23F0
     int32_t threshold = INT32_MIN;
     uint32_t tmpAddr = addr_of(tmp);
 
@@ -760,7 +760,7 @@ extern void ext_007AB740(void* self, double a1);
 // @field Unknown +0xb2 uint8_t field_0xb2
 
 uint8_t fn_0074A670(void* self, void* owner, uint32_t n, void* recs, const float* scale) {
-    uint8_t tmp[0x40];          // local array object; 8-byte elements, addressed via ext_006D23F0
+    uint8_t tmp[0x40] = {};          // local array object; 8-byte elements, addressed via ext_006D23F0
     int32_t threshold = INT32_MIN;
     uint32_t tmpAddr = addr_of(tmp);
 

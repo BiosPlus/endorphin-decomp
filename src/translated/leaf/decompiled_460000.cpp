@@ -7648,11 +7648,9 @@ namespace lift_004660F0 {
 // @field Unknown +0xA0 std::string field_0xA0
 // @field Unknown +0xBC std::string field_0xBC
 
-namespace {
 struct MsvcString {
     uint8_t data[0x1C];
 };
-} // namespace
 
 extern void ext_00465960(void* self);
 extern void* ext_0040D510(void* self);

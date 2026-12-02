@@ -4769,7 +4769,7 @@ int __thiscall fn_006B63B0(void* self, uint32_t /*stackArg*/) {
 
     // First SendMessageA: (field_0xc8, WM_SETFONT-style 0x30, optional field_0x124, 1).
     uint32_t wParamA = 0;
-    if (base + 0x120 != nullptr) {
+    if (base != nullptr) {
         wParamA = *reinterpret_cast<uint32_t*>(base + 0x124);
     }
     send(*reinterpret_cast<uint32_t*>(base + 0xc8), 0x30u, wParamA, 1u);

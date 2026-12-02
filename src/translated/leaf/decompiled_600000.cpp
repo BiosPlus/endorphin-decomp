@@ -820,7 +820,7 @@ namespace lift_0060CC60 {
 
 extern uint32_t mem_00B47F38;
 extern char mem_00B47F1C[];
-extern void* ext_0066AD10(void* out_str, uint8_t flag);
+extern void* ext_0066AD10(void* out_str, uint32_t arg);
 extern void ext_006A6C87(void* arg);
 
 void* GetOnceInitString_0060CC60() {
@@ -6897,7 +6897,7 @@ void* fn_0060ACD0(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4, uint
 // [0x0060EB30] sub_0060EB30 (95 bytes)
 namespace lift_0060EB30 {
 // Known callee 0x0066AD10: sub_0066AD10 (Auto-lifted identical-shape clone of 0x00497860 (forwardMakeBoolString).)
-extern void* ext_0066AD10(void* out_str, uint8_t flag);
+extern void* ext_0066AD10(void* out_str, uint32_t arg);
 extern void ext_006A6C87(uint32_t arg);
 extern void ext_00609850();
 extern int mem_00B485B0;

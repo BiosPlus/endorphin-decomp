@@ -1855,10 +1855,6 @@ void* fn_0042EE90(void* self) {
     lift_field<int32_t*>(vec, 0x08) = zero;
     lift_field<int32_t*>(vec, 0x0C) = zero;
 
-    if (zero > zero) {
-        mem_00925134();
-    }
-
     int32_t* first = lift_field<int32_t*>(vec, 0x04);
     if (first > lift_field<int32_t*>(vec, 0x08)) {
         mem_00925134();

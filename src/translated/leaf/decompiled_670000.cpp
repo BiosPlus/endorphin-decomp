@@ -4674,7 +4674,8 @@ void* fn_00679DB0()
 {
     if (!(mem_00B59F28 & 1)) {
         mem_00B59F28 |= 1;
-        ext_0066AD10(mem_00B59F0C, mem_0098C788 ? reinterpret_cast<const void*>(0x00AA1FDCu) : nullptr);
+        (void)mem_0098C788;
+        ext_0066AD10(mem_00B59F0C, reinterpret_cast<const void*>(0x00AA1FDCu));
         ext_006A6C87(ext_005B28E0);
     }
     return mem_00B59F0C;

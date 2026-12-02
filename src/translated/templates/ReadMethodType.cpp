@@ -1641,7 +1641,7 @@ namespace lift_004A4E10 {
 extern void __fastcall ext_006658C0(void* value);
 extern void __fastcall ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, int, getFontSize, 0>::vfunc_2
 // @class ExprParser::ReadMethodType<StateMachineEditor::FSMEditView, int, {public: int __thiscall StateMachineEditor::FSMEditView::getFontSize(void) const, 0}, 0>
@@ -7937,6 +7937,7 @@ float fn_004B1FF0(void* self) {
     alignas(16) unsigned char frame[0x28] = {};
     ext_0046C3C0(frame);
     ext_006A6DD2(frame, mem_009DEC1C);
+    return 0.0f;
 }
 } // namespace lift_004B1FF0
 
@@ -9197,7 +9198,7 @@ extern void ext_006720C0(void* self, int value);
 // Exception-object constructor (thiscall; `self` is the storage for the exception object).
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo for the exception thrown on a null handle (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -14604,7 +14605,7 @@ extern void ext_00672080(void* self, float value);
 // Callee 0x0046C3C0 (105B): constructs the exception object in-place.
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Effector, float, getGradient, 0>::vfunc_0
 // @class ExprParser::ReadMethodType<Effector, float, &public: float __thiscall Effector::getGradient(void) const, 0>
@@ -26326,7 +26327,7 @@ extern void ext_0046C4E0(const void* msgSource);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes>::vfunc_2
 // @class ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall Sensors::CompoundSensorPlanes::getVertAxis(void) const, 1>
@@ -26414,7 +26415,7 @@ extern void ext_0046C4E0(DWORD value);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // Data: RTTI ThrowInfo for DerivedException at 0x009DEC1C (address-only reference).
 extern const unsigned char mem_009DEC1C[];
 
@@ -29472,7 +29473,7 @@ extern void ext_0046C4E0(const void* msgSource);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes>::vfunc_2
 // @class ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall Sensors::CompoundSensorPlanes::getVertAxis(void) const, 1>
@@ -29709,7 +29710,7 @@ extern void ext_0046C4E0(const void* msgSource);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes>::vfunc_2
 // @class ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall Sensors::CompoundSensorPlanes::getVertAxis(void) const, 1>
@@ -29742,7 +29743,7 @@ extern void ext_0046C4E0(const void* msgSource);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes>::vfunc_2
 // @class ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall Sensors::CompoundSensorPlanes::getVertAxis(void) const, 1>
@@ -29814,7 +29815,7 @@ extern void ext_0046C4E0(const void* msgSource);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes>::vfunc_2
 // @class ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall Sensors::CompoundSensorPlanes::getVertAxis(void) const, 1>
@@ -29847,7 +29848,7 @@ extern void ext_0046C4E0(const void* msgSource);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 
 // @name ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes>::vfunc_2
 // @class ExprParser::ReadMethodType<Sensors::CompoundSensorPlanes, NM::Vector3 const &, &public: class NM::Vector3 const & __thiscall Sensors::CompoundSensorPlanes::getVertAxis(void) const, 1>
@@ -33707,6 +33708,7 @@ extern float __thiscall fn_004F6190(void* self)
 
     // push throwInfo ; lea ecx,[esp+4] ; push ecx ; call _CxxThrowException
     ext_006A6DD2(static_cast<void*>(exc), static_cast<const void*>(mem_009DEC1C));
+    return 0.0f;
 }
 } // namespace lift_004F6190
 
@@ -33977,7 +33979,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34014,7 +34016,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34052,7 +34054,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34090,7 +34092,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34128,7 +34130,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34166,7 +34168,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34204,7 +34206,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34242,7 +34244,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34280,7 +34282,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34318,7 +34320,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34356,7 +34358,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34394,7 +34396,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34432,7 +34434,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34470,7 +34472,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34508,7 +34510,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34546,7 +34548,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34584,7 +34586,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34622,7 +34624,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34660,7 +34662,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34698,7 +34700,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34736,7 +34738,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34774,7 +34776,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34812,7 +34814,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34850,7 +34852,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34888,7 +34890,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34926,7 +34928,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -34964,7 +34966,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35002,7 +35004,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35040,7 +35042,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35078,7 +35080,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35116,7 +35118,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35154,7 +35156,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35192,7 +35194,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -35230,7 +35232,7 @@ extern void ext_0046C4E0(uint32_t value);
 // Called thiscall-style with ecx = address of the exception object.
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo referenced by the push at 0x004A3288.
 extern const uint8_t mem_009DEC1C[];
 
@@ -46982,7 +46984,7 @@ extern void ext_006720C0(void* self, int value);
 // Exception-object constructor (thiscall; `self` is the storage for the exception object).
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo for the exception thrown on a null handle (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -47602,7 +47604,7 @@ extern void ext_006720C0(void* self, int value);
 // Exception-object constructor (thiscall; `self` is the storage for the exception object).
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo for the exception thrown on a null handle (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -54654,7 +54656,7 @@ extern void ext_006720C0(void* self, int value);
 // Exception-object constructor (thiscall; `self` is the storage for the exception object).
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // RTTI ThrowInfo for the exception thrown on a null handle (VA 0x009DEC1C).
 extern const unsigned char mem_009DEC1C[];
 
@@ -56886,7 +56888,7 @@ extern void ext_006720E0(void* self, void* target);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 // Exception RTTI/type descriptor pushed by the original (data reference 0x009DEC1C).
 extern const char mem_009DEC1C[];
 
@@ -86973,7 +86975,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -89575,7 +89577,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -90126,7 +90128,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -90301,7 +90303,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -90882,7 +90884,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -91674,7 +91676,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -96803,7 +96805,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -97529,7 +97531,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -97704,7 +97706,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -98107,7 +98109,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -100678,7 +100680,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -102358,7 +102360,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -102930,7 +102932,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -107165,7 +107167,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -108681,7 +108683,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -109302,7 +109304,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -110671,7 +110673,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -110849,7 +110851,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -110967,7 +110969,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -111142,7 +111144,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -111947,7 +111949,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -112470,7 +112472,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -112762,7 +112764,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -113111,7 +113113,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -113229,7 +113231,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -113578,7 +113580,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -113927,7 +113929,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -114276,7 +114278,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -115441,7 +115443,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -115790,7 +115792,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -116275,7 +116277,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -117111,7 +117113,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -117346,7 +117348,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -117866,7 +117868,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -118431,7 +118433,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -119068,7 +119070,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -119360,7 +119362,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -119924,7 +119926,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -120213,7 +120215,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -120679,7 +120681,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -120857,7 +120859,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -121035,7 +121037,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -121558,7 +121560,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -122018,7 +122020,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -122481,7 +122483,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -122599,7 +122601,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -123394,7 +123396,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -123743,7 +123745,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -124364,7 +124366,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -124713,7 +124715,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -125062,7 +125064,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -127086,7 +127088,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -129067,7 +129069,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -129639,7 +129641,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -130048,7 +130050,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -131360,7 +131362,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -132639,7 +132641,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -134669,7 +134671,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -136106,7 +136108,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -137213,7 +137215,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -137388,7 +137390,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -138781,7 +138783,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -139247,7 +139249,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -139941,7 +139943,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -140119,7 +140121,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -142041,7 +142043,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -142216,7 +142218,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -142451,7 +142453,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -142683,7 +142685,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -142918,7 +142920,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -144118,7 +144120,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -145884,7 +145886,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -147176,7 +147178,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -147696,7 +147698,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -147874,7 +147876,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -148106,7 +148108,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -148512,7 +148514,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -148940,7 +148942,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -149115,7 +149117,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -149407,7 +149409,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -149699,7 +149701,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -149874,7 +149876,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -150049,7 +150051,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -150341,7 +150343,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -150693,7 +150695,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -150754,7 +150756,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -151160,7 +151162,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -151800,7 +151802,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -155131,7 +155133,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -155711,7 +155713,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -156060,7 +156062,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -156409,7 +156411,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -157302,7 +157304,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -159687,7 +159689,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -160238,7 +160240,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -160960,7 +160962,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -161138,7 +161140,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -161625,7 +161627,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -163058,7 +163060,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -164484,7 +164486,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -164776,7 +164778,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -165999,7 +166001,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -166117,7 +166119,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -167743,7 +167745,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -168092,7 +168094,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -176207,7 +176209,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -176556,7 +176558,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -176848,7 +176850,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -177140,7 +177142,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -177261,7 +177263,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -177382,7 +177384,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -177503,7 +177505,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -177624,7 +177626,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -177745,7 +177747,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -179382,7 +179384,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -181039,7 +181041,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -181160,7 +181162,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -181281,7 +181283,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -181402,7 +181404,7 @@ extern void* ext_0041CF50(void* self, void* other);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void* ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_008A5428;   // SEH scope/handler table, registered in the original frame only
 extern int mem_009DEC1C;   // ThrowInfo for the exception thrown on null source
 
@@ -187743,7 +187745,7 @@ extern void ext_00672080(void** self, float value);
 // Known callee 0x0046C3C0: DerivedException::DerivedException (Constructs an ExceptionWithMessage-derived exception with a fixed message string and installs its vtable.)
 extern void ext_0046C3C0(void* self);
 // Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
-extern void ext_006A6DD2(void* exception, const void* throwInfo);
+[[noreturn]] extern void ext_006A6DD2(void* exception, const void* throwInfo);
 extern int mem_009DEC1C;
 
 // @name ExprParser::ReadMethodType<Effector, float, Effector::getPoseRawDesiredDisplacement, 1>::vfunc_42

@@ -241,7 +241,7 @@ extern void* __thiscall fn_0046F9E0(void* self, void* outObj, uint32_t id) {
     }
 
     uint8_t* base = static_cast<uint8_t*>(self);
-    void* ptr = (base + 0x17C != nullptr) ? static_cast<void*>(base + 0x180) : nullptr;
+    void* ptr = (base != nullptr) ? static_cast<void*>(base + 0x180) : nullptr;
     ext_00661650(outObj, ptr);
     return outObj;
 }

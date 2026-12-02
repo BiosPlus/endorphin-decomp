@@ -7510,7 +7510,6 @@ void __thiscall fn_00565300(void* self, void* target, void* model) {
 
 // [0x00564A00]
 namespace lift_00564A00 {
-namespace {
 struct Vec3 {
     float x;
     float y;
@@ -7520,7 +7519,6 @@ struct Vec3 {
 struct MsvcString {
     uint8_t storage[0x1c];
 };
-} // namespace
 
 void __stdcall ext_00563520(void* out_str, void* model);
 void* __thiscall ext_005A0F70(void* self, const void* key);

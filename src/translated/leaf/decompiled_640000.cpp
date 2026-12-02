@@ -4971,7 +4971,7 @@ void sub_0064DF60(void* self_) {
 
     float a[6];
     float b[6];
-    ext_00401000(a, 12, 2, ext_0044CCC0 ? reinterpret_cast<void (*)(void*)>(ext_0044CCC0) : nullptr);
+    ext_00401000(a, 12, 2, reinterpret_cast<void (*)(void*)>(ext_0044CCC0));
     ext_00401000(b, 12, 2, reinterpret_cast<void (*)(void*)>(ext_0044CCC0));
 
     float z1[3] = {0.0f, 0.0f, 0.0f};
@@ -5106,6 +5106,7 @@ void* fn_00646910(void* arg) {
     alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
     ext_00403560(excObj, msg);
     ext_006A6DD2(excObj, &mem_009D47A4);
+    return nullptr;
 }
 } // namespace lift_00585CF0
 } // namespace lift_00646910
@@ -5177,6 +5178,7 @@ void* fn_00646D00(void* arg) {
     alignas(8) unsigned char excObj[0x24];      // StringExceptionWithMember; std::string member at +0x0C
     ext_00403560(excObj, msg);
     ext_006A6DD2(excObj, &mem_009D47A4);
+    return nullptr;
 }
 } // namespace lift_00585CF0
 } // namespace lift_00646D00
@@ -8074,9 +8076,8 @@ void fn_0064CF50(void* self, uint32_t n, Val24 val) {
         call_invalid_parameter_noinfo();
     }
 
-    // Checked-iterator out buffer; asm stores the begin pointer in the second dword.
-    uint8_t out_iter[8] = {};
-    std::memcpy(out_iter + 4, &begin, sizeof(begin));
+    // Checked-iterator out buffer; asm stores the begin pointer in the second slot.
+    void* out_iter[2] = { nullptr, begin };
     ext_0064CC10(self, out_iter, self, newpos, self, end);
 }
 } // namespace lift_0064CF50

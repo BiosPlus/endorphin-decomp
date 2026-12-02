@@ -3772,6 +3772,7 @@ void* fn_005DF9B0(void* self, const void* arg0) {
     ext_0041FF30(frame + 0x24, frame + 0x08, frame + 0x78);
     // Throw with the RTTI/ThrowInfo immediate 0x009D3748.
     ext_006A6DD2(frame + 0x24, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009D3748u)));
+    return nullptr;
 }
 } // namespace lift_005DF9B0
 

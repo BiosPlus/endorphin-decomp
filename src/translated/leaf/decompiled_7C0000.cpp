@@ -1857,7 +1857,7 @@ namespace lift_007C8E30 {
 // Lifted as std::sqrt below; the thunk is retained as a declaration for differential reference.
 extern void ext_006A7250();
 // .rdata constant at 0x0092A278 (read as a qword by the original fadd).
-extern int mem_0092A278;
+extern double mem_0092A278;
 
 // @name Vec3::normalizeLengthF
 // @class Vec3
@@ -1871,8 +1871,7 @@ float fn_007C8E30(void* self) {
     float& z = lift_field<float>(self, 0x08);
 
     // Constant at 0x0092A278 read as IEEE double (qword), per the fadd qword operand.
-    double k;
-    std::memcpy(&k, &mem_0092A278, sizeof k);
+    double k = mem_0092A278;
 
     // tmp = x*x + k ; tmp = y*y + tmp ; tmp = z*z + tmp  (each intermediate stored as float)
     float t0 = static_cast<float>(static_cast<double>(x) * x + k);
