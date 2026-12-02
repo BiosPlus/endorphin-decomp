@@ -11670,3 +11670,29 @@ void fn_006746D0(void* self) {
     fn(obj, base + 0x94, base + 0x8C);
 }
 } // namespace lift_006746D0
+
+// [0x006750B0]
+namespace lift_006750B0 {
+extern void ext_006746D0(void* self);
+extern void (*mem_00925134)();
+
+// @name Unknown::forEachConditionalInitDispatch
+// @class Unknown
+// @summary Iterates the pointer vector at +0x04..+0x08 and calls ext_006746D0 on each element; invalid-iterator checks call mem_00925134 (_invalid_parameter_noinfo).
+// @field Unknown +0x04 void** begin
+// @field Unknown +0x08 void** end
+void fn_006750B0(void* self) {
+    char* edi = (char*)self;
+    void** esi = *(void***)(edi + 0x04);
+    if (esi > *(void***)(edi + 0x08)) mem_00925134();
+    for (;;) {
+        void** ebx = *(void***)(edi + 0x08);
+        if (*(void***)(edi + 0x04) > ebx) mem_00925134();
+        if (esi == ebx) return;
+        if (!(esi < *(void***)(edi + 0x08))) mem_00925134();
+        ext_006746D0(*esi);
+        if (!(esi < *(void***)(edi + 0x08))) mem_00925134();
+        esi += 1;
+    }
+}
+} // namespace lift_006750B0
