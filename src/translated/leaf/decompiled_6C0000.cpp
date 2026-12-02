@@ -7977,3 +7977,35 @@ extern void __fastcall sub_006C4E50(void* self, void* /*edx*/, void* arg0) {
     }
 }
 } // namespace lift_006C4DB0
+
+// [0x006CB860]
+namespace lift_006CB860 {
+// @name buildItemStateBlock2
+// @summary Initializes a 0x18-byte item state block at out from several helper queries at index and returns out.
+
+uint8_t* __thiscall ext_006C9A90(uint8_t* buf);
+float __thiscall ext_006CB190(void* self, int32_t index);
+float __thiscall ext_006CC810(void* self, int32_t index);
+uint8_t __thiscall ext_006CC6B0(void* self, int32_t index);
+float __thiscall ext_006CCAB0(void* self, int32_t index);
+uint8_t __thiscall ext_006CC950(void* self, int32_t index);
+float __thiscall ext_006CBDB0(void* self, int32_t index);
+
+void* __fastcall fn_006CB860(void* self, int32_t /*edx*/, void* out, int32_t index) {
+    uint8_t buf[0x18];
+    ext_006C9A90(buf);
+    *reinterpret_cast<float*>(buf + 0x00) = ext_006CB190(self, index);
+    *reinterpret_cast<float*>(buf + 0x04) = ext_006CC810(self, index);
+    buf[0x08] = ext_006CC6B0(self, index);
+    *reinterpret_cast<float*>(buf + 0x0C) = ext_006CCAB0(self, index);
+    buf[0x10] = ext_006CC950(self, index);
+    *reinterpret_cast<float*>(buf + 0x14) = ext_006CBDB0(self, index);
+
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(buf);
+    uint32_t* dst = reinterpret_cast<uint32_t*>(out);
+    for (int i = 0; i < 6; ++i) {
+        dst[i] = src[i];
+    }
+    return out;
+}
+} // namespace lift_006CB860
