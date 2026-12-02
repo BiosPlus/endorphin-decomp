@@ -18,6 +18,7 @@ struct Arg0_Fields {
     // +0xC   const std::int16_t*      samples  (evidence: 0x007BC160)
     // +0x50  int32_t                  field_0x50  (evidence: 0x0047A040)
     // +0x5C  int32_t                  field_0x5c  (evidence: 0x0047A040)
+    // +0x168 uint8_t[16]              channel_vec  (evidence: 0x0056C730)
     // +0x1CC uint8_t*                 field_0x1CC  (evidence: 0x007BD7A0)
     // +0x1D8 uint32_t                 field_0x1D8  (evidence: 0x007BD7A0)
     // +0x1DC uint32_t                 field_0x1DC  (evidence: 0x007BD7A0)

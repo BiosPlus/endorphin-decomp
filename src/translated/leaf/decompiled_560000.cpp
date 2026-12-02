@@ -10848,3 +10848,83 @@ void fn_0056B360(void* self) {
     lift_field<uint8_t>(self, 0x84) = 0;
 }
 } // namespace lift_0056B360
+
+// [0x0056C730]
+namespace lift_0056C730 {
+// @name getChannelNames_0056C730
+// @summary Copies channel IDs from arg0+0x168 (populating defaults if empty), appends channel name strings to arg1, and returns channel count.
+// @field Arg0 +0x168 uint8_t[16] channel_vec
+
+
+void* __thiscall ext_0049EEE0(void* self, void* src);
+void __stdcall ext_00557A30(void* self, void* arg0, void* vec);
+void* __thiscall ext_00505F00(void* self, void* src);
+void __cdecl ext_006A5C5C(void* ptr);
+void __thiscall ext_00924EA8(void* str);
+void* __thiscall ext_00924ED0(void* str, const char* s);
+void* __thiscall ext_00558C10(void* self);
+void* __thiscall ext_0056B5D0(void* self);
+uint8_t* __thiscall ext_00406FC0(uint8_t* self, const uint8_t* other);
+void __thiscall ext_005535B0(void* self, const void* arg);
+uint32_t __thiscall ext_00553520(void* self, const void* arg);
+extern uint32_t mem_00924FE4;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_00925134;
+
+struct Vec8 {
+    uint32_t proxy;
+    uint8_t* begin;
+    uint8_t* end;
+    uint32_t cap;
+};
+
+int32_t __thiscall fn_0056C730(void* self, void* arg0, void* arg1) {
+    ext_00924EA8(arg1);
+
+    uint8_t* src_vec = reinterpret_cast<uint8_t*>(arg0) + 0x168;
+    Vec8 local_vec{};
+    ext_0049EEE0(&local_vec, src_vec);
+
+    if (!local_vec.begin || ((local_vec.end - local_vec.begin) >> 3) == 0) {
+        ext_00557A30(self, arg0, &local_vec);
+        ext_00505F00(src_vec, &local_vec);
+    }
+
+    static const char* const kChannelNames[7] = {
+        reinterpret_cast<const char*>(0x009590E8),
+        reinterpret_cast<const char*>(0x009590E4),
+        reinterpret_cast<const char*>(0x009590E0),
+        reinterpret_cast<const char*>(0x009590DC),
+        reinterpret_cast<const char*>(0x009590D8),
+        reinterpret_cast<const char*>(0x009590D4),
+        reinterpret_cast<const char*>(0x009590D0),
+    };
+
+    for (uint8_t* it = local_vec.begin; it != local_vec.end; it += 8) {
+        uint32_t id = *reinterpret_cast<const uint32_t*>(it);
+        if (id <= 6) {
+            ext_00924ED0(arg1, kChannelNames[id]);
+        }
+    }
+
+    if (!local_vec.begin) {
+        return 0;
+    }
+
+    int32_t count = static_cast<int32_t>((local_vec.end - local_vec.begin) >> 3);
+    ext_006A5C5C(local_vec.begin);
+    return count;
+}
+
+// Trailing entry point 0x0056C8B5 in the 648B block (unreachable from 0x0056C730)
+static void* __thiscall sub_0056C8B5_ctor(void* self) {
+    ext_00558C10(self);
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    ext_0056B5D0(p + 0x46C);
+    ext_00406FC0(p + 0x16C, p + 0x5C);
+    ext_005535B0(p + 0x3D4, &mem_00924FE4);
+    ext_00553520(p + 0x3D4, &mem_00924FF4);
+    (void)mem_00925134;
+    return self;
+}
+} // namespace lift_0056C730
