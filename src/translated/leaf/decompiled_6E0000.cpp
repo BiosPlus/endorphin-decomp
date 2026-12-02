@@ -5331,3 +5331,23 @@ void* fn_006E7490(void* self, void* arg1, uint32_t arg2) {
     return self;
 }
 } // namespace lift_006E7490
+
+// [0x006E3970]
+namespace lift_006E3970 {
+extern void __thiscall ext_006E3970(void* self);
+extern void __thiscall ext_006E3990(void* self, uint32_t arg1, uint32_t arg2);
+
+// @name sub_006E3970
+// @summary Recursively processes child node at +0x40 and invokes ext_006E3990 with its +0x58 field and 0
+// @field Node +0x40 void* field_0x40
+// @field Node +0x58 uint32_t field_0x58
+void __thiscall sub_006E3970(void* self) {
+    void* child = lift_field<void*>(self, 0x40);
+    if (child != nullptr) {
+        ext_006E3970(child);
+        child = lift_field<void*>(self, 0x40);
+        uint32_t val = lift_field<uint32_t>(child, 0x58);
+        ext_006E3990(child, val, 0);
+    }
+}
+} // namespace lift_006E3970
