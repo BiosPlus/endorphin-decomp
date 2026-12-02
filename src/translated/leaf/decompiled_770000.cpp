@@ -5949,3 +5949,77 @@ void* fn_0077FDB0(void* self) {
     return self;
 }
 } // namespace lift_0077FDB0
+
+// [0x00771AF0]
+namespace lift_00771AF0 {
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+extern void ext_007AA410(void* arg0, void* arg1);
+extern void ext_007A8BC0(uint32_t* slot);
+extern void ext_007A92B0(void** pObj);
+extern void ext_0079EEF0(void);
+
+static inline bool has3dsError() {
+    return mem_00B61218 != 0 && mem_00B61219 == 0;
+}
+
+// @name export3dsScene
+// @summary Writes a 3DS scene file, releases the cached slot, destroys the 3DS scene object, and frees the packed object table.
+// @field Unknown +0xB8 void* field_0xB8
+// @field Unknown +0xBC void* field_0xBC
+// @field Unknown +0xC0 uint32_t field_0xC0
+bool __thiscall fn_00771AF0(void* self) {
+    ext_007AA410(lift_field<void*>(self, 0xB8), lift_field<void*>(self, 0xBC));
+    if (has3dsError()) {
+        return false;
+    }
+
+    ext_007A8BC0(&lift_field<uint32_t>(self, 0xC0));
+    if (has3dsError()) {
+        return false;
+    }
+
+    ext_007A92B0(&lift_field<void*>(self, 0xBC));
+    if (has3dsError()) {
+        return false;
+    }
+
+    ext_0079EEF0();
+    if (has3dsError()) {
+        return false;
+    }
+
+    return true;
+}
+} // namespace lift_00771AF0
+
+// [0x00778380] sub_00778380 (144 bytes)
+namespace lift_00778380 {
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006C7230(void* self);
+extern void __thiscall ext_0079C4F0(void* self, void* list);
+extern void __thiscall ext_006D2160(void* self);
+
+// @name Unknown::syncAndSerializeProperties_00778380
+// @class Unknown
+// @summary Builds a temporary clamped helper, copies config on owner, fills the helper via owner's virtual slot +0x10, serializes properties from this+0xAC, and destroys the helper, returning true.
+// @field Unknown +0xAC void* field_0xAC
+uint8_t __thiscall fn_00778380(void* self, void* owner) {
+    alignas(8) uint8_t local_obj[0x20]{};
+    ext_006D2130(local_obj, 0x10, 4);
+    lift_field<void*>(local_obj, 0x14) = local_obj + 0x10;
+
+    ext_006C7230(owner);
+
+    using SlotFn = void(__thiscall*)(void* obj, void* ctx);
+    void* vtbl = lift_field<void*>(owner, 0x00);
+    auto slot4 = reinterpret_cast<SlotFn>(lift_field<void*>(vtbl, 0x10));
+    slot4(owner, local_obj);
+
+    ext_0079C4F0(lift_field<void*>(self, 0xAC), local_obj);
+
+    ext_006D2160(local_obj);
+    return 1;
+}
+} // namespace lift_00778380
