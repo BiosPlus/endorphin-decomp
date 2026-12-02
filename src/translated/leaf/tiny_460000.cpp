@@ -1040,3 +1040,18 @@ void fn_004691A0(void* self, DWORD arg) {
 }
 } // namespace lift_00469180
 } // namespace lift_004691A0
+
+// [0x00465940]
+namespace lift_00465940 {
+extern void __thiscall ext_00434190(void* self);
+extern void* mem_00ACDB40;
+
+// @name refreshMainFrameLayout
+// @summary If the global MainFrame instance exists, updates its layout for the current mode.
+void fn_00465940() {
+    void* frame = mem_00ACDB40;
+    if (frame != nullptr) {
+        ext_00434190(frame);
+    }
+}
+} // namespace lift_00465940
