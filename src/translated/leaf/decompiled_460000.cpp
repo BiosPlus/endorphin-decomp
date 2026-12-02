@@ -11066,3 +11066,25 @@ void __thiscall fn_00469530(void* self, uint32_t index, uint32_t arg1) {
     reinterpret_cast<vfunc_t>(vtable[1])(obj, arg1);
 }
 } // namespace lift_00469530
+
+// [0x0046F830]
+namespace lift_0046F830 {
+// @name Unknown_SignalAndClearSubObject
+// @summary Clears flag at +0x12C, signals event at index +0x148 on +0x160, and tail-calls SubObject::ClearFlagThenVirtualSlot2 on +0x128
+// @field Unknown +0x128 SubObject field_0x128
+// @field Unknown +0x12C uint8_t field_0x12C
+// @field Unknown +0x148 int32_t field_0x148
+// @field Unknown +0x160 void* field_0x160
+
+
+extern void ext_0067AEB0(void* self, int32_t index);
+extern void ext_0067B050(void* self);
+
+void fn_0046F830(void* self) {
+    auto* base = static_cast<uint8_t*>(self);
+    int32_t index = lift_field<int32_t>(base, 0x148);
+    lift_field<uint8_t>(base, 0x12C) = 0;
+    ext_0067AEB0(base + 0x160, index);
+    ext_0067B050(base + 0x128);
+}
+} // namespace lift_0046F830
