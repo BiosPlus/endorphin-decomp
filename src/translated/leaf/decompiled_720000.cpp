@@ -10582,3 +10582,48 @@ extern void __thiscall fn_0072A750(
     }
 }
 } // namespace lift_0072A750
+
+// [0x00720D80]
+namespace lift_00720D80 {
+// @name Unknown::combineHierarchy
+// @class Unknown
+// @summary Recursively combines hierarchy node values into dst based on index matching against a sorted array.
+// @field Unknown +0x40 void* child
+// @field Unknown +0x58 int32_t nodeId
+
+
+extern int32_t __fastcall ext_006CD320(void* self);
+extern void __thiscall ext_006E3870(void* self, double* out, void* arg2, void* arg3, int32_t nodeId, void* arg6);
+extern void __cdecl ext_00720260(void* self, double* dst, const double* a, const double* b);
+
+extern void __cdecl fn_00720D80(void* self, double* dst, void* arg2, void* arg3, void* arg4, int32_t index, void* arg6) {
+    double local[4] = {0.0, 0.0, 0.0, 0.0};
+
+    if (arg4 != nullptr) {
+        int32_t* arr = lift_field<int32_t*>(arg4, 0x10);
+        int32_t targetId = arr[index];
+        int32_t nodeId = lift_field<int32_t>(self, 0x58);
+
+        if (nodeId > targetId) {
+            fn_00720D80(self, dst, arg2, arg3, arg4, index + 1, arg6);
+            return;
+        }
+        if (nodeId < targetId) {
+            int32_t child = ext_006CD320(self);
+            if (child != 0) {
+                fn_00720D80((void*)(uintptr_t)child, dst, arg2, arg3, arg4, index, arg6);
+            }
+            return;
+        }
+    }
+
+    int32_t nodeId = lift_field<int32_t>(self, 0x58);
+    ext_006E3870(self, local, arg2, arg3, nodeId, arg6);
+    ext_00720260(self, dst, dst, local);
+
+    int32_t child = ext_006CD320(self);
+    if (child != 0) {
+        fn_00720D80((void*)(uintptr_t)child, dst, arg2, arg3, arg4, index + 1, arg6);
+    }
+}
+} // namespace lift_00720D80
