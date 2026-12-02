@@ -7072,3 +7072,40 @@ void fn_00520500(void* self, uint32_t count, void* arg) {
     }
 }
 } // namespace lift_00520500
+
+// [0x00520380] sub_00520380 (160 bytes)
+namespace lift_00520380 {
+// Callee 0x0051F8C0 (sub_0051F8C0): thiscall-style, this = destination element, one stack arg = source element.
+extern void* ext_0051F8C0(void* self, const void* src);
+// Known callee 0x006A6DD2: thunk_MSVCR80__CxxThrowException (IAT jump thunk forwarding to MSVCR80!_CxxThrowException.)
+extern void ext_006A6DD2();
+
+// @name constructRangeWithRollback_0x168
+// @summary Copy-constructs 0x168-byte elements from [first,last) into dest (skipping null destination slots); on exception destroys the already-built prefix and rethrows.
+// @field none (element class unknown; cleanup reads the vtable pointer at +0x00 of each element)
+void* fn_00520380(void* first, void* last, void* dest) {
+    const uintptr_t end = reinterpret_cast<uintptr_t>(last);
+    uintptr_t src = reinterpret_cast<uintptr_t>(first);
+    uintptr_t cur = reinterpret_cast<uintptr_t>(dest);
+    const uintptr_t origin = cur;
+
+    try {
+        while (src != end) {
+            if (cur != 0) {
+                ext_0051F8C0(reinterpret_cast<void*>(cur), reinterpret_cast<const void*>(src));
+            }
+            cur += 0x168;
+            src += 0x168;
+        }
+    } catch (...) {
+        // Unwind: destroy every element in [origin, cur) via vtable slot 0 (flag 0 = no delete), then rethrow.
+        for (uintptr_t p = origin; p != cur; p += 0x168) {
+            void* obj = reinterpret_cast<void*>(p);
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            reinterpret_cast<void (*)(void*, int)>(vtbl[0])(obj, 0);
+        }
+        ext_006A6DD2();
+    }
+    return reinterpret_cast<void*>(cur);
+}
+} // namespace lift_00520380
