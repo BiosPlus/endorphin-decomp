@@ -8544,3 +8544,76 @@ extern void __thiscall fn_006F6CC0(void* self, uint32_t value) {
     ext_0077FEF0(table, 0x51, value);
 }
 } // namespace lift_006F6CC0
+
+// [0x006F70F0]
+namespace lift_006F70F0 {
+// @name Unknown::ctor_006F70F0
+// @class Unknown
+// @summary Constructs an object: calls base initializer, initializes embedded sub-objects and 0xBF-element array at +0x1A0, allocates and initializes three heap objects (+0x8AE8, +0x8AEC, +0xF0), and runs sub_006DCB40.
+// @field Unknown +0x00 uint32_t vtable
+// @field Unknown +0xF0 void* field_0xf0
+// @field Unknown +0xF4 uint8_t field_0xf4
+// @field Unknown +0x14C uint8_t field_0x14c
+// @field Unknown +0x198 uint32_t field_0x198
+// @field Unknown +0x19C uint32_t field_0x19c
+// @field Unknown +0x1A0 uint8_t field_0x1a0
+// @field Unknown +0x8AE8 void* field_0x8ae8
+// @field Unknown +0x8AEC void* field_0x8aec
+
+extern void* __thiscall ext_006DC200(void* self, const char* s, int32_t arg1, void* arg2);
+extern void* __thiscall ext_006E73B0(void* self, void* arg1, uint32_t arg2);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void __stdcall ext_006A6C99(void* ptr, uint32_t size, uint32_t count, void* ctor, void* dtor);
+extern void __thiscall ext_006EA740(void* self);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006F8B60(void* self);
+extern void* __thiscall ext_0077FDB0(void* self);
+extern void* __thiscall ext_006EA880(void* self, void* arg0);
+extern void __thiscall ext_006DCB40(void* self);
+
+extern uint8_t mem_00AA9708[];
+
+extern void* __thiscall fn_006F70F0(void* self, const char* arg0, int32_t arg1) {
+    uint8_t* esi = static_cast<uint8_t*>(self);
+    uint8_t* edi = esi + 0xF4;
+
+    ext_006DC200(esi, arg0, arg1, edi);
+    ext_006E73B0(edi, mem_00AA9708, 1);
+    ext_006B9D10(esi + 0x14C);
+
+    *reinterpret_cast<uint32_t*>(esi + 0x198) = 4;
+    *reinterpret_cast<uint32_t*>(esi + 0x19C) = 0;
+
+    edi = esi + 0x1A0;
+    ext_006A6C99(edi, 0xB8, 0xBF, reinterpret_cast<void*>(0x006EA6D0), reinterpret_cast<void*>(0x006F7080));
+
+    *reinterpret_cast<uint32_t*>(esi + 0x00) = 0x00994E28;
+
+    for (uint32_t i = 0; i < 0xBF; ++i) {
+        ext_006EA740(edi);
+        edi += 0xB8;
+    }
+
+    void* obj1 = ext_006A5C62(0x476C);
+    if (obj1 != nullptr) {
+        obj1 = ext_006F8B60(obj1);
+    }
+    *reinterpret_cast<void**>(esi + 0x8AE8) = obj1;
+    *reinterpret_cast<void**>(obj1) = esi;
+
+    void* obj2 = ext_006A5C62(0x4);
+    if (obj2 != nullptr) {
+        obj2 = ext_0077FDB0(obj2);
+    }
+    *reinterpret_cast<void**>(esi + 0x8AEC) = obj2;
+
+    void* obj3 = ext_006A5C62(0x6960);
+    if (obj3 != nullptr) {
+        obj3 = ext_006EA880(obj3, esi);
+    }
+    *reinterpret_cast<void**>(esi + 0xF0) = obj3;
+
+    ext_006DCB40(esi);
+    return esi;
+}
+} // namespace lift_006F70F0
