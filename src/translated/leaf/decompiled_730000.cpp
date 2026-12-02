@@ -6939,3 +6939,90 @@ void __thiscall fn_00733FE0(void* self, void* target) {
     process_links(self, target, mem_00AAD774, ext_00734B50);
 }
 } // namespace lift_00733FE0
+
+// [0x0073D4B0]
+namespace lift_0073D4B0 {
+// @name Unknown::loadSerializedData_0073D4B0
+// @class Unknown
+// @summary Dispatches deserialization of geometry, attributes, or nodes from the +0xAC subobject into target depending on flag 0xF88.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern uint32_t __thiscall ext_00726B40(void* self, uint32_t key, uint32_t defaultValue);
+extern bool __thiscall ext_0073C2A0(void* self, void* out);
+extern bool __thiscall ext_0073C5C0(void* self, void* target);
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern bool __thiscall ext_0073C360(void* self, void* target);
+extern bool __thiscall ext_0073C680(void* self, void* target);
+extern bool __thiscall ext_0073D110(void* self, void* target);
+extern bool __thiscall ext_00738C70(void* self, void* arg);
+extern uint8_t __thiscall ext_0073C420(void* self, void* target);
+extern bool __thiscall ext_0073C830(void* self, void* target);
+extern bool __thiscall ext_0073C9F0(void* self, void* target);
+extern bool __thiscall ext_0073CF30(void* self, void* dst);
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern uint8_t __thiscall ext_0073CB50(void* self, void* target);
+extern bool __thiscall ext_0073CD30(void* self, void* target);
+extern bool __thiscall ext_0073CE30(void* self, void* arg1);
+extern void __thiscall ext_007268D0(void* self);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_00742970(void* self, void* arg1);
+extern void __thiscall ext_00738CB0(void* self, void* target);
+extern uint8_t __thiscall ext_0073A1D0(void* self, void* arg);
+extern bool __thiscall ext_0073A260(void* self, void* arg1);
+
+bool __thiscall fn_0073D4B0(void* self, void* target) {
+    void* field_0xAC = lift_field<void*>(self, 0xAC);
+    void* subobj4 = static_cast<uint8_t*>(field_0xAC) + 4;
+
+    int32_t version = static_cast<int32_t>(ext_00726B40(subobj4, 0x00AAE104u, 0u));
+
+    ext_0073C2A0(self, target);
+    ext_0073C5C0(self, target);
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC)) != 0) {
+        ext_0073C360(self, target);
+        ext_0073C680(self, target);
+        ext_0073D110(self, target);
+        ext_00738C70(self, target);
+        ext_0073C420(self, target);
+        ext_0073C830(self, target);
+        ext_0073C9F0(self, target);
+        ext_0073CF30(self, target);
+
+        bool hasRefreshed = false;
+        bool shouldReplace = false;
+        void* subobj4_b = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        if (ext_00726770(subobj4_b, 0x00AAE0F4u)) {
+            hasRefreshed = true;
+            void* subobj4_c = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            if (ext_00726860(subobj4_c)) {
+                shouldReplace = true;
+            }
+        }
+
+        ext_0073CB50(self, target);
+        ext_0073CD30(self, target);
+        ext_0073CE30(self, target);
+
+        if (shouldReplace) {
+            void* subobj4_d = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            ext_007268D0(subobj4_d);
+        }
+        if (hasRefreshed) {
+            void* subobj4_e = static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            ext_00726840(subobj4_e);
+        }
+        if (version <= 0x7B) {
+            ext_00742970(self, target);
+        }
+        return true;
+    }
+
+    ext_00738CB0(self, target);
+    ext_0073A1D0(self, target);
+    ext_0073A260(self, target);
+    return true;
+}
+} // namespace lift_0073D4B0
