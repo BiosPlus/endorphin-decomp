@@ -5893,3 +5893,38 @@ int32_t fn_0077FE70(const char* name) {
     return ext_00780160(table, name);
 }
 } // namespace lift_0077FE70
+
+// [0x0077FEF0] sub_0077FEF0 (128 bytes)
+namespace lift_0077FEF0 {
+// Known callee 0x0077FE90: ParameterTable::getEntryValue (Returns the uint32 at offset 0x104 of entry `index` (304-byte stride) in the table whose pointer lives at base+0x04.)
+extern uint32_t ext_0077FE90(uint32_t index);
+
+// @name ParameterTable::setEntryValueIfInRange
+// @summary Reads the entry type via getEntryValue(index); if type is 1 or 3 and value is in [0,2), or type is 2 and value is in [0,3), stores value as a uint32 at table + index*16.
+// @field Unknown +0x00 void* field_0x00
+// @field ParameterTable +0x04 uint8_t* field_0x04
+void fn_0077FEF0(void* self, uint32_t index, uint32_t value) {
+    const int32_t v = static_cast<int32_t>(value);
+    const uint32_t type = ext_0077FE90(index);
+
+    // Upper bound of the accepted value range depends on the entry type.
+    int32_t limit;
+    if (type == 1) {
+        limit = 2;
+    } else if (type == 2) {
+        limit = 3;
+    } else if (type == 3) {
+        limit = 2;
+    } else {
+        return;
+    }
+
+    if (v < 0 || v >= limit) {
+        return;
+    }
+
+    void* table_owner = lift_field<void*>(self, 0x00);
+    uint8_t* table = lift_field<uint8_t*>(table_owner, 0x04);
+    lift_field<uint32_t>(table, static_cast<ptrdiff_t>(index << 4)) = value;
+}
+} // namespace lift_0077FEF0
