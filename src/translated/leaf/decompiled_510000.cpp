@@ -6362,3 +6362,98 @@ void fn_0051E440(void* self) {
     }
 }
 } // namespace lift_0051E440
+
+// [0x0051EAC0] sub_0051EAC0 (230 bytes)
+namespace lift_0051EAC0 {
+// Known callee 0x0051E000: Unknown::initAndEvalFlag_0051E000 (If the gate field at +0xb8 is set, runs the static-registry initializer, calls the vtable slot 3 method of the object at +0x58 to produce a byte, and stores it into the byte at +0xc0 of the object at +0xbc; otherwise returns 0.)
+extern uint8_t ext_0051E000(void* self);
+// Known callee 0x00680800: ExprParser::initStaticRegistries_00680800 (Validates the first element of a stride-8 element list (throwing ErrorException when the list is empty or the element tag is wrong), otherwise lazily registers static registries once per bit and evaluates them via ExprParser::execute.)
+extern void ext_00680800(void* self);
+// Known callee 0x0051E4B0: Unknown::LookupInRange_0051E4B0 (Validates the [+0x144, +0x148] pair, calls ext_0051E040 with it, and returns the result (0 if it equals the upper bound); invalid-parameter trap on out-of-range.)
+extern uint32_t ext_0051E4B0(void* self);
+extern void ext_0051E710(void* self, uint32_t arg);
+extern void ext_0051EAC0(void* self);
+// IAT slot: MSVCR80!_invalid_parameter_noinfo (called through the slot pointer)
+extern void* mem_00925134;
+
+static inline void* as_ptr(uint32_t a) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(a));
+}
+
+static inline uint32_t& dword_at(void* base, ptrdiff_t off) {
+    return lift_field<uint32_t>(base, off);
+}
+
+static inline void invalid_parameter_noinfo() {
+    (*reinterpret_cast<void (**)()>(&mem_00925134))();
+}
+
+// @name Unknown::dispatchRangeEntries_0051EAC0
+// @class Unknown
+// @summary Walks the cursor range at +0x124..+0x128 of the node chain (following +0x150 when its tag is 1) calling ext_0051E000 per entry and ext_0051E710 on the first hit; otherwise initializes +0x68 and either re-dispatches on the node returned by ext_0051E4B0 or recurses over the +0x144..+0x148 sub-object array.
+// @field Unknown +0x04 uint32_t field_0x04
+// @field Unknown +0x68 uint8_t field_0x68
+// @field Unknown +0x124 uint32_t field_0x124
+// @field Unknown +0x128 uint32_t field_0x128
+// @field Unknown +0x144 uint32_t field_0x144
+// @field Unknown +0x148 uint32_t field_0x148
+// @field Unknown +0x150 uint32_t field_0x150
+void fn_0051EAC0(void* self) {
+    for (;;) {
+        uint32_t node = dword_at(self, 0x150);
+        if (node != 0 && dword_at(as_ptr(node), 4) == 1) {
+            uint32_t cur = dword_at(self, 0x124);
+            if (cur > dword_at(self, 0x128)) {
+                invalid_parameter_noinfo();
+            }
+            for (;;) {
+                uint32_t end = dword_at(self, 0x128);
+                if (dword_at(self, 0x124) > end) {
+                    invalid_parameter_noinfo();
+                }
+                if (cur == end) {
+                    break;
+                }
+                if (cur >= end) {
+                    invalid_parameter_noinfo();
+                }
+                if (ext_0051E000(as_ptr(cur)) != 0) {
+                    ext_0051E710(self, cur);
+                    return;
+                }
+                if (cur >= dword_at(self, 0x128)) {
+                    invalid_parameter_noinfo();
+                }
+                cur += 0xc0;
+            }
+        }
+
+        ext_00680800(static_cast<uint8_t*>(self) + 0x68);
+
+        if (dword_at(self, 4) != 1) {
+            uint32_t hi = dword_at(self, 0x148);
+            if (dword_at(self, 0x144) > hi) {
+                invalid_parameter_noinfo();
+            }
+            uint32_t it = dword_at(self, 0x144);
+            if (it > dword_at(self, 0x148)) {
+                invalid_parameter_noinfo();
+            }
+            if (it == hi) {
+                return;
+            }
+            do {
+                ext_0051EAC0(as_ptr(it));
+                it += 0x168;
+            } while (it != hi);
+            return;
+        }
+
+        uint32_t r = ext_0051E4B0(self);
+        if (r == 0) {
+            return;
+        }
+        self = as_ptr(r);
+    }
+}
+} // namespace lift_0051EAC0
