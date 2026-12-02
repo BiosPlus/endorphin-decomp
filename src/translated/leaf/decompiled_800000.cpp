@@ -9929,3 +9929,17 @@ uint32_t fn_0080A600(void* req) {
     return ext_00859300(lift_field<void*>(req, 0x0C), base);
 }
 } // namespace lift_0080A600
+
+// [0x0080BA40]
+namespace lift_0080BA40 {
+// @name sub_0080BA40
+// @summary Forwards arg1, arg2 + 4, and 0 to sub_0080BA60 and returns 0.
+
+
+extern void ext_0080BA60(uint32_t a1, uint32_t a2, uint32_t a3);
+
+extern uint32_t fn_0080BA40(uint32_t a1, uint32_t a2) {
+    ext_0080BA60(a1, a2 + 4u, 0u);
+    return 0u;
+}
+} // namespace lift_0080BA40
