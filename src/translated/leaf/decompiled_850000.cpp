@@ -8219,3 +8219,68 @@ extern uint32_t __cdecl fn_00858850(const uint8_t* key, uint32_t /*unused*/, uin
     return 0;
 }
 } // namespace lift_00858850
+
+// [0x00858B90]
+namespace lift_00858B90 {
+extern uint32_t __cdecl ext_00858850(const uint8_t* key, uint32_t arg1, uint8_t* ctx);
+extern void __cdecl ext_008536D0(uint8_t* ctx, const uint8_t* data, uint32_t len);
+extern void __cdecl ext_00853840(uint8_t* digest, uint8_t* ctx);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+
+// @name computeKeyedHashToken
+// @summary Computes a 32-bit keyed hash token from a key, input buffer, and mode using RC4/SHA-1/RIPEMD-160 context.
+extern uint16_t __cdecl fn_00858B90(
+    const uint8_t* const* keyPtr,
+    uint32_t keyParam,
+    const uint8_t* data,
+    uint32_t dataLen,
+    uint32_t mode,
+    uint32_t* outValue) {
+    *outValue = 0;
+
+    const uint8_t* key = *keyPtr;
+    if (key == nullptr) {
+        return 0xcc;
+    }
+
+    uint8_t ctx[0x15c];
+    uint16_t status = static_cast<uint16_t>(ext_00858850(key, keyParam, ctx));
+    if (status != 0) {
+        return status;
+    }
+
+    uint8_t m = static_cast<uint8_t>(mode & 0xffu);
+    if (m != 0 && m != 1) {
+        *outValue = 0;
+        return 0xa;
+    }
+
+    if (data != nullptr) {
+        ext_008536D0(ctx, data, dataLen);
+    }
+
+    uint8_t digest[20];
+    ext_00853840(digest, ctx);
+
+    uint32_t accum = 0;
+    for (uint32_t i = 0; i < 16; ++i) {
+        uint8_t sboxVal = ctx[0x5c + digest[i]];
+        uint32_t bits = (m == 0) ? ((sboxVal >> 3) & 0x3u) : (sboxVal & 0x3u);
+        accum |= (bits << (i * 2));
+    }
+
+    uint8_t tempBytes[4];
+    std::memcpy(tempBytes, &accum, sizeof(tempBytes));
+    for (uint32_t i = 0; i < 4; ++i) {
+        uint32_t idx = (m == 0) ? (3u - i) : i;
+        tempBytes[idx] ^= digest[16 + i];
+    }
+
+    uint32_t result = 0;
+    std::memcpy(&result, tempBytes, sizeof(result));
+    *outValue = result;
+
+    ext_008692F0(ctx, 0x15c, 0);
+    return 0;
+}
+} // namespace lift_00858B90
