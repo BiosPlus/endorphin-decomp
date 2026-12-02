@@ -8371,3 +8371,121 @@ bool __thiscall fn_0056F240(void* self, void* node, void* stream) {
     return true;
 }
 } // namespace lift_0056F240
+
+// [0x0056FAA0]
+namespace lift_0056FAA0 {
+// @name BvhImporter::readHierarchy_0056FAA0
+// @class BvhImporter
+// @summary Parses the HIERARCHY section of a BVH stream, creating ROOT nodes and reading joint subtrees.
+// @field BvhImporter +0x414 void* field_0x414
+// @field BvhImporter +0x424 void* field_0x424
+// @field BvhImporter +0x46c void* vec_proxy
+// @field BvhImporter +0x470 void** vec_first
+// @field BvhImporter +0x474 void** vec_last
+// @field BvhImporter +0x478 void** vec_end
+
+
+extern void ext_00596660(void* self, void** out, void* a2, int32_t* first, void* a4, int32_t* last);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005EEEF0(void* self);
+extern void __thiscall ext_005A3580(void* self, void* obj);
+extern void ext_0059A140(void* self, void* out, void* a2, void* pos, void* val_ptr);
+extern bool __thiscall ext_0056F240(void* self, void* node, void* stream);
+
+extern void (*mem_00925134)(void);
+extern void (__thiscall *mem_00924FE8)(void* self);
+extern void (__thiscall *mem_00924FE4)(void* self, const char* s);
+extern void (__thiscall *mem_00924FF4)(void* self);
+extern void* (*mem_009250EC)(void* stream, void* str);
+extern void* (__thiscall *mem_009250DC)(void* ios);
+extern bool (*mem_00924FC8)(const void* str, const char* rhs);
+extern bool (*mem_00924FC0)(const void* str, const char* rhs);
+
+static inline bool stream_ok(void* stream) {
+    uint8_t* vtbl = *reinterpret_cast<uint8_t**>(stream);
+    int32_t vb_off = *reinterpret_cast<int32_t*>(vtbl + 4);
+    return mem_009250DC(reinterpret_cast<uint8_t*>(stream) + vb_off) != nullptr;
+}
+
+bool __thiscall fn_0056FAA0(void* self, void* stream) {
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* vec = base + 0x46c;
+
+    void** first = lift_field<void**>(base, 0x470);
+    void** last = lift_field<void**>(base, 0x474);
+    if (first > last) {
+        mem_00925134();
+    }
+    first = lift_field<void**>(vec, 0x4);
+    if (first > lift_field<void**>(vec, 0x8)) {
+        mem_00925134();
+    }
+    void* erase_out[2];
+    ext_00596660(vec, erase_out, vec, reinterpret_cast<int32_t*>(first), vec, reinterpret_cast<int32_t*>(last));
+
+    uint8_t token[28];
+    mem_00924FE8(token);
+
+    void* logger = lift_field<void*>(base, 0x424);
+    if (logger != nullptr) {
+        uint8_t msg[28];
+        mem_00924FE4(msg, reinterpret_cast<const char*>(0x9592bc));
+        void** vtbl = *reinterpret_cast<void***>(logger);
+        using LogFn = void(__thiscall*)(void*, void*);
+        reinterpret_cast<LogFn>(vtbl[3])(logger, msg);
+        mem_00924FF4(msg);
+    }
+
+    void* strm = mem_009250EC(stream, token);
+    while (stream_ok(strm) && mem_00924FC8(token, reinterpret_cast<const char*>(0x9592ac))) {
+        if (mem_00924FC0(token, reinterpret_cast<const char*>(0x9592a4))) {
+            void** v_first = lift_field<void**>(vec, 0x4);
+            void** v_last = lift_field<void**>(vec, 0x8);
+            void* node = nullptr;
+            if (v_first == nullptr || v_last == v_first) {
+                node = reinterpret_cast<uint8_t*>(lift_field<void*>(base, 0x414)) + 0x160;
+            } else {
+                node = ext_006A5C62(0x2f8);
+                if (node != nullptr) {
+                    ext_005EEEF0(node);
+                    lift_field<uint32_t>(node, 0x0) = 0x958674;
+                    lift_field<uint32_t>(node, 0x4) = 0x95862c;
+                    lift_field<uint32_t>(node, 0x8) = 0x9585ec;
+                    lift_field<uint32_t>(node, 0xc) = 0x95859c;
+                    lift_field<uint32_t>(node, 0x150) = 0x958584;
+                    lift_field<uint32_t>(node, 0x154) = 0x95857c;
+                }
+                ext_005A3580(lift_field<void*>(base, 0x414), node);
+            }
+
+            v_first = lift_field<void**>(vec, 0x4);
+            v_last = lift_field<void**>(vec, 0x8);
+            void** v_end = lift_field<void**>(vec, 0xc);
+            intptr_t count = v_first ? (v_last - v_first) : 0;
+            intptr_t cap = v_first ? (v_end - v_first) : 0;
+            if (v_first != nullptr && count < cap) {
+                *v_last = node;
+                lift_field<void**>(vec, 0x8) = v_last + 1;
+            } else {
+                if (v_first > v_last) {
+                    mem_00925134();
+                }
+                void* ins_out[2];
+                ext_0059A140(vec, ins_out, vec, v_last, &node);
+            }
+
+            if (!ext_0056F240(self, node, stream)) {
+                mem_00924FF4(token);
+                return false;
+            }
+        }
+        strm = mem_009250EC(stream, token);
+    }
+
+    void** v_first = lift_field<void**>(vec, 0x4);
+    void** v_last = lift_field<void**>(vec, 0x8);
+    bool ok = (v_first != nullptr) && (v_last != v_first);
+    mem_00924FF4(token);
+    return ok;
+}
+} // namespace lift_0056FAA0
