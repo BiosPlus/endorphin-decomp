@@ -14103,3 +14103,70 @@ int32_t fn_00438000(void* self, uint32_t arg) {
     return 0;
 }
 } // namespace lift_00438000
+
+// [0x00436B20] sub_00436B20 (178 bytes)
+namespace lift_00436B20 {
+// Known callee 0x00426960: ConstructEmptyStdString (Calls the MSVCP80 std::string(const char*) constructor in place on self with the literal "" (mem_00928B5D) via the IAT slot mem_00924FE4, then returns self.)
+extern void* ext_00426960(void* self);
+// Known callee 0x00426A00: Unknown::validateLicenseStringAndInit (Builds a license string from two globals, decrypts/encrypts it through the MFC80 helpers, compares the result against a derived MD5 hex string, and on success copies the result into self and tears down temporaries (returns false on the failure path).)
+extern bool ext_00426A00(void* self, int flag);
+// Known callee 0x00435B50: Unknown::forwardChildSubobjects_00435B50 (Forwards this+0x114, +0x108 and +0x110 to three global-forward helpers, then tail-calls ext_0044BD20 with this+0x100; the second entry at 0x00435B80 is an SEH-guarded init that creates the object at this+0x124.)
+extern void ext_00435B50(void* self);
+// Known callee 0x004647C0: sub_004647C0 (Pure jump thunk forwarding to thunk_MFC80_ord_4189.)
+extern void ext_004647C0(void* self);
+// Known callee 0x00436070: Unknown::primeAndPollSceneType6_00436070 (Calls the MFC thunk, invokes vtable slot +0xD4 on the object from ext_00465B40, runs ext_00469060 on ext_00465B30's result, invokes vtable slot +0xF4 on a second ext_00465B40 object, then polls ext_00435FF0 on self until it returns false.)
+extern void ext_00436070(void* self);
+// Known callee 0x00465B30: get_global_field_0x58 (Calls ext_004658C0 and returns the pointer-sized value at +0x58; caller dereferences it at +0x14.)
+extern void* ext_00465B30();
+// Known callee 0x0046FA40: sub_0046FA40 (13B; called with ecx = ext_00465B30()->+0x14 and one stack argument.)
+extern void ext_0046FA40(void* self, void* arg);
+// Known callee 0x00465B40: sub_00465B40 (Auto-lifted identical-shape clone of 0x00430330 (sub_00430330).)
+extern void* ext_00465B40();
+// Known callee 0x0044BC60: invokeVirtualWithTempString (If the object at self+0x64 is non-null, builds a temporary std::string (seeded from a literal, then overwritten by one of two literals chosen from the flag bytes at +0x74/+0x75), passes it to vtable slot 42 (0xA8) of that object, and destroys the temporary.)
+extern void ext_0044BC60(void* self);
+// Known callee 0x00504A70: thunk_MSVCP80_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ (IAT jump thunk forwarding to MSVCP80!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ.)
+extern void ext_00504A70(void* self);
+extern int mem_00AD6BC8;
+
+// 32-bit guest pointers are stored in 32-bit fields; convert them to host pointers.
+static inline void* as_ptr(uint32_t v) {
+    return reinterpret_cast<void*>(static_cast<uintptr_t>(v));
+}
+
+// @name Unknown::validateLicenseThenPrimeScene_00436B20
+// @class Unknown
+// @summary Builds a local std::string and validates the license; on failure forwards child subobjects and a global, then primes the scene object, optionally runs invokeVirtualWithTempString on +0x100, and destroys the local string.
+// @field Unknown +0x100 uint32_t field_0x100
+void fn_00436B20(void* self) {
+    // Local std::string (MSVC 2005 layout, 0x1C bytes) plus scratch slot at +0x24.
+    // The original SEH frame (fs:[0] push/pop and state markers) has no portable
+    // equivalent and is omitted; the normal-path behavior is preserved.
+    alignas(8) unsigned char frame[0x28] = {};
+    void* str = frame;
+
+    ext_00426960(str);
+    lift_field<uint32_t>(str, 0x24) = 0;
+    bool ok = ext_00426A00(str, 0);
+    if (!ok) {
+        ext_00435B50(self);
+        ext_004647C0(reinterpret_cast<void*>(&mem_00AD6BC8));
+    }
+    ext_00436070(self);
+
+    void* edi = self ? static_cast<unsigned char*>(self) + 0xD4 : nullptr;
+    void* a = ext_00465B30();
+    uint32_t child = lift_field<uint32_t>(a, 0x14);
+    ext_0046FA40(as_ptr(child), edi);
+
+    void* b = ext_00465B40();
+    uint32_t vtbl = lift_field<uint32_t>(b, 0);
+    uint32_t slot34 = lift_field<uint32_t>(as_ptr(vtbl), 0x34);
+    reinterpret_cast<void (*)(void*, int)>(as_ptr(slot34))(b, 0);
+
+    uint32_t tail = lift_field<uint32_t>(self, 0x100);
+    if (tail) {
+        ext_0044BC60(as_ptr(tail));
+    }
+    ext_00504A70(str);
+}
+} // namespace lift_00436B20
