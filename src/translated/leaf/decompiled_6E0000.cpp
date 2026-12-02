@@ -7700,3 +7700,17 @@ extern void __fastcall fn_006E3FA0(void* self, void* /*edx*/, void* src, uint32_
     }
 }
 } // namespace lift_006E3FA0
+
+// [0x006E40C0]
+namespace lift_006E40C0 {
+extern void ext_006E3FA0(void* self, int32_t arg1, int32_t arg2);
+extern void ext_006E40F0(void* self, int32_t arg1, int32_t arg2);
+
+// @name Unknown::copyAndInit_006E40C0
+// @class Unknown
+// @summary Forwards its two arguments and this pointer to ext_006E3FA0, then to ext_006E40F0.
+void fn_006E40C0(void* self, int32_t arg1, int32_t arg2) {
+    ext_006E3FA0(self, arg1, arg2);
+    ext_006E40F0(self, arg1, arg2);
+}
+} // namespace lift_006E40C0
