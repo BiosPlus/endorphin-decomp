@@ -10242,3 +10242,180 @@ uint32_t fn_00867870(void* arg0) {
     return 0;
 }
 } // namespace lift_00867870
+
+// [0x008665E0]
+namespace lift_008665E0 {
+// @name DispatchHardlockCommand
+// @summary Dispatches a Hardlock API command across local, IPX, and HLS/UDP transports.
+// @field HardlockContext +0x18 uint16_t command
+// @field HardlockContext +0x1A uint16_t status
+// @field HardlockContext +0x38 uint16_t field_0x38
+// @field HardlockContext +0x42 uint16_t transportFlags
+// @field HardlockContext +0x4F uint8_t field_0x4F
+// @field HardlockContext +0x53 uint16_t field_0x53
+// @field HardlockContext +0xEE uint8_t[16] addressBuffer
+
+
+extern uint32_t ext_00868180();
+extern uint32_t ext_00867E30();
+extern uint32_t ext_008147F9(void* arg0);
+extern uint32_t ext_00867870(void* arg0);
+extern uint32_t ext_00866F20();
+extern uint32_t ext_00867390(uint8_t* arg1);
+extern void ext_0085D510(uint8_t* dst, uint8_t val, uint32_t count);
+extern uint32_t ext_008681F0(void* self);
+extern void* ext_0085D560(uint32_t size);
+extern void ext_0085D530(uint8_t* dst, const uint8_t* src, uint32_t count);
+extern uint32_t ext_008669D0(void* arg0);
+extern uint32_t ext_00867CA0(void* self);
+extern int32_t ext_0085F7B0(const void* buf1, const void* buf2, uint32_t count);
+extern void ext_00866E50(void* self);
+extern void ext_00868510();
+
+extern uint32_t mem_00AB9648;
+extern uint32_t mem_00AB9634;
+extern uint32_t mem_00AB9618;
+extern uint32_t mem_00AB9614;
+extern uint32_t mem_00AB9610;
+extern uint32_t mem_00AB9860;
+extern uint16_t mem_00BC6400;
+extern uint16_t mem_00BC6402;
+extern uint32_t mem_00BC6404;
+extern uint32_t mem_00BC6578;
+extern uint32_t mem_00BC657C;
+extern uint32_t mem_00BC6580;
+extern uint16_t mem_00BC6660;
+extern uint16_t mem_00BC666C;
+extern uint32_t mem_00BC6658;
+extern uint16_t mem_00BC673A;
+extern uint8_t mem_00BC68D8;
+extern uint32_t mem_00BC70BC;
+extern uint32_t mem_00BC70D8;
+extern uint32_t mem_00BC70E0;
+extern uint32_t mem_00BC70F4;
+extern uint32_t mem_00BC70F8;
+extern uint32_t mem_00924210;
+extern uint32_t mem_00924248;
+
+[[maybe_unused]] static void ref_008669D0_symbols() {
+    (void)ext_0085F7B0(nullptr, nullptr, 0);
+    ext_00866E50(nullptr);
+    ext_00868510();
+    (void)mem_00924248;
+    (void)mem_00AB9610;
+    (void)mem_00AB9860;
+    (void)mem_00BC6578;
+    (void)mem_00BC657C;
+    (void)mem_00BC6580;
+    (void)mem_00BC6660;
+    (void)mem_00BC666C;
+    (void)mem_00BC70BC;
+    (void)mem_00BC70D8;
+    (void)mem_00BC70E0;
+    (void)mem_00BC70F4;
+}
+
+uint32_t fn_008665E0(void* arg0) {
+    uint8_t* esi = reinterpret_cast<uint8_t*>(arg0);
+    uint16_t cmd = *reinterpret_cast<uint16_t*>(esi + 0x18);
+    uint16_t* flags_ptr = reinterpret_cast<uint16_t*>(esi + 0x42);
+
+    if (cmd == 0x29 || (cmd >= 0x44 && cmd <= 0x45)) {
+        *flags_ptr = *reinterpret_cast<uint16_t*>(esi + 0x53);
+    } else if (*flags_ptr == 0) {
+        *flags_ptr = 0xFFFF;
+    }
+
+    if (*flags_ptr == 2) {
+        *reinterpret_cast<uint16_t*>(esi + 0x1A) = 7;
+        return 7;
+    }
+
+    if (ext_00868180() == 0) {
+        *reinterpret_cast<uint16_t*>(esi + 0x1A) = 8;
+        return 8;
+    }
+
+    if (ext_00867E30() != 0) {
+        *reinterpret_cast<uint16_t*>(esi + 0x1A) = 8;
+        return 8;
+    }
+
+    if (mem_00AB9648 != 0) {
+        return ext_008147F9(esi);
+    }
+
+    *reinterpret_cast<uint16_t*>(esi + 0x1A) = 7;
+    uint32_t edi = 7;
+    if ((esi[0x4F] & 0x80) != 0) {
+        mem_00AB9634 = 1;
+    }
+
+    if (mem_00AB9634 == 0 && (*reinterpret_cast<uint8_t*>(flags_ptr) & 1) != 0 &&
+        *reinterpret_cast<uint16_t*>(esi + 0x18) == 9) {
+        edi = ext_00867870(esi);
+        if (edi == 0) {
+            return edi;
+        }
+    }
+
+    uint32_t ebx = 0;
+    if (mem_00AB9618 != 0 && (*reinterpret_cast<uint8_t*>(flags_ptr) & 8) != 0) {
+        ext_00866F20();
+        if (mem_00AB9618 != 0) {
+            ext_00867390(esi);
+            edi = *reinterpret_cast<uint16_t*>(esi + 0x1A);
+            if (edi == 0) {
+                ebx = 1;
+            }
+            uint16_t cur_cmd = *reinterpret_cast<uint16_t*>(esi + 0x18);
+            if (cur_cmd == 1 || cur_cmd == 0x1F || cur_cmd == 0x32 || cur_cmd == 0x33) {
+                ext_0085D510(esi + 0xEE, 0, 0x10);
+                ext_0085D510(reinterpret_cast<uint8_t*>(&mem_00BC6400), 0, 0x10);
+                mem_00BC6400 = 2;
+                auto pfn_inet_addr = reinterpret_cast<uint32_t(__stdcall*)(void*)>(mem_00BC6658);
+                mem_00BC6404 = pfn_inet_addr(&mem_00BC68D8);
+                auto pfn_htons = reinterpret_cast<uint16_t(__stdcall*)(uint32_t)>(mem_00BC70F8);
+                mem_00BC6402 = pfn_htons(mem_00BC673A);
+            }
+        }
+    }
+
+    if (mem_00AB9614 != 0 && ebx == 0 && (*reinterpret_cast<uint8_t*>(flags_ptr) & 1) != 0) {
+        uint16_t cur_cmd = *reinterpret_cast<uint16_t*>(esi + 0x18);
+        if (cur_cmd == 9) {
+            edi = ext_00867870(esi);
+            if (*reinterpret_cast<uint16_t*>(esi + 0x38) == 0) {
+                edi = ext_00867CA0(esi);
+            }
+            return edi;
+        }
+        if (cur_cmd == 0 || cur_cmd == 0x28 || cur_cmd == 0x29 ||
+            cur_cmd == 0x44 || cur_cmd == 0x45 || cur_cmd == 0x100) {
+            void* saved = ext_0085D560(0x100);
+            ext_0085D530(reinterpret_cast<uint8_t*>(saved), esi, 0x100);
+            ext_0085D510(esi + 0xEE, 0, 4);
+            ext_0085D510(esi + 0xF2, 0xFF, 6);
+            edi = ext_008669D0(esi);
+            if (edi != 0) {
+                ext_0085D530(esi, reinterpret_cast<const uint8_t*>(saved), 0x100);
+                ext_0085D510(esi + 0xEE, 0, 4);
+                ext_0085D510(esi + 0xF2, 0xFF, 6);
+                edi = ext_008681F0(esi);
+            }
+            auto pfn_local_free = reinterpret_cast<void(__stdcall*)(void*)>(mem_00924210);
+            pfn_local_free(saved);
+            if (edi != 0) {
+                edi = 7;
+            }
+            *reinterpret_cast<uint16_t*>(esi + 0x1A) = static_cast<uint16_t>(edi);
+            return edi;
+        }
+        ext_008681F0(esi);
+        edi = *reinterpret_cast<uint16_t*>(esi + 0x1A);
+        return edi;
+    }
+
+    return edi;
+}
+} // namespace lift_008665E0
