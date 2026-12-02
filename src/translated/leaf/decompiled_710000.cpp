@@ -8904,3 +8904,87 @@ extern void __cdecl fn_0071F480(void* obj0, void* obj1, int64_t a2, int32_t a3, 
     } while (i < ext_006CA6A0(node0));
 }
 } // namespace lift_0071F480
+
+// [0x00715790]
+namespace lift_00715790 {
+// @name sub_00715790
+// @summary Adds one or two initialized child objects to the target's sub-object based on this+0x0C.
+// @field Unknown +0x0C uint32_t field_0x0C
+
+
+
+extern void __stdcall ext_00732CB0(int a1);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern void* ext_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void* ext_006CA0E0();
+extern uint32_t __thiscall ext_006DEED0(void* self, uint32_t newValue, uint8_t releaseOld);
+extern uint32_t __fastcall ext_006CD330(void* self, void* edx, uint32_t value);
+extern void __thiscall ext_006CA2D0(void* self, const uint32_t* src);
+extern void __thiscall ext_006DE5F0(void* self, void* item);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void ext_006B9D70();
+
+extern uint32_t mem_00AAC12C;
+extern uint32_t mem_00AAC134;
+extern uint32_t mem_00AAC138;
+extern uint8_t mem_00AAC2BC;
+extern uint8_t mem_00AAC2C8;
+extern uint8_t mem_00AAC2E0;
+extern const char mem_00AAC354;
+extern const char mem_00AAC35C;
+extern const char mem_00AAC368;
+extern const char mem_00AAC374;
+
+static void addChildObject(void* target, void* namePtr, uint32_t typeId, uint32_t arg2, const uint32_t* triplet) {
+    void* obj = ext_006DDC90(namePtr, typeId, arg2, 0);
+    void* sub = ext_006CA0E0();
+    ext_006DEED0(obj, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub)), 0);
+    ext_006CD330(sub, nullptr, 0);
+    ext_006CA2D0(sub, triplet);
+    using Vfn = void(__thiscall*)(void*, void*);
+    void** vtable = *reinterpret_cast<void***>(target);
+    reinterpret_cast<Vfn>(vtable[2])(target, obj);
+}
+
+[[maybe_unused]] static void removeChildByType(void* target, uint32_t typeId) {
+    using FindFn = void*(__thiscall*)(void*, uint32_t);
+    void** vtable = *reinterpret_cast<void***>(target);
+    void* item = reinterpret_cast<FindFn>(vtable[8])(target, typeId);
+    if (item != nullptr) {
+        ext_006DE5F0(target, item);
+    }
+}
+
+[[maybe_unused]] static void* getModeString(void* self, void* outStr) {
+    uint8_t tempStr[80];
+    ext_006B9D10(tempStr);
+    uint32_t mode = lift_field<uint32_t>(self, 0x0C);
+    const char* s = &mem_00AAC354;
+    if (mode == 0) {
+        s = &mem_00AAC374;
+    } else if (mode == 1) {
+        s = &mem_00AAC368;
+    } else if (mode == 2) {
+        s = &mem_00AAC35C;
+    }
+    ext_006B9EC0(tempStr, s);
+    ext_006B9D20(outStr, tempStr);
+    ext_006B9D70();
+    return outStr;
+}
+
+extern void __thiscall fn_00715790(void* self, void* arg0) {
+    uint32_t triplet[3] = {0x3f400000u, 0u, 0u};
+    ext_00732CB0(static_cast<int>(reinterpret_cast<uintptr_t>(arg0)));
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(ext_006C9360(arg0))));
+    uint32_t mode = lift_field<uint32_t>(self, 0x0C);
+    if (mode == 1) {
+        addChildObject(target, &mem_00AAC2BC, mem_00AAC12C, 0, triplet);
+    } else if (mode == 2) {
+        addChildObject(target, &mem_00AAC2C8, mem_00AAC134, 1, triplet);
+        addChildObject(target, &mem_00AAC2E0, mem_00AAC138, 1, triplet);
+    }
+}
+} // namespace lift_00715790
