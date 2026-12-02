@@ -10980,3 +10980,48 @@ void* __thiscall fn_006DE9D0(void* self, uint32_t key, uint8_t createValue) {
     return entry;
 }
 } // namespace lift_006DE9D0
+
+// [0x006D6250] sub_006D6250 (256 bytes)
+namespace lift_006D6250 {
+extern void* __thiscall ext_0072D520(void* self, DWORD arg1, DWORD arg2);
+extern void* ext_006E7440(void* self, DWORD index);
+extern void __thiscall ext_0072D640(void* self);
+extern uint8_t __thiscall ext_0072DEF0(void* self, DWORD arg1, DWORD arg2, DWORD arg3);
+extern void* ext_006B9960(void* self);
+extern void __thiscall ext_00755020(void* self, void* arg1);
+
+// @name FbxImporter::importFile_006D6250
+// @class FbxImporter
+// @summary Constructs an FbxImporter helper from this+0xA8; if arg2 and arg3 are nonzero, stores arg2 in this+0xAC and runs ext_0072DEF0, otherwise reports error 10 or 4 via ext_006E7440 on this+4. Returns the import result (al).
+// @field FbxImporter +0x04 uint8_t field_0x04
+// @field FbxImporter +0xA8 uint32_t field_0xa8
+// @field FbxImporter +0xAC uint32_t field_0xac
+// @field FbxImporter +0xB0 uint8_t field_0xb0
+uint8_t __thiscall fn_006D6250(void* self, DWORD arg1, DWORD arg2, DWORD arg3) {
+    alignas(8) uint8_t tmp[0x1d0] = {};
+    ext_0072D520(tmp, lift_field<DWORD>(self, 0xa8), static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
+
+    if (arg2 == 0 || arg3 == 0) {
+        DWORD code = (arg2 == 0) ? 10u : 4u;
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x04, code);
+        ext_0072D640(tmp);
+        return 0;
+    }
+
+    lift_field<DWORD>(self, 0xac) = arg2;
+    uint8_t ok = ext_0072DEF0(tmp, arg1, arg2, arg3);
+
+    void* sub = static_cast<uint8_t*>(self) + 0xb0;
+    ext_006B9960(sub);
+    ext_00755020(tmp, sub);
+
+    lift_field<DWORD>(self, 0xac) = 0;
+
+    if (ok == 0) {
+        ext_006E7440(static_cast<uint8_t*>(self) + 0x04, 7u);
+    }
+
+    ext_0072D640(tmp);
+    return ok;
+}
+} // namespace lift_006D6250
