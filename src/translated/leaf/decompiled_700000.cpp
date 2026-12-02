@@ -11612,3 +11612,97 @@ extern void __fastcall fn_0070B0F0(void* self, void* /*edx*/, void* arg1) {
     addScalarProperty(self, arg1, bindToSelf, reinterpret_cast<const char*>(0x00AA8DF8), std::bit_cast<double>(0x401999999999999aULL));
 }
 } // namespace lift_0070B0F0
+
+// [0x00700BB0] sub_00700BB0 (769 bytes)
+namespace lift_00700BB0 {
+extern void __stdcall ext_00732CB0(void* arg0);
+extern void* __thiscall ext_006C9360(void* self);
+extern const char* __thiscall ext_006C9330(void* self);
+extern void* __thiscall ext_006DE9D0(void* self, const char* key, uint8_t createValue);
+extern uint32_t __thiscall ext_00708000(void* self, const char* name);
+extern void __thiscall ext_006DD1D0(void* self, uint32_t a1, uint32_t a2, void* a3);
+extern void* __thiscall ext_006C9490(void* self);
+extern void* __thiscall ext_006C94B0(void* self);
+extern void* __thiscall ext_006C94D0(void* self);
+extern void* __thiscall ext_006C94F0(void* self);
+extern void* __thiscall ext_006C9500(void* self);
+extern void* __thiscall ext_006C9510(void* self);
+extern uint32_t __thiscall ext_006CD330(void* self, uint32_t value);
+extern void __thiscall ext_006CA2D0(void* self, const uint32_t* src);
+
+extern int (__cdecl* mem_009251D0)(const char*, const char*);
+
+extern char mem_00AA8CB0[];
+extern char mem_00AA8CEC[];
+extern char mem_00AA8CA8[];
+extern char mem_00AA8CA4[];
+extern char mem_00AA8CA0[];
+extern char mem_00AA8CF4[];
+extern char mem_00AA8D00[];
+extern char mem_00AA8D0C[];
+
+// @name registerAxisAndDefaultProperties_00700BB0
+// @summary Registers axis and default properties on arg0, binds nodes when arg0 matches mem_00AA8CB0, and initializes default scales and vectors.
+// @field Unknown +0x04 void* field_0x04
+// @field Unknown +0x0C void* field_0x0C
+void __thiscall fn_00700BB0(void* self, void* arg0) {
+    ext_00732CB0(arg0);
+    void* target = ext_006C9360(arg0);
+    const char* name = ext_006C9330(arg0);
+    bool isMatch = (mem_009251D0(name, mem_00AA8CB0) == 0);
+
+    void* group = ext_006DE9D0(target, mem_00AA8CEC, 0);
+    void* registry = lift_field<void*>(self, 0x0C);
+    void* nodeList = lift_field<void*>(self, 0x04);
+    uint32_t groupChild = ext_00708000(registry, mem_00AA8CEC);
+
+    using GetterFn = void* (__thiscall*)(void*);
+    struct AxisSpec {
+        const char* key;
+        GetterFn getter;
+        uint32_t scale;
+        uint32_t vec[3];
+    };
+
+    const AxisSpec axes[3] = {
+        { mem_00AA8CA8, ext_006C9490, 0x3F800000u, { 0x3F800000u, 0u, 0u } },
+        { mem_00AA8CA4, ext_006C94B0, 0x3F800000u, { 0u, 0x3F800000u, 0u } },
+        { mem_00AA8CA0, ext_006C94D0, 0x3F800000u, { 0u, 0u, 0x3F800000u } },
+    };
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006DE9D0(group, axes[i].key, 1);
+        if (isMatch) {
+            ext_006DD1D0(nodeList, groupChild, i, axes[i].getter(arg0));
+        }
+    }
+
+    const AxisSpec extras[3] = {
+        { mem_00AA8CF4, ext_006C94F0, 0x42C80000u, { 0x3F7851ECu, 0x3F68F5C3u, 0x3DE147AEu } },
+        { mem_00AA8D00, ext_006C9500, 0x42340000u, { 0x3F51EB85u, 0x3DCCCCCDu, 0x3F35C28Fu } },
+        { mem_00AA8D0C, ext_006C9510, 0x42480000u, { 0x3F51EB85u, 0x3EC28F5Cu, 0x3DCCCCCDu } },
+    };
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006DE9D0(target, extras[i].key, 1);
+        uint32_t child = ext_00708000(registry, extras[i].key);
+        if (isMatch) {
+            ext_006DD1D0(nodeList, child, 0, extras[i].getter(arg0));
+        }
+    }
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006CD330(axes[i].getter(arg0), axes[i].scale);
+    }
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006CD330(extras[i].getter(arg0), extras[i].scale);
+    }
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006CA2D0(axes[i].getter(arg0), axes[i].vec);
+    }
+    for (uint32_t i = 0; i < 3; ++i) {
+        ext_006CA2D0(extras[i].getter(arg0), extras[i].vec);
+    }
+}
+} // namespace lift_00700BB0
