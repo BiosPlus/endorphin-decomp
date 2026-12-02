@@ -7951,3 +7951,104 @@ void __thiscall fn_00732CC0(void* self, void* container) {
     ext_006B9D70(str_obj);
 }
 } // namespace lift_00732CC0
+
+// [0x00730830] sub_00730830 (656 bytes)
+namespace lift_00730830 {
+extern bool __thiscall ext_00726770(void* self, uint32_t key);
+extern bool __thiscall ext_00726860(void* self);
+extern const char* __thiscall ext_00726A40(void* self);
+extern void* __thiscall ext_006B9D80(void* ecx, const char* s);
+extern uint8_t __thiscall ext_006B9950(void* self);
+extern int32_t __thiscall ext_006E7460(void* self);
+extern int32_t __thiscall ext_006BA660(const void* self, const char* other);
+extern uint8_t __thiscall ext_00730AC0(void* self, void* arg1, void* arg2);
+extern void* __cdecl ext_006A5C62(size_t size);
+extern void* __thiscall ext_006F9BE0(void* self, void* other);
+extern int32_t __thiscall ext_006D2170(void* self, int32_t index, const void* elem);
+extern void __thiscall ext_007268D0(void* self);
+extern uint32_t __cdecl ext_0079D7A0(void);
+extern void __thiscall ext_00726840(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern void* __thiscall ext_006BCEE0(void* self, void* arg);
+extern uint8_t __thiscall ext_006BC800(void* self, const char* s);
+
+extern int mem_00AAD2D0;
+extern int mem_00AAD2C0;
+
+// @name Unknown::importSceneItems_00730830
+// @class Unknown
+// @summary Iterates over indexed scene item keys, matches them against the +0xB4 item array, imports matching items into arg1's list, and updates arg1 if its +0x108 key matches.
+// @field Unknown +0xAC void* pSubobjectOwner
+// @field Unknown +0xB4 void* pItemTable
+uint8_t __thiscall fn_00730830(void* self, void* arg1) {
+    const uint32_t kKeyD0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD2D0));
+    const uint32_t kKeyC0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&mem_00AAD2C0));
+
+    auto subobj = [self]() -> void* {
+        return static_cast<char*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    uint8_t result = 1;
+    int32_t count = lift_field<int32_t>(lift_field<void*>(self, 0xB4), 0xF0);
+
+    if (ext_00726770(subobj(), kKeyD0)) {
+        if (ext_00726860(subobj())) {
+            while (ext_00726770(subobj(), kKeyC0)) {
+                const char* s = ext_00726A40(subobj());
+                uint8_t strObj[0x4C];
+                ext_006B9D80(strObj, s);
+
+                if (ext_006B9950(strObj) == 0) {
+                    int32_t idx = 0;
+                    void* foundItem = nullptr;
+                    if (count > 0) {
+                        void** arr = lift_field<void**>(lift_field<void*>(self, 0xB4), 0x100);
+                        for (; idx < count; ++idx) {
+                            int32_t key = ext_006E7460(arr[idx]);
+                            if (ext_006BA660(strObj, reinterpret_cast<const char*>(static_cast<uintptr_t>(key))) == 0) {
+                                foundItem = lift_field<void**>(lift_field<void*>(self, 0xB4), 0x100)[idx];
+                                break;
+                            }
+                        }
+                    }
+
+                    if (foundItem != nullptr && lift_field<uint8_t>(foundItem, 0xE4) != 0 && ext_00726860(subobj())) {
+                        if (ext_00730AC0(self, arg1, foundItem) != 0) {
+                            void* alloc = ext_006A5C62(0x118);
+                            void* copy = (alloc != nullptr) ? ext_006F9BE0(alloc, foundItem) : nullptr;
+                            void* localCopy = copy;
+                            void* listField = static_cast<char*>(arg1) + 0xC4;
+                            ext_006D2170(listField, lift_field<int32_t>(listField, 0), &localCopy);
+                        } else {
+                            result = 0;
+                        }
+                        ext_007268D0(subobj());
+                        void* singleton = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_0079D7A0()));
+                        using Vfn64 = void(__thiscall*)(void*, uint32_t, uint32_t);
+                        void** vtbl = *reinterpret_cast<void***>(singleton);
+                        reinterpret_cast<Vfn64>(vtbl[0x64 / 4])(singleton, 0, 0);
+                    }
+                }
+
+                ext_00726840(subobj());
+                ext_006B9D70(strObj);
+            }
+            ext_007268D0(subobj());
+        }
+        ext_00726840(subobj());
+    }
+
+    int32_t key108 = ext_006E7460(static_cast<char*>(lift_field<void*>(self, 0xB4)) + 0x108);
+    uint8_t strObj2[0x4C];
+    ext_006B9D80(strObj2, reinterpret_cast<const char*>(static_cast<uintptr_t>(key108)));
+    void* matched = ext_006BCEE0(arg1, strObj2);
+    ext_006B9D70(strObj2);
+
+    if (matched != nullptr) {
+        int32_t key108Again = ext_006E7460(static_cast<char*>(lift_field<void*>(self, 0xB4)) + 0x108);
+        ext_006BC800(arg1, reinterpret_cast<const char*>(static_cast<uintptr_t>(key108Again)));
+    }
+
+    return result;
+}
+} // namespace lift_00730830
