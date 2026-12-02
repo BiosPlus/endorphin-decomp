@@ -156,7 +156,8 @@ struct self_Fields {
     // +0x470 void*                    target_obj  (evidence: 0x0055DE80)
     // +0x9A0 int32_t                  field_0x9a0  (evidence: 0x004DE160)
     // +0x9D0 int32_t                  field_0x9d0  (evidence: 0x004DE440)
+    // +0x2DA8 double                   field_0x2DA8  (evidence: 0x006F5B10)
     // +0x5A48 uint32_t                 field_0x5A48  (evidence: 0x006F6BC0)
-    // +0x6958 void*                    field_0x6958  (evidence: 0x006F6BC0)
+    // +0x6958 void*                    field_0x6958  (evidence: 0x006F5B10, 0x006F6BC0)
 };
 } // namespace lifted_layout

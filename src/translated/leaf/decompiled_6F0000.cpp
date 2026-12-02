@@ -8734,3 +8734,31 @@ extern void __thiscall fn_006F5760(void* self, double value) {
     return ext_00782BD0(selector);
 }
 } // namespace lift_006F5760
+
+// [0x006F5B10]
+namespace lift_006F5B10 {
+extern double mem_009939D8;
+extern double mem_00928E78;
+
+extern void* __fastcall ext_006F76F0(void* self);
+extern void __thiscall ext_0077FF90(void* self, int32_t index, double value);
+extern void __thiscall ext_0077FEF0(void* self, uint32_t index, uint32_t value);
+
+// @name sub_006F5B10
+// @summary Clamps a double parameter, stores it at +0x2DA8, and updates element 0x38 via sub_0077FF90.
+// @field self +0x2DA8 double field_0x2DA8
+// @field self +0x6958 void* field_0x6958
+void __thiscall fn_006F5B10(void* self, double value) {
+    if (value < mem_009939D8) {
+        value = mem_009939D8;
+    } else if (value > mem_00928E78) {
+        value = mem_00928E78;
+    }
+    lift_field<double>(self, 0x2DA8) = value;
+    void* obj = ext_006F76F0(lift_field<void*>(self, 0x6958));
+    ext_0077FF90(obj, 0x38, value);
+    if (false) {
+        ext_0077FEF0(obj, 0, 0);
+    }
+}
+} // namespace lift_006F5B10
