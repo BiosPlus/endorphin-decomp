@@ -3604,3 +3604,59 @@ extern uint8_t __thiscall fn_00748070(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_00748070
+
+// [0x0074AD50] sub_0074AD50 (160 bytes)
+namespace lift_0074AD50 {
+// Known callee 0x007A8BC0: ReleaseCachedSlot
+extern void ext_007A8BC0(uint32_t* slot);
+// Known callee 0x007A92B0: Unknown::Destroy3dsScene
+extern void ext_007A92B0(void** pObj);
+// Known callee 0x00782D20: sub_00782D20 (jump thunk to sub_00782D30; uses ECX as its argument)
+extern void ext_00782D20(void* ecxArg);
+// Known callee 0x006A5C5C: thunk_MFC80_ord_764 (IAT jump thunk to MFC80!ord_764)
+extern void ext_006A5C5C(void* arg);
+// Known callee 0x0079EEF0: FreePackedObjectTable
+extern void ext_0079EEF0(void* self);
+extern uint8_t mem_00B61218;
+extern uint8_t mem_00B61219;
+
+// @name Unknown::releaseSceneAndTable_0074AD50
+// @class Unknown
+// @summary Releases the cached slot, the 3DS scene at +0xBC and the packed object table, unless the global abort flags stop it; returns 1 on normal completion and 0 on abort.
+// @field Unknown +0xB8 uint32_t field_0xB8
+// @field Unknown +0xBC void* scene3ds
+// @field Unknown +0xC0 uint32_t cachedSlot
+// @field Unknown +0x168 void* field_0x168
+uint8_t fn_0074AD50(void* self) {
+    auto* const bytes = static_cast<uint8_t*>(self);
+
+    // Abort check: flag 0xB61218 set and 0xB61219 clear => return 0.
+    auto abortRequested = [] {
+        return mem_00B61218 != 0 && mem_00B61219 == 0;
+    };
+
+    ext_007A8BC0(&lift_field<uint32_t>(bytes, 0xC0));
+    if (abortRequested()) {
+        return 0;
+    }
+
+    ext_007A92B0(&lift_field<void*>(bytes, 0xBC));
+    if (abortRequested()) {
+        return 0;
+    }
+
+    void* const esi = lift_field<void*>(bytes, 0x168);
+    if (esi != nullptr) {
+        ext_00782D20(esi);
+        ext_006A5C5C(esi);
+    }
+
+    ext_0079EEF0(self);
+    lift_field<uint32_t>(bytes, 0xB8) = 0;
+
+    if (abortRequested()) {
+        return 0;
+    }
+    return 1;
+}
+} // namespace lift_0074AD50
