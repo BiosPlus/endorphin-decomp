@@ -8746,3 +8746,138 @@ bool __thiscall fn_00568620(void* self, void* stream) {
     return true;
 }
 } // namespace lift_00568620
+
+// [0x005605A0]
+namespace lift_005605A0 {
+void* __fastcall ext_006BC370(void* self);
+    void* __cdecl ext_00594000(void);
+    void __thiscall ext_0055FAF0(void* self, void* a1, void* a2, uint32_t a3, uint32_t a4);
+    void __thiscall ext_00673C20(void* iter);
+
+    extern uint32_t mem_00924FE0;
+    extern uint32_t mem_00924FE4;
+    extern uint32_t mem_00924FF4;
+    extern uint32_t mem_00925134;
+    extern uint8_t mem_00958934[];
+
+struct MsvcListIter {
+    void* container;
+    void* node;
+};
+
+// @name Unknown::exportChildren_005605A0
+// @class Unknown
+// @summary Walks the scene child list exporting each node, or exports the default node and the BackgroundRoot entry, based on the flags at +0x1ba/+0x1b8/+0x1b9.
+// @field Unknown +0x414 void* field_0x414
+// @field Unknown +0x470 void* field_0x470
+// @field Unknown +0x1b8 uint8_t field_0x1b8
+// @field Unknown +0x1b9 uint8_t field_0x1b9
+// @field Unknown +0x1ba uint8_t field_0x1ba
+// @field Unknown +0x4bc void* field_0x4bc
+
+extern void __thiscall fn_005605A0(void* self) {
+    char* edi = static_cast<char*>(self);
+
+    using StrCopyCtorFn = void* (__thiscall*)(void* self, const void* src);
+    using StrCStrCtorFn = void* (__thiscall*)(void* self, const char* s);
+    using StrDtorFn = void (__thiscall*)(void* self);
+    using StrVirtGetFn = void* (__thiscall*)(void* self);
+    using StrVirtOutFn = void (__thiscall*)(void* self, void* out);
+    using InvalidParamFn = void (__cdecl*)();
+
+    auto invalid_parameter = []() {
+        reinterpret_cast<InvalidParamFn>(static_cast<uintptr_t>(mem_00925134))();
+    };
+    auto str_copy_ctor = [](void* dst, const void* src) {
+        reinterpret_cast<StrCopyCtorFn>(static_cast<uintptr_t>(mem_00924FE0))(dst, src);
+    };
+    auto str_cstr_ctor = [](void* dst, const char* s) {
+        reinterpret_cast<StrCStrCtorFn>(static_cast<uintptr_t>(mem_00924FE4))(dst, s);
+    };
+    auto str_dtor = [](void* s) {
+        reinterpret_cast<StrDtorFn>(static_cast<uintptr_t>(mem_00924FF4))(s);
+    };
+    // vtable slot at +0x24 (index 9): returns a string reference
+    auto virt_get = [](void* obj) -> void* {
+        void* vptr = *reinterpret_cast<void**>(obj);
+        auto fn = reinterpret_cast<StrVirtGetFn>(*reinterpret_cast<void**>(static_cast<char*>(vptr) + 0x24));
+        return fn(obj);
+    };
+    // vtable slot at +0x5c (index 23): writes a string into out
+    auto virt_out = [](void* obj, void* out) {
+        void* vptr = *reinterpret_cast<void**>(obj);
+        auto fn = reinterpret_cast<StrVirtOutFn>(*reinterpret_cast<void**>(static_cast<char*>(vptr) + 0x5c));
+        fn(obj, out);
+    };
+
+    void* res = ext_006BC370(*reinterpret_cast<void**>(edi + 0x470));
+    uint8_t flag_1ba = *reinterpret_cast<uint8_t*>(edi + 0x1ba);
+
+    if (flag_1ba != 0) {
+        char* base = static_cast<char*>(ext_00594000());
+        char* L = *reinterpret_cast<char**>(base + 0x26c) + 0x18;
+
+        MsvcListIter it{};
+        it.container = L;
+        it.node = *reinterpret_cast<void**>(*reinterpret_cast<void**>(L + 4));
+
+        for (;;) {
+            void* head = *reinterpret_cast<void**>(L + 4);
+            if (it.container != nullptr && it.container != L) {
+                invalid_parameter();
+            }
+            if (it.node == head) {
+                break;
+            }
+            if (it.container == nullptr) {
+                invalid_parameter();
+            } else if (it.node == *reinterpret_cast<void**>(static_cast<char*>(it.container) + 4)) {
+                invalid_parameter();
+            }
+            void* arg = *reinterpret_cast<char**>(static_cast<char*>(it.node) + 0x28) + 0x160;
+            ext_0055FAF0(edi, arg, res, 1, 1);
+            ext_00673C20(&it);
+        }
+
+        char* S = *reinterpret_cast<char**>(edi + 0x4bc);
+        char* X = S + 0x160;
+
+        uint8_t str_A[0x1c];
+        uint8_t str_B[0x1c];
+        uint8_t str_C[0x1c];
+        uint8_t str_D[0x1c];
+
+        void* r1 = virt_get(X);
+        str_copy_ctor(str_A, r1);
+        str_cstr_ctor(str_B, reinterpret_cast<const char*>(mem_00958934));
+        virt_out(X, str_C);
+        str_dtor(str_C);
+        ext_0055FAF0(edi, X, res, 1, 0);
+        virt_out(X, str_D);
+        str_dtor(str_D);
+    } else {
+        if (*reinterpret_cast<uint8_t*>(edi + 0x1b8) != 0) {
+            void* arg = *reinterpret_cast<char**>(edi + 0x414) + 0x160;
+            ext_0055FAF0(edi, arg, res, 1, 1);
+        }
+
+        if (*reinterpret_cast<uint8_t*>(edi + 0x1b9) != 0) {
+            char* X = *reinterpret_cast<char**>(edi + 0x4bc) + 0x160;
+
+            uint8_t str_E[0x1c];
+            uint8_t str_F[0x1c];
+            uint8_t str_G[0x1c];
+            uint8_t str_H[0x1c];
+
+            void* r1 = virt_get(X);
+            str_copy_ctor(str_E, r1);
+            str_cstr_ctor(str_F, reinterpret_cast<const char*>(mem_00958934));
+            virt_out(X, str_G);
+            str_dtor(str_G);
+            ext_0055FAF0(edi, X, res, 1, 0);
+            virt_out(X, str_H);
+            str_dtor(str_H);
+        }
+    }
+}
+} // namespace lift_005605A0
