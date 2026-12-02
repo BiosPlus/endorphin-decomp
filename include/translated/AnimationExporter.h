@@ -14,5 +14,9 @@ struct AnimationExporter_Fields {
     // +0x6C  uint32_t                 field_0x6c  (evidence: 0x0048D610)
     // +0x70  float                    field_0x70  (evidence: 0x0048D610)
     // +0x74  float                    field_0x74  (evidence: 0x0048D610)
+    // +0xAC  void*                    streamWrapper  (evidence: 0x00775990)
+    // +0xB0  void*                    progressCallback  (evidence: 0x00775990)
+    // +0xBC  int32_t                  currentProgressItem  (evidence: 0x00775990)
+    // +0xC0  int32_t                  totalProgressItems  (evidence: 0x00775990)
 };
 } // namespace lifted_layout
