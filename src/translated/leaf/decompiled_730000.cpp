@@ -6562,3 +6562,97 @@ extern void __thiscall fn_007338E0(void* self, void* obj, int32_t index) {
     ext_006B9D70(str0);
 }
 } // namespace lift_007338E0
+
+// [0x00734C90]
+namespace lift_00734C90 {
+// @name Unknown::readScene_00734C90
+// @class Unknown
+// @summary Reads entries from the +0xAC reader subobject, importing FBX scenes or creating objects in the destination container.
+// @field Unknown +0xAC void* field_0xAC
+
+void* __thiscall ext_006B9D10(void* self);
+bool __thiscall ext_00726770(void* self, uint32_t key);
+const char* __thiscall ext_00726A40(void* self);
+void* __thiscall ext_006B9EC0(void* self, const char* s);
+bool __thiscall ext_00726860(void* self);
+uint32_t __thiscall ext_00726AA0(void* self, uint32_t key, uint32_t defaultValue);
+int32_t __thiscall ext_006BA660(const void* self, const char* other);
+int32_t __fastcall ext_006E7460(void* self);
+int32_t __thiscall ext_006BC630(void* self, int32_t arg1);
+void* __thiscall ext_006BC610(void* self, int32_t index);
+uint8_t __thiscall ext_00734EE0(void* self, void* arg1);
+void __thiscall ext_006BC6F0(void* self, int32_t index);
+void __thiscall ext_007268D0(void* self);
+void __thiscall ext_00726840(void* self);
+void* __thiscall ext_006D3A60(void* self, void* arg1, void* arg2);
+bool __thiscall ext_00735140(void* self, void* dstContainer, uint8_t flagOverride);
+bool __thiscall ext_006BC760(void* self, int32_t value);
+void __thiscall ext_006B9D70(void* self);
+
+bool __thiscall fn_00734C90(void* self, void* dst) {
+    uint8_t str1[0x4C]{};
+    uint8_t str2[0x4C]{};
+    ext_006B9D10(str1);
+    ext_006B9D10(str2);
+
+    auto reader = [&]() -> void* {
+        return static_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+    };
+
+    bool result = true;
+    while (ext_00726770(reader(), 0x00AAD3FC)) {
+        const char* name = ext_00726A40(reader());
+        ext_006B9EC0(str1, name);
+
+        if (ext_00726860(reader())) {
+            uint32_t val = ext_00726AA0(reader(), 0x00AA8E24, 0x00B5D2C0);
+            ext_006B9EC0(str2, reinterpret_cast<const char*>(static_cast<uintptr_t>(val)));
+
+            if (ext_006BA660(str2, reinterpret_cast<const char*>(0x00AAD3EC)) == 0) {
+                if (ext_00726770(reader(), 0x00AAD7E0)) {
+                    if (ext_00726860(reader())) {
+                        int32_t str1Val = ext_006E7460(str1);
+                        int32_t idx = ext_006BC630(dst, str1Val);
+                        if (idx != -1) {
+                            void* elem = ext_006BC610(dst, idx);
+                            if (!ext_00734EE0(self, elem)) {
+                                ext_006BC6F0(dst, idx);
+                            }
+                        }
+                        ext_007268D0(reader());
+                    }
+                    ext_00726840(reader());
+                }
+                ext_007268D0(reader());
+            } else {
+                bool isMatch = (ext_006BA660(str2, reinterpret_cast<const char*>(0x00AAD100)) == 0);
+                if (isMatch || ext_006BA660(str2, reinterpret_cast<const char*>(0x00AAD0F4)) == 0) {
+                    uint8_t flag = (ext_006BA660(str2, reinterpret_cast<const char*>(0x00AAD100)) == 0) ? 1 : 0;
+                    int32_t str1Val = ext_006E7460(str1);
+                    void* container = *reinterpret_cast<void**>(dst);
+                    void* item = ext_006D3A60(
+                        container,
+                        reinterpret_cast<void*>(static_cast<intptr_t>(str1Val)),
+                        reinterpret_cast<void*>(static_cast<uintptr_t>(flag)));
+                    if (item != nullptr) {
+                        if (!ext_00735140(self, item, flag)) {
+                            container = *reinterpret_cast<void**>(dst);
+                            using ReleaseFn = void(__thiscall*)(void*, void*);
+                            (*reinterpret_cast<ReleaseFn**>(container))[0x90 / 4](container, item);
+                        } else {
+                            ext_006BC760(dst, static_cast<int32_t>(reinterpret_cast<intptr_t>(item)));
+                        }
+                    }
+                    result = false;
+                }
+                ext_007268D0(reader());
+            }
+        }
+        ext_00726840(reader());
+    }
+
+    ext_006B9D70(str2);
+    ext_006B9D70(str1);
+    return result;
+}
+} // namespace lift_00734C90
