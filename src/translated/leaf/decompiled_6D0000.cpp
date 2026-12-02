@@ -10062,3 +10062,253 @@ void fn_006D9FC0(void* self, char* s, int32_t arg2, int32_t arg3) {
     ext_006DAB00(out, xv, yv, zv, mv, 0, lv, a14);
 }
 } // namespace lift_006D9FC0
+
+// [0x006DAE30]
+namespace lift_006DAE30 {
+// @name TimeValue::decomposeTimecode
+// @class TimeValue
+// @summary Decomposes a 64-bit time value into six 64-bit timecode components according to the specified frame rate mode.
+// @field TimeValue +0x00 int64_t ticks
+
+
+extern int32_t __cdecl ext_006D98D0(void);
+extern int64_t __stdcall ext_006A7310(int64_t dividend, int64_t divisor);
+extern int64_t __stdcall ext_006A6F00(int64_t a, int64_t b);
+extern int64_t __stdcall ext_00872830(int64_t dividend, int64_t divisor);
+extern int64_t __cdecl ext_006DBB60(int64_t val, int32_t* out1, int32_t* out2, int32_t* out3, int32_t* out4, int32_t* out5);
+extern int64_t __cdecl ext_006DBC70(int64_t val, int32_t* out1, int32_t* out2, int32_t* out3, int32_t* out4, int32_t* out5);
+
+static inline int32_t div_floor_adj(int64_t val, int64_t divisor) {
+    int64_t adj = (val < 0) ? (divisor - 1) : 0;
+    return static_cast<int32_t>(ext_006A7310(val - adj, divisor));
+}
+
+static inline void decompose_standard(
+    int64_t val,
+    int64_t d1, int64_t d2, int64_t d3, int64_t d4, int64_t d5,
+    int32_t& o1, int32_t& o2, int32_t& o3, int32_t& o4, int32_t& o5, int32_t& o6)
+{
+    o1 = div_floor_adj(val, d1);
+    val -= ext_006A6F00(static_cast<int64_t>(o1), d1);
+    o2 = static_cast<int32_t>(ext_006A7310(val, d2));
+    val -= ext_006A6F00(static_cast<int64_t>(o2), d2);
+    o3 = static_cast<int32_t>(ext_006A7310(val, d3));
+    val -= ext_006A6F00(static_cast<int64_t>(o3), d3);
+    o4 = static_cast<int32_t>(ext_006A7310(val, d4));
+    val -= ext_006A6F00(static_cast<int64_t>(o4), d4);
+    o5 = static_cast<int32_t>(ext_006A7310(val, d5));
+    val -= ext_006A6F00(static_cast<int64_t>(o5), d5);
+    o6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), d4), 100));
+}
+
+extern bool __thiscall fn_006DAE30(
+    void* self,
+    int64_t* out1,
+    int64_t* out2,
+    int64_t* out3,
+    int64_t* out4,
+    int64_t* out5,
+    int64_t* out6,
+    int32_t mode)
+{
+    if (mode == 0) {
+        mode = ext_006D98D0();
+    }
+
+    int64_t val = *reinterpret_cast<const int64_t*>(self);
+    int32_t v1 = 0, v2 = 0, v3 = 0, v4 = 0, v5 = 0, v6 = 0;
+
+    constexpr int64_t kD1_Std = 0x00009738CA591B00LL;
+    constexpr int64_t kD2_Std = 0x0000028536928D40LL;
+    constexpr int64_t kD3_Std = 0x0000000AC0E8D7B0LL;
+
+    switch (mode) {
+    case 1: {
+        constexpr int64_t kD4 = 0x000000006E1DCB30LL;
+        constexpr int64_t kD5 = 0x00000000370EE598LL;
+        decompose_standard(val, kD1_Std, kD2_Std, kD3_Std, kD4, kD5, v1, v2, v3, v4, v5, v6);
+        v6 = v6 + v5 * 50;
+        v5 = 0;
+        break;
+    }
+    case 2: {
+        constexpr int64_t kD4 = 0x000000001B8772CCLL;
+        v1 = div_floor_adj(val, kD1_Std);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1_Std);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2_Std);
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = 0;
+        v6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), kD4), 100));
+        break;
+    }
+    case 3: {
+        constexpr int64_t kD4 = 0x000000005BC37EA8LL;
+        constexpr int64_t kD5 = 0x000000002DE1BF54LL;
+        decompose_standard(val, kD1_Std, kD2_Std, kD3_Std, kD4, kD5, v1, v2, v3, v4, v5, v6);
+        v6 = static_cast<int32_t>(ext_006A7310(ext_006A6F00(val, 100), kD4)) +
+             static_cast<int32_t>(ext_00872830(ext_006A6F00(static_cast<int64_t>(v5), 50), 100));
+        break;
+    }
+    case 4: {
+        constexpr int64_t kD4 = 0x000000002DE1BF54LL;
+        v1 = div_floor_adj(val, kD1_Std);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1_Std);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2_Std);
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = 0;
+        v6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), kD4), 100));
+        break;
+    }
+    case 5: {
+        constexpr int64_t kD1 = 0x0000971213DFAC20LL;
+        constexpr int64_t kD2 = 0x0000192DADFA9CB0LL;
+        constexpr int64_t kD3_sub = 0x00000000B786FD50LL;
+        constexpr int64_t kD3_div = 0x000002847F0B8FF0LL;
+        constexpr int64_t kD4 = 0x000000005BC37EA8LL;
+        constexpr int64_t kD5 = 0x000000002DE1BF54LL;
+        v1 = div_floor_adj(val, kD1);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2);
+        int32_t q = static_cast<int32_t>(ext_006A7310(val - kD3_sub, kD3_div));
+        val += ext_006A6F00(static_cast<int64_t>(q), kD3_sub);
+        int32_t r2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(r2), kD2_Std);
+        v2 = r2 + v2 * 10;
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = static_cast<int32_t>(ext_006A7310(val, kD5));
+        val -= ext_006A6F00(static_cast<int64_t>(v5), kD5);
+        v6 = static_cast<int32_t>(ext_006A7310(ext_006A6F00(val, 100), kD4)) +
+             static_cast<int32_t>(ext_00872830(ext_006A6F00(static_cast<int64_t>(v5), 50), 100));
+        break;
+    }
+    case 6: {
+        constexpr int64_t kD4 = 0x0000000016F0DFAALL;
+        v1 = div_floor_adj(val, kD1_Std);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1_Std);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2_Std);
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = 0;
+        v6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), kD4), 100));
+        break;
+    }
+    case 7: {
+        constexpr int64_t kD4 = 0x0000000002C0BEAELL;
+        v1 = div_floor_adj(val, kD1_Std);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1_Std);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2_Std);
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = 0;
+        v6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), kD4), 100));
+        break;
+    }
+    case 8: {
+        constexpr int64_t kD4 = 0x0000000072B45E52LL;
+        v1 = div_floor_adj(val, kD1_Std);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1_Std);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2_Std);
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = 0;
+        v6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), kD4), 100));
+        break;
+    }
+    case 9: {
+        constexpr int64_t kD4 = 0x00000000395A2F29LL;
+        v1 = div_floor_adj(val, kD1_Std);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1_Std);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2_Std);
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_Std));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_Std);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = 0;
+        v6 = static_cast<int32_t>(ext_00872830(ext_006A7310(ext_006A6F00(val, 100), kD4), 100));
+        break;
+    }
+    case 10: {
+        constexpr int64_t kD4 = 0x000000005BDAFD3ELL;
+        constexpr int64_t kD5 = 0x000000002DED7E9FLL;
+        decompose_standard(val, kD1_Std, kD2_Std, kD3_Std, kD4, kD5, v1, v2, v3, v4, v5, v6);
+        v6 = static_cast<int32_t>(ext_006A7310(ext_006A6F00(val, 100), kD4)) +
+             static_cast<int32_t>(ext_00872830(ext_006A6F00(static_cast<int64_t>(v5), 50), 100));
+        break;
+    }
+    case 11: {
+        constexpr int64_t kD1 = 0x00009738C1B1B618LL;
+        constexpr int64_t kD2 = 0x0000193420484904LL;
+        constexpr int64_t kD3_sub = 0x00000000B7B5FA7CLL;
+        constexpr int64_t kD3_div = 0x00000285240EA174LL;
+        constexpr int64_t kD2_b = 0x00000285DBC49BF0LL;
+        constexpr int64_t kD3_b = 0x0000000AC3A9AD44LL;
+        constexpr int64_t kD4 = 0x000000005BDAFD3ELL;
+        constexpr int64_t kD5 = 0x000000002DED7E9FLL;
+        v1 = div_floor_adj(val, kD1);
+        val -= ext_006A6F00(static_cast<int64_t>(v1), kD1);
+        v2 = static_cast<int32_t>(ext_006A7310(val, kD2));
+        val -= ext_006A6F00(static_cast<int64_t>(v2), kD2);
+        int32_t q = static_cast<int32_t>(ext_006A7310(val - kD3_sub, kD3_div));
+        val += ext_006A6F00(static_cast<int64_t>(q), kD3_sub);
+        int32_t r2 = static_cast<int32_t>(ext_006A7310(val, kD2_b));
+        val -= ext_006A6F00(static_cast<int64_t>(r2), kD2_b);
+        v2 = r2 + v2 * 10;
+        v3 = static_cast<int32_t>(ext_006A7310(val, kD3_b));
+        val -= ext_006A6F00(static_cast<int64_t>(v3), kD3_b);
+        v4 = static_cast<int32_t>(ext_006A7310(val, kD4));
+        val -= ext_006A6F00(static_cast<int64_t>(v4), kD4);
+        v5 = static_cast<int32_t>(ext_006A7310(val, kD5));
+        val -= ext_006A6F00(static_cast<int64_t>(v5), kD5);
+        v6 = static_cast<int32_t>(ext_006A7310(ext_006A6F00(val, 100), kD4)) +
+             static_cast<int32_t>(ext_00872830(ext_006A6F00(static_cast<int64_t>(v5), 50), 100));
+        break;
+    }
+    case 12: {
+        constexpr int64_t kD4 = 0x000000005BDAFD3ELL;
+        int64_t rem = ext_006DBB60(val, &v1, &v2, &v3, &v4, &v5);
+        v6 = static_cast<int32_t>(ext_006A7310(ext_006A6F00(rem, 100), kD4)) +
+             static_cast<int32_t>(ext_00872830(ext_006A6F00(static_cast<int64_t>(v5), 50), 100));
+        break;
+    }
+    case 13: {
+        constexpr int64_t kD4 = 0x0000000072D1C320LL;
+        int64_t rem = ext_006DBC70(val, &v1, &v2, &v3, &v4, &v5);
+        v6 = static_cast<int32_t>(ext_006A7310(ext_006A6F00(rem, 100), kD4)) +
+             static_cast<int32_t>(ext_00872830(ext_006A6F00(static_cast<int64_t>(v5), 50), 100));
+        break;
+    }
+    default:
+        return false;
+    }
+
+    *out1 = static_cast<int64_t>(v1);
+    *out2 = static_cast<int64_t>(v2);
+    *out3 = static_cast<int64_t>(v3);
+    *out4 = static_cast<int64_t>(v4);
+    *out5 = static_cast<int64_t>(v5);
+    *out6 = static_cast<int64_t>(v6);
+    return true;
+}
+} // namespace lift_006DAE30
