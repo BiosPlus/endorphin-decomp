@@ -11462,3 +11462,89 @@ extern void* __thiscall fn_006DED80(void* self, uint32_t a0, uint32_t a1) {
     return lift_field<void*>(self, 0x40);
 }
 } // namespace lift_006DED80
+
+// [0x006DD040]
+namespace lift_006DD040 {
+// @name Unknown::bindOrCreateEntry_006DD040
+// @class Unknown
+// @summary Checks if a node exists by path; if not, creates/populates single or multi-channel entries and applies callback sequence.
+
+extern const char* __fastcall ext_006C9330(void* self);
+extern uint32_t __fastcall ext_00712000(void* self);
+extern int32_t __fastcall ext_006C9360(void* self);
+extern void* __thiscall ext_006DE7C0(void* self, char* path);
+extern uint32_t __fastcall ext_00712010(void* self);
+extern int32_t __fastcall ext_006BC380(void* self);
+extern void* __thiscall ext_006DE9D0(void* self, uint32_t key, uint8_t createValue);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void __thiscall ext_006DD1D0(void* self, uint32_t a1, uint32_t a2, uint32_t a3);
+extern uint32_t __fastcall ext_00711DB0(void* self);
+extern void __cdecl ext_006DD560(void* source, void* self);
+
+extern const char mem_00AA8CB0[];
+extern uint32_t mem_009251D0;
+extern uint32_t mem_00AA93BC[];
+
+extern void __thiscall fn_006DD040(void* self, void* a1, void* a2) {
+    const char* name = ext_006C9330(a2);
+    using StricmpFn = int(__cdecl*)(const char*, const char*);
+    bool isDefault = (((StricmpFn)(uintptr_t)mem_009251D0)(name, mem_00AA8CB0) == 0);
+
+    uint32_t path = ext_00712000(a1);
+    void* container = (void*)(uintptr_t)ext_006C9360(a2);
+    if (ext_006DE7C0(container, (char*)(uintptr_t)path) != nullptr) {
+        return;
+    }
+
+    int32_t count = 0;
+    bool useMulti = false;
+
+    if (ext_00712010(a1) != 0) {
+        uint32_t sub = ext_00712010(a1);
+        count = ext_006BC380((void*)(uintptr_t)sub);
+        if (count > 1) {
+            useMulti = true;
+        }
+    } else {
+        uint32_t t = ext_00711DB0(a1);
+        if (t == 0xD || t == 0xE) {
+            count = 3;
+            useMulti = true;
+        } else if (t == 0xC || t == 0xF) {
+            count = 4;
+            useMulti = true;
+        }
+    }
+
+    void* node = nullptr;
+    if (useMulti) {
+        uint32_t key = ext_00712000(a1);
+        void* cont = (void*)(uintptr_t)ext_006C9360(a2);
+        node = ext_006DE9D0(cont, key, 0);
+        for (int32_t i = 0; i < count; ++i) {
+            using GetChildFn = void*(__thiscall*)(void*, int32_t);
+            void* sub = ((GetChildFn)(*(void***)node)[0x18 / 4])(node, i);
+            if (sub == nullptr) {
+                ext_006DE9D0(node, mem_00AA93BC[i], 1);
+                sub = ((GetChildFn)(*(void***)node)[0x18 / 4])(node, i);
+            }
+            int32_t f38 = ext_006DEEC0(sub);
+            if (f38 != 0 && isDefault) {
+                ext_006DD1D0(self, (uint32_t)(uintptr_t)a1, (uint32_t)i, (uint32_t)f38);
+            }
+        }
+    } else {
+        uint32_t key = ext_00712000(a1);
+        void* cont = (void*)(uintptr_t)ext_006C9360(a2);
+        node = ext_006DE9D0(cont, key, 1);
+        int32_t f38 = ext_006DEEC0(node);
+        if (f38 != 0 && isDefault) {
+            ext_006DD1D0(self, (uint32_t)(uintptr_t)a1, 0, (uint32_t)f38);
+        }
+    }
+
+    if (node != nullptr) {
+        ext_006DD560(node, a1);
+    }
+}
+} // namespace lift_006DD040
