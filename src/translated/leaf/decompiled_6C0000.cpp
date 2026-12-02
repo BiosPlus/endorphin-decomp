@@ -7806,3 +7806,174 @@ extern int32_t __fastcall fn_006CA7D0(void* self, void* /*edx*/, int32_t index) 
     return 0;
 }
 } // namespace lift_006CA7D0
+
+// [0x006C4DB0]
+namespace lift_006C4DB0 {
+// @name Unknown::removeRecord16
+// @class Unknown
+// @summary Finds a 16-byte record by 4-word key, removes it from +0x4D0, and includes helper/property-building methods in the same block.
+// @field Unknown +0xF0 void* field_0xF0
+// @field Unknown +0x168 uint8_t field_0x168
+// @field Unknown +0x290 uint8_t field_0x290
+// @field Unknown +0x4D0 DynArray field_0x4D0
+
+    int32_t __fastcall ext_006C4CF0(void* self, void* /*edx*/, uint32_t key0, uint32_t key1, uint32_t key2, uint32_t key3);
+    void __fastcall ext_006D2200(void* self, void* /*edx*/, int32_t index);
+    void __fastcall ext_006C8490(void* self);
+    uint8_t __fastcall ext_006DC370(void* self, void* /*edx*/, int32_t index);
+    bool __fastcall ext_006DC3C0(void* self, void* /*edx*/, const char* targetName);
+    void* __cdecl ext_006DDC90(const char* name, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+    const char* __fastcall ext_006C9330(void* obj);
+    uint32_t __fastcall ext_00708000(void* self, void* /*edx*/, const char* name);
+    void* __cdecl ext_006CA0E0();
+    uint32_t __fastcall ext_006DEED0(void* self, void* /*edx*/, void* newValue, uint8_t releaseOld);
+    uint32_t __fastcall ext_006CD330(void* self, void* /*edx*/, float value);
+    void __fastcall ext_006CA2D0(void* self, void* /*edx*/, const float* src);
+    void __fastcall ext_006DD1D0(void* self, void* /*edx*/, void* a1, uint32_t a2, void* a3);
+    void* __fastcall ext_006C9360(void* self);
+    uint8_t __fastcall ext_00711A50(void* self);
+    const char* __fastcall ext_00712000(void* self);
+    void* __fastcall ext_006B9D80(void* self, void* /*edx*/, const char* s);
+    uint8_t __fastcall ext_006BA7E0(void* self, void* /*edx*/, const char* s);
+    void __fastcall ext_006DD040(void* self, void* /*edx*/, void* a1, void* a2);
+    void __fastcall ext_006B9D70(void* self);
+    void* __fastcall ext_006C3030(void* self);
+
+    extern int (__cdecl *mem_009251D0)(const char* s1, const char* s2);
+    extern const char mem_00AA8CB8[];
+    extern const char mem_00AA8CB0[];
+    extern const char mem_00AA88EC[];
+    extern const char mem_00AA8CAC[];
+    extern const char mem_00AA8CA8[];
+    extern const char mem_00AA8CA4[];
+    extern const char mem_00AA8CA0[];
+    extern const char mem_00AA88DC[];
+    extern const char mem_00AA8C9C[];
+    extern const char mem_00AA88D0[];
+    extern const char mem_00AA8C98[];
+    extern const char mem_00AA88C4[];
+    extern uint32_t mem_00AAC100;
+    extern uint32_t mem_00AAC108;
+    extern uint32_t mem_00AAC104;
+    extern uint32_t mem_00AAC0D4;
+
+namespace {
+
+void attachToContainer(void* container, void* node) {
+    auto** vtbl = *reinterpret_cast<void***>(container);
+    using AddChildFn = void (__thiscall*)(void*, void*);
+    reinterpret_cast<AddChildFn>(vtbl[0x8 / 4])(container, node);
+}
+
+void addVec3Property(void* self, void* transformNode, bool bindToSelf,
+                     const char* propName, const char* groupName,
+                     uint32_t groupType, uint32_t groupTag, double initVal) {
+    double vals[3] = { initVal, initVal, initVal };
+    void* child = reinterpret_cast<void*>(ext_00708000(lift_field<void*>(self, 0xF0), nullptr, propName));
+    if (child) {
+        auto** vtbl = *reinterpret_cast<void***>(child);
+        using GetValFn = void (__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+        reinterpret_cast<GetValFn>(vtbl[0x88 / 4])(child, vals, 0, 0, 0);
+    }
+
+    void* groupNode = ext_006DDC90(groupName, groupType, groupTag, 0);
+    const char* axisNames[3] = { mem_00AA8CA8, mem_00AA8CA4, mem_00AA8CA0 };
+    static constexpr float kAxisColors[3][3] = {
+        { 1.0f, 0.0f, 0.0f },
+        { 0.0f, 1.0f, 0.0f },
+        { 0.0f, 0.0f, 1.0f },
+    };
+
+    for (uint32_t i = 0; i < 3; ++i) {
+        void* axisNode = ext_006DDC90(axisNames[i], 0, 0, 0);
+        void* val = ext_006CA0E0();
+        ext_006DEED0(axisNode, nullptr, val, 0);
+        ext_006CD330(val, nullptr, static_cast<float>(vals[i]));
+        ext_006CA2D0(val, nullptr, kAxisColors[i]);
+        if (bindToSelf) {
+            ext_006DD1D0(self, nullptr, child, i, val);
+        }
+        attachToContainer(groupNode, axisNode);
+    }
+    attachToContainer(transformNode, groupNode);
+}
+
+} // namespace
+
+extern int32_t __fastcall fn_006C4DB0(void* self, void* /*edx*/, uint32_t key0, uint32_t key1, uint32_t key2, uint32_t key3) {
+    int32_t idx = ext_006C4CF0(self, nullptr, key0, key1, key2, key3);
+    if (idx != -1) {
+        ext_006D2200(static_cast<uint8_t*>(self) + 0x4D0, nullptr, idx);
+    }
+    return idx;
+}
+
+extern uint8_t __fastcall sub_006C4DF0(void* self, void* /*edx*/, int32_t index) {
+    ext_006C8490(static_cast<uint8_t*>(self) + 0x168);
+    ext_006C8490(static_cast<uint8_t*>(self) + 0x290);
+    return ext_006DC370(self, nullptr, index);
+}
+
+extern bool __fastcall sub_006C4E20(void* self, void* /*edx*/, const char* targetName) {
+    ext_006C8490(static_cast<uint8_t*>(self) + 0x168);
+    ext_006C8490(static_cast<uint8_t*>(self) + 0x290);
+    return ext_006DC3C0(self, nullptr, targetName);
+}
+
+extern void __fastcall sub_006C4E50(void* self, void* /*edx*/, void* arg0) {
+    void* transformNode = ext_006DDC90(mem_00AA8CB8, 0, 0, 0);
+    bool isDefault = (mem_009251D0(mem_00AA8CB0, ext_006C9330(arg0)) == 0);
+
+    addVec3Property(self, transformNode, isDefault, mem_00AA88EC, mem_00AA8CAC, mem_00AAC100, 1, 0.0);
+    addVec3Property(self, transformNode, isDefault, mem_00AA88DC, mem_00AA8C9C, mem_00AAC108, 2, 0.0);
+    addVec3Property(self, transformNode, isDefault, mem_00AA88D0, mem_00AA8C98, mem_00AAC104, 3, 1.0);
+
+    double visVal = 1.0;
+    void* visChild = reinterpret_cast<void*>(ext_00708000(lift_field<void*>(self, 0xF0), nullptr, mem_00AA88C4));
+    if (visChild) {
+        auto** vtbl = *reinterpret_cast<void***>(visChild);
+        using GetValFn = void (__thiscall*)(void*, void*, uint32_t, uint32_t, uint32_t);
+        reinterpret_cast<GetValFn>(vtbl[0x88 / 4])(visChild, &visVal, 0, 0, 0);
+    }
+
+    void* visNode = ext_006DDC90(mem_00AA88C4, mem_00AAC0D4, 1, 0);
+    void* visValObj = ext_006CA0E0();
+    ext_006DEED0(visNode, nullptr, visValObj, 0);
+    ext_006CD330(visValObj, nullptr, static_cast<float>(visVal));
+    static constexpr float kVisColor[3] = { 0.75f, 0.0f, 0.0f };
+    ext_006CA2D0(visValObj, nullptr, kVisColor);
+    if (isDefault) {
+        ext_006DD1D0(self, nullptr, visChild, 0, visValObj);
+    }
+
+    void* container = ext_006C9360(arg0);
+    attachToContainer(container, transformNode);
+    attachToContainer(ext_006C9360(arg0), visNode);
+
+    void* f0 = lift_field<void*>(self, 0xF0);
+    int32_t count = lift_field<int32_t>(f0, 0xC0);
+    void** items = lift_field<void**>(f0, 0xD0);
+    for (int32_t i = 0; i < count; ++i) {
+        void* item = items[i];
+        if (ext_00711A50(item)) {
+            uint8_t strBuf[64];
+            ext_006B9D80(strBuf, nullptr, ext_00712000(item));
+            if (ext_006BA7E0(strBuf, nullptr, mem_00AA88EC) &&
+                ext_006BA7E0(strBuf, nullptr, mem_00AA88DC) &&
+                ext_006BA7E0(strBuf, nullptr, mem_00AA88D0) &&
+                ext_006BA7E0(strBuf, nullptr, mem_00AA88C4)) {
+                ext_006DD040(self, nullptr, item, arg0);
+            }
+            ext_006B9D70(strBuf);
+        }
+    }
+
+    void* obj158 = ext_006C3030(self);
+    if (obj158) {
+        void* obj = ext_006C3030(self);
+        auto** vtbl = *reinterpret_cast<void***>(obj);
+        using NotifyFn = void (__thiscall*)(void*, void*);
+        reinterpret_cast<NotifyFn>(vtbl[0x10 / 4])(obj, arg0);
+    }
+}
+} // namespace lift_006C4DB0
