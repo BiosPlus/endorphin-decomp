@@ -10144,3 +10144,38 @@ void __thiscall fn_0046B010(void* self, uint32_t mode, uint8_t flag) {
     }
 }
 } // namespace lift_0046B010
+
+// [0x0046BEC0]
+namespace lift_0046BEC0 {
+extern uintptr_t __cdecl ext_00594000(void);
+extern void* __thiscall ext_006AD940(void* self);
+extern int __thiscall ext_00492590(void* self);
+extern int32_t __thiscall ext_00492520(void* self, int32_t selector);
+extern bool __thiscall ext_004925D0(void* self, uint32_t mode);
+extern void __thiscall ext_0046B010(void* self, uint32_t mode, uint32_t flag);
+
+// @name dispatchSelectedAnimationField_0046BEC0
+// @class Unknown
+// @summary Looks up the active state object and, if its selection fields are valid, forwards arg0 to ext_0046B010 with mode 1 or 0 depending on ext_004925D0; otherwise returns without action.
+void __thiscall sub_0046BEC0(void* self, void* arg0)
+{
+    uintptr_t app = ext_00594000();
+    void* obj = *(void**)(app + 0x26C);
+    void* state = ext_006AD940(obj);
+
+    if ((ext_00492590(state) & 0xFF) == 0) {
+        return;
+    }
+    if (ext_00492520(state, 0) == 0) {
+        return;
+    }
+    if (ext_00492520(state, 1) == 0) {
+        return;
+    }
+    if (ext_004925D0(state, 0)) {
+        ext_0046B010(self, 1, (uint32_t)(uintptr_t)arg0);
+        return;
+    }
+    ext_0046B010(self, 0, (uint32_t)(uintptr_t)arg0);
+}
+} // namespace lift_0046BEC0
