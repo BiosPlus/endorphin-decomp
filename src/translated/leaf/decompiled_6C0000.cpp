@@ -7636,3 +7636,39 @@ extern int32_t __thiscall fn_006CAA90(void* self, uint32_t a0, uint32_t a1, uint
     return idx;
 }
 } // namespace lift_006CAA90
+
+// [0x006CEBB0]
+namespace lift_006CEBB0 {
+// @name Unknown::DeleteTimeRange
+// @class Unknown
+// @summary Finds exclusive index bounds for two timestamps and delegates range processing to ext_006CE8B0.
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern double __fastcall ext_006CAEF0(void* self, DWORD /*unused*/, int64_t target, int32_t* outIndex);
+extern uint8_t __fastcall ext_006CE8B0(void* self, DWORD /*unused*/, int32_t startIdx, int32_t endIdx);
+
+extern uint8_t __fastcall fn_006CEBB0(void* self, DWORD /*unused*/, int64_t t1, int64_t t2) {
+    if (ext_006CA6A0(self) == 0) {
+        return 0;
+    }
+
+    int32_t lastIdx = ext_006CA6A0(self) - 1;
+    double idx1 = ext_006CAEF0(self, 0, t1, nullptr);
+    double idx2 = ext_006CAEF0(self, 0, t2, &lastIdx);
+
+    double c1 = std::ceil(idx1);
+    int32_t startIdx = static_cast<int32_t>(c1);
+
+    double f2 = std::floor(idx2);
+    int32_t endIdx = static_cast<int32_t>(f2);
+
+    if (c1 == idx1) {
+        ++startIdx;
+    }
+    if (f2 == idx2) {
+        --endIdx;
+    }
+
+    return ext_006CE8B0(self, 0, startIdx, endIdx);
+}
+} // namespace lift_006CEBB0
