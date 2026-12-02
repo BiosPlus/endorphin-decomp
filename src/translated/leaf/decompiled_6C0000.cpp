@@ -8463,3 +8463,91 @@ double __thiscall fn_006CB190(void* self, int32_t idx) {
     return static_cast<double>(*reinterpret_cast<const float*>(&mem_00993838));
 }
 } // namespace lift_006CB190
+
+// [0x006CA3A0]
+namespace lift_006CA3A0 {
+// @name KeyframeTrack::SetInterpolationMode
+// @class KeyframeTrack
+// @summary Iterates keyframes in reverse, setting interpolation mode and updating tangents and range tracking.
+// @field KeyframeTrack +0x24 int32_t keyframeCount
+// @field KeyframeTrack +0x48 int32_t dirtyMinIndex
+// @field KeyframeTrack +0x4C int32_t dirtyMaxIndex
+
+
+extern void* __thiscall ext_006CA060(void* self, int32_t idx);
+extern uint8_t __thiscall ext_006C9F50(const void* self);
+extern uint32_t __thiscall ext_006C9C30(void* self);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx);
+extern double __thiscall ext_006CB190(void* self, int32_t idx);
+extern void __thiscall ext_006C9DF0(void* self, int32_t index, float value);
+extern void __thiscall ext_006C9C40(void* self, uint32_t arg);
+extern void __thiscall ext_006C9DA0(void* self, uint32_t arg);
+extern void __thiscall ext_006CC310(void* self, int32_t index, float value);
+extern void __thiscall ext_006CB8E0(void* self, int32_t index, float value);
+extern void __fastcall ext_006D03E0(void* self, void* /*edx*/, uint32_t mask, int32_t value);
+
+extern double mem_0092A278;
+
+extern void __thiscall fn_006CA3A0(void* self, uint8_t only_selected, uint32_t mode) {
+    lift_field<int32_t>(self, 0x48) = -1;
+    lift_field<int32_t>(self, 0x4C) = 0x7FFFFFFF;
+
+    int32_t edi = lift_field<int32_t>(self, 0x24);
+    if (edi <= 0) {
+        return;
+    }
+
+    int32_t idx = edi - 1;
+    while (edi > 0) {
+        if (only_selected != 0) {
+            void* kf = ext_006CA060(self, idx);
+            if (ext_006C9F50(kf) == 0) {
+                --edi;
+                --idx;
+                continue;
+            }
+        }
+
+        void* kf_check = ext_006CA060(self, idx);
+        if (ext_006C9C30(kf_check) == mode) {
+            --edi;
+            --idx;
+            continue;
+        }
+
+        float out_tangent = (edi < lift_field<int32_t>(self, 0x24))
+                                ? static_cast<float>(ext_006CBF00(self, idx))
+                                : static_cast<float>(mem_0092A278);
+
+        float in_tangent = (edi < lift_field<int32_t>(self, 0x24))
+                               ? static_cast<float>(ext_006CB190(self, edi))
+                               : static_cast<float>(mem_0092A278);
+
+        void* kf_curr = ext_006CA060(self, idx);
+        void* kf_next = (edi < lift_field<int32_t>(self, 0x24))
+                            ? ext_006CA060(self, edi)
+                            : nullptr;
+
+        ext_006C9DF0(kf_curr, 0, 0.0f);
+        ext_006C9DF0(kf_curr, 1, 0.0f);
+        ext_006C9C40(kf_curr, mode);
+        ext_006C9DA0(kf_curr, 0);
+        if (kf_next != nullptr) {
+            ext_006C9DA0(kf_next, 0);
+        }
+
+        if (edi < lift_field<int32_t>(self, 0x24)) {
+            ext_006CC310(self, idx, out_tangent);
+            ext_006CB8E0(self, edi, in_tangent);
+        }
+
+        ext_006D03E0(self, nullptr, 0x10, idx);
+        if (edi < lift_field<int32_t>(self, 0x24)) {
+            ext_006D03E0(self, nullptr, 0x10, edi);
+        }
+
+        --edi;
+        --idx;
+    }
+}
+} // namespace lift_006CA3A0
