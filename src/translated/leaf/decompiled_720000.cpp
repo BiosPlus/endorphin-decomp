@@ -10510,3 +10510,75 @@ void* __thiscall fn_00729730(void* self, void* src, uint8_t transpose_grid, uint
     return obj;
 }
 } // namespace lift_00729730
+
+// [0x0072A750]
+namespace lift_0072A750 {
+// @name sub_0072A750
+// @summary Iterates over entries in arg1, configures each via arg3's vtable, allocates and initializes a sub-object on self->field_0x00, and populates it via arg2.
+// @field Unknown +0x00 void* field_0x00
+
+
+extern int32_t __fastcall ext_0070CF00(void* self);
+extern void* __thiscall ext_0070CF10(void* self, int32_t index);
+extern int32_t __fastcall ext_006DEEC0(void* self);
+extern void* __fastcall ext_006D3880(void* self);
+extern void* __thiscall ext_0072B2D0(void* self, void* arg);
+extern void __thiscall ext_006D7970(void* self, int32_t count);
+extern void __thiscall ext_006D7990(void* self, int32_t arg);
+extern int32_t __fastcall ext_006D7AA0(void* self);
+extern void __thiscall ext_007299C0(void* self, void* obj);
+extern void __thiscall ext_00729A00(void* self, void* obj);
+extern int32_t __thiscall ext_0070CF50(void* self, int32_t index);
+extern void __thiscall ext_0070D0B0(void* self, void* obj, int32_t entry);
+
+extern void __thiscall fn_0072A750(
+    void* self,
+    void* arg1,
+    void* arg2,
+    void* arg3,
+    int32_t arg4,
+    int32_t arg5)
+{
+    int32_t count = ext_0070CF00(arg1);
+    if (count <= 0) {
+        return;
+    }
+
+    for (int32_t i = 0; i < count; ++i) {
+        void* entry = ext_0070CF10(arg1, i);
+        int32_t val = ext_006DEEC0(entry);
+        void** vtable = *reinterpret_cast<void***>(arg3);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t, int32_t, int32_t)>(vtable[0x40 / 4])(arg3, val, arg4, arg5);
+
+        void* sub = *reinterpret_cast<void**>(self);
+        void* obj = ext_006D3880(sub);
+
+        void* entry2 = ext_0070CF10(arg1, i);
+        ext_0072B2D0(obj, entry2);
+
+        vtable = *reinterpret_cast<void***>(arg3);
+        int32_t r1 = reinterpret_cast<int32_t(__thiscall*)(void*)>(vtable[0x30 / 4])(arg3);
+        vtable = *reinterpret_cast<void***>(arg3);
+        int32_t r2 = reinterpret_cast<int32_t(__thiscall*)(void*)>(vtable[0x2C / 4])(arg3);
+        ext_006D7970(obj, r1 * r2);
+        ext_006D7990(obj, 0);
+
+        vtable = *reinterpret_cast<void***>(arg3);
+        int32_t v28 = ext_006DEEC0(obj);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0x28 / 4])(arg3, v28);
+
+        vtable = *reinterpret_cast<void***>(arg3);
+        int32_t v34 = ext_006D7AA0(obj);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0x34 / 4])(arg3, v34);
+
+        ext_007299C0(self, obj);
+        ext_00729A00(self, obj);
+
+        vtable = *reinterpret_cast<void***>(arg3);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0x04 / 4])(arg3, 0);
+
+        int32_t bounded = ext_0070CF50(arg1, i);
+        ext_0070D0B0(arg2, obj, bounded);
+    }
+}
+} // namespace lift_0072A750
