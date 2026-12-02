@@ -2766,3 +2766,250 @@ bool __thiscall fn_00761720(void* self, void* arg) {
     return true;
 }
 } // namespace lift_00761720
+
+// [0x00762570]
+namespace lift_00762570 {
+// @name Unknown::serializeJointTransform_00762570
+// @class Unknown
+// @summary Serializes a joint node's name, type, properties, indices, weights, local/world transforms, optional parent-relative transform, and optional extra transform.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_007275F0(void* self, const char* key);
+extern const char* __fastcall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void __thiscall ext_007279A0(void* self, const char* s);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007283B0(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __cdecl ext_00741450(void* out, const void* pos, const void* angles, const void* scale);
+extern void __cdecl ext_006C5A50(uint8_t* out, const uint8_t* a, const uint8_t* b);
+extern void __cdecl ext_006C4440(void* out, const void* angles);
+extern void* __cdecl ext_006C81A0(void* dst, const void* src, const void* scale);
+extern void __thiscall ext_007284D0(void* self);
+extern void __cdecl ext_006C4340(void* out, double angleX, double angleY, double angleZ);
+
+static void writeMatrix16(void* writer, const char* key, const double* mat) {
+    ext_007275F0(writer, key);
+    for (int i = 0; i < 16; ++i) {
+        ext_00727FE0(writer, mat[i]);
+    }
+    ext_007283B0(writer);
+}
+
+extern uint8_t __thiscall fn_00762570(void* self, void* arg) {
+    uint8_t* node = static_cast<uint8_t*>(arg);
+    void* nameObj = lift_field<void*>(node, 0x8);
+    if (!nameObj) {
+        return 0;
+    }
+
+    auto getWriter = [&]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    void* writer = getWriter();
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AADCA0));
+    const char* nameStr = ext_006BADB0(lift_field<void*>(node, 0x8));
+    ext_006B9EC0(node + 0xC, nameStr);
+    const char* nameStr2 = ext_006BADB0(lift_field<void*>(node, 0x8));
+    ext_007279A0(writer, nameStr2);
+    ext_00728410(writer);
+
+    int32_t kind = lift_field<int32_t>(node, 0x58);
+    if (kind == 1) {
+        void* w = getWriter();
+        ext_007275F0(w, reinterpret_cast<const char*>(0x00AAE528));
+        ext_007279A0(w, reinterpret_cast<const char*>(0x00AABB6C));
+        ext_007283B0(w);
+    } else if (kind == 2) {
+        void* w = getWriter();
+        ext_007275F0(w, reinterpret_cast<const char*>(0x00AAE528));
+        ext_007279A0(w, reinterpret_cast<const char*>(0x00AAE520));
+        ext_007283B0(w);
+    }
+
+    writer = getWriter();
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAD39C));
+    int32_t prop1 = ext_006E7460(node + 0xAC);
+    ext_007279A0(writer, reinterpret_cast<const char*>(static_cast<uintptr_t>(prop1)));
+    int32_t prop2 = ext_006E7460(node + 0xF8);
+    ext_007279A0(writer, reinterpret_cast<const char*>(static_cast<uintptr_t>(prop2)));
+    ext_007283B0(writer);
+
+    writer = getWriter();
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE518));
+    int32_t count = lift_field<int32_t>(node, 0x2D0);
+    for (int32_t i = 0; i < count; ++i) {
+        int32_t* indices = lift_field<int32_t*>(node, 0x2E0);
+        ext_00727C80(writer, indices[i]);
+    }
+    ext_007283B0(writer);
+
+    writer = getWriter();
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE510));
+    count = lift_field<int32_t>(node, 0x2D0);
+    for (int32_t i = 0; i < count; ++i) {
+        double* weights = lift_field<double*>(node, 0x2F8);
+        ext_00727FE0(writer, weights[i]);
+    }
+    ext_007283B0(writer);
+
+    double pos1[3] = {
+        lift_field<double>(node, 0x148),
+        lift_field<double>(node, 0x150),
+        lift_field<double>(node, 0x158)
+    };
+    double ang1[3] = {
+        lift_field<double>(node, 0x168),
+        lift_field<double>(node, 0x170),
+        lift_field<double>(node, 0x178)
+    };
+    double scl1[3] = {
+        lift_field<double>(node, 0x188),
+        lift_field<double>(node, 0x190),
+        lift_field<double>(node, 0x198)
+    };
+    double mat1[16];
+    mat1[3] = 0.0;
+    mat1[7] = 0.0;
+    mat1[11] = 0.0;
+    mat1[15] = 1.0;
+    ext_00741450(mat1, pos1, ang1, scl1);
+
+    double pos2[3] = {
+        lift_field<double>(node, 0x1A8),
+        lift_field<double>(node, 0x1B0),
+        lift_field<double>(node, 0x1B8)
+    };
+    double ang2[3] = {
+        lift_field<double>(node, 0x1C8),
+        lift_field<double>(node, 0x1D0),
+        lift_field<double>(node, 0x1D8)
+    };
+    double scl2[3] = {
+        lift_field<double>(node, 0x1E8),
+        lift_field<double>(node, 0x1F0),
+        lift_field<double>(node, 0x1F8)
+    };
+    double mat2[16];
+    mat2[3] = 0.0;
+    mat2[7] = 0.0;
+    mat2[11] = 0.0;
+    mat2[15] = 1.0;
+    ext_00741450(mat2, pos2, ang2, scl2);
+
+    ext_006C5A50(reinterpret_cast<uint8_t*>(mat2),
+                 reinterpret_cast<const uint8_t*>(mat1),
+                 reinterpret_cast<const uint8_t*>(mat2));
+
+    writeMatrix16(getWriter(), reinterpret_cast<const char*>(0x00AA8CB8), mat1);
+    writeMatrix16(getWriter(), reinterpret_cast<const char*>(0x00AAE500), mat2);
+
+    void* parentObj = lift_field<void*>(node, 0x5C);
+    if (parentObj) {
+        writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE4F0));
+        const char* pName = ext_006BADB0(lift_field<void*>(node, 0x5C));
+        ext_006B9EC0(node + 0x60, pName);
+        const char* pName2 = ext_006BADB0(lift_field<void*>(node, 0x5C));
+        ext_007279A0(writer, pName2);
+        ext_00728410(writer);
+
+        double pos3[3] = {
+            lift_field<double>(node, 0x208),
+            lift_field<double>(node, 0x210),
+            lift_field<double>(node, 0x218)
+        };
+        double ang3[3] = {
+            lift_field<double>(node, 0x228),
+            lift_field<double>(node, 0x230),
+            lift_field<double>(node, 0x238)
+        };
+        double scl3[3] = {
+            lift_field<double>(node, 0x248),
+            lift_field<double>(node, 0x250),
+            lift_field<double>(node, 0x258)
+        };
+        double mat3[16];
+        mat3[3] = 0.0;
+        mat3[7] = 0.0;
+        mat3[11] = 0.0;
+        mat3[15] = 1.0;
+        ext_00741450(mat3, pos3, ang3, scl3);
+
+        double pos4[3] = {
+            lift_field<double>(node, 0x1A8),
+            lift_field<double>(node, 0x1B0),
+            lift_field<double>(node, 0x1B8)
+        };
+        double ang4[3] = {
+            lift_field<double>(node, 0x1C8),
+            lift_field<double>(node, 0x1D0),
+            lift_field<double>(node, 0x1D8)
+        };
+        double scl4[3] = {
+            lift_field<double>(node, 0x1E8),
+            lift_field<double>(node, 0x1F0),
+            lift_field<double>(node, 0x1F8)
+        };
+        double mat4[16];
+        mat4[3] = 0.0;
+        mat4[7] = 0.0;
+        mat4[11] = 0.0;
+        mat4[15] = 1.0;
+        ext_006C4440(mat4, ang4);
+        ext_006C81A0(mat4, mat4, scl4);
+        mat4[12] = pos4[0];
+        mat4[13] = pos4[1];
+        mat4[14] = pos4[2];
+
+        ext_006C5A50(reinterpret_cast<uint8_t*>(mat4),
+                     reinterpret_cast<const uint8_t*>(mat3),
+                     reinterpret_cast<const uint8_t*>(mat4));
+
+        writeMatrix16(getWriter(), reinterpret_cast<const char*>(0x00AA8CB8), mat4);
+
+        writer = getWriter();
+        ext_007284D0(writer);
+        ext_007283B0(writer);
+    }
+
+    if (lift_field<uint8_t>(node, 0x268) != 0) {
+        double pos5[3] = {
+            lift_field<double>(node, 0x270),
+            lift_field<double>(node, 0x278),
+            lift_field<double>(node, 0x280)
+        };
+        double ang5[3] = {
+            lift_field<double>(node, 0x290),
+            lift_field<double>(node, 0x298),
+            lift_field<double>(node, 0x2A0)
+        };
+        double scl5[3] = {
+            lift_field<double>(node, 0x2B0),
+            lift_field<double>(node, 0x2B8),
+            lift_field<double>(node, 0x2C0)
+        };
+        double mat5[16];
+        mat5[3] = 0.0;
+        mat5[7] = 0.0;
+        mat5[11] = 0.0;
+        mat5[15] = 1.0;
+        ext_006C4340(mat5, ang5[0], ang5[1], ang5[2]);
+        ext_006C81A0(mat5, mat5, scl5);
+        mat5[12] = pos5[0];
+        mat5[13] = pos5[1];
+        mat5[14] = pos5[2];
+
+        writeMatrix16(getWriter(), reinterpret_cast<const char*>(0x00AAE4E0), mat5);
+    }
+
+    writer = getWriter();
+    ext_007284D0(writer);
+    ext_007283B0(writer);
+    return 1;
+}
+} // namespace lift_00762570
