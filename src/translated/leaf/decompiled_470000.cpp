@@ -10689,3 +10689,55 @@ void __thiscall fn_0047A040(void* self, void* arg0, int32_t arg1) {
     }
 }
 } // namespace lift_0047A040
+
+// [0x00474430]
+namespace lift_00474430 {
+extern void ext_0065C640(void* self);
+extern void ext_0065F260(void* self);
+extern uint8_t ext_0046FE50(void* self);
+extern void ext_00473620(void* self, void* arg);
+extern uint8_t ext_0046FE70(void* self);
+extern void ext_0046FDE0(void* self, void* arg);
+extern void ext_00473120(void* self, int arg);
+extern void ext_0065C650(void* self);
+
+// @name Unknown::updateLocked
+// @class Unknown
+// @summary Acquires owner's critical section, updates +0xf8 object and lazy-initializes sub-objects, calls ext_00473120(1) and owner's vfunc +0x154, then unlocks.
+// @field Unknown +0x30 void* owner
+// @field Unknown +0xf8 void* field_0xf8
+void sub_00474430(void* self) {
+    char* base = reinterpret_cast<char*>(self);
+    void* owner = *reinterpret_cast<void**>(base + 0x30);
+    void** vtbl = *reinterpret_cast<void***>(owner);
+    using GetLockFn = void* (*)(void*);
+    using VoidFn = void (*)(void*);
+    void* lock = reinterpret_cast<GetLockFn>(vtbl[0x1d8 / 4])(owner);
+    ext_0065C640(lock);
+
+    ext_0065F260(*reinterpret_cast<void**>(base + 0xf8));
+
+    struct Pair {
+        int a;
+        int b;
+    };
+
+    if (ext_0046FE50(self) == 0) {
+        Pair p{0, 0};
+        ext_00473620(self, &p);
+    }
+
+    if (ext_0046FE70(self) == 0) {
+        Pair p{0, 0};
+        ext_0046FDE0(self, &p);
+    }
+
+    ext_00473120(self, 1);
+
+    owner = *reinterpret_cast<void**>(base + 0x30);
+    vtbl = *reinterpret_cast<void***>(owner);
+    reinterpret_cast<VoidFn>(vtbl[0x154 / 4])(owner);
+
+    ext_0065C650(lock);
+}
+} // namespace lift_00474430
