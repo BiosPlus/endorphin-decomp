@@ -9243,3 +9243,17 @@ void __cdecl fn_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out)
     ext_0086F0A0(inv_limbs, s_out);
 }
 } // namespace lift_0086C020
+
+// [0x0086C1D0]
+namespace lift_0086C1D0 {
+extern void __cdecl ext_0086C020(const uint8_t* curve, uint32_t* r_out, uint32_t* s_out);
+extern void __cdecl ext_0086EE60(const void* scalar_ptr, const void* base_pt, void* out_pt, const void* curve);
+
+// @name ec_gf2_sign_and_mul_0086C1D0
+// @summary Computes signature component r over GF(2^158) (r stored as five dwords in a local buffer), writes s to s_out, then scalar-multiplies base_pt by r into out_pt.
+void __cdecl sub_0086C1D0(const uint8_t* curve, const void* base_pt, void* out_pt, uint32_t* s_out) {
+    uint32_t r[5];
+    ext_0086C020(curve, r, s_out);
+    ext_0086EE60(r, base_pt, out_pt, curve);
+}
+} // namespace lift_0086C1D0
