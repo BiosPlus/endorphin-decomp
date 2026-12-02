@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <cmath>
 
 // [0x0077FAC0] sub_0077FAC0 (32 bytes)
 namespace lift_0077FAC0 {
@@ -8644,3 +8645,71 @@ extern void __thiscall fn_00772B90(void* self, void* node, uint8_t recursive) {
     }
 }
 } // namespace lift_00772B90
+
+// [0x00771240]
+namespace lift_00771240 {
+// @name SampleCurveScales
+// @summary Samples 3D scale vectors from three curves using an int64 selector, clamping near-zero vectors to (1, 1, 1), and initializes output entries.
+// @field Entry +0x00 uint32_t index
+// @field Entry +0x04 uint16_t type
+// @field Entry +0x08 uint32_t field_0x08
+// @field Entry +0x0C uint32_t field_0x0C
+// @field Entry +0x10 uint32_t field_0x10
+// @field Entry +0x14 uint32_t field_0x14
+// @field Entry +0x18 uint32_t field_0x18
+
+extern void __thiscall ext_006C9F60(void* self);
+extern void __thiscall ext_006DAB00(void* self, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7);
+extern double __thiscall ext_006CD350(void* self, int32_t lo, int32_t hi, int32_t a3);
+
+extern double mem_0098F3E0;
+extern double mem_0092A270;
+
+bool __stdcall fn_00771240(void* entries, void* scales, void* curveX, void* curveY, void* curveZ, uint32_t count) {
+    uint8_t tmp0[0x28] = {};
+    uint8_t tmp1[0x28] = {};
+    uint8_t tmp2[0x28] = {};
+    ext_006C9F60(tmp0);
+    ext_006C9F60(tmp1);
+    ext_006C9F60(tmp2);
+
+    int64_t selector = 0;
+
+    uint8_t* entry = static_cast<uint8_t*>(entries);
+    uint8_t* scale = static_cast<uint8_t*>(scales);
+
+    for (uint32_t i = 0; i < count; ++i) {
+        ext_006DAB00(&selector, 0, 0, 0, static_cast<int32_t>(i), 0, 0, 6);
+
+        int32_t lo = static_cast<int32_t>(static_cast<uint64_t>(selector) & 0xFFFFFFFFu);
+        int32_t hi = static_cast<int32_t>(static_cast<uint64_t>(selector) >> 32);
+
+        double x = ext_006CD350(curveX, lo, hi, 0);
+        double y = ext_006CD350(curveY, lo, hi, 0);
+        double z = ext_006CD350(curveZ, lo, hi, 0);
+
+        *reinterpret_cast<uint32_t*>(entry + 0x00) = i;
+        *reinterpret_cast<uint16_t*>(entry + 0x04) = 7;
+        *reinterpret_cast<uint32_t*>(entry + 0x08) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x0C) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x14) = 0;
+        *reinterpret_cast<uint32_t*>(entry + 0x18) = 0;
+
+        if (std::fabs(x) < mem_0098F3E0 && std::fabs(y) < mem_0098F3E0 && std::fabs(z) < mem_0098F3E0) {
+            x = mem_0092A270;
+            y = mem_0092A270;
+            z = mem_0092A270;
+        }
+
+        *reinterpret_cast<float*>(scale + 0x00) = static_cast<float>(x);
+        *reinterpret_cast<float*>(scale + 0x04) = static_cast<float>(z);
+        *reinterpret_cast<float*>(scale + 0x08) = static_cast<float>(y);
+
+        entry += 0x1C;
+        scale += 0x0C;
+    }
+
+    return true;
+}
+} // namespace lift_00771240
