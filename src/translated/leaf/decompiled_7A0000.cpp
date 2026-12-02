@@ -11779,3 +11779,137 @@ extern void __cdecl fn_007AE830(void* a, void* b, void* dst) {
     ext_006CA540(dst, static_cast<uint32_t>(total));
 }
 } // namespace lift_007AE830
+
+// [0x007AB760]
+namespace lift_007AB760 {
+extern double __thiscall ext_006CAEF0(void* self, int64_t target, int32_t* outIndex);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern int32_t __thiscall ext_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_t a2);
+extern double __thiscall ext_006CB190(void* self, int32_t idx);
+extern double __thiscall ext_006CBF00(void* self, int32_t idx);
+extern float __thiscall ext_006C9E80(void* self);
+extern void __thiscall ext_006C9AB0(void* self, uint32_t a1, uint32_t a2, float a3, uint32_t a4, uint32_t a5, float a6, float a7, uint32_t a8, float a9, float a10, uint32_t a11, uint32_t a12);
+extern uint8_t __thiscall ext_007AB920(void* self, void* srcTrack, void* dstTrack, int32_t start, int32_t end);
+
+// @name CurveFitter::fitRange
+// @class CurveFitter
+// @summary Initializes start and end keyframes in the destination track and recursively subdivides the curve range.
+// @field CurveFitter +0x80 uint32_t field_0x80
+extern uint8_t __thiscall fn_007AB760(void* self, void* srcTrack, void* dstTrack, int64_t startTime, int64_t endTime) {
+    lift_field<uint32_t>(self, 0x80) = 0;
+
+    int32_t startIdx = static_cast<int32_t>(std::floor(ext_006CAEF0(srcTrack, startTime, nullptr)));
+    int32_t endIdx = static_cast<int32_t>(std::ceil(ext_006CAEF0(srcTrack, endTime, nullptr)));
+
+    uint32_t startPair[2];
+    ext_006C9F00(ext_006CA020(srcTrack, startIdx), startPair);
+
+    uint32_t endPair[2];
+    ext_006C9F00(ext_006CA020(srcTrack, endIdx), endPair);
+
+    int32_t dstStartIdx = ext_006CADF0(dstTrack, startPair[0], startPair[1], 0);
+    void* dstStartEntry = ext_006CA020(dstTrack, dstStartIdx);
+    float startInTangent = static_cast<float>(ext_006CB190(srcTrack, endIdx));
+    float startOutTangent = static_cast<float>(ext_006CBF00(srcTrack, startIdx));
+    float startVal = ext_006C9E80(ext_006CA020(srcTrack, startIdx));
+    ext_006C9AB0(dstStartEntry, startPair[0], startPair[1], startVal, 0x8, 0x400, startOutTangent, startInTangent, 0, 1.0f / 3.0f, 1.0f / 3.0f, 0, 0);
+
+    int32_t dstEndIdx = ext_006CADF0(dstTrack, endPair[0], endPair[1], 0);
+    void* dstEndEntry = ext_006CA020(dstTrack, dstEndIdx);
+    float endVal = ext_006C9E80(ext_006CA020(srcTrack, endIdx));
+    ext_006C9AB0(dstEndEntry, endPair[0], endPair[1], endVal, 0x8, 0x100, 0.0f, 0.0f, 0, 1.0f / 3.0f, 1.0f / 3.0f, 0, 0);
+
+    ext_007AB920(self, srcTrack, dstTrack, startIdx, endIdx);
+    return 1;
+}
+} // namespace lift_007AB760
+
+// [0x007AB450]
+namespace lift_007AB450 {
+extern uint8_t __thiscall ext_007857A0(void* self, const uint32_t* values, int32_t count);
+extern void* __thiscall ext_007AE190(void* self);
+extern void __thiscall ext_00785450(void* self, const void* arg);
+extern void __thiscall ext_00785480(void* self, const void* arg);
+extern uint8_t __thiscall ext_007AE420(void* self, const uint32_t* items, int32_t count);
+extern void __fastcall ext_007AE1F0(void* self);
+
+extern int32_t __fastcall ext_006CA6A0(void* self);
+extern void* __thiscall ext_006E7410(void* self, uint32_t arg1, uint32_t arg2);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern uint32_t* __thiscall ext_006C9F00(void* self, uint32_t* out);
+extern double __fastcall ext_006DADE0(void* self);
+extern void* __fastcall ext_006CA140(void* self);
+extern void __fastcall ext_006CE720(void* self, void* edx, void* src, uint32_t flag);
+extern uint8_t __thiscall ext_007AB760(void* self, void* arg1, void* arg2, int64_t min_ts, int64_t max_ts);
+extern void __cdecl ext_007AE830(void* a, void* b, void* dst);
+extern void __thiscall ext_006CA250(void* self);
+
+extern double mem_0092A278;
+
+// @name fn_007AB450
+// @summary Temporarily clears flag at +0x84, calls ext_007857A0, and if the flag was set and count > 1, resamples curves using a temporary object.
+// @field Unknown +0x10 uint8_t[8] field_0x10
+// @field Unknown +0x18 uint8_t[8] field_0x18
+// @field Unknown +0x84 uint8_t field_0x84
+extern uint8_t __thiscall fn_007AB450(void* self, const uint32_t* values, int32_t count) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint8_t saved_flag = *reinterpret_cast<uint8_t*>(base + 0x84);
+    *reinterpret_cast<uint8_t*>(base + 0x84) = 0;
+
+    uint8_t result = ext_007857A0(self, values, count);
+
+    if (saved_flag != 0 && count > 1) {
+        alignas(8) uint8_t temp_obj[0x80];
+        ext_007AE190(temp_obj);
+        ext_00785450(temp_obj, base + 0x10);
+        ext_00785480(temp_obj, base + 0x18);
+        ext_007AE420(temp_obj, values, count);
+        *reinterpret_cast<uint8_t*>(base + 0x84) = saved_flag;
+        ext_007AE1F0(temp_obj);
+    }
+
+    return result;
+}
+
+extern uint8_t __thiscall fn_007AB510(void* self, void* track) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    int32_t count = ext_006CA6A0(track);
+    if (count < 2) {
+        ext_006E7410(base + 0x20, 1, 0xab080c);
+        return 0;
+    }
+
+    uint32_t buf[2];
+    void* entry0 = ext_006CA020(track, 0);
+    int64_t ts0 = *reinterpret_cast<int64_t*>(ext_006C9F00(entry0, buf));
+    int64_t self_start = *reinterpret_cast<int64_t*>(base + 0x10);
+    int64_t min_ts = (self_start > ts0) ? self_start : ts0;
+
+    void* entry_last = ext_006CA020(track, count - 1);
+    int64_t ts_last = *reinterpret_cast<int64_t*>(ext_006C9F00(entry_last, buf));
+    int64_t self_end = *reinterpret_cast<int64_t*>(base + 0x18);
+    int64_t max_ts = (self_end < ts_last) ? self_end : ts_last;
+
+    double d_max = ext_006DADE0(&max_ts);
+    double d_min = ext_006DADE0(&min_ts);
+    if (d_max - d_min <= mem_0092A278) {
+        ext_006E7410(base + 0x20, 1, 0xab07cc);
+        return 0;
+    }
+
+    alignas(8) uint8_t obj1[0x98];
+    ext_006CA140(obj1);
+    ext_006CE720(obj1, nullptr, track, 0);
+    uint8_t ok = ext_007AB760(self, track, obj1, min_ts, max_ts);
+    if (ok != 0) {
+        alignas(8) uint8_t obj2[0x98];
+        ext_006CA140(obj2);
+        ext_006CE720(obj2, nullptr, track, 1);
+        ext_007AE830(obj2, obj1, track);
+        ext_006CA250(obj2);
+    }
+    ext_006CA250(obj1);
+    return ok;
+}
+} // namespace lift_007AB450
