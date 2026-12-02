@@ -10347,3 +10347,45 @@ int64_t fn_006DADA0(int32_t mode) {
     return out[0];
 }
 } // namespace lift_006DADA0
+
+// [0x006DABA0]
+namespace lift_006DABA0 {
+// @name TimeValue::getFrameOrComponent
+// @class TimeValue
+// @summary Converts a 64-bit time value to frames for the given frame rate mode, or returns a timecode component when flag is false.
+// @field TimeValue +0x00 int64_t ticks
+
+
+extern int32_t __cdecl ext_006D98D0(void);
+extern int64_t __cdecl ext_006A7310(int64_t a, int64_t b);
+extern void __thiscall ext_006DAE30(void* self, int64_t* out0, int64_t* out1, int64_t* out2, int64_t* out3, int64_t* out4, int64_t* out5, int32_t mode);
+
+extern int64_t __thiscall fn_006DABA0(void* self, uint8_t flag, int32_t mode) {
+    if (flag != 0) {
+        if (mode == 0) {
+            mode = ext_006D98D0();
+        }
+        int64_t ticks = lift_field<int64_t>(self, 0x00);
+        switch (mode) {
+            case 1:  return ext_006A7310(ticks, 0x6E1DCB30LL);
+            case 2:  return ext_006A7310(ticks, 0x370EE598LL);
+            case 3:  return ext_006A7310(ticks, 0x1B8772CCLL);
+            case 4:  return ext_006A7310(ticks, 0x5BC37EA8LL);
+            case 5:  return ext_006A7310(ticks, 0x5BC37EA8LL);
+            case 6:  return ext_006A7310(ticks, 0x2DE1BF54LL);
+            case 7:  return ext_006A7310(ticks, 0x16F0DFAALL);
+            case 8:  return ext_006A7310(ticks, 0x02C0BEAELL);
+            case 9:  return ext_006A7310(ticks, 0x72B45E52LL);
+            case 10: return ext_006A7310(ticks, 0x395A2F29LL);
+            case 11: return ext_006A7310(ticks, 0x5BDAFD3ELL);
+            case 12: return ext_006A7310(ticks, 0x5BDAFD3ELL);
+            case 13: return ext_006A7310(ticks, 0x72D1C320LL);
+            default: return 0;
+        }
+    }
+
+    int64_t c0 = 0, c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0;
+    ext_006DAE30(self, &c0, &c1, &c2, &c3, &c4, &c5, mode);
+    return c4;
+}
+} // namespace lift_006DABA0
