@@ -8906,3 +8906,52 @@ void sub_005103B0(uint32_t* first, uint32_t* last) {
     } while (esi != last);
 }
 } // namespace lift_005103B0
+
+// [0x005107A0]
+namespace lift_005107A0 {
+extern void ext_00609850(uint32_t* first, uint32_t* mid, uint32_t* last, uint32_t a4, uint32_t a5);
+
+// @name insertionSortByDoubleAsc
+// @summary Insertion sort of pointer range by double at offset +0x20 in ascending order
+// @field Element +0x20 double field_0x20
+void sub_005107A0(uint32_t* first, uint32_t* last) {
+    if (first == last) {
+        return;
+    }
+    uint32_t* esi = first + 1;
+    if (esi == last) {
+        return;
+    }
+    uint32_t* ebx = esi + 1;
+    do {
+        uint8_t* first_elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*first));
+        uint8_t* cur_elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*esi));
+        double first_val = *reinterpret_cast<const double*>(first_elem + 0x20);
+        double cur_val = *reinterpret_cast<const double*>(cur_elem + 0x20);
+
+        if (first_val > cur_val) {
+            if (first != esi && esi != ebx) {
+                ext_00609850(first, esi, ebx, 0, 0);
+            }
+        } else {
+            uint32_t* edx = esi;
+            uint32_t* ecx = esi;
+            while (true) {
+                uint8_t* prev_elem = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*(ecx - 1)));
+                --ecx;
+                double prev_val = *reinterpret_cast<const double*>(prev_elem + 0x20);
+                if (!(prev_val > cur_val)) {
+                    break;
+                }
+                edx = ecx;
+            }
+            if (edx != esi && esi != ebx) {
+                ext_00609850(edx, esi, ebx, 0, 0);
+            }
+        }
+
+        ++esi;
+        ++ebx;
+    } while (esi != last);
+}
+} // namespace lift_005107A0
