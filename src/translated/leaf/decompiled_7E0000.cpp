@@ -6401,3 +6401,245 @@ int __cdecl sub_007E3DB0(void* pair, void* contactOut)
     return lift_field<int32_t>(outBytes, 0x1C);
 }
 } // namespace lift_007E3DB0
+
+// [0x007EA220]
+namespace lift_007EA220 {
+// @name intersectCylinderBox
+// @summary Tests and computes contact points, normal, and penetration depth between a cylinder and a box.
+// @field Frame +0x00 float[3] xAxis
+// @field Frame +0x10 float[3] yAxis
+// @field Frame +0x20 float[3] zAxis
+// @field Frame +0x30 float[3] pos
+
+
+void ext_007E4770(void* self);
+float* ext_007E51F0(void* self, float* out, const float* b);
+float* ext_007E5280(float* out, uint32_t n, const float* in);
+float* ext_007E5240(float* a, const float* b, int32_t i);
+float ext_007CA790(const float* self, const float* other);
+float ext_007FAC20(int32_t n, float* p, float tol, float ftol, uint32_t func_ptr, uint32_t dfunc_ptr);
+void ext_007EA060(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
+void* ext_007CA2F0(void* self, const void* src);
+float* ext_007CA310(float* dst, float s, const float* src);
+void ext_007E98F0(float** cursor, const float* P, float radius, float halfHeight, const float* v4, const float* v5, uint8_t flagB, float s7, float s8, const float* dirA, const float* dirB, uint8_t flagA, float scale);
+
+extern uint32_t mem_0099DE58;
+extern uint64_t mem_00933FD0;
+extern uint32_t mem_0099ECB8;
+extern float mem_0093F7B8;
+extern uint64_t mem_00997100;
+extern uint32_t mem_0099D148;
+extern double mem_0092C510;
+extern float mem_00B61F50;
+extern float mem_00B61F54;
+extern float mem_00B61F58;
+extern float mem_00B61F5C;
+extern float mem_00B61F60;
+extern float mem_00B61F64;
+extern float mem_00B61F68;
+extern float mem_00B61F6C;
+extern float mem_00B61F70;
+extern float mem_00B61F74;
+extern float mem_00968ED8;
+extern double mem_00993828;
+
+uint8_t fn_007EA220(
+    float* out_depth,
+    float* out_normal,
+    float* out_sep,
+    float** out_points_cursor,
+    uint16_t* out_flags,
+    float margin,
+    float radius,
+    float halfHeight,
+    float s7,
+    float s8,
+    const float* P,
+    float scale)
+{
+    const float* Pz = P + 8;    // [ebx + 0x20]
+    const float* Ppos = P + 12; // [ebx + 0x30]
+    const float epsSq = *reinterpret_cast<const float*>(&mem_0099ECB8);
+
+    float v_f8[3] = { -Pz[1], -Pz[0], -0.0f };
+    float v_140[3] = { 0.0f, 0.0f, 0.0f };
+
+    float lenSq = v_f8[0] * v_f8[0] + v_f8[1] * v_f8[1];
+    if (lenSq <= epsSq) {
+        v_f8[0] = 0.0f;
+        v_f8[1] = 1.0f;
+        v_f8[2] = 0.0f;
+        v_140[0] = 1.0f;
+        v_140[1] = 0.0f;
+        v_140[2] = 0.0f;
+    } else {
+        ext_007E4770(v_f8);
+        v_140[0] = Pz[1] * v_f8[2] - Pz[2] * v_f8[1];
+        v_140[1] = Pz[2] * v_f8[0] - Pz[0] * v_f8[2];
+        v_140[2] = Pz[0] * v_f8[1] - Pz[1] * v_f8[0];
+    }
+
+    float bestSep = std::fabs(Ppos[2]) - (std::fabs(v_140[2]) * s7 + std::fabs(Pz[2]) * s8 + halfHeight);
+    float bestSign = (Ppos[2] > 0.0f) ? -1.0f : 1.0f;
+    uint8_t bestAxis = 0x0C;
+    float bestOutSep = -bestSep;
+
+    if (margin <= bestSep) {
+        *out_depth = bestSep;
+        *out_sep = bestOutSep;
+        return 0;
+    }
+
+    // Axis 3: Pz
+    float dot_Pz_pos = Pz[0] * Ppos[0] + Pz[1] * Ppos[1] + Pz[2] * Ppos[2];
+    float v_11c[3] = { Pz[1], Pz[0], Pz[2] };
+    float v_110[3] = { 0.0f, 0.0f, 0.0f };
+    float xySq = v_11c[0] * v_11c[0] + v_11c[1] * v_11c[1];
+    if (xySq <= epsSq) {
+        v_11c[0] = P[4]; v_11c[1] = P[5]; v_11c[2] = P[6];
+        v_110[0] = P[0]; v_110[1] = P[1]; v_110[2] = P[2];
+    } else {
+        ext_007E4770(v_11c);
+        v_110[0] = v_11c[1];
+        v_110[1] = -v_11c[0];
+        v_110[2] = 0.0f;
+    }
+
+    float dot_Pz_v110 = std::fabs(Pz[0] * v_110[0] + Pz[1] * v_110[1] + Pz[2] * v_110[2]);
+    float sep3 = std::fabs(dot_Pz_pos) - (dot_Pz_v110 * radius + std::fabs(Pz[2]) * halfHeight + s8);
+    if (bestSep <= sep3) {
+        bestSep = sep3;
+        bestSign = (dot_Pz_pos > 0.0f) ? -1.0f : 1.0f;
+        bestAxis = 0x03;
+        bestOutSep = -sep3 - s8;
+        if (margin <= bestSep) {
+            *out_depth = bestSep;
+            *out_sep = bestOutSep;
+            return 0;
+        }
+    }
+
+    // Axis 0x0A: normalized Ppos
+    float v_84[3] = { Ppos[0], Ppos[1], Ppos[2] };
+    float pposLenSq = v_84[0] * v_84[0] + v_84[1] * v_84[1];
+    if (pposLenSq > epsSq) {
+        ext_007E4770(v_84);
+        float dot_Ppos_v84 = Ppos[0] * v_84[0] + Ppos[1] * v_84[1] + Ppos[2] * v_84[2];
+        float sepA = std::fabs(dot_Ppos_v84) - (radius + s7);
+        if (bestSep <= sepA) {
+            bestSep = sepA;
+            bestSign = (dot_Ppos_v84 > 0.0f) ? -1.0f : 1.0f;
+            bestAxis = 0x0A;
+            bestOutSep = -sepA - s8;
+            if (margin <= bestSep) {
+                *out_depth = bestSep;
+                *out_sep = bestOutSep;
+                return 0;
+            }
+        }
+    }
+
+    // Cross-edge axes (0x06, 0x09, 0x08)
+    float v_cc[3] = { Ppos[0], Ppos[1], 0.0f };
+    float v_128[3] = { 0.0f, 0.0f, 0.0f };
+    float v_14c[3] = { 0.0f, 0.0f, 0.0f };
+    if (v_cc[0] * v_cc[0] + v_cc[1] * v_cc[1] > epsSq) {
+        ext_007E4770(v_cc);
+        float* c1 = ext_007E51F0(const_cast<float*>(Pz), v_128, v_cc);
+        v_128[0] = c1[0]; v_128[1] = c1[1]; v_128[2] = c1[2];
+        if (v_128[0] * v_128[0] + v_128[1] * v_128[1] + v_128[2] * v_128[2] > epsSq) {
+            ext_007E4770(v_128);
+            float* c2 = ext_007E51F0(v_128, v_14c, Pz);
+            v_14c[0] = c2[0]; v_14c[1] = c2[1]; v_14c[2] = c2[2];
+        }
+    }
+
+    float v_104[3] = { Ppos[0], Ppos[1], 0.0f };
+    if (v_104[0] * v_104[0] + v_104[1] * v_104[1] > epsSq) {
+        ext_007E4770(v_104);
+        float v_b8[3] = { 0.0f, 0.0f, 0.0f };
+        float* sw1 = ext_007E5280(v_b8, 2, v_104);
+        float v_ac[3] = { sw1[0], sw1[1], sw1[2] };
+        if (v_ac[0] * v_ac[0] + v_ac[1] * v_ac[1] + v_ac[2] * v_ac[2] > epsSq) {
+            ext_007E4770(v_ac);
+            float v_74[3] = { 0.0f, 0.0f, 0.0f };
+            float* sw2 = ext_007E5240(v_74, v_ac, 2);
+            float dot9 = ext_007CA790(Ppos, v_104);
+            float sep9 = std::fabs(dot9) - (std::fabs(sw2[0] * v_104[0] + sw2[1] * v_104[1] + sw2[2] * v_104[2]) * radius + s7);
+            if (bestSep <= sep9) {
+                bestSep = sep9;
+                bestSign = (dot9 > 0.0f) ? -1.0f : 1.0f;
+                bestAxis = 0x09;
+                bestOutSep = -sep9 - s8;
+                if (margin <= bestSep) {
+                    *out_depth = bestSep;
+                    *out_sep = bestOutSep;
+                    return 0;
+                }
+            }
+        }
+    }
+
+    // Conjugate gradient refinement for closest point on cylinder/box
+    mem_00B61F50 = Ppos[0];
+    mem_00B61F54 = Ppos[1];
+    mem_00B61F58 = Ppos[0] * P[0] + Ppos[1] * P[1] + Ppos[2] * P[2];
+    mem_00B61F5C = Ppos[0] * P[4] + Ppos[1] * P[5] + Ppos[2] * P[6];
+    mem_00B61F60 = P[0];
+    mem_00B61F64 = P[4];
+    mem_00B61F68 = P[1];
+    mem_00B61F6C = P[5];
+    mem_00B61F70 = radius;
+    mem_00B61F74 = s7;
+
+    float cg_p[2] = { 0.0f, 0.0f };
+    ext_007FAC20(2, cg_p, mem_00968ED8, mem_00968ED8, 0x007E9580u, 0x007E9680u);
+
+    float dirA[3] = { 0.0f, 0.0f, 0.0f };
+    float dirB[3] = { 0.0f, 0.0f, 0.0f };
+    float tmp[3] = { 0.0f, 0.0f, 0.0f };
+    float orthoA[3] = { 0.0f, 0.0f, 0.0f };
+    float orthoB[3] = { 0.0f, 0.0f, 0.0f };
+    float fallback[3] = { 0.0f, 0.0f, 1.0f };
+
+    if (bestAxis == 0x01) {
+        ext_007EA060(orthoA, orthoB, fallback, const_cast<float*>(Ppos), &tmp);
+        out_normal[0] = v_104[0] * bestSign;
+        out_normal[1] = v_104[1] * bestSign;
+        out_normal[2] = v_104[2] * bestSign;
+        *out_flags = 0x0301;
+    } else if (bestAxis == 0x03) {
+        float v_48[3] = { 0.0f, 0.0f, 0.0f };
+        ext_007E5280(v_48, 2, v_cc);
+        out_normal[0] = v_cc[0] * bestSign;
+        out_normal[1] = v_cc[1] * bestSign;
+        out_normal[2] = v_cc[2] * bestSign;
+        *out_flags = 0x0303;
+    } else if (bestAxis == 0x02) {
+        ext_007CA2F0(dirA, v_104);
+        ext_007E51F0(const_cast<float*>(Pz), dirB, v_104);
+        ext_007CA310(tmp, bestSign, v_104);
+        ext_007CA2F0(out_normal, tmp);
+        *out_flags = 0x0303;
+    } else {
+        ext_007CA310(tmp, bestSign, dirA);
+        out_normal[0] = tmp[0];
+        out_normal[1] = tmp[1];
+        out_normal[2] = tmp[2];
+        float* pt = *out_points_cursor;
+        pt[0] = Ppos[0];
+        pt[1] = Ppos[1];
+        pt[2] = Ppos[2];
+        *out_points_cursor = pt + 3;
+        *out_flags = 0x0000;
+        *out_depth = bestSep;
+        *out_sep = bestOutSep;
+        return 1;
+    }
+
+    ext_007E98F0(out_points_cursor, P, radius, halfHeight, dirA, dirB, 1, s7, s8, dirA, dirB, 1, scale);
+    *out_depth = bestSep;
+    *out_sep = bestOutSep;
+    return 1;
+}
+} // namespace lift_007EA220
