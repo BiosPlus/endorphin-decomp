@@ -11780,3 +11780,77 @@ extern uint8_t __thiscall fn_0070D470(void* self, void* target, int32_t index) {
     return 1;
 }
 } // namespace lift_0070D470
+
+// [0x0070E160]
+namespace lift_0070E160 {
+// @name Unknown::replaceEntry_0070E160
+// @class Unknown
+// @summary Validates index bounds and target object, copies entry data, and replaces the matching entry in the target's vtable-dispatched container.
+// @field Unknown +0x70 int32_t field_0x70
+// @field Unknown +0x80 void** field_0x80
+// @field Unknown +0x88 int32_t field_0x88
+// @field Unknown +0x98 void** field_0x98
+// @field Unknown +0xA0 int32_t field_0xa0
+// @field Unknown +0xB0 void** field_0xb0
+// @field Unknown +0xB8 int32_t field_0xb8
+// @field Unknown +0xC8 void** field_0xc8
+
+extern int32_t __fastcall ext_006C9360(void* self);
+extern void* __thiscall ext_006B9D20(void* self, void* obj);
+extern void* __thiscall ext_006B9E60(void* self, void* arg);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __cdecl ext_006DDC90(void* arg0, uint32_t arg1, uint32_t arg2, uint32_t arg3);
+extern void __thiscall ext_006E40C0(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006B9D70(void* self);
+
+extern void __thiscall fn_0070E160(void* self, int32_t index, void* target_holder) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+
+    if (index >= *reinterpret_cast<int32_t*>(base + 0x70)) return;
+    if (index >= *reinterpret_cast<int32_t*>(base + 0x88)) return;
+    if (index >= *reinterpret_cast<int32_t*>(base + 0xA0)) return;
+    if (index >= *reinterpret_cast<int32_t*>(base + 0xB8)) return;
+
+    if (ext_006C9360(target_holder) == 0) return;
+    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(target_holder)));
+
+    uint8_t local_0c[0x4C];
+    uint8_t local_a4[0x4C];
+    uint8_t local_58[0x4C];
+
+    void** arr_98 = *reinterpret_cast<void***>(base + 0x98);
+    ext_006B9D20(local_0c, arr_98[index]);
+
+    void** arr_b0 = *reinterpret_cast<void***>(base + 0xB0);
+    ext_006B9D20(local_a4, arr_b0[index]);
+
+    void** arr_c8 = *reinterpret_cast<void***>(base + 0xC8);
+    ext_006B9D20(local_58, arr_c8[index]);
+
+    void** arr_80 = *reinterpret_cast<void***>(base + 0x80);
+    ext_006B9E60(arr_80[index], local_0c);
+
+    void** vtable = *reinterpret_cast<void***>(target);
+    int32_t key = ext_006E7460(local_58);
+    int32_t found_idx = reinterpret_cast<int32_t(__thiscall*)(void*, int32_t)>(vtable[0x28 / 4])(target, key);
+
+    if (found_idx != -1) {
+        int32_t val_0c = ext_006E7460(local_0c);
+        void* new_obj = ext_006DDC90(reinterpret_cast<void*>(static_cast<uintptr_t>(val_0c)), 0, 0, 0);
+
+        vtable = *reinterpret_cast<void***>(target);
+        int32_t item_val = reinterpret_cast<int32_t(__thiscall*)(void*, int32_t)>(vtable[0x18 / 4])(target, found_idx);
+        ext_006E40C0(new_obj, item_val, 0);
+
+        vtable = *reinterpret_cast<void***>(target);
+        reinterpret_cast<void(__thiscall*)(void*, int32_t)>(vtable[0x10 / 4])(target, found_idx);
+
+        vtable = *reinterpret_cast<void***>(target);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x08 / 4])(target, new_obj);
+    }
+
+    ext_006B9D70(local_58);
+    ext_006B9D70(local_a4);
+    ext_006B9D70(local_0c);
+}
+} // namespace lift_0070E160
