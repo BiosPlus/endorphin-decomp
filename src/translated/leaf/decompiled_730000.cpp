@@ -6313,3 +6313,66 @@ void __thiscall fn_007348E0(void* self, void* target) {
     ext_006B9D70(str1);
 }
 } // namespace lift_007348E0
+
+// [0x00736CB0]
+namespace lift_00736CB0 {
+// @name loadObjectFromReader_00736CB0
+// @summary Loads and initializes a target object's properties, transforms, and child state from reader/config subobjects at +0xAC and +0xB4.
+// @field Unknown +0xAC void* field_0xAC
+// @field Unknown +0xB4 void* field_0xB4
+
+
+extern bool __thiscall ext_00736EA0(void* self, void* target);
+extern bool __thiscall ext_00737050(void* self, void* target);
+extern bool __thiscall ext_00737A70(void* self, void* target);
+extern bool __thiscall ext_00736E20(void* self, void* target);
+extern void __thiscall ext_00737BE0(void* self, void* target);
+extern uint8_t __thiscall ext_0079D6D0(const void* self);
+extern uint8_t __thiscall ext_00738B90(void* self, void* target);
+extern void __thiscall ext_00737120(void* self, void* target);
+extern uint8_t __thiscall ext_0072CF10(void* self, int index);
+extern void __thiscall ext_007385E0(void* self, void* target);
+extern uint8_t __thiscall ext_00737000(void* self, void* target);
+extern uint8_t __thiscall ext_00738B10(void* self, void* target);
+extern void __thiscall ext_00742ED0(void* self, void* target);
+extern void __thiscall ext_00742E60(void* self, void* target);
+extern void* __thiscall ext_006C30A0(void* self);
+extern int32_t __thiscall ext_006DC460(void* self);
+extern void __thiscall ext_0070D8A0(void* self, uint32_t arg);
+
+extern bool __thiscall fn_00736CB0(void* self, void* target) {
+    ext_00736EA0(self, target);
+    ext_00737050(self, target);
+    ext_00737A70(self, target);
+    ext_00736E20(self, target);
+    ext_00737BE0(self, target);
+
+    void* reader = lift_field<void*>(self, 0xAC);
+    if (ext_0079D6D0(reader) == 0) {
+        ext_00738B90(self, target);
+    } else {
+        ext_00737120(self, target);
+        void* flagsObj = lift_field<void*>(self, 0xB4);
+        if (ext_0072CF10(flagsObj, 10) != 0) {
+            ext_007385E0(self, target);
+        }
+    }
+
+    ext_00737000(self, target);
+    ext_00738B10(self, target);
+
+    if (ext_0079D6D0(lift_field<void*>(self, 0xAC)) != 0) {
+        ext_00742ED0(self, target);
+    }
+
+    ext_00742E60(self, target);
+
+    if (ext_006C30A0(target) != nullptr && ext_0079D6D0(lift_field<void*>(self, 0xAC)) != 0) {
+        uint32_t val = static_cast<uint32_t>(ext_006DC460(target));
+        void* child = ext_006C30A0(target);
+        ext_0070D8A0(child, val);
+    }
+
+    return true;
+}
+} // namespace lift_00736CB0
