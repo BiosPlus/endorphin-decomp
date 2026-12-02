@@ -5878,3 +5878,18 @@ uint32_t fn_0077FE90(uint32_t index) {
     return lift_field<uint32_t>(table, static_cast<ptrdiff_t>(offset + 0x104u));
 }
 } // namespace lift_0077FE90
+
+// [0x0077FE70] sub_0077FE70 (32 bytes)
+namespace lift_0077FE70 {
+// Known callee 0x007802A0: InitParameterTable (Initializes the global parameter descriptor table once if not already initialized and returns its base pointer.)
+extern void* ext_007802A0();
+// Known callee 0x00780160: findItemIndexByName (Searches an array of 0x130-byte entries for a matching name string at +0x04 and returns its index or -1.)
+extern int32_t ext_00780160(void* self, const char* name);
+
+// @name findParameterIndexByName
+// @summary Gets the parameter table base via InitParameterTable and returns the index of the entry matching the given name, or -1.
+int32_t fn_0077FE70(const char* name) {
+    void* table = ext_007802A0();
+    return ext_00780160(table, name);
+}
+} // namespace lift_0077FE70
