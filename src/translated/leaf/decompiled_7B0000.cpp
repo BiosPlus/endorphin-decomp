@@ -14181,3 +14181,85 @@ void fn_007B8C70(uint32_t root) {
     ext_007B7110(foundNode);
 }
 } // namespace lift_007B8C70
+
+// [0x007B94E0] sub_007B94E0 (290 bytes)
+namespace lift_007B94E0 {
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern void ext_007B2CA0(void** slot, DWORD value);
+extern void ext_007B2E50(void* list, void* node);
+extern void* ext_007B3CB0(void** slot, uint32_t value);
+extern char* ext_007B2480(const char* src);
+extern void* ext_007B3CF0(void* chunk);
+
+extern uint8_t mem_00B61219;
+extern const char mem_00B5D2C0[];
+
+// @name Chunk3DS::setKeyframeRevision
+// @class Chunk3DS
+// @summary Resolves or creates the 3DS KFDATA (0xB000) and KFHDR (0xB00A) chunks, initializing default filename and anim length if new, then sets the revision word from mode 0..3.
+// @field Chunk3DS +0x00 uint32_t chunkId
+// @field KFHdrData +0x00 uint16_t revision
+// @field KFHdrData +0x04 char* filename
+// @field KFHdrData +0x08 uint32_t animLength
+void fn_007B94E0(void* slot, uint32_t mode) {
+    void* ctx = slot;
+
+    if (slot == nullptr) {
+        ext_007AA510(2);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    if (*static_cast<void**>(ctx) == nullptr) {
+        ext_007AA510(5);
+        if (mem_00B61219 == 0) {
+            return;
+        }
+    }
+
+    void* node = *static_cast<void**>(ctx);
+    uint32_t tag = *static_cast<uint32_t*>(node);
+    if (tag != 0x4D4D && tag != 0xC23D) {
+        return;
+    }
+
+    ext_007B2D80(node, 0xB000, &slot);
+    if (slot == nullptr) {
+        ext_007B2CA0(&slot, 0xB000);
+        ext_007B2E50(*static_cast<void**>(ctx), slot);
+    }
+
+    void* hdrChunk = nullptr;
+    ext_007B2D80(slot, 0xB00A, &hdrChunk);
+
+    void* data = nullptr;
+    if (hdrChunk == nullptr) {
+        data = ext_007B3CB0(&hdrChunk, 0xB00A);
+        char* dup = ext_007B2480(mem_00B5D2C0);
+        lift_field<char*>(data, 0x04) = dup;
+        lift_field<uint32_t>(data, 0x08) = 0x1E;
+        ext_007B2E50(slot, hdrChunk);
+    } else {
+        data = ext_007B3CF0(hdrChunk);
+    }
+
+    switch (mode) {
+    case 0:
+        *static_cast<uint16_t*>(data) = 1;
+        break;
+    case 1:
+        *static_cast<uint16_t*>(data) = 2;
+        break;
+    case 2:
+        *static_cast<uint16_t*>(data) = 5;
+        break;
+    case 3:
+        *static_cast<uint16_t*>(data) = 6;
+        break;
+    default:
+        break;
+    }
+}
+} // namespace lift_007B94E0
