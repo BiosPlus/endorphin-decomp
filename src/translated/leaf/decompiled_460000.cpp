@@ -10209,3 +10209,124 @@ extern void __thiscall fn_00463F00(void* self) {
     mem_009242F4(cstring_buf);
 }
 } // namespace lift_00463F00
+
+// [0x00461750]
+namespace lift_00461750 {
+// Known callee 0x006A64F0: thunk_MFC80_ord_3110 (IAT jump thunk forwarding to MFC80!ord_3110.)
+extern void* __thiscall ext_006A64F0(void* self, void* out, uint32_t a, uint32_t b, uint32_t c);
+// Callee 0x007E5230 (3B): one-shot init on the MD5 target object.
+extern void __thiscall ext_007E5230(void* self);
+// Known callee 0x006781F0: Unknown::md5HexAssign_006781F0
+extern void __thiscall ext_006781F0(void* self, void* a2, void* a3);
+// Known callee 0x006A64F6: thunk_MFC80_ord_6306 (IAT jump thunk forwarding to MFC80!ord_6306.)
+extern void __thiscall ext_006A64F6(void* self, uint32_t a, uint32_t b, const char* c);
+// Callee 0x0093A... AddCharacterDialog::vfunc_3 (1B)
+extern void __thiscall ext_00493D90(void* self);
+
+// .rdata / data globals
+extern uint32_t mem_0093A074;
+extern uint32_t mem_0093A068;
+extern int mem_00AD6BC8;
+extern char mem_0092F150;   // "-" literal
+
+// IAT slots (indirect calls through pointer value stored at each address)
+extern void* mem_009242FC;  // MFC80!ord_310  (CString::CString())
+extern void* mem_009242F4;  // MFC80!ord_578  (~CString)
+extern void* mem_009244D4;  // MFC80!ord_781  (CString::operator=)
+extern void* mem_00924858;  // MFC80!ord_3934 (CString::IsEmpty)
+extern void* mem_00924300;  // MFC80!ord_876  (CString::operator LPCSTR)
+extern void* mem_00924FE8;  // MSVCP80 std::basic_string() ctor
+extern void* mem_00924FF4;  // MSVCP80 ~std::basic_string()
+extern void* mem_00924FF8;  // MSVCP80 std::basic_string::assign(const char*)
+extern void* mem_00924FF0;  // MSVCP80 std::basic_string::c_str()
+extern void* mem_00924ED0;  // MSVCP80 std::basic_string::operator+=(const char*)
+extern void* mem_00925840;  // ole32!CoCreateGuid
+extern void* mem_00925230;  // MSVCR80!_itoa
+
+// @name Unknown::buildGuidHexAndHash_00461750
+// @summary Formats a freshly created GUID as a hyphenated string; if the stored CString is empty and the mode flag is zero, copies that CString into the std::string at self, otherwise hashes the GUID string via md5HexAssign and forwards the result through the MFC80 formatting thunks.
+extern void __stdcall fn_00461750(void* self, uint32_t mode) {
+    using CStrCtor = void(__thiscall*)(void*);
+    using CStrDtor = void(__thiscall*)(void*);
+    using CStrAssign = void(__thiscall*)(void*, void*);
+    using CStrIsEmpty = uint8_t(__thiscall*)(void*);
+    using CStrToCStr = const char*(__thiscall*)(void*);
+    using StrCtor = void(__thiscall*)(void*);
+    using StrDtor = void(__thiscall*)(void*);
+    using StrAssign = void*(__thiscall*)(void*, const char*);
+    using StrCStr = const char*(__thiscall*)(void*);
+    using StrAppend = void*(__thiscall*)(void*, const char*);
+    using CoCreateGuidFn = int32_t(__stdcall*)(void*);
+    using ItoaFn = char*(__cdecl*)(int, char*, int);
+
+    struct Guid {
+        uint32_t Data1;
+        uint16_t Data2;
+        uint16_t Data3;
+        uint8_t Data4[8];
+    };
+
+    // Local MFC CString (4 bytes) and std::string (0x1C bytes) objects.
+    alignas(8) unsigned char cstrA[0x4];
+    alignas(8) unsigned char cstrTmp[0x4];
+    alignas(8) unsigned char strT[0x1C];
+    alignas(8) unsigned char strK[0x1C];
+    Guid guid{};
+    char buf[0x10];
+
+    (*reinterpret_cast<CStrCtor*>(&mem_009242FC))(cstrA);
+
+    const uint32_t v074 = mem_0093A074;
+    const uint32_t v068 = mem_0093A068;
+    void* tmpRet = ext_006A64F0(&mem_00AD6BC8, cstrTmp, v068, v074, 0);
+    (*reinterpret_cast<CStrAssign*>(&mem_009244D4))(cstrA, tmpRet);
+    (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(cstrTmp);
+
+    const uint8_t empty = (*reinterpret_cast<CStrIsEmpty*>(&mem_00924858))(cstrA);
+    if (empty == 0 && static_cast<uint8_t>(mode) == 0) {
+        const char* s = (*reinterpret_cast<CStrToCStr*>(&mem_00924300))(cstrA);
+        (*reinterpret_cast<StrAssign*>(&mem_00924FF8))(self, s);
+        (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(cstrA);
+        return;
+    }
+
+    (*reinterpret_cast<StrCtor*>(&mem_00924FE8))(strT);
+
+    CoCreateGuidFn coCreateGuid = reinterpret_cast<CoCreateGuidFn>(mem_00925840);
+    coCreateGuid(&guid);
+
+    ItoaFn itoa_ = reinterpret_cast<ItoaFn>(mem_00925230);
+    const char* dash = &mem_0092F150;
+
+    itoa_(static_cast<int>(guid.Data1), buf, 16);
+    (*reinterpret_cast<StrAssign*>(&mem_00924FF8))(strT, buf);
+
+    itoa_(static_cast<int>(guid.Data2), buf, 16);
+    (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, dash);
+    (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, buf);
+
+    itoa_(static_cast<int>(guid.Data3), buf, 16);
+    (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, dash);
+    (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, buf);
+
+    (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, dash);
+    for (int i = 0; i < 8; ++i) {
+        if (i == 2) {
+            (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, dash);
+        }
+        itoa_(static_cast<int>(guid.Data4[i]), buf, 16);
+        (*reinterpret_cast<StrAppend*>(&mem_00924ED0))(strT, buf);
+    }
+
+    ext_007E5230(strK);
+    ext_006781F0(strK, strT, self);
+
+    const char* selfCStr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(self);
+    ext_006A64F6(&mem_00AD6BC8, v068, v074, selfCStr);
+
+    ext_00493D90(strK);
+
+    (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(strT);
+    (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(cstrA);
+}
+} // namespace lift_00461750
