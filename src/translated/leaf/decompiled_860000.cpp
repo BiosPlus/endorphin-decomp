@@ -10607,3 +10607,123 @@ static void fn_0086B2E0_initMod317Tables() {
     *reinterpret_cast<int16_t*>(&mem_00BC7884) = static_cast<int16_t>(ext_0086B2A0(0x9Du));
 }
 } // namespace lift_0086B2A0
+
+// [0x0086F930]
+namespace lift_0086F930 {
+extern void ext_0086F000(uint32_t* dst);
+extern void ext_0086F020(const uint32_t* src, uint32_t* dst);
+extern void ext_0086F0E0(uint32_t* limbs);
+extern void ext_0086F160(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F1A0(const uint32_t* a, const uint32_t* b, uint32_t* out);
+extern void ext_0086F240(const uint32_t* dividend, const uint32_t* divisor, uint32_t* quotient, uint32_t* remainder);
+extern void ext_0086F8F0(uint32_t* arr);
+
+// @name gcdLimbArrays20
+// @summary Computes the greatest common divisor of two 20-limb 16-bit-limb numbers using binary GCD (Stein's algorithm).
+void fn_0086F930(const uint32_t* a, const uint32_t* b, uint32_t* out) {
+    uint32_t t[20];
+    uint32_t u[20];
+    uint32_t v[20];
+
+    ext_0086F020(a, u);
+    int16_t shift = 0;
+    ext_0086F020(b, v);
+
+    while ((u[19] & 1u) == 0u && (v[19] & 1u) == 0u) {
+        ++shift;
+        ext_0086F8F0(u);
+        ext_0086F8F0(v);
+    }
+
+    int16_t sign;
+    if ((u[19] & 1u) != 0u) {
+        sign = -1;
+        ext_0086F020(v, t);
+    } else {
+        sign = 1;
+        ext_0086F020(u, t);
+    }
+
+    auto is_nonzero = [](const uint32_t* arr) -> bool {
+        uint32_t acc = 0;
+        for (int i = 19; i >= 0; --i) {
+            acc |= arr[i];
+        }
+        return acc != 0;
+    };
+
+    while (is_nonzero(t)) {
+        while ((t[19] & 1u) == 0u) {
+            ext_0086F8F0(t);
+        }
+
+        if (sign > 0) {
+            ext_0086F020(t, u);
+        } else {
+            ext_0086F020(t, v);
+        }
+
+        sign = 1;
+        ext_0086F160(u, v, t);
+        if ((t[0] & 0x8000u) != 0u) {
+            sign = -1;
+            ext_0086F0E0(t);
+        }
+    }
+
+    ext_0086F020(u, out);
+
+    while (static_cast<uint32_t>(static_cast<int32_t>(shift)) > 16u) {
+        for (int i = 0; i < 19; ++i) {
+            out[i] = out[i + 1];
+        }
+        out[19] = 0;
+        shift = static_cast<int16_t>(shift - 16);
+    }
+
+    uint32_t carry = 0;
+    while (shift > 0) {
+        for (int i = 19; i >= 0; --i) {
+            uint32_t val = (out[i] << 1) | carry;
+            carry = (val & 0x10000u) >> 16;
+            out[i] = val & 0xFFFFu;
+        }
+        --shift;
+    }
+}
+
+// Trailing adjacent function in the disassembled range [0x0086FB20..0x0086FC54]:
+// Modular exponentiation (base^exp mod modulus) for 20-limb 16-bit-limb numbers.
+void fn_0086FB20(const uint32_t* base, const uint32_t* exp, const uint32_t* modulus, uint32_t* out) {
+    uint32_t b[20];
+    uint32_t e[20];
+    uint32_t res[20];
+    uint32_t prod[20];
+    uint32_t quot[20];
+
+    ext_0086F020(exp, e);
+    ext_0086F000(res);
+    res[19] = 1;
+    ext_0086F020(base, b);
+
+    auto is_nonzero = [](const uint32_t* arr) -> bool {
+        uint32_t acc = 0;
+        for (int i = 19; i >= 0; --i) {
+            acc |= arr[i];
+        }
+        return acc != 0;
+    };
+
+    while (is_nonzero(e)) {
+        if ((e[19] & 1u) != 0u) {
+            ext_0086F1A0(res, b, prod);
+            ext_0086F240(prod, modulus, quot, res);
+        }
+        ext_0086F8F0(e);
+        ext_0086F1A0(b, b, prod);
+        ext_0086F240(prod, modulus, quot, b);
+    }
+
+    ext_0086F020(res, out);
+}
+} // namespace lift_0086F930
