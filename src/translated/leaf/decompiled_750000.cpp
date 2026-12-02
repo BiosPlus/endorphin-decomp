@@ -7367,3 +7367,78 @@ bool __thiscall fn_0075B3A0(void* self, void* arg)
     return true;
 }
 } // namespace lift_0075B3A0
+
+// [0x00757010]
+namespace lift_00757010 {
+struct TempStr00757010 {
+    uint8_t data[0x4C];
+};
+
+struct NodeArray00757010 {
+    int32_t count;
+    uint8_t data[0x10];
+};
+
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void* __thiscall ext_006B99C0(void* self);
+extern void __thiscall ext_006E8D10(void* self, void* outArray, uint32_t targetType, uint8_t recursive);
+extern void __thiscall ext_007275F0(void* self, const char* name);
+extern void __thiscall ext_00728410(void* self);
+extern int32_t __thiscall ext_006BC380(void* self);
+extern bool __thiscall ext_0075B3A0(void* self, void* arg);
+extern void* __thiscall ext_006D59B0(void* self, uint32_t index);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_0072FD70(void* self, TempStr00757010 tmp);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_006D2160(void* self);
+
+extern const char mem_00AAD45C[];
+extern const char mem_00AAD440[];
+
+// @name Unknown::serializeSwitcher_00757010
+// @class Unknown
+// @summary Collects type-7 nodes recursively and serializes a "Switcher" section with "CameraIndexName" entries to the writer at +0xAC.
+// @field Unknown +0xAC void* field_0xAC
+extern bool __thiscall fn_00757010(void* self, void* arg) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    auto getTarget = [base]() -> void* {
+        uint8_t* ptr = lift_field<uint8_t*>(base, 0xAC);
+        return ptr + 0x4;
+    };
+
+    NodeArray00757010 arr = {};
+    ext_006D2130(&arr, 0x10, 4);
+
+    void* root = ext_006B99C0(arg);
+    ext_006E8D10(root, &arr, 7, 1);
+
+    if (arr.count != 0) {
+        ext_007275F0(getTarget(), mem_00AAD45C);
+        ext_00728410(getTarget());
+
+        int32_t val = ext_006BC380(arg);
+        ext_0075B3A0(self, reinterpret_cast<void*>(static_cast<intptr_t>(val)));
+
+        ext_007275F0(getTarget(), mem_00AAD440);
+
+        for (int32_t i = 0; i < arr.count; ++i) {
+            void** itemPtr = static_cast<void**>(ext_006D59B0(&arr, static_cast<uint32_t>(i)));
+            void* item = *itemPtr;
+            const char* name = ext_006BADB0(item);
+
+            TempStr00757010 tmp = {};
+            ext_006B9D80(&tmp, name);
+            ext_0072FD70(getTarget(), tmp);
+        }
+
+        ext_007283B0(getTarget());
+        ext_007284D0(getTarget());
+        ext_007283B0(getTarget());
+    }
+
+    ext_006D2160(&arr);
+    return true;
+}
+} // namespace lift_00757010
