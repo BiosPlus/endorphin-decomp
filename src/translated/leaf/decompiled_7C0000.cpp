@@ -1691,46 +1691,6 @@ void fn_007CDB70(void* self) {
 }
 } // namespace lift_007CDB70
 
-// [0x007CC970]
-namespace lift_007CC970 {
-// @name destroyGeometryObject
-// @summary Destroys a geometry object by warning if its reference count is non-zero, invoking its type destructor, and freeing its memory.
-// @field GeometryObject +0x00 uint32_t typeAndRefCount
-// @field GeometryObject +0x0C void* context
-// @field GeometryContext +0x20 void* typeTable
-// @field GeometryContext +0xB0 void* allocator
-// @field GeometryAllocator +0x10 void(*)(void*) freeFn
-
-
-void ext_007D58E0(int32_t level, void* allocator, const void* msg);
-uint32_t ext_007CC9C0(const uint32_t* ptr);
-extern const uint8_t mem_0099DD3C[];
-extern const char mem_009548E8[];
-extern const char mem_0099D228[];
-
-extern void sub_007CC970(void* obj) {
-    (void)mem_009548E8;
-    (void)mem_0099D228;
-
-    if (ext_007CC9C0(reinterpret_cast<const uint32_t*>(obj)) != 0u) {
-        void* context = lift_field<void*>(obj, 0x0C);
-        void* allocator = lift_field<void*>(context, 0xB0);
-        ext_007D58E0(0, allocator, mem_0099DD3C);
-    }
-
-    uint32_t typeId = lift_field<uint32_t>(obj, 0x00) & 0xFFu;
-    void* context = lift_field<void*>(obj, 0x0C);
-    uint8_t* typeTable = lift_field<uint8_t*>(context, 0x20);
-    auto destroyFn = *reinterpret_cast<void (**)(void*)>(typeTable + static_cast<uintptr_t>(typeId) * 40u);
-    destroyFn(obj);
-
-    context = lift_field<void*>(obj, 0x0C);
-    void* allocator = lift_field<void*>(context, 0xB0);
-    auto freeFn = lift_field<void (*)(void*)>(allocator, 0x10);
-    freeFn(obj);
-}
-} // namespace lift_007CC970
-
 // [0x007CD960]
 namespace lift_007CD960 {
 // @name QuaternionToMatrix3x4
@@ -11094,3 +11054,39 @@ void fn_007C3C40(void* self) {
     *reinterpret_cast<uint16_t*>(state + 0x48c) = 1;
 }
 } // namespace lift_007C3C40
+
+// [0x007CC970] sub_007CC970 (80 bytes)
+namespace lift_007CC970 {
+extern void ext_007D58E0(uint32_t arg0, void* ctx, const char* fmt);
+extern int mem_0099DD3C;
+
+// @name dispatchByLowByteAndFinalize_007CC970
+// @summary Logs a level-1 message if the upper 24 bits of field_0x00 are non-zero, then invokes a table handler indexed by the low byte of field_0x00 and a finalization callback on field_0x0C->field_0xB0.
+// @field Unknown +0x00 uint32_t field_0x00 (low byte indexes 40-byte handler table; upper 24 bits trigger logging if non-zero)
+// @field Unknown +0x0C void* field_0x0C (context object holding handler table at +0x20 and callback object at +0xB0)
+void fn_007CC970(void* self) {
+    if (self == nullptr) {
+        return;
+    }
+
+    using HandlerFn = void (*)(void*);
+
+    uint32_t flags = lift_field<uint32_t>(self, 0x00);
+    if ((flags & 0xFFFFFF00u) != 0) {
+        void* ctx = lift_field<void*>(self, 0x0C);
+        void* log_ctx = lift_field<void*>(ctx, 0xB0);
+        ext_007D58E0(0, log_ctx, reinterpret_cast<const char*>(&mem_0099DD3C));
+    }
+
+    uint32_t index = lift_field<uint32_t>(self, 0x00) & 0xFFu;
+    void* ctx = lift_field<void*>(self, 0x0C);
+    void* table = lift_field<void*>(ctx, 0x20);
+    HandlerFn handler = lift_field<HandlerFn>(table, index * 40u);
+    handler(self);
+
+    ctx = lift_field<void*>(self, 0x0C);
+    void* cb_obj = lift_field<void*>(ctx, 0xB0);
+    HandlerFn finalize = lift_field<HandlerFn>(cb_obj, 0x10);
+    finalize(self);
+}
+} // namespace lift_007CC970

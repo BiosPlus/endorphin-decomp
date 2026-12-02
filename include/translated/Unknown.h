@@ -127,6 +127,7 @@ struct Unknown_Fields {
     // +0x0   void* vtable (dereferenced; slot +0x14 is queried for the count n)  (evidence: 0x007202F0) // CONFLICT: multiple definitions at +0x0
     // +0x0   std::string              name  (evidence: 0x00680C10) // CONFLICT: multiple definitions at +0x0
     // +0x0   uint32_t                 next_or_head  (evidence: 0x00783820) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t field_0x00 (low byte indexes 40-byte handler table; upper 24 bits trigger logging if non-zero)  (evidence: 0x007CC970) // CONFLICT: multiple definitions at +0x0
     // +0x0   void* field_0x00 (object pointer; *self is the slot released via free and nulled)  (evidence: 0x007ACAC0) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    obj  (evidence: 0x007F5950) // CONFLICT: multiple definitions at +0x0
     // +0x0   void*                    object  (evidence: 0x00493EA0, 0x00666170) // CONFLICT: multiple definitions at +0x0
@@ -633,6 +634,7 @@ struct Unknown_Fields {
     // +0xA   uint8_t                  field_0x0a  (evidence: 0x006F8CF0)
     // +0xC   uint32_t field_0x0C      (slot[0])  (evidence: 0x00553A30) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* treeField_0x0C     (zeroed)  (evidence: 0x0059B250) // CONFLICT: multiple definitions at +0xC
+    // +0xC   void* field_0x0C (context object holding handler table at +0x20 and callback object at +0xB0)  (evidence: 0x007CC970) // CONFLICT: multiple definitions at +0xC
     // +0xC   DWORD field_0x0C (capacity; written to 0)  (evidence: 0x0043E640) // CONFLICT: multiple definitions at +0xC
     // +0xC   void* handler (handler pointer at table[kind*40 + 0x0C])  (evidence: 0x007D5B30) // CONFLICT: multiple definitions at +0xC
     // +0xC   uint32_t elem_f0c (read through the element pointer returned by GetElement24Ptr)  (evidence: 0x00803C40) // CONFLICT: multiple definitions at +0xC
