@@ -1928,3 +1928,42 @@ uintptr_t fn_00872650(void* reader) {
     return node;
 }
 } // namespace lift_00872650
+
+// [0x00872510]
+namespace lift_00872510 {
+// @name XmlNode::parseChildOrClosingTag
+// @class XmlNode
+// @summary Parses a closing tag (returning true) or a child markup/comment/PI/element node (attaching it and returning false), or throws 0xE on failure.
+
+extern uint8_t __thiscall ext_008715E0(void* self, void* cursor);
+extern void* __cdecl ext_00871330(void* cursor, void* parent);
+extern void __thiscall ext_00640240(void* self, void* child);
+extern void* __cdecl ext_008714E0(void* cursor, void* parent);
+extern void* __cdecl ext_00871A70(void* cursor, void* parent);
+extern void* __cdecl ext_00872490(void* cursor, void* parent);
+extern void __thiscall ext_00870E40(void* cursor, uint32_t code);
+
+bool __thiscall fn_00872510(void* self, void* cursor) {
+    if (ext_008715E0(self, cursor)) {
+        return true;
+    }
+
+    void* node = ext_00871330(cursor, self);
+    if (!node) {
+        node = ext_008714E0(cursor, self);
+    }
+    if (!node) {
+        node = ext_00871A70(cursor, self);
+    }
+    if (!node) {
+        node = ext_00872490(cursor, self);
+    }
+    if (node) {
+        ext_00640240(self, node);
+        return false;
+    }
+
+    ext_00870E40(cursor, 0xE);
+    return false;
+}
+} // namespace lift_00872510
