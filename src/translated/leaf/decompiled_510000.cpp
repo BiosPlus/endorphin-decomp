@@ -6457,3 +6457,41 @@ void fn_0051EAC0(void* self) {
     }
 }
 } // namespace lift_0051EAC0
+
+// [0x0051E3D0]
+namespace lift_0051E3D0 {
+extern void ext_0051E360(void*);
+extern void* ext_00680800(void*);
+extern void ext_0051E1A0(void*, void*, uint32_t, void*, uint32_t, void*);
+extern uintptr_t mem_00925134;
+
+// @name sub_0051E3D0
+// @summary Initializes or updates state, optionally invokes sub_0051E360 or sub_0051E1A0, and tail-calls ExprParser::initStaticRegistries_00680800.
+// @field Self +0x04 uint32_t field_0x04
+// @field Self +0x09 uint8_t field_0x09
+// @field Self +0x0C void field_0x0C
+// @field Self +0x140 void field_0x140
+void* __thiscall sub_0051E3D0(void* self) {
+    uint8_t* base = static_cast<uint8_t*>(self);
+    uint32_t state = *reinterpret_cast<uint32_t*>(base + 0x4);
+    *reinterpret_cast<uint8_t*>(base + 0x9) = 1;
+
+    if (state == 1) {
+        ext_0051E360(self);
+    } else {
+        uint8_t* esi = base + 0x140;
+        uint32_t edi = *reinterpret_cast<uint32_t*>(esi + 0x8);
+        if (*reinterpret_cast<uint32_t*>(esi + 0x4) > edi) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+        uint32_t ebp = *reinterpret_cast<uint32_t*>(esi + 0x4);
+        if (ebp > *reinterpret_cast<uint32_t*>(esi + 0x8)) {
+            reinterpret_cast<void(*)()>(mem_00925134)();
+        }
+        uint32_t local_var = 0;
+        ext_0051E1A0(&local_var, esi, ebp, esi, edi, reinterpret_cast<void*>(0x0051E3D0));
+    }
+
+    return ext_00680800(base + 0xC);
+}
+} // namespace lift_0051E3D0
