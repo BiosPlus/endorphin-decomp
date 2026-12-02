@@ -9,11 +9,13 @@
 namespace lifted_layout {
 struct deflate_state_Fields {
     // +0x0   void*                    strm  (evidence: 0x007C1B00)
-    // +0x4   int32_t                  status  (evidence: 0x007C1B00)
-    // +0x8   uint8_t*                 pending_buf  (evidence: 0x007C1B00)
-    // +0x14  uint32_t                 pending  (evidence: 0x007C1B00)
-    // +0x18  int32_t                  wrap  (evidence: 0x007C1B00)
-    // +0x20  int32_t                  last_flush  (evidence: 0x007C1B00)
+    // +0x4   int32_t                  status  (evidence: 0x007C19A0, 0x007C1B00)
+    // +0x8   uint8_t*                 pending_buf  (evidence: 0x007C1B00) // CONFLICT: multiple definitions at +0x8
+    // +0x8   void*                    pending_buf  (evidence: 0x007C19A0) // CONFLICT: multiple definitions at +0x8
+    // +0x10  void*                    pending_out  (evidence: 0x007C19A0)
+    // +0x14  uint32_t                 pending  (evidence: 0x007C19A0, 0x007C1B00)
+    // +0x18  int32_t                  wrap  (evidence: 0x007C19A0, 0x007C1B00)
+    // +0x20  int32_t                  last_flush  (evidence: 0x007C19A0, 0x007C1B00)
     // +0x24  uint32_t                 w_size  (evidence: 0x007C27C0)
     // +0x28  int32_t                  w_bits  (evidence: 0x007C1B00)
     // +0x2C  uint32_t                 w_mask  (evidence: 0x007C27C0)

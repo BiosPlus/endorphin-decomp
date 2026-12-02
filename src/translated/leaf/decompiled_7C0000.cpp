@@ -10312,3 +10312,64 @@ extern void __cdecl fn_007C3BD0(void* obj) {
     ext_007C3C40(obj);
 }
 } // namespace lift_007C3BD0
+
+// [0x007C19A0]
+namespace lift_007C19A0 {
+// @name deflateReset
+// @summary Resets zlib deflate stream and internal state without freeing memory
+// @field z_stream +0x08 uint32_t total_in
+// @field z_stream +0x14 uint32_t total_out
+// @field z_stream +0x18 void* msg
+// @field z_stream +0x1C void* state
+// @field z_stream +0x20 void* zalloc
+// @field z_stream +0x24 void* zfree
+// @field z_stream +0x2C int32_t data_type
+// @field z_stream +0x30 uint32_t adler
+// @field deflate_state +0x04 int32_t status
+// @field deflate_state +0x08 void* pending_buf
+// @field deflate_state +0x10 void* pending_out
+// @field deflate_state +0x14 uint32_t pending
+// @field deflate_state +0x18 int32_t wrap
+// @field deflate_state +0x20 int32_t last_flush
+
+
+extern uint32_t ext_007C38C0(uint32_t crc, const uint8_t* buf, uint32_t len);
+extern uint32_t ext_007C3790(uint32_t adler, const uint8_t* buf, uint32_t len);
+extern void ext_007C3BD0(void* state);
+extern uint32_t ext_007C20C0(void* state);
+
+extern int32_t __cdecl fn_007C19A0(void* strm) {
+    if (!strm) {
+        return -2;
+    }
+    void* state = lift_field<void*>(strm, 0x1C);
+    if (!state || !lift_field<void*>(strm, 0x20) || !lift_field<void*>(strm, 0x24)) {
+        return -2;
+    }
+
+    lift_field<uint32_t>(strm, 0x14) = 0;
+    lift_field<uint32_t>(strm, 0x08) = 0;
+    lift_field<void*>(strm, 0x18) = nullptr;
+    lift_field<int32_t>(strm, 0x2C) = 2;
+
+    lift_field<uint32_t>(state, 0x14) = 0;
+    lift_field<void*>(state, 0x10) = lift_field<void*>(state, 0x08);
+
+    int32_t wrap = lift_field<int32_t>(state, 0x18);
+    if (wrap < 0) {
+        wrap = -wrap;
+        lift_field<int32_t>(state, 0x18) = wrap;
+    }
+
+    lift_field<int32_t>(state, 0x04) = (wrap == 0) ? 113 : 42;
+    lift_field<uint32_t>(strm, 0x30) = (wrap == 2)
+        ? ext_007C38C0(0, nullptr, 0)
+        : ext_007C3790(0, nullptr, 0);
+
+    lift_field<int32_t>(state, 0x20) = 0;
+    ext_007C3BD0(state);
+    ext_007C20C0(state);
+
+    return 0;
+}
+} // namespace lift_007C19A0
