@@ -12379,3 +12379,37 @@ void* fn_00680F90(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint3
     return self;
 }
 } // namespace lift_00680F90
+
+// [0x00681020]
+namespace lift_00681020 {
+// @name evaluateExprToPair
+// @summary Initializes a temporary expression parser object, evaluates it, extracts a two-pointer result pair into out, and releases the temporary object.
+// @field ExprResult +0x00 void* value
+// @field ExprResult +0x04 void* owner
+
+extern void* __thiscall ext_00680F90(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4);
+extern void __thiscall ext_00680800(void* self);
+extern void __thiscall ext_0048B4C0(void* self);
+
+void* __cdecl fn_00681020(void* out, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
+    alignas(16) uint8_t local_obj[0x60]{};
+    ext_00680F90(local_obj, arg1, arg2, arg3, 0);
+    ext_00680800(local_obj);
+
+    void* ecx = lift_field<void*>(local_obj, 0x58);
+    void* local_tmp = nullptr;
+    void** tmp_ptr = &local_tmp;
+    if (ecx != nullptr) {
+        auto** vtable = *reinterpret_cast<void***>(ecx);
+        auto fn_70 = reinterpret_cast<void**(__thiscall*)(void*, void**, void*)>(vtable[0x70 / 4]);
+        tmp_ptr = fn_70(ecx, &local_tmp, local_obj + 0x54);
+        ecx = lift_field<void*>(local_obj, 0x58);
+    }
+
+    lift_field<void*>(out, 0x00) = *tmp_ptr;
+    lift_field<void*>(out, 0x04) = ecx;
+
+    ext_0048B4C0(local_obj);
+    return out;
+}
+} // namespace lift_00681020

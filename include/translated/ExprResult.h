@@ -8,7 +8,8 @@
 // Recovered field layout for ExprResult:
 namespace lifted_layout {
 struct ExprResult_Fields {
-    // +0x0   void*                    value  (evidence: 0x005B7BC0, 0x0064F240)
-    // +0x4   void*                    source  (evidence: 0x005B7BC0, 0x0064F240)
+    // +0x0   void*                    value  (evidence: 0x005B7BC0, 0x0064F240, 0x00681020)
+    // +0x4   void*                    owner  (evidence: 0x00681020) // CONFLICT: multiple definitions at +0x4
+    // +0x4   void*                    source  (evidence: 0x005B7BC0, 0x0064F240) // CONFLICT: multiple definitions at +0x4
 };
 } // namespace lifted_layout
