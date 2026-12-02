@@ -8147,3 +8147,22 @@ void sub_008536D0(uint8_t* ctx, const uint8_t* data, int32_t len) {
     ext_00869310(buffer, data, static_cast<uint32_t>(len));
 }
 } // namespace lift_008536D0
+
+// [0x00858A50] sub_00858A50 (46 bytes)
+namespace lift_00858A50 {
+extern void ext_008536D0(void* ctx, const void* data, std::uint32_t length);
+
+// @name ripemd160UpdateChecked
+// @summary Validates non-null input data and RIPEMD-160 context pointers, updates the context via ext_008536D0, and returns 0 on success or 0xC9 on null argument.
+
+std::uint32_t fn_00858A50(const void* data, std::uint32_t length, void* ctx) {
+    if (data == nullptr) {
+        return 0xC9u;
+    }
+    if (ctx == nullptr) {
+        return 0xC9u;
+    }
+    ext_008536D0(ctx, data, length);
+    return 0u;
+}
+} // namespace lift_00858A50
