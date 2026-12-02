@@ -8,7 +8,8 @@
 // Recovered field layout for this:
 namespace lifted_layout {
 struct this_Fields {
-    // +0x0   int32_t                  count  (evidence: 0x00780160)
+    // +0x0   int32_t                  count  (evidence: 0x00780160) // CONFLICT: multiple definitions at +0x0
+    // +0x0   uint32_t                 vtable  (evidence: 0x006F9760) // CONFLICT: multiple definitions at +0x0
     // +0x4   uint32_t                 field_0x04  (evidence: 0x00524B50, 0x0052F7D0) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint8_t*                 field_0x04  (evidence: 0x0058AB90) // CONFLICT: multiple definitions at +0x4
     // +0x4   uint32_t                 items  (evidence: 0x00780160) // CONFLICT: multiple definitions at +0x4
@@ -34,10 +35,12 @@ struct this_Fields {
     // +0x74  void*                    field_0x74  (evidence: 0x004247C0) // CONFLICT: multiple definitions at +0x74
     // +0x78  void*                    field_0x78  (evidence: 0x004247C0)
     // +0xC0  void* listHead (intrusive doubly-linked list)  (evidence: 0x007DD0A0)
+    // +0xF0  void*                    field_0xF0  (evidence: 0x006F9760) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  uint32_t                 field_0xf0  (evidence: 0x0058AB90) // CONFLICT: multiple definitions at +0xF0
     // +0xF0  uint8_t                  r  (evidence: 0x0044A2D0) // CONFLICT: multiple definitions at +0xF0
     // +0xF1  uint8_t                  g  (evidence: 0x0044A2D0)
     // +0xF2  uint8_t                  b  (evidence: 0x0044A2D0)
+    // +0xF4  uint8_t                  field_0xF4  (evidence: 0x006F9760)
     // +0x108 uint32_t                 field_0x108  (evidence: 0x00434040)
     // +0x10C uint32_t                 field_0x10C  (evidence: 0x007024A0)
     // +0x110 uint32_t                 field_0x110  (evidence: 0x007024A0)

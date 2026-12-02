@@ -8463,3 +8463,41 @@ extern void __thiscall fn_006F6BC0(void* self, uint32_t value) {
     ext_0077FEF0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(param_table))), 0x4C, value);
 }
 } // namespace lift_006F6BC0
+
+// [0x006F9760] sub_006F9760 (164 bytes)
+namespace lift_006F9760 {
+// @name sub_006F9760
+// @summary Constructor that initializes base object at +0x00, sub-object at +0xF4, allocates and initializes a 0x2B8-byte object stored at +0xF0, sets vtable 0x994FA4, and runs post-init helper.
+// @field this +0x00 uint32_t vtable
+// @field this +0xF0 void* field_0xF0
+// @field this +0xF4 uint8_t field_0xF4
+
+
+extern void* __thiscall ext_006DC200(void* self, uint32_t arg1, uint32_t arg2, void* arg3);
+extern void* __thiscall ext_006E73B0(void* self, void* arg1, uint32_t arg2);
+extern void* ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006F93E0(void* self, void* arg1);
+extern void __thiscall ext_006DCB40(void* self);
+
+extern int mem_00AAB4A0;
+extern int mem_00994FA4;
+
+void* __thiscall fn_006F9760(void* self, uint32_t arg1, uint32_t arg2) {
+    void* sub_obj = static_cast<uint8_t*>(self) + 0xF4;
+    ext_006DC200(self, arg1, arg2, sub_obj);
+    ext_006E73B0(sub_obj, &mem_00AAB4A0, 1);
+
+    lift_field<uint32_t>(self, 0x00) = 0x994FA4u;
+    (void)&mem_00994FA4;
+
+    void* payload = ext_006A5C62(0x2B8);
+    void* result = nullptr;
+    if (payload != nullptr) {
+        result = ext_006F93E0(payload, self);
+    }
+    lift_field<void*>(self, 0xF0) = result;
+
+    ext_006DCB40(self);
+    return self;
+}
+} // namespace lift_006F9760
