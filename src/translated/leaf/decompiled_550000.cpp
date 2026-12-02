@@ -12354,3 +12354,82 @@ void __thiscall fn_0055F2C0(void* self, void* str) {
     ext_006A6DD2(exc, reinterpret_cast<const void*>(static_cast<uintptr_t>(0x009FA84Cu)));
 }
 } // namespace lift_0055F2C0
+
+// [0x0055F4E0]
+namespace lift_0055F4E0 {
+// @name Unknown::initAndValidate_0055F4E0
+// @class Unknown
+// @summary Refreshes config/dispatch state from the source list, resolves an object and its string, and returns the validation result.
+// @field Unknown +0x1F8 uint8_t field_0x1F8
+// @field Unknown +0x214 uint8_t field_0x214
+// @field Unknown +0x420 void* field_0x420
+// @field Unknown +0x424 void* field_0x424
+// @field Unknown +0x46C void* field_0x46C
+// @field Unknown +0x470 int32_t field_0x470
+// @field Unknown +0x4BC uint32_t field_0x4BC
+
+int32_t ext_00594000(void);
+void ext_00662120(void* self);
+void ext_00661F70(void* self, int32_t targetKey);
+int ext_0055E490(void* self, void** out1, int32_t* out2, void* arg);
+int ext_006629B0(void* self);
+bool ext_0055F2C0(void* self, void* str);
+
+extern uintptr_t mem_00925134;
+extern uintptr_t mem_00924FE4;
+extern uintptr_t mem_00924FF4;
+extern uintptr_t mem_00958828;
+
+bool fn_0055F4E0(void* self) {
+    uint8_t* s = static_cast<uint8_t*>(self);
+
+    uint8_t* src = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(ext_00594000()));
+    uint32_t begin = *reinterpret_cast<uint32_t*>(src + 0x23C);
+    uint32_t end = *reinterpret_cast<uint32_t*>(src + 0x240);
+    if (begin == 0 || ((static_cast<int32_t>(end - begin)) >> 2) == 0) {
+        reinterpret_cast<void(*)()>(mem_00925134)();
+    }
+
+    *reinterpret_cast<uint32_t*>(s + 0x4BC) =
+        *reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(begin));
+
+    void* obj424 = *reinterpret_cast<void**>(s + 0x424);
+    if (obj424 != nullptr) {
+        uint8_t tmp[0x1C];
+        reinterpret_cast<void(__thiscall*)(void*, const char*)>(mem_00924FE4)(
+            tmp, reinterpret_cast<const char*>(mem_00958828));
+        void** vtbl = *reinterpret_cast<void***>(obj424);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[3])(obj424, tmp);
+        reinterpret_cast<void(__thiscall*)(void*)>(mem_00924FF4)(tmp);
+    }
+
+    void* obj420 = *reinterpret_cast<void**>(s + 0x420);
+    ext_00662120(obj420);
+    obj420 = *reinterpret_cast<void**>(s + 0x420);
+    ext_00661F70(obj420, 1);
+
+    *reinterpret_cast<int32_t*>(s + 0x470) = 0;
+    *reinterpret_cast<void**>(s + 0x46C) = nullptr;
+    uint8_t bl = static_cast<uint8_t>(ext_0055E490(
+        self,
+        reinterpret_cast<void**>(s + 0x46C),
+        reinterpret_cast<int32_t*>(s + 0x470),
+        nullptr));
+
+    if (s[0x214] == 0) {
+        return bl != 0;
+    }
+
+    uint8_t exists = static_cast<uint8_t>(ext_006629B0(s + 0x1F8));
+    if (exists == 0) {
+        return bl != 0;
+    }
+    if (bl == 0) {
+        return false;
+    }
+    if (!ext_0055F2C0(self, s + 0x1F8)) {
+        return false;
+    }
+    return true;
+}
+} // namespace lift_0055F4E0
