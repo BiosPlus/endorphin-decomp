@@ -7361,3 +7361,44 @@ extern uint8_t __thiscall fn_0077D240(void* self, void* arg0) {
     return 1;
 }
 } // namespace lift_0077D240
+
+// [0x007765F0] sub_007765F0 (143 bytes)
+namespace lift_007765F0 {
+extern int32_t ext_006C2860(void* self, int32_t index);
+extern void* ext_006C28D0(void* self, int32_t index);
+extern bool ext_00777EE0(void* self, void* arg);
+extern double mem_009334D8;
+
+// @name Unknown::visitChildrenRecursive_007765F0
+// @class Unknown
+// @summary Recursively walks the children of arg (count via ext_006C2860, child via ext_006C28D0), bumps the counter at self+0xBC, reports old*100/self+0xC0 through vtbl[2] of the object at self+0xB0, initializes each child via ext_00777EE0, and recurses.
+// @field Unknown +0xB0 void* field_0xB0
+// @field Unknown +0xBC int32_t field_0xBC
+// @field Unknown +0xC0 int32_t field_0xC0
+bool fn_007765F0(void* self, void* arg) {
+    int32_t old_counter = lift_field<int32_t>(self, 0xBC);
+    lift_field<int32_t>(self, 0xBC) = old_counter + 1;
+
+    void* obj = lift_field<void*>(self, 0xB0);
+    double scaled = static_cast<double>(old_counter) * mem_009334D8;
+    float ratio = static_cast<float>(scaled / static_cast<double>(lift_field<int32_t>(self, 0xC0)));
+
+    using NotifyFn = int32_t (*)(void* self, int32_t a0, int32_t a1, int32_t a2, float value);
+    void** vtable = *reinterpret_cast<void***>(obj);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[2]);
+    (void)notify(obj, 0, 0, 0, ratio);
+
+    int32_t i = 0;
+    int32_t count = ext_006C2860(arg, 0);
+    if (count > 0) {
+        do {
+            void* child = ext_006C28D0(arg, i);
+            ext_00777EE0(self, child);
+            fn_007765F0(self, child);
+            ++i;
+            count = ext_006C2860(arg, 0);
+        } while (i < count);
+    }
+    return true;
+}
+} // namespace lift_007765F0
