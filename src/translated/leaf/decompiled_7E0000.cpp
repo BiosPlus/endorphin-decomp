@@ -3472,3 +3472,221 @@ bool fn_007E52C0(float* outT, float* outPoint, float* outDepth, int* counter,
     return *counter != initialCounter;
 }
 } // namespace lift_007E52C0
+
+// [0x007E5D10]
+namespace lift_007E5D10 {
+// @name collideCapsuleMesh
+// @summary Performs capsule-vs-triangle-mesh contact detection, transforming candidate triangles into capsule-local space and recording up to 400 contacts.
+// @field CollisionPair +0x00 void* bodyA
+// @field CollisionPair +0x04 void* bodyB
+// @field MeshShape +0x28 int32_t triCount
+// @field MeshShape +0x30 void* queryFn
+// @field MeshShape +0x38 void* triBuffer
+// @field ContactResult +0x04 void* contacts
+// @field ContactResult +0x0c int32_t contactCount
+// @field ContactResult +0x10 float[3] accumNormal
+// @field ContactResult +0x1c int32_t hasContacts
+
+    uint32_t ext_007C7000(uint32_t self);
+    float __cdecl ext_007C6F30(void* self);
+    float ext_007CB970(void* self);
+    float ext_007CAFC0(void* self);
+    uint32_t ext_007C6F70(uint32_t self);
+    void __cdecl ext_007CB380(void* shape, float* outCenter, float* outRadius);
+    void __thiscall ext_007E47E0(const void* self, const float* src, float* dst);
+    void ext_006A6EC0();
+    void __thiscall ext_007E48D0(float* self, const float* a, const float* b);
+    bool __cdecl ext_007E52C0(float* outT, float* outPoint, float* outDepth, void** outPoolEnd,
+                              uint16_t* outFlags, float s, float tMin, float tMax,
+                              float* frameIn, float radius);
+    float ext_007E46B0(void* vec);
+    void ext_006A745E();
+    extern uint32_t mem_00AA7E40;
+    extern uint32_t mem_00993838;
+    extern double mem_00993830;
+
+namespace {
+
+struct ContactPoint {
+    float pos[3];
+    float normal[3];
+    float depth;
+    uint16_t flags;
+    uint16_t pad1e;
+    uint32_t field20;
+    uint32_t material;
+};
+
+struct TriEntry {
+    const float* v0;
+    const float* v1;
+    const float* v2;
+    const float* normal;
+    uint32_t field10;
+    uint32_t material;
+    uint32_t flags;
+};
+
+struct FrameInput {
+    float edges[9];
+    const float* v0;
+    const float* v1;
+    const float* v2;
+    const float* normal;
+};
+
+static void transformPoint4x4(const float* m, const float* p, float* out) {
+    out[0] = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12];
+    out[1] = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13];
+    out[2] = m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14];
+}
+
+static void transformVec4x4(const float* m, const float* v, float* out) {
+    out[0] = m[0] * v[0] + m[4] * v[1] + m[8] * v[2];
+    out[1] = m[1] * v[0] + m[5] * v[1] + m[9] * v[2];
+    out[2] = m[2] * v[0] + m[6] * v[1] + m[10] * v[2];
+}
+
+} // namespace
+
+int __cdecl fn_007E5D10(void* pairPtr, void* resultPtr) {
+    (void)mem_00AA7E40;
+    (void)mem_00993838;
+    (void)mem_00993830;
+    (void)&ext_006A6EC0;
+    (void)&ext_006A745E;
+
+    auto* pair = reinterpret_cast<uint32_t*>(pairPtr);
+    void* bodyA = reinterpret_cast<void*>(pair[0]);
+    void* bodyB = reinterpret_cast<void*>(pair[1]);
+
+    uint32_t shapeA = ext_007C7000(pair[0]);
+    uint32_t shapeB = ext_007C7000(pair[1]);
+    uint32_t objA = *reinterpret_cast<uint32_t*>(bodyA);
+
+    float marginB = ext_007C6F30(bodyB);
+    float marginA = ext_007C6F30(bodyA);
+    float marginSum = marginA + marginB;
+
+    *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x0c) = 0;
+    *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x1c) = 0;
+
+    float capsuleRadius = ext_007CB970(reinterpret_cast<void*>(shapeA));
+    float capsuleHalfLen = ext_007CAFC0(reinterpret_cast<void*>(shapeA));
+
+    const float* tfA = reinterpret_cast<const float*>(ext_007C6F70(pair[0]));
+    const float* tfB = reinterpret_cast<const float*>(ext_007C6F70(pair[1]));
+
+    float boundCenter[3];
+    float boundRadius = 0.0f;
+    ext_007CB380(reinterpret_cast<void*>(shapeA), boundCenter, &boundRadius);
+    float queryRadius = (marginSum + boundRadius) + marginSum;
+
+    float localPosA[3];
+    ext_007E47E0(tfB, tfA + 12, localPosA);
+
+    int32_t triCount = *reinterpret_cast<int32_t*>(shapeB + 0x28);
+    std::vector<TriEntry> triBuf(static_cast<size_t>(triCount > 0 ? triCount : 0));
+    *reinterpret_cast<void**>(shapeB + 0x38) = triBuf.data();
+
+    using QueryFn = int (__cdecl*)(void*, void*, float*, float);
+    auto queryFn = *reinterpret_cast<QueryFn*>(shapeB + 0x30);
+    int hitCount = queryFn(pairPtr, triBuf.data(), localPosA, queryRadius);
+
+    float* accumNormal = reinterpret_cast<float*>(reinterpret_cast<char*>(resultPtr) + 0x10);
+    accumNormal[0] = 0.0f;
+    accumNormal[1] = 0.0f;
+    accumNormal[2] = 0.0f;
+
+    if (hitCount == 0) {
+        return 0;
+    }
+
+    float relMat[16];
+    ext_007E48D0(relMat, tfB, tfA);
+
+    for (int i = 0; i < hitCount; ++i) {
+        int32_t contactCount = *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x0c);
+        if (contactCount >= 400) {
+            break;
+        }
+
+        const TriEntry& tri = triBuf[static_cast<size_t>(i)];
+        float v0[3], v1[3], v2[3], triNormal[3];
+        transformPoint4x4(relMat, tri.v0, v0);
+        transformPoint4x4(relMat, tri.v1, v1);
+        transformPoint4x4(relMat, tri.v2, v2);
+        transformVec4x4(relMat, tri.normal, triNormal);
+
+        FrameInput frame{};
+        for (int k = 0; k < 3; ++k) {
+            frame.edges[k] = v1[k] - v0[k];
+            frame.edges[3 + k] = v2[k] - v1[k];
+            frame.edges[6 + k] = v0[k] - v2[k];
+        }
+        frame.v0 = v0;
+        frame.v1 = v1;
+        frame.v2 = v2;
+        frame.normal = triNormal;
+
+        float pool[32][3];
+        void* poolEnd = pool;
+        float outT = 0.0f;
+        float outPoint[3]{};
+        float outDepth = 0.0f;
+        uint16_t outFlags = 0;
+        float objRadius = *reinterpret_cast<const float*>(objA + 0xa0);
+
+        if (!ext_007E52C0(&outT, outPoint, &outDepth, &poolEnd, &outFlags,
+                          marginSum, capsuleRadius, capsuleHalfLen,
+                          frame.edges, objRadius)) {
+            continue;
+        }
+
+        float wn[3];
+        transformVec4x4(tfA, outPoint, wn);
+
+        if ((tri.flags & 2) == 0) {
+            float dot = outPoint[0] * triNormal[0] + outPoint[1] * triNormal[1] + outPoint[2] * triNormal[2];
+            if (dot <= 0.0f) {
+                wn[0] = -wn[0];
+                wn[1] = -wn[1];
+                wn[2] = -wn[2];
+            }
+        }
+
+        auto* contacts = *reinterpret_cast<ContactPoint**>(reinterpret_cast<char*>(resultPtr) + 0x04);
+        auto* poolCur = reinterpret_cast<float(*)[3]>(pool);
+        auto* poolStop = reinterpret_cast<float(*)[3]>(poolEnd);
+
+        while (poolCur != poolStop) {
+            int32_t idx = *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x0c);
+            if (idx >= 400) {
+                break;
+            }
+            *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x0c) = idx + 1;
+
+            ContactPoint& cp = contacts[idx];
+            transformPoint4x4(tfA, *poolCur, cp.pos);
+            cp.normal[0] = wn[0];
+            cp.normal[1] = wn[1];
+            cp.normal[2] = wn[2];
+            cp.depth = outT;
+            cp.flags = outFlags;
+            cp.material = tri.material;
+
+            ++poolCur;
+        }
+
+        accumNormal[0] += wn[0];
+        accumNormal[1] += wn[1];
+        accumNormal[2] += wn[2];
+    }
+
+    ext_007E46B0(accumNormal);
+    int32_t finalCount = *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x0c);
+    int32_t hasContacts = (finalCount > 0) ? 1 : 0;
+    *reinterpret_cast<int32_t*>(reinterpret_cast<char*>(resultPtr) + 0x1c) = hasContacts;
+    return hasContacts;
+}
+} // namespace lift_007E5D10

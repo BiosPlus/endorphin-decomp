@@ -8,8 +8,8 @@
 // Recovered field layout for MeshShape:
 namespace lifted_layout {
 struct MeshShape_Fields {
-    // +0x28  int32_t                  triCount  (evidence: 0x007E8530)
-    // +0x30  void*                    queryFn  (evidence: 0x007E8530)
-    // +0x38  void*                    triBuffer  (evidence: 0x007E8530)
+    // +0x28  int32_t                  triCount  (evidence: 0x007E5D10, 0x007E8530)
+    // +0x30  void*                    queryFn  (evidence: 0x007E5D10, 0x007E8530)
+    // +0x38  void*                    triBuffer  (evidence: 0x007E5D10, 0x007E8530)
 };
 } // namespace lifted_layout
