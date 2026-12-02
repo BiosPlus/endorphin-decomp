@@ -7911,3 +7911,71 @@ void fn_00855ED0(void* self) {
     h[0] = t;
 }
 } // namespace lift_00855ED0
+
+// [0x00853B90]
+namespace lift_00853B90 {
+// @name RIPEMD128_Final
+// @summary Finalizes a RIPEMD-128 hash computation, pads the message, outputs the 16-byte digest, and zeroes the context.
+// @field RIPEMD128_CTX +0x00 uint32_t[4] state
+// @field RIPEMD128_CTX +0x10 uint32_t count_lo
+// @field RIPEMD128_CTX +0x14 uint32_t count_hi
+// @field RIPEMD128_CTX +0x18 uint8_t[64] buffer
+
+extern void __cdecl ext_00855ED0(void* ctx);
+extern void __cdecl ext_008692F0(uint8_t* dst, uint32_t value, uint32_t count);
+extern uint32_t mem_00AB7A50;
+
+static inline void byte_swap_block(uint32_t* block) {
+    for (int i = 0; i < 16; ++i) {
+        uint32_t v = block[i];
+        block[i] = ((v >> 24) & 0x000000FFu) |
+                   ((v >> 8)  & 0x0000FF00u) |
+                   ((v << 8)  & 0x00FF0000u) |
+                   ((v << 24) & 0xFF000000u);
+    }
+}
+
+extern void __cdecl fn_00853B90(uint8_t* digest, uint8_t* ctx) {
+    uint32_t count_hi = lift_field<uint32_t>(ctx, 0x14);
+    uint32_t count_lo = lift_field<uint32_t>(ctx, 0x10);
+
+    uint32_t idx = (count_lo >> 3) & 0x3Fu;
+    uint32_t pad_len = 0x3Fu - idx;
+    uint8_t* buf = ctx + 0x18;
+    uint8_t* p = buf + idx;
+    *p++ = 0x80u;
+
+    if (static_cast<int32_t>(pad_len) < 8) {
+        ext_008692F0(p, 0, pad_len);
+        if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+            byte_swap_block(reinterpret_cast<uint32_t*>(buf));
+        }
+        ext_00855ED0(ctx);
+        ext_008692F0(buf, 0, 0x38u);
+    } else {
+        ext_008692F0(p, 0, pad_len - 8u);
+    }
+
+    if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+        byte_swap_block(reinterpret_cast<uint32_t*>(buf));
+    }
+
+    lift_field<uint32_t>(ctx, 0x54) = count_hi;
+    lift_field<uint32_t>(ctx, 0x50) = count_lo;
+    ext_00855ED0(ctx);
+
+    if ((mem_00AB7A50 & 0xFF00u) != 0x5000u) {
+        byte_swap_block(reinterpret_cast<uint32_t*>(buf));
+    }
+
+    for (uint32_t i = 0; i < 4; ++i) {
+        uint32_t w = lift_field<uint32_t>(ctx, i * 4u);
+        digest[i * 4u + 0u] = static_cast<uint8_t>(w & 0xFFu);
+        digest[i * 4u + 1u] = static_cast<uint8_t>((w >> 8) & 0xFFu);
+        digest[i * 4u + 2u] = static_cast<uint8_t>((w >> 16) & 0xFFu);
+        digest[i * 4u + 3u] = static_cast<uint8_t>((w >> 24) & 0xFFu);
+    }
+
+    ext_008692F0(ctx, 0, 0x58u);
+}
+} // namespace lift_00853B90
