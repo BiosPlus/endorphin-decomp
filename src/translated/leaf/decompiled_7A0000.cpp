@@ -8153,3 +8153,222 @@ void fn_007A01F0(void* arg1, void* arg2) {
     }
 }
 } // namespace lift_007A01F0
+
+// [0x007A6A50]
+namespace lift_007A6A50 {
+// @name parse3dsLightChunk
+// @summary Parses a 3DS named object chunk containing a direct light (0x4600) and optional spotlight (0x4610) into a light state structure.
+// @field ChunkNode +0x00 uint32_t tag
+// @field ChunkNode +0x10 void* nextSibling
+// @field ChunkNode +0x14 void* firstChild
+// @field LightState +0x00 char[12] name
+// @field LightState +0x0C float[3] position
+// @field LightState +0x18 float[3] color
+// @field LightState +0x24 float multiplier
+// @field LightState +0x28 uint8_t off
+// @field LightState +0x2C uint8_t attenuate
+// @field LightState +0x30 float innerRange
+// @field LightState +0x34 float outerRange
+// @field LightState +0x38 void* excludeList
+// @field LightState +0x3C void* spotState
+// @field SpotState +0x00 float[3] target
+// @field SpotState +0x0C float hotspot
+// @field SpotState +0x10 float falloff
+// @field SpotState +0x14 float roll
+// @field SpotState +0x18 float aspect
+// @field SpotState +0x1C uint8_t castShadows
+// @field SpotState +0x20 uint32_t field_0x20
+// @field SpotState +0x24 uint8_t hasLocalShadow
+// @field SpotState +0x28 float shadowBias
+// @field SpotState +0x2C float shadowFilter
+// @field SpotState +0x30 uint16_t shadowMapSize
+// @field SpotState +0x34 float rayBias
+// @field SpotState +0x38 uint32_t rectangular
+// @field SpotState +0x3C uint8_t seeCone
+// @field SpotState +0x3D uint8_t overshoot
+// @field SpotState +0x40 uint8_t hasProjector
+// @field SpotState +0x44 void* projectorName
+
+extern void ext_007AA510(uint32_t idx);
+extern void ext_007B2DF0(void* head, uint32_t key, void** out);
+extern void ext_007B2F70(void* src, void** dst_slot);
+extern void ext_007B2D80(void* root, uint32_t key, void** out);
+extern void ext_007A64E0(void** pObj);
+extern void ext_007A6660(void** pObj);
+extern void* ext_007B3CF0(void* chunk);
+extern void ext_007B3190(void** pp, uint32_t cap);
+extern void ext_007B32C0(void** pvec, const char* str);
+extern void ext_007B2CD0(void** chunkPtr);
+
+extern uint8_t mem_00B61219;
+extern float mem_00997CF8;
+extern uint32_t mem_00997DB0;
+extern void (*mem_009251D8)(void*);
+
+extern void fn_007A6A50(void* srcChunk, void** pOutLight) {
+    if (!pOutLight) {
+        ext_007AA510(2);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    void* lightChunk = nullptr;
+    ext_007B2DF0(lift_field<void*>(srcChunk, 0x14), 0x4600, &lightChunk);
+    if (!lightChunk) {
+        ext_007AA510(8);
+        if (!mem_00B61219) {
+            return;
+        }
+    }
+
+    void* clonedChunk = nullptr;
+    void* spotChunk = nullptr;
+    ext_007B2F70(srcChunk, &clonedChunk);
+    ext_007B2D80(clonedChunk, 0x4600, &lightChunk);
+    ext_007B2D80(clonedChunk, 0x4610, &spotChunk);
+
+    if (lightChunk) {
+        if (!spotChunk) {
+            ext_007A64E0(pOutLight);
+        } else {
+            ext_007A6660(pOutLight);
+        }
+
+        void* namePayload = ext_007B3CF0(clonedChunk);
+        const char* srcName = lift_field<const char*>(namePayload, 0x00);
+        std::strcpy(static_cast<char*>(*pOutLight), srcName);
+
+        void* posPayload = ext_007B3CF0(lightChunk);
+        uint8_t* lightBase = static_cast<uint8_t*>(*pOutLight);
+        lift_field<uint32_t>(lightBase, 0x0C) = lift_field<uint32_t>(posPayload, 0x00);
+        lift_field<uint32_t>(lightBase, 0x10) = lift_field<uint32_t>(posPayload, 0x04);
+        lift_field<uint32_t>(lightBase, 0x14) = lift_field<uint32_t>(posPayload, 0x08);
+
+        for (void* child = lift_field<void*>(lightChunk, 0x14);
+             child != nullptr;
+             child = lift_field<void*>(child, 0x10)) {
+            uint32_t tag = lift_field<uint32_t>(child, 0x00);
+            switch (tag) {
+                case 0x0010: {
+                    void* data = ext_007B3CF0(child);
+                    lift_field<uint32_t>(*pOutLight, 0x18) = lift_field<uint32_t>(data, 0x00);
+                    lift_field<uint32_t>(*pOutLight, 0x1C) = lift_field<uint32_t>(data, 0x04);
+                    lift_field<uint32_t>(*pOutLight, 0x20) = lift_field<uint32_t>(data, 0x08);
+                    break;
+                }
+                case 0x0011: {
+                    uint8_t* data = static_cast<uint8_t*>(ext_007B3CF0(child));
+                    lift_field<float>(*pOutLight, 0x18) = static_cast<float>(data[0]) * mem_00997CF8;
+                    lift_field<float>(*pOutLight, 0x1C) = static_cast<float>(data[1]) * mem_00997CF8;
+                    lift_field<float>(*pOutLight, 0x20) = static_cast<float>(data[2]) * mem_00997CF8;
+                    break;
+                }
+                case 0x4620:
+                    lift_field<uint8_t>(*pOutLight, 0x28) = static_cast<uint8_t>(mem_00997DB0);
+                    break;
+                case 0x4625:
+                    lift_field<uint8_t>(*pOutLight, 0x2C) = static_cast<uint8_t>(mem_00997DB0);
+                    break;
+                case 0x4654: {
+                    void** data = static_cast<void**>(ext_007B3CF0(child));
+                    void** listSlot = &lift_field<void*>(*pOutLight, 0x38);
+                    if (!*listSlot) {
+                        ext_007B3190(listSlot, 0);
+                    }
+                    void* str = *data;
+                    *data = nullptr;
+                    ext_007B32C0(&lift_field<void*>(*pOutLight, 0x38), static_cast<const char*>(str));
+                    mem_009251D8(str);
+                    break;
+                }
+                case 0x4659: {
+                    void* data = ext_007B3CF0(child);
+                    lift_field<uint32_t>(*pOutLight, 0x30) = lift_field<uint32_t>(data, 0x00);
+                    break;
+                }
+                case 0x465A: {
+                    void* data = ext_007B3CF0(child);
+                    lift_field<uint32_t>(*pOutLight, 0x34) = lift_field<uint32_t>(data, 0x00);
+                    break;
+                }
+                case 0x465B: {
+                    void* data = ext_007B3CF0(child);
+                    lift_field<uint32_t>(*pOutLight, 0x24) = lift_field<uint32_t>(data, 0x00);
+                    break;
+                }
+                default:
+                    break;
+            }
+        }
+
+        if (spotChunk) {
+            void* spotData = ext_007B3CF0(spotChunk);
+            void* spot = lift_field<void*>(*pOutLight, 0x3C);
+            lift_field<uint32_t>(spot, 0x00) = lift_field<uint32_t>(spotData, 0x00);
+            lift_field<uint32_t>(spot, 0x04) = lift_field<uint32_t>(spotData, 0x04);
+            lift_field<uint32_t>(spot, 0x08) = lift_field<uint32_t>(spotData, 0x08);
+            lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x0C) = lift_field<uint32_t>(spotData, 0x0C);
+            lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x10) = lift_field<uint32_t>(spotData, 0x10);
+
+            for (void* child = lift_field<void*>(spotChunk, 0x14);
+                 child != nullptr;
+                 child = lift_field<void*>(child, 0x10)) {
+                uint32_t tag = lift_field<uint32_t>(child, 0x00);
+                switch (tag) {
+                    case 0x4627:
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x20) = 1;
+                        break;
+                    case 0x4630:
+                    case 0x4640:
+                        lift_field<uint8_t>(lift_field<void*>(*pOutLight, 0x3C), 0x1C) = static_cast<uint8_t>(mem_00997DB0);
+                        break;
+                    case 0x4641: {
+                        void* data = ext_007B3CF0(child);
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x28) = lift_field<uint32_t>(data, 0x00);
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x2C) = lift_field<uint32_t>(data, 0x04);
+                        lift_field<uint16_t>(lift_field<void*>(*pOutLight, 0x3C), 0x30) = lift_field<uint16_t>(data, 0x08);
+                        lift_field<uint8_t>(lift_field<void*>(*pOutLight, 0x3C), 0x24) = static_cast<uint8_t>(mem_00997DB0);
+                        break;
+                    }
+                    case 0x4650:
+                        lift_field<uint8_t>(lift_field<void*>(*pOutLight, 0x3C), 0x3C) = static_cast<uint8_t>(mem_00997DB0);
+                        break;
+                    case 0x4651:
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x38) = 1;
+                        break;
+                    case 0x4652:
+                        lift_field<uint8_t>(lift_field<void*>(*pOutLight, 0x3C), 0x3D) = static_cast<uint8_t>(mem_00997DB0);
+                        break;
+                    case 0x4653: {
+                        void** data = static_cast<void**>(ext_007B3CF0(child));
+                        lift_field<void*>(lift_field<void*>(*pOutLight, 0x3C), 0x44) = *data;
+                        lift_field<uint8_t>(lift_field<void*>(*pOutLight, 0x3C), 0x40) = static_cast<uint8_t>(mem_00997DB0);
+                        *data = nullptr;
+                        break;
+                    }
+                    case 0x4656: {
+                        void* data = ext_007B3CF0(child);
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x14) = lift_field<uint32_t>(data, 0x00);
+                        break;
+                    }
+                    case 0x4657: {
+                        void* data = ext_007B3CF0(child);
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x18) = lift_field<uint32_t>(data, 0x00);
+                        break;
+                    }
+                    case 0x4658: {
+                        void* data = ext_007B3CF0(child);
+                        lift_field<uint32_t>(lift_field<void*>(*pOutLight, 0x3C), 0x34) = lift_field<uint32_t>(data, 0x00);
+                        break;
+                    }
+                    default:
+                        break;
+                }
+            }
+        }
+    }
+
+    ext_007B2CD0(&clonedChunk);
+}
+} // namespace lift_007A6A50

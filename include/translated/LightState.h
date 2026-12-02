@@ -8,15 +8,25 @@
 // Recovered field layout for LightState:
 namespace lifted_layout {
 struct LightState_Fields {
-    // +0x0   char                     field_0x00[10]  (evidence: 0x0076A8C0, 0x0076AA20)
+    // +0x0   char                     field_0x00[10]  (evidence: 0x0076A8C0, 0x0076AA20) // CONFLICT: multiple definitions at +0x0
+    // +0x0   char[12]                 name  (evidence: 0x007A6A50) // CONFLICT: multiple definitions at +0x0
     // +0xA   uint8_t                  field_0x0A  (evidence: 0x0076A8C0, 0x0076AA20)
-    // +0xC   float                    field_0x0C  (evidence: 0x0076A8C0, 0x0076AA20)
+    // +0xC   float                    field_0x0C  (evidence: 0x0076A8C0, 0x0076AA20) // CONFLICT: multiple definitions at +0xC
+    // +0xC   float[3]                 position  (evidence: 0x007A6A50) // CONFLICT: multiple definitions at +0xC
     // +0x10  float                    field_0x10  (evidence: 0x0076A8C0, 0x0076AA20)
     // +0x14  float                    field_0x14  (evidence: 0x0076A8C0, 0x0076AA20)
-    // +0x18  float                    field_0x18  (evidence: 0x0076A8C0, 0x0076AA20)
+    // +0x18  float[3]                 color  (evidence: 0x007A6A50) // CONFLICT: multiple definitions at +0x18
+    // +0x18  float                    field_0x18  (evidence: 0x0076A8C0, 0x0076AA20) // CONFLICT: multiple definitions at +0x18
     // +0x1C  float                    field_0x1C  (evidence: 0x0076A8C0, 0x0076AA20)
     // +0x20  float                    field_0x20  (evidence: 0x0076A8C0, 0x0076AA20)
-    // +0x24  float                    field_0x24  (evidence: 0x0076A8C0, 0x0076AA20)
-    // +0x3C  void*                    field_0x3C  (evidence: 0x0076AA20)
+    // +0x24  float                    field_0x24  (evidence: 0x0076A8C0, 0x0076AA20) // CONFLICT: multiple definitions at +0x24
+    // +0x24  float                    multiplier  (evidence: 0x007A6A50) // CONFLICT: multiple definitions at +0x24
+    // +0x28  uint8_t                  off  (evidence: 0x007A6A50)
+    // +0x2C  uint8_t                  attenuate  (evidence: 0x007A6A50)
+    // +0x30  float                    innerRange  (evidence: 0x007A6A50)
+    // +0x34  float                    outerRange  (evidence: 0x007A6A50)
+    // +0x38  void*                    excludeList  (evidence: 0x007A6A50)
+    // +0x3C  void*                    field_0x3C  (evidence: 0x0076AA20) // CONFLICT: multiple definitions at +0x3C
+    // +0x3C  void*                    spotState  (evidence: 0x007A6A50) // CONFLICT: multiple definitions at +0x3C
 };
 } // namespace lifted_layout
