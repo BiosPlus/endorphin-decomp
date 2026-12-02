@@ -11009,3 +11009,31 @@ uint32_t fn_00465B40() {
     return ext_00468660(nullptr);
 }
 } // namespace lift_00465B40
+
+// [0x00469500] sub_00469500 (42 bytes)
+namespace lift_00469500 {
+extern void* ext_005B11F0(void* renderer);
+extern void ext_004B0DD0(void* self, void* range);
+
+// @name processField0x1cRange
+// @summary If this+0x1C is non-null, fetches an object via this+0x14->+0x34 and ext_005B11F0, calls its vtable slot 0x18, and passes the result with this+0x1C to ext_004B0DD0.
+// @field Unknown +0x14 void* field_0x14
+// @field Unknown +0x1C void* field_0x1c
+void fn_00469500(void* self) {
+    void* target = lift_field<void*>(self, 0x1C);
+    if (target == nullptr) {
+        return;
+    }
+
+    void* sub = lift_field<void*>(self, 0x14);
+    void* renderer = lift_field<void*>(sub, 0x34);
+    void* obj = ext_005B11F0(renderer);
+
+    uint32_t vtbl = lift_field<uint32_t>(obj, 0x00);
+    uint32_t slot = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(vtbl)), 0x18);
+    using VFn = void* (*)(void*);
+    void* range = reinterpret_cast<VFn>(static_cast<uintptr_t>(slot))(obj);
+
+    ext_004B0DD0(target, range);
+}
+} // namespace lift_00469500
