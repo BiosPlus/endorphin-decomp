@@ -9823,3 +9823,122 @@ uint8_t __thiscall fn_00562A80(void* self) {
     return 1;
 }
 } // namespace lift_00562A80
+
+// [0x0056D170]
+namespace lift_0056D170 {
+extern uint32_t mem_00925134;
+extern uint32_t mem_00924FF4;
+
+extern uint8_t __thiscall ext_0056B800(void* self, void* node);
+extern void __thiscall ext_0056CE30(void* self, void* node, void* parent);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_005EEEF0(void* self);
+extern void* __thiscall ext_0056B850(void* self, void* outStr, void* node);
+extern void __thiscall ext_0041A920(void* self, const void* valuePtr);
+
+// @name NodeConverter::convertChildren
+// @class NodeConverter
+// @summary Iterates over a source node's children, wrapping or forwarding matching children recursively into a target parent node.
+// @field NodeConverter +0x420 uint32_t field_0x420
+void __thiscall fn_0056D170(uint8_t* self, uint8_t* srcNode, uint8_t* dstParent) {
+    using NoInfoFn = void (*)();
+    using DtorFn = void (__thiscall *)(void*);
+    using GetTransformFn = void* (__thiscall *)(void*, void*, uint32_t, uint32_t);
+    using ShouldKeepFn = uint8_t (__thiscall *)(void*);
+    using SetNameFn = void (__thiscall *)(void*, void*);
+    using GetMutableTransformFn = void* (__thiscall *)(void*, uint32_t);
+    using MarkDirtyFn = void (__thiscall *)(void*, uint32_t);
+
+    auto noinfo = reinterpret_cast<NoInfoFn>(static_cast<uintptr_t>(mem_00925134));
+    auto strDtor = reinterpret_cast<DtorFn>(static_cast<uintptr_t>(mem_00924FF4));
+
+    uint32_t localTransform[16];
+    uint32_t* subVt = *reinterpret_cast<uint32_t**>(srcNode + 0x4);
+    auto getTransform = reinterpret_cast<GetTransformFn>(static_cast<uintptr_t>(subVt[4]));
+    getTransform(srcNode + 0x4, localTransform, 1, *reinterpret_cast<uint32_t*>(self + 0x420));
+
+    uint32_t* it = *reinterpret_cast<uint32_t**>(srcNode + 0x1d4);
+    uint32_t* end = *reinterpret_cast<uint32_t**>(srcNode + 0x1d8);
+    if (it > end) {
+        noinfo();
+    }
+
+    for (;;) {
+        end = *reinterpret_cast<uint32_t**>(srcNode + 0x1d8);
+        if (*reinterpret_cast<uint32_t**>(srcNode + 0x1d4) > end) {
+            noinfo();
+        }
+        if (it == end) {
+            break;
+        }
+        if (it >= *reinterpret_cast<uint32_t**>(srcNode + 0x1d8)) {
+            noinfo();
+        }
+
+        uint8_t* child = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+        if (ext_0056B800(self, child) != 0) {
+            uint32_t* begin = *reinterpret_cast<uint32_t**>(srcNode + 0x1d4);
+            if (begin > *reinterpret_cast<uint32_t**>(srcNode + 0x1d8)) {
+                noinfo();
+            }
+
+            bool isFirstAndNotKept = false;
+            if (it == begin) {
+                uint32_t* srcVt = *reinterpret_cast<uint32_t**>(srcNode);
+                auto shouldKeep = reinterpret_cast<ShouldKeepFn>(static_cast<uintptr_t>(srcVt[0x70 / 4]));
+                if (shouldKeep(srcNode) == 0) {
+                    isFirstAndNotKept = true;
+                }
+            }
+
+            if (isFirstAndNotKept) {
+                ext_0056CE30(self, child, dstParent);
+                if (it >= *reinterpret_cast<uint32_t**>(srcNode + 0x1d8)) {
+                    noinfo();
+                }
+                uint8_t* curChild = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*it));
+                uint32_t* childSubVt = *reinterpret_cast<uint32_t**>(curChild + 0x4);
+                auto getChildTransform = reinterpret_cast<GetTransformFn>(static_cast<uintptr_t>(childSubVt[4]));
+                uint32_t tempTransform[16];
+                void* retTransform = getChildTransform(curChild + 0x4, tempTransform, 1, *reinterpret_cast<uint32_t*>(self + 0x420));
+                std::memcpy(localTransform, retTransform, sizeof(localTransform));
+            } else {
+                uint8_t* newNode = static_cast<uint8_t*>(ext_006A5C62(0x2f8));
+                if (newNode != nullptr) {
+                    ext_005EEEF0(newNode);
+                    *reinterpret_cast<uint32_t*>(newNode + 0x00) = 0x00958674;
+                    *reinterpret_cast<uint32_t*>(newNode + 0x04) = 0x0095862c;
+                    *reinterpret_cast<uint32_t*>(newNode + 0x08) = 0x009585ec;
+                    *reinterpret_cast<uint32_t*>(newNode + 0x0c) = 0x0095859c;
+                    *reinterpret_cast<uint32_t*>(newNode + 0x150) = 0x00958584;
+                    *reinterpret_cast<uint32_t*>(newNode + 0x154) = 0x0095857c;
+                }
+
+                uint8_t nameStr[28];
+                void* nameRes = ext_0056B850(self, nameStr, child);
+                uint32_t* newVt = *reinterpret_cast<uint32_t**>(newNode);
+                auto setName = reinterpret_cast<SetNameFn>(static_cast<uintptr_t>(newVt[0x5c / 4]));
+                setName(newNode, nameRes);
+                strDtor(nameStr);
+
+                uint32_t* newSubVt = *reinterpret_cast<uint32_t**>(newNode + 0x4);
+                auto getMutableTransform = reinterpret_cast<GetMutableTransformFn>(static_cast<uintptr_t>(newSubVt[0x0c / 4]));
+                void* dstTransform = getMutableTransform(newNode + 0x4, *reinterpret_cast<uint32_t*>(self + 0x420));
+                std::memcpy(dstTransform, localTransform, sizeof(localTransform));
+
+                auto markDirty = reinterpret_cast<MarkDirtyFn>(static_cast<uintptr_t>(newSubVt[0x04 / 4]));
+                markDirty(newNode + 0x4, 1);
+
+                uint32_t childVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(child));
+                ext_0041A920(newNode + 0x1d0, &childVal);
+                ext_0056CE30(self, newNode, dstParent);
+            }
+        }
+
+        if (it >= *reinterpret_cast<uint32_t**>(srcNode + 0x1d8)) {
+            noinfo();
+        }
+        ++it;
+    }
+}
+} // namespace lift_0056D170
