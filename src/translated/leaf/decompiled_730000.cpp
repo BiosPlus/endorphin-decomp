@@ -8472,3 +8472,271 @@ void __thiscall fn_00735700(void* self, void* arg) {
     }
 }
 } // namespace lift_00735700
+
+// [0x00737BE0]
+namespace lift_00737BE0 {
+// @name Unknown::loadObjectNode_00737BE0
+// @class Unknown
+// @summary Deserializes an object node by type tag from the +0xAC reader into +0x04 and attaches it to target.
+// @field Unknown +0x04 void* container
+// @field Unknown +0xAC void* reader
+// @field Unknown +0x1B8 uint8_t[0x14] buffer156
+
+    void* __thiscall ext_006B9D10(void* self);
+    bool __thiscall ext_00726770(void* self, uint32_t key);
+    const char* __thiscall ext_00726A40(void* self);
+    void* __thiscall ext_006B9EC0(void* self, const char* s);
+    void __thiscall ext_00726840(void* self);
+    const char* __thiscall ext_006E7460(void* self);
+    void* __thiscall ext_006D3600(void* self);
+    bool __thiscall ext_0073AA20(void* self, void* arg);
+    void* __thiscall ext_006D3630(void* self);
+    void __thiscall ext_00715520(void* self, uint32_t value);
+    void* __thiscall ext_006C2F50(void* self, void* newChild);
+    void __thiscall ext_0073AAB0(void* self, void* child);
+    uint8_t __thiscall ext_0079D6D0(const void* self);
+    void* __thiscall ext_006D36C0(void* self);
+    void __thiscall ext_006D9170(void* self, uint32_t value);
+    bool __thiscall ext_00726860(void* self);
+    double __thiscall ext_00726BE0(void* self);
+    void __thiscall ext_006D9030(void* self, double val);
+    void __thiscall ext_007268D0(void* self);
+    int __thiscall ext_006D8FD0(void* self, double val);
+    void* __thiscall ext_0077FB40(void* self);
+    uint8_t __thiscall ext_006D9070(void* self, const double* src);
+    void __thiscall ext_006D80A0(void* self);
+    void* __thiscall ext_006D3750(void* self);
+    bool __thiscall ext_0073D5F0(void* self, void* target);
+    void* __thiscall ext_006D3720(void* self);
+    bool __thiscall ext_0073DCD0(void* self, void* target);
+    void* __thiscall ext_006D3690(void* self);
+    bool __thiscall ext_0073C110(void* self, void* target);
+    void* __thiscall ext_006D3660(void* self);
+    void __thiscall ext_0073B010(void* self, void* target);
+    void* __thiscall ext_006D3C30(void* self);
+    void* __thiscall ext_006C3030(void* self);
+    bool __thiscall ext_00731DE0(void* self, void* target);
+    void* __thiscall ext_006D3780(void* self);
+    void* __thiscall ext_006D36F0(void* self);
+    bool __thiscall ext_0073D4B0(void* self, void* target);
+    bool __thiscall ext_00741A10(void* self, void* arg0);
+    void __thiscall ext_006D2250(void* self);
+    void __thiscall ext_006B9D70(void* self);
+
+    extern double mem_009334D8;
+    extern char mem_00AA8E24[];
+    extern char mem_00AA8CC4[];
+    extern char mem_00AAC354[];
+    extern char mem_00AAC374[];
+    extern char mem_00AAC368[];
+    extern char mem_00AAC35C[];
+    extern char mem_00AA91AC[];
+    extern char mem_00AADB18[];
+    extern char mem_00AA9190[];
+    extern char mem_00AA91A4[];
+    extern char mem_00AA9184[];
+    extern char mem_00AA8CEC[];
+    extern char mem_00AA9198[];
+    extern char mem_00AADB0C[];
+    extern char mem_00AAC46C[];
+    extern char mem_00AA9158[];
+    extern char mem_00AABA0C[];
+    extern char mem_00AACAB8[];
+    extern char mem_00AADAFC[];
+    extern char mem_00AAD0D0[];
+
+static inline void* readerSub4(void* self) {
+    return reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+}
+
+static void readOptionalSubobject(void* self, void* item, bool allowTriple) {
+    if (!ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AADB18)))) {
+        return;
+    }
+    if (ext_00726860(readerSub4(self))) {
+        if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9190)))) {
+            double v = ext_00726BE0(readerSub4(self));
+            ext_006D9030(item, v);
+            ext_00726840(readerSub4(self));
+        }
+        if (allowTriple &&
+            ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8CEC)))) {
+            double quad[4];
+            ext_0077FB40(quad);
+            quad[0] = ext_00726BE0(readerSub4(self));
+            quad[1] = ext_00726BE0(readerSub4(self));
+            quad[2] = ext_00726BE0(readerSub4(self));
+            ext_006D9070(item, quad);
+            ext_00726840(readerSub4(self));
+            ext_006D80A0(quad);
+        }
+        ext_007268D0(readerSub4(self));
+    }
+    ext_00726840(readerSub4(self));
+}
+
+bool __thiscall fn_00737BE0(void* self, void* target) {
+    uint8_t strObj[0x40];
+    ext_006B9D10(strObj);
+
+    if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8E24)))) {
+        const char* typeStr = ext_00726A40(readerSub4(self));
+        ext_006B9EC0(strObj, typeStr);
+        ext_00726840(readerSub4(self));
+
+        const char* tag = ext_006E7460(strObj);
+        void* container = lift_field<void*>(self, 0x04);
+
+        if (std::strcmp(tag, mem_00AA8CC4) == 0) {
+            void* item = ext_006D3600(container);
+            ext_0073AA20(self, item);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AAC354) == 0) {
+            void* item = ext_006D3630(container);
+            ext_00715520(item, 0);
+            ext_006C2F50(target, item);
+            ext_0073AAB0(self, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AAC374) == 0) {
+            void* item = ext_006D3630(container);
+            ext_00715520(item, 1);
+            ext_006C2F50(target, item);
+            ext_0073AAB0(self, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AAC368) == 0) {
+            void* item = ext_006D3630(container);
+            ext_00715520(item, 2);
+            ext_006C2F50(target, item);
+            ext_0073AAB0(self, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AAC35C) == 0) {
+            void* item = ext_006D3630(container);
+            ext_00715520(item, 3);
+            ext_006C2F50(target, item);
+            ext_0073AAB0(self, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AA91AC) == 0) {
+            void* item = ext_006D36C0(container);
+            ext_006D9170(item, 0);
+            readOptionalSubobject(self, item, false);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AA91A4) == 0) {
+            void* item = ext_006D36C0(container);
+            ext_006D9170(item, 1);
+            if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9184)))) {
+                double v = ext_00726BE0(readerSub4(self));
+                ext_006D8FD0(item, v);
+                ext_00726840(readerSub4(self));
+            }
+            readOptionalSubobject(self, item, true);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AA9198) == 0) {
+            void* item = ext_006D36C0(container);
+            ext_006D9170(item, 2);
+            if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AADB18)))) {
+                if (ext_00726860(readerSub4(self))) {
+                    if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9190)))) {
+                        double v = ext_00726BE0(readerSub4(self));
+                        ext_006D9030(item, v);
+                        ext_00726840(readerSub4(self));
+                    }
+                    if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA8CEC)))) {
+                        double quad[4];
+                        ext_0077FB40(quad);
+                        quad[0] = ext_00726BE0(readerSub4(self));
+                        quad[1] = ext_00726BE0(readerSub4(self));
+                        quad[2] = ext_00726BE0(readerSub4(self));
+                        ext_006D9070(item, quad);
+                        ext_00726840(readerSub4(self));
+                        ext_006D80A0(quad);
+                    }
+                    ext_007268D0(readerSub4(self));
+                }
+                ext_00726840(readerSub4(self));
+            } else if (ext_00726770(readerSub4(self), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(mem_00AA9190)))) {
+                double v = ext_00726BE0(readerSub4(self)) * mem_009334D8;
+                ext_006D9030(item, v);
+                ext_00726840(readerSub4(self));
+            }
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AADB0C) == 0) {
+            void* item = ext_006D36C0(container);
+            ext_006D9170(item, 3);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AAC46C) == 0) {
+            void* item = ext_006D3750(container);
+            ext_0073D5F0(self, item);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AA9158) == 0) {
+            void* item = ext_006D3720(container);
+            ext_0073DCD0(self, item);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AABA0C) == 0) {
+            void* item = ext_006D3690(container);
+            ext_006C2F50(target, item);
+            ext_0073C110(self, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AACAB8) == 0) {
+            void* item = ext_006D3660(container);
+            ext_0073B010(self, item);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        } else if (std::strcmp(tag, mem_00AADAFC) == 0) {
+            void* item = ext_006D3C30(container);
+            ext_006C2F50(target, item);
+            void* child = ext_006C3030(target);
+            ext_00731DE0(self, child);
+        } else if (std::strcmp(tag, mem_00AAD0D0) == 0) {
+            void* item = ext_006D3780(container);
+            ext_006C2F50(target, item);
+            if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+                ext_00741A10(self, target);
+            }
+        }
+    } else {
+        void* item = ext_006D36F0(lift_field<void*>(self, 0x04));
+        ext_0073D4B0(self, item);
+        ext_006C2F50(target, item);
+        if (ext_0079D6D0(lift_field<const void*>(self, 0xAC)) != 0) {
+            ext_00741A10(self, target);
+        }
+    }
+
+    ext_006D2250(reinterpret_cast<uint8_t*>(self) + 0x1B8);
+    ext_006B9D70(strObj);
+    return true;
+}
+} // namespace lift_00737BE0
