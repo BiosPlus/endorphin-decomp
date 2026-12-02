@@ -10133,3 +10133,54 @@ void fn_00491030(void* self) {
     }
 }
 } // namespace lift_00491030
+
+// [0x004911B0]
+namespace lift_004911B0 {
+// @name Unknown::ctor_004911B0
+// @class Unknown
+// @summary Constructs the object, zeroes state fields, constructs embedded sub-object at +0x18, and optionally initializes it from arg0+0x4.
+// @field Unknown +0x04 void* arg0
+// @field Unknown +0x0c uint32_t field_0x0c
+// @field Unknown +0x10 uint32_t field_0x10
+// @field Unknown +0x14 uint32_t field_0x14
+// @field Unknown +0x18 uint8_t sub_obj_0x18
+// @field Unknown +0x74 float field_0x74
+// @field Unknown +0x78 float field_0x78
+
+
+extern void* ext_0067FA00(void* self);
+extern void ext_00680C10(void* self, void* a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+
+extern void* mem_00924E90;
+extern void* mem_00924E94;
+extern void* mem_00924E98;
+extern void* mem_00924FA0;
+
+void* fn_004911B0(void* self, void* arg0) {
+    lift_field<void*>(self, 0x04) = arg0;
+    lift_field<uint32_t>(self, 0x0c) = 0;
+    lift_field<uint32_t>(self, 0x10) = 0;
+    lift_field<uint32_t>(self, 0x14) = 0;
+
+    void* sub_obj = static_cast<uint8_t*>(self) + 0x18;
+    ext_0067FA00(sub_obj);
+
+    lift_field<float>(self, 0x74) = 0.0f;
+    lift_field<float>(self, 0x78) = 0.0f;
+
+    uint8_t* ptr = static_cast<uint8_t*>(lift_field<void*>(self, 0x04));
+    try {
+        if (ptr[0x01] != 0) {
+            ext_00680C10(sub_obj, ptr + 0x04, 0, 1, 0, 0, 1);
+        }
+    } catch (const uint8_t* ex) {
+        using ostream_str_fn = void* (*)(void*, const void*);
+        using ostream_manip_fn = void* (*)(void*, void*);
+        void* os = reinterpret_cast<ostream_str_fn>(mem_00924E94)(mem_00924FA0, ex + 0x0c);
+        reinterpret_cast<ostream_manip_fn>(mem_00924E98)(os, mem_00924E90);
+        static_cast<uint8_t*>(lift_field<void*>(self, 0x04))[0x01] = 0;
+    }
+
+    return self;
+}
+} // namespace lift_004911B0
