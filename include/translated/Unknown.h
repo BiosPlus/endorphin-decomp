@@ -4244,6 +4244,7 @@ struct Unknown_Fields {
     // +0x108 void**                   field_0x108  (evidence: 0x007476B0) // CONFLICT: multiple definitions at +0x108
     // +0x108 uint8_t                  field_0x108[0x18]  (evidence: 0x007663D0) // CONFLICT: multiple definitions at +0x108
     // +0x108 uint8_t                  flag  (evidence: 0x0072DBE0) // CONFLICT: multiple definitions at +0x108
+    // +0x108 uint32_t field_0x108 (read from the object referenced by mem_00ACDB40)  (evidence: 0x00465DE0) // CONFLICT: multiple definitions at +0x108
     // +0x10C int32_t                  count  (evidence: 0x006D5010) // CONFLICT: multiple definitions at +0x10C
     // +0x10C void*                    cursorContainer  (evidence: 0x005419F0) // CONFLICT: multiple definitions at +0x10C
     // +0x10C TreeMap                  entries  (evidence: 0x00542740) // CONFLICT: multiple definitions at +0x10C

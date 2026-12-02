@@ -10870,3 +10870,26 @@ void* fn_00465B60(void* self) {
     return self;
 }
 } // namespace lift_00465B60
+
+// [0x00465DE0]
+namespace lift_00465DE0 {
+// @name Unknown::forwardGlobalChildRepaint_00465DE0
+// @class Unknown
+// @summary Gets a value from ext_00594000, forwards (result+0x258) to ext_00493EC0, then tail-calls ext_00440690 on the object pointer stored at the global mem_00ACDB40 +0x108.
+// @field Unknown +0x108 uint32_t field_0x108 (read from the object referenced by mem_00ACDB40)
+
+extern int32_t __cdecl ext_00594000(void);
+extern void __cdecl ext_00493EC0(void* self);
+extern void __cdecl ext_00440690(void* self);
+
+extern uint32_t mem_00ACDB40;
+
+extern void __cdecl fn_00465DE0(void) {
+    int32_t base = ext_00594000();
+    ext_00493EC0(reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(base)) + 0x258));
+
+    uint32_t obj = mem_00ACDB40;
+    uint32_t self = lift_field<uint32_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(obj)), 0x108);
+    ext_00440690(reinterpret_cast<void*>(static_cast<uintptr_t>(self)));
+}
+} // namespace lift_00465DE0
