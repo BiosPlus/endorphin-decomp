@@ -10068,3 +10068,97 @@ void __stdcall fn_00729A60(void* self, void* arg1, int32_t countX, int32_t count
     ext_006D80A0(self);
 }
 } // namespace lift_00729A60
+
+// [0x0072C870]
+namespace lift_0072C870 {
+// @name writeTiffImage_0072C870
+// @summary Writes an image struct to a TIFF file using libtiff tags and WriteScanline.
+// @field Image +0x00 uint32_t width
+// @field Image +0x04 int32_t height
+// @field Image +0x08 uint32_t format
+// @field Image +0x0C int8_t samplesPerPixel
+// @field Image +0x10 uintptr_t data
+
+
+void* ext_006B9D80(void* ecx, const char* s);
+void* ext_0072CB00(void* self, void* arg);
+void* ext_006BA1C0(void* self, void* arg);
+void ext_006B9D70(void* self);
+int32_t ext_006E7460(void* self);
+void* ext_0079AE50(const char* filename, const char* mode);
+int32_t ext_00798FF0(void* tif, uint32_t tag, ...);
+uint32_t ext_0079B160(void* self, uint32_t buf, uint32_t row, uint32_t plane);
+void ext_0079B140(const char* a1, const char* a2);
+void ext_00798870(void* tif);
+
+extern const char mem_00AAD140[];
+extern const char mem_00AAC1C0[];
+extern const char mem_00AAD124[];
+extern const char mem_00AAD118[];
+
+uint8_t fn_0072C870(void* filename_obj, void* img, uint32_t /*unused*/, uint8_t compress) {
+    uint32_t width = lift_field<uint32_t>(img, 0x00);
+    int32_t height = lift_field<int32_t>(img, 0x04);
+    uint32_t format = lift_field<uint32_t>(img, 0x08);
+    int16_t samples_per_pixel = static_cast<int16_t>(lift_field<int8_t>(img, 0x0C));
+
+    uint32_t photometric = (format == 1) ? 6u : 2u;
+
+    uint8_t str_buf[0x4C]{};
+    uint8_t tmp_str[0x4C]{};
+    ext_006B9D80(str_buf, mem_00AAD140);
+    void* appended = ext_0072CB00(img, tmp_str);
+    ext_006BA1C0(str_buf, appended);
+    ext_006B9D70(tmp_str);
+
+    const char* fname = reinterpret_cast<const char*>(static_cast<uintptr_t>(ext_006E7460(filename_obj)));
+    void* tif = ext_0079AE50(fname, mem_00AAC1C0);
+    uint8_t result = 0;
+
+    if (tif != nullptr) {
+        ext_00798FF0(tif, 0x100, width);
+        ext_00798FF0(tif, 0x101, height);
+        uint32_t spp = static_cast<uint16_t>(samples_per_pixel);
+        ext_00798FF0(tif, 0x115, spp);
+        ext_00798FF0(tif, 0x102, 8);
+        uint32_t compression = (compress != 0) ? 8u : 1u;
+        ext_00798FF0(tif, 0x103, compression);
+        ext_00798FF0(tif, 0x106, photometric & 0xFFFFu);
+        ext_00798FF0(tif, 0x112, 1);
+        ext_00798FF0(tif, 0x116, 1);
+        ext_00798FF0(tif, 0x11C, 1);
+        ext_00798FF0(tif, 0x11A, 0.0, 0x40520000);
+        ext_00798FF0(tif, 0x11B, 0.0, 0x40520000);
+        ext_00798FF0(tif, 0xFE, 0);
+        ext_00798FF0(tif, 0x128, 2);
+
+        if (samples_per_pixel == 4) {
+            uint16_t extra = 1;
+            ext_00798FF0(tif, 0x152, 1, &extra);
+        }
+
+        int32_t h = lift_field<int32_t>(img, 0x04);
+        uintptr_t data_ptr = lift_field<uintptr_t>(img, 0x10);
+        int32_t row = 0;
+        if (h > 0) {
+            uint32_t stride = spp * width;
+            uintptr_t cur = data_ptr;
+            do {
+                if (ext_0079B160(tif, static_cast<uint32_t>(cur), static_cast<uint32_t>(row), 0) == 0) {
+                    ext_0079B140(mem_00AAD118, mem_00AAD124);
+                    break;
+                }
+                row++;
+                cur += stride;
+            } while (row < lift_field<int32_t>(img, 0x04));
+        }
+
+        result = (row == lift_field<int32_t>(img, 0x04)) ? 1 : 0;
+        ext_00798870(tif);
+    }
+
+    ext_006B9D70(str_buf);
+    ext_006B9D70(filename_obj);
+    return result;
+}
+} // namespace lift_0072C870
