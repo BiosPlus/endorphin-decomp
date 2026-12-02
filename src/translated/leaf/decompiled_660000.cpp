@@ -12063,3 +12063,46 @@ void fn_006633B0(const char* filename, void* out_str) {
     }
 }
 } // namespace lift_006633B0
+
+// [0x00663470]
+namespace lift_00663470 {
+// @name compressAndEncryptString
+// @summary Compresses an input string with zlib, encrypts it with AES-256-CBC, appends a 16-byte trailer, and passes it to ext_006633A0.
+
+extern void* __cdecl ext_00697EE0();
+extern uint32_t __thiscall ext_00697F40(void* self, const void* inStr, void* outStr, uint32_t extraSize);
+extern void __cdecl ext_006A3A30(const void* in_str, void* out_str, void* key_src, int32_t len);
+extern void __cdecl ext_006633A0(void* arg1, void* arg2);
+
+extern uint8_t mem_00B590E8;
+extern uint8_t mem_00A9FB8C;
+extern uint32_t mem_00924EAC;
+extern uint32_t mem_00924FE8;
+extern uint32_t mem_00924FF4;
+extern uint32_t mem_0092500C;
+extern uint32_t mem_00925058;
+
+extern void __cdecl fn_00663470(void* arg1, const void* arg2) {
+    (void)mem_00924EAC;
+    (void)mem_00924FE8;
+    (void)mem_00924FF4;
+    (void)mem_0092500C;
+    (void)mem_00925058;
+
+    std::string compressed;
+    std::string encrypted;
+
+    void* deflate_wrapper = ext_00697EE0();
+    ext_00697F40(deflate_wrapper, arg2, &compressed, 0);
+    ext_006A3A30(&compressed, &encrypted, &mem_00B590E8, 0);
+
+    size_t orig_size = encrypted.size();
+    encrypted.resize(orig_size + 0x10);
+    const uint8_t* trailer = &mem_00A9FB8C;
+    for (size_t i = 0; i < 0x10; ++i) {
+        encrypted[orig_size + i] = static_cast<char>(trailer[i]);
+    }
+
+    ext_006633A0(arg1, &encrypted);
+}
+} // namespace lift_00663470
