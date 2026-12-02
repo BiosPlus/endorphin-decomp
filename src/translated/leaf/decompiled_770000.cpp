@@ -6878,3 +6878,241 @@ bool __thiscall fn_00777EE0(void* self, void* arg)
     return true;
 }
 } // namespace lift_00777EE0
+
+// [0x0077B350]
+namespace lift_0077B350 {
+// @name Unknown::serializeNode_0077B350
+// @class Unknown
+// @summary Serializes a node's header, properties, type-specific data, transforms, optional child transform, and optional extra transform.
+// @field Unknown +0xAC void* field_0xAC
+
+
+extern void __thiscall ext_007275F0(void* self, const char* key);
+extern void __thiscall ext_00727C80(void* self, int32_t val);
+extern void __thiscall ext_007283B0(void* self);
+extern int32_t __fastcall ext_006E7460(void* self);
+extern void* __thiscall ext_006B9D80(void* self, const char* s);
+extern void __thiscall ext_00724BF0(void* self, uint32_t arg, void* temp);
+extern void __thiscall ext_006B9D70(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_0079C4F0(void* self, void* propList);
+extern int32_t __fastcall ext_00710300(void* self);
+extern void __thiscall ext_00727FE0(void* self, double val);
+extern void __thiscall ext_007279A0(void* self, const char* s);
+extern void __cdecl ext_006C7DB0(void* out_raw, const void* mat_raw);
+extern void __cdecl ext_00715C10(void* out_raw, const void* mat_raw);
+extern void __cdecl ext_00741450(void* out, const void* pos, const void* angles, const void* scale);
+extern void __cdecl ext_006C5A50(uint8_t* out, const uint8_t* a, const uint8_t* b);
+extern void __thiscall ext_0077BF20(void* self, const double* values, uint32_t count);
+extern uint32_t __fastcall ext_00708000(void* self, const char* name);
+extern int32_t __cdecl ext_006C0510(void);
+extern uint32_t __cdecl ext_006FC6E0(uint32_t index);
+extern void* __thiscall ext_006FA5A0(void* self, uint32_t arg);
+extern int32_t __thiscall ext_006BDAF0(void* self);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007284D0(void* self);
+extern void __cdecl ext_006C4440(void* out, const void* angles);
+extern void* __cdecl ext_006C81A0(void* dst, const void* src, const void* scale);
+extern void __thiscall ext_006D2160(void* self);
+
+extern int32_t mem_00B5E400;
+
+static void composeTransformFromMatrix(double* outMat, const uint8_t* srcMat) {
+    double pos[4] = {
+        lift_field<double>(srcMat, 0x60),
+        lift_field<double>(srcMat, 0x68),
+        lift_field<double>(srcMat, 0x70),
+        1.0
+    };
+    double angles[3] = { 0.0, 0.0, 0.0 };
+    double scale[3] = { 1.0, 1.0, 1.0 };
+    ext_006C7DB0(angles, srcMat);
+    ext_00715C10(scale, srcMat);
+    for (int i = 0; i < 16; ++i) {
+        outMat[i] = 0.0;
+    }
+    outMat[15] = 1.0;
+    ext_00741450(outMat, pos, angles, scale);
+}
+
+extern uint8_t __thiscall fn_0077B350(void* self, void* arg) {
+    uint8_t* node = static_cast<uint8_t*>(arg);
+    auto getWriter = [&]() -> void* {
+        return lift_field<uint8_t*>(self, 0xAC) + 4;
+    };
+
+    void* writer = getWriter();
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AACD0C));
+    ext_00727C80(writer, 100);
+    ext_007283B0(writer);
+
+    writer = getWriter();
+    uint32_t val150 = lift_field<uint8_t>(node, 0x150);
+    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAD91C));
+    ext_00727C80(writer, static_cast<int32_t>(val150));
+    ext_007283B0(writer);
+
+    uint8_t temp1a8[0x50];
+    using VFunc18 = void* (__thiscall*)(void*, void*);
+    void* vret18 = reinterpret_cast<VFunc18>(lift_field<void**>(node, 0)[0x18 / 4])(node, temp1a8);
+    int32_t id = ext_006E7460(vret18);
+    uint8_t tempArg[0x4C];
+    ext_006B9D80(tempArg, reinterpret_cast<const char*>(static_cast<uintptr_t>(id)));
+    ext_00724BF0(getWriter(), 0x00AA8E24, tempArg);
+    ext_006B9D70(temp1a8);
+
+    uint8_t propList[0x18];
+    ext_006D2130(propList, 0x10, 4);
+    lift_field<void*>(propList, 0x14) = propList + 0x10;
+    using VFunc10 = void (__thiscall*)(void*, void*);
+    reinterpret_cast<VFunc10>(lift_field<void**>(node, 0)[0x10 / 4])(node, propList);
+    ext_0079C4F0(lift_field<void*>(self, 0xAC), propList);
+
+    int32_t kind = ext_00710300(node);
+    if (kind == 1) {
+        writer = getWriter();
+        double val158 = lift_field<double>(node, 0x158);
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE530));
+        ext_00727FE0(writer, val158);
+        ext_007283B0(writer);
+    } else if (kind == 2) {
+        int32_t subkind = lift_field<int32_t>(node, 0x160);
+        if (subkind == 1) {
+            writer = getWriter();
+            ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE528));
+            ext_007279A0(writer, reinterpret_cast<const char*>(0x00AABB6C));
+            ext_007283B0(writer);
+        } else if (subkind == 2) {
+            writer = getWriter();
+            ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE528));
+            ext_007279A0(writer, reinterpret_cast<const char*>(0x00AAE520));
+            ext_007283B0(writer);
+        }
+
+        writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAD39C));
+        int32_t s1 = ext_006E7460(node + 0x164);
+        ext_007279A0(writer, reinterpret_cast<const char*>(static_cast<uintptr_t>(s1)));
+        int32_t s2 = ext_006E7460(node + 0x1B0);
+        ext_007279A0(writer, reinterpret_cast<const char*>(static_cast<uintptr_t>(s2)));
+        ext_007283B0(writer);
+
+        writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE518));
+        int32_t count1 = lift_field<int32_t>(node, 0x1FC);
+        const int32_t* arr1 = lift_field<const int32_t*>(node, 0x20C);
+        for (int32_t i = 0; i < count1; ++i) {
+            ext_00727C80(writer, arr1[i]);
+        }
+        ext_007283B0(writer);
+
+        writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE510));
+        int32_t count2 = lift_field<int32_t>(node, 0x214);
+        const double* arr2 = lift_field<const double*>(node, 0x224);
+        for (int32_t i = 0; i < count2; ++i) {
+            ext_00727FE0(writer, arr2[i]);
+        }
+        ext_007283B0(writer);
+
+        double mat1[16];
+        double mat2[16];
+        composeTransformFromMatrix(mat1, node + 0x230);
+        composeTransformFromMatrix(mat2, node + 0x2B0);
+        ext_006C5A50(reinterpret_cast<uint8_t*>(mat1), reinterpret_cast<const uint8_t*>(mat2), reinterpret_cast<const uint8_t*>(mat1));
+
+        writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AA8CB8));
+        ext_0077BF20(writer, mat1, 16);
+        ext_007283B0(writer);
+
+        writer = getWriter();
+        ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE500));
+        ext_0077BF20(writer, mat2, 16);
+        ext_007283B0(writer);
+
+        using VFunc0C = void* (__thiscall*)(void*, const char*);
+        void* mgr = reinterpret_cast<VFunc0C>(lift_field<void**>(node, 0)[0x0C / 4])(node, reinterpret_cast<const char*>(0x00AA8774));
+        uint32_t childAddr = ext_00708000(mgr, nullptr);
+        if (childAddr != 0) {
+            uint8_t* child = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(childAddr));
+            int32_t g = ext_006C0510();
+            if (g != -1 && g != mem_00B5E400) {
+                uint32_t entry = ext_006FC6E0(static_cast<uint32_t>(g));
+                ext_006FA5A0(child, entry);
+            }
+            if (lift_field<uint32_t>(child, 0x14) != 0) {
+                int32_t g2 = ext_006C0510();
+                void* targetObj = nullptr;
+                if (g2 != -1 && g2 != mem_00B5E400) {
+                    uint32_t entry2 = ext_006FC6E0(static_cast<uint32_t>(g2));
+                    void* found = ext_006FA5A0(child, entry2);
+                    void* sub10 = lift_field<void*>(found, 0x10);
+                    if (ext_006BDAF0(sub10) != 0) {
+                        targetObj = lift_field<void*>(lift_field<void*>(sub10, 0x4), 0x4);
+                    }
+                } else {
+                    void* sub10 = lift_field<void*>(child, 0x10);
+                    void* linked = lift_field<void*>(sub10, 0x4);
+                    if (linked != nullptr && lift_field<uint32_t>(linked, 0) == lift_field<uint32_t>(sub10, 0)) {
+                        targetObj = lift_field<void*>(linked, 0x4);
+                    }
+                }
+                using VFunc12C = int32_t (__thiscall*)(void*);
+                if (reinterpret_cast<VFunc12C>(lift_field<void**>(targetObj, 0)[0x12C / 4])(targetObj) != 0) {
+                    writer = getWriter();
+                    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE4F0));
+                    ext_00728410(writer);
+
+                    double mat3[16];
+                    double mat4[16];
+                    composeTransformFromMatrix(mat3, node + 0x330);
+                    composeTransformFromMatrix(mat4, node + 0x230);
+                    ext_006C5A50(reinterpret_cast<uint8_t*>(mat3), reinterpret_cast<const uint8_t*>(mat4), reinterpret_cast<const uint8_t*>(mat3));
+
+                    writer = getWriter();
+                    ext_007275F0(writer, reinterpret_cast<const char*>(0x00AA8CB8));
+                    for (int i = 0; i < 16; ++i) {
+                        ext_00727FE0(writer, mat3[i]);
+                    }
+                    ext_007283B0(writer);
+
+                    writer = getWriter();
+                    ext_007284D0(writer);
+                    ext_007283B0(writer);
+                }
+            }
+        }
+
+        if (lift_field<uint8_t>(node, 0x430) != 0) {
+            const uint8_t* matSrc = node + 0x3B0;
+            double pos5[3] = {
+                lift_field<double>(matSrc, 0x60),
+                lift_field<double>(matSrc, 0x68),
+                lift_field<double>(matSrc, 0x70)
+            };
+            double angles5[3] = { 0.0, 0.0, 0.0 };
+            double scale5[3] = { 1.0, 1.0, 1.0 };
+            ext_006C7DB0(angles5, matSrc);
+            ext_00715C10(scale5, matSrc);
+            double mat5[16] = {};
+            mat5[15] = 1.0;
+            ext_006C4440(mat5, angles5);
+            ext_006C81A0(mat5, mat5, scale5);
+            mat5[12] = pos5[0];
+            mat5[13] = pos5[1];
+            mat5[14] = pos5[2];
+
+            writer = getWriter();
+            ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAE4E0));
+            for (int i = 0; i < 16; ++i) {
+                ext_00727FE0(writer, mat5[i]);
+            }
+            ext_007283B0(writer);
+        }
+    }
+
+    ext_006D2160(propList);
+    return 1;
+}
+} // namespace lift_0077B350
