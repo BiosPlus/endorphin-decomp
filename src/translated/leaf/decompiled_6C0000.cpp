@@ -7087,3 +7087,38 @@ extern void __thiscall fn_006CADF0(void* self, uint32_t a0, uint32_t a1, uint32_
     ext_006CABD0(self, a0, a1, entry, a2);
 }
 } // namespace lift_006CADF0
+
+// [0x006CC600]
+namespace lift_006CC600 {
+// @name sub_006CC600
+// @summary Retrieves an element's parameter at index, computing it from the next value if needed.
+
+
+void* __thiscall ext_006CA060(void* self, int32_t index);
+uint32_t __thiscall ext_006C9C30(void* self);
+uint32_t __thiscall ext_006C9CD0(void* self);
+float __thiscall ext_006C9DC0(void* self, int32_t idx);
+int32_t __thiscall ext_006CA6A0(void* self);
+double __thiscall ext_006CBF00(void* self, int32_t index);
+void* __cdecl ext_00722DC0(double* out, double* in, void* src, int32_t index);
+
+extern float __thiscall fn_006CC600(void* self, int32_t index) {
+    float result = 0.0f;
+    void* elem = ext_006CA060(self, index);
+    if (ext_006C9C30(elem) == 8) {
+        if (ext_006C9CD0(elem) == 0x100 || ext_006C9CD0(elem) == 0x900) {
+            return ext_006C9DC0(elem, 0);
+        }
+    }
+
+    int32_t count = ext_006CA6A0(self);
+    if (index < count - 1) {
+        double in_val = ext_006CBF00(self, index);
+        double out_val = 0.0;
+        ext_00722DC0(&out_val, &in_val, self, index);
+        return static_cast<float>(out_val);
+    }
+
+    return result;
+}
+} // namespace lift_006CC600
