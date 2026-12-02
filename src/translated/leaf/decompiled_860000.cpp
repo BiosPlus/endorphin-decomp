@@ -9289,7 +9289,7 @@ extern uint32_t mem_00AB98EC;
 extern uint8_t mem_00ABB374[];
 
 // @name serviceNethaspSlotTable
-// @summary Walks the NetHASP slot table (0x00ABB380..0x00AC018C, stride 0x14); for each live slot calls consumeNethaspSlotAndSendRequest until its marker field clears, counting successes, and returns the number of retries that did not release the slot; sets mem_00AB98C8=1 and mem_00AB98EC=0 on exit.
+// @summary Walks the NetHASP slot table (0x00ABB380..0x00AC018C, stride 0x14); for each live slot calls consumeNethaspSlotAndSendRequest until its marker field (+0x0C) clears, returning the count of calls that changed the marker; sets mem_00AB98C8=1 and mem_00AB98EC=0 on exit.
 // @field NethaspSlot +0x00 uint16_t field_0x00
 // @field NethaspSlot +0x02 uint16_t field_0x02
 // @field NethaspSlot +0x04 uint16_t field_0x04
