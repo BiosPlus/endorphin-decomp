@@ -781,7 +781,7 @@ extern void* __fastcall fn_006DE720(void* self, uint32_t /*edx*/, uint32_t targe
     using GetItemFn = void* (__fastcall*)(void*, uint32_t, int32_t);
     for (int32_t i = 0; i < *reinterpret_cast<int32_t*>(base + 0x20); ++i) {
         auto** vtable = *reinterpret_cast<void***>(base);
-        auto get_item = reinterpret_cast<GetItemFn>(vtable[0x18 / sizeof(void*)]);
+        auto get_item = reinterpret_cast<GetItemFn>(vtable[0x18 / 4]);
         void* item = get_item(self, 0, i);
         if (ext_006DE3E0(item) == target) {
             return item;
@@ -983,7 +983,7 @@ extern int32_t __fastcall fn_006DE690(void* self, void* /*edx*/, const char* nam
 
     auto vtable = *reinterpret_cast<void***>(self);
     using GetItemFn = void*(__thiscall*)(void*, int32_t);
-    auto get_item = reinterpret_cast<GetItemFn>(vtable[0x18 / sizeof(void*)]);
+    auto get_item = reinterpret_cast<GetItemFn>(vtable[0x18 / 4]);
 
     for (int32_t i = 0; i < count; ++i) {
         void* item = get_item(self, i);
@@ -1502,7 +1502,7 @@ uint32_t __thiscall sub_006DE660(void* self, int32_t index) {
     }
     using CountFn = int32_t (__thiscall*)(void*);
     void** vtable = lift_field<void**>(self, 0x00);
-    int32_t count = reinterpret_cast<CountFn>(vtable[0x14 / sizeof(void*)])(self);
+    int32_t count = reinterpret_cast<CountFn>(vtable[0x14 / 4])(self);
     if (index >= count) {
         return 0;
     }
@@ -2609,7 +2609,7 @@ using VirtualSlot12Fn = int32_t(__thiscall*)(void* self);
 
 int32_t __thiscall fn_006D37B0(void* self) {
     auto vtable = lift_field<void**>(self, 0x00);
-    auto getValue = reinterpret_cast<VirtualSlot12Fn>(vtable[0x30 / sizeof(void*)]);
+    auto getValue = reinterpret_cast<VirtualSlot12Fn>(vtable[0x30 / 4]);
     int32_t value = getValue(self);
 
     if (value != 0) {
@@ -3369,7 +3369,7 @@ void fn_006DCFD0(void* self) {
     using ResolveFn = void* (*)(void*, void*);
 
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* src = reinterpret_cast<GetSourceFn>(vtbl[0x0C / sizeof(void*)])(self);
+    void* src = reinterpret_cast<GetSourceFn>(vtbl[0x0C / 4])(self);
     if (src == nullptr) {
         return;
     }
@@ -3380,7 +3380,7 @@ void fn_006DCFD0(void* self) {
         if (ext_006BB150(self, item) != nullptr) {
             continue;
         }
-        void* resolved = reinterpret_cast<ResolveFn>(vtbl[0x38 / sizeof(void*)])(self, item);
+        void* resolved = reinterpret_cast<ResolveFn>(vtbl[0x38 / 4])(self, item);
         if (resolved == nullptr) {
             continue;
         }
@@ -9928,17 +9928,17 @@ void* __thiscall fn_006DE9D0(void* self, uint32_t key, uint8_t createValue) {
     using GetFn = void* (__thiscall*)(void*, int32_t);
 
     void** vtable = *reinterpret_cast<void***>(self);
-    int32_t idx = reinterpret_cast<FindFn>(vtable[0x28 / sizeof(void*)])(self, key);
+    int32_t idx = reinterpret_cast<FindFn>(vtable[0x28 / 4])(self, key);
 
     void* entry = nullptr;
     if (idx == -1) {
         void* mem = ext_006A5C62(0xA0);
         entry = mem ? ext_006DDF00(mem, reinterpret_cast<const char*>(static_cast<uintptr_t>(key)), reinterpret_cast<const char*>(static_cast<uintptr_t>(key)), 0, 0, 0) : nullptr;
         vtable = *reinterpret_cast<void***>(self);
-        reinterpret_cast<AddFn>(vtable[0x08 / sizeof(void*)])(self, entry);
+        reinterpret_cast<AddFn>(vtable[0x08 / 4])(self, entry);
     } else {
         vtable = *reinterpret_cast<void***>(self);
-        entry = reinterpret_cast<GetFn>(vtable[0x18 / sizeof(void*)])(self, idx);
+        entry = reinterpret_cast<GetFn>(vtable[0x18 / 4])(self, idx);
     }
 
     if (createValue != 0) {
@@ -10650,15 +10650,15 @@ void* __thiscall fn_006DE1C0(void* self, uint8_t arg1, uint8_t arg2, uint8_t arg
     using add_child_fn = void(__thiscall*)(void*, void*);
 
     void** self_vtbl = *reinterpret_cast<void***>(self);
-    int32_t count = reinterpret_cast<get_count_fn>(self_vtbl[0x14 / sizeof(void*)])(self);
+    int32_t count = reinterpret_cast<get_count_fn>(self_vtbl[0x14 / 4])(self);
     for (int32_t i = 0; i < count; ++i) {
         self_vtbl = *reinterpret_cast<void***>(self);
-        void* child = reinterpret_cast<get_child_fn>(self_vtbl[0x18 / sizeof(void*)])(self, i);
+        void* child = reinterpret_cast<get_child_fn>(self_vtbl[0x18 / 4])(self, i);
         void* cloned_child = fn_006DE1C0(child, arg1, arg2, arg3, arg4);
         void** cloned_vtbl = *reinterpret_cast<void***>(cloned);
-        reinterpret_cast<add_child_fn>(cloned_vtbl[0x8 / sizeof(void*)])(cloned, cloned_child);
+        reinterpret_cast<add_child_fn>(cloned_vtbl[0x8 / 4])(cloned, cloned_child);
         self_vtbl = *reinterpret_cast<void***>(self);
-        count = reinterpret_cast<get_count_fn>(self_vtbl[0x14 / sizeof(void*)])(self);
+        count = reinterpret_cast<get_count_fn>(self_vtbl[0x14 / 4])(self);
     }
 
     return cloned;
@@ -11713,7 +11713,7 @@ int32_t __thiscall fn_006DE4B0(void* self, void* item) {
     if (ext_006DEEA0(reinterpret_cast<const uint8_t*>(self)) == 0) {
         void** vtable = *reinterpret_cast<void***>(item);
         using NotifyFn = void(__thiscall*)(void*, void*);
-        reinterpret_cast<NotifyFn>(vtable[0x2C / sizeof(void*)])(item, self);
+        reinterpret_cast<NotifyFn>(vtable[0x2C / 4])(item, self);
     }
 
     void* array = base + 0x20;

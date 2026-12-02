@@ -28,7 +28,7 @@ uint32_t fn_006A1C10(void* self) {
 
     // vslot 7 (+0x1C): thiscall(operand), args = (self, root); eax is returned.
     using ApplyFn = uint32_t (*)(void* thisp, void* arg, float v);
-    auto apply = reinterpret_cast<ApplyFn>(vtable[0x1c / sizeof(void*)]);
+    auto apply = reinterpret_cast<ApplyFn>(vtable[0x1c / 4]);
     return apply(operand, self, root);
 }
 

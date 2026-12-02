@@ -39,7 +39,7 @@ void __thiscall fn_004623B0(void* self, void* arg0) {
     if (temp.field_0x04 != nullptr) {
         auto inner_vtable = *reinterpret_cast<void***>(temp.field_0x04);
         using CleanupFn = void(__thiscall*)(void*, void*);
-        reinterpret_cast<CleanupFn>(inner_vtable[0x78 / sizeof(void*)])(temp.field_0x04, &temp);
+        reinterpret_cast<CleanupFn>(inner_vtable[0x78 / 4])(temp.field_0x04, &temp);
     }
 
     mem_009242F4(&arg0);

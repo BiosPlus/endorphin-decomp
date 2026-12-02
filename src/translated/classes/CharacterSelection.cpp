@@ -59,7 +59,7 @@ DWORD fn_004ED400(void* self, DWORD arg1, DWORD arg2) {
     using VirtVoidFn = void (*)(void*);
 
     void** vtbl = *reinterpret_cast<void***>(self);
-    auto probe = reinterpret_cast<VirtProbeFn>(vtbl[0x54 / sizeof(void*)]);
+    auto probe = reinterpret_cast<VirtProbeFn>(vtbl[0x54 / 4]);
     DWORD probeResult = probe(self, 0);
 
     if (probeResult != arg2) {
@@ -86,7 +86,7 @@ DWORD fn_004ED400(void* self, DWORD arg1, DWORD arg2) {
     if (count1 != count2) {
         void* obj = lift_field<void*>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x18);
         void** objVtbl = *reinterpret_cast<void***>(obj);
-        auto notify = reinterpret_cast<VirtVoidFn>(objVtbl[8 / sizeof(void*)]);
+        auto notify = reinterpret_cast<VirtVoidFn>(objVtbl[8 / 4]);
         notify(&lift_field<void*>(self, lifted_layout::CharacterSelection_Fields::kOffset_field_0x18));
     }
 

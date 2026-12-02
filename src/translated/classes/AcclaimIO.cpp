@@ -92,7 +92,7 @@ uint32_t fn_005846F0(void* self) {
 
     // vtable slot 57 (+0xE4): bool-like predicate on self, result in AL.
     using PredicateFn = uint8_t (*)(void* thisPtr);
-    auto predicate = reinterpret_cast<PredicateFn>(selfVtable[0xE4 / sizeof(void*)]);
+    auto predicate = reinterpret_cast<PredicateFn>(selfVtable[0xE4 / 4]);
     uint8_t flag = predicate(self);
 
     // Pick embedded subobject: subobjA if flag bit 0 is set, else subobjB.
@@ -102,7 +102,7 @@ uint32_t fn_005846F0(void* self) {
     // Object's vptr, then vtable slot 48 (+0xC0): vfunc_48 on the subobject.
     void** subVtable = *reinterpret_cast<void***>(subobj);
     using SubFn = uint32_t (*)(void* thisPtr);
-    auto target = reinterpret_cast<SubFn>(subVtable[0xC0 / sizeof(void*)]);
+    auto target = reinterpret_cast<SubFn>(subVtable[0xC0 / 4]);
     return target(subobj);
 }
 

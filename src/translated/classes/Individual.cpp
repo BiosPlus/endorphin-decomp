@@ -37,7 +37,7 @@ void* __thiscall fn_00517140(void* self, void* arg0) {
         void* child = ext_006404E0(arg0, mem_00A9EFF4);
         using vfunc_t = void(__thiscall*)(void*, void*);
         void** vtable = *reinterpret_cast<void***>(item);
-        auto fn = reinterpret_cast<vfunc_t>(vtable[0x58 / sizeof(void*)]);
+        auto fn = reinterpret_cast<vfunc_t>(vtable[0x58 / 4]);
         fn(item, child);
 
         if (it >= lift_field<uint32_t*>(self, lifted_layout::Individual_Fields::kOffset_end_0x18)) {

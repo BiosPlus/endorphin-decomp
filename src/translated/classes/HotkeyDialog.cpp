@@ -113,7 +113,7 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
             if (static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd))))) != 0) {
                 void* editWnd = (ext_0041FF10(static_cast<uint8_t*>(self) + 0x74), static_cast<void*>(nullptr));
                 void** vtable = *reinterpret_cast<void***>(editWnd);
-                auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / sizeof(void*)]);
+                auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / 4]);
                 return preTranslate(editWnd, msg);
             }
             wParam = 0x0D;
@@ -127,7 +127,7 @@ uint32_t __thiscall fn_00421AC0(void* self, void* msg) {
                 uint32_t editHwnd2 = sendMessage(hwnd2, 0x1018, 0, 0);
                 void* editWnd = reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(ext_006A5E00(reinterpret_cast<void*>(static_cast<uintptr_t>(editHwnd2))))));
                 void** vtable = *reinterpret_cast<void***>(editWnd);
-                auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / sizeof(void*)]);
+                auto preTranslate = reinterpret_cast<PreTranslateMessage_t>(vtable[0x108 / 4]);
                 return preTranslate(editWnd, msg);
             }
         }

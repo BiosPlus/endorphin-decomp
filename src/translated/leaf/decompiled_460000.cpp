@@ -4480,7 +4480,7 @@ void __thiscall sub_00468CA0(void* self) {
     void* obj14 = lift_field<void*>(self, 0x14);
     void* target = lift_field<void*>(obj14, 0x30);
     auto** vtable = *reinterpret_cast<void***>(target);
-    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x154 / sizeof(void*)]);
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x154 / 4]);
     fn(target);
 }
 } // namespace lift_00468CA0
@@ -7959,7 +7959,7 @@ inline R callSlot(const int& slot, A... args) {
 // Reads vtable entry at the given byte offset of an object's vtable.
 inline void* vtableSlot(void* obj, std::size_t byteOffset) {
     void** vt = *static_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Opaque 0x1C-byte MSVC std::string storage used as a frame temporary.
@@ -8639,7 +8639,7 @@ extern void __thiscall fn_00462030(void* self) {
 
     void* svc1 = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<int32_t>(ext_00465B40())));
     using Vfn0x90 = void(__thiscall*)(void*);
-    (*reinterpret_cast<Vfn0x90**>(svc1))[0x90 / sizeof(void*)](svc1);
+    (*reinterpret_cast<Vfn0x90**>(svc1))[0x90 / 4](svc1);
 
     ext_0059B5A0(obj);
     ext_00594710(obj);
@@ -8687,7 +8687,7 @@ extern void __thiscall fn_00462030(void* self) {
 
     const char* cstr90 = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(str90);
     using Vfn0x24 = void(__thiscall*)(void*, const char*, int32_t);
-    (*reinterpret_cast<Vfn0x24**>(sub26c))[0x24 / sizeof(void*)](sub26c, cstr90, 1);
+    (*reinterpret_cast<Vfn0x24**>(sub26c))[0x24 / 4](sub26c, cstr90, 1);
 
     ext_0059C770(obj, 0);
 

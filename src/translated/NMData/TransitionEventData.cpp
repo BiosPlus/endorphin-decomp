@@ -308,7 +308,7 @@ void* __thiscall fn_004D0BB0(void* self, void* node)
     void* child4 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00640390(node, reinterpret_cast<const char*>(mem_00A9EDE8), 0)));
     void* subobj = static_cast<uint8_t*>(self) + 0x198;
     void** vtable = lift_field<void**>(self, lifted_layout::NMData_TransitionEventData_Fields::kOffset_field_0x198);
-    reinterpret_cast<vfunc_58_fn>(vtable[0x58 / sizeof(void*)])(subobj, child4);
+    reinterpret_cast<vfunc_58_fn>(vtable[0x58 / 4])(subobj, child4);
 
     ext_004C1DE0(self, node);
     return node;

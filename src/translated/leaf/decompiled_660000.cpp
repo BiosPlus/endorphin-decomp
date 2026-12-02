@@ -7611,7 +7611,7 @@ void* __thiscall fn_00661740(void* self, void* arg0, void* arg1) {
         if (local_obj.f4 != nullptr) {
             using ReleaseFn = void(__thiscall*)(void*, void*);
             void** vtable = *reinterpret_cast<void***>(local_obj.f4);
-            reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
+            reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(local_obj.f4, &local_obj.f0);
         }
     }
 
@@ -7627,7 +7627,7 @@ void* __thiscall fn_00661740(void* self, void* arg0, void* arg1) {
             if (local_obj.f4 != nullptr) {
                 using ReleaseFn = void(__thiscall*)(void*, void*);
                 void** vtable = *reinterpret_cast<void***>(local_obj.f4);
-                reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
+                reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(local_obj.f4, &local_obj.f0);
             }
         }
     }
@@ -10450,7 +10450,7 @@ void __thiscall fn_00669470(void* self, void* target) {
     (static_cast<void>(basePath), ext_00669370(self, reinterpret_cast<const std::string*>(resolvedPath)));
 
     void** vtable = *reinterpret_cast<void***>(target);
-    VtableCallFn fn = reinterpret_cast<VtableCallFn>(vtable[0x20 / sizeof(void*)]);
+    VtableCallFn fn = reinterpret_cast<VtableCallFn>(vtable[0x20 / 4]);
     fn(target, resolvedPath);
 
     str_dtor(resolvedPath);
@@ -10516,7 +10516,7 @@ void fn_00669510(void* self) {
 
     void** vtable = *reinterpret_cast<void***>(obj);
     using VMethodFn = void (__thiscall*)(void* thisPtr, const char* path, int flag);
-    auto vmethod = reinterpret_cast<VMethodFn>(vtable[0x24 / sizeof(void*)]);
+    auto vmethod = reinterpret_cast<VMethodFn>(vtable[0x24 / 4]);
     vmethod(obj, pathCStr, 1);
 
     obj = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x94);

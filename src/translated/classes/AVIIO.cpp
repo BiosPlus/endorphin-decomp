@@ -142,7 +142,7 @@ template <std::size_t Off, typename R, typename... A>
 inline R vcall(void* obj, A... args) {
     void** vt = *reinterpret_cast<void***>(obj);
     using Fn = R (*)(void*, A...);
-    return reinterpret_cast<Fn>(vt[Off / sizeof(void*)])(obj, args...);
+    return reinterpret_cast<Fn>(vt[Off / 4])(obj, args...);
 }
 
 void fn_0065CB50(void* self, uint32_t arg0, uint32_t arg1) {

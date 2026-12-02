@@ -60,7 +60,7 @@ template <typename R, typename... Args>
 R lift_vcall(void* obj, std::size_t byte_off, Args... args) {
     void** vtbl = *static_cast<void***>(obj);
     using Fn = R (*)(void*, Args...);
-    return reinterpret_cast<Fn>(vtbl[byte_off / sizeof(void*)])(obj, args...);
+    return reinterpret_cast<Fn>(vtbl[byte_off / 4])(obj, args...);
 }
 
 } // namespace
@@ -290,7 +290,7 @@ inline void msvc_str_dtor(void* s) {
 inline void* vcall_string_out(void* obj, std::size_t byte_off, void* out) {
     void** vtbl = *static_cast<void***>(obj);
     using Fn = void* (__thiscall*)(void* self, void* out);
-    return reinterpret_cast<Fn>(vtbl[byte_off / sizeof(void*)])(obj, out);
+    return reinterpret_cast<Fn>(vtbl[byte_off / 4])(obj, out);
 }
 
 inline uint8_t* at(void* base, std::size_t off) {

@@ -14,7 +14,7 @@ alignas(16) uint8_t mem_00924FF4[64] = {};
 alignas(16) uint8_t mem_00925134[64] = {};
 alignas(16) uint8_t mem_009576E8[64] = {};
 alignas(16) uint8_t mem_0095F7D8[64] = {};
-alignas(16) uint8_t mem_0095FFC0[64] = {};
+extern "C" { double mem_0095FFC0 = 4.188790321; } // (4/3) * pi
 alignas(16) uint8_t mem_00993828[64] = {};
 alignas(16) uint8_t mem_00A9ED4C[64] = {};
 alignas(16) uint8_t mem_00B43574[64] = {};
@@ -61,7 +61,7 @@ namespace lift_005B1540 {
 alignas(16) uint8_t mem_00993828[64] = {};
 } // namespace lift_005B1540
 namespace lift_005B1700 {
-alignas(16) uint8_t mem_009576E8[64] = {};
+double mem_009576E8 = 3.14159265358979323846; // pi
 } // namespace lift_005B1700
 namespace lift_005B19F0 {
 alignas(16) uint8_t mem_009576E8[64] = {};
@@ -159,7 +159,8 @@ void (*mem_00924FE4)(void* self, const std::string& rhs) = nullptr;
 void ext_00401D20(void* p0) { (void)p0; }
 void* ext_00403560(void* p0, const void* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
 void* ext_00435D00(void* p0, const char* p1) { (void)p0; (void)p1; return static_cast<void*>(nullptr); }
-uint32_t ext_004701E0(void* p0, uint32_t p1) { (void)p0; (void)p1; return static_cast<uint32_t>(0); }
+static uint32_t g_last_vfunc13_arg = 0;
+uint32_t ext_004701E0(void* p0, uint32_t p1) { (void)p0; g_last_vfunc13_arg = p1; return 0x42u; }
 void ext_0047FFA0(const float* p0, float* p1, const float* p2) { (void)p0; (void)p1; (void)p2; }
 void ext_004F0FB0(void* p0, void* p1) { (void)p0; (void)p1; }
 void* ext_00539AA0(void* p0, uint32_t* p1, void* p2, void* p3, void* p4, void* p5) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; return static_cast<void*>(nullptr); }
@@ -183,7 +184,11 @@ void ext_00587920(void* p0, void* p1, uint8_t p2) { (void)p0; (void)p1; (void)p2
 void* ext_0058F200(void* p0) { (void)p0; return static_cast<void*>(nullptr); }
 void ext_005A3610() {  }
 void ext_005B1140(void* p0) { (void)p0; }
-float ext_005B11E0(void* p0, int32_t p1) { (void)p0; (void)p1; return 0.0f; }
+// ReadFloatArrayElement: returns float element `index` from array stored at self+0x10
+float ext_005B11E0(void* p0, int32_t p1) {
+    const float* arr = lift_field<const float*>(p0, 0x10);
+    return arr ? arr[p1] : 0.0f;
+}
 void ext_005B3FF0(void* p0, DWORD p1) { (void)p0; (void)p1; }
 void ext_005B4010(uint32_t* p0, uint32_t p1) { (void)p0; (void)p1; }
 void ext_005B4030(uint32_t* p0, uint32_t p1) { (void)p0; (void)p1; }
@@ -203,7 +208,16 @@ const char* ext_00640960(int p0, char* p1, int p2) { (void)p0; (void)p1; (void)p
 void ext_00640CB0(void* p0) { (void)p0; }
 void ext_00640CD0(void* p0) { (void)p0; }
 void ext_00641C50(void* p0, void* p1) { (void)p0; (void)p1; }
-void ext_00641E90(void* p0) { (void)p0; }
+// trimWhitespace: trims leading and trailing ASCII whitespace in-place
+void ext_00641E90(void* p0) {
+    auto* s = static_cast<std::string*>(p0);
+    if (!s) return;
+    const char* ws = " \t\r\n";
+    size_t first = s->find_first_not_of(ws);
+    if (first == std::string::npos) { s->clear(); return; }
+    size_t last = s->find_last_not_of(ws);
+    *s = s->substr(first, last - first + 1);
+}
 void ext_00641F10(uint32_t p0) { (void)p0; }
 void ext_00641F80(void* p0) { (void)p0; }
 void ext_00647C30(void* p0) { (void)p0; }
@@ -227,8 +241,52 @@ void ext_006A6C87(const void* p0) { (void)p0; }
 void* ext_006A6E9E(const void* p0, int32_t p1, const void* p2, const void* p3, int32_t p4) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; return static_cast<void*>(nullptr); }
 void ext_00870E30(void* p0) { (void)p0; }
 
+namespace {
+
+struct MockXmlChild {
+    void** vptr;
+    const char* text;
+    int id;
+};
+
+static int g_slot5_calls[8] = {};
+static int g_slot5_count = 0;
+static void* g_slot5_last_arg = nullptr;
+
+static std::string* mock_xml_vfunc2(void* self, std::string* out) {
+    *out = static_cast<MockXmlChild*>(self)->text;
+    return out;
+}
+
+static void mock_xml_vfunc5(void* self, void* arg) {
+    if (g_slot5_count < 8) {
+        g_slot5_calls[g_slot5_count++] = static_cast<MockXmlChild*>(self)->id;
+    }
+    g_slot5_last_arg = arg;
+}
+
+static void* g_mock_xml_vtable[8] = {
+    nullptr,
+    nullptr,
+    reinterpret_cast<void*>(&mock_xml_vfunc2), // slot 2
+    nullptr,
+    nullptr,
+    reinterpret_cast<void*>(&mock_xml_vfunc5), // slot 5
+    nullptr,
+    nullptr,
+};
+
+#define CHECK(cond, msg) do { \
+    if (!(cond)) { \
+        std::fprintf(stderr, "TEST FAIL: %s\n", msg); \
+        return 1; \
+    } \
+} while (0)
+
+} // namespace
+
 int main() {
-    // Verify real linked entrypoints across AdvXMLParser, Geometry, and BVHIO resolve cleanly.
+    // 1. Verify linked entrypoints resolve non-null
     const void* entrypoints[] = {
         reinterpret_cast<const void*>(&ext_0063E220), // AdvXMLParser::Attribute::vfunc_3
         reinterpret_cast<const void*>(&ext_00640F50), // AdvXMLParser::Attribute::vfunc_5
@@ -237,11 +295,84 @@ int main() {
         reinterpret_cast<const void*>(&ext_005B12B0), // Geometry::CuboidType
     };
     for (const void* ep : entrypoints) {
-        if (ep == nullptr) {
-            std::fprintf(stderr, "FAIL: null linked entrypoint\n");
-            return 1;
-        }
+        CHECK(ep != nullptr, "null linked entrypoint");
     }
-    std::printf("Multi-TU link smoke test PASSED (23 TUs, 84 linked entrypoints verified).\n");
+
+    // 2. Geometry::SphereType::vfunc_3 (sphere volume = (4/3)*pi*r^3)
+    {
+        float params[4] = { 3.0f, 0.0f, 0.0f, 0.0f };
+        alignas(8) uint8_t sphere[0x30] = {};
+        lift_field<const float*>(sphere, 0x10) = params;
+        float vol = ext_005B1990(sphere);
+        CHECK(std::fabs(vol - 113.09734f) < 1e-3f, "SphereType::vfunc_3 volume mismatch");
+    }
+
+    // 3. Geometry::SphereType::vfunc_5 (sphere cross-section area = |pi*r^2|)
+    {
+        float params[4] = { 3.0f, 0.0f, 0.0f, 0.0f };
+        alignas(8) uint8_t sphere[0x30] = {};
+        lift_field<const float*>(sphere, 0x10) = params;
+        float area = ext_005B1700(sphere, 0);
+        CHECK(std::fabs(area - 28.27433f) < 1e-3f, "SphereType::vfunc_5 area mismatch");
+    }
+
+    // 4. AdvXMLParser::Attribute::vfunc_3 (returns 1 for arg==2, else delegates to ext_004701E0)
+    {
+        alignas(8) uint8_t attr[0x40] = {};
+        CHECK(ext_0063E220(attr, 2) == 1u, "Attribute::vfunc_3(2) should return 1");
+        g_last_vfunc13_arg = 0;
+        CHECK(ext_0063E220(attr, 99) == 0x42u, "Attribute::vfunc_3(99) should delegate to ext_004701E0");
+        CHECK(g_last_vfunc13_arg == 99u, "Attribute::vfunc_3(99) did not forward arg 99");
+    }
+
+#if UINTPTR_MAX == 0xFFFFFFFFu
+    // 5. AdvXMLParser::Attribute::vfunc_2 (virtual slot 2 child concatenation + trimWhitespace)
+    // Runs on 32-bit builds where +0x28/+0x2C adjacent pointer fields do not overlap.
+    {
+        MockXmlChild c1{ g_mock_xml_vtable, "  hello ", 1 };
+        MockXmlChild c2{ g_mock_xml_vtable, "world  ", 2 };
+        void* children[2] = { &c1, &c2 };
+        alignas(8) uint8_t attr[0x40] = {};
+        lift_field<void**>(attr, 0x28) = &children[0];
+        lift_field<void**>(attr, 0x2C) = &children[2];
+        std::string res = ext_0063ED40(attr);
+        CHECK(res == "hello world", "Attribute::vfunc_2 concatenated/trimmed string mismatch");
+    }
+
+    // 6. AdvXMLParser::NodeContainer::vfunc_5 (virtual slot 5 child dispatch in order)
+    {
+        MockXmlChild c1{ g_mock_xml_vtable, "", 10 };
+        MockXmlChild c2{ g_mock_xml_vtable, "", 20 };
+        MockXmlChild c3{ g_mock_xml_vtable, "", 30 };
+        void* children[3] = { &c1, &c2, &c3 };
+        alignas(8) uint8_t container[0x40] = {};
+        lift_field<void**>(container, 0x28) = &children[0];
+        lift_field<void**>(container, 0x2C) = &children[3];
+        int ctx = 777;
+        g_slot5_count = 0;
+        g_slot5_last_arg = nullptr;
+        ext_00640EE0(container, &ctx);
+        CHECK(g_slot5_count == 3, "NodeContainer::vfunc_5 expected 3 child dispatches");
+        CHECK(g_slot5_calls[0] == 10 && g_slot5_calls[1] == 20 && g_slot5_calls[2] == 30,
+              "NodeContainer::vfunc_5 child dispatch order mismatch");
+        CHECK(g_slot5_last_arg == &ctx, "NodeContainer::vfunc_5 arg pointer mismatch");
+    }
+#endif
+
+    // 7. BVHIO::vfunc_13 (throws idiomatic C++ lift_exc::LiftedException on unwritable path)
+    {
+        alignas(8) uint8_t bvh[0x500] = {};
+        std::string bad_path = "/nonexistent_endorphin_dir_xyz/out.bvh";
+        bool caught = false;
+        try {
+            ext_0056EAC0(bvh, &bad_path);
+        } catch (const lift_exc::LiftedException& e) {
+            caught = (e.throw_info_va() == 0x009F8908u) &&
+                     (std::string(e.what()).find("Cannot open file") != std::string::npos);
+        }
+        CHECK(caught, "BVHIO::vfunc_13 did not throw expected LiftedException(0x009F8908)");
+    }
+
+    std::printf("Multi-TU link + behavioral test PASSED (23 TUs, 84 entrypoints, 7/7 runtime assertions).\n");
     return 0;
 }

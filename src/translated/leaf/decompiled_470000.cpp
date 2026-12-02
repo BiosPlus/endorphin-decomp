@@ -2324,7 +2324,7 @@ extern void __cdecl fn_0047B6A0(void* src, void* dstVec, const char* nameFilter,
             }
 
             void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / sizeof(void*)])(obj, elem);
+            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / 4])(obj, elem);
 
             void* pushed = obj;
             ext_0041A920(dstVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pushed)));
@@ -3539,7 +3539,7 @@ void fn_0047B9C0(void* self, void* erase_self, const char* name, bool flag, void
             }
 
             void** vtbl = *reinterpret_cast<void***>(newobj);
-            reinterpret_cast<VFn54>(vtbl[0x54 / sizeof(void*)])(newobj, element);
+            reinterpret_cast<VFn54>(vtbl[0x54 / 4])(newobj, element);
 
             void* out_obj = newobj;
             ext_0041A920(ctx, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&out_obj)));
@@ -3649,7 +3649,7 @@ void fn_0047BB50(void* self, void* a1, const char* key, bool flag) {
 
             // vfunc at +0x54 (index 0x54 / ptr size) on the new object, element as arg.
             void** vtbl = *reinterpret_cast<void***>(esi);
-            reinterpret_cast<VFn>(vtbl[0x54 / sizeof(void*)])(esi, elem);
+            reinterpret_cast<VFn>(vtbl[0x54 / 4])(esi, elem);
 
             slot = esi;
             ext_0041A920(self, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&slot)));
@@ -4342,7 +4342,7 @@ extern void __cdecl fn_0047B370(void* src, void* dstVec, const char* nameFilter,
             }
 
             void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / sizeof(void*)])(obj, elem);
+            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / 4])(obj, elem);
 
             void* pushed = obj;
             ext_0041A920(dstVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pushed)));
@@ -4441,7 +4441,7 @@ extern void __cdecl fn_0047BE70(void* src, void* dstVec, const char* nameFilter,
             }
 
             void** vtbl = *reinterpret_cast<void***>(obj);
-            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / sizeof(void*)])(obj, elem);
+            reinterpret_cast<VFunc54Fn>(vtbl[0x54 / 4])(obj, elem);
 
             void* pushed = obj;
             ext_0041A920(dstVec, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&pushed)));
@@ -5678,7 +5678,7 @@ namespace lift_00473790 {
 // Reads the vtable slot at byte offset byteOff of obj's vtable.
 static void* vtable_slot(void* obj, size_t byteOff) {
     void** vtbl = *static_cast<void***>(obj);
-    return vtbl[byteOff / sizeof(void*)];
+    return vtbl[byteOff / 4];
 }
 
 // @name VMCSModes::DefaultImplementation::updateRangeAndCommit_00473790
@@ -6252,7 +6252,7 @@ void __thiscall sub_00472540(void* self) {
     void* fieldCC = lift_field<void*>(self, 0xcc);
     using Vfn84 = void (__thiscall*)(void*);
     void** vtableCC = *reinterpret_cast<void***>(fieldCC);
-    reinterpret_cast<Vfn84>(vtableCC[0x84 / sizeof(void*)])(fieldCC);
+    reinterpret_cast<Vfn84>(vtableCC[0x84 / 4])(fieldCC);
 
     lift_field<uint32_t>(self, 0x10) = 0;
     lift_field<uint32_t>(self, 0x14) = 0;
@@ -6268,13 +6268,13 @@ void __thiscall sub_00472540(void* self) {
     if (field30 != nullptr) {
         using Vfn1D8 = void* (__thiscall*)(void*);
         void** vtable30 = *reinterpret_cast<void***>(field30);
-        void* lock = reinterpret_cast<Vfn1D8>(vtable30[0x1d8 / sizeof(void*)])(field30);
+        void* lock = reinterpret_cast<Vfn1D8>(vtable30[0x1d8 / 4])(field30);
 
         ext_0065C640(lock);
         void* field30Inner = lift_field<void*>(self, 0x30);
         using Vfn10 = void (__thiscall*)(void*, void*);
         void** vtable30Inner = *reinterpret_cast<void***>(field30Inner);
-        reinterpret_cast<Vfn10>(vtable30Inner[0x10 / sizeof(void*)])(field30Inner, edi);
+        reinterpret_cast<Vfn10>(vtable30Inner[0x10 / 4])(field30Inner, edi);
         ext_0065C650(lock);
     }
 
@@ -7426,19 +7426,19 @@ void fn_00478030(void* self, float arg0, float arg1) {
 
         void** vtable = *reinterpret_cast<void***>(item);
         using GetTypeFn = int32_t(__thiscall*)(void*);
-        auto get_type = reinterpret_cast<GetTypeFn>(vtable[0xf8 / sizeof(void*)]);
+        auto get_type = reinterpret_cast<GetTypeFn>(vtable[0xf8 / 4]);
 
         int32_t type = get_type(item);
         if (type == 6 || get_type(item) == 2 || get_type(item) == 8) {
             using SetValFn = void(__thiscall*)(void*, int32_t);
-            auto set_118 = reinterpret_cast<SetValFn>(vtable[0x118 / sizeof(void*)]);
-            auto set_11c = reinterpret_cast<SetValFn>(vtable[0x11c / sizeof(void*)]);
+            auto set_118 = reinterpret_cast<SetValFn>(vtable[0x118 / 4]);
+            auto set_11c = reinterpret_cast<SetValFn>(vtable[0x11c / 4]);
             set_118(item, val15c);
             set_11c(item, val160);
         } else {
             ext_004C1AC0(item, val160);
             using SetValFn = void(__thiscall*)(void*, int32_t);
-            auto set_114 = reinterpret_cast<SetValFn>(vtable[0x114 / sizeof(void*)]);
+            auto set_114 = reinterpret_cast<SetValFn>(vtable[0x114 / 4]);
             set_114(item, val15c);
         }
 
@@ -7448,7 +7448,7 @@ void fn_00478030(void* self, float arg0, float arg1) {
     void* listener = lift_field<void*>(self, 0x58);
     void** listener_vtable = *reinterpret_cast<void***>(listener);
     using NotifyFn = void(__thiscall*)(void*);
-    auto notify = reinterpret_cast<NotifyFn>(listener_vtable[0x8 / sizeof(void*)]);
+    auto notify = reinterpret_cast<NotifyFn>(listener_vtable[0x8 / 4]);
     notify(listener);
 }
 } // namespace lift_00478030
@@ -8636,7 +8636,7 @@ void fn_00472F70(void* self_v) {
     void* obj30 = *reinterpret_cast<void**>(self + 0x30);
     void** vtbl30 = *reinterpret_cast<void***>(obj30);
     using GetLockFn = void* (*)(void*);
-    void* lock = reinterpret_cast<GetLockFn>(vtbl30[0x1d8 / sizeof(void*)])(obj30);
+    void* lock = reinterpret_cast<GetLockFn>(vtbl30[0x1d8 / 4])(obj30);
 
     ext_0065C640(lock);
 
@@ -8653,7 +8653,7 @@ void fn_00472F70(void* self_v) {
     void* obj30_2 = *reinterpret_cast<void**>(self + 0x30);
     void** vtbl30_2 = *reinterpret_cast<void***>(obj30_2);
     using VoidThisFn = void (*)(void*);
-    reinterpret_cast<VoidThisFn>(vtbl30_2[0x154 / sizeof(void*)])(obj30_2);
+    reinterpret_cast<VoidThisFn>(vtbl30_2[0x154 / 4])(obj30_2);
 
     ext_0065C650(lock);
 }

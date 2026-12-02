@@ -41,7 +41,7 @@ int fn_00447AD0(void* self) {
     auto setIntControl = [&](size_t vtableOffset, size_t ctrlOffset) {
         void* data = lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x88);
         void** vtbl = *reinterpret_cast<void***>(data);
-        auto fn = reinterpret_cast<VCallIntFn>(vtbl[vtableOffset / sizeof(void*)]);
+        auto fn = reinterpret_cast<VCallIntFn>(vtbl[vtableOffset / 4]);
         int32_t val = fn(data);
 
         alignas(8) uint8_t strBuf[0x1C];
@@ -53,7 +53,7 @@ int fn_00447AD0(void* self) {
     auto setFloatControl = [&](size_t vtableOffset, size_t ctrlOffset) {
         void* data = lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x88);
         void** vtbl = *reinterpret_cast<void***>(data);
-        auto fn = reinterpret_cast<VCallFloatFn>(vtbl[vtableOffset / sizeof(void*)]);
+        auto fn = reinterpret_cast<VCallFloatFn>(vtbl[vtableOffset / 4]);
         float val = fn(data);
 
         alignas(8) uint8_t strBuf[0x1C];
@@ -70,7 +70,7 @@ int fn_00447AD0(void* self) {
     {
         void* data = lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x88);
         void** vtbl = *reinterpret_cast<void***>(data);
-        auto fn = reinterpret_cast<VCallU8Fn>(vtbl[0xF8 / sizeof(void*)]);
+        auto fn = reinterpret_cast<VCallU8Fn>(vtbl[0xF8 / 4]);
         uint8_t checked = fn(data);
         constexpr unsigned kBmSetCheck = 0x00F1;
         sendMessage(lift_field<void*>(self, lifted_layout::PrimitivesPropertyPage_Fields::kOffset_field_0x1fc), kBmSetCheck, checked, 0);

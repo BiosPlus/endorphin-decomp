@@ -59,7 +59,7 @@ template <typename T>
 inline T call_vfunc(void* obj, size_t offset)
 {
     auto** vtable = *reinterpret_cast<void***>(obj);
-    auto fn = reinterpret_cast<T(__thiscall*)(void*)>(vtable[offset / sizeof(void*)]);
+    auto fn = reinterpret_cast<T(__thiscall*)(void*)>(vtable[offset / 4]);
     return fn(obj);
 }
 

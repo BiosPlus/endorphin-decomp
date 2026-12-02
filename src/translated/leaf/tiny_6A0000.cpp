@@ -277,7 +277,7 @@ int32_t __thiscall fn_006A7AC0(void* self, int32_t arg, int32_t unused) {
     (void)unused;
     void* vtable = lift_field<void*>(self, 0x00);
     VirtualArgFn slot = reinterpret_cast<VirtualArgFn>(
-        reinterpret_cast<void**>(vtable)[0x140 / sizeof(void*)]);
+        reinterpret_cast<void**>(vtable)[0x140 / 4]);
     slot(self, arg);
     return 0;
 }

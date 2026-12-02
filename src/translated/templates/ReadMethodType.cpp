@@ -16537,7 +16537,7 @@ void* __thiscall fn_006250F0(void* self, void* out_str, void** sensor_ptr) {
     }
     void** vtable = *reinterpret_cast<void***>(sensor);
     using VFunc44 = double(__thiscall*)(void*);
-    auto vfunc_44 = reinterpret_cast<VFunc44>(vtable[0x44 / sizeof(void*)]);
+    auto vfunc_44 = reinterpret_cast<VFunc44>(vtable[0x44 / 4]);
     (void)vfunc_44(sensor);
     uint8_t flag = *reinterpret_cast<const uint8_t*>(reinterpret_cast<const uint8_t*>(sensor) + 0x30);
     ext_0046C460(out_str, static_cast<unsigned char>(flag));
@@ -16562,7 +16562,7 @@ float __thiscall fn_00625000(void* self, void** arg0) {
     if (sensor != nullptr) {
         void** vtable = *reinterpret_cast<void***>(sensor);
         using Vfunc44 = double(__thiscall*)(void*);
-        auto vfunc = reinterpret_cast<Vfunc44>(vtable[0x44 / sizeof(void*)]);
+        auto vfunc = reinterpret_cast<Vfunc44>(vtable[0x44 / 4]);
         (void)vfunc(sensor);
 
         uint8_t flag = *reinterpret_cast<const uint8_t*>(
@@ -29963,7 +29963,7 @@ void fn_00625150(void* self) {
 
     if (obj != nullptr) {
         void** vtbl = *static_cast<void***>(obj);
-        auto slot = reinterpret_cast<VirtualFloatFn>(vtbl[0x44 / sizeof(void*)]);
+        auto slot = reinterpret_cast<VirtualFloatFn>(vtbl[0x44 / 4]);
         (void)slot(obj);
 
         uint8_t code = lift_field<uint8_t>(obj, 0x30);
@@ -43037,7 +43037,7 @@ namespace {
 // RTTI ThrowInfo for the exception thrown on the null-target path (.data 0x009DEC1C).
 constexpr std::uintptr_t kThrowInfoAddr = 0x009DEC1C;
 // Virtual getter lives at vtable+0x38 (slot 14 with 4-byte pointers).
-constexpr std::size_t kGetterSlot = 0x38 / sizeof(void*);
+constexpr std::size_t kGetterSlot = 0x38 / 4;
 constexpr std::size_t kExceptionObjectSize = 0x28;
 }  // namespace
 
@@ -53797,14 +53797,14 @@ bool fn_00504DD0(void* arg1, void* arg2) {
     using VFn42 = unsigned char (*)(void* self, void* arg, void* out);
     void** vt = *reinterpret_cast<void***>(obj);
     int state = 0;
-    bool result = reinterpret_cast<VFn42>(vt[0xA8 / sizeof(void*)])(obj, arg2, &state) != 0;
+    bool result = reinterpret_cast<VFn42>(vt[0xA8 / 4])(obj, arg2, &state) != 0;
 
     // Release the wrapper: vtable slot 30 (offset 0x78) with a pointer to a local.
     if (obj != nullptr) {
         using VFn30 = void (*)(void* self, void* out);
         void** vt2 = *reinterpret_cast<void***>(obj);
         int tmp = 0;
-        reinterpret_cast<VFn30>(vt2[0x78 / sizeof(void*)])(obj, &tmp);
+        reinterpret_cast<VFn30>(vt2[0x78 / 4])(obj, &tmp);
     }
 
     return result;
@@ -54136,13 +54136,13 @@ void __thiscall fn_0046D7F0(void* self, void* arg0) {
 
     if (local_obj[1]) {
         void** vtable = *reinterpret_cast<void***>(local_obj[1]);
-        auto release = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x78 / 4]);
         release(local_obj[1], local_obj);
     }
 
     void* field4 = lift_field<void*>(arg0, 0x04);
     void** vtable4 = *reinterpret_cast<void***>(field4);
-    auto vfunc_bc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable4[0xBC / sizeof(void*)]);
+    auto vfunc_bc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable4[0xBC / 4]);
     vfunc_bc(field4, arg0);
 }
 } // namespace lift_0046D7F0
@@ -54298,13 +54298,13 @@ uint32_t fn_0049C570(void* out) {
     if (released != nullptr) {
         void** const vtbl = *reinterpret_cast<void***>(released);
         using ReleaseFn = void (*)(void* self, void* other);
-        reinterpret_cast<ReleaseFn>(vtbl[0x78 / sizeof(void*)])(released, tmp);
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / 4])(released, tmp);
     }
 
     void* const target = lift_field<void*>(out, 0x04);
     void** const vtbl = *reinterpret_cast<void***>(target);
     using VSlot47Fn = uint32_t (*)(void* self, void* arg);
-    return reinterpret_cast<VSlot47Fn>(vtbl[0xBC / sizeof(void*)])(target, out);
+    return reinterpret_cast<VSlot47Fn>(vtbl[0xBC / 4])(target, out);
 }
 } // namespace lift_0049C570
 
@@ -64294,7 +64294,7 @@ extern int mem_009DEC1C;
 template <typename Fn>
 static inline Fn vslot(void* obj, std::size_t byteOffset) {
     void** vtbl = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vtbl[byteOffset / sizeof(void*)]);
+    return reinterpret_cast<Fn>(vtbl[byteOffset / 4]);
 }
 
 // @name ExprParser::ReadMethodType<Interpreter>::vfunc_45
@@ -64426,7 +64426,7 @@ extern int mem_009DEC1C;
 template <typename Fn>
 static inline Fn vslot(void* obj, std::size_t byteOffset) {
     void** vtbl = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vtbl[byteOffset / sizeof(void*)]);
+    return reinterpret_cast<Fn>(vtbl[byteOffset / 4]);
 }
 
 // @field ExprParser::ReadMethodType +0x00 void* field_0x00
@@ -67515,14 +67515,14 @@ void* __stdcall fn_0062E730(void* self, void* arg) {
     void* released = lift_field<void*>(tmp, 0x00);
     if (released != nullptr) {
         void** relVt = *reinterpret_cast<void***>(released);
-        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / sizeof(void*)]);
+        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / 4]);
         relFn(released, tmp);
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
     void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
-    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB4 / sizeof(void*)]);
+    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB4 / 4]);
     return innerFn(inner, self, arg);
 }
 } // namespace lift_0062E730
@@ -67731,14 +67731,14 @@ void* __stdcall fn_0062E5F0(void* self, void* arg) {
     void* released = lift_field<void*>(tmp, 0x00);
     if (released != nullptr) {
         void** relVt = *reinterpret_cast<void***>(released);
-        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / sizeof(void*)]);
+        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / 4]);
         relFn(released, tmp);
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
     void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
-    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xAC / sizeof(void*)]);
+    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xAC / 4]);
     return innerFn(inner, self, arg);
 }
 } // namespace lift_0062E5F0
@@ -67781,14 +67781,14 @@ void* __stdcall fn_0062E690(void* self, void* arg) {
     void* released = lift_field<void*>(tmp, 0x00);
     if (released != nullptr) {
         void** relVt = *reinterpret_cast<void***>(released);
-        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / sizeof(void*)]);
+        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / 4]);
         relFn(released, tmp);
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
     void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
-    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB0 / sizeof(void*)]);
+    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB0 / 4]);
     return innerFn(inner, self, arg);
 }
 } // namespace lift_0062E690
@@ -67831,14 +67831,14 @@ void* __stdcall fn_0062E7D0(void* self, void* arg) {
     void* released = lift_field<void*>(tmp, 0x00);
     if (released != nullptr) {
         void** relVt = *reinterpret_cast<void***>(released);
-        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / sizeof(void*)]);
+        auto relFn = reinterpret_cast<ThisCall1>(relVt[0x78 / 4]);
         relFn(released, tmp);
     }
 
     // Tail-forward to field_0x04's vfunc at slot 0xB4 with (self, arg).
     void* inner = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** innerVt = *reinterpret_cast<void***>(inner);
-    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB8 / sizeof(void*)]);
+    auto innerFn = reinterpret_cast<ThisCall2>(innerVt[0xB8 / 4]);
     return innerFn(inner, self, arg);
 }
 } // namespace lift_0062E7D0
@@ -67946,14 +67946,14 @@ void fn_004B8260(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_004B8260
@@ -68011,13 +68011,13 @@ void fn_004B7DE0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_004B7DE0
 
@@ -77784,13 +77784,13 @@ void fn_004B7E90(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_004B7E90
 
@@ -77847,13 +77847,13 @@ void fn_004B8050(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_004B8050
 
@@ -77910,13 +77910,13 @@ void fn_004B8100(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_004B8100
 
@@ -77973,13 +77973,13 @@ void fn_004B81B0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_004B81B0
 
@@ -78072,13 +78072,13 @@ void fn_004B8740(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_004B8740
 
@@ -78123,14 +78123,14 @@ void fn_004B87F0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_004B87F0
@@ -78188,13 +78188,13 @@ void fn_004B8AE0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_004B8AE0
 
@@ -78251,13 +78251,13 @@ void fn_004B8B90(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_004B8B90
 
@@ -78302,14 +78302,14 @@ void fn_004B8C40(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_004B8C40
@@ -78355,14 +78355,14 @@ void fn_004B8D40(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_004B8D40
@@ -78420,13 +78420,13 @@ void fn_004B8FD0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_004B8FD0
 
@@ -78543,13 +78543,13 @@ void fn_004B9590(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_004B9590
 
@@ -78606,13 +78606,13 @@ void fn_004B9640(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_004B9640
 
@@ -78669,13 +78669,13 @@ void fn_004B96F0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_004B96F0
 
@@ -78792,13 +78792,13 @@ void fn_004B9850(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_004B9850
 
@@ -78855,13 +78855,13 @@ void fn_004B9900(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_004B9900
 
@@ -101004,14 +101004,14 @@ void fn_005B2360(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_005B2360
@@ -101057,14 +101057,14 @@ void fn_005B2460(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_005B2460
@@ -101122,13 +101122,13 @@ void fn_005B2AD0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_005B2AD0
 
@@ -101185,13 +101185,13 @@ void fn_005B2B80(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005B2B80
 
@@ -101248,13 +101248,13 @@ void fn_005B2D50(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005B2D50
 
@@ -101311,13 +101311,13 @@ void fn_005B2FB0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005B2FB0
 
@@ -110776,13 +110776,13 @@ void fn_005D2690(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_005D2690
 
@@ -110839,13 +110839,13 @@ void fn_005D2AD0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_005D2AD0
 
@@ -110902,13 +110902,13 @@ void fn_005D2CC0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_005D2CC0
 
@@ -110965,13 +110965,13 @@ void fn_005D2D70(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_005D2D70
 
@@ -111028,13 +111028,13 @@ void fn_005D2E20(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_005D2E20
 
@@ -111079,14 +111079,14 @@ void fn_005D2ED0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_005D2ED0
@@ -111144,13 +111144,13 @@ void fn_005D30D0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_005D30D0
 
@@ -111207,13 +111207,13 @@ void fn_005D3180(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_005D3180
 
@@ -111270,13 +111270,13 @@ void fn_005D3230(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_005D3230
 
@@ -111321,14 +111321,14 @@ void fn_005D32E0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_005D32E0
@@ -111446,13 +111446,13 @@ void fn_005D3500(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_005D3500
 
@@ -111509,13 +111509,13 @@ void fn_005D35B0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005D35B0
 
@@ -111572,13 +111572,13 @@ void fn_005D3660(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_005D3660
 
@@ -113584,13 +113584,13 @@ void fn_005D6AF0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005D6AF0
 
@@ -113743,13 +113743,13 @@ void fn_005D7130(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_005D7130
 
@@ -113806,13 +113806,13 @@ void fn_005D71E0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005D71E0
 
@@ -113869,13 +113869,13 @@ void fn_005D7290(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_005D7290
 
@@ -113920,14 +113920,14 @@ void fn_005D7340(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_005D7340
@@ -114045,13 +114045,13 @@ void fn_005D75A0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005D75A0
 
@@ -114168,13 +114168,13 @@ void fn_005D77F0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_005D77F0
 
@@ -114231,13 +114231,13 @@ void fn_005D7A20(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_005D7A20
 
@@ -114282,14 +114282,14 @@ void fn_005D7AD0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_005D7AD0
@@ -127399,13 +127399,13 @@ void fn_00605D40(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00605D40
 
@@ -127522,13 +127522,13 @@ void fn_00605FF0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_00605FF0
 
@@ -127585,13 +127585,13 @@ void fn_006060A0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_006060A0
 
@@ -127636,14 +127636,14 @@ void fn_00606150(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00606150
@@ -127701,13 +127701,13 @@ void fn_00606360(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00606360
 
@@ -127764,13 +127764,13 @@ void fn_00606410(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_00606410
 
@@ -127827,13 +127827,13 @@ void fn_006064C0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_006064C0
 
@@ -127890,13 +127890,13 @@ void fn_00606770(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_00606770
 
@@ -127953,13 +127953,13 @@ void fn_00606820(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00606820
 
@@ -128004,14 +128004,14 @@ void fn_006068D0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_006068D0
@@ -128069,13 +128069,13 @@ void fn_00606AA0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00606AA0
 
@@ -128132,13 +128132,13 @@ void fn_00606B50(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00606B50
 
@@ -128195,13 +128195,13 @@ void fn_00606CD0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00606CD0
 
@@ -128258,13 +128258,13 @@ void fn_00606D80(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00606D80
 
@@ -128321,13 +128321,13 @@ void fn_00606E30(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_00606E30
 
@@ -128372,14 +128372,14 @@ void fn_00606EE0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00606EE0
@@ -128437,13 +128437,13 @@ void fn_00607080(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00607080
 
@@ -128500,13 +128500,13 @@ void fn_00607130(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00607130
 
@@ -128623,13 +128623,13 @@ void fn_00607370(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00607370
 
@@ -128674,14 +128674,14 @@ void fn_00607420(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00607420
@@ -128799,13 +128799,13 @@ void fn_006075C0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_006075C0
 
@@ -128862,13 +128862,13 @@ void fn_00607670(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00607670
 
@@ -128913,14 +128913,14 @@ void fn_00607720(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00607720
@@ -129454,14 +129454,14 @@ void fn_006133A0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_006133A0
@@ -129519,13 +129519,13 @@ void fn_00613450(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00613450
 
@@ -130026,13 +130026,13 @@ void fn_00613D60(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00613D60
 
@@ -130089,13 +130089,13 @@ void fn_00613E10(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_00613E10
 
@@ -130152,13 +130152,13 @@ void fn_00613EC0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00613EC0
 
@@ -130215,13 +130215,13 @@ void fn_00614030(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00614030
 
@@ -130278,13 +130278,13 @@ void fn_00614130(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00614130
 
@@ -130329,14 +130329,14 @@ void fn_006141E0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_006141E0
@@ -130817,14 +130817,14 @@ void fn_00615110(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00615110
@@ -131994,13 +131994,13 @@ void fn_00617730(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00617730
 
@@ -132253,13 +132253,13 @@ void fn_006180D0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_006180D0
 
@@ -132316,13 +132316,13 @@ void fn_00618180(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00618180
 
@@ -132367,14 +132367,14 @@ void fn_00618230(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00618230
@@ -132432,13 +132432,13 @@ void fn_006183B0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_006183B0
 
@@ -132555,13 +132555,13 @@ void fn_00618670(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00618670
 
@@ -132618,13 +132618,13 @@ void fn_00618720(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00618720
 
@@ -132681,13 +132681,13 @@ void fn_006187D0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_006187D0
 
@@ -132804,13 +132804,13 @@ void fn_00618A80(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_00618A80
 
@@ -132867,13 +132867,13 @@ void fn_00618CC0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_00618CC0
 
@@ -132930,13 +132930,13 @@ void fn_00618D70(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_00618D70
 
@@ -133766,14 +133766,14 @@ void fn_0061A430(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_0061A430
@@ -133819,14 +133819,14 @@ void fn_0061A720(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_0061A720
@@ -133932,14 +133932,14 @@ void fn_0061ADA0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_0061ADA0
@@ -134045,14 +134045,14 @@ void fn_0061B240(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_0061B240
@@ -134158,14 +134158,14 @@ void fn_0061B580(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_0061B580
@@ -137911,14 +137911,14 @@ void fn_00633610(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00633610
@@ -138024,14 +138024,14 @@ void fn_00633CD0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00633CD0
@@ -138077,14 +138077,14 @@ void fn_00634040(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00634040
@@ -138130,14 +138130,14 @@ void fn_00634870(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00634870
@@ -138183,14 +138183,14 @@ void fn_00634F30(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00634F30
@@ -139168,14 +139168,14 @@ void fn_006373A0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_006373A0
@@ -139401,14 +139401,14 @@ void fn_00637E20(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00637E20
@@ -139514,14 +139514,14 @@ void fn_00638210(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00638210
@@ -139687,14 +139687,14 @@ void fn_00638800(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00638800
@@ -139800,14 +139800,14 @@ void fn_006393A0(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_006393A0
@@ -145737,13 +145737,13 @@ void fn_0066F4F0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xAC / 4])(target, self, value);
 }
 } // namespace lift_0066F4F0
 
@@ -145800,13 +145800,13 @@ void fn_0066F5A0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_0066F5A0
 
@@ -145863,13 +145863,13 @@ void fn_0066F650(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB8 / 4])(target, self, value);
 }
 } // namespace lift_0066F650
 
@@ -145926,13 +145926,13 @@ void fn_0066F7D0(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB0 / 4])(target, self, value);
 }
 } // namespace lift_0066F7D0
 
@@ -145989,13 +145989,13 @@ void fn_0066F880(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_0066F880
 
@@ -146154,13 +146154,13 @@ void fn_00670980(void* self) {
     void* held = other.field_0x04;
     if (held != nullptr) {
         void** vtbl = *static_cast<void***>(held);
-        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / sizeof(void*)])(held, &other);
+        reinterpret_cast<ThisCallVoid>(vtbl[0x78 / 4])(held, &other);
     }
 
     // Dispatch: target->vfunc_44(self, value) through vtable slot 0xB0.
     void* target = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vtbl = *static_cast<void***>(target);
-    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / sizeof(void*)])(target, self, value);
+    reinterpret_cast<ThisCallVFunc44>(vtbl[0xB4 / 4])(target, self, value);
 }
 } // namespace lift_00670980
 
@@ -146205,14 +146205,14 @@ void fn_00670A30(void* self) {
     // Release the temporary: vtable slot 0x78 on temp's owner, passing &temp.
     if (temp != nullptr) {
         void** vt = *reinterpret_cast<void***>(temp);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(temp, &temp);
     }
 
     // Invoke vfunc slot 0xBC on the object at +0x04, passing obj as the argument.
     void* sub = obj[1];
     void** subVt = *reinterpret_cast<void***>(sub);
-    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / sizeof(void*)]);
+    auto invoke = reinterpret_cast<void (*)(void*, void*)>(subVt[0xBC / 4]);
     invoke(sub, obj);
 }
 } // namespace lift_00670A30
@@ -148301,12 +148301,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148366,12 +148366,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148428,12 +148428,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148490,12 +148490,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148552,12 +148552,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148614,12 +148614,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148676,12 +148676,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148738,12 +148738,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148800,12 +148800,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148862,12 +148862,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148924,12 +148924,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -148986,12 +148986,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149048,12 +149048,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149110,12 +149110,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149172,12 +149172,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149234,12 +149234,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149296,12 +149296,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149358,12 +149358,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149420,12 +149420,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149482,12 +149482,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -149544,12 +149544,12 @@ using VFn3 = void* (*)(void* self, void* a, void* b);
 
 inline void* vcall1(void* obj, std::size_t slot, void* a) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn2>(vtbl[slot / sizeof(void*)])(obj, a);
+    return reinterpret_cast<VFn2>(vtbl[slot / 4])(obj, a);
 }
 
 inline void* vcall2(void* obj, std::size_t slot, void* a, void* b) {
     void** vtbl = *static_cast<void***>(obj);
-    return reinterpret_cast<VFn3>(vtbl[slot / sizeof(void*)])(obj, a, b);
+    return reinterpret_cast<VFn3>(vtbl[slot / 4])(obj, a, b);
 }
 } // namespace
 
@@ -150529,7 +150529,7 @@ float fn_00695830(void* self, void* extra) {
     // Release the temp's field_0x04 through vtable slot 0x78 (index 30) when non-null.
     if (tmp[1] != nullptr) {
         void** vt = *static_cast<void***>(tmp[1]);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(tmp[1], &tmp[0]);
     }
 
@@ -150537,7 +150537,7 @@ float fn_00695830(void* self, void* extra) {
     void* inner = obj[1];
     void** inner_vt = *static_cast<void***>(inner);
     using VFn45 = float (*)(void*, void*, float);
-    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xb4 / sizeof(void*)]);
+    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xb4 / 4]);
     return vfunc45(inner, self, value);
 }
 } // namespace lift_00695830
@@ -152027,7 +152027,7 @@ float fn_00695AD0(void* self, void* extra) {
     // Release the temp's field_0x04 through vtable slot 0x78 (index 30) when non-null.
     if (tmp[1] != nullptr) {
         void** vt = *static_cast<void***>(tmp[1]);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(tmp[1], &tmp[0]);
     }
 
@@ -152035,7 +152035,7 @@ float fn_00695AD0(void* self, void* extra) {
     void* inner = obj[1];
     void** inner_vt = *static_cast<void***>(inner);
     using VFn45 = float (*)(void*, void*, float);
-    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xAC / sizeof(void*)]);
+    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xAC / 4]);
     return vfunc45(inner, self, value);
 }
 } // namespace lift_00695AD0
@@ -152079,7 +152079,7 @@ float fn_00695B80(void* self, void* extra) {
     // Release the temp's field_0x04 through vtable slot 0x78 (index 30) when non-null.
     if (tmp[1] != nullptr) {
         void** vt = *static_cast<void***>(tmp[1]);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(tmp[1], &tmp[0]);
     }
 
@@ -152087,7 +152087,7 @@ float fn_00695B80(void* self, void* extra) {
     void* inner = obj[1];
     void** inner_vt = *static_cast<void***>(inner);
     using VFn45 = float (*)(void*, void*, float);
-    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xB0 / sizeof(void*)]);
+    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xB0 / 4]);
     return vfunc45(inner, self, value);
 }
 } // namespace lift_00695B80
@@ -152131,7 +152131,7 @@ float fn_00695C30(void* self, void* extra) {
     // Release the temp's field_0x04 through vtable slot 0x78 (index 30) when non-null.
     if (tmp[1] != nullptr) {
         void** vt = *static_cast<void***>(tmp[1]);
-        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / sizeof(void*)]);
+        auto release = reinterpret_cast<void (*)(void*, void*)>(vt[0x78 / 4]);
         release(tmp[1], &tmp[0]);
     }
 
@@ -152139,7 +152139,7 @@ float fn_00695C30(void* self, void* extra) {
     void* inner = obj[1];
     void** inner_vt = *static_cast<void***>(inner);
     using VFn45 = float (*)(void*, void*, float);
-    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xB8 / sizeof(void*)]);
+    auto vfunc45 = reinterpret_cast<VFn45>(inner_vt[0xB8 / 4]);
     return vfunc45(inner, self, value);
 }
 } // namespace lift_00695C30
@@ -152294,7 +152294,7 @@ void* fn_005B38C0(void* self, void* arg2) {
     // p = x->field_0x0c; v = p->vfunc[8](); (vtable slot 0x20)
     void* p = lift_field<void*>(x, 0x0c);
     void** vt = *reinterpret_cast<void***>(p);
-    void* v = reinterpret_cast<void* (*)(void*)>(vt[0x20 / sizeof(void*)])(p);
+    void* v = reinterpret_cast<void* (*)(void*)>(vt[0x20 / 4])(p);
 
     // Temp object: field_0x04 at +4 holds an owned pointer.
     alignas(8) uint8_t tmp[16]{};
@@ -152305,13 +152305,13 @@ void* fn_005B38C0(void* self, void* arg2) {
     void* tmp4 = lift_field<void*>(tmp, 0x04);
     if (tmp4 != nullptr) {
         void** vt2 = *reinterpret_cast<void***>(tmp4);
-        reinterpret_cast<void (*)(void*, void*)>(vt2[0x78 / sizeof(void*)])(tmp4, tmp);
+        reinterpret_cast<void (*)(void*, void*)>(vt2[0x78 / 4])(tmp4, tmp);
     }
 
     // Forward: self->field_0x04->vfunc[0xB0](self, arg2) (vtable slot 0xB0)
     void* f4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt3 = *reinterpret_cast<void***>(f4);
-    return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB0 / sizeof(void*)])(f4, self, arg2);
+    return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB0 / 4])(f4, self, arg2);
 }
 } // namespace lift_005B38C0
 
@@ -152564,14 +152564,14 @@ void fn_0066F220(void* holder) {
     if (temp.field_0x04 != nullptr) {
         void** vtbl = *static_cast<void***>(temp.field_0x04);
         using ReleaseFn = void (*)(void* self, void* arg);
-        reinterpret_cast<ReleaseFn>(vtbl[0x78 / sizeof(void*)])(temp.field_0x04, &temp);
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / 4])(temp.field_0x04, &temp);
     }
 
     // Dispatch vtable slot 0xBC (47) on holder->field_0x04, passing holder.
     void* child = *slot4;
     void** childVtbl = *static_cast<void***>(child);
     using DispatchFn = void (*)(void* self, void* arg);
-    reinterpret_cast<DispatchFn>(childVtbl[0xBC / sizeof(void*)])(child, holder);
+    reinterpret_cast<DispatchFn>(childVtbl[0xBC / 4])(child, holder);
 }
 } // namespace lift_0066F220
 
@@ -152702,7 +152702,7 @@ void* fn_005B3970(void* self, void* arg2) {
     // p = x->field_0x0c; v = p->vfunc[8](); (vtable slot 0x20)
     void* p = lift_field<void*>(x, 0x0c);
     void** vt = *reinterpret_cast<void***>(p);
-    void* v = reinterpret_cast<void* (*)(void*)>(vt[0x20 / sizeof(void*)])(p);
+    void* v = reinterpret_cast<void* (*)(void*)>(vt[0x20 / 4])(p);
 
     // Temp object: field_0x04 at +4 holds an owned pointer.
     alignas(8) uint8_t tmp[16]{};
@@ -152713,13 +152713,13 @@ void* fn_005B3970(void* self, void* arg2) {
     void* tmp4 = lift_field<void*>(tmp, 0x04);
     if (tmp4 != nullptr) {
         void** vt2 = *reinterpret_cast<void***>(tmp4);
-        reinterpret_cast<void (*)(void*, void*)>(vt2[0x78 / sizeof(void*)])(tmp4, tmp);
+        reinterpret_cast<void (*)(void*, void*)>(vt2[0x78 / 4])(tmp4, tmp);
     }
 
     // Forward: self->field_0x04->vfunc[0xB0](self, arg2) (vtable slot 0xB0)
     void* f4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt3 = *reinterpret_cast<void***>(f4);
-    return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB4 / sizeof(void*)])(f4, self, arg2);
+    return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB4 / 4])(f4, self, arg2);
 }
 } // namespace lift_005B3970
 
@@ -152751,7 +152751,7 @@ void* fn_005B3A20(void* self, void* arg2) {
     // p = x->field_0x0c; v = p->vfunc[8](); (vtable slot 0x20)
     void* p = lift_field<void*>(x, 0x0c);
     void** vt = *reinterpret_cast<void***>(p);
-    void* v = reinterpret_cast<void* (*)(void*)>(vt[0x20 / sizeof(void*)])(p);
+    void* v = reinterpret_cast<void* (*)(void*)>(vt[0x20 / 4])(p);
 
     // Temp object: field_0x04 at +4 holds an owned pointer.
     alignas(8) uint8_t tmp[16]{};
@@ -152762,13 +152762,13 @@ void* fn_005B3A20(void* self, void* arg2) {
     void* tmp4 = lift_field<void*>(tmp, 0x04);
     if (tmp4 != nullptr) {
         void** vt2 = *reinterpret_cast<void***>(tmp4);
-        reinterpret_cast<void (*)(void*, void*)>(vt2[0x78 / sizeof(void*)])(tmp4, tmp);
+        reinterpret_cast<void (*)(void*, void*)>(vt2[0x78 / 4])(tmp4, tmp);
     }
 
     // Forward: self->field_0x04->vfunc[0xB0](self, arg2) (vtable slot 0xB0)
     void* f4 = lift_field<void*>(self, lifted_layout::ReadMethodType_Fields::kOffset_inner);
     void** vt3 = *reinterpret_cast<void***>(f4);
-    return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB8 / sizeof(void*)])(f4, self, arg2);
+    return reinterpret_cast<void* (*)(void*, void*, void*)>(vt3[0xB8 / 4])(f4, self, arg2);
 }
 } // namespace lift_005B3A20
 

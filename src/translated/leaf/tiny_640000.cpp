@@ -14,7 +14,7 @@ void* fn_0064F8E0(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
     // jmp [eax + 0x5C]      ; tail-jump to vtable slot 23 (0x5C / 4 on x86), this still in ecx
     using SlotFn = void*(__fastcall*)(void* self);
-    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x5C / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x5C / 4]);
     return target(self);
 }
 
@@ -40,11 +40,11 @@ void* fn_0064F900(void* self) {
 void fn_0064F8F0(void* self) {
     // mov eax, [ecx]        ; eax = self->vtable
     void* const* vtable = *reinterpret_cast<void* const* const*>(self);
-    // jmp [eax + 0x60]     ; slot index 0x60 / sizeof(void*) = 24
+    // jmp [eax + 0x60]     ; slot index 0x60 / 4 = 24
     // The original is a tail jump, so the callee receives the caller's
     // arguments unchanged. That cannot be expressed portably without
     // knowing the slot's signature, so only the slot lookup is kept here.
-    void* slot = vtable[0x60 / sizeof(void*)];
+    void* slot = vtable[0x60 / 4];
     (void)slot;
 }
 
@@ -664,9 +664,9 @@ using VSlotFn = void (*)(void* self);
 void fn_00648EA0(void* self, bool flag) {
     void** vtbl = *reinterpret_cast<void***>(self);
     if (flag) {
-        reinterpret_cast<VSlotFn>(vtbl[0x18 / sizeof(void*)])(self);
+        reinterpret_cast<VSlotFn>(vtbl[0x18 / 4])(self);
     } else {
-        reinterpret_cast<VSlotFn>(vtbl[0x1C / sizeof(void*)])(self);
+        reinterpret_cast<VSlotFn>(vtbl[0x1C / 4])(self);
     }
 }
 } // namespace lift_00648EA0

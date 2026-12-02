@@ -697,7 +697,7 @@ namespace lift_0041C660 {
 // @field Unknown +0x08 void* field_0x08
 
 namespace {
-// Slot 13 of the vtable at byte offset 0x34 (0x34 / sizeof(void*) on 32-bit = 13).
+// Slot 13 of the vtable at byte offset 0x34 (0x34 / 4 on 32-bit = 13).
 using VirtualSlot13Fn = uint8_t(__thiscall*)(void* self, int32_t arg1, int32_t scaled, int32_t arg3, int32_t arg4);
 }
 
@@ -2553,7 +2553,7 @@ void sub_0041BA60(void* self) {
     int value = reinterpret_cast<int(__cdecl*)(const char*)>(mem_009251E4)(text);
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1ec);
     void** vtable = *reinterpret_cast<void***>(target);
-    reinterpret_cast<void(__thiscall*)(void*, int)>(vtable[0x48 / sizeof(void*)])(target, value);
+    reinterpret_cast<void(__thiscall*)(void*, int)>(vtable[0x48 / 4])(target, value);
     reinterpret_cast<void(__thiscall*)(void*)>(mem_009242F4)(&local_str);
 }
 } // namespace lift_0041BA60
@@ -2686,7 +2686,7 @@ void fn_0041B960(void* self) {
     // Virtual call at vtable slot 0x40 of the object at this+0x1ec, passing the float.
     void* obj = lift_field<void*>(self, 0x1ec);
     void** vtable = *reinterpret_cast<void***>(obj);
-    ThisCallVoidFloat vcall = reinterpret_cast<ThisCallVoidFloat>(vtable[0x40 / sizeof(void*)]);
+    ThisCallVoidFloat vcall = reinterpret_cast<ThisCallVoidFloat>(vtable[0x40 / 4]);
     vcall(obj, value);
 
     // ord_578: destruct the CString temporary.
@@ -5906,7 +5906,7 @@ void __fastcall fn_00417650(void* self, void* edx, uint8_t flag) {
         if (item != nullptr) {
             using VFn28 = uint8_t(__fastcall*)(void*);
             void** vtable = *reinterpret_cast<void***>(item);
-            VFn28 fn28 = reinterpret_cast<VFn28>(vtable[0x28 / sizeof(void*)]);
+            VFn28 fn28 = reinterpret_cast<VFn28>(vtable[0x28 / 4]);
             if (fn28(item) == 0 && ext_00410390(item) == 0) {
                 float val = lift_field<float>(item, 0x4f0);
                 void* cur78 = lift_field<void*>(self, 0x78);
@@ -7266,7 +7266,7 @@ static void release_pair(Pair_0041D410* p) {
     if (p->obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p->obj);
         using ReleaseFn = void(__thiscall*)(void*, Pair_0041D410*);
-        reinterpret_cast<ReleaseFn>(vtbl[0x78 / sizeof(void*)])(p->obj, p);
+        reinterpret_cast<ReleaseFn>(vtbl[0x78 / 4])(p->obj, p);
     }
 }
 
@@ -7294,7 +7294,7 @@ void* __stdcall fn_0041D410(void* dst, void* src) {
         void** vtbl = *reinterpret_cast<void***>(inner);
         using GetStrFn = void*(__thiscall*)(void*, void*);
         void* scratch_cstr = nullptr;
-        void* str_obj = reinterpret_cast<GetStrFn>(vtbl[0x8 / sizeof(void*)])(inner, &scratch_cstr);
+        void* str_obj = reinterpret_cast<GetStrFn>(vtbl[0x8 / 4])(inner, &scratch_cstr);
         const char* cstr = mem_00924300(str_obj);
         void* res = ext_0041CE40(&temp_pair, cstr);
         ext_0041CF50(&local_pair, res);

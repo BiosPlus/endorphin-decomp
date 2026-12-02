@@ -6277,14 +6277,14 @@ void fn_00603090(void* self, float outSlot) {
     const float eps = mem_00A93710;
 
     // First sample: vtable slot 0x9C, result + eps.
-    float a = reinterpret_cast<FloatSlotFn>(vtbl[0x9C / sizeof(void*)])(child, arg) + eps;
+    float a = reinterpret_cast<FloatSlotFn>(vtbl[0x9C / 4])(child, arg) + eps;
 
     // Second sample: vtable slot 0x98, result - eps.
-    float b = reinterpret_cast<FloatSlotFn>(vtbl[0x98 / sizeof(void*)])(child, arg) - eps;
+    float b = reinterpret_cast<FloatSlotFn>(vtbl[0x98 / 4])(child, arg) - eps;
 
     // Slot 0x2C writes a float into the out slot (the function's own stack argument).
     float* out = &outSlot;
-    reinterpret_cast<VoidSlotFn>(vtbl[0x2C / sizeof(void*)])(child, out, mem_0093F7B8, 1.0f);
+    reinterpret_cast<VoidSlotFn>(vtbl[0x2C / 4])(child, out, mem_0093F7B8, 1.0f);
 
     float x = outSlot;
     lift_field<float>(self, 0x58) = x;

@@ -2634,7 +2634,7 @@ using VSlot16Fn = void (*)(void* self,
 void fn_006FC1C0(void* self) {
     // self->vptr (field_0x00); the entry is at vtable + 0x40.
     void** vtbl = *static_cast<void***>(self);
-    VSlot16Fn slot = reinterpret_cast<VSlot16Fn>(vtbl[0x40 / sizeof(void*)]);
+    VSlot16Fn slot = reinterpret_cast<VSlot16Fn>(vtbl[0x40 / 4]);
     slot(self, 0, 0x10, self, -1, 0, 0, 0);
 }
 } // namespace lift_006FC1C0
@@ -2803,7 +2803,7 @@ extern BYTE __thiscall fn_006FAF10(void* self, DWORD a1, DWORD a2) {
     }
     using VirtualFn = BYTE(__thiscall*)(void* self, DWORD a1, DWORD a2);
     void** vtbl = *reinterpret_cast<void***>(sub);
-    auto fn = reinterpret_cast<VirtualFn>(vtbl[0x30 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VirtualFn>(vtbl[0x30 / 4]);
     return fn(sub, a1, a2);
 }
 } // namespace lift_006FAF10

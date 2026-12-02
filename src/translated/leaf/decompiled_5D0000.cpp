@@ -647,7 +647,7 @@ void fn_005D02D0(void* self, int32_t arg) {
 
     using GetFn = void* (*)(void*);
     void** vtable = *reinterpret_cast<void***>(obj);
-    GetFn get = reinterpret_cast<GetFn>(vtable[0x1d8 / sizeof(void*)]);
+    GetFn get = reinterpret_cast<GetFn>(vtable[0x1d8 / 4]);
     void* cs = get(obj);
 
     ext_0065C640(cs);
@@ -815,7 +815,7 @@ void __thiscall sub_005DC1E0(void* self, uint32_t arg) {
     void* ecx = *reinterpret_cast<void**>(edi);
     using Vfn1D8 = void* (__thiscall*)(void*);
     void** vtable = *reinterpret_cast<void***>(ecx);
-    void* lock = reinterpret_cast<Vfn1D8>(vtable[0x1d8 / sizeof(void*)])(ecx);
+    void* lock = reinterpret_cast<Vfn1D8>(vtable[0x1d8 / 4])(ecx);
 
     ext_0065C640(lock);
     lift_field<uint32_t>(self, 0x20) = arg;
@@ -4276,7 +4276,7 @@ void* fn_005DDAE0(void* self) {
         void* inner = *reinterpret_cast<void**>(sub15c + 0x0C);
         using VFunc1C = void (*)(void*, const std::string*);
         VFunc1C* vtbl = *reinterpret_cast<VFunc1C**>(inner);
-        vtbl[0x1C / sizeof(void*)](inner, &tmp);
+        vtbl[0x1C / 4](inner, &tmp);
         *reinterpret_cast<uint8_t*>(sub15c + 0x04) = 1;
     }
 

@@ -149,7 +149,7 @@ using ForwardFn = int(__stdcall*)(Unknown* self, int arg);
 int __thiscall fn_00486980(Unknown* self, int arg) {
     Subobject* sub = self->subobject;
     void** vtbl = *reinterpret_cast<void***>(sub);
-    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0xA4 / sizeof(void*)]);
+    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0xA4 / 4]);
     return fn(self, arg);
 }
 } // namespace lift_00486980

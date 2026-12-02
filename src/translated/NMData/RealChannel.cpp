@@ -190,7 +190,7 @@ template <std::size_t Off, typename R, typename... A>
 inline R vcall(void* obj, A... args) {
     void** vt = *reinterpret_cast<void***>(obj);
     using Fn = R (*)(void*, A...);
-    return reinterpret_cast<Fn>(vt[Off / sizeof(void*)])(obj, args...);
+    return reinterpret_cast<Fn>(vt[Off / 4])(obj, args...);
 }
 
 // Two-word result written through a hidden out-pointer by the slot-0x14 method.

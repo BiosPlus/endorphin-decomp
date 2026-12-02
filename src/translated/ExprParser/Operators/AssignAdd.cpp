@@ -15,7 +15,7 @@ template <typename R, typename... A>
 inline R vcall(void* obj, std::size_t offset, A... args) {
     void** vtable = *reinterpret_cast<void***>(obj);
     using Fn = R(__thiscall*)(void*, A...);
-    Fn fn = reinterpret_cast<Fn>(vtable[offset / sizeof(void*)]);
+    Fn fn = reinterpret_cast<Fn>(vtable[offset / 4]);
     return fn(obj, args...);
 }
 

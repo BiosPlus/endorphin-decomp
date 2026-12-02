@@ -13,7 +13,7 @@ void fn_00603680(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
     // jmp [eax + 0x4C]      ; tail-jump to vtable slot 19, this still in ecx
     using SlotFn = void(__fastcall*)(void* self);
-    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x4C / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x4C / 4]);
     target(self);
 }
 extern "C" int mem_0097215C;
@@ -54,7 +54,7 @@ void fn_00603690(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
     // jmp [eax + 0x40]      ; tail-jump to vtable slot 16 (0x40 / 4 on x86), this still in ecx
     using SlotFn = void(__fastcall*)(void* self);
-    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x40 / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x40 / 4]);
     target(self);
 }
 
@@ -67,7 +67,7 @@ void* fn_006036B0(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
     // jmp [eax + 0x70]      ; tail-jump to vtable slot 28 (0x70 / 4 on x86), this still in ecx
     using SlotFn = void*(__fastcall*)(void* self);
-    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x70 / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x70 / 4]);
     return target(self);
 }
 

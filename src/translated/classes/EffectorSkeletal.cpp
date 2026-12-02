@@ -254,7 +254,7 @@ void __thiscall fn_00630EA0(void* self, const void* name) {
     auto call_vfunc_f32 = [](void* target, size_t offset) -> float {
         using Fn = float(__thiscall*)(void*);
         void** vtbl = *reinterpret_cast<void***>(target);
-        Fn fn = reinterpret_cast<Fn>(vtbl[offset / sizeof(void*)]);
+        Fn fn = reinterpret_cast<Fn>(vtbl[offset / 4]);
         return fn(target);
     };
 

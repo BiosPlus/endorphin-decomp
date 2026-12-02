@@ -918,7 +918,7 @@ void __thiscall fn_004313D0(void* self) {
     void* esi = *reinterpret_cast<void**>(obj + 0xe0);
     void** vtable = *reinterpret_cast<void***>(esi);
     using VFn = uint32_t(__thiscall*)(void*, uint32_t);
-    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / 4]);
     uint32_t res = fn(esi, 0);
     uint32_t flag = (res == 0) ? 1u : 0u;
     ext_006A651A(self, esi, flag);
@@ -1046,7 +1046,7 @@ using QueryThisFn = uint32_t(__thiscall*)(void* self);
 // Reads vtable slot at byte offset `slotOffset` from the object at `obj`.
 inline void* vtableSlot(void* obj, ptrdiff_t slotOffset) {
     void** vtbl = lift_field<void**>(obj, 0);
-    return vtbl[slotOffset / sizeof(void*)];
+    return vtbl[slotOffset / 4];
 }
 
 } // namespace
@@ -1135,7 +1135,7 @@ using QueryThisFn = uint32_t(__thiscall*)(void* self);
 // Reads vtable slot at byte offset `slotOffset` from the object at `obj`.
 inline void* vtableSlot(void* obj, ptrdiff_t slotOffset) {
     void** vtbl = lift_field<void**>(obj, 0);
-    return vtbl[slotOffset / sizeof(void*)];
+    return vtbl[slotOffset / 4];
 }
 
 } // namespace
@@ -1167,7 +1167,7 @@ using QueryThisFn = uint32_t(__thiscall*)(void* self);
 // Reads vtable slot at byte offset `slotOffset` from the object at `obj`.
 inline void* vtableSlot(void* obj, ptrdiff_t slotOffset) {
     void** vtbl = lift_field<void**>(obj, 0);
-    return vtbl[slotOffset / sizeof(void*)];
+    return vtbl[slotOffset / 4];
 }
 
 } // namespace
@@ -1199,7 +1199,7 @@ using QueryThisFn = uint32_t(__thiscall*)(void* self);
 // Reads vtable slot at byte offset `slotOffset` from the object at `obj`.
 inline void* vtableSlot(void* obj, ptrdiff_t slotOffset) {
     void** vtbl = lift_field<void**>(obj, 0);
-    return vtbl[slotOffset / sizeof(void*)];
+    return vtbl[slotOffset / 4];
 }
 
 } // namespace
@@ -2785,7 +2785,7 @@ void __thiscall fn_00431330(void* self) {
     void* esi = *reinterpret_cast<void**>(obj + 0x104);
     void** vtable = *reinterpret_cast<void***>(esi);
     using VFn = uint32_t(__thiscall*)(void*, uint32_t);
-    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / 4]);
     uint32_t res = fn(esi, 0);
     uint32_t flag = (res == 0) ? 1u : 0u;
     ext_006A651A(self, esi, flag);
@@ -2806,7 +2806,7 @@ void __thiscall fn_004313A0(void* self) {
     void* esi = *reinterpret_cast<void**>(obj + 0x11C);
     void** vtable = *reinterpret_cast<void***>(esi);
     using VFn = uint32_t(__thiscall*)(void*, uint32_t);
-    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / 4]);
     uint32_t res = fn(esi, 0);
     uint32_t flag = (res == 0) ? 1u : 0u;
     ext_006A651A(self, esi, flag);
@@ -2826,7 +2826,7 @@ void __thiscall fn_00433260(void* self) {
     void* esi = *reinterpret_cast<void**>(obj + 0x150);
     void** vtable = *reinterpret_cast<void***>(esi);
     using VFn = uint32_t(__thiscall*)(void*, uint32_t);
-    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / 4]);
     uint32_t res = fn(esi, 0);
     uint32_t flag = (res == 0) ? 1u : 0u;
     ext_006A651A(self, esi, flag);
@@ -2870,7 +2870,7 @@ void __thiscall fn_00434900(void* self) {
     void* esi = *reinterpret_cast<void**>(obj + 0x158);
     void** vtable = *reinterpret_cast<void***>(esi);
     using VFn = uint32_t(__thiscall*)(void*, uint32_t);
-    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtable[0x15c / 4]);
     uint32_t res = fn(esi, 0);
     uint32_t flag = (res == 0) ? 1u : 0u;
     ext_006A651A(self, esi, flag);
@@ -3177,7 +3177,7 @@ void fn_00430C00(void* self, void* cont) {
 
     // vtable = *obj; eax = vtable[0x11c]; obj->vfunc() with ecx = obj
     void** vtable = *reinterpret_cast<void***>(obj);
-    auto vfunc = reinterpret_cast<uint8_t (*)(void*)>(vtable[0x11c / sizeof(void*)]);
+    auto vfunc = reinterpret_cast<uint8_t (*)(void*)>(vtable[0x11c / 4]);
 
     uint32_t result = 0;
     if (vfunc(obj) == 0) {
@@ -3642,7 +3642,7 @@ void fn_00436A50(void* self, int arg, uint8_t flag) {
         // Element object is stored at node+8.
         void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(node) + 8);
         void** vt = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<VFnArg>(vt[0x178 / sizeof(void*)]);
+        auto fn = reinterpret_cast<VFnArg>(vt[0x178 / 4]);
         fn(obj, arg);
 
         // Iterator-invalidation guard: if the list head changed under us, bail via invalid-parameter handler.
@@ -3655,7 +3655,7 @@ void fn_00436A50(void* self, int arg, uint8_t flag) {
 
     if (flag != 0) {
         void** vt = *reinterpret_cast<void***>(self);
-        auto fn = reinterpret_cast<VFnFlag>(vt[0x150 / sizeof(void*)]);
+        auto fn = reinterpret_cast<VFnFlag>(vt[0x150 / 4]);
         fn(self, 1);
     }
 }
@@ -3915,7 +3915,7 @@ void __cdecl fn_00433440(void) {
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         auto** vtable = *reinterpret_cast<void***>(obj);
         using vfn_t = void(__thiscall*)(void*);
-        auto fn = reinterpret_cast<vfn_t>(vtable[0x204 / sizeof(void*)]);
+        auto fn = reinterpret_cast<vfn_t>(vtable[0x204 / 4]);
         fn(obj);
     } catch (const std::exception& e) {
         (void)mem_00924FE0;
@@ -4059,7 +4059,7 @@ void fn_004326D0(void) {
     try {
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         void** vtable = *reinterpret_cast<void***>(obj);
-        auto vfn = reinterpret_cast<VirtualFn>(vtable[0x1d4 / sizeof(void*)]);
+        auto vfn = reinterpret_cast<VirtualFn>(vtable[0x1d4 / 4]);
         vfn(obj, 1);
     } catch (const std::exception& exc) {
         // Handler funclet at 0x0043271C: builds a std::string from the exception
@@ -4251,7 +4251,7 @@ void __cdecl fn_004321C0(void) {
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         void** vtable = *reinterpret_cast<void***>(obj);
         using VMethod = void(__thiscall*)(void*, int);
-        auto method = reinterpret_cast<VMethod>(vtable[0x1CC / sizeof(void*)]);
+        auto method = reinterpret_cast<VMethod>(vtable[0x1CC / 4]);
         method(obj, 0);
     } catch (const void* exc) {
         uint8_t msg[0x1C];
@@ -5637,13 +5637,13 @@ extern void* fn_00436C60(void) {
     void* objA = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** vtA = *reinterpret_cast<void***>(objA);
     using MethodA = void* (*)(void*);
-    (void)reinterpret_cast<MethodA>(vtA[0x8c / sizeof(void*)])(objA);
+    (void)reinterpret_cast<MethodA>(vtA[0x8c / 4])(objA);
 
     // Second object: tail-dispatch vtable[0x54] (this = obj)
     void* objB = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** vtB = *reinterpret_cast<void***>(objB);
     using MethodB = void* (*)(void*);
-    return reinterpret_cast<MethodB>(vtB[0x54 / sizeof(void*)])(objB);
+    return reinterpret_cast<MethodB>(vtB[0x54 / 4])(objB);
 }
 } // namespace lift_00436C60
 
@@ -5837,13 +5837,13 @@ extern void* fn_00436AF0(void) {
     void* objA = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** vtA = *reinterpret_cast<void***>(objA);
     using MethodA = void* (*)(void*);
-    (void)reinterpret_cast<MethodA>(vtA[0x8c / sizeof(void*)])(objA);
+    (void)reinterpret_cast<MethodA>(vtA[0x8c / 4])(objA);
 
     // Second object: tail-dispatch vtable[0x54] (this = obj)
     void* objB = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** vtB = *reinterpret_cast<void***>(objB);
     using MethodB = void* (*)(void*);
-    return reinterpret_cast<MethodB>(vtB[0x90 / sizeof(void*)])(objB);
+    return reinterpret_cast<MethodB>(vtB[0x90 / 4])(objB);
 }
 } // namespace lift_00436AF0
 
@@ -5860,13 +5860,13 @@ extern void* fn_00436C90(void) {
     void* objA = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** vtA = *reinterpret_cast<void***>(objA);
     using MethodA = void* (*)(void*);
-    (void)reinterpret_cast<MethodA>(vtA[0x8c / sizeof(void*)])(objA);
+    (void)reinterpret_cast<MethodA>(vtA[0x8c / 4])(objA);
 
     // Second object: tail-dispatch vtable[0x54] (this = obj)
     void* objB = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** vtB = *reinterpret_cast<void***>(objB);
     using MethodB = void* (*)(void*);
-    return reinterpret_cast<MethodB>(vtB[0x50 / sizeof(void*)])(objB);
+    return reinterpret_cast<MethodB>(vtB[0x50 / 4])(objB);
 }
 } // namespace lift_00436C90
 
@@ -7924,7 +7924,7 @@ void __stdcall fn_00437360(int32_t arg0) {
     if (static_cast<uint8_t>(ext_00492550(state))) {
         void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
         void** vtable = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xd4 / sizeof(void*)])(obj);
+        reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xd4 / 4])(obj);
     }
 
     if (ext_00584C00(static_cast<uint8_t*>(target) + 0x4)) {
@@ -9241,7 +9241,7 @@ extern void __thiscall fn_00433B90(void* self) {
 
         void** vtable = *reinterpret_cast<void***>(p30);
         using SaveFn = void(__thiscall*)(void*, const char*);
-        reinterpret_cast<SaveFn>(vtable[0x144 / sizeof(void*)])(p30, pathRaw2);
+        reinterpret_cast<SaveFn>(vtable[0x144 / 4])(p30, pathRaw2);
 
         (*reinterpret_cast<CStrDtor*>(&mem_009242F4))(pathCStr2);
         (*reinterpret_cast<StrDtor*>(&mem_00924FF4))(pathStdStr);
@@ -10396,7 +10396,7 @@ void __thiscall fn_004364D0(void* self) {
         void* r_owner = lift_field<void*>(g, 0x14);
         void* renderer = ext_005B11F0(lift_field<void*>(r_owner, 0x34));
         void** rvt = lift_field<void**>(renderer, 0x00);
-        auto get_vec = reinterpret_cast<GetVecFn>(rvt[0x1C / sizeof(void*)]);
+        auto get_vec = reinterpret_cast<GetVecFn>(rvt[0x1C / 4]);
         void* vec = get_vec(renderer);
         uint32_t vb = lift_field<uint32_t>(vec, 0x04);
         uint32_t ve = lift_field<uint32_t>(vec, 0x08);
@@ -10425,7 +10425,7 @@ void __thiscall fn_004364D0(void* self) {
 
         uint8_t* sub = static_cast<uint8_t*>(edi) + 0x04;
         void** sub_vt = lift_field<void**>(sub, 0x00);
-        auto vcall = reinterpret_cast<VCallFn>(sub_vt[0x24 / sizeof(void*)]);
+        auto vcall = reinterpret_cast<VCallFn>(sub_vt[0x24 / 4]);
         void* strobj = vcall(sub);
         mfc_assign(mfc_148, c_str(strobj));
 
@@ -10445,7 +10445,7 @@ void __thiscall fn_004364D0(void* self) {
         const char* s = c_str(ret_obj);
 
         void** wvt = lift_field<void**>(wrap_3c, 0x00);
-        auto vfn = reinterpret_cast<VCall3Fn>(wvt[0x20 / sizeof(void*)]);
+        auto vfn = reinterpret_cast<VCall3Fn>(wvt[0x20 / 4]);
         vfn(wrap_3c, s, 0);
 
         str_dtor(str_90);
@@ -12123,7 +12123,7 @@ void __thiscall fn_0043A100(void* self, int32_t x, int32_t y) {
     if (app != nullptr) {
         using FnGetWnd = void* (__thiscall*)(void*);
         void** vtable = *reinterpret_cast<void***>(app);
-        targetWnd = reinterpret_cast<FnGetWnd>(vtable[0x7C / sizeof(void*)])(app);
+        targetWnd = reinterpret_cast<FnGetWnd>(vtable[0x7C / 4])(app);
     }
 
     uint32_t cmd = static_cast<uint32_t>(ext_006A65E0(&menu0, 0x100, x, y, targetWnd, nullptr));
@@ -12134,7 +12134,7 @@ void __thiscall fn_0043A100(void* self, int32_t x, int32_t y) {
         if (app2 != nullptr) {
             using FnGetWnd = void* (__thiscall*)(void*);
             void** vtable = *reinterpret_cast<void***>(app2);
-            postWnd = reinterpret_cast<FnGetWnd>(vtable[0x7C / sizeof(void*)])(app2);
+            postWnd = reinterpret_cast<FnGetWnd>(vtable[0x7C / 4])(app2);
         }
         void* hwnd = lift_field<void*>(postWnd, 0x20);
         mem_00925618(hwnd, 0x111, cmd, 0);

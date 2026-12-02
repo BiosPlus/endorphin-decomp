@@ -132,7 +132,7 @@ void OglRenderer_vfunc_15(void* self, float value) {
     }
     lift_field<float>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x454) = value;
     void** vtable = *reinterpret_cast<void***>(base);
-    auto vfunc = reinterpret_cast<void (*)(void*)>(vtable[0x154 / sizeof(void*)]);
+    auto vfunc = reinterpret_cast<void (*)(void*)>(vtable[0x154 / 4]);
     lift_field<uint8_t>(base, lifted_layout::OglRenderer_Fields::kOffset_field_0x430) = 1;
     vfunc(self);
 }
@@ -184,7 +184,7 @@ void fn_00533090(void* self) {
     // Vtable slot at byte offset 0x1D8 (index 118) returns the lock object.
     void* vtable = lift_field<void*>(self, lifted_layout::OglRenderer_Fields::kOffset_vtable);
     using GetLockFn = void* (*)(void*);
-    GetLockFn getLock = reinterpret_cast<GetLockFn>(reinterpret_cast<void* const*>(vtable)[0x1D8 / sizeof(void*)]);
+    GetLockFn getLock = reinterpret_cast<GetLockFn>(reinterpret_cast<void* const*>(vtable)[0x1D8 / 4]);
     void* lock = getLock(self);
 
     ext_0065C640(lock);
@@ -274,7 +274,7 @@ void __thiscall fn_005333C0(void* self, uint32_t val) {
     lift_field<uint8_t>(self, lifted_layout::OglRenderer_Fields::kOffset_field_0x430) = 1;
 
     void** vtable = lift_field<void**>(self, lifted_layout::OglRenderer_Fields::kOffset_vtable);
-    auto vfn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x154 / sizeof(void*)]);
+    auto vfn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x154 / 4]);
     vfn(self);
 }
 } // namespace lift_005333C0
@@ -932,7 +932,7 @@ void __thiscall fn_005336B0(void* self) {
     void* subObj = static_cast<char*>(self) + 0x300;
     void** vtbl = *reinterpret_cast<void***>(subObj);
     const char* text = reinterpret_cast<StrCStrFn>(slot(&mem_00924FF0))(strOut);
-    reinterpret_cast<VSlot9Fn>(vtbl[0x24 / sizeof(void*)])(subObj, text, 0);
+    reinterpret_cast<VSlot9Fn>(vtbl[0x24 / 4])(subObj, text, 0);
 
     reinterpret_cast<StrDtorFn>(slot(&mem_00924FF4))(strOut);
 }
@@ -983,7 +983,7 @@ void __thiscall fn_00533AF0(void* self, void* /*arg1*/) {
     void* subObj = static_cast<char*>(self) + 0x33c;
     void** vtbl = *reinterpret_cast<void***>(subObj);
     const char* text = reinterpret_cast<StrCStrFn>(slot(&mem_00924FF0))(strOut);
-    reinterpret_cast<VSlot9Fn>(vtbl[0x24 / sizeof(void*)])(subObj, text, 0);
+    reinterpret_cast<VSlot9Fn>(vtbl[0x24 / 4])(subObj, text, 0);
 
     reinterpret_cast<StrDtorFn>(slot(&mem_00924FF4))(strOut);
     (void)mem_00924FDC;
@@ -1039,7 +1039,7 @@ void __thiscall fn_00533790(void* self, void* src) {
     void* subObj = static_cast<char*>(self) + 0x300;
     void** vtbl = *reinterpret_cast<void***>(subObj);
     const char* text = reinterpret_cast<StrCStrFn>(slot(&mem_00924FF0))(strOut);
-    reinterpret_cast<VSlot8Fn>(vtbl[0x20 / sizeof(void*)])(subObj, text, 0);
+    reinterpret_cast<VSlot8Fn>(vtbl[0x20 / 4])(subObj, text, 0);
 
     if (src != &mem_00B53A34 &&
         src != &mem_00B53B30 &&
@@ -1493,7 +1493,7 @@ static inline void* iat_ptr(const int& slot) {
 // Virtual call through the vtable of obj; byteOffset is the 32-bit MSVC slot offset.
 static inline void vcall_slot(void* obj, uint32_t byteOffset) {
     void** vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void(__thiscall*)(void*)>(vtable[byteOffset / sizeof(void*)])(obj);
+    reinterpret_cast<void(__thiscall*)(void*)>(vtable[byteOffset / 4])(obj);
 }
 
 // @name OglRenderer::renderAndCaptureToFile

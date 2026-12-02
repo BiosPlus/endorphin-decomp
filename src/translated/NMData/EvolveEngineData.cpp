@@ -131,7 +131,7 @@ void fn_00501D40(void* self, void* arg) {
     void* elem = reinterpret_cast<void*>(*it);
     void** vtable = *reinterpret_cast<void***>(elem);
     using VFunc9 = const void* (*)(void*);
-    VFunc9 vfunc9 = reinterpret_cast<VFunc9>(vtable[0x24 / sizeof(void*)]);
+    VFunc9 vfunc9 = reinterpret_cast<VFunc9>(vtable[0x24 / 4]);
     const void* str = vfunc9(elem);
 
     ext_0040ECB0(arg, str);

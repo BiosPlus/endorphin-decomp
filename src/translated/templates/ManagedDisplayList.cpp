@@ -387,7 +387,7 @@ void __thiscall fn_0054C420(void* self, uint32_t arg1, uint32_t arg2) {
 
         void* elem = *edi;
         void** vtable = *reinterpret_cast<void***>(elem);
-        auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x38 / sizeof(void*)]);
+        auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(vtable[0x38 / 4]);
         vfunc(elem, arg1, arg2);
 
         if (edi >= *reinterpret_cast<void***>(esi + 0x8)) {

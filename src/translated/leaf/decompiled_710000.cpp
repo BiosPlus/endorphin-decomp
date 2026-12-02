@@ -1140,7 +1140,7 @@ namespace lift_00712780 {
 uint8_t fn_00712780(void* self, uint32_t arg1, uint32_t arg2) {
     // Virtual call through vtable slot 0xD0 (index 52), no arguments, result unused.
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void (*)(void*)>(vtbl[0xD0 / sizeof(void*)])(self);
+    reinterpret_cast<void (*)(void*)>(vtbl[0xD0 / 4])(self);
 
     uint8_t flags = lift_field<uint8_t>(self, 0x34);
     uint32_t result;
@@ -2340,7 +2340,7 @@ float fn_0071CAD0(void* self) {
     void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(found));
     void** vtable = *reinterpret_cast<void***>(obj2);
     using VirtualGetter = float(__fastcall*)(void*);
-    VirtualGetter getter = reinterpret_cast<VirtualGetter>(vtable[0x7C / sizeof(void*)]);
+    VirtualGetter getter = reinterpret_cast<VirtualGetter>(vtable[0x7C / 4]);
     return getter(obj2);
 }
 } // namespace lift_0071CAD0
@@ -2809,7 +2809,7 @@ void __fastcall fn_0071CCB0(void* self, double value) {
     void* child = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00708000(lift_field<void*>(self, 0x0C), reinterpret_cast<const char*>(0x00AA8D2C))));
     void** vtable = *reinterpret_cast<void***>(child);
     using VMethod = void(__thiscall*)(void*, double);
-    reinterpret_cast<VMethod>(vtable[0x80 / sizeof(void*)])(child, value);
+    reinterpret_cast<VMethod>(vtable[0x80 / 4])(child, value);
 
     void* field4 = lift_field<void*>(self, 0x04);
     if (field4 != nullptr) {
@@ -4644,7 +4644,7 @@ extern void* __thiscall fn_0071CB00(void* self, void* out) {
 
     using VFn88 = void (__thiscall*)(void* self, void* buf, uint32_t a, uint32_t b, uint32_t c);
     void** vtable = *reinterpret_cast<void***>(child);
-    auto fn88 = reinterpret_cast<VFn88>(vtable[0x88 / sizeof(void*)]);
+    auto fn88 = reinterpret_cast<VFn88>(vtable[0x88 / 4]);
     fn88(child, quad, 0, 0, 0);
 
     std::memcpy(out, quad, sizeof(quad));
@@ -5007,7 +5007,7 @@ void __thiscall fn_00711F00(void* self, const char* name, uint8_t makeUnique) {
 
     using VFn3C = uint8_t(__thiscall*)(void*, uint32_t, uint32_t, void*, int32_t, void*, uint32_t);
     auto* vtbl = *reinterpret_cast<void***>(self);
-    auto vfn3c = reinterpret_cast<VFn3C>(vtbl[0x3C / sizeof(void*)]);
+    auto vfn3c = reinterpret_cast<VFn3C>(vtbl[0x3C / 4]);
 
     void* nameField = ext_0071E680(self);
     void* oldStr = lift_field<void*>(nameField, 0x04);
@@ -5019,7 +5019,7 @@ void __thiscall fn_00711F00(void* self, const char* name, uint8_t makeUnique) {
         ext_00710FB0(nf2, reinterpret_cast<const char*>(static_cast<uintptr_t>(static_cast<uint32_t>(strVal))));
 
         vtbl = *reinterpret_cast<void***>(self);
-        vfn3c = reinterpret_cast<VFn3C>(vtbl[0x3C / sizeof(void*)]);
+        vfn3c = reinterpret_cast<VFn3C>(vtbl[0x3C / 4]);
         void* nf3 = ext_0071E680(self);
         void* curStr = lift_field<void*>(nf3, 0x04);
         int32_t newStr2 = ext_006E7460(nameObj);
@@ -7273,7 +7273,7 @@ namespace lift_00712910 {
 
 void __thiscall sub_00712910(void* self) {
     void** vtable = *reinterpret_cast<void***>(self);
-    auto vfn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xD0 / sizeof(void*)]);
+    auto vfn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0xD0 / 4]);
     vfn(self);
 
     if (lift_field<uint8_t>(self, 0x34) & 0x1) {
@@ -7348,7 +7348,7 @@ namespace lift_007127D0 {
 // @field Unknown +0x34 uint8_t field_0x34
 uint8_t fn_007127D0(void* self, int32_t index, uint32_t arg1) {
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void (*)(void*)>(vtbl[0xD0 / sizeof(void*)])(self);
+    reinterpret_cast<void (*)(void*)>(vtbl[0xD0 / 4])(self);
 
     uint8_t flags = lift_field<uint8_t>(self, 0x34);
     uint32_t result;

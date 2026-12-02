@@ -262,7 +262,7 @@ uint32_t fn_0042FDD0(void) {
     void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(obj_addr));
     void** vtbl = *reinterpret_cast<void***>(obj);
     using SlotFn = uint32_t (*)(void*);
-    SlotFn slot = reinterpret_cast<SlotFn>(vtbl[5]); // +0x14 / sizeof(void*) on 32-bit
+    SlotFn slot = reinterpret_cast<SlotFn>(vtbl[5]); // +0x14 / 4 on 32-bit
     return slot(obj);
 }
 } // namespace lift_0042FDD0
@@ -371,7 +371,7 @@ extern uint32_t __cdecl fn_0042FB20(void) {
 
     void** vtable = *reinterpret_cast<void***>(obj);
     using VFn = uint32_t(__thiscall*)(void* self, int32_t arg);
-    VFn slot = reinterpret_cast<VFn>(vtable[0xDC / sizeof(void*)]);
+    VFn slot = reinterpret_cast<VFn>(vtable[0xDC / 4]);
     return slot(obj, 3);
 }
 } // namespace lift_0042FB20
@@ -4025,7 +4025,7 @@ void __fastcall fn_00422CF0(void* self, void* edx, uint8_t flag) {
         if (item != nullptr) {
             using VFn28 = uint8_t(__fastcall*)(void*);
             void** vtable = *reinterpret_cast<void***>(item);
-            VFn28 fn28 = reinterpret_cast<VFn28>(vtable[0x28 / sizeof(void*)]);
+            VFn28 fn28 = reinterpret_cast<VFn28>(vtable[0x28 / 4]);
             if (fn28(item) == 0 && ext_00410390(item) == 0) {
                 float val = lift_field<float>(item, 0x4f0);
                 void* cur78 = lift_field<void*>(self, 0x78);
@@ -4070,7 +4070,7 @@ void __thiscall sub_004247C0(void* self) {
     void* obj_74 = lift_field<void*>(self, 0x74);
     void** vtable = *reinterpret_cast<void***>(obj_74);
     using VfnCC = uint8_t(__thiscall*)(void*);
-    auto vfn = reinterpret_cast<VfnCC>(vtable[0xCC / sizeof(void*)]);
+    auto vfn = reinterpret_cast<VfnCC>(vtable[0xCC / 4]);
     if (!vfn(obj_74)) {
         return;
     }

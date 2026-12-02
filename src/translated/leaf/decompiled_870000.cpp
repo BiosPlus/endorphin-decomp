@@ -1352,7 +1352,7 @@ void* __thiscall fn_008707F0(void* self, const void* other) {
 
     // Virtual slot 9 (+0x24) on other returns a const std::string* to copy from.
     void* const* vtbl = *reinterpret_cast<void* const* const*>(other);
-    auto get_str = reinterpret_cast<const void* (__thiscall*)(const void*)>(vtbl[0x24 / sizeof(void*)]);
+    auto get_str = reinterpret_cast<const void* (__thiscall*)(const void*)>(vtbl[0x24 / 4]);
     const void* src_str = get_str(other);
 
     // std::string::operator=(const std::string&) via MSVCP80 IAT slot.

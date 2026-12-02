@@ -1477,7 +1477,7 @@ void SomeClass_sub_006B0DE0(void* self, void* arg0) {
 
     void** vtbl = *reinterpret_cast<void***>(edi);
     using VFn = void(__thiscall*)(void*, void*);
-    reinterpret_cast<VFn>(vtbl[0x38 / sizeof(void*)])(edi, ecx2);
+    reinterpret_cast<VFn>(vtbl[0x38 / 4])(edi, ecx2);
 }
 } // namespace lift_006B0DE0
 
@@ -4104,7 +4104,7 @@ void* fn_006B2D70(void* self, void* out, void* in) {
 
     // Vtable slot 0x30: select self+0x50 into cdc, returning previous object (ebp).
     void** const vtbl = *reinterpret_cast<void***>(cdc);
-    void* const prevObj = reinterpret_cast<VThisArgFn>(vtbl[0x30 / sizeof(void*)])(cdc, static_cast<uint8_t*>(self) + 0x50);
+    void* const prevObj = reinterpret_cast<VThisArgFn>(vtbl[0x30 / 4])(cdc, static_cast<uint8_t*>(self) + 0x50);
 
     // Build temp string object via ext_006AD010(self, &strObj) -> object (ebx).
     void* const obj = ext_006AD010(self, strObj);
@@ -4119,7 +4119,7 @@ void* fn_006B2D70(void* self, void* out, void* in) {
     reinterpret_cast<VoidThisFn>(static_cast<uintptr_t>(mem_009242F4))(strObj);
 
     // Restore previous selection: vtbl slot 0x30 with prevObj (ebp).
-    reinterpret_cast<VoidThisArgFn>(vtbl[0x30 / sizeof(void*)])(cdc, prevObj);
+    reinterpret_cast<VoidThisArgFn>(vtbl[0x30 / 4])(cdc, prevObj);
 
     // ReleaseDC(hwnd = [[self+0x14]+0x20], hdc = cdc->+4)
     void* const hwnd2 = lift_field<void*>(lift_field<void*>(self, 0x14), 0x20);
@@ -5185,13 +5185,13 @@ int32_t fn_006BB440(void* self, const char* s) {
             static_cast<uintptr_t>(static_cast<uint32_t>(ext_006E7460(tmp))));
     };
     auto dispatch = [&](char* segment) -> int32_t {
-        auto fn = reinterpret_cast<DispatchFn>(vtbl[0x08 / sizeof(void*)]);
+        auto fn = reinterpret_cast<DispatchFn>(vtbl[0x08 / 4]);
         return fn(self, lift_field<int32_t>(self, 0x04), segment, 0);
     };
 
     int32_t result = 0;
 
-    reinterpret_cast<SlotFn>(vtbl[0x10 / sizeof(void*)])(self);
+    reinterpret_cast<SlotFn>(vtbl[0x10 / 4])(self);
 
     if (buffer()[0] != '\0') {
         size_t start = 0;
@@ -5245,7 +5245,7 @@ void __thiscall fn_006B6510(void* this_ptr, int32_t arg1, int32_t cx, int32_t cy
 
     using SelectObjectFn = void* (__thiscall*)(void*, void*);
     void** vtable = *reinterpret_cast<void***>(pDC);
-    SelectObjectFn select_object = reinterpret_cast<SelectObjectFn>(vtable[0x30 / sizeof(void*)]);
+    SelectObjectFn select_object = reinterpret_cast<SelectObjectFn>(vtable[0x30 / 4]);
     void* old_font = select_object(pDC, reinterpret_cast<uint8_t*>(this_ptr) + 0x120);
 
     void* str_obj = nullptr;
@@ -5259,7 +5259,7 @@ void __thiscall fn_006B6510(void* this_ptr, int32_t arg1, int32_t cx, int32_t cy
     mem_009242F4(&str_obj);
 
     vtable = *reinterpret_cast<void***>(pDC);
-    select_object = reinterpret_cast<SelectObjectFn>(vtable[0x30 / sizeof(void*)]);
+    select_object = reinterpret_cast<SelectObjectFn>(vtable[0x30 / 4]);
     select_object(pDC, old_font);
 
     void* dc_handle = lift_field<void*>(pDC, 0x4);
@@ -6253,7 +6253,7 @@ namespace {
 constexpr uintptr_t kLiteral_AA874C = 0x00AA874Cu;
 
 // Virtual predicate slot at vtable+0x28 (slot 10 on 32-bit targets).
-constexpr std::size_t kPredSlot = 0x28 / sizeof(void*);
+constexpr std::size_t kPredSlot = 0x28 / 4;
 
 using PredFn = uint8_t (*)(void* self, const char* s);
 
@@ -6366,7 +6366,7 @@ void fn_006B0770(void* self, void* arg1, void* arg2) {
 
     // Vtable slot 0x30: select sub90 into cdc, previous object kept in ebx.
     void** const vtbl = *reinterpret_cast<void***>(cdc);
-    void* prev = reinterpret_cast<VThisArgFn>(vtbl[0x30 / sizeof(void*)])(cdc, sub90);
+    void* prev = reinterpret_cast<VThisArgFn>(vtbl[0x30 / 4])(cdc, sub90);
 
     // First text: ord_876(self+0xa0) -> ord_304(tmp, s) -> count/str -> GetTextExtentPoint32A into f[5] (cx).
     const uintptr_t s1 = reinterpret_cast<OrdNoArgFn>(static_cast<uintptr_t>(mem_00924300))(
@@ -6390,7 +6390,7 @@ void fn_006B0770(void* self, void* arg1, void* arg2) {
 
     // Restore the previous selection on the CDC.
     void** const vtbl2 = *reinterpret_cast<void***>(cdc);
-    reinterpret_cast<VThisArgFn>(vtbl2[0x30 / sizeof(void*)])(cdc, prev);
+    reinterpret_cast<VThisArgFn>(vtbl2[0x30 / 4])(cdc, prev);
 
     // ReleaseDC(hwnd, cdc->+4)
     void* const ownerObj2 = lift_field<void*>(self, 0x14);

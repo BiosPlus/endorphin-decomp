@@ -20,7 +20,7 @@ void* fn_005B5C30(void* self, void* a1, uint32_t a2) {
     void* child = lift_field<void*>(self, lifted_layout::Geometry_Fields::kOffset_field_0x0C);
     void** vtbl = *reinterpret_cast<void***>(child);
     using SlotFn = void (*)(void* self, void* a1, uint32_t a2);
-    reinterpret_cast<SlotFn>(vtbl[0x48 / sizeof(void*)])(child, a1, a2);
+    reinterpret_cast<SlotFn>(vtbl[0x48 / 4])(child, a1, a2);
     return a1;
 }
 } // namespace lift_005B5C30

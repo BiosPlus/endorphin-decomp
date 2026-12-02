@@ -444,7 +444,7 @@ intptr_t fn_006616B0(void* self) {
     void* obj = *reinterpret_cast<void**>(self);                       // mov ecx,[ecx]
     void** vtable = *reinterpret_cast<void***>(obj);                   // mov eax,[ecx]
     VirtualFn target = reinterpret_cast<VirtualFn>(
-        vtable[0x18 / sizeof(void*)]);                                 // mov edx,[eax+0xB4]
+        vtable[0x18 / 4]);                                 // mov edx,[eax+0xB4]
     return target(obj);                                                // jmp edx
 }
 } // namespace lift_006616B0
@@ -463,7 +463,7 @@ intptr_t fn_00661880(void* self) {
     void* obj = *reinterpret_cast<void**>(self);                       // mov ecx,[ecx]
     void** vtable = *reinterpret_cast<void***>(obj);                   // mov eax,[ecx]
     VirtualFn target = reinterpret_cast<VirtualFn>(
-        vtable[0x10 / sizeof(void*)]);                                 // mov edx,[eax+0xB4]
+        vtable[0x10 / 4]);                                 // mov edx,[eax+0xB4]
     return target(obj);                                                // jmp edx
 }
 } // namespace lift_00661880

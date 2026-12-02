@@ -19,7 +19,7 @@ void fn_0066B860(void* dstHolder, void* srcHolder) {
     void* inner = lift_field<void*>(srcHolder, 0x04);
     using GetVecFn = float* (__thiscall*)(void* self, void* arg);
     GetVecFn getVec = reinterpret_cast<GetVecFn>(
-        lift_field<void**>(inner, 0x00)[0x18 / sizeof(void*)]);
+        lift_field<void**>(inner, 0x00)[0x18 / 4]);
     float* src = getVec(inner, srcHolder);
 
     // arg1 -> dst Vector4*
@@ -139,13 +139,13 @@ void fn_0066D190(void* dstHolder, void* srcHolder, void* c, void* d) {
     void* srcInner = lift_field<void*>(srcHolder, 0x04);
     using GetVec4Fn = float* (*)(void* obj, void* arg);
     GetVec4Fn getSrc = reinterpret_cast<GetVec4Fn>(
-        lift_field<void**>(srcInner, 0x00)[0x18 / sizeof(void*)]);
+        lift_field<void**>(srcInner, 0x00)[0x18 / 4]);
     float* src = getSrc(srcInner, srcHolder);
 
     // Destination: dstHolder->field_0x04 is the inner operand; same slot-6 protocol.
     void* dstInner = lift_field<void*>(dstHolder, 0x04);
     GetVec4Fn getDst = reinterpret_cast<GetVec4Fn>(
-        lift_field<void**>(dstInner, 0x00)[0x18 / sizeof(void*)]);
+        lift_field<void**>(dstInner, 0x00)[0x18 / 4]);
     float* dst = getDst(dstInner, dstHolder);
 
     // Hand off to the helper; the original passes the address of the third

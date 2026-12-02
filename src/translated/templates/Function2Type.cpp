@@ -148,7 +148,7 @@ void* __thiscall fn_00594AA0(void* self, void* arg0, void* out, void* a, void* b
     void* r_obj = lift_field<void*>(r, 4);
     if (r_obj != nullptr) {
         void** vt = *reinterpret_cast<void***>(r_obj);
-        VFunc70 fn = reinterpret_cast<VFunc70>(vt[0x70 / sizeof(void*)]);
+        VFunc70 fn = reinterpret_cast<VFunc70>(vt[0x70 / 4]);
         value_src = fn(r_obj, &y, r);
     }
     void* value = lift_field<void*>(value_src, 0);
@@ -159,7 +159,7 @@ void* __thiscall fn_00594AA0(void* self, void* arg0, void* out, void* a, void* b
     // Release the ValuePtr temporary through its object's slot 0x78.
     if (x3[1] != nullptr) {
         void** vt = *reinterpret_cast<void***>(x3[1]);
-        VFunc78 release = reinterpret_cast<VFunc78>(vt[0x78 / sizeof(void*)]);
+        VFunc78 release = reinterpret_cast<VFunc78>(vt[0x78 / 4]);
         release(x3[1], x3);
     }
 

@@ -148,7 +148,7 @@ void fn_006294F0(void* self) {
 
     // Vtable slot at +0x20 is index 8 (4-byte pointers).
     void** vtbl = *reinterpret_cast<void***>(obj);
-    auto fn = reinterpret_cast<VirtualFloatFn>(vtbl[0x20 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VirtualFloatFn>(vtbl[0x20 / 4]);
 
     float result = fn(obj, 0);
     lift_field<float>(self, 0x30) = result;
@@ -1031,7 +1031,7 @@ void Unknown_InvokeVirtual74OverRange_006245E0(Unknown* self)
         }
         void* obj = *cur;
         void** vtable = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<void (*)(void*)>(vtable[0x74 / sizeof(void*)]);
+        auto fn = reinterpret_cast<void (*)(void*)>(vtable[0x74 / 4]);
         fn(obj);
 
         if (cur >= *reinterpret_cast<void***>(base + 0x20)) {
@@ -1228,7 +1228,7 @@ void fn_00629D30(void* self) {
 
     // a = obj->vtable[0x20 / 4]( 0 )  (virtual getter returning float)
     void** vtable = *static_cast<void***>(obj);
-    auto getter = reinterpret_cast<float (*)(void*, int32_t)>(vtable[0x20 / sizeof(void*)]);
+    auto getter = reinterpret_cast<float (*)(void*, int32_t)>(vtable[0x20 / 4]);
     float a = getter(obj, 0);
 
     // b = ext_00594010( ext_00594000() )
@@ -2781,7 +2781,7 @@ void fn_0062C010(void* begin_ptr, void* end_ptr) {
         void* obj_c = *reinterpret_cast<void**>(p + 0x0C);
         if (obj_c != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj_c);
-            auto fn = reinterpret_cast<VSlot30>(vtbl[0x78 / sizeof(void*)]);
+            auto fn = reinterpret_cast<VSlot30>(vtbl[0x78 / 4]);
             fn(obj_c, p + 0x08);
         }
 
@@ -2789,7 +2789,7 @@ void fn_0062C010(void* begin_ptr, void* end_ptr) {
         void* obj_4 = *reinterpret_cast<void**>(p + 0x04);
         if (obj_4 != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(obj_4);
-            auto fn = reinterpret_cast<VSlot30>(vtbl[0x78 / sizeof(void*)]);
+            auto fn = reinterpret_cast<VSlot30>(vtbl[0x78 / 4]);
             fn(obj_4, p);
         }
 
@@ -7904,7 +7904,7 @@ void* __thiscall fn_00623010(void* self, void* parent) {
         char* node = static_cast<char*>(it.node);
         void* obj = *reinterpret_cast<void**>(node + 0x28);
         void** vtbl = *reinterpret_cast<void***>(obj);
-        result = reinterpret_cast<VFnSlot68>(vtbl[0x68 / sizeof(void*)])(obj, child);
+        result = reinterpret_cast<VFnSlot68>(vtbl[0x68 / 4])(obj, child);
 
         void* r2 = ext_00640110(result, reinterpret_cast<const char*>(static_cast<uintptr_t>(mem_00A9F838)));
         char* elem = node + 0x0C;

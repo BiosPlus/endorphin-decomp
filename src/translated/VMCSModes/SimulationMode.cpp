@@ -197,7 +197,7 @@ void fn_004F2B80(void* self) {
     uint8_t* const sub = *reinterpret_cast<uint8_t**>(obj + 0x30);
     void** const vtbl = *reinterpret_cast<void***>(sub);
     using SlotFn = void (*)(void*);
-    auto slot = reinterpret_cast<SlotFn>(vtbl[0x154 / sizeof(void*)]);
+    auto slot = reinterpret_cast<SlotFn>(vtbl[0x154 / 4]);
     slot(sub);
 
     ext_00469530(delegate, 5, static_cast<uint32_t>(0));

@@ -1569,7 +1569,7 @@ void fn_005172A0(void* self, void* arg) {
     while (cursor != lift_field<DWORD>(self, 0x18)) {
         void* obj = *reinterpret_cast<void**>(static_cast<uintptr_t>(cursor));
         void** vtbl = *reinterpret_cast<void***>(obj);
-        auto method = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x60 / sizeof(void*)]);
+        auto method = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x60 / 4]);
         method(obj, arg);
         cursor += 4;
     }

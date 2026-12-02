@@ -93,7 +93,7 @@ void fn_0061FEA0(void* self, const float* v) {
         // vtable slot 13 (offset 0x34)
         void** vtbl = *reinterpret_cast<void***>(child);
         using VMethod = void (*)(void* self, float* vec4);
-        reinterpret_cast<VMethod>(vtbl[0x34 / sizeof(void*)])(child, tmp);
+        reinterpret_cast<VMethod>(vtbl[0x34 / 4])(child, tmp);
     }
 }
 } // namespace lift_0061FEA0

@@ -184,7 +184,7 @@ void fn_0053A5E0(void* self, uint32_t arg) {
     }
     using VSlot14Fn = uint8_t(__thiscall*)(void* obj, void* p, uint32_t v);
     void** vtable = *reinterpret_cast<void***>(child);
-    auto fn = reinterpret_cast<VSlot14Fn>(vtable[0x38 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VSlot14Fn>(vtable[0x38 / 4]);
     uint8_t r = fn(child, &mem_0093A444, arg);
     *reinterpret_cast<uint8_t*>(base + 0x0C) = r;
 }
@@ -2603,14 +2603,14 @@ namespace lift_005306A0 {
 void __thiscall fn_005306A0(void* self, const void* key) {
     void* obj = lift_field<void*>(self, 0x10);
     auto vtable = *reinterpret_cast<void***>(obj);
-    auto get_lock = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[0x1D8 / sizeof(void*)]);
+    auto get_lock = reinterpret_cast<void* (__thiscall*)(void*)>(vtable[0x1D8 / 4]);
     void* lock = get_lock(obj);
     ext_0065C640(lock);
 
     ext_005426F0(static_cast<char*>(obj) + 0x9C, key);
 
     vtable = *reinterpret_cast<void***>(obj);
-    auto notify = reinterpret_cast<void (__thiscall*)(void*)>(vtable[0x154 / sizeof(void*)]);
+    auto notify = reinterpret_cast<void (__thiscall*)(void*)>(vtable[0x154 / 4]);
     notify(obj);
 
     ext_0065C650(lock);
@@ -2847,19 +2847,19 @@ namespace {
 inline void* vcall_ptr0(void* obj, std::size_t byteOff) {
     using Fn = void* (__thiscall*)(void*);
     void** vt = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vt[byteOff / sizeof(void*)])(obj);
+    return reinterpret_cast<Fn>(vt[byteOff / 4])(obj);
 }
 
 inline void vcall_void0(void* obj, std::size_t byteOff) {
     using Fn = void (__thiscall*)(void*);
     void** vt = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<Fn>(vt[byteOff / sizeof(void*)])(obj);
+    reinterpret_cast<Fn>(vt[byteOff / 4])(obj);
 }
 
 inline void vcall_void1(void* obj, std::size_t byteOff, uint32_t arg) {
     using Fn = void (__thiscall*)(void*, uint32_t);
     void** vt = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<Fn>(vt[byteOff / sizeof(void*)])(obj, arg);
+    reinterpret_cast<Fn>(vt[byteOff / 4])(obj, arg);
 }
 
 }  // namespace
@@ -3050,7 +3050,7 @@ void* fn_005343A0(void* self, void* req, void* arg) {
     void* obj = lift_field<void*>(req, 0x0c);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using GetFn = void* (*)(void* this_);
-    void* result = reinterpret_cast<GetFn>(vtbl[0x18 / sizeof(void*)])(obj);
+    void* result = reinterpret_cast<GetFn>(vtbl[0x18 / 4])(obj);
 
     uint8_t* selfBytes = static_cast<uint8_t*>(self);
     void* lookup = ext_0052AD00(selfBytes + 0x300, static_cast<uint8_t*>(req) + 0x28);
@@ -3058,7 +3058,7 @@ void* fn_005343A0(void* self, void* req, void* arg) {
     // result virtual slot at offset 0x64: (this, req, self+0x33c, arg)
     void** rvtbl = *reinterpret_cast<void***>(result);
     using StoreFn = void (*)(void* this_, void* a0, void* a1, void* a2);
-    reinterpret_cast<StoreFn>(rvtbl[0x64 / sizeof(void*)])(result, req, selfBytes + 0x33c, arg);
+    reinterpret_cast<StoreFn>(rvtbl[0x64 / 4])(result, req, selfBytes + 0x33c, arg);
 
     lift_field<void*>(result, 0x24) = lookup;
 
@@ -4286,7 +4286,7 @@ struct StateGuard005311E0 {
 static inline void call_vfunc(void* obj, size_t offset) {
     auto** vtbl = *reinterpret_cast<void***>(obj);
     using Fn = void(__thiscall*)(void*);
-    reinterpret_cast<Fn>(vtbl[offset / sizeof(void*)])(obj);
+    reinterpret_cast<Fn>(vtbl[offset / 4])(obj);
 }
 
 void __thiscall fn_005311E0(void* self) {
@@ -4464,11 +4464,11 @@ extern uint8_t __fastcall fn_00535160(void* self, uint32_t /*edx*/, uint32_t msg
             return 0;
         }
         if (lift_field<uint8_t>(self, 0x34) != 0) {
-            reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1DC / sizeof(void*)](self);
+            reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1DC / 4](self);
             int32_t width = static_cast<int16_t>(lParam & 0xFFFF);
             int32_t height = static_cast<int16_t>(lParam >> 16);
             (static_cast<void>(0), static_cast<void>(width), static_cast<void>(height), ext_00532C90(self));
-            reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1E0 / sizeof(void*)](self);
+            reinterpret_cast<void (**)(void*)>(*reinterpret_cast<void**>(self))[0x1E0 / 4](self);
         }
         return 1;
     }
@@ -6855,7 +6855,7 @@ void fn_00534660(void* self) {
         ext_0052B1A0(colorPalette);
         void** vtable = *reinterpret_cast<void***>(colorPalette);
         using LoadFn = void(__thiscall*)(void*, const char*, int);
-        reinterpret_cast<LoadFn>(vtable[0x20 / sizeof(void*)])(colorPalette, configPath.c_str(), 0);
+        reinterpret_cast<LoadFn>(vtable[0x20 / 4])(colorPalette, configPath.c_str(), 0);
     } catch (const std::exception& ex) {
         std::string msg = std::string("Could not load RendererMaterials: ") + ex.what();
         ext_00679C40(&msg);

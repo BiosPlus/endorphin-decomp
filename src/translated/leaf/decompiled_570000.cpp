@@ -4020,7 +4020,7 @@ namespace lift_00574AE0 {
 void Container_addChildIfNotRejected(void* self, void* child) {
     typedef bool (*VirtFn)(void*);
     void** vtbl = *reinterpret_cast<void***>(child);
-    VirtFn fn = reinterpret_cast<VirtFn>(vtbl[0x70 / sizeof(void*)]);
+    VirtFn fn = reinterpret_cast<VirtFn>(vtbl[0x70 / 4]);
     if (!fn(child)) {
         void* owner = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x414);
         ext_005A35D0(owner, child);
@@ -9407,7 +9407,7 @@ void* fn_00570930(void* self, uint32_t kind, void* entries) {
             if (lift_field<uint8_t>(e, 4) != 0) {
                 void* child = lift_field<void*>(node, 0x17c);
                 void** vtbl = *reinterpret_cast<void***>(child);
-                auto vfn = reinterpret_cast<void (*)(void*, void*, uint32_t, uint32_t)>(vtbl[0xec / sizeof(void*)]);
+                auto vfn = reinterpret_cast<void (*)(void*, void*, uint32_t, uint32_t)>(vtbl[0xec / 4]);
                 vfn(child, e, 0, i);
             }
         }

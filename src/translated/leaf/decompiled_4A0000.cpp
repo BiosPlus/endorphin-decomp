@@ -8286,7 +8286,7 @@ void __thiscall fn_004A9550(void* self, void* arg0) {
     void* obj_258 = *reinterpret_cast<void**>(global_obj + 0x258);
     typedef void* (__thiscall *GetLockFn)(void*);
     void** vtable_258 = *reinterpret_cast<void***>(obj_258);
-    void* lock_obj = reinterpret_cast<GetLockFn>(vtable_258[0x1D8 / sizeof(void*)])(obj_258);
+    void* lock_obj = reinterpret_cast<GetLockFn>(vtable_258[0x1D8 / 4])(obj_258);
     ext_0065C640(lock_obj);
 
     uint32_t vec[4] = {0, 0, 0, 0};
@@ -8294,7 +8294,7 @@ void __thiscall fn_004A9550(void* self, void* arg0) {
     void* sub_04 = p_this + 0x04;
     typedef uint32_t (__thiscall *GetValFn)(void*);
     void** vtable_04 = *reinterpret_cast<void***>(sub_04);
-    uint32_t val = reinterpret_cast<GetValFn>(vtable_04[0x0C / sizeof(void*)])(sub_04);
+    uint32_t val = reinterpret_cast<GetValFn>(vtable_04[0x0C / 4])(sub_04);
 
     int32_t* begin = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec[1]));
     int32_t* end = reinterpret_cast<int32_t*>(static_cast<uintptr_t>(vec[2]));
@@ -8318,7 +8318,7 @@ void __thiscall fn_004A9550(void* self, void* arg0) {
     void* sub_25c = p_this + 0x25C;
     typedef void (__thiscall *NotifyFn)(void*);
     void** vtable_25c = *reinterpret_cast<void***>(sub_25c);
-    reinterpret_cast<NotifyFn>(vtable_25c[0x08 / sizeof(void*)])(sub_25c);
+    reinterpret_cast<NotifyFn>(vtable_25c[0x08 / 4])(sub_25c);
 
     if (vec[1] != 0) {
         ext_006A5C5C(reinterpret_cast<void*>(static_cast<uintptr_t>(vec[1])));

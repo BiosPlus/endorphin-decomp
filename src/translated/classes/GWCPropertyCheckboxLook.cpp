@@ -98,7 +98,7 @@ extern void __thiscall fn_006B0060(
     void* propObj = lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxLook_Fields::kOffset_field_0x4);
     void** vt = *reinterpret_cast<void***>(propObj);
     using VFunc2Fn = void(__thiscall*)(void*, void*);
-    reinterpret_cast<VFunc2Fn>(vt[0x8 / sizeof(void*)])(propObj, str);
+    reinterpret_cast<VFunc2Fn>(vt[0x8 / 4])(propObj, str);
 
     if (mem_0092449C(str, "True") == 0) {
         uint32_t color2 = lift_field<uint32_t>(lift_field<void*>(self, lifted_layout::GWCPropertyCheckboxLook_Fields::kOffset_field_0x4), 0x3C);

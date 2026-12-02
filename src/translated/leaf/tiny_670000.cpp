@@ -339,7 +339,7 @@ using ForwardFn = int(__stdcall*)(Unknown* self, int arg);
 int __thiscall fn_006722B0(Unknown* self, int arg) {
     Subobject* sub = self->subobject;
     void** vtbl = *reinterpret_cast<void***>(sub);
-    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x7C / sizeof(void*)]);
+    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x7C / 4]);
     return fn(self, arg);
 }
 } // namespace lift_006722B0
@@ -363,7 +363,7 @@ using ForwardFn = int(__stdcall*)(Unknown* self, int arg);
 int __thiscall fn_006721D0(Unknown* self, int arg) {
     Subobject* sub = self->subobject;
     void** vtbl = *reinterpret_cast<void***>(sub);
-    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x9C / sizeof(void*)]);
+    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x9C / 4]);
     return fn(self, arg);
 }
 } // namespace lift_006721D0
@@ -387,7 +387,7 @@ using ForwardFn = int(__stdcall*)(Unknown* self, int arg);
 int __thiscall fn_006722D0(Unknown* self, int arg) {
     Subobject* sub = self->subobject;
     void** vtbl = *reinterpret_cast<void***>(sub);
-    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x80 / sizeof(void*)]);
+    ForwardFn fn = reinterpret_cast<ForwardFn>(vtbl[0x80 / 4]);
     return fn(self, arg);
 }
 } // namespace lift_006722D0

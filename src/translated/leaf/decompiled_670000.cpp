@@ -119,7 +119,7 @@ BOOL __thiscall fn_00671F50(void* self, void* other) {
     // Vtable slot at byte offset 0xA8 => index 42 (pointer-sized slots).
     void** vtable = *reinterpret_cast<void***>(selfOwner);
     using VirtualFn = BOOL (*)(void* thisPtr, void* a, void* b);
-    auto fn = reinterpret_cast<VirtualFn>(vtable[0xA8 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VirtualFn>(vtable[0xA8 / 4]);
     BOOL result = fn(selfOwner, self, other);
     return result ? TRUE : FALSE;
 }
@@ -2637,9 +2637,9 @@ using StringLessFn = uint8_t (__cdecl*)(const void* lhs, const void* rhs);
 static void compareAndSwap(void** lhs, void** rhs) {
     void* objL = *lhs;
     void* objR = *rhs;
-    auto getNameL = (*reinterpret_cast<GetNameFn**>(objL))[0x24 / sizeof(void*)];
+    auto getNameL = (*reinterpret_cast<GetNameFn**>(objL))[0x24 / 4];
     const void* nameL = getNameL(objL);
-    auto getNameR = (*reinterpret_cast<GetNameFn**>(objR))[0x24 / sizeof(void*)];
+    auto getNameR = (*reinterpret_cast<GetNameFn**>(objR))[0x24 / 4];
     const void* nameR = getNameR(objR);
     auto stringLess = reinterpret_cast<StringLessFn>(mem_00924EF4);
     if (stringLess(nameR, nameL) != 0) {
@@ -4335,7 +4335,7 @@ void fn_006782E0(void* self, void* in) {
     // vtable slot 8 (+0x20) on this, passing in.c_str()
     const char* text = reinterpret_cast<CStrFn>(slot(&mem_00924FF0))(in);
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<NotifyFn>(vtbl[0x20 / sizeof(void*)])(self, text);
+    reinterpret_cast<NotifyFn>(vtbl[0x20 / 4])(self, text);
 
     // destroy the incoming string (original: lea ecx,[esp+0x50] -> dtor)
     reinterpret_cast<DtorFn>(slot(&mem_00924FF4))(in);
@@ -5748,7 +5748,7 @@ static void release_handle78(uint32_t* handle) {
     }
     void* obj = reinterpret_cast<void*>(static_cast<uintptr_t>(handle[1]));
     void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void (*)(void*, void*)>(vtbl[0x78 / sizeof(void*)])(obj, handle);
+    reinterpret_cast<void (*)(void*, void*)>(vtbl[0x78 / 4])(obj, handle);
 }
 
 // @name loadNamedHandles_006744B0
@@ -6060,7 +6060,7 @@ void* __stdcall fn_00675C10(void* out, ObjPair_00675C10 obj, void* arg3) {
         if (local_obj.f4 != nullptr) {
             using ReleaseFn = void(__thiscall*)(void*, void*);
             void** vtable = *reinterpret_cast<void***>(local_obj.f4);
-            reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
+            reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(local_obj.f4, &local_obj.f0);
         }
     };
 
@@ -7103,7 +7103,7 @@ extern void* __thiscall fn_0067A260(void* self, void* arg1, void* arg2, uint32_t
     uint8_t name_tmp[28] = {};
     void** found_vtbl = *reinterpret_cast<void***>(static_cast<uintptr_t>(found));
     typedef void* (__thiscall* get_name_t)(void*, void*);
-    void* name_ref = reinterpret_cast<get_name_t>(found_vtbl[0x08 / sizeof(void*)])(
+    void* name_ref = reinterpret_cast<get_name_t>(found_vtbl[0x08 / 4])(
         reinterpret_cast<void*>(static_cast<uintptr_t>(found)), name_tmp);
 
     // item->name (+0x10) = *name_ref  (std::string::operator=)
@@ -7124,7 +7124,7 @@ extern void* __thiscall fn_0067A260(void* self, void* arg1, void* arg2, uint32_t
     // item->vtbl[1](item, arg2)
     void** item_vtbl = *reinterpret_cast<void***>(item);
     typedef void (__thiscall* init_t)(void*, void*);
-    reinterpret_cast<init_t>(item_vtbl[0x04 / sizeof(void*)])(item, arg2);
+    reinterpret_cast<init_t>(item_vtbl[0x04 / 4])(item, arg2);
 
     return item;
 }
@@ -7859,7 +7859,7 @@ DWORD __thiscall fn_00678E40(void* self, void* arg1, const void* arg2) {
     if (lift_field<uint8_t>(self, 0x00) != 0) {
         void** vtable = *reinterpret_cast<void***>(arg1);
         using GetTypeNameFn = void* (__thiscall*)(void*, void*);
-        auto get_type_name = reinterpret_cast<GetTypeNameFn>(vtable[0x20 / sizeof(void*)]);
+        auto get_type_name = reinterpret_cast<GetTypeNameFn>(vtable[0x20 / 4]);
         void* ret = get_type_name(arg1, tmp_str);
         mem_00924FDC(type_name, ret);
         mem_00924FF4(tmp_str);
@@ -8404,7 +8404,7 @@ extern uint8_t __thiscall fn_0067D5F0(void* self, const char* filename, const ch
         if (ext_006629B0(fullPath) != 0) {
             const char* cstr = (*reinterpret_cast<StrCStr*>(&mem_00924FF0))(fullPath);
             void** vtable = *reinterpret_cast<void***>(self);
-            reinterpret_cast<LoadFn>(vtable[0x28 / sizeof(void*)])(self, cstr, 0);
+            reinterpret_cast<LoadFn>(vtable[0x28 / 4])(self, cstr, 0);
             loaded = true;
         }
 
@@ -8416,7 +8416,7 @@ extern uint8_t __thiscall fn_0067D5F0(void* self, const char* filename, const ch
     if (!loaded && fallbackPath != nullptr) {
         try {
             void** vtable = *reinterpret_cast<void***>(self);
-            reinterpret_cast<LoadFn>(vtable[0x28 / sizeof(void*)])(self, fallbackPath, 0);
+            reinterpret_cast<LoadFn>(vtable[0x28 / 4])(self, fallbackPath, 0);
             return 1;
         } catch (const std::exception& ex) {
             using OSSInit = void(__thiscall*)(void*, int, int);
@@ -10762,7 +10762,7 @@ namespace {
 inline const void* getObjectName(void* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef const void* (__thiscall *GetNameFn)(void*);
-    GetNameFn fn = reinterpret_cast<GetNameFn>(vtable[0x24 / sizeof(void*)]);
+    GetNameFn fn = reinterpret_cast<GetNameFn>(vtable[0x24 / 4]);
     return fn(obj);
 }
 } // namespace

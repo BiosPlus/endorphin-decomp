@@ -6572,7 +6572,7 @@ void __thiscall fn_0056E1C0(void* self, void* obj, void* stream, uint32_t param)
     }
 
     typedef void*(__thiscall * GetNameFn)(void*);
-    GetNameFn getName = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(obj))[0x24 / sizeof(void*)]);
+    GetNameFn getName = reinterpret_cast<GetNameFn>((*reinterpret_cast<void***>(obj))[0x24 / 4]);
     void* name = getName(obj);
 
     uint8_t* lookup = reinterpret_cast<uint8_t*>(self) + 0x47C;
@@ -6966,7 +6966,7 @@ void __thiscall fn_00566CE0(void* self) {
 
         ctor(temp, "");
         void** vtable = *reinterpret_cast<void***>(target);
-        auto vfunc = reinterpret_cast<VFunc5CFn>(vtable[0x5C / sizeof(void*)]);
+        auto vfunc = reinterpret_cast<VFunc5CFn>(vtable[0x5C / 4]);
         vfunc(target, temp);
         dtor(temp);
     }
@@ -8874,7 +8874,7 @@ uint8_t __thiscall fn_00562A80(void* self) {
         auto* node = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(*cur));
         auto** vtable = *reinterpret_cast<void***>(node);
         using Vfn0x100 = void(__thiscall*)(void*);
-        reinterpret_cast<Vfn0x100>(vtable[0x100 / sizeof(void*)])(node);
+        reinterpret_cast<Vfn0x100>(vtable[0x100 / 4])(node);
 
         if (*reinterpret_cast<uint32_t*>(node + 0x228) == 0) {
             uint8_t* parent = *reinterpret_cast<uint8_t**>(node + 0x190);

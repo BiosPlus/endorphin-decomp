@@ -31,7 +31,7 @@ void fn_004757A0(void* self, void* a1) {
     // Query a1 through its vtable slot at byte offset 0x54 (index 21).
     void** vtbl = *reinterpret_cast<void***>(a1);
     using QueryFn = void* (*)(void* self);
-    void* obj = reinterpret_cast<QueryFn>(vtbl[0x54 / sizeof(void*)])(a1);
+    void* obj = reinterpret_cast<QueryFn>(vtbl[0x54 / 4])(a1);
     if (obj == nullptr) {
         return;
     }

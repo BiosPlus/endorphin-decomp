@@ -102,7 +102,7 @@ void fn_006AF1F0(void* self, void* dc, void* rect_ptr) {
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
     void** dc_vtable = lift_field<void**>(dc, 0x00);
-    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / sizeof(void*)])(dc, color);
+    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / 4])(dc, color);
 
     ext_006A6010(dc, 1);
 
@@ -117,12 +117,12 @@ void fn_006AF1F0(void* self, void* dc, void* rect_ptr) {
     uintptr_t a2 = mem_0092431C(tmp_str, local_rect, 0x8024);
     uintptr_t a1 = mem_00924300(tmp_str);
     using DrawTextFn = void (*)(void* dc, uintptr_t a1, uintptr_t a2);
-    reinterpret_cast<DrawTextFn>(dc_vtable2[0x70 / sizeof(void*)])(dc, a1, a2);
+    reinterpret_cast<DrawTextFn>(dc_vtable2[0x70 / 4])(dc, a1, a2);
 
     mem_009242F4(tmp_str);
 
     void** dc_vtable3 = lift_field<void**>(dc, 0x00);
-    reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / sizeof(void*)])(dc, old_color);
+    reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / 4])(dc, old_color);
 }
 } // namespace lift_006AF1F0
 
@@ -179,7 +179,7 @@ void fn_006AF0B0(void* self, void* dc, void* rect_ptr) {
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
     void** dc_vtable = lift_field<void**>(dc, 0x00);
-    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / sizeof(void*)])(dc, color);
+    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / 4])(dc, color);
 
     ext_006A6010(dc, 1);
 
@@ -190,12 +190,12 @@ void fn_006AF0B0(void* self, void* dc, void* rect_ptr) {
     uintptr_t a2 = mem_0092431C(str_obj, local_rect, 0x8024);
     uintptr_t a1 = mem_00924300(str_obj);
     using DrawTextFn = void (*)(void* dc, uintptr_t a1, uintptr_t a2);
-    reinterpret_cast<DrawTextFn>(dc_vtable2[0x70 / sizeof(void*)])(dc, a1, a2);
+    reinterpret_cast<DrawTextFn>(dc_vtable2[0x70 / 4])(dc, a1, a2);
 
     mem_009242F4(tmp_str);
 
     void** dc_vtable3 = lift_field<void**>(dc, 0x00);
-    reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / sizeof(void*)])(dc, old_color);
+    reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / 4])(dc, old_color);
 }
 } // namespace lift_006AF0B0
 
@@ -250,7 +250,7 @@ void fn_006AFAD0(void* self, void* dc, const int32_t* rect_ptr) {
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
     void** dc_vtable = lift_field<void**>(dc, 0x00);
-    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / sizeof(void*)])(dc, color);
+    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / 4])(dc, color);
 
     alignas(8) uint8_t brush[16] = {};
     ext_006A61AE(brush, color);
@@ -276,7 +276,7 @@ void fn_006AFAD0(void* self, void* dc, const int32_t* rect_ptr) {
 
     mem_00924070(lift_field<void*>(dc, 0x04), lift_field<void*>(old_pen, 0x00));
     void** dc_vtable2 = lift_field<void**>(dc, 0x00);
-    reinterpret_cast<SetTextColorFn>(dc_vtable2[0x38 / sizeof(void*)])(dc, old_color);
+    reinterpret_cast<SetTextColorFn>(dc_vtable2[0x38 / 4])(dc, old_color);
 
     ext_006A5FF2(old_pen);
     ext_006A5FF2(pen);
@@ -433,7 +433,7 @@ int32_t __thiscall fn_006ACF60(void* self, uint32_t arg1) {
     void* obj14 = lift_field<void*>(self, lifted_layout::GWCCategoryItem_Fields::kOffset_field_0x14);
     void** vtable = lift_field<void**>(obj14, 0x00);
     using VFunc13C = int32_t(__thiscall*)(void*, void*, uint32_t);
-    auto fn = reinterpret_cast<VFunc13C>(vtable[0x13C / sizeof(void*)]);
+    auto fn = reinterpret_cast<VFunc13C>(vtable[0x13C / 4]);
     return fn(obj14, self, arg1);
 }
 } // namespace lift_006ACF60

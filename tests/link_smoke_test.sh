@@ -8,7 +8,8 @@ set -euo pipefail
 TMPDIR_LINK="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_LINK"' EXIT
 
-CXXFLAGS="-std=c++20 -Wall -Werror -Wno-unused -Wno-attributes -Iinclude/translated -Iinclude/matched"
+EXTRA_FLAGS="${1:-}"
+CXXFLAGS="-std=c++20 ${EXTRA_FLAGS} -Wall -Werror -Wno-unused -Wno-attributes -Iinclude/translated -Iinclude/matched"
 
 TUS=(
   src/translated/AdvXMLParser/*.cpp
@@ -27,5 +28,5 @@ for tu in "${TUS[@]}"; do
 done
 
 OUT_BIN="$TMPDIR_LINK/endorphin_link_smoke"
-g++ -std=c++20 -o "$OUT_BIN" "${OBJS[@]}"
+g++ -std=c++20 ${EXTRA_FLAGS} -o "$OUT_BIN" "${OBJS[@]}"
 "$OUT_BIN"

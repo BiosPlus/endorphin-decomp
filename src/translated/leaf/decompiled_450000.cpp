@@ -994,10 +994,10 @@ void fn_0045B4A0(void* self) {
         return;
     }
 
-    // Vtable slot at offset 0x84 (slot index 0x84 / sizeof(void*)) invoked with a float argument.
+    // Vtable slot at offset 0x84 (slot index 0x84 / 4) invoked with a float argument.
     void** vtable = *reinterpret_cast<void***>(target);
     using SetFloatFn = void (*)(void* self_obj, float v);
-    SetFloatFn fn = reinterpret_cast<SetFloatFn>(vtable[0x84 / sizeof(void*)]);
+    SetFloatFn fn = reinterpret_cast<SetFloatFn>(vtable[0x84 / 4]);
     fn(target, value);
 }
 } // namespace lift_0045B4A0
@@ -4535,7 +4535,7 @@ void fn_00454E80(void* self, void* pDC) {
     COLORREF oldTextColor = reinterpret_cast<GetTextColorFn>(static_cast<uintptr_t>(mem_009240CC))(hdc);
 
     auto** vtable = *reinterpret_cast<void***>(pDC);
-    auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
+    auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / 4]);
     setTextColor(pDC, *reinterpret_cast<COLORREF*>(base + 0x10));
 
     int oldBkMode = (ext_006A6010(pDC, static_cast<uint32_t>(1)), static_cast<int>(0));
@@ -4546,7 +4546,7 @@ void fn_00454E80(void* self, void* pDC) {
     int pointSize = reinterpret_cast<MulDivFn>(static_cast<uintptr_t>(mem_00924218))(0x3C, logPixelsY, 0x60);
     ext_006A617E(fontObj, static_cast<uint32_t>(pointSize), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<const char*>(&mem_009366D8))), 0);
 
-    auto selectFont = reinterpret_cast<SelectObjectFontFn>(vtable[0x30 / sizeof(void*)]);
+    auto selectFont = reinterpret_cast<SelectObjectFontFn>(vtable[0x30 / 4]);
     void* oldFont = selectFont(pDC, fontObj);
 
     alignas(8) uint8_t strGlyph[16] = {};
@@ -4558,16 +4558,16 @@ void fn_00454E80(void* self, void* pDC) {
     vtable = *reinterpret_cast<void***>(pDC);
     int len = reinterpret_cast<CStringGetLengthFn>(static_cast<uintptr_t>(mem_0092431C))(strPtr);
     const char* text = reinterpret_cast<CStringCStrFn>(static_cast<uintptr_t>(mem_00924300))(strPtr);
-    auto textOut = reinterpret_cast<TextOutFn>(vtable[0x64 / sizeof(void*)]);
+    auto textOut = reinterpret_cast<TextOutFn>(vtable[0x64 / 4]);
     textOut(pDC, drawX, drawY, text, len);
 
     reinterpret_cast<CStringDtorFn>(static_cast<uintptr_t>(mem_009242F4))(strGlyph);
 
     vtable = *reinterpret_cast<void***>(pDC);
-    reinterpret_cast<SelectObjectFontFn>(vtable[0x30 / sizeof(void*)])(pDC, oldFont);
+    reinterpret_cast<SelectObjectFontFn>(vtable[0x30 / 4])(pDC, oldFont);
     ext_006A6010(pDC, static_cast<uint32_t>(oldBkMode));
     vtable = *reinterpret_cast<void***>(pDC);
-    reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)])(pDC, oldTextColor);
+    reinterpret_cast<SetTextColorFn>(vtable[0x38 / 4])(pDC, oldTextColor);
 
     fontObj[0] = static_cast<uintptr_t>(mem_0092A23C);
     ext_006A5FF2(fontObj);
@@ -4915,7 +4915,7 @@ void __thiscall sub_0045C980(void* self, void* obj) {
     str_ctor(pathStr);
 
     void** vtable = *reinterpret_cast<void***>(obj);
-    auto get_path = reinterpret_cast<GetPathFn>(vtable[0x74 / sizeof(void*)]);
+    auto get_path = reinterpret_cast<GetPathFn>(vtable[0x74 / 4]);
     get_path(obj, pathStr);
 
     uint32_t item = ext_0045C620(self, pathStr);
@@ -4954,7 +4954,7 @@ extern "C++" void __thiscall fn_0045CB50(void* self, void* target) {
     (*reinterpret_cast<StrDefaultCtor*>(&mem_00924FE8))(pathStr);
 
     void** vtable = *reinterpret_cast<void***>(target);
-    auto getPath = reinterpret_cast<GetPathFn>(vtable[0x74 / sizeof(void*)]);
+    auto getPath = reinterpret_cast<GetPathFn>(vtable[0x74 / 4]);
     getPath(target, pathStr);
 
     uint32_t hItem = ext_0045C620(self, pathStr);
@@ -5052,7 +5052,7 @@ void __thiscall sub_0045CA40(void* self, void* obj) {
     str_ctor(pathStr);
 
     void** vtable = *reinterpret_cast<void***>(obj);
-    auto get_path = reinterpret_cast<GetPathFn>(vtable[0x74 / sizeof(void*)]);
+    auto get_path = reinterpret_cast<GetPathFn>(vtable[0x74 / 4]);
     get_path(obj, pathStr);
 
     uint32_t item = ext_0045C620(self, pathStr);
@@ -5263,7 +5263,7 @@ void __thiscall fn_0045DD20(void* self) {
         void* subObj = static_cast<char*>(self) + 0x254;
         void** vtbl = *reinterpret_cast<void***>(subObj);
         const char* text = reinterpret_cast<StrCStrFn>(slotPtr(&mem_00924FF0))(strOut);
-        reinterpret_cast<VSlot9Fn>(vtbl[0x24 / sizeof(void*)])(subObj, text, 1);
+        reinterpret_cast<VSlot9Fn>(vtbl[0x24 / 4])(subObj, text, 1);
 
         reinterpret_cast<StrDtorFn>(slotPtr(&mem_00924FF4))(strOut);
     } catch (...) {
@@ -5361,7 +5361,7 @@ extern void __thiscall fn_00451700(void* self, void* node, int32_t depth, uint8_
         }
         using GetTypeFn = std::string* (__thiscall*)(void*, std::string*);
         void** vtable = *reinterpret_cast<void***>(child);
-        auto get_type = reinterpret_cast<GetTypeFn>(vtable[0xec / sizeof(void*)]);
+        auto get_type = reinterpret_cast<GetTypeFn>(vtable[0xec / 4]);
         std::string child_type;
         get_type(child, &child_type);
 
@@ -7063,7 +7063,7 @@ void fn_00453BC0(void* self) {
     }
 
     void** vtable = lift_field<void**>(second, 0x00);
-    auto get_src = reinterpret_cast<const void*(__thiscall*)(void*)>(vtable[0x24 / sizeof(void*)]);
+    auto get_src = reinterpret_cast<const void*(__thiscall*)(void*)>(vtable[0x24 / 4]);
     const void* src = get_src(second);
 
     ext_005AA8D0(first, src);
@@ -7124,7 +7124,7 @@ void __thiscall fn_00453250(void* self) {
     void* lock_provider = *reinterpret_cast<void**>(g + 0x258);
     using GetLockFn = void* (__thiscall*)(void*);
     void** vtable = *reinterpret_cast<void***>(lock_provider);
-    GetLockFn get_lock = reinterpret_cast<GetLockFn>(vtable[0x1D8 / sizeof(void*)]);
+    GetLockFn get_lock = reinterpret_cast<GetLockFn>(vtable[0x1D8 / 4]);
     void* lock_obj = get_lock(lock_provider);
 
     ext_0065C640(lock_obj);
@@ -7199,7 +7199,7 @@ int32_t __thiscall fn_0045E380(void* self, void* /*arg0*/) {
 
     void* dlg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2D0);
     void** vtable = *reinterpret_cast<void***>(dlg);
-    auto create_fn = reinterpret_cast<CreateDlgFn>(vtable[0x13C / sizeof(void*)]);
+    auto create_fn = reinterpret_cast<CreateDlgFn>(vtable[0x13C / 4]);
     create_fn(dlg, mem_00ACDB40, 0x80C80000u, 0x80u);
 
     dlg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2D0);

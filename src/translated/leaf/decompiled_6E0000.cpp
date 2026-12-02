@@ -6840,11 +6840,11 @@ const void* __thiscall fn_006E50C0(void* self, uint32_t a1, uint32_t a2, const v
     using GetChildFn = void*(__thiscall*)(void*, int32_t);
 
     void** vtable = lift_field<void**>(self, 0x00);
-    auto get_count = reinterpret_cast<GetCountFn>(vtable[0x14 / sizeof(void*)]);
+    auto get_count = reinterpret_cast<GetCountFn>(vtable[0x14 / 4]);
     int32_t count = get_count(self);
     for (int32_t i = 0; i < count; ++i) {
         vtable = lift_field<void**>(self, 0x00);
-        auto get_child = reinterpret_cast<GetChildFn>(vtable[0x18 / sizeof(void*)]);
+        auto get_child = reinterpret_cast<GetChildFn>(vtable[0x18 / 4]);
         void* child = get_child(self, i);
         ptr = static_cast<const uint8_t*>(fn_006E50C0(child, a1, a2, ptr, 0));
     }
@@ -7010,13 +7010,13 @@ namespace {
 inline int32_t vcall_14(void* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
     using Fn = int32_t(__thiscall*)(void*);
-    return reinterpret_cast<Fn>(vtable[0x14 / sizeof(void*)])(obj);
+    return reinterpret_cast<Fn>(vtable[0x14 / 4])(obj);
 }
 
 inline void* vcall_18(void* obj, int32_t index) {
     void** vtable = *reinterpret_cast<void***>(obj);
     using Fn = void*(__thiscall*)(void*, int32_t);
-    return reinterpret_cast<Fn>(vtable[0x18 / sizeof(void*)])(obj, index);
+    return reinterpret_cast<Fn>(vtable[0x18 / 4])(obj, index);
 }
 
 } // namespace

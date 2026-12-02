@@ -4201,7 +4201,7 @@ extern void* __thiscall fn_005A0FF0(void* self, const void* arg0) {
     void* obj = static_cast<char*>(self) + 0x160;
     void** vtable = *reinterpret_cast<void***>(obj);
     using Vfn9 = const void* (__thiscall*)(void*, const void*);
-    const void* name = reinterpret_cast<Vfn9>(vtable[0x24 / sizeof(void*)])(obj, arg0);
+    const void* name = reinterpret_cast<Vfn9>(vtable[0x24 / 4])(obj, arg0);
 
     using StrEqFn = bool (__cdecl*)(const void*, const void*);
     if (reinterpret_cast<StrEqFn>(mem_00924FC4)(name, arg0)) {
@@ -4238,7 +4238,7 @@ void* __thiscall fn_005A0F70(void* self, const MsvcStringParam* key) {
     void* subobj = base + 0x160;
     using GetNameFn = const MsvcStringParam* (__thiscall*)(void*);
     auto vtable = *reinterpret_cast<void***>(subobj);
-    auto get_name = reinterpret_cast<GetNameFn>(vtable[0x24 / sizeof(void*)]);
+    auto get_name = reinterpret_cast<GetNameFn>(vtable[0x24 / 4]);
     const MsvcStringParam* name = get_name(subobj);
     if (*name == *key && subobj != nullptr) {
         return subobj;
@@ -9692,7 +9692,7 @@ static inline void check_iter_deref(const MsvcTreeIter& it) {
 
 static inline void* vslot(void* obj, size_t byte_off) {
     void** vtbl = lift_field<void**>(obj, 0x00);
-    return vtbl[byte_off / sizeof(void*)];
+    return vtbl[byte_off / 4];
 }
 
 } // namespace

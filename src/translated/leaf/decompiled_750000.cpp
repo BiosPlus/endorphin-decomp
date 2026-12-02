@@ -6076,7 +6076,7 @@ uint8_t __thiscall fn_0075D180(void* self, void* target) {
 
     using CollectPropsFn = void (__thiscall*)(void* obj, void* outPropList);
     void** vtable = *reinterpret_cast<void***>(target);
-    reinterpret_cast<CollectPropsFn>(vtable[0x10 / sizeof(void*)])(target, propList);
+    reinterpret_cast<CollectPropsFn>(vtable[0x10 / 4])(target, propList);
 
     ext_0079C4F0(writer, propList);
     ext_006D2160(propList);
@@ -6560,7 +6560,7 @@ uint8_t __thiscall fn_0075D230(void* self, void* arg1) {
         void* list = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_006C9360(obj)));
         void** vtable = *reinterpret_cast<void***>(list);
         using GetCountFn = int32_t(__thiscall*)(void*);
-        return reinterpret_cast<GetCountFn>(vtable[0x14 / sizeof(void*)])(list);
+        return reinterpret_cast<GetCountFn>(vtable[0x14 / 4])(list);
     };
 
     int32_t i = 0;
@@ -6578,7 +6578,7 @@ uint8_t __thiscall fn_0075D230(void* self, void* arg1) {
         uint8_t flag = ext_0079D6D0(lift_field<const void*>(self, 0xAC));
         void** vtable = *reinterpret_cast<void***>(list);
         using GetItemFn = void*(__thiscall*)(void*, int32_t, void*, int32_t, int32_t, int32_t, uintptr_t, int32_t, uint32_t);
-        void* item = reinterpret_cast<GetItemFn>(vtable[0x18 / sizeof(void*)])(
+        void* item = reinterpret_cast<GetItemFn>(vtable[0x18 / 4])(
             list, i, param_ptr, 1, 1, 1, 0x00AA9470u, 1, static_cast<uint32_t>(flag));
         ext_006E57B0(item, static_cast<void*>(nullptr), static_cast<uint8_t>(0), static_cast<uint8_t>(0), static_cast<uint8_t>(0), static_cast<const char*>(nullptr), static_cast<uint32_t>(0), static_cast<uint32_t>(0));
 
@@ -7308,7 +7308,7 @@ template <typename Ret, typename... Args>
 static inline Ret vcall_slot(void* obj, size_t byte_offset, Args... args) {
     void** vtbl = *reinterpret_cast<void***>(obj);
     using Fn = Ret(__thiscall*)(void*, Args...);
-    return reinterpret_cast<Fn>(vtbl[byte_offset / sizeof(void*)])(obj, args...);
+    return reinterpret_cast<Fn>(vtbl[byte_offset / 4])(obj, args...);
 }
 
 static inline bool has_writer_error(void* self) {

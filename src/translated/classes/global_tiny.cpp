@@ -4152,7 +4152,7 @@ namespace lift_00499AB0 {
 void* GuiBaseElement_vfunc_19(void* self) {
     // Load the vtable pointer stored at the start of the object.
     void** vtable = lift_field<void**>(self, 0x00);
-    // Slot 20 (0x50 / sizeof(void*) on 32-bit) holds the target virtual method.
+    // Slot 20 (0x50 / 4 on 32-bit) holds the target virtual method.
     using VFn = uintptr_t (*)(void*);
     VFn target = reinterpret_cast<VFn>(vtable[20]);
     // Tail-forward with the same `this`; the result is returned unchanged.
@@ -4528,7 +4528,7 @@ DWORD fn_00545600(void* self) {
     // Dispatch through the delegate's vtable, slot at byte offset 0x74 (index 29).
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFn = DWORD (*)(void*);
-    VFn target = reinterpret_cast<VFn>(vtbl[0x74 / sizeof(void*)]);
+    VFn target = reinterpret_cast<VFn>(vtbl[0x74 / 4]);
 
     // Tail-call equivalent: return the delegate's result unchanged.
     return target(obj);
@@ -4717,7 +4717,7 @@ typedef uint8_t (*ToolEngineVSlotFn)(void* self);
 // [0x00482480] ToolEngine::vfunc_8
 int fn_00482480(void* self) {
     void** vtbl = *static_cast<void***>(self);                    // mov eax, [ecx]
-    auto slot = reinterpret_cast<ToolEngineVSlotFn>(vtbl[0x24 / sizeof(void*)]); // mov edx, [eax+0x24]
+    auto slot = reinterpret_cast<ToolEngineVSlotFn>(vtbl[0x24 / 4]); // mov edx, [eax+0x24]
     uint8_t al = slot(self);                                      // call edx
     return al == 0 ? 1 : 0;                                       // neg al; sbb eax,eax; add eax,1
 }
@@ -4861,7 +4861,7 @@ uint32_t __thiscall fn_005272B0(void* ecx, uint32_t arg0, uint32_t arg1) {
     (void)arg1;
     InitialVariableValues* self =
         reinterpret_cast<InitialVariableValues*>(static_cast<uint8_t*>(ecx) - 0x38);
-    VFnSlot23 fn = reinterpret_cast<VFnSlot23>(self->vtable[23]); // +0x5c / sizeof(void*) on 32-bit
+    VFnSlot23 fn = reinterpret_cast<VFnSlot23>(self->vtable[23]); // +0x5c / 4 on 32-bit
     return fn(self, 0);
 }
 } // namespace lift_005272B0
@@ -5012,7 +5012,7 @@ uint32_t __fastcall fn_00537C30(void* self, void* edx_unused, uint32_t arg0) {
     void** vtable = *reinterpret_cast<void***>(sub);
     // mov eax, [eax + 0x20]  ; slot 8
     // jmp eax                ; tail-jump, this still in ecx, stack arg untouched
-    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x20 / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x20 / 4]);
     return target(sub, nullptr, arg0);
 }
 
@@ -5041,7 +5041,7 @@ uint32_t __fastcall fn_00537C50(void* self, void* edx_unused, uint32_t arg0) {
     void** vtable = *reinterpret_cast<void***>(sub);
     // mov eax, [eax + 0x20]  ; slot 8
     // jmp eax                ; tail-jump, this still in ecx, stack arg untouched
-    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x28 / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtable[0x28 / 4]);
     return target(sub, nullptr, arg0);
 }
 
@@ -5184,7 +5184,7 @@ uint32_t fn_00545B80(void* self, uint32_t arg0, uint32_t arg1) {
     // self->field_0x88 is the child object; its vtable slot at +0x70 (index 28) is invoked with no args.
     void* child = lift_field<void*>(self, 0x88);
     void** vtbl = *static_cast<void***>(child);
-    auto target = reinterpret_cast<VFn>(vtbl[0x70 / sizeof(void*)]);
+    auto target = reinterpret_cast<VFn>(vtbl[0x70 / 4]);
     target(child);
 
     return 0;
@@ -5341,7 +5341,7 @@ uint32_t fn_00537BF0(void* self, uint32_t arg) {
     // Load child's vtable and fetch slot 18 (offset 0x48).
     void** vtbl = lift_field<void**>(child, 0);
     using SlotFn = uint32_t (*)(void* self, uint32_t arg);
-    SlotFn target = reinterpret_cast<SlotFn>(vtbl[0x48 / sizeof(void*)]);
+    SlotFn target = reinterpret_cast<SlotFn>(vtbl[0x48 / 4]);
     return target(child, arg);
 }
 } // namespace lift_00537BF0
@@ -5584,7 +5584,7 @@ void fn_0053A680(void* self, void* dst) {
 
 // [0x005850A0] AnimationInterface::vfunc_12 (23 bytes)
 namespace lift_005850A0 {
-// Vtable slot 0x78 / sizeof(void*) on the 32-bit target.
+// Vtable slot 0x78 / 4 on the 32-bit target.
 typedef void (__thiscall* AnimVFn)(void* self, void* arg);
 
 // @name AnimationInterface::vfunc_12
@@ -5632,7 +5632,7 @@ uint32_t __thiscall fn_004E7370(void* self, uint32_t a, uint32_t b) {
     using VirtualFn = uint32_t(__thiscall*)(void* self, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 
     void** vtbl = *reinterpret_cast<void***>(self);
-    VirtualFn target = reinterpret_cast<VirtualFn>(vtbl[0x60 / sizeof(void*)]);
+    VirtualFn target = reinterpret_cast<VirtualFn>(vtbl[0x60 / 4]);
     return target(self, a, 3u, b, 1u);
 }
 } // namespace lift_004E7370
@@ -5967,7 +5967,7 @@ void fn_00401D00(void* self, void* str) {
     const char* text = c_str(str);
 
     void** vtbl = *static_cast<void***>(self);
-    VirtualStrFn target = reinterpret_cast<VirtualStrFn>(vtbl[0x20 / sizeof(void*)]);
+    VirtualStrFn target = reinterpret_cast<VirtualStrFn>(vtbl[0x20 / 4]);
     target(self, text);
 }
 } // namespace lift_00401D00
@@ -5998,7 +5998,7 @@ void fn_00477EA0(void* self, void* str) {
     const char* text = c_str(str);
 
     void** vtbl = *static_cast<void***>(self);
-    VirtualStrFn target = reinterpret_cast<VirtualStrFn>(vtbl[0x28 / sizeof(void*)]);
+    VirtualStrFn target = reinterpret_cast<VirtualStrFn>(vtbl[0x28 / 4]);
     target(self, text);
 }
 } // namespace lift_00477EA0
@@ -6054,10 +6054,10 @@ using VMethodVoid = void (*)(void* self);
 int32_t fn_00547200(void* self, int32_t /*arg0*/, int32_t /*arg1*/) {
     // Sub-object at +0x88: vtable slot 0x54 (index 21), no arguments.
     void* sub = *reinterpret_cast<void**>(static_cast<unsigned char*>(self) + 0x88);
-    reinterpret_cast<VMethodVoid>(vtable_slot(sub, 0x54 / sizeof(void*)))(sub);
+    reinterpret_cast<VMethodVoid>(vtable_slot(sub, 0x54 / 4))(sub);
 
     // self: vtable slot 0x74 (index 29), no arguments.
-    reinterpret_cast<VMethodVoid>(vtable_slot(self, 0x74 / sizeof(void*)))(self);
+    reinterpret_cast<VMethodVoid>(vtable_slot(self, 0x74 / 4))(self);
 
     return 0;
 }

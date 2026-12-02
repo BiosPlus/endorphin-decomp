@@ -46,7 +46,7 @@ void fn_006B3980(void* self, void* dc, void* rect_ptr) {
 
     using SetTextColorFn = uint32_t (*)(void* dc, uint32_t color);
     void** dc_vtable = lift_field<void**>(dc, 0x00);
-    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / sizeof(void*)])(dc, color);
+    uint32_t old_color = reinterpret_cast<SetTextColorFn>(dc_vtable[0x38 / 4])(dc, color);
 
     ext_006A6010(dc, 1);
 
@@ -58,12 +58,12 @@ void fn_006B3980(void* self, void* dc, void* rect_ptr) {
     uintptr_t a1 = mem_00924300(str_obj);
 
     using DrawTextFn = void (*)(void* dc, uintptr_t a1, uintptr_t a2);
-    reinterpret_cast<DrawTextFn>(dc_vtable2[0x70 / sizeof(void*)])(dc, a1, a2);
+    reinterpret_cast<DrawTextFn>(dc_vtable2[0x70 / 4])(dc, a1, a2);
 
     mem_009242F4(tmp_str);
 
     void** dc_vtable3 = lift_field<void**>(dc, 0x00);
-    reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / sizeof(void*)])(dc, old_color);
+    reinterpret_cast<SetTextColorFn>(dc_vtable3[0x38 / 4])(dc, old_color);
 }
 } // namespace lift_006B3980
 
@@ -360,7 +360,7 @@ void fn_006B3750(void* self, void* dc, const int32_t* rect_ptr) {
 
     using set_color_fn = uint32_t (*)(void*, uint32_t);
     auto dc_vtable = *reinterpret_cast<void***>(dc);
-    auto set_color = reinterpret_cast<set_color_fn>(dc_vtable[0x38 / sizeof(void*)]);
+    auto set_color = reinterpret_cast<set_color_fn>(dc_vtable[0x38 / 4]);
     uint32_t old_color = set_color(dc, color);
 
     uint8_t brush[8] = {};

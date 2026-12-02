@@ -1474,7 +1474,7 @@ void __thiscall sub_00630390(void* self, const float* vec) {
     void* obj = lift_field<void*>(self, 0x04);
     void** vtable = *reinterpret_cast<void***>(obj);
     using GetScaleFn = void(__thiscall*)(void*, float*);
-    auto get_scale = reinterpret_cast<GetScaleFn>(vtable[0x4c / sizeof(void*)]);
+    auto get_scale = reinterpret_cast<GetScaleFn>(vtable[0x4c / 4]);
 
     float scale = 0.0f;
     get_scale(obj, &scale);

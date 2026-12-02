@@ -24,7 +24,7 @@ void fn_004EBA00(void* self, const float* pt) {
 
     void** vtbl = lift_field<void**>(self, lifted_layout::GuiBaseElement_Fields::kOffset_this);
     using VFn = void (*)(void* self, const float* rect);
-    VFn fn = reinterpret_cast<VFn>(vtbl[0x34 / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtbl[0x34 / 4]);
     fn(self, rect);
 }
 } // namespace lift_004EBA00

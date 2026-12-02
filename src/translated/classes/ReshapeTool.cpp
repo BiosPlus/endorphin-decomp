@@ -15,13 +15,13 @@ void* __thiscall fn_00544A10(void* self) {
     void* first = lift_field<void*>(self, lifted_layout::ReshapeTool_Fields::kOffset_field_0x88);
     void** firstVtbl = *reinterpret_cast<void***>(first);
     using VFuncVoid = void(__thiscall*)(void*);
-    reinterpret_cast<VFuncVoid>(firstVtbl[0x80 / sizeof(void*)])(first);
+    reinterpret_cast<VFuncVoid>(firstVtbl[0x80 / 4])(first);
 
     uint8_t* fieldAddr = static_cast<uint8_t*>(self) + 0x9C;
     void* second = *reinterpret_cast<void**>(fieldAddr);
     void** secondVtbl = *reinterpret_cast<void***>(second);
     using VFuncRet = void*(__thiscall*)(void*);
-    return reinterpret_cast<VFuncRet>(secondVtbl[0x40 / sizeof(void*)])(fieldAddr);
+    return reinterpret_cast<VFuncRet>(secondVtbl[0x40 / 4])(fieldAddr);
 }
 } // namespace lift_00544A10
 

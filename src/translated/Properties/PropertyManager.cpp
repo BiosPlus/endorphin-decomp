@@ -276,7 +276,7 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
     void* sub = *reinterpret_cast<void**>(target + 0x04);
     auto** sub_vt = *reinterpret_cast<void***>(sub);
     using SubFn = uint8_t(__thiscall*)(void*, void*, void*);
-    if (reinterpret_cast<SubFn>(sub_vt[0xA8 / sizeof(void*)])(sub, target, prop_field40) != 0) {
+    if (reinterpret_cast<SubFn>(sub_vt[0xA8 / 4])(sub, target, prop_field40) != 0) {
         return;
     }
 
@@ -343,11 +343,11 @@ void __thiscall fn_00675680(void* self, void* arg0, void* arg1) {
     using ReleaseFn = void(__thiscall*)(void*, void*);
     if (pair_20.obj != nullptr) {
         auto** vt = *reinterpret_cast<void***>(pair_20.obj);
-        reinterpret_cast<ReleaseFn>(vt[0x78 / sizeof(void*)])(pair_20.obj, &pair_20);
+        reinterpret_cast<ReleaseFn>(vt[0x78 / 4])(pair_20.obj, &pair_20);
     }
     if (pair_28.obj != nullptr) {
         auto** vt = *reinterpret_cast<void***>(pair_28.obj);
-        reinterpret_cast<ReleaseFn>(vt[0x78 / sizeof(void*)])(pair_28.obj, &pair_28);
+        reinterpret_cast<ReleaseFn>(vt[0x78 / 4])(pair_28.obj, &pair_28);
     }
 }
 } // namespace lift_00675680

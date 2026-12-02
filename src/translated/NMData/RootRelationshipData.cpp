@@ -136,7 +136,7 @@ uint8_t __thiscall fn_005EE250(void* self, uint32_t arg1, uint32_t arg2) {
     if (obj != nullptr) {
         using VFunc = uint8_t(__thiscall*)(void*);
         void** vtable = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<VFunc>(vtable[0x28 / sizeof(void*)]);
+        auto fn = reinterpret_cast<VFunc>(vtable[0x28 / 4]);
         if (fn(obj) != 0) {
             void* base = reinterpret_cast<uint8_t*>(self) - 0xC;
             ext_00481BD0(reinterpret_cast<void*>(static_cast<uintptr_t>(arg2)),

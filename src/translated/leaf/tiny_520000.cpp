@@ -94,7 +94,7 @@ extern void __thiscall fn_00528BF0(void* self, uint32_t a0, uint32_t a1, uint32_
         return;
     }
     void** vtable = *reinterpret_cast<void***>(child);
-    auto target = reinterpret_cast<VirtualSlot30Fn>(vtable[0x30 / sizeof(void*)]);
+    auto target = reinterpret_cast<VirtualSlot30Fn>(vtable[0x30 / 4]);
     target(child, a0, a1, a2);
 }
 } // namespace lift_00528BF0

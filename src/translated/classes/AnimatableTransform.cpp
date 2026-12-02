@@ -36,7 +36,7 @@ extern uint32_t mem_00B40640;
 extern uint32_t __thiscall fn_00593680(void* self) {
     void* vtable = lift_field<void*>(self, lifted_layout::AnimatableTransform_Fields::kOffset_vtable);
     auto slot = reinterpret_cast<uint8_t (__thiscall*)(void*)>(
-        reinterpret_cast<void* const*>(vtable)[0x1c / sizeof(void*)]);
+        reinterpret_cast<void* const*>(vtable)[0x1c / 4]);
 
     if (slot(self) != 0) {
         uint32_t arg = lift_field<uint32_t>(self, lifted_layout::AnimatableTransform_Fields::kOffset_field_0xE4);

@@ -2200,7 +2200,7 @@ extern double mem_009802F0; // 0.9900000095
 void __thiscall fn_0064E630(void* self, float* vec) {
     using GetLimitFn = void(__thiscall*)(void*, float*);
     void** vtable = *reinterpret_cast<void***>(self);
-    auto getLimit = reinterpret_cast<GetLimitFn>(vtable[0x4c / sizeof(void*)]);
+    auto getLimit = reinterpret_cast<GetLimitFn>(vtable[0x4c / 4]);
 
     float rawLimit = 0.0f;
     getLimit(self, &rawLimit);
@@ -5370,7 +5370,7 @@ extern void __stdcall fn_0064F9B0(
     uint8_t tmp[24];
 
     void** vtbl1 = *reinterpret_cast<void***>(sub);
-    auto fn1 = reinterpret_cast<VFn>(vtbl1[0x118 / sizeof(void*)]);
+    auto fn1 = reinterpret_cast<VFn>(vtbl1[0x118 / 4]);
     void* res1 = fn1(sub, tmp, a4, a5);
     float v1 = static_cast<float>(static_cast<double>(lift_field<float>(res1, 0x8)) * mem_00993828);
     *out1 = v1;
@@ -5380,7 +5380,7 @@ extern void __stdcall fn_0064F9B0(
     }
 
     void** vtbl2 = *reinterpret_cast<void***>(sub);
-    auto fn2 = reinterpret_cast<VFn>(vtbl2[0x118 / sizeof(void*)]);
+    auto fn2 = reinterpret_cast<VFn>(vtbl2[0x118 / 4]);
     void* res2 = fn2(sub, tmp, a4, a5);
     float v2 = lift_field<float>(res2, 0xC);
     *out2 = v2;
@@ -5390,7 +5390,7 @@ extern void __stdcall fn_0064F9B0(
     }
 
     void** vtbl3 = *reinterpret_cast<void***>(sub);
-    auto fn3 = reinterpret_cast<VFn>(vtbl3[0x118 / sizeof(void*)]);
+    auto fn3 = reinterpret_cast<VFn>(vtbl3[0x118 / 4]);
     void* res3 = fn3(sub, tmp, a4, a5);
     float v3 = lift_field<float>(res3, 0x14);
     *out3 = v3;
@@ -5829,7 +5829,7 @@ void fn_00645220(void* self) {
     void* obj0 = lift_field<void*>(self, 0x00);
     void* obj4 = lift_field<void*>(self, 0x04);
     void** vtbl4 = lift_field<void**>(obj4, 0x00);
-    auto fn_1c = reinterpret_cast<void(__thiscall*)(void*)>(vtbl4[0x1c / sizeof(void*)]);
+    auto fn_1c = reinterpret_cast<void(__thiscall*)(void*)>(vtbl4[0x1c / 4]);
     fn_1c(obj4);
 
     if (lift_field<uint32_t>(obj0, 0x184) == 5) {
@@ -5839,19 +5839,19 @@ void fn_00645220(void* self) {
         uint32_t val = ext_00647F00(lift_field<void*>(nested158, 0xac));
 
         void** vtbl4_cur = lift_field<void**>(obj4_cur, 0x00);
-        auto fn_ac = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl4_cur[0xac / sizeof(void*)]);
+        auto fn_ac = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl4_cur[0xac / 4]);
         fn_ac(obj4_cur, val);
 
         void* obj4_after = lift_field<void*>(self, 0x04);
         void** vtbl4_after = lift_field<void**>(obj4_after, 0x00);
-        auto fn_18 = reinterpret_cast<void(__thiscall*)(void*)>(vtbl4_after[0x18 / sizeof(void*)]);
+        auto fn_18 = reinterpret_cast<void(__thiscall*)(void*)>(vtbl4_after[0x18 / 4]);
         fn_18(obj4_after);
 
         void* nested20c = lift_field<void*>(lift_field<void*>(self, 0x00), 0x20c);
         if (nested20c != nullptr) {
             void* sub = static_cast<uint8_t*>(nested20c) + 0x0c;
             void** sub_vtbl = lift_field<void**>(sub, 0x00);
-            auto fn_28 = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(sub_vtbl[0x28 / sizeof(void*)]);
+            auto fn_28 = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(sub_vtbl[0x28 / 4]);
             fn_28(sub, 0, 1);
             ext_005ECC50(nested20c);
         }
@@ -5910,7 +5910,7 @@ extern double mem_009802F0; // 0.9900000095
 void __thiscall fn_0064E7C0(void* self, float* vec) {
     float out[3] = {0.0f, 0.0f, 0.0f};
     void** vtable = *reinterpret_cast<void***>(self);
-    auto getLimits = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0x48 / sizeof(void*)]);
+    auto getLimits = reinterpret_cast<void(__thiscall*)(void*, float*)>(vtable[0x48 / 4]);
     getLimits(self, out);
 
     const double scaleFactor = mem_009802F0;

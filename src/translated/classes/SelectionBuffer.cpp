@@ -32,7 +32,7 @@ namespace lift_004E8810 {
 int32_t fn_004E8810(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x14 / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x14 / 4])(self);
     return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8810
@@ -48,7 +48,7 @@ namespace lift_004E8830 {
 int32_t fn_004E8830(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x18 / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x18 / 4])(self);
     return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8830
@@ -64,7 +64,7 @@ namespace lift_004E8850 {
 int32_t fn_004E8850(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x1C / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x1C / 4])(self);
     return (ext_004E84A0(a1, reinterpret_cast<void*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8850
@@ -80,7 +80,7 @@ namespace lift_004E8870 {
 int32_t fn_004E8870(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x20 / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x20 / 4])(self);
     return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8870
@@ -96,7 +96,7 @@ namespace lift_004E8890 {
 int32_t fn_004E8890(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x24 / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x24 / 4])(self);
     return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E8890
@@ -112,7 +112,7 @@ namespace lift_004E88B0 {
 int32_t fn_004E88B0(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x28 / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x28 / 4])(self);
     return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E88B0
@@ -128,7 +128,7 @@ namespace lift_004E88D0 {
 int32_t fn_004E88D0(void* self, void* a1) {
     // Original: vtbl = [self]; slot 0x14 -> call with ecx=self; push result; push a1; call ext_004E8570 (cdecl); return eax.
     void** vtbl = *reinterpret_cast<void***>(self);
-    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x2C / sizeof(void*)])(self);
+    int32_t value = reinterpret_cast<int32_t (*)(void*)>(vtbl[0x2C / 4])(self);
     return (ext_004E8570(reinterpret_cast<uint32_t*>(a1), reinterpret_cast<uint32_t*>(static_cast<uintptr_t>(value))), static_cast<int32_t>(0));
 }
 } // namespace lift_004E88D0

@@ -128,7 +128,7 @@ void* fn_006305A0(void* self) {
     void* sub114 = static_cast<uint8_t*>(self) + 0x114;
     void* child = lift_field<void*>(self, 0x04);
 
-    // vtable = *(child); slot at +0x30 = vtable[0x30 / sizeof(void*)] on 32-bit
+    // vtable = *(child); slot at +0x30 = vtable[0x30 / 4] on 32-bit
     auto* vtable = *reinterpret_cast<void* const* const*>(child);
     auto slot = reinterpret_cast<ForwardSlotFn>(const_cast<void*>(vtable[0x30 / 4]));
 

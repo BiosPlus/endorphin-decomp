@@ -127,7 +127,7 @@ std::uint32_t fn_00603720(void* self) {
     ext_00603230(self);
 
     // vtbl[0x34 / 4] on self yields the branch selector.
-    auto gate = reinterpret_cast<VSlotGateFn>(vtable_of(self)[0x34 / sizeof(void*)]);
+    auto gate = reinterpret_cast<VSlotGateFn>(vtable_of(self)[0x34 / 4]);
     bool take = gate(self);
 
     void* base = lift_field<void*>(self, lifted_layout::Effector_Fields::kOffset_field_0x04);
@@ -137,7 +137,7 @@ std::uint32_t fn_00603720(void* self) {
     std::uint32_t tag = lift_field<std::uint32_t>(self, lifted_layout::Effector_Fields::kOffset_field_0x34);
 
     // vtbl[0x0C / 4] on base with (field_0x34, value); callee pops its args.
-    auto push = reinterpret_cast<VSlotPushFn>(vtable_of(base)[0x0C / sizeof(void*)]);
+    auto push = reinterpret_cast<VSlotPushFn>(vtable_of(base)[0x0C / 4]);
     push(base, tag, value);
 
     // Tail-jump to base's vtbl[0]; its return value becomes ours.

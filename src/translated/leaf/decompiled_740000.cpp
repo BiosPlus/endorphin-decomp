@@ -3064,7 +3064,7 @@ extern uint8_t __fastcall fn_00747FA0(void* self, void* arg1, uint32_t* arg2) {
     void* target = *reinterpret_cast<void**>(obj + 0x04);
     void** vtable = *reinterpret_cast<void***>(target);
     using LookupFn = void* (__fastcall*)(void* self, uint32_t key, uint32_t zero);
-    auto lookup = reinterpret_cast<LookupFn>(vtable[0xA8 / sizeof(void*)]);
+    auto lookup = reinterpret_cast<LookupFn>(vtable[0xA8 / 4]);
     void* node = lookup(target, *arg2, 0);
     return ext_006C27E0(node, arg1);
 }
@@ -5967,12 +5967,12 @@ void fn_007425F0(void* self, void* node, int32_t flag) {
 
         void** vtbl = *reinterpret_cast<void***>(node);
         using GetCountFn = int32_t (*)(void* self);
-        const int32_t count = reinterpret_cast<GetCountFn>(vtbl[0x14 / sizeof(void*)])(node);
+        const int32_t count = reinterpret_cast<GetCountFn>(vtbl[0x14 / 4])(node);
 
         for (int32_t i = 0; i < count; ++i) {
             void** childVtbl = *reinterpret_cast<void***>(node);
             using GetChildFn = void* (*)(void* self, int32_t index);
-            void* child = reinterpret_cast<GetChildFn>(childVtbl[0x18 / sizeof(void*)])(node, i);
+            void* child = reinterpret_cast<GetChildFn>(childVtbl[0x18 / 4])(node, i);
             fn_007425F0(self, child, effectiveFlag);
         }
     }
@@ -6663,7 +6663,7 @@ using VtableFn28 = void(__thiscall*)(void* self, const char* name);
 
 inline void call_vtable_28(void* obj, const char* name) {
     void** vtbl = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<VtableFn28>(vtbl[0x28 / sizeof(void*)])(obj, name);
+    reinterpret_cast<VtableFn28>(vtbl[0x28 / 4])(obj, name);
 }
 
 inline const char* get_local_cstr(void* local_str) {

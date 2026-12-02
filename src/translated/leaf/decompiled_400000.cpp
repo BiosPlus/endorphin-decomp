@@ -159,7 +159,7 @@ void* sub_0040A8E0(void* self, void** arg) {
     void* obj = *arg;
     void** vtable = *reinterpret_cast<void***>(obj);
     using GetFn = void* (*)(void*);
-    GetFn get = reinterpret_cast<GetFn>(vtable[0x1d8 / sizeof(void*)]);
+    GetFn get = reinterpret_cast<GetFn>(vtable[0x1d8 / 4]);
     void* result = get(obj);
     *reinterpret_cast<void**>(self) = result;
     ext_0065C640(result);
@@ -6168,7 +6168,7 @@ using VDrawFn = void (__thiscall *)(void* self, DrawItemStruct32* lpDrawItem);
 
 static inline void call_vdraw(void* self, size_t slot_off, DrawItemStruct32* dis) {
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<VDrawFn>(vtbl[slot_off / sizeof(void*)])(self, dis);
+    reinterpret_cast<VDrawFn>(vtbl[slot_off / 4])(self, dis);
 }
 
 void __thiscall fn_004049F0(void* self) {
@@ -6707,7 +6707,7 @@ void __thiscall fn_00401740(void* self) {
     void* obj_b0 = lift_field<void*>(self, 0xb0);
     typedef void (__thiscall* vfn_158_t)(void*);
     void** vtbl_b0 = *reinterpret_cast<void***>(obj_b0);
-    reinterpret_cast<vfn_158_t>(vtbl_b0[0x158 / sizeof(void*)])(obj_b0);
+    reinterpret_cast<vfn_158_t>(vtbl_b0[0x158 / 4])(obj_b0);
 
     void* obj_b4 = lift_field<void*>(self, 0xb4);
     ext_004478C0(obj_b4);
@@ -6715,7 +6715,7 @@ void __thiscall fn_00401740(void* self) {
     void* obj_164 = lift_field<void*>(self, 0x164);
     typedef void (__thiscall* vfn_13c_t)(void*, void*);
     void** vtbl_164 = *reinterpret_cast<void***>(obj_164);
-    reinterpret_cast<vfn_13c_t>(vtbl_164[0x13c / sizeof(void*)])(obj_164, str_buf);
+    reinterpret_cast<vfn_13c_t>(vtbl_164[0x13c / 4])(obj_164, str_buf);
 
     if (!reinterpret_cast<str_empty_t>(mem_00924FEC)(str_buf)) {
         const char* msg = reinterpret_cast<str_c_str_t>(mem_00924FF0)(str_buf);
@@ -6727,7 +6727,7 @@ void __thiscall fn_00401740(void* self) {
     void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
     typedef void (__thiscall* vfn_04_t)(void*);
     void** vtbl_global = *reinterpret_cast<void***>(global_obj);
-    reinterpret_cast<vfn_04_t>(vtbl_global[0x4 / sizeof(void*)])(global_obj);
+    reinterpret_cast<vfn_04_t>(vtbl_global[0x4 / 4])(global_obj);
 
     reinterpret_cast<str_dtor_t>(mem_00924FF4)(str_buf);
 }
@@ -7367,7 +7367,7 @@ int __thiscall fn_004047B0(void* self, void* pDC) {
     }
 
     void** vtable = lift_field<void**>(pDC, 0);
-    reinterpret_cast<LiftThiscallSetColorFn>(vtable[0x34 / sizeof(void*)])(pDC, color);
+    reinterpret_cast<LiftThiscallSetColorFn>(vtable[0x34 / 4])(pDC, color);
 
     auto fillRect = [&](const RECT& r) {
         void* cstr = nullptr;
@@ -9747,18 +9747,18 @@ void __thiscall fn_00401520(void* self) {
 
     void* obj_164 = lift_field<void*>(self, 0x164);
     void** vtbl_164 = *reinterpret_cast<void***>(obj_164);
-    void* lock = reinterpret_cast<vfn_get_lock_t>(vtbl_164[0x1d8 / sizeof(void*)])(obj_164);
+    void* lock = reinterpret_cast<vfn_get_lock_t>(vtbl_164[0x1d8 / 4])(obj_164);
     ext_0065C640(lock);
 
     reinterpret_cast<str_ctor_t>(mem_00924FE8)(str_buf);
 
     obj_164 = lift_field<void*>(self, 0x164);
     vtbl_164 = *reinterpret_cast<void***>(obj_164);
-    reinterpret_cast<vfn_140_t>(vtbl_164[0x140 / sizeof(void*)])(obj_164, str_buf);
+    reinterpret_cast<vfn_140_t>(vtbl_164[0x140 / 4])(obj_164, str_buf);
 
     obj_164 = lift_field<void*>(self, 0x164);
     vtbl_164 = *reinterpret_cast<void***>(obj_164);
-    reinterpret_cast<vfn_void_t>(vtbl_164[0x1b4 / sizeof(void*)])(obj_164);
+    reinterpret_cast<vfn_void_t>(vtbl_164[0x1b4 / 4])(obj_164);
 
     void* obj_168 = lift_field<void*>(self, 0x168);
     ext_0045D270(obj_168);
@@ -9782,7 +9782,7 @@ void __thiscall fn_00401520(void* self) {
 
     void* parent_wnd = ext_006A5E66(self);
     void** vtbl_parent = *reinterpret_cast<void***>(parent_wnd);
-    reinterpret_cast<vfn_void_t>(vtbl_parent[0x16c / sizeof(void*)])(parent_wnd);
+    reinterpret_cast<vfn_void_t>(vtbl_parent[0x16c / 4])(parent_wnd);
 
     if (!reinterpret_cast<str_empty_t>(mem_00924FEC)(str_buf)) {
         const char* msg = reinterpret_cast<str_c_str_t>(mem_00924FF0)(str_buf);
@@ -9791,7 +9791,7 @@ void __thiscall fn_00401520(void* self) {
 
     void* global_obj = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468180()));
     void** vtbl_global = *reinterpret_cast<void***>(global_obj);
-    reinterpret_cast<vfn_void_t>(vtbl_global[0x4 / sizeof(void*)])(global_obj);
+    reinterpret_cast<vfn_void_t>(vtbl_global[0x4 / 4])(global_obj);
 
     reinterpret_cast<str_dtor_t>(mem_00924FF4)(str_buf);
     ext_0065C650(lock);

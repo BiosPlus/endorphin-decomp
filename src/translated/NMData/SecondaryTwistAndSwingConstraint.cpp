@@ -222,7 +222,7 @@ inline void* as_ptr(uint32_t v) {
 template <typename R, typename... A>
 inline R vcall(void* obj, uint32_t slotByteOffset, A... args) {
     void** vtbl = lift_field<void**>(obj, 0);
-    auto fn = reinterpret_cast<R (*)(void*, A...)>(vtbl[slotByteOffset / sizeof(void*)]);
+    auto fn = reinterpret_cast<R (*)(void*, A...)>(vtbl[slotByteOffset / 4]);
     return fn(obj, args...);
 }
 

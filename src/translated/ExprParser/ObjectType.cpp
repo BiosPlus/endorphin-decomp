@@ -53,12 +53,12 @@ void* __thiscall fn_00699650(void* self, void* out, void* arg1, uint32_t arg2, u
     void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(arg1) + 0x4c);
     void** obj_vtable = *reinterpret_cast<void***>(obj);
     using ObjVfunc = uint32_t(__thiscall*)(void*, void*);
-    auto obj_fn = reinterpret_cast<ObjVfunc>(obj_vtable[0x60 / sizeof(void*)]);
+    auto obj_fn = reinterpret_cast<ObjVfunc>(obj_vtable[0x60 / 4]);
     uint32_t val = obj_fn(obj, static_cast<uint8_t*>(arg1) + 0x48);
 
     void** esi_vtable = *reinterpret_cast<void***>(esi);
     using EsiVfunc = void(__thiscall*)(void*, uint32_t);
-    auto esi_fn = reinterpret_cast<EsiVfunc>(esi_vtable[0x28 / sizeof(void*)]);
+    auto esi_fn = reinterpret_cast<EsiVfunc>(esi_vtable[0x28 / 4]);
     esi_fn(esi, val);
 
     ext_006992E0(self, out, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(esi)));

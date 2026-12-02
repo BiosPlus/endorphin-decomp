@@ -40,11 +40,11 @@ void fn_005441C0(void* self, int32_t arg1, int32_t arg2) {
     // Helper at +0xB0 is passed by address (lea), as this-pointer for ext_00552860.
     ext_00552860(base + 0xB0, arg2);
 
-    // Virtual call: obj = *(this+0xA8); slot 0x70 / sizeof(void*) on its vtable.
+    // Virtual call: obj = *(this+0xA8); slot 0x70 / 4 on its vtable.
     void* obj = lift_field<void*>(base, lifted_layout::ForceApplicationTool_Fields::kOffset_field_0xA8);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using VFunc = void (*)(void* self, int32_t a, int32_t b);
-    auto fn = reinterpret_cast<VFunc>(vtbl[0x70 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VFunc>(vtbl[0x70 / 4]);
     fn(obj, arg1, arg2);
 }
 } // namespace lift_005441C0
@@ -64,11 +64,11 @@ uint32_t fn_00544040(void* self) {
     if (child != nullptr) {
         void** child_vtbl = *reinterpret_cast<void***>(child);
         using ChildFn = void (*)(void* self, int a1);
-        reinterpret_cast<ChildFn>(child_vtbl[0x38 / sizeof(void*)])(child, 1);
+        reinterpret_cast<ChildFn>(child_vtbl[0x38 / 4])(child, 1);
     }
     void** vtbl = *reinterpret_cast<void***>(self);
     using TailFn = uint32_t (*)(void* self);
-    return reinterpret_cast<TailFn>(vtbl[0x68 / sizeof(void*)])(self);
+    return reinterpret_cast<TailFn>(vtbl[0x68 / 4])(self);
 }
 } // namespace lift_00544040
 
@@ -351,7 +351,7 @@ void __thiscall fn_005440A0(void* self, const float* pivot, const float* axis, f
     if (target != nullptr) {
         using VFunc = void(__thiscall*)(void*, const float*, const float*, float);
         void** vtable = *reinterpret_cast<void***>(target);
-        auto fn = reinterpret_cast<VFunc>(vtable[0x58 / sizeof(void*)]);
+        auto fn = reinterpret_cast<VFunc>(vtable[0x58 / 4]);
         fn(target, pivot, axis, angle);
     }
 }

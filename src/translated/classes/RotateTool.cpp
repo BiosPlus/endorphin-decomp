@@ -34,7 +34,7 @@ void fn_00546780(void* self, int32_t /*arg1*/, int32_t mode) {
     auto* bytes = static_cast<uint8_t*>(self);
     void** vtbl = *reinterpret_cast<void***>(self);
     using VoidThisFn = void (*)(void*);
-    auto slot80 = reinterpret_cast<VoidThisFn>(vtbl[0x80 / sizeof(void*)]);
+    auto slot80 = reinterpret_cast<VoidThisFn>(vtbl[0x80 / 4]);
 
     if (mode == 5) {
         bytes[0xE4] = 0;
@@ -62,7 +62,7 @@ extern int mem_00940690;
 template <std::size_t Offset>
 inline void lift_vcall_void(void* obj) {
     void** vt = lift_field<void**>(obj, 0);
-    reinterpret_cast<void (*)(void*)>(vt[Offset / sizeof(void*)])(obj);
+    reinterpret_cast<void (*)(void*)>(vt[Offset / 4])(obj);
 }
 
 // @name RotateTool::vfunc_21

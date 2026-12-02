@@ -1226,7 +1226,7 @@ void __thiscall sub_006C2070(void* self) {
     void* obj = *reinterpret_cast<void* const*>(static_cast<const uint8_t*>(self) + 0xf0);
     void* const* vtbl = *reinterpret_cast<void* const* const*>(obj);
     using Fn = void(__thiscall*)(void*);
-    auto fn = reinterpret_cast<Fn>(vtbl[0x10 / sizeof(void*)]);
+    auto fn = reinterpret_cast<Fn>(vtbl[0x10 / 4]);
     fn(obj);
 }
 } // namespace lift_006C2070

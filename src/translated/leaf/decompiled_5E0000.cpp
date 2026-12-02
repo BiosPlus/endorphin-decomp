@@ -2352,7 +2352,7 @@ unsigned int fn_005E0E40(void* self)
 {
     typedef unsigned int (__thiscall *VFn)(void*);
     void** vtbl = *reinterpret_cast<void***>(self);
-    VFn fn = reinterpret_cast<VFn>(vtbl[0xF8 / sizeof(void*)]);
+    VFn fn = reinterpret_cast<VFn>(vtbl[0xF8 / 4]);
     unsigned int code = fn(self);
     return (static_cast<void>(code), ext_005E0670(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(self))));
 }
@@ -2678,12 +2678,12 @@ void __thiscall fn_005EBAC0(void* self, void* arg) {
     void* obj = *reinterpret_cast<void**>(node + 0x234);
     void** vtable1 = *reinterpret_cast<void***>(obj);
     using VirtFn1 = void(__thiscall*)(void*);
-    reinterpret_cast<VirtFn1>(vtable1[0x1c / sizeof(void*)])(obj);
+    reinterpret_cast<VirtFn1>(vtable1[0x1c / 4])(obj);
 
     obj = *reinterpret_cast<void**>(node + 0x234);
     void** vtable2 = *reinterpret_cast<void***>(obj);
     using VirtFn2 = void(__thiscall*)(void*, void*, void*);
-    reinterpret_cast<VirtFn2>(vtable2[0xd0 / sizeof(void*)])(obj, self, arg);
+    reinterpret_cast<VirtFn2>(vtable2[0xd0 / 4])(obj, self, arg);
 
     *reinterpret_cast<uint32_t*>(node + 0x194) = 0;
 
@@ -4892,13 +4892,13 @@ void __thiscall fn_005E1F70(void* self, const void* param) {
     void* sub04 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + 0x04);
     using Slot11Fn = const float* (__thiscall*)(void*);
     void** vtbl04 = *reinterpret_cast<void***>(sub04);
-    const float* mat1 = reinterpret_cast<Slot11Fn>(vtbl04[0x2C / sizeof(void*)])(sub04);
+    const float* mat1 = reinterpret_cast<Slot11Fn>(vtbl04[0x2C / 4])(sub04);
 
     void* obj17C = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(self) + 0x17C);
     void* sub17C = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(obj17C) + 0x04);
     using Slot3Fn = const float* (__thiscall*)(void*, uint32_t);
     void** vtbl17C = *reinterpret_cast<void***>(sub17C);
-    const float* mat2 = reinterpret_cast<Slot3Fn>(vtbl17C[0x0C / sizeof(void*)])(sub17C, mem_00B40640);
+    const float* mat2 = reinterpret_cast<Slot3Fn>(vtbl17C[0x0C / 4])(sub17C, mem_00B40640);
 
     float matB[16];
     float* mulRes = ext_004875A0(mat2, matB, mat1);
@@ -4907,7 +4907,7 @@ void __thiscall fn_005E1F70(void* self, const void* param) {
     void* obj180 = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(self) + 0x180);
     void* sub180 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(obj180) + 0x04);
     void** vtbl180 = *reinterpret_cast<void***>(sub180);
-    const float* mat3 = reinterpret_cast<Slot3Fn>(vtbl180[0x0C / sizeof(void*)])(sub180, mem_00B40640);
+    const float* mat3 = reinterpret_cast<Slot3Fn>(vtbl180[0x0C / 4])(sub180, mem_00B40640);
 
     float matC[16];
     std::memcpy(matC, mat3, sizeof(matC));

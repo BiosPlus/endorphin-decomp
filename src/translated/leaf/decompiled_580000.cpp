@@ -1055,7 +1055,7 @@ using AcceptFn = bool (*)(void* self);
 // Virtual slot at vtable offset 0x70 (index 28).
 inline bool accepts(void* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
-    AcceptFn fn = reinterpret_cast<AcceptFn>(vtable[0x70 / sizeof(void*)]);
+    AcceptFn fn = reinterpret_cast<AcceptFn>(vtable[0x70 / 4]);
     return fn(obj);
 }
 
@@ -1102,7 +1102,7 @@ void __thiscall fn_00586240(void* self) {
     uint8_t* node = static_cast<uint8_t*>(self);
     void** vtable = *reinterpret_cast<void***>(node);
     using VirtFn = void(__thiscall*)(void*);
-    reinterpret_cast<VirtFn>(vtable[0xa4 / sizeof(void*)])(self);
+    reinterpret_cast<VirtFn>(vtable[0xa4 / 4])(self);
 
     uint8_t* vec = node + 0x7c;
     uint32_t* it = *reinterpret_cast<uint32_t**>(node + 0x80);
@@ -1148,7 +1148,7 @@ extern void (__cdecl* mem_00925134)(); // "P{b"
 void __thiscall sub_005862A0(void* self) {
     auto* vtable = *reinterpret_cast<void***>(self);
     auto vfunc = reinterpret_cast<void(__thiscall*)(void*)>(
-        reinterpret_cast<uintptr_t>(vtable[0xa8 / sizeof(void*)]));
+        reinterpret_cast<uintptr_t>(vtable[0xa8 / 4]));
     vfunc(self);
 
     auto* base = static_cast<uint8_t*>(self);
@@ -4529,7 +4529,7 @@ void* __cdecl fn_00585C10(void* vec, void* baseObj, const char* name, const char
         }
         void* elem = *it;
         void** vtable = *reinterpret_cast<void***>(elem);
-        auto fn58 = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x58 / sizeof(void*)]);
+        auto fn58 = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x58 / 4]);
 
         if (childName) {
             void* child = ext_006404E0(result, childName);
@@ -6734,13 +6734,13 @@ void fn_0058A8A0(void* self, const float* angles) {
     void** vt = *reinterpret_cast<void***>(sub04);
 
     VSlotGetPtrNoArgFn get_target = reinterpret_cast<VSlotGetPtrNoArgFn>(
-        mem_00A85D54 != 0 ? vt[0x2C / sizeof(void*)] : vt[0x24 / sizeof(void*)]
+        mem_00A85D54 != 0 ? vt[0x2C / 4] : vt[0x24 / 4]
     );
     void* mat1 = get_target(sub04);
     ext_0067E410(mat1, 0, angles);
 
     void** vt2 = *reinterpret_cast<void***>(sub04);
-    void* mat2 = reinterpret_cast<VSlotGetPtrU32ArgFn>(vt2[0x0C / sizeof(void*)])(sub04, mem_00B40640);
+    void* mat2 = reinterpret_cast<VSlotGetPtrU32ArgFn>(vt2[0x0C / 4])(sub04, mem_00B40640);
     ext_0067E410(mat2, 0, angles);
 }
 } // namespace lift_0058A8A0

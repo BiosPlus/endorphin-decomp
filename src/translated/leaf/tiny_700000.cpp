@@ -1228,7 +1228,7 @@ uint32_t fn_00704EB0(void* self) {
     void* subobject = lift_field<void*>(self, 0xF0);
     void** vtable = *reinterpret_cast<void***>(subobject);
     using Slot154 = uint32_t (__thiscall*)(void*);
-    Slot154 target = reinterpret_cast<Slot154>(vtable[0x154 / sizeof(void*)]);
+    Slot154 target = reinterpret_cast<Slot154>(vtable[0x154 / 4]);
     return target(subobject);
 }
 } // namespace lift_00704EB0

@@ -75,7 +75,7 @@ void __thiscall fn_005C33E0(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_005C3030(target, static_cast<DWORD>(value));
 }
@@ -90,7 +90,7 @@ void __thiscall fn_005C3520(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_005C3090(target, static_cast<uintptr_t>(value));
 }
@@ -385,7 +385,7 @@ void __thiscall fn_0064EA80(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_0064DEE0(target, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
 }
@@ -442,7 +442,7 @@ void __thiscall fn_0064ED30(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_0064DF20(target, reinterpret_cast<void*>(static_cast<uintptr_t>(value)));
 }
@@ -639,7 +639,7 @@ void __thiscall fn_00650D80(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x8 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x8 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     (static_cast<void>(value), ext_0064F900(target));
 }
@@ -738,7 +738,7 @@ void __thiscall fn_0066C560(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_0067BA60(target, value);
 }
@@ -753,7 +753,7 @@ void __thiscall fn_0066C600(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_0067BB00(target, value);
 }
@@ -768,7 +768,7 @@ void __thiscall fn_0066CBC0(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_0067C060(target, value);
 }
@@ -789,7 +789,7 @@ uint32_t __stdcall fn_00605360(void* arg1, void* arg2) {
     // edx = *(void**)reader; call [edx + 4] with ecx = reader and arg2 as stack argument
     void** vtable = lift_field<void**>(reader, 0x00);
     using GetFloatFn = float(__thiscall*)(void* self, void* arg);
-    auto getFloat = reinterpret_cast<GetFloatFn>(vtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(vtable[0x04 / 4]);
     float value = getFloat(reader, arg2);
 
     // Forward: ecx = target, stack arg = value (float); eax passed through.
@@ -828,7 +828,7 @@ void __thiscall fn_00649620(void* self, void* out, void* dst, void* src) {
     void** vtable = lift_field<void**>(srcType, 0x00);
 
     using GetFlagFn = uint8_t (__thiscall*)(void* typeObj, void* valueObj);
-    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / sizeof(void*)]);
+    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / 4]);
     uint8_t flag = getFlag(srcType, src);
 
     ext_00649080(target, flag != 0);
@@ -838,7 +838,7 @@ void __thiscall fn_00649620(void* self, void* out, void* dst, void* src) {
         void* dstSlot = dst;
 
         using ResolveFn = void* (__thiscall*)(void* typeObj, void** dstSlotPtr, void* valueObj);
-        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / sizeof(void*)]);
+        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / 4]);
         void* resolved = resolve(srcType, &dstSlot, src);
 
         // Re-read src->field_0x04 after the call, as the original does.
@@ -873,7 +873,7 @@ void __thiscall fn_00604960(void* self, void* out, void* dst, void* src) {
     void** vtable = lift_field<void**>(srcType, 0x00);
 
     using GetFlagFn = uint8_t (__thiscall*)(void* typeObj, void* valueObj);
-    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / sizeof(void*)]);
+    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / 4]);
     uint8_t flag = getFlag(srcType, src);
 
     (static_cast<void>(flag != 0), ext_0062A580(target));
@@ -883,7 +883,7 @@ void __thiscall fn_00604960(void* self, void* out, void* dst, void* src) {
         void* dstSlot = dst;
 
         using ResolveFn = void* (__thiscall*)(void* typeObj, void** dstSlotPtr, void* valueObj);
-        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / sizeof(void*)]);
+        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / 4]);
         void* resolved = resolve(srcType, &dstSlot, src);
 
         // Re-read src->field_0x04 after the call, as the original does.
@@ -905,7 +905,7 @@ void __thiscall fn_00604BA0(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x18 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x18 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     (static_cast<void>(value), ext_00603680(target));
 }
@@ -955,7 +955,7 @@ void __thiscall fn_006496C0(void* self, void* out, void* dst, void* src) {
     void** vtable = lift_field<void**>(srcType, 0x00);
 
     using GetFlagFn = uint8_t (__thiscall*)(void* typeObj, void* valueObj);
-    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / sizeof(void*)]);
+    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / 4]);
     uint8_t flag = getFlag(srcType, src);
 
     ext_00648EA0(target, flag != 0);
@@ -965,7 +965,7 @@ void __thiscall fn_006496C0(void* self, void* out, void* dst, void* src) {
         void* dstSlot = dst;
 
         using ResolveFn = void* (__thiscall*)(void* typeObj, void** dstSlotPtr, void* valueObj);
-        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / sizeof(void*)]);
+        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / 4]);
         void* resolved = resolve(srcType, &dstSlot, src);
 
         // Re-read src->field_0x04 after the call, as the original does.
@@ -988,7 +988,7 @@ void __thiscall fn_00649D80(void* self, void* out, void* dst, void* src) {
     void** vtable = lift_field<void**>(srcType, 0x00);
 
     using GetFlagFn = uint8_t (__thiscall*)(void* typeObj, void* valueObj);
-    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / sizeof(void*)]);
+    auto getFlag = reinterpret_cast<GetFlagFn>(vtable[0x0C / 4]);
     uint8_t flag = getFlag(srcType, src);
 
     ext_00648E30(target, flag != 0);
@@ -998,7 +998,7 @@ void __thiscall fn_00649D80(void* self, void* out, void* dst, void* src) {
         void* dstSlot = dst;
 
         using ResolveFn = void* (__thiscall*)(void* typeObj, void** dstSlotPtr, void* valueObj);
-        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / sizeof(void*)]);
+        auto resolve = reinterpret_cast<ResolveFn>(vtable[0x70 / 4]);
         void* resolved = resolve(srcType, &dstSlot, src);
 
         // Re-read src->field_0x04 after the call, as the original does.
@@ -1129,7 +1129,7 @@ void __thiscall fn_0064F840(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x18 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x18 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_00402040(target, static_cast<uint32_t>(value));
 }
@@ -1180,7 +1180,7 @@ void __thiscall fn_006513E0(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     (static_cast<void>(value), ext_0064F920(target));
 }
@@ -1198,7 +1198,7 @@ void __thiscall fn_0068BC60(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x8 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x8 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_006B0C30(target, value);
 }
@@ -1221,7 +1221,7 @@ void __stdcall fn_00603440(void* a1, void* a2) {
 
     // call vtable slot 3 (offset +0x0C) with a2 as the stack argument -> bool result
     using EvalBoolFn = uint8_t (*)(void* self, void* expr);
-    uint8_t flag = reinterpret_cast<EvalBoolFn>(valueVtbl[0x0C / sizeof(void*)])(valueObj, a2);
+    uint8_t flag = reinterpret_cast<EvalBoolFn>(valueVtbl[0x0C / 4])(valueObj, a2);
 
     // ecx = ((void**)holder)[1] : target object; edx = its vtable
     void* target = lift_field<void*>(holder, 0x04);
@@ -1229,9 +1229,9 @@ void __stdcall fn_00603440(void* a1, void* a2) {
 
     using VoidFn = void (*)(void* self);
     if (flag != 0) {
-        reinterpret_cast<VoidFn>(targetVtbl[0x18 / sizeof(void*)])(target);
+        reinterpret_cast<VoidFn>(targetVtbl[0x18 / 4])(target);
     } else {
-        reinterpret_cast<VoidFn>(targetVtbl[0x1C / sizeof(void*)])(target);
+        reinterpret_cast<VoidFn>(targetVtbl[0x1C / 4])(target);
     }
 }
 } // namespace lift_00603440
@@ -1286,7 +1286,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Parameters: [e+4] unused, [e+8] io pair pointer, [e+0xc] holder.
@@ -1387,7 +1387,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Parameters: [e+4] unused, [e+8] io pair pointer, [e+0xc] holder.
@@ -1813,7 +1813,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Parameters: [e+4] unused, [e+8] io pair pointer, [e+0xc] holder.
@@ -1861,7 +1861,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Parameters: [e+4] unused, [e+8] io pair pointer, [e+0xc] holder.
@@ -2017,7 +2017,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Parameters: [e+4] unused, [e+8] io pair pointer, [e+0xc] holder.
@@ -2713,7 +2713,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 // Parameters: [e+4] unused, [e+8] io pair pointer, [e+0xc] holder.
@@ -2910,7 +2910,7 @@ void fn_00629F70(ValuePair* out, void** argRef, void* self) {
 
     using FloatGetter = float (*)(void* self, void* ctx);
     void* const* holderVt = *reinterpret_cast<void* const* const*>(holder);
-    float value = reinterpret_cast<FloatGetter>(holderVt[0x04 / sizeof(void*)])(holder, self);
+    float value = reinterpret_cast<FloatGetter>(holderVt[0x04 / 4])(holder, self);
 
     ext_00629EB0(target, value);
 
@@ -2920,7 +2920,7 @@ void fn_00629F70(ValuePair* out, void** argRef, void* self) {
     if (lift_field<void*>(base, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04) != nullptr) {
         using RetGetter = void* (*)(void* self, void* ctx, void** outSlot);
         void* const* vt = *reinterpret_cast<void* const* const*>(holder);
-        void* r = reinterpret_cast<RetGetter>(vt[0x70 / sizeof(void*)])(holder, self, &argSlot);
+        void* r = reinterpret_cast<RetGetter>(vt[0x70 / 4])(holder, self, &argSlot);
         first = *static_cast<void**>(r);
     } else {
         argSlot = nullptr;
@@ -3045,7 +3045,7 @@ void fn_00649200(void* out, void* targetHolder, void* self) {
         void** vtbl = *reinterpret_cast<void***>(child);
         using PtrEval = ValuePtr* (*)(void* self, void* node, ValuePtr* tmp);
         ValuePtr tmp{nullptr, nullptr};
-        ValuePtr* got = reinterpret_cast<PtrEval>(vtbl[0x70 / sizeof(void*)])(child, self, &tmp);
+        ValuePtr* got = reinterpret_cast<PtrEval>(vtbl[0x70 / 4])(child, self, &tmp);
         result->value = got->value;
         result->object = child;
     } else {
@@ -3069,7 +3069,7 @@ extern void __stdcall fn_006492B0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -3080,7 +3080,7 @@ extern void __stdcall fn_006492B0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -3383,7 +3383,7 @@ void fn_00649CD0(PairOut* out, void** slot, uint8_t* ctx) {
         // Slot 0x70: pointer resolver on the owner, returns pointer to a value pair.
         void** vt = *reinterpret_cast<void***>(*reinterpret_cast<void**>(ctx + 0x04));
         void** resolved_ptr = static_cast<void**>(
-            reinterpret_cast<GetPtrFn>(vt[0x70 / sizeof(void*)])(owner, slot));
+            reinterpret_cast<GetPtrFn>(vt[0x70 / 4])(owner, slot));
         out->first = reinterpret_cast<uintptr_t>(*resolved_ptr);
         out->second = reinterpret_cast<uintptr_t>(*reinterpret_cast<void**>(ctx + 0x04));
     } else {
@@ -3549,7 +3549,7 @@ void* lift_0064EE00(void* out, void* arg2, void* arg3) {
         // Slot 0x70 (index 28): returns a pointer to an 8-byte result; arg2 slot is passed by address.
         void* slot = arg2;
         void** vtbl2 = *static_cast<void***>(owner);
-        void* res = reinterpret_cast<VFnGetPtr>(vtbl2[0x70 / sizeof(void*)])(owner, &slot, arg3);
+        void* res = reinterpret_cast<VFnGetPtr>(vtbl2[0x70 / 4])(owner, &slot, arg3);
         DWORD first = lift_field<DWORD>(res, 0);
         void* ownerNow = lift_field<void*>(holder, 0x04);
         lift_field<DWORD>(out, 0) = first;
@@ -3802,7 +3802,7 @@ void fn_0064F2F0(ResultPair* out, void** srcPtr, uint8_t* self) {
     void* local = nullptr;
     if (target != nullptr) {
         void** vt = *reinterpret_cast<void***>(target);
-        void* p = reinterpret_cast<SlotTwentyEightFn>(vt[0x70 / sizeof(void*)])(target, self, &local);
+        void* p = reinterpret_cast<SlotTwentyEightFn>(vt[0x70 / 4])(target, self, &local);
         out->first = p ? *reinterpret_cast<uint32_t*>(p) : 0u;
     } else {
         out->first = 0u;
@@ -3875,7 +3875,7 @@ extern void __stdcall fn_0048AD80(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -3886,7 +3886,7 @@ extern void __stdcall fn_0048AD80(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -3914,7 +3914,7 @@ extern void __stdcall fn_004FE0F0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -3925,7 +3925,7 @@ extern void __stdcall fn_004FE0F0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -3953,7 +3953,7 @@ extern void __stdcall fn_005F4960(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -3964,7 +3964,7 @@ extern void __stdcall fn_005F4960(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -3992,7 +3992,7 @@ extern void __stdcall fn_005F4A10(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4003,7 +4003,7 @@ extern void __stdcall fn_005F4A10(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4031,7 +4031,7 @@ extern void __stdcall fn_005F4AC0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4042,7 +4042,7 @@ extern void __stdcall fn_005F4AC0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4070,7 +4070,7 @@ extern void __stdcall fn_005F4B70(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4081,7 +4081,7 @@ extern void __stdcall fn_005F4B70(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4109,7 +4109,7 @@ extern void __stdcall fn_00603530(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4120,7 +4120,7 @@ extern void __stdcall fn_00603530(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4148,7 +4148,7 @@ extern void __stdcall fn_0062A020(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4159,7 +4159,7 @@ extern void __stdcall fn_0062A020(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4187,7 +4187,7 @@ extern void __stdcall fn_00649DF0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4198,7 +4198,7 @@ extern void __stdcall fn_00649DF0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4226,7 +4226,7 @@ extern void __stdcall fn_0064CA80(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4237,7 +4237,7 @@ extern void __stdcall fn_0064CA80(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4265,7 +4265,7 @@ extern void __stdcall fn_0064CB90(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4276,7 +4276,7 @@ extern void __stdcall fn_0064CB90(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4304,7 +4304,7 @@ extern void __stdcall fn_0064F010(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4315,7 +4315,7 @@ extern void __stdcall fn_0064F010(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4343,7 +4343,7 @@ extern void __stdcall fn_0064F710(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4354,7 +4354,7 @@ extern void __stdcall fn_0064F710(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4382,7 +4382,7 @@ extern void __stdcall fn_00650EF0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4393,7 +4393,7 @@ extern void __stdcall fn_00650EF0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4421,7 +4421,7 @@ extern void __stdcall fn_00650FF0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4432,7 +4432,7 @@ extern void __stdcall fn_00650FF0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4460,7 +4460,7 @@ extern void __stdcall fn_00651120(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4471,7 +4471,7 @@ extern void __stdcall fn_00651120(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4499,7 +4499,7 @@ extern void __stdcall fn_006511D0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4510,7 +4510,7 @@ extern void __stdcall fn_006511D0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4538,7 +4538,7 @@ extern void __stdcall fn_006512B0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4549,7 +4549,7 @@ extern void __stdcall fn_006512B0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4577,7 +4577,7 @@ extern void __stdcall fn_00651360(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4588,7 +4588,7 @@ extern void __stdcall fn_00651360(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4616,7 +4616,7 @@ extern void __stdcall fn_0066C380(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4627,7 +4627,7 @@ extern void __stdcall fn_0066C380(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4655,7 +4655,7 @@ extern void __stdcall fn_0066C430(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4666,7 +4666,7 @@ extern void __stdcall fn_0066C430(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4694,7 +4694,7 @@ extern void __stdcall fn_0066C4E0(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -4705,7 +4705,7 @@ extern void __stdcall fn_0066C4E0(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -4856,7 +4856,7 @@ void fn_0064F500(uint32_t* out, uintptr_t arg2, void* self) {
         void** vt2 = *reinterpret_cast<void***>(owner2);
         // vfunc at byte offset 0x70 of the vtable (slot 28 on a 32-bit build).
         using RefFn = const uint32_t* (*)(void*, uintptr_t, void*);
-        auto get_ref = reinterpret_cast<RefFn>(vt2[0x70 / sizeof(void*)]);
+        auto get_ref = reinterpret_cast<RefFn>(vt2[0x70 / 4]);
         const uint32_t* r = get_ref(owner2, arg2, self);
         out[0] = *r;
         out[1] = owner_raw2;
@@ -5003,7 +5003,7 @@ void fn_00650F70(uint32_t* out, uintptr_t arg2, void* self) {
     void** vt2 = *reinterpret_cast<void***>(owner2);
     uint32_t tmp[2] = {0, 0};
     using RefFn = void* (*)(void*, uint32_t*, void*);
-    auto get_ref = reinterpret_cast<RefFn>(vt2[0x70 / sizeof(void*)]);
+    auto get_ref = reinterpret_cast<RefFn>(vt2[0x70 / 4]);
     const auto* r = static_cast<const uint32_t*>(get_ref(owner2, tmp, self));
     out[0] = *r;
     out[1] = lift_field<uint32_t>(self, lifted_layout::WriteMethodType_Fields::kOffset_field_0x04);
@@ -5031,7 +5031,7 @@ void fn_00651070(LiftPair* out, void** srcRef, void* vp) {
 
     void* owner = lift_field<void*>(vp, 0x04);
     void** ownerVtbl = *reinterpret_cast<void***>(owner);
-    float value = reinterpret_cast<Slot1Fn>(ownerVtbl[0x04 / sizeof(void*)])(
+    float value = reinterpret_cast<Slot1Fn>(ownerVtbl[0x04 / 4])(
         owner, vp, *srcRef, vp, 0u);
 
     (static_cast<void>(value), ext_0064F8E0(*srcRef));
@@ -5045,7 +5045,7 @@ void fn_00651070(LiftPair* out, void** srcRef, void* vp) {
 
     void** vtbl = *reinterpret_cast<void***>(owner);
     void* slot = nullptr;
-    void* r = reinterpret_cast<Slot28Fn>(vtbl[0x70 / sizeof(void*)])(owner, &slot, vp);
+    void* r = reinterpret_cast<Slot28Fn>(vtbl[0x70 / 4])(owner, &slot, vp);
     out->first = *static_cast<void**>(r);
     out->second = lift_field<void*>(vp, 0x04);
 }
@@ -6358,7 +6358,7 @@ extern void __stdcall fn_00487450(void* out, void* const* targetRef, void* self)
     // Getter: vtable slot +0x04 on the source; produces the float to forward.
     using GetFloatFn = float (*)(void* thisp, void* scratch);
     void** srcVtable = *reinterpret_cast<void***>(source);
-    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / sizeof(void*)]);
+    auto getFloat = reinterpret_cast<GetFloatFn>(srcVtable[0x04 / 4]);
     float value = getFloat(source, nullptr);
 
     // Setter on the object referenced by *targetRef (stores into field +0x7C).
@@ -6369,7 +6369,7 @@ extern void __stdcall fn_00487450(void* out, void* const* targetRef, void* self)
         // Vtable slot +0x70 on the source returns a pointer to a two-dword result.
         using GetPairFn = void* (*)(void* thisp, void* scratch);
         void** vt = *reinterpret_cast<void***>(source);
-        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / sizeof(void*)]);
+        auto getPair = reinterpret_cast<GetPairFn>(vt[0x70 / 4]);
         void* scratch = nullptr;
         void* pair = getPair(source, &scratch);
         uint32_t first = *static_cast<uint32_t*>(pair);
@@ -6479,7 +6479,7 @@ void __thiscall fn_0064F790(void* self, void* targetPtr, void* valuePtr) {
     void* typeObj = lift_field<void*>(valuePtr, 0x04);
     void** vtable = lift_field<void**>(typeObj, 0x00);
     using GetVec3Fn = uint32_t(__thiscall*)(void* typeSelf, void* expr);
-    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / sizeof(void*)]);
+    auto getVec3 = reinterpret_cast<GetVec3Fn>(vtable[0x14 / 4]);
     uint32_t value = getVec3(typeObj, valuePtr);
     ext_0064DDE0(target, value);
 }
@@ -9508,7 +9508,7 @@ struct Holder {
 
 static inline void* vslot(void* obj, size_t byteOffset) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return vt[byteOffset / sizeof(void*)];
+    return vt[byteOffset / 4];
 }
 
 } // namespace

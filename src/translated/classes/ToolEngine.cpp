@@ -33,7 +33,7 @@ void __thiscall fn_00480100(void* self, float val) {
     float vec[3] = { val, val, val };
     void** vtable = *reinterpret_cast<void***>(self);
     using VFunc25 = void(__thiscall*)(void*, const float*);
-    auto vfunc_25 = reinterpret_cast<VFunc25>(vtable[0x64 / sizeof(void*)]);
+    auto vfunc_25 = reinterpret_cast<VFunc25>(vtable[0x64 / 4]);
     vfunc_25(self, vec);
 }
 } // namespace lift_00480100
@@ -592,7 +592,7 @@ void fn_00485320(void* self, void* arg1, void* arg2) {
     // Virtual call on the new object: vtable slot 0x5C / 4 = 23.
     if (newObj != nullptr) {
         auto** vtbl = *reinterpret_cast<void***>(newObj);
-        auto fn = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x5C / sizeof(void*)]);
+        auto fn = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x5C / 4]);
         fn(newObj, arg1);
     }
 
@@ -642,7 +642,7 @@ void fn_00485430(void* self, void* arg1, void* arg2) {
     // Virtual call on the new object: vtable slot 0x5C / 4 = 23.
     if (newObj != nullptr) {
         auto** vtbl = *reinterpret_cast<void***>(newObj);
-        auto fn = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x5C / sizeof(void*)]);
+        auto fn = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x5C / 4]);
         fn(newObj, arg1);
     }
 
@@ -1356,7 +1356,7 @@ extern int32_t mem_00AD89B4;
 // @field ToolEngine +0x3F4 void* field_0x3F4
 void fn_00486130(void* self) {
     void** vtable = lift_field<void**>(self, lifted_layout::ToolEngine_Fields::kOffset_vptr);
-    auto vfunc16 = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x40 / sizeof(void*)]);
+    auto vfunc16 = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x40 / 4]);
     vfunc16(self);
 
     void* newGuard = ext_006A5C62(static_cast<uint32_t>(0x8));

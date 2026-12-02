@@ -54,18 +54,18 @@ void fn_0044A470(void* self, void* lpDrawItemStruct) {
     int oldBkMode = (ext_006A6010(pDC, static_cast<uint32_t>(1)), static_cast<int>(0));
 
     auto** vtable = *reinterpret_cast<void***>(pDC);
-    auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
+    auto setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / 4]);
     COLORREF textColour = lift_field<COLORREF>(base, lifted_layout::NMColourButton_Fields::kOffset_field_0x58);
     COLORREF oldTextColor = setTextColor(pDC, textColour);
 
     int len = reinterpret_cast<GetLengthFn>(static_cast<uintptr_t>(mem_0092431C))(strText);
     const char* text = reinterpret_cast<GetStrFn>(static_cast<uintptr_t>(mem_00924300))(strText);
 
-    auto drawText = reinterpret_cast<DrawTextFn>(vtable[0x70 / sizeof(void*)]);
+    auto drawText = reinterpret_cast<DrawTextFn>(vtable[0x70 / 4]);
     drawText(pDC, text, len, rcItem, 1);
 
     vtable = *reinterpret_cast<void***>(pDC);
-    setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / sizeof(void*)]);
+    setTextColor = reinterpret_cast<SetTextColorFn>(vtable[0x38 / 4]);
     setTextColor(pDC, oldTextColor);
 
     ext_006A6010(pDC, static_cast<uint32_t>(oldBkMode));

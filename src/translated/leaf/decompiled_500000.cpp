@@ -9746,7 +9746,7 @@ void __thiscall fn_00505980(void* self, void* /*unused*/) {
     ext_0066A720(local_buf, static_cast<DWORD>(mem_00987B44));
 
     void** vtable = *reinterpret_cast<void***>(self);
-    auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x60 / sizeof(void*)]);
+    auto vfunc = reinterpret_cast<void(__thiscall*)(void*, void*)>(vtable[0x60 / 4]);
     vfunc(self, local_buf);
 
     const char* cstr = *reinterpret_cast<const char**>(local_buf);

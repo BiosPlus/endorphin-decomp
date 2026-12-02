@@ -98,7 +98,7 @@ void fn_0053BDD0(void* self, DWORD arg) {
 
     void* target = lift_field<void*>(self, lifted_layout::Primitives_Marker_Fields::kOffset_field_0x3c);            // field_0x3c
     void** vtbl = *reinterpret_cast<void***>(target);
-    auto slot = reinterpret_cast<VSlot22Fn>(vtbl[0x58 / sizeof(void*)]);
+    auto slot = reinterpret_cast<VSlot22Fn>(vtbl[0x58 / 4]);
     slot(&lift_field<void*>(self, lifted_layout::Primitives_Marker_Fields::kOffset_field_0x3c), arg);               // ecx = &field_0x3c
 
     glPopAttrib();

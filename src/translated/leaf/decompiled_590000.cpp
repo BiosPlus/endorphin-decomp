@@ -6646,7 +6646,7 @@ void __thiscall fn_00599C40(void* self, int32_t targetStage) {
                 void* elemSub = static_cast<uint8_t*>(elem) + 0x4;
                 using GetNameFn = const std::string& (__thiscall*)(void*);
                 void** vtable = *reinterpret_cast<void***>(elemSub);
-                GetNameFn getName = reinterpret_cast<GetNameFn>(vtable[0x24 / sizeof(void*)]);
+                GetNameFn getName = reinterpret_cast<GetNameFn>(vtable[0x24 / 4]);
                 const std::string& name = getName(elemSub);
 
                 void* obj26C = lift_field<void*>(self, 0x26C);
@@ -7878,7 +7878,7 @@ void __thiscall fn_00597470(void* self) {
         void* pv = lift_field<void*>(self, 0x26c);
         void* sub = elem + 4;
         using GetKeyFn = const void*(__thiscall*)(void*);
-        auto get_key = (*reinterpret_cast<GetKeyFn**>(sub))[0x24 / sizeof(void*)];
+        auto get_key = (*reinterpret_cast<GetKeyFn**>(sub))[0x24 / 4];
         const void* key = get_key(sub);
         ext_0047A7F0(pv, nullptr, key);
         if (cur >= lift_field<uint32_t>(self, 0x240)) {
@@ -7920,7 +7920,7 @@ void __thiscall fn_00597470(void* self) {
         }
         void* item = *reinterpret_cast<void**>(static_cast<uintptr_t>(vec_cur));
         using Slot150Fn = void(__thiscall*)(void*, int32_t);
-        auto slot150 = (*reinterpret_cast<Slot150Fn**>(item))[0x150 / sizeof(void*)];
+        auto slot150 = (*reinterpret_cast<Slot150Fn**>(item))[0x150 / 4];
         slot150(item, -1);
         if (vec_cur >= lift_field<uint32_t>(pv, 0x38)) {
             mem_00925134();

@@ -59,7 +59,7 @@ void fn_0042ED30(void* self, void* lpMeasureItem) {
 
     // Virtual slot 12 on the DC object, taking the local pair as argument.
     auto** vtable = *reinterpret_cast<void***>(pDC);
-    reinterpret_cast<VirtualFn>(vtable[0x30 / sizeof(void*)])(pDC, &pair);
+    reinterpret_cast<VirtualFn>(vtable[0x30 / 4])(pDC, &pair);
 
     alignas(8) uint8_t strText[16] = {};
     reinterpret_cast<CtorStrFn>(static_cast<uintptr_t>(mem_009242F0))(strText, mem_0092F674);

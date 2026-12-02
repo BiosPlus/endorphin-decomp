@@ -8722,7 +8722,7 @@ void* __thiscall fn_0055DB00(void* self, const void* arg0, void* out) {
     }
 
     void** vtable = *reinterpret_cast<void***>(found);
-    auto get_name = reinterpret_cast<FnVtableGetName>(vtable[0x24 / sizeof(void*)]);
+    auto get_name = reinterpret_cast<FnVtableGetName>(vtable[0x24 / 4]);
     const void* resolved = get_name(found);
     (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, resolved);
     return out;
@@ -8936,7 +8936,7 @@ void* __thiscall fn_0055DD40(void* self, void* out, void* obj) {
 
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
-        auto get_name = reinterpret_cast<FnGetName>(vtable[0x24 / sizeof(void*)]);
+        auto get_name = reinterpret_cast<FnGetName>(vtable[0x24 / 4]);
         const void* obj_name = get_name(obj);
         (*reinterpret_cast<FnAssign*>(&mem_00924FDC))(out, obj_name);
 

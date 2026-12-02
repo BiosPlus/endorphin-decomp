@@ -166,7 +166,7 @@ namespace lift_00611870 {
 extern void __thiscall fn_00611870(void* self) {
     using VFunc = float(__thiscall*)(void*, int32_t);
     void** vtable = *reinterpret_cast<void***>(self);
-    VFunc vfunc = reinterpret_cast<VFunc>(vtable[0x10c / sizeof(void*)]);
+    VFunc vfunc = reinterpret_cast<VFunc>(vtable[0x10c / 4]);
     float val = vfunc(self, 0);
     int32_t base = ext_00594000();
     void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(static_cast<uint32_t>(base)) + 0x2e0);
@@ -2849,17 +2849,17 @@ extern uint32_t mem_00A9F008;
 extern void __thiscall fn_006112B0(void* self, void* target) {
     auto vcall0 = [](void* obj, size_t offset) -> int {
         void** vtbl = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<int (__thiscall*)(void*)>(vtbl[offset / sizeof(void*)]);
+        auto fn = reinterpret_cast<int (__thiscall*)(void*)>(vtbl[offset / 4]);
         return fn(obj);
     };
     auto vcall2 = [](void* obj, size_t offset, void* outBuf, int idx) -> void* {
         void** vtbl = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<void* (__thiscall*)(void*, void*, int)>(vtbl[offset / sizeof(void*)]);
+        auto fn = reinterpret_cast<void* (__thiscall*)(void*, void*, int)>(vtbl[offset / 4]);
         return fn(obj, outBuf, idx);
     };
     auto vcall3 = [](void* obj, size_t offset, void* outBuf, int i, int j) -> void* {
         void** vtbl = *reinterpret_cast<void***>(obj);
-        auto fn = reinterpret_cast<void* (__thiscall*)(void*, void*, int, int)>(vtbl[offset / sizeof(void*)]);
+        auto fn = reinterpret_cast<void* (__thiscall*)(void*, void*, int, int)>(vtbl[offset / 4]);
         return fn(obj, outBuf, i, j);
     };
 

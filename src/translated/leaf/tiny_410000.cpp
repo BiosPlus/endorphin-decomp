@@ -262,7 +262,7 @@ uint32_t fn_0041C6B0(void* self, uint32_t a0, uint32_t a1, uint32_t a2) {
         return 0;  // original clears only AL; upper EAX bits are not modeled
     }
     void** vtable = *reinterpret_cast<void***>(child);
-    auto target = reinterpret_cast<ChildSlot14Fn>(vtable[0x38 / sizeof(void*)]);
+    auto target = reinterpret_cast<ChildSlot14Fn>(vtable[0x38 / 4]);
     // Original is a tail jump; the return value of `target` becomes ours unchanged.
     return target(child, a0, a1, a2);
 }

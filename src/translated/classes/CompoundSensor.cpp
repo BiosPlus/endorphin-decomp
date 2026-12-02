@@ -18,7 +18,7 @@ float __thiscall fn_005FF100(void* self)
     uint8_t* base = static_cast<uint8_t*>(self);
     void** vtable = *reinterpret_cast<void***>(base);
     using VFunc = double(__thiscall*)(void*);
-    VFunc query = reinterpret_cast<VFunc>(vtable[0x44 / sizeof(void*)]);
+    VFunc query = reinterpret_cast<VFunc>(vtable[0x44 / 4]);
 
     double queried = query(self);
     double f18 = lift_field<double>(base, lifted_layout::CompoundSensor_Fields::kOffset_field_0x18);
@@ -44,7 +44,7 @@ float __thiscall fn_005FF150(void* self, uint32_t arg0)
     uint8_t* base = static_cast<uint8_t*>(self);
     void** vtable = *reinterpret_cast<void***>(base);
     using VFunc = double(__thiscall*)(void*, uint32_t);
-    VFunc query = reinterpret_cast<VFunc>(vtable[0x40 / sizeof(void*)]);
+    VFunc query = reinterpret_cast<VFunc>(vtable[0x40 / 4]);
 
     double queried = query(self, arg0);
     double f18 = lift_field<double>(base, lifted_layout::CompoundSensor_Fields::kOffset_field_0x18);

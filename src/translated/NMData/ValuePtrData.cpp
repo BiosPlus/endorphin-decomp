@@ -23,7 +23,7 @@ uint32_t fn_00682C20(void* self, uint32_t arg) {
     void** vtbl = *reinterpret_cast<void***>(obj);
     void* sub = reinterpret_cast<uint8_t*>(self) + 0x48;
     using VCall = void* (*)(void* self, void* arg);
-    void* result = reinterpret_cast<VCall>(vtbl[0x60 / sizeof(void*)])(obj, sub);
+    void* result = reinterpret_cast<VCall>(vtbl[0x60 / 4])(obj, sub);
 
     void* cast = ext_006A6E9E(result, static_cast<int32_t>(0L), reinterpret_cast<const void*>(static_cast<uintptr_t>(0xA2E2F8u)), reinterpret_cast<const void*>(static_cast<uintptr_t>(0xA2E2D8u)), static_cast<int32_t>(0));
     if (cast == nullptr) {
@@ -48,7 +48,7 @@ uint32_t fn_00682CE0(void* self, uint32_t a1, uint32_t a2, uint32_t* a3) {
     void* obj = lift_field<void*>(self, lifted_layout::NMData_ValuePtrData_Fields::kOffset_field_0x28);
     if (obj != nullptr) {
         void** vtbl = lift_field<void**>(obj, 0);
-        VFn fn = reinterpret_cast<VFn>(vtbl[0x30 / sizeof(void*)]);
+        VFn fn = reinterpret_cast<VFn>(vtbl[0x30 / 4]);
         if (fn(obj) == 5) {
             return 0x46;
         }
@@ -78,7 +78,7 @@ extern void* __thiscall fn_00682C70(void* self, void* arg1, uint32_t arg2) {
         if (obj != nullptr) {
             void** vtable = *reinterpret_cast<void***>(obj);
             using VFunc60 = void* (__thiscall*)(void*, void*);
-            VFunc60 vfunc = reinterpret_cast<VFunc60>(vtable[0x60 / sizeof(void*)]);
+            VFunc60 vfunc = reinterpret_cast<VFunc60>(vtable[0x60 / 4]);
             void* res = vfunc(obj, base + 0x48);
             void* casted = ext_006A6E9E(res, 0, reinterpret_cast<void*>(0x00A2E2F8), reinterpret_cast<void*>(0x00A2E2D8), 0);
             if (casted != nullptr) {

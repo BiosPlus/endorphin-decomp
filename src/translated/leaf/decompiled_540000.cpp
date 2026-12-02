@@ -384,7 +384,7 @@ DWORD __thiscall fn_005434F0(void* self) {
     }
 
     void* vtbl = *reinterpret_cast<void**>(self);
-    VirtualSlot15Fn target = reinterpret_cast<VirtualSlot15Fn*>(vtbl)[0x3c / sizeof(void*)];
+    VirtualSlot15Fn target = reinterpret_cast<VirtualSlot15Fn*>(vtbl)[0x3c / 4];
     return target(self);
 }
 } // namespace lift_005434F0
@@ -809,7 +809,7 @@ void __thiscall sub_00545BE0(void* self, float* out, int32_t index, float value)
     void* sub = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x88);
     using Vfn = int32_t(__thiscall*)(void*);
     void** vtable = *reinterpret_cast<void***>(sub);
-    Vfn fn = reinterpret_cast<Vfn>(vtable[0x28 / sizeof(void*)]);
+    Vfn fn = reinterpret_cast<Vfn>(vtable[0x28 / 4]);
     int32_t mode = fn(sub);
 
     out[0] = value;
@@ -1070,7 +1070,7 @@ namespace lift_005435A0 {
 uint32_t __thiscall sub_005435A0(void* self, uint32_t arg1, uint32_t arg2) {
     using VFunc = uint32_t(__thiscall*)(void*, uint32_t, uint32_t);
     auto** vtable = *reinterpret_cast<void***>(self);
-    auto fn = reinterpret_cast<VFunc>(vtable[0x50 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VFunc>(vtable[0x50 / 4]);
     uint32_t res = fn(self, arg1, arg2);
     lift_field<uint8_t>(self, 0x91) = 0;
     lift_field<uint8_t>(self, 0x94) = 0;
@@ -1917,7 +1917,7 @@ void fn_00547AF0(void* self, const float* a, int flag) {
     if (flag != 0 && !ext_00547AD0(self)) {
         if (flag == 1) {
             using SlotWithArg = void (*)(void*, const float*);
-            reinterpret_cast<SlotWithArg>(vtbl[0x48 / sizeof(void*)])(self, a);
+            reinterpret_cast<SlotWithArg>(vtbl[0x48 / 4])(self, a);
         }
         return;
     }
@@ -1928,7 +1928,7 @@ void fn_00547AF0(void* self, const float* a, int flag) {
     lift_field<float>(self, 0x8C) = a[3];
 
     using SlotNoArg = void (*)(void*);
-    reinterpret_cast<SlotNoArg>(vtbl[0x44 / sizeof(void*)])(self);
+    reinterpret_cast<SlotNoArg>(vtbl[0x44 / 4])(self);
 }
 } // namespace lift_00547AF0
 
@@ -3460,7 +3460,7 @@ void __thiscall fn_005427E0(void* self, MsvcString0x1C key) {
     for (const auto& m : kMatches) {
         void* obj = lift_field<void*>(self, m.offset);
         void** vtable = *reinterpret_cast<void***>(obj);
-        auto get_name = reinterpret_cast<GetNameFn>(vtable[0x1C / sizeof(void*)]);
+        auto get_name = reinterpret_cast<GetNameFn>(vtable[0x1C / 4]);
         const void* name = get_name(obj);
         if (ext_00664B20(name, &key)) {
             lift_field<uint32_t>(self, 0xF8) = m.mode;
@@ -4867,7 +4867,7 @@ void __thiscall fn_00540E40(void* self) {
     void* subobj = static_cast<uint8_t*>(self) + 0x18;
     void** vtable = lift_field<void**>(subobj, 0x00);
     using Vfn = void(__thiscall*)(void*, int32_t);
-    reinterpret_cast<Vfn>(vtable[0x58 / sizeof(void*)])(subobj, 1);
+    reinterpret_cast<Vfn>(vtable[0x58 / 4])(subobj, 1);
 
     mem_0092552C();
     mem_00925404();
@@ -4924,7 +4924,7 @@ extern void* __thiscall fn_00541410(void* self, void* arg0, uint8_t arg1) {
 
         void* targetObj = lift_field<void*>(cur.node, 0x28);
         void** vtable = *reinterpret_cast<void***>(targetObj);
-        const void* namePtr = reinterpret_cast<VFn>(vtable[0x1C / sizeof(void*)])(targetObj);
+        const void* namePtr = reinterpret_cast<VFn>(vtable[0x1C / 4])(targetObj);
 
         if ((static_cast<void>(namePtr), ext_00540D20(reinterpret_cast<const std::string*>(self)))) {
             const char* childName = *reinterpret_cast<const char**>(&mem_00A9ED7C);
@@ -6848,7 +6848,7 @@ static void init_ortho_camera(
 
     using VFunc17 = void (*)(void*);
     void** vtable = *reinterpret_cast<void***>(cam);
-    reinterpret_cast<VFunc17>(vtable[0x44 / sizeof(void*)])(cam);
+    reinterpret_cast<VFunc17>(vtable[0x44 / 4])(cam);
 
     MsvcString tmp_name = make_msvc_string(name);
     ext_005319E0(camera_map, cam, &tmp_name);
@@ -6910,7 +6910,7 @@ void fn_005428E0(void* self) {
 
     using VFunc17 = void (*)(void*);
     void** persp_vt = *reinterpret_cast<void***>(persp);
-    reinterpret_cast<VFunc17>(persp_vt[0x44 / sizeof(void*)])(persp);
+    reinterpret_cast<VFunc17>(persp_vt[0x44 / 4])(persp);
     MsvcString tmp_name = make_msvc_string(mem_00A44BB8);
     ext_005319E0(camera_map, persp, &tmp_name);
 

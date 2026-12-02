@@ -15,12 +15,12 @@ void fn_00545120(void* self) {
 
     // Slot at vtable offset 0x88 (index 34) on the sub-object, called with sub as `this`.
     void** subVtable = *reinterpret_cast<void***>(sub);
-    auto subFn = reinterpret_cast<void (*)(void*)>(subVtable[0x88 / sizeof(void*)]);
+    auto subFn = reinterpret_cast<void (*)(void*)>(subVtable[0x88 / 4]);
     subFn(sub);
 
     // Slot at vtable offset 0x68 (index 26) on self, tail-called with self as `this`.
     void** selfVtable = *reinterpret_cast<void***>(self);
-    auto tailFn = reinterpret_cast<void (*)(void*)>(selfVtable[0x68 / sizeof(void*)]);
+    auto tailFn = reinterpret_cast<void (*)(void*)>(selfVtable[0x68 / 4]);
     tailFn(self);
 }
 } // namespace lift_00545120
@@ -83,7 +83,7 @@ void __thiscall fn_005453D0(void* self, uintptr_t arg0, uintptr_t arg1) {
         void* target = lift_field<void*>(self, -0x10);
         void** vtable = *reinterpret_cast<void***>(target);
         auto fn = reinterpret_cast<void(__thiscall*)(void*, uintptr_t, uintptr_t)>(
-            vtable[0x9c / sizeof(void*)]);
+            vtable[0x9c / 4]);
         fn(target, arg0, arg1);
         return;
     }
@@ -92,7 +92,7 @@ void __thiscall fn_005453D0(void* self, uintptr_t arg0, uintptr_t arg1) {
         void* target = lift_field<void*>(self, -0x10);
         void** vtable = *reinterpret_cast<void***>(target);
         auto fn = reinterpret_cast<void(__thiscall*)(void*, uintptr_t, uintptr_t)>(
-            vtable[0xa0 / sizeof(void*)]);
+            vtable[0xa0 / 4]);
         fn(target, arg0, arg1);
         return;
     }
@@ -112,12 +112,12 @@ void __thiscall fn_00545440(void* self, uint32_t arg0) {
     // Object at PoseTool+0x88 (read as self-0x10): virtual slot 0xB4 (index 45), arg0 pushed.
     void* field_0x88 = *reinterpret_cast<void**>(poseTool + 0x88);
     void** fieldVtable = *reinterpret_cast<void***>(field_0x88);
-    auto slot45 = reinterpret_cast<void (*)(void*, uint32_t)>(fieldVtable[0xB4 / sizeof(void*)]);
+    auto slot45 = reinterpret_cast<void (*)(void*, uint32_t)>(fieldVtable[0xB4 / 4]);
     slot45(field_0x88, arg0);
 
     // Owning PoseTool's primary vtable slot 0x84 (index 33), no arguments.
     void** poseVtable = *reinterpret_cast<void***>(poseTool);
-    auto slot33 = reinterpret_cast<void (*)(void*)>(poseVtable[0x84 / sizeof(void*)]);
+    auto slot33 = reinterpret_cast<void (*)(void*)>(poseVtable[0x84 / 4]);
     slot33(poseTool);
 }
 } // namespace lift_00545440
@@ -137,7 +137,7 @@ uint32_t __thiscall fn_00545370(void* self, uint32_t arg1, uint32_t arg2) {
     uint8_t* sub = base + 0x254;
     void** vtable = *reinterpret_cast<void***>(sub);
     auto vfunc = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t)>(
-        vtable[0x44 / sizeof(void*)]);
+        vtable[0x44 / 4]);
 
     lift_field<uint32_t>(base, lifted_layout::PoseTool_Fields::kOffset_field_0x350) = 2;
     lift_field<uint8_t>(base, lifted_layout::PoseTool_Fields::kOffset_field_0x338) = 1;
@@ -158,13 +158,13 @@ void __thiscall fn_00545400(void* self, uint32_t arg0, uint32_t arg1, float arg2
     void* owner = lift_field<void*>(self, -0x10);
     void** ownerVtable = *reinterpret_cast<void***>(owner);
     auto slot46 = reinterpret_cast<void(__thiscall*)(void*, uint32_t, uint32_t, float)>(
-        ownerVtable[0xB8 / sizeof(void*)]);
+        ownerVtable[0xB8 / 4]);
     slot46(owner, arg0, arg1, arg2);
 
     // Owning PoseTool (self-0x98): primary vtable slot 0x84 (index 33), no arguments.
     uint8_t* poseTool = static_cast<uint8_t*>(self) - 0x98;
     void** poseVtable = *reinterpret_cast<void***>(poseTool);
-    auto slot33 = reinterpret_cast<void(__thiscall*)(void*)>(poseVtable[0x84 / sizeof(void*)]);
+    auto slot33 = reinterpret_cast<void(__thiscall*)(void*)>(poseVtable[0x84 / 4]);
     slot33(poseTool);
 }
 } // namespace lift_00545400
@@ -222,7 +222,7 @@ uint32_t __thiscall fn_005451E0(void* self) {
     void* obj = lift_field<void*>(self, lifted_layout::PoseTool_Fields::kOffset_obj);
     void** objVtbl = *reinterpret_cast<void***>(obj);
     using VFuncRet = uint32_t(__thiscall*)(void*);
-    return reinterpret_cast<VFuncRet>(objVtbl[0x68 / sizeof(void*)])(obj);
+    return reinterpret_cast<VFuncRet>(objVtbl[0x68 / 4])(obj);
 }
 } // namespace lift_005451E0
 

@@ -368,7 +368,7 @@ uint32_t __thiscall fn_0045FB00(void* self, void* arg1, void* arg2) {
 
         using vfn_t = int32_t(__thiscall*)(void*);
         void** vtable = *reinterpret_cast<void***>(edi);
-        int32_t kind = reinterpret_cast<vfn_t>(vtable[0xF8 / sizeof(void*)])(edi);
+        int32_t kind = reinterpret_cast<vfn_t>(vtable[0xF8 / 4])(edi);
         if (kind == 0 || kind == 3 || kind == 5) {
             reinterpret_cast<str_assign_cstr_t>(mem_00924FD4)(str, "Frame: ");
             append_int(str, lift_field<int32_t>(edi, 0x15C));

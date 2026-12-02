@@ -3923,7 +3923,7 @@ extern uint8_t __fastcall fn_0073A080(void* self, int edx_unused, void* arg)
         } else {
             void* obj_4_cur = lift_field<void*>(self, 0x4);
             void** vtable = lift_field<void**>(obj_4_cur, 0);
-            auto fn_80 = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x80 / sizeof(void*)]);
+            auto fn_80 = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x80 / 4]);
             fn_80(obj_4_cur, 0, node);
         }
 
@@ -4479,7 +4479,7 @@ extern uint8_t __fastcall fn_0073A1D0(void* self, int edx_unused, void* arg)
         } else {
             void* obj_4_cur = lift_field<void*>(self, 0x4);
             void** vtable = lift_field<void**>(obj_4_cur, 0);
-            auto fn_7c = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x7C / sizeof(void*)]);
+            auto fn_7c = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x7C / 4]);
             fn_7c(obj_4_cur, 0, node);
         }
 
@@ -4532,7 +4532,7 @@ extern uint8_t __fastcall fn_0073A120(void* self, int edx_unused, void* arg_unus
         } else {
             void* obj_4_cur = lift_field<void*>(self, 0x4);
             void** vtable = lift_field<void**>(obj_4_cur, 0);
-            auto fn_88 = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x88 / sizeof(void*)]);
+            auto fn_88 = reinterpret_cast<void(__fastcall*)(void*, int, void*)>(vtable[0x88 / 4]);
             fn_88(obj_4_cur, 0, tex);
         }
 
@@ -5509,7 +5509,7 @@ bool __thiscall fn_0073A260(void* self, void* arg1) {
         void* owner = lift_field<void*>(self, 0x4);
         void** vtable = *reinterpret_cast<void***>(owner);
         using RemoveFn = void(__thiscall*)(void*, void*);
-        auto fn = reinterpret_cast<RemoveFn>(vtable[0x84 / sizeof(void*)]);
+        auto fn = reinterpret_cast<RemoveFn>(vtable[0x84 / 4]);
         fn(owner, entry);
     };
 

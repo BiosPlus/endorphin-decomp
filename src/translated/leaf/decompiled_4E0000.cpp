@@ -4322,11 +4322,11 @@ void fn_004E2FE0(void* self) {
 
         std::string s(mem_00A8F2B8);
         using Fn3C = void(__thiscall*)(void*, std::string*);
-        reinterpret_cast<Fn3C>(vtbl[0x3C / sizeof(void*)])(target, &s);
+        reinterpret_cast<Fn3C>(vtbl[0x3C / 4])(target, &s);
 
         using Fn80 = void(__thiscall*)(void*);
         vtbl = *reinterpret_cast<void***>(target);
-        reinterpret_cast<Fn80>(vtbl[0x80 / sizeof(void*)])(target);
+        reinterpret_cast<Fn80>(vtbl[0x80 / 4])(target);
 
         cur += 0x68;
     }
@@ -5032,16 +5032,16 @@ static inline void** vtable_of(void* obj) {
     return *reinterpret_cast<void***>(obj);
 }
 static inline void* call_vslot0_ret(void* obj, size_t slot_off) {
-    return reinterpret_cast<VSlot0RetFn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj);
+    return reinterpret_cast<VSlot0RetFn>(vtable_of(obj)[slot_off / 4])(obj);
 }
 static inline void call_vslot1(void* obj, size_t slot_off, void* arg) {
-    reinterpret_cast<VSlot1Fn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj, arg);
+    reinterpret_cast<VSlot1Fn>(vtable_of(obj)[slot_off / 4])(obj, arg);
 }
 static inline void* call_vslot1_ret(void* obj, size_t slot_off, void* arg) {
-    return reinterpret_cast<VSlot1RetFn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj, arg);
+    return reinterpret_cast<VSlot1RetFn>(vtable_of(obj)[slot_off / 4])(obj, arg);
 }
 static inline void call_vslot2(void* obj, size_t slot_off, void* a, int b) {
-    reinterpret_cast<VSlot2Fn>(vtable_of(obj)[slot_off / sizeof(void*)])(obj, a, b);
+    reinterpret_cast<VSlot2Fn>(vtable_of(obj)[slot_off / 4])(obj, a, b);
 }
 
 // @name NMData::AnimationEventData::configureFromGlobalAndDispatch_004E3DE0
@@ -6049,7 +6049,7 @@ void __thiscall fn_004E6E90(void* self)
     if (listener_9ac != nullptr) {
         using VMethod78 = void(__thiscall*)(void*, void*);
         void** vtbl = *reinterpret_cast<void***>(listener_9ac);
-        reinterpret_cast<VMethod78>(vtbl[0x78 / sizeof(void*)])(listener_9ac, slot_9a8);
+        reinterpret_cast<VMethod78>(vtbl[0x78 / 4])(listener_9ac, slot_9a8);
     }
 
     void* buf_984 = *reinterpret_cast<void**>(base + 0x984);
@@ -8161,7 +8161,7 @@ void* __thiscall fn_004E6940(void* self, uint32_t arg) {
     // Virtual call (vtable slot 0x28) on the object at +0x940.
     void* obj = lift_field<void*>(self, 0x940);
     void** vt = *static_cast<void***>(obj);
-    auto vf = reinterpret_cast<void (__thiscall*)(void*, void*, void*)>(vt[0x28 / sizeof(void*)]);
+    auto vf = reinterpret_cast<void (__thiscall*)(void*, void*, void*)>(vt[0x28 / 4]);
     vf(obj, static_cast<uint8_t*>(self) + 0x19C, static_cast<uint8_t*>(self) + 0x8C4);
 
     DWORD* dst = ext_004E13C0(&frame[0], static_cast<DWORD>(reinterpret_cast<uintptr_t>(self)));
@@ -8170,7 +8170,7 @@ void* __thiscall fn_004E6940(void* self, uint32_t arg) {
     void* cur = reinterpret_cast<void*>(static_cast<uintptr_t>(frame[1]));
     if (cur != nullptr) {
         void** cvt = *static_cast<void***>(cur);
-        auto rel = reinterpret_cast<void (__thiscall*)(void*, void*)>(cvt[0x78 / sizeof(void*)]);
+        auto rel = reinterpret_cast<void (__thiscall*)(void*, void*)>(cvt[0x78 / 4]);
         rel(cur, &frame[0]);
     }
 
@@ -8601,7 +8601,7 @@ extern const char* mem_00A9F1E8;
 template <typename Ret, typename... Args>
 static inline Ret vcall(void* obj, std::size_t byte_off, Args... args) {
     auto** vtbl = *reinterpret_cast<void***>(obj);
-    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtbl[byte_off / sizeof(void*)]);
+    auto fn = reinterpret_cast<Ret(__thiscall*)(void*, Args...)>(vtbl[byte_off / 4]);
     return fn(obj, args...);
 }
 

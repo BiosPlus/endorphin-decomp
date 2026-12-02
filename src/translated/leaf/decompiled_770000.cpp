@@ -6759,7 +6759,7 @@ template <typename Ret, typename... Args>
 static inline Ret vcall_slot(void* obj, size_t byte_offset, Args... args) {
     void** vtbl = *reinterpret_cast<void***>(obj);
     using Fn = Ret(__thiscall*)(void*, Args...);
-    return reinterpret_cast<Fn>(vtbl[byte_offset / sizeof(void*)])(obj, args...);
+    return reinterpret_cast<Fn>(vtbl[byte_offset / 4])(obj, args...);
 }
 
 static inline bool has_writer_error(void* self) {
@@ -7036,7 +7036,7 @@ bool __thiscall fn_0077A880(void* self, void* other) {
     if (ext_007180D0(other) != 0 || ext_007180F0(other) != 0) {
         void* mgr = lift_field<void*>(self, 0x04);
         void** vtbl = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[0x78 / sizeof(void*)])(mgr, target);
+        reinterpret_cast<void(__thiscall*)(void*, void*)>(vtbl[0x78 / 4])(mgr, target);
     }
 
     (static_cast<void>(mat), ext_006D80A0());

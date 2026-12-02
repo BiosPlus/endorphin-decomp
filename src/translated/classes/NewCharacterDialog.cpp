@@ -52,7 +52,7 @@ int fn_0040E040(void* self) {
 
     void** vtbl = *reinterpret_cast<void***>(self);
     using VSlotFn = void (__thiscall*)(void*);
-    reinterpret_cast<VSlotFn>(vtbl[0x168 / sizeof(void*)])(self);
+    reinterpret_cast<VSlotFn>(vtbl[0x168 / 4])(self);
 
     ext_0040AE10(self);
     return result;

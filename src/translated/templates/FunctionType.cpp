@@ -428,7 +428,7 @@ uint32_t fn_005B7320(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     if (R[1] != 0) {
         void** vtbl = *reinterpret_cast<void***>(at(R[1]));
         using Slot70 = void* (*)(void* self, void* out, void* arg);
-        p = reinterpret_cast<Slot70>(vtbl[0x70 / sizeof(void*)])(at(R[1]), &result, R);
+        p = reinterpret_cast<Slot70>(vtbl[0x70 / 4])(at(R[1]), &result, R);
     } else {
         result = 0;
     }
@@ -443,7 +443,7 @@ uint32_t fn_005B7320(void* self, uint32_t a1, uint32_t a2, uint32_t a3) {
     if (tmp != 0) {
         void** vtbl = *reinterpret_cast<void***>(at(tmp));
         using Slot78 = void* (*)(void* self, void* out);
-        reinterpret_cast<Slot78>(vtbl[0x78 / sizeof(void*)])(at(tmp), &tmpCtl);
+        reinterpret_cast<Slot78>(vtbl[0x78 / 4])(at(tmp), &tmpCtl);
     }
 
     // Destroy the sensor-name temporary.

@@ -194,7 +194,7 @@ void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t 
     int32_t ebp = ppi;
     if (flag != 0) {
         void** vt = *reinterpret_cast<void***>(arg1);
-        ebp = reinterpret_cast<VfnInt1>(vt[0x38 / sizeof(void*)])(arg1, fieldValue);
+        ebp = reinterpret_cast<VfnInt1>(vt[0x38 / 4])(arg1, fieldValue);
     }
 
     auto cstrLoad = *reinterpret_cast<CStringLoadFn*>(&mem_0092431C);
@@ -204,11 +204,11 @@ void fn_006B4630(void* self, void* arg1, uint32_t arg2, uint32_t arg3, uint32_t 
     const char* text = cstrGetStr(cstr);
 
     void** vt = *reinterpret_cast<void***>(arg1);
-    reinterpret_cast<VfnStr1>(vt[0x70 / sizeof(void*)])(arg1, text);
+    reinterpret_cast<VfnStr1>(vt[0x70 / 4])(arg1, text);
 
     if (flag != 0) {
         void** vt2 = *reinterpret_cast<void***>(arg1);
-        reinterpret_cast<VfnInt1>(vt2[0x38 / sizeof(void*)])(arg1, ebp);
+        reinterpret_cast<VfnInt1>(vt2[0x38 / 4])(arg1, ebp);
     }
 
     auto cstrDtor = *reinterpret_cast<CStringDtorFn*>(&mem_009242F4);

@@ -5488,7 +5488,7 @@ int fn_007F8550(void* pair, float dt, void* outResult) {
         steps = 1;
     } else if (steps > 50) {
         void** vtable = *reinterpret_cast<void***>(body);
-        ext_007D58E0(static_cast<int32_t>(0), vtable[0xb0 / sizeof(void*)], nullptr);
+        ext_007D58E0(static_cast<int32_t>(0), vtable[0xb0 / 4], nullptr);
         steps = 50;
     }
 

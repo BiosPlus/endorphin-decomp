@@ -290,7 +290,7 @@ void __thiscall EffectorGroup_vfunc_18(void* self) {
             }
             void* elem = *it;
             void** vtable = *reinterpret_cast<void***>(elem);
-            VFunc18 fn = reinterpret_cast<VFunc18>(vtable[0x48 / sizeof(void*)]);
+            VFunc18 fn = reinterpret_cast<VFunc18>(vtable[0x48 / 4]);
             fn(elem);
         }
 
@@ -369,7 +369,7 @@ void __thiscall sub_005F4840(void* this_, void* arg0) {
             void* obj = *cur;
             using VFunc16 = void(__thiscall*)(void*, void*);
             void** vtable = *reinterpret_cast<void***>(obj);
-            VFunc16 fn = reinterpret_cast<VFunc16>(vtable[0x40 / sizeof(void*)]);
+            VFunc16 fn = reinterpret_cast<VFunc16>(vtable[0x40 / 4]);
             fn(obj, arg0);
         }
 

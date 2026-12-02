@@ -4287,7 +4287,7 @@ extern uint32_t mem_00B5E400;
 int32_t __thiscall fn_006C2860(void* self, uint32_t recursive) {
     using VFuncC = void* (__thiscall*)(void*);
     void** vtable = *reinterpret_cast<void***>(self);
-    void* obj = reinterpret_cast<VFuncC>(vtable[0x0C / sizeof(void*)])(self);
+    void* obj = reinterpret_cast<VFuncC>(vtable[0x0C / 4])(self);
 
     uint32_t key = mem_00B5D448;
     int32_t count = 0;
@@ -8805,7 +8805,7 @@ extern void __thiscall fn_006C8560(void* self, uint8_t* out_val, uint32_t /*arg1
 // 0x006C8590: set uint8_t property
 extern void __thiscall fn_006C8590(void* self, const uint8_t* new_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
     auto vtable = lift_field<void**>(self, 0x0);
-    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / 4]);
     uint8_t* cached = &lift_field<uint8_t>(self, 0x80);
     notify(self, 0, 0x14, self, new_val, cached, 0);
 
@@ -8820,7 +8820,7 @@ extern void __thiscall fn_006C8590(void* self, const uint8_t* new_val, uint32_t 
     }
 
     vtable = lift_field<void**>(self, 0x0);
-    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / 4]);
     notify(self, 0, 0x15, self, new_val, nullptr, 0);
 }
 
@@ -8839,7 +8839,7 @@ extern void __thiscall fn_006C85F0(void* self, PropertyValue24* out_val, uint32_
 // 0x006C8690: set 24-byte property
 extern void __thiscall fn_006C8690(void* self, const PropertyValue24* new_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
     auto vtable = lift_field<void**>(self, 0x0);
-    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / 4]);
     auto* cached = &lift_field<PropertyValue24>(self, 0x80);
     notify(self, 0, 0x14, self, new_val, cached, 0);
 
@@ -8861,7 +8861,7 @@ extern void __thiscall fn_006C8690(void* self, const PropertyValue24* new_val, u
     }
 
     vtable = lift_field<void**>(self, 0x0);
-    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / 4]);
     notify(self, 0, 0x15, self, new_val, nullptr, 0);
 }
 
@@ -8878,7 +8878,7 @@ extern void __thiscall fn_006C8740(void* self, double* out_val, uint32_t /*arg1*
 // 0x006C8780: set double property
 extern void __thiscall fn_006C8780(void* self, const double* new_val, uint32_t /*arg1*/, uint32_t /*arg2*/, uint32_t /*arg3*/) {
     auto vtable = lift_field<void**>(self, 0x0);
-    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    auto notify = reinterpret_cast<NotifyFn>(vtable[0x38 / 4]);
     auto* cached = &lift_field<double>(self, 0x80);
     notify(self, 0, 0x14, self, new_val, cached, 0);
 
@@ -8893,7 +8893,7 @@ extern void __thiscall fn_006C8780(void* self, const double* new_val, uint32_t /
     }
 
     vtable = lift_field<void**>(self, 0x0);
-    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / sizeof(void*)]);
+    notify = reinterpret_cast<NotifyFn>(vtable[0x38 / 4]);
     notify(self, 0, 0x15, self, new_val, nullptr, 0);
 }
 
@@ -8909,7 +8909,7 @@ extern void* __thiscall fn_006C87E0(void* self, uint32_t flags) {
 // 0x006C8800: vtable +0x29c thunk
 extern void __thiscall fn_006C8800(void* self) {
     auto vtable = lift_field<void**>(self, 0x0);
-    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x29C / sizeof(void*)]);
+    auto fn = reinterpret_cast<void(__thiscall*)(void*)>(vtable[0x29C / 4]);
     fn(self);
 }
 } // namespace lift_006C8520

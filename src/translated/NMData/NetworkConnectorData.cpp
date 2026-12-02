@@ -184,7 +184,7 @@ void* __thiscall fn_005261F0(void* self, void* out, uint32_t target_str) {
         if (local_obj.f4 != nullptr) {
             using ReleaseFn = void(__thiscall*)(void*, void*);
             void** vtable = *reinterpret_cast<void***>(local_obj.f4);
-            reinterpret_cast<ReleaseFn>(vtable[0x78 / sizeof(void*)])(local_obj.f4, &local_obj.f0);
+            reinterpret_cast<ReleaseFn>(vtable[0x78 / 4])(local_obj.f4, &local_obj.f0);
         }
     };
 

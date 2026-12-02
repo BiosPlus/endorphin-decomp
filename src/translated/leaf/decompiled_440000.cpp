@@ -880,7 +880,7 @@ void fn_0044B290(void* self, void* other) {
 
     using ChildQueryFn = uint32_t(__thiscall*)(void* self);
     void** childVtable = *reinterpret_cast<void***>(child);
-    auto queryFn = reinterpret_cast<ChildQueryFn>(childVtable[0xB8 / sizeof(void*)]);
+    auto queryFn = reinterpret_cast<ChildQueryFn>(childVtable[0xB8 / 4]);
     const uint32_t queryResult = queryFn(child);
 
     const uint32_t flag = (queryResult == 0u) ? 1u : 0u;
@@ -1969,7 +1969,7 @@ using StringEqualFn = unsigned char (__cdecl*)(const void* lhs, const void* rhs)
 
 int fn_0044CCF0(void* self) {
     void** vtable = lift_field<void**>(self, 0x000);
-    auto virtualCheck = reinterpret_cast<VirtualBoolFn>(vtable[0x28 / sizeof(void*)]);
+    auto virtualCheck = reinterpret_cast<VirtualBoolFn>(vtable[0x28 / 4]);
     if (virtualCheck(self) != 0) {
         return 0;
     }
@@ -2254,7 +2254,7 @@ extern void sub_0044B5E0(void* self) {
         return;
     }
 
-    // vtable slot 0x1d8 / sizeof(void*) on 32-bit = index 118
+    // vtable slot 0x1d8 / 4 on 32-bit = index 118
     void* lock = reinterpret_cast<VCallRet>(vtable_of(obj)[0x1d8 / 4])(obj);
 
     ext_0065C640(lock);
@@ -2515,7 +2515,7 @@ void fn_0044BC60(void* self) {
     }
 
     void** const vtbl = *reinterpret_cast<void***>(obj);
-    auto vfn = reinterpret_cast<VirtualOutFn>(vtbl[0xA8 / sizeof(void*)]);
+    auto vfn = reinterpret_cast<VirtualOutFn>(vtbl[0xA8 / 4]);
     vfn(obj, tmp);
 
     auto dtor = reinterpret_cast<StringDtorFn>(static_cast<uintptr_t>(mem_00924FF4));

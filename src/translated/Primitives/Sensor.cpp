@@ -136,7 +136,7 @@ float __thiscall fn_0053D870(void* self, uint32_t arg) {
     void* obj3c = lift_field<void*>(self, lifted_layout::Primitives_Sensor_Fields::kOffset_ownedObject);
     if (obj3c != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj3c);
-        auto child = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl[0x58 / sizeof(void*)]);
+        auto child = reinterpret_cast<void(__thiscall*)(void*, uint32_t)>(vtbl[0x58 / 4]);
         child(obj3c, arg);
     }
 

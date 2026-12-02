@@ -77,7 +77,7 @@ intptr_t fn_00493E00(void* self) {
     void* obj = *reinterpret_cast<void**>(self);                       // mov ecx,[ecx]
     void** vtable = *reinterpret_cast<void***>(obj);                   // mov eax,[ecx]
     VirtualFn target = reinterpret_cast<VirtualFn>(
-        vtable[0xB4 / sizeof(void*)]);                                 // mov edx,[eax+0xB4]
+        vtable[0xB4 / 4]);                                 // mov edx,[eax+0xB4]
     return target(obj);                                                // jmp edx
 }
 } // namespace lift_00493E00
@@ -312,7 +312,7 @@ void fn_00493EC0(void* self) {
     // vtable = *child; slot = vtable[0x1CC / 4]; tail-jump to slot with child as this.
     void** const vtable = *reinterpret_cast<void***>(child);
     using VMethod = void (*)(void* self_obj);
-    auto method = reinterpret_cast<VMethod>(vtable[0x1CC / sizeof(void*)]);
+    auto method = reinterpret_cast<VMethod>(vtable[0x1CC / 4]);
     method(child);
 }
 } // namespace lift_00493EC0

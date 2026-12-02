@@ -19,7 +19,7 @@ void __thiscall fn_006A0460(void* this_ptr) {
     void* target = lift_field<void*>(self, lifted_layout::Commands_ChangePropertyCommand_Fields::kOffset_field_0x14);
     void** vtable = *reinterpret_cast<void***>(target);
     using VFuncA4 = void(__thiscall*)(void*, void*, void*);
-    auto vfunc = reinterpret_cast<VFuncA4>(vtable[0xA4 / sizeof(void*)]);
+    auto vfunc = reinterpret_cast<VFuncA4>(vtable[0xA4 / 4]);
     vfunc(target, self + 0x10, self + 0x20);
 }
 } // namespace lift_006A0460
@@ -37,7 +37,7 @@ void __thiscall fn_006A04E0(void* self) {
     void* obj = lift_field<void*>(base, lifted_layout::Commands_ChangePropertyCommand_Fields::kOffset_field_0x14);
     void** vtable = *reinterpret_cast<void***>(obj);
     using Fn = void(__thiscall*)(void*, void*, void*);
-    Fn fn = reinterpret_cast<Fn>(vtable[0xA4 / sizeof(void*)]);
+    Fn fn = reinterpret_cast<Fn>(vtable[0xA4 / 4]);
     fn(obj, base + 0x10, base + 0x18);
 }
 } // namespace lift_006A04E0

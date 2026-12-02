@@ -102,7 +102,7 @@ extern void __thiscall fn_00645520(void* self, const void* src) {
     // Virtual call: joint->vtable[0xBC / 4](src)
     void** vtbl = *reinterpret_cast<void***>(joint);
     using SlotFn = void(__thiscall*)(void*, const void*);
-    reinterpret_cast<SlotFn>(vtbl[0xBC / sizeof(void*)])(joint, src);
+    reinterpret_cast<SlotFn>(vtbl[0xBC / 4])(joint, src);
 
     // Copy 16 dwords (64 bytes) from src to joint +0x1C.
     std::memcpy(&lift_field<uint32_t>(joint, 0x1C), src, 0x40);
@@ -112,7 +112,7 @@ extern void __thiscall fn_00645520(void* self, const void* src) {
         // Virtual call: target->vtable[0xC / 4]() returning a 32-bit value.
         void** tvtbl = *reinterpret_cast<void***>(target);
         using ValueFn = uint32_t(__thiscall*)(void*);
-        uint32_t value = reinterpret_cast<ValueFn>(tvtbl[0xC / sizeof(void*)])(target);
+        uint32_t value = reinterpret_cast<ValueFn>(tvtbl[0xC / 4])(target);
         ext_0067E990(const_cast<void*>(src), value);
     }
 }

@@ -13,13 +13,13 @@ void fn_006A09C0(void* self, void* ctx) {
     void* left = lift_field<void*>(self, lifted_layout::ExprParser_Operators_NotEquals_Fields::kOffset_field_0x04);
     void* const* vtbl = *static_cast<void* const* const*>(left);
 
-    auto eval = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(vtbl[0xA8 / sizeof(void*)]);
+    auto eval = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(vtbl[0xA8 / 4]);
     const uint8_t result = eval(left, self, ctx);
     const uint32_t negated = (result == 0) ? 1u : 0u;
 
     // The original stores the byte into the stack slot of arg1 and reads it back as a
     // dword; only the low byte (the bool) is meaningful to the callee.
-    auto apply = reinterpret_cast<void (*)(void*, void*, uint32_t)>(vtbl[0x24 / sizeof(void*)]);
+    auto apply = reinterpret_cast<void (*)(void*, void*, uint32_t)>(vtbl[0x24 / 4]);
     apply(left, self, negated);
 }
 

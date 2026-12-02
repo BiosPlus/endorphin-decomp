@@ -149,7 +149,7 @@ template <typename R, typename... Args>
 static inline R vslot(void* obj, size_t byteOffset, Args... args) {
     void* const* vtbl = *reinterpret_cast<void* const* const*>(obj);
     using Fn = R (*)(void*, Args...);
-    Fn fn = reinterpret_cast<Fn>(vtbl[byteOffset / sizeof(void*)]);
+    Fn fn = reinterpret_cast<Fn>(vtbl[byteOffset / 4]);
     return fn(obj, args...);
 }
 

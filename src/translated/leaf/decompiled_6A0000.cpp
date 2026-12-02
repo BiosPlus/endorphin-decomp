@@ -2877,7 +2877,7 @@ extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) 
 
     void** item_vtbl = *reinterpret_cast<void***>(item);
     typedef void(__thiscall* vfunc_14_t)(void*, uint32_t, uint32_t);
-    reinterpret_cast<vfunc_14_t>(item_vtbl[0x14 / sizeof(void*)])(item, 0, 1);
+    reinterpret_cast<vfunc_14_t>(item_vtbl[0x14 / 4])(item, 0, 1);
 
     void* cstr_val = nullptr;
     typedef void(__thiscall* cstr_ctor_t)(void*, const char*);
@@ -2885,7 +2885,7 @@ extern void __thiscall fn_006ADD30(void* self, const char* arg1, uint32_t arg2) 
 
     item_vtbl = *reinterpret_cast<void***>(item);
     typedef void(__thiscall* vfunc_0c_t)(void*, void*);
-    reinterpret_cast<vfunc_0c_t>(item_vtbl[0x0C / sizeof(void*)])(item, cstr_val);
+    reinterpret_cast<vfunc_0c_t>(item_vtbl[0x0C / 4])(item, cstr_val);
 
     uint8_t str1[28] = {};
     typedef void*(__thiscall* stdstr_ctor_cstr_t)(void*, const char*);
@@ -4222,7 +4222,7 @@ void __thiscall fn_006AA2E0(void* self) {
 
     using VFn = uint32_t(__thiscall*)(void*, AdjustedRecord, void*);
     void** vtable = *reinterpret_cast<void***>(widget);
-    auto fn = reinterpret_cast<VFn>(vtable[0x14 / sizeof(void*)]);
+    auto fn = reinterpret_cast<VFn>(vtable[0x14 / 4]);
     lift_field<uint32_t>(self, 0x100) = fn(widget, finalRect, obj);
 }
 } // namespace lift_006AA2E0
@@ -4316,7 +4316,7 @@ int32_t __thiscall fn_006AB710(void* self, void* pWnd, uint32_t nHitTest, uint32
     if (owner != nullptr) {
         using VFunc = int32_t(__thiscall*)(void*, POINT*);
         VFunc* vtable = *reinterpret_cast<VFunc**>(owner);
-        if (vtable[0x24 / sizeof(void*)](owner, &pt) != 0) {
+        if (vtable[0x24 / 4](owner, &pt) != 0) {
             return 1;
         }
     }

@@ -734,7 +734,7 @@ extern void* __fastcall fn_00699870(void* self, int edx_unused, const void* src)
     if (obj != nullptr) {
         // Vtable slot 0x70 on the object; the result points at the value to copy.
         void** vtbl = *static_cast<void***>(obj);
-        auto getSlot = reinterpret_cast<VirtualGetSlot70Fn>(vtbl[0x70 / sizeof(void*)]);
+        auto getSlot = reinterpret_cast<VirtualGetSlot70Fn>(vtbl[0x70 / 4]);
         void* out_slot = const_cast<void*>(src);
         void* result = getSlot(obj, 0, &out_slot, const_cast<void*>(sub));
         lift_field<uint32_t>(self, 0x8) = lift_field<const uint32_t>(result, 0x0);
@@ -1324,7 +1324,7 @@ extern void* __cdecl fn_006996C0(void* obj) {
     void* ecx = *reinterpret_cast<void**>(esi + 4);
     void** vtable = *reinterpret_cast<void***>(ecx);
     using vfn_t = void* (__thiscall*)(void* self, void* arg);
-    vfn_t fn = reinterpret_cast<vfn_t>(vtable[0x60 / sizeof(void*)]);
+    vfn_t fn = reinterpret_cast<vfn_t>(vtable[0x60 / 4]);
     void* res = fn(ecx, esi);
     return ext_006A6E9E(res, 0, reinterpret_cast<void*>(0x00A2E2F8), reinterpret_cast<void*>(0x00AA3D80), 0);
 }
@@ -2442,7 +2442,7 @@ void* fn_00699BD0(void* first, void* last, void* dest) {
             void* oldObj = lift_field<void*>(dst, 0x28);
             if (oldObj != nullptr) {
                 void** vtbl = *static_cast<void***>(oldObj);
-                auto release = reinterpret_cast<SlotReleaseFn>(vtbl[0x78 / sizeof(void*)]);
+                auto release = reinterpret_cast<SlotReleaseFn>(vtbl[0x78 / 4]);
                 release(oldObj, dstSlot);
             }
 
@@ -2454,7 +2454,7 @@ void* fn_00699BD0(void* first, void* last, void* dest) {
             void* newSlot = nullptr;
             if (srcObj != nullptr) {
                 void** vtbl = *static_cast<void***>(srcObj);
-                auto clone = reinterpret_cast<SlotCloneFn>(vtbl[0x70 / sizeof(void*)]);
+                auto clone = reinterpret_cast<SlotCloneFn>(vtbl[0x70 / 4]);
                 void* tmp = nullptr;
                 void** ret = clone(srcObj, &tmp, srcSlot);
                 newSlot = *ret;
@@ -3365,7 +3365,7 @@ void fn_00699D50(void* dst, uint32_t count, const void* src) {
                 uint32_t value = 0;
                 if (lift_field<uint32_t>(const_cast<void*>(src), 0x28) != 0) {
                     void** vtbl = *reinterpret_cast<void***>(obj);
-                    auto fn = reinterpret_cast<VirtGetFn>(vtbl[0x70 / sizeof(void*)]);
+                    auto fn = reinterpret_cast<VirtGetFn>(vtbl[0x70 / 4]);
                     uint32_t localOut = 0;
                     void* embedded = reinterpret_cast<uint8_t*>(const_cast<void*>(src)) + 0x24;
                     void* ret = fn(obj, &localOut, embedded);
@@ -8127,7 +8127,7 @@ void __thiscall fn_0069C760(void* self, void* out) {
         void* target = lift_field<void*>(item, 0x28);
         using FnGetByte = char (__thiscall*)(void*);
         void** vtable = *reinterpret_cast<void***>(target);
-        FnGetByte fn = reinterpret_cast<FnGetByte>(vtable[0x30 / sizeof(void*)]);
+        FnGetByte fn = reinterpret_cast<FnGetByte>(vtable[0x30 / 4]);
         char b = fn(target);
         ext_00698EC0(buf, b);
     }

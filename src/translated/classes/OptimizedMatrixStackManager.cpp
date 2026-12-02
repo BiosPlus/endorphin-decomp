@@ -57,7 +57,7 @@ uint32_t fn_0054E9B0(void* self) {
     // Load vtable[5] (byte offset 0x14, matching the 32-bit layout of the original binary).
     void** vtbl = *reinterpret_cast<void***>(object);
     using VirtualFn = uint32_t (*)(void* self);
-    VirtualFn fn = reinterpret_cast<VirtualFn>(vtbl[0x14 / sizeof(void*)]);
+    VirtualFn fn = reinterpret_cast<VirtualFn>(vtbl[0x14 / 4]);
 
     return fn(target);
 }

@@ -1803,7 +1803,7 @@ extern void __fastcall fn_007287E0(void* self, void* /*edx*/, const char* text) 
 
     using CheckFn = uint8_t(__thiscall*)(void*);
     void** vtable = *reinterpret_cast<void***>(stream);
-    if (!reinterpret_cast<CheckFn>(vtable[0x2c / sizeof(void*)])(stream)) {
+    if (!reinterpret_cast<CheckFn>(vtable[0x2c / 4])(stream)) {
         ext_006E7440(status, 3);
         return;
     }
@@ -1814,21 +1814,21 @@ extern void __fastcall fn_007287E0(void* self, void* /*edx*/, const char* text) 
         if (text[0] != '\0') {
             stream = lift_field<void*>(self, 0x10);
             vtable = *reinterpret_cast<void***>(stream);
-            reinterpret_cast<WriteFn>(vtable[0x3c / sizeof(void*)])(stream, reinterpret_cast<const char*>(0xaad0c0));
+            reinterpret_cast<WriteFn>(vtable[0x3c / 4])(stream, reinterpret_cast<const char*>(0xaad0c0));
 
             stream = lift_field<void*>(self, 0x10);
             vtable = *reinterpret_cast<void***>(stream);
-            reinterpret_cast<WriteFn>(vtable[0x3c / sizeof(void*)])(stream, text);
+            reinterpret_cast<WriteFn>(vtable[0x3c / 4])(stream, text);
         }
         stream = lift_field<void*>(self, 0x10);
         vtable = *reinterpret_cast<void***>(stream);
-        reinterpret_cast<WriteFn>(vtable[0x3c / sizeof(void*)])(stream, reinterpret_cast<const char*>(0xaad034));
+        reinterpret_cast<WriteFn>(vtable[0x3c / 4])(stream, reinterpret_cast<const char*>(0xaad034));
     }
 
     stream = lift_field<void*>(self, 0x10);
     vtable = *reinterpret_cast<void***>(stream);
     using StatusFn = int32_t(__thiscall*)(void*);
-    if (reinterpret_cast<StatusFn>(vtable[0x30 / sizeof(void*)])(stream) != 0) {
+    if (reinterpret_cast<StatusFn>(vtable[0x30 / 4])(stream) != 0) {
         ext_006E7440(status, 0xb);
     }
 }
@@ -1857,30 +1857,30 @@ extern void fn_00724C60(void* self) {
         using WriteFn = void(__thiscall*)(void*, const void*, uint32_t);
         void* obj = lift_field<void*>(self, 0x10);
         void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, reinterpret_cast<const void*>(0x00AACDF4), 0x14);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / 4])(obj, reinterpret_cast<const void*>(0x00AACDF4), 0x14);
 
         obj = lift_field<void*>(self, 0x10);
         vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &b6, 1);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / 4])(obj, &b6, 1);
 
         obj = lift_field<void*>(self, 0x10);
         vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &b7, 1);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / 4])(obj, &b7, 1);
 
         obj = lift_field<void*>(self, 0x10);
         vtbl = *reinterpret_cast<void***>(obj);
         b5 = 0;
-        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &b5, 1);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / 4])(obj, &b5, 1);
 
         obj = lift_field<void*>(self, 0x10);
         vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<WriteFn>(vtbl[0x1c / sizeof(void*)])(obj, &val, 4);
+        reinterpret_cast<WriteFn>(vtbl[0x1c / 4])(obj, &val, 4);
     }
 
     void* obj = lift_field<void*>(self, 0x10);
     void** vtbl = *reinterpret_cast<void***>(obj);
     using CheckFn = int(__thiscall*)(void*);
-    if (reinterpret_cast<CheckFn>(vtbl[0x30 / sizeof(void*)])(obj) != 0) {
+    if (reinterpret_cast<CheckFn>(vtbl[0x30 / 4])(obj) != 0) {
         ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0xef0, static_cast<DWORD>(0xb));
     }
 }
@@ -4486,7 +4486,7 @@ bool __thiscall fn_00723950(void* self) {
 
     using StreamCheckFn = bool(__thiscall*)(void*);
     auto** vtable = *reinterpret_cast<void***>(stream);
-    if (!reinterpret_cast<StreamCheckFn>(vtable[0x2C / sizeof(void*)])(stream)) {
+    if (!reinterpret_cast<StreamCheckFn>(vtable[0x2C / 4])(stream)) {
         return true;
     }
 
@@ -5073,7 +5073,7 @@ namespace {
 inline void** vtblOf(void* obj) { return *reinterpret_cast<void***>(obj); }
 template <class F>
 inline F vslot(void* obj, size_t byteOff) {
-    return reinterpret_cast<F>(vtblOf(obj)[byteOff / sizeof(void*)]);
+    return reinterpret_cast<F>(vtblOf(obj)[byteOff / 4]);
 }
 using VRetU8  = uint8_t (__thiscall*)(void*);
 using VRetU32 = uint32_t (__thiscall*)(void*);
@@ -6071,7 +6071,7 @@ extern uint8_t __thiscall fn_00725940(void* self) {
 
             using VFn20 = void (__thiscall*)(void*, int32_t, int32_t);
             VFn20* vtbl = *reinterpret_cast<VFn20**>(stream);
-            vtbl[0x20 / sizeof(void*)](stream, 2, -13);
+            vtbl[0x20 / 4](stream, 2, -13);
 
             ext_00725650(self);
             ext_007289E0(self);
@@ -6216,12 +6216,12 @@ extern uint8_t __thiscall fn_00723920(void* self) {
     void* child = lift_field<void*>(self, 0x10);
     if (child != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(child);
-        uint8_t ready = reinterpret_cast<BoolFn>(vtbl[0x2c / sizeof(void*)])(child); // vtable +0x2c
+        uint8_t ready = reinterpret_cast<BoolFn>(vtbl[0x2c / 4])(child); // vtable +0x2c
         if (ready != 0) {
             ext_00725940(self);
             child = lift_field<void*>(self, 0x10);
             void** vtbl2 = *reinterpret_cast<void***>(child);
-            reinterpret_cast<VoidFn>(vtbl2[0x10 / sizeof(void*)])(child); // vtable +0x10
+            reinterpret_cast<VoidFn>(vtbl2[0x10 / 4])(child); // vtable +0x10
         }
     }
     ext_00723A40(self);
@@ -7598,7 +7598,7 @@ void* __thiscall fn_006E7410(void* self, uint32_t arg1, uint32_t arg2);
 extern uint8_t __thiscall fn_00724670(void* self, void* cameraInfo) {
     void* stream = lift_field<void*>(self, 0x10);
     auto vtbl = *reinterpret_cast<void***>(stream);
-    auto openCheck = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtbl[0x2c / sizeof(void*)]);
+    auto openCheck = reinterpret_cast<uint8_t(__thiscall*)(void*)>(vtbl[0x2c / 4]);
     if (!openCheck(stream)) {
         int32_t filename = ext_006E7460(reinterpret_cast<char*>(self) + 0xfc);
         char buf[1024];
@@ -7637,7 +7637,7 @@ extern uint8_t __thiscall fn_00724670(void* self, void* cameraInfo) {
 
         stream = lift_field<void*>(self, 0x10);
         vtbl = *reinterpret_cast<void***>(stream);
-        auto getPos = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtbl[0x24 / sizeof(void*)]);
+        auto getPos = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtbl[0x24 / 4]);
         uint32_t pos = getPos(stream);
 
         void* encStream = ext_006A5C62(0x1198);
@@ -7655,13 +7655,13 @@ extern uint8_t __thiscall fn_00724670(void* self, void* cameraInfo) {
 
     stream = lift_field<void*>(self, 0x10);
     vtbl = *reinterpret_cast<void***>(stream);
-    auto getStatus = reinterpret_cast<int32_t(__thiscall*)(void*)>(vtbl[0x30 / sizeof(void*)]);
+    auto getStatus = reinterpret_cast<int32_t(__thiscall*)(void*)>(vtbl[0x30 / 4]);
     if (getStatus(stream) != 0) {
         ext_006E7440(reinterpret_cast<char*>(self) + 0xef0, 11);
         return 0;
     }
 
-    auto getPos2 = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtbl[0x24 / sizeof(void*)]);
+    auto getPos2 = reinterpret_cast<uint32_t(__thiscall*)(void*)>(vtbl[0x24 / 4]);
     uint32_t pos2 = getPos2(stream);
     void* arr1 = reinterpret_cast<char*>(self) + 0x194;
     lift_field<int32_t>(self, 0x1c4) = ext_006D2170(arr1, *reinterpret_cast<int32_t*>(arr1), &pos2);
@@ -8078,12 +8078,12 @@ using VSlot2Fn = void (__thiscall*)(void* self, int32_t arg1, const char* arg2);
 
 static inline uint8_t call_vslot_0x2c(void* obj) {
     void** vt = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<VSlot0Fn>(vt[0x2C / sizeof(void*)])(obj);
+    return reinterpret_cast<VSlot0Fn>(vt[0x2C / 4])(obj);
 }
 
 static inline void call_vslot_0x08(void* obj, int32_t arg1, const char* arg2) {
     void** vt = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<VSlot2Fn>(vt[0x08 / sizeof(void*)])(obj, arg1, arg2);
+    reinterpret_cast<VSlot2Fn>(vt[0x08 / 4])(obj, arg1, arg2);
 }
 
 // @name FbxImporter::openFile_00723490
@@ -9603,29 +9603,29 @@ void* __thiscall sub_007290D0(void* self, void* arg) {
     void* gridObj = ext_00792600(lift_field<uint32_t>(arg, 0x1a8), lift_field<uint32_t>(arg, 0x1ac));
     void** vtable = *reinterpret_cast<void***>(gridObj);
 
-    reinterpret_cast<VfnBool>(vtable[0x08 / sizeof(void*)])(
+    reinterpret_cast<VfnBool>(vtable[0x08 / 4])(
         gridObj, lift_field<uint8_t>(arg, 0x1c0) != 0 ? 1 : 0);
-    reinterpret_cast<VfnBool>(vtable[0x0c / sizeof(void*)])(
+    reinterpret_cast<VfnBool>(vtable[0x0c / 4])(
         gridObj, lift_field<uint8_t>(arg, 0x1c1) != 0 ? 1 : 0);
-    reinterpret_cast<VfnU32>(vtable[0x10 / sizeof(void*)])(
+    reinterpret_cast<VfnU32>(vtable[0x10 / 4])(
         gridObj, lift_field<uint32_t>(arg, 0x1b8));
-    reinterpret_cast<VfnU32>(vtable[0x14 / sizeof(void*)])(
+    reinterpret_cast<VfnU32>(vtable[0x14 / 4])(
         gridObj, lift_field<uint32_t>(arg, 0x1bc));
 
     int32_t argVal = ext_006DEEC0(arg);
-    reinterpret_cast<VfnI32x3>(vtable[0x40 / sizeof(void*)])(
+    reinterpret_cast<VfnI32x3>(vtable[0x40 / 4])(
         gridObj, argVal, lift_field<int32_t>(arg, 0x1b0), lift_field<int32_t>(arg, 0x1b4));
 
-    int32_t dim1 = reinterpret_cast<VfnGetI32>(vtable[0x30 / sizeof(void*)])(gridObj);
-    int32_t dim2 = reinterpret_cast<VfnGetI32>(vtable[0x2c / sizeof(void*)])(gridObj);
+    int32_t dim1 = reinterpret_cast<VfnGetI32>(vtable[0x30 / 4])(gridObj);
+    int32_t dim2 = reinterpret_cast<VfnGetI32>(vtable[0x2c / 4])(gridObj);
     ext_006D7970(rebuilt, static_cast<uint32_t>(dim1 * dim2));
     ext_006D7990(rebuilt, static_cast<int32_t>(0));
 
     int32_t rebuiltVal = ext_006DEEC0(rebuilt);
-    reinterpret_cast<VfnI32>(vtable[0x28 / sizeof(void*)])(gridObj, rebuiltVal);
+    reinterpret_cast<VfnI32>(vtable[0x28 / 4])(gridObj, rebuiltVal);
 
     int32_t nestedVal = ext_006D7AA0(rebuilt);
-    reinterpret_cast<VfnI32>(vtable[0x34 / sizeof(void*)])(gridObj, nestedVal);
+    reinterpret_cast<VfnI32>(vtable[0x34 / 4])(gridObj, nestedVal);
 
     (static_cast<void>(rebuilt), ext_007299C0(self));
     (static_cast<void>(rebuilt), ext_00729A00(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self))));
@@ -9635,14 +9635,14 @@ void* __thiscall sub_007290D0(void* self, void* arg) {
     uint8_t localBuf[0x38];
     ext_0078D260(localBuf + 8, count1, count2);
 
-    reinterpret_cast<VfnPtr>(vtable[0x04 / sizeof(void*)])(gridObj, localBuf);
+    reinterpret_cast<VfnPtr>(vtable[0x04 / 4])(gridObj, localBuf);
 
     ext_0072A750(self, arg, rebuilt, gridObj,
                  lift_field<int32_t>(arg, 0x1b0), lift_field<int32_t>(arg, 0x1b4));
     ext_0072A850(self, arg, rebuilt, localBuf);
 
-    int32_t uDim = reinterpret_cast<VfnGetI32>(vtable[0x30 / sizeof(void*)])(gridObj);
-    int32_t vDim = reinterpret_cast<VfnGetI32>(vtable[0x2c / sizeof(void*)])(gridObj);
+    int32_t uDim = reinterpret_cast<VfnGetI32>(vtable[0x30 / 4])(gridObj);
+    int32_t vDim = reinterpret_cast<VfnGetI32>(vtable[0x2c / 4])(gridObj);
     (static_cast<void>(0), ext_00729A60(self, rebuilt, static_cast<int32_t>(reinterpret_cast<uintptr_t>(gridObj)), vDim, static_cast<uint8_t>(uDim)));
 
     ext_006DE130(gridObj, 0);
@@ -9697,37 +9697,37 @@ int32_t __thiscall fn_00729280(void* self, void* arg) {
         lift_field<uint32_t>(arg, 0x1AC)
     );
 
-    reinterpret_cast<VSlot08Fn>(vtable_of(builder)[0x08 / sizeof(void*)])(
+    reinterpret_cast<VSlot08Fn>(vtable_of(builder)[0x08 / 4])(
         builder,
         (lift_field<int32_t>(arg, 0x1C0) == 2) ? 0 : 1
     );
-    reinterpret_cast<VSlot0CFn>(vtable_of(builder)[0x0C / sizeof(void*)])(
+    reinterpret_cast<VSlot0CFn>(vtable_of(builder)[0x0C / 4])(
         builder,
         (lift_field<int32_t>(arg, 0x1C4) == 2) ? 0 : 1
     );
-    reinterpret_cast<VSlot10Fn>(vtable_of(builder)[0x10 / sizeof(void*)])(
+    reinterpret_cast<VSlot10Fn>(vtable_of(builder)[0x10 / 4])(
         builder,
         lift_field<uint32_t>(arg, 0x1B8)
     );
-    reinterpret_cast<VSlot14Fn>(vtable_of(builder)[0x14 / sizeof(void*)])(
+    reinterpret_cast<VSlot14Fn>(vtable_of(builder)[0x14 / 4])(
         builder,
         lift_field<uint32_t>(arg, 0x1BC)
     );
 
     int32_t arg_data = ext_006DEEC0(arg);
-    reinterpret_cast<VSlot40Fn>(vtable_of(builder)[0x40 / sizeof(void*)])(
+    reinterpret_cast<VSlot40Fn>(vtable_of(builder)[0x40 / 4])(
         builder,
         arg_data,
         lift_field<uint32_t>(arg, 0x1B0),
         lift_field<uint32_t>(arg, 0x1B4)
     );
 
-    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / 4])(
         builder,
         1,
         static_cast<uintptr_t>(ext_00718010(arg))
     );
-    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / 4])(
         builder,
         2,
         static_cast<uintptr_t>(ext_00718020(arg))
@@ -9748,27 +9748,27 @@ int32_t __thiscall fn_00729280(void* self, void* arg) {
         }
     }
 
-    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / 4])(
         builder,
         0,
         reinterpret_cast<uintptr_t>(buf1)
     );
-    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / sizeof(void*)])(
+    reinterpret_cast<VSlot44Fn>(vtable_of(builder)[0x44 / 4])(
         builder,
         5,
         reinterpret_cast<uintptr_t>(buf2)
     );
 
-    int32_t dim_y = reinterpret_cast<VSlot30Fn>(vtable_of(builder)[0x30 / sizeof(void*)])(builder);
-    int32_t dim_x = reinterpret_cast<VSlot2CFn>(vtable_of(builder)[0x2C / sizeof(void*)])(builder);
+    int32_t dim_y = reinterpret_cast<VSlot30Fn>(vtable_of(builder)[0x30 / 4])(builder);
+    int32_t dim_x = reinterpret_cast<VSlot2CFn>(vtable_of(builder)[0x2C / 4])(builder);
     ext_006D7970(result_obj, static_cast<uint32_t>(dim_y * dim_x));
     ext_006D7990(result_obj, static_cast<int32_t>(0));
 
-    reinterpret_cast<VSlot28Fn>(vtable_of(builder)[0x28 / sizeof(void*)])(
+    reinterpret_cast<VSlot28Fn>(vtable_of(builder)[0x28 / 4])(
         builder,
         ext_006DEEC0(result_obj)
     );
-    reinterpret_cast<VSlot34Fn>(vtable_of(builder)[0x34 / sizeof(void*)])(
+    reinterpret_cast<VSlot34Fn>(vtable_of(builder)[0x34 / 4])(
         builder,
         ext_006D7AA0(result_obj)
     );
@@ -9778,7 +9778,7 @@ int32_t __thiscall fn_00729280(void* self, void* arg) {
 
     TwoPointerBuffers00729280 twobuf{};
     ext_0078D260(&twobuf, ext_006D7A90(arg), ext_006D7A90(result_obj));
-    reinterpret_cast<VSlot04Fn>(vtable_of(builder)[0x04 / sizeof(void*)])(builder, &twobuf);
+    reinterpret_cast<VSlot04Fn>(vtable_of(builder)[0x04 / 4])(builder, &twobuf);
 
     ext_0072A750(
         self,
@@ -9790,8 +9790,8 @@ int32_t __thiscall fn_00729280(void* self, void* arg) {
     );
     ext_0072A850(self, arg, result_obj, &twobuf);
 
-    int32_t u_count = reinterpret_cast<VSlot2CFn>(vtable_of(builder)[0x2C / sizeof(void*)])(builder);
-    int32_t v_count = reinterpret_cast<VSlot30Fn>(vtable_of(builder)[0x30 / sizeof(void*)])(builder);
+    int32_t u_count = reinterpret_cast<VSlot2CFn>(vtable_of(builder)[0x2C / 4])(builder);
+    int32_t v_count = reinterpret_cast<VSlot30Fn>(vtable_of(builder)[0x30 / 4])(builder);
     (static_cast<void>(0), ext_00729A60(self, result_obj, static_cast<int32_t>(reinterpret_cast<uintptr_t>(builder)), u_count, static_cast<uint8_t>(v_count)));
 
     ext_006DE130(builder, 0);
@@ -10076,7 +10076,7 @@ extern void* mem_00B60288;
 template <typename R = void, typename... Args>
 static inline R vcall(void* obj, std::size_t byte_offset, Args... args) {
     auto** vtbl = *reinterpret_cast<void***>(obj);
-    auto fn = reinterpret_cast<R(__thiscall*)(void*, Args...)>(vtbl[byte_offset / sizeof(void*)]);
+    auto fn = reinterpret_cast<R(__thiscall*)(void*, Args...)>(vtbl[byte_offset / 4]);
     return fn(obj, args...);
 }
 

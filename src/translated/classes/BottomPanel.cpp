@@ -13,9 +13,9 @@ namespace lift_004086A0 {
 uint32_t fn_004086A0(void* self, uint32_t unk_arg, uint16_t arg16) {
     // Read the vtable pointer stored at the start of the object.
     void* vtable = lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_vptr);
-    // Slot at +0x174 is vtable entry index 93 (0x174 / sizeof(void*) on 32-bit).
+    // Slot at +0x174 is vtable entry index 93 (0x174 / 4 on 32-bit).
     auto target = reinterpret_cast<uint32_t (*)(void*, uint32_t, uint32_t)>(
-        reinterpret_cast<void* const*>(vtable)[0x174 / sizeof(void*)]);
+        reinterpret_cast<void* const*>(vtable)[0x174 / 4]);
     // Forward with the 16-bit argument zero-extended to a 32-bit value.
     return target(self, unk_arg, static_cast<uint32_t>(arg16));
 }
@@ -158,7 +158,7 @@ void __thiscall fn_00407A20(void* self) {
     void* obj0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B30()));
     void* sub0 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00468660(obj0)));
     void** sub0Vtbl = lift_field<void**>(sub0, 0x0);
-    int32_t val0 = reinterpret_cast<Vfunc0x9CFn>(sub0Vtbl[0x9C / sizeof(void*)])(sub0);
+    int32_t val0 = reinterpret_cast<Vfunc0x9CFn>(sub0Vtbl[0x9C / 4])(sub0);
 
     alignas(4) uint8_t strBuf[4];
     cstrCtor(strBuf);
@@ -170,14 +170,14 @@ void __thiscall fn_00407A20(void* self) {
     int32_t tmp = 0;
     void* obj1 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** obj1Vtbl = lift_field<void**>(obj1, 0x0);
-    reinterpret_cast<VfuncOutIntFn>(obj1Vtbl[0x6C / sizeof(void*)])(obj1, &tmp);
+    reinterpret_cast<VfuncOutIntFn>(obj1Vtbl[0x6C / 4])(obj1, &tmp);
     cstrFormatInt(strBuf, lit_929f48, tmp);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x144, cstrGetStr(strBuf));
     updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd1));
 
     void* obj2 = reinterpret_cast<void*>(static_cast<uintptr_t>(ext_00465B40()));
     void** obj2Vtbl = lift_field<void**>(obj2, 0x0);
-    reinterpret_cast<VfuncOutIntFn>(obj2Vtbl[0x74 / sizeof(void*)])(obj2, &tmp);
+    reinterpret_cast<VfuncOutIntFn>(obj2Vtbl[0x74 / 4])(obj2, &tmp);
     cstrFormatInt(strBuf, lit_929f48, tmp);
     ext_006A5F50(static_cast<uint8_t*>(self) + 0x198, cstrGetStr(strBuf));
     updateWindow(lift_field<void*>(self, lifted_layout::BottomPanel_Fields::kOffset_hwnd2));

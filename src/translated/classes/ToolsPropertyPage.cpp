@@ -23,7 +23,7 @@ namespace {
 template <typename Fn>
 Fn get_vfunc(void* obj, size_t offset) {
     void** vtable = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<Fn>(vtable[offset / sizeof(void*)]);
+    return reinterpret_cast<Fn>(vtable[offset / 4]);
 }
 
 void set_float_text(void* self, void* data, size_t vfuncOffset, size_t ctrlOffset) {

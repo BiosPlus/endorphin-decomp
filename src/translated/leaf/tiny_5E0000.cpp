@@ -114,10 +114,10 @@ uint8_t fn_005E1310(void* self) {
         return 0;
     }
     // mov eax, [ecx]; mov edx, [eax+0xc4]; jmp edx
-    // Slot index is 0xc4 / sizeof(void*) on the 32-bit target; tail-call preserves the callee's return.
+    // Slot index is 0xc4 / 4 on the 32-bit target; tail-call preserves the callee's return.
     void** vtable = *reinterpret_cast<void***>(sub);
     using VFunc = uint8_t (*)(void*);
-    VFunc target = reinterpret_cast<VFunc>(vtable[0xc4 / sizeof(void*)]);
+    VFunc target = reinterpret_cast<VFunc>(vtable[0xc4 / 4]);
     return target(sub);
 }
 } // namespace lift_005E1310
