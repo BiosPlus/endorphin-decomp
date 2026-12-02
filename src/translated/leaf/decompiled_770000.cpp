@@ -7826,3 +7826,180 @@ uint8_t __stdcall fn_007714C0(void* items, float* out_floats, void* ctx, uint32_
     return 1;
 }
 } // namespace lift_007714C0
+
+// [0x00774EE0]
+namespace lift_00774EE0 {
+// @name FbxExporter::exportScene_00774EE0
+// @class FbxExporter
+// @summary Exports an FBX scene by validating options and writer state, running scene/model/settings serialization passes, and finalizing the output.
+// @field FbxExporter +0x08 uint8_t errorState_0x08
+// @field FbxExporter +0xAC void* writerWrapper_0xAC
+// @field FbxExporter +0xB4 void* exportOptions_0xB4
+
+
+extern uint32_t mem_00B60288;
+extern uint32_t mem_00B61278;
+
+extern void __thiscall ext_0072CBF0(void* self);
+extern void* ext_0079D7A0(void);
+extern void* __thiscall ext_006E7440(void* self, uint32_t index);
+extern void __thiscall ext_0072CEF0(void* self, int32_t index, uint8_t value);
+extern void __thiscall ext_006BD000(void* self);
+extern void __thiscall ext_006BD240(void* self);
+extern void __thiscall ext_006BD460(void* self);
+extern void __thiscall ext_006BE270(void* self);
+extern void __thiscall ext_0077D960(void* self, void* arg);
+extern int32_t __thiscall ext_00728D40(void* self);
+extern void __thiscall ext_0077E1C0(void* self, void* arg);
+extern void __thiscall ext_0077E3F0(void* self, void* arg);
+extern void __thiscall ext_0077EE70(void* self, void* arg);
+extern void* __thiscall ext_0077F010(void* self, void* arg);
+extern uint8_t __thiscall ext_0072CF10(void* self, int32_t index);
+extern void __thiscall ext_007287E0(void* self, const char* text);
+extern void __thiscall ext_007275F0(void* self, const char* text);
+extern void __thiscall ext_00728410(void* self);
+extern void __thiscall ext_007769F0(void* self, void* arg);
+extern void __thiscall ext_00777D10(void* self, void* arg);
+extern void __thiscall ext_00777E30(void* self, void* arg);
+extern void __thiscall ext_007284D0(void* self);
+extern void __thiscall ext_007283B0(void* self);
+extern void __thiscall ext_006BE7D0(void* self);
+extern uint8_t __thiscall ext_00725940(void* self);
+extern void* __thiscall ext_007752E0(void* self, void* arg, uint32_t flag);
+extern void __thiscall ext_0072CD20(void* self);
+
+template <typename Ret, typename... Args>
+static inline Ret vcall_slot(void* obj, size_t byte_offset, Args... args) {
+    void** vtbl = *reinterpret_cast<void***>(obj);
+    using Fn = Ret(__thiscall*)(void*, Args...);
+    return reinterpret_cast<Fn>(vtbl[byte_offset / sizeof(void*)])(obj, args...);
+}
+
+static inline bool has_writer_error(void* self) {
+    void* writer_wrapper = lift_field<void*>(self, 0xAC);
+    return ext_00728D40(reinterpret_cast<uint8_t*>(writer_wrapper) + 4) > -1;
+}
+
+extern uint8_t __thiscall fn_00774EE0(void* self, void* arg1, void* arg2, void* arg3) {
+    uint8_t local_options[0x1D0];
+    ext_0072CBF0(local_options);
+
+    bool ok = true;
+    lift_field<void*>(self, 0xB4) = nullptr;
+    void* saved_ac = nullptr;
+    int32_t progress_steps = 1;
+
+    void* singleton = ext_0079D7A0();
+    vcall_slot<void>(singleton, 0x48);
+
+    if (arg2 == nullptr ||
+        (!vcall_slot<uint8_t>(arg2, 0x14, mem_00B60288) &&
+         !vcall_slot<uint8_t>(arg2, 0x14, mem_00B61278))) {
+        ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x08, 4);
+        ok = false;
+    } else {
+        if (vcall_slot<uint8_t>(arg2, 0x14, mem_00B61278)) {
+            static constexpr int32_t kOptionIndices[] = {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12};
+            for (int32_t idx : kOptionIndices) {
+                ext_0072CEF0(local_options, idx, idx == 7 ? 1 : 0);
+            }
+            lift_field<void*>(self, 0xB4) = local_options;
+        } else {
+            lift_field<void*>(self, 0xB4) = arg2;
+        }
+
+        if (arg3 != nullptr) {
+            saved_ac = lift_field<void*>(self, 0xAC);
+            lift_field<void*>(self, 0xAC) = arg3;
+        } else if (lift_field<void*>(self, 0xAC) == nullptr) {
+            ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x08, 2);
+            ok = false;
+        }
+
+        if (ok) {
+            void* opts = lift_field<void*>(self, 0xB4);
+            int32_t count = lift_field<int32_t>(opts, 0xF0);
+            if (count > 0) {
+                void** items = lift_field<void**>(opts, 0x100);
+                for (int32_t i = 0; i < count; ++i) {
+                    if (lift_field<uint8_t>(items[i], 0xE4) != 0) {
+                        ++progress_steps;
+                    }
+                }
+            }
+        }
+    }
+
+    void* s2 = ext_0079D7A0();
+    vcall_slot<void>(s2, 0x60, progress_steps);
+
+    ext_006BD000(arg1);
+    ext_006BD240(arg1);
+    ext_006BD460(arg1);
+    ext_006BE270(arg1);
+
+    if (ok) {
+        using ExportPassFn = void(__thiscall*)(void*, void*);
+        static constexpr ExportPassFn kPasses[] = {
+            ext_0077D960,
+            ext_0077E1C0,
+            ext_0077E3F0,
+            ext_0077EE70,
+        };
+        bool pass_ok = true;
+        for (ExportPassFn pass : kPasses) {
+            pass(self, arg1);
+            if (has_writer_error(self)) {
+                ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x08, 3);
+                pass_ok = false;
+                break;
+            }
+        }
+
+        if (pass_ok) {
+            ext_0077F010(self, arg1);
+            if (has_writer_error(self)) {
+                ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x08, 3);
+                pass_ok = false;
+            }
+        }
+
+        if (pass_ok && ext_0072CF10(lift_field<void*>(self, 0xB4), 9) != 0) {
+            void* writer = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+            ext_007287E0(writer, reinterpret_cast<const char*>(0x00AAEF80));
+            ext_007287E0(writer, reinterpret_cast<const char*>(0x00AAEF3C));
+            ext_007287E0(writer, reinterpret_cast<const char*>(0x00B5D2C0));
+            ext_007275F0(writer, reinterpret_cast<const char*>(0x00AAD1F0));
+            ext_00728410(writer);
+
+            ext_007769F0(self, arg1);
+            ext_00777D10(self, arg1);
+            ext_00777E30(self, arg1);
+
+            if (has_writer_error(self)) {
+                ext_006E7440(reinterpret_cast<uint8_t*>(self) + 0x08, 3);
+            }
+            ext_007284D0(writer);
+            ext_007283B0(writer);
+        }
+    }
+
+    ext_006BE7D0(arg1);
+    if (arg3 != nullptr) {
+        lift_field<void*>(self, 0xAC) = saved_ac;
+    } else {
+        void* writer = reinterpret_cast<uint8_t*>(lift_field<void*>(self, 0xAC)) + 4;
+        ext_00725940(writer);
+        ext_007752E0(self, arg1, 0);
+    }
+
+    lift_field<void*>(self, 0xB4) = nullptr;
+    void* s3 = ext_0079D7A0();
+    vcall_slot<void>(s3, 0x68);
+    void* s4 = ext_0079D7A0();
+    vcall_slot<void>(s4, 0x4C);
+
+    ext_0072CD20(local_options);
+    return 1;
+}
+} // namespace lift_00774EE0

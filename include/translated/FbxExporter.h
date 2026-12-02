@@ -10,9 +10,12 @@ namespace lifted_layout {
 struct FbxExporter_Fields {
     // +0x0   uint32_t                 vtable  (evidence: 0x00774B30)
     // +0x8   uint8_t                  errorReporterSubobject  (evidence: 0x00755630) // CONFLICT: multiple definitions at +0x8
+    // +0x8   uint8_t                  errorState_0x08  (evidence: 0x00774EE0) // CONFLICT: multiple definitions at +0x8
     // +0x8   uint8_t                  stringHelper  (evidence: 0x00774B30) // CONFLICT: multiple definitions at +0x8
     // +0xAC  void*                    fbxWriter  (evidence: 0x00755630) // CONFLICT: multiple definitions at +0xAC
     // +0xAC  void*                    pendingSubobject  (evidence: 0x00774B30) // CONFLICT: multiple definitions at +0xAC
+    // +0xAC  void*                    writerWrapper_0xAC  (evidence: 0x00774EE0) // CONFLICT: multiple definitions at +0xAC
+    // +0xB4  void*                    exportOptions_0xB4  (evidence: 0x00774EE0)
     // +0xB8  int32_t                  exportMode  (evidence: 0x00755630) // CONFLICT: multiple definitions at +0xB8
     // +0xB8  uint32_t                 exportMode  (evidence: 0x00774B30) // CONFLICT: multiple definitions at +0xB8
     // +0xC4  uint8_t                  member_0xC4  (evidence: 0x00774B30)
