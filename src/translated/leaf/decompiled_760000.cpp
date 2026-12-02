@@ -5763,3 +5763,296 @@ extern uint8_t __thiscall fn_00764460(void* self, void* arg0, void* options) {
     return 1;
 }
 } // namespace lift_00764460
+
+// [0x0076B1E0]
+namespace lift_0076B1E0 {
+// @name Unknown::buildMotionClipFromSource_0076B1E0
+// @class Unknown
+// @summary Samples translation, rotation, and scale curves from a source object into a newly allocated motion clip buffer.
+// @field Unknown +0x300 uint8_t field_0x300
+
+extern void __thiscall ext_006D2370(void* self);
+extern void __thiscall ext_006D2130(void* self, int32_t arg1, int32_t arg2);
+extern void __thiscall ext_006D2160(void* self);
+extern void __cdecl ext_006D80A0(void* self);
+extern void __thiscall ext_006D2300(void* self, uint32_t n);
+extern void* __thiscall ext_006DC480(void* self);
+extern void __thiscall ext_006C9340(void* self, int64_t* p, int64_t* q);
+extern int64_t __thiscall ext_006DABA0(void* self, uint8_t flag, int32_t mode);
+extern void* __thiscall ext_006C9360(void* self);
+extern bool __thiscall ext_006DEF30(void* self, void* out0, void* out1, void* out2);
+extern int32_t __thiscall ext_006CA6A0(void* self);
+extern void __thiscall ext_006DA370(void* self, int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4, int32_t a5);
+extern void* __thiscall ext_006C3250(void* self, void* out);
+extern void* __cdecl ext_006A5C62(uint32_t size);
+extern void* __thiscall ext_006CA140(void* self);
+extern void __thiscall ext_006CA500(void* self, int32_t n);
+extern void* __thiscall ext_006CA020(void* self, int32_t n);
+extern double* __thiscall ext_006D23F0(void* self, uint32_t index);
+extern void __thiscall ext_006C9B70(void* self, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
+extern uint32_t __thiscall ext_006CA540(void* self, uint32_t value);
+extern void* __thiscall ext_006C32C0(void* self, void* out);
+extern void* __thiscall ext_006C3330(void* self, void* out);
+extern void __cdecl ext_007A1DC0(void** pObjPtr, void* a1, void* a2, void* a3, uint32_t a4, uint32_t a5);
+extern const char* __thiscall ext_006BADB0(void* self);
+extern void* __thiscall ext_006C2720(void* self);
+extern void* __thiscall ext_006C3030(void* self);
+extern void* __thiscall ext_006B9D10(void* self);
+extern void* __thiscall ext_006B9EC0(void* self, const char* s);
+extern void* __thiscall ext_006B9960(void* self);
+extern void* __thiscall ext_006BA220(void* self, const char* s);
+extern const char* __thiscall ext_006E7460(void* self);
+extern void __thiscall ext_006B9D70(void* self);
+extern uint8_t __thiscall ext_007709E0(void* self, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5);
+extern uint8_t __thiscall ext_00770AF0(void* self, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5);
+extern bool __thiscall ext_00771240(void* self, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5);
+
+extern uint32_t mem_009252D0;
+extern uint32_t mem_009252A0;
+
+namespace {
+
+struct ArrayBuf {
+    uint32_t pad[4];
+    void* data;
+};
+
+static inline uint32_t float_to_u32(float f) {
+    uint32_t u = 0;
+    std::memcpy(&u, &f, sizeof(u));
+    return u;
+}
+
+static inline void init_single_key(void* ch, void* obj, uint32_t idx, uint32_t val_lo, uint32_t val_hi) {
+    ext_006CA500(ch, 1);
+    void* entry = ext_006CA020(ch, 0);
+    double* d = ext_006D23F0(obj, idx);
+    ext_006C9B70(entry, val_lo, val_hi, float_to_u32(static_cast<float>(*d)), 0, 0, 0);
+    ext_006CA540(ch, 1);
+}
+
+} // namespace
+
+extern void* __thiscall fn_0076B1E0(void* self, void* source) {
+    uint8_t obj_e4[0x20];
+    uint8_t obj_104[0x20];
+    uint8_t obj_c4[0x20];
+    ext_006D2370(obj_e4);
+    ext_006D2370(obj_104);
+    ext_006D2370(obj_c4);
+
+    void* result = nullptr;
+
+    ArrayBuf buf0{};
+    ArrayBuf buf1{};
+    ArrayBuf buf2{};
+    ArrayBuf flag0{};
+    ArrayBuf flag1{};
+    ArrayBuf flag2{};
+
+    ext_006D2130(&buf0, 16, 4);
+    buf0.data = &buf0.data;
+    ext_006D2130(&buf1, 16, 4);
+    buf1.data = &buf1.data;
+    ext_006D2130(&buf2, 16, 4);
+    buf2.data = &buf2.data;
+    ext_006D2130(&flag0, 16, 1);
+    flag0.data = &flag0.data;
+    ext_006D2130(&flag1, 16, 1);
+    flag1.data = &flag1.data;
+    ext_006D2130(&flag2, 16, 1);
+    flag2.data = &flag2.data;
+
+    int64_t t0 = 0;
+    int64_t t1 = 0;
+
+    if (source == nullptr) {
+        ext_006D2160(&flag2);
+        ext_006D2160(&flag1);
+        ext_006D2160(&flag0);
+        ext_006D2160(&buf2);
+        ext_006D2160(&buf1);
+        ext_006D2160(&buf0);
+        ext_006D80A0(obj_c4);
+        ext_006D80A0(obj_104);
+        ext_006D80A0(obj_e4);
+        return nullptr;
+    }
+
+    ext_006D2300(&buf0, 3);
+    ext_006D2300(&flag0, 3);
+    ext_006D2300(&buf1, 3);
+    ext_006D2300(&flag1, 3);
+    ext_006D2300(&buf2, 3);
+    ext_006D2300(&flag2, 3);
+
+    uint8_t* f0 = static_cast<uint8_t*>(flag0.data);
+    uint8_t* f1 = static_cast<uint8_t*>(flag1.data);
+    uint8_t* f2 = static_cast<uint8_t*>(flag2.data);
+    for (int i = 0; i < 3; ++i) {
+        f0[i] = 0;
+        f1[i] = 0;
+        f2[i] = 0;
+    }
+
+    void** b0 = static_cast<void**>(buf0.data);
+    void** b1 = static_cast<void**>(buf1.data);
+    void** b2 = static_cast<void**>(buf2.data);
+
+    uint8_t modeFlag = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x300);
+    if (modeFlag != 0) {
+        ext_006C9340(ext_006DC480(source), &t1, &t0);
+        (void)ext_006DABA0(&t0, 1, 6);
+        ext_006DEF30(ext_006C9360(ext_006DC480(source)), b0, b1, b2);
+
+        for (uint32_t i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(b0[i]) == 0) {
+                uint32_t val64[2] = {0, 0};
+                ext_006DA370(val64, 0, 0, 0, 0, 0, 6);
+                ext_006C3250(source, obj_e4);
+                void* mem = ext_006A5C62(0x98);
+                b0[i] = mem ? ext_006CA140(mem) : nullptr;
+                f0[i] = 1;
+                init_single_key(b0[i], obj_e4, i, val64[0], val64[1]);
+            }
+        }
+        for (uint32_t i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(b1[i]) == 0) {
+                uint32_t val64[2] = {0, 0};
+                ext_006DA370(val64, 0, 0, 0, 0, 0, 6);
+                ext_006C32C0(source, obj_104);
+                void* mem = ext_006A5C62(0x98);
+                b1[i] = mem ? ext_006CA140(mem) : nullptr;
+                f1[i] = 1;
+                init_single_key(b1[i], obj_104, i, val64[0], val64[1]);
+            }
+        }
+        for (uint32_t i = 0; i < 3; ++i) {
+            if (ext_006CA6A0(b2[i]) == 0) {
+                uint32_t val64[2] = {0, 0};
+                ext_006DA370(val64, 0, 0, 0, 0, 0, 6);
+                ext_006C3330(source, obj_c4);
+                void* mem = ext_006A5C62(0x98);
+                b2[i] = mem ? ext_006CA140(mem) : nullptr;
+                f2[i] = 1;
+                init_single_key(b2[i], obj_c4, i, val64[0], val64[1]);
+            }
+        }
+    } else {
+        uint32_t val64[2] = {0, 0};
+        ext_006DA370(val64, 0, 0, 0, 0, 0, 6);
+        ext_006C3250(source, obj_e4);
+        ext_006C32C0(source, obj_104);
+        ext_006C3330(source, obj_c4);
+
+        for (uint32_t i = 0; i < 3; ++i) {
+            void* m0 = ext_006A5C62(0x98);
+            b0[i] = m0 ? ext_006CA140(m0) : nullptr;
+            void* m1 = ext_006A5C62(0x98);
+            b1[i] = m1 ? ext_006CA140(m1) : nullptr;
+            void* m2 = ext_006A5C62(0x98);
+            b2[i] = m2 ? ext_006CA140(m2) : nullptr;
+            f0[i] = 1;
+            f1[i] = 1;
+            f2[i] = 1;
+            init_single_key(b0[i], obj_e4, i, val64[0], val64[1]);
+            init_single_key(b1[i], obj_104, i, val64[0], val64[1]);
+            init_single_key(b2[i], obj_c4, i, val64[0], val64[1]);
+        }
+    }
+
+    ext_007A1DC0(&result, self, self, self, 0, 0);
+
+    uint8_t* resBytes = static_cast<uint8_t*>(result);
+    const char* name = ext_006BADB0(source);
+    std::size_t nameLen = std::strlen(name);
+    if (nameLen < 0x0A) {
+        std::memcpy(resBytes, name, nameLen + 1);
+    } else {
+        using strncpy_t = char* (__cdecl*)(char*, const char*, std::size_t);
+        reinterpret_cast<strncpy_t>(mem_009252D0)(reinterpret_cast<char*>(resBytes), name, 0x0A);
+        resBytes[0x0A] = 0;
+    }
+    resBytes[0x1F] = 0;
+
+    void* active = ext_006C2720(source);
+    if (active != nullptr) {
+        void* sub = ext_006C3030(active);
+        bool match = false;
+        if (sub != nullptr) {
+            using vfn0_t = int32_t (__thiscall*)(void*);
+            vfn0_t vfn0 = (*reinterpret_cast<vfn0_t**>(sub))[0];
+            int32_t kind = vfn0(sub);
+            match = (kind == 4 || kind == 5 || kind == 6 || kind == 9 || kind == 7);
+        }
+        if (match) {
+            const char* activeName = ext_006BADB0(ext_006C2720(source));
+            std::size_t activeLen = std::strlen(activeName);
+            if (activeLen < 0x14) {
+                std::memcpy(resBytes + 0x0B, activeName, activeLen + 1);
+            } else {
+                using strncpy_t = char* (__cdecl*)(char*, const char*, std::size_t);
+                reinterpret_cast<strncpy_t>(mem_009252D0)(reinterpret_cast<char*>(resBytes + 0x0B), activeName, 0x14);
+                resBytes[0x1F] = 0;
+            }
+        } else {
+            uint8_t strObj[0x20];
+            ext_006B9D10(strObj);
+            ext_006B9EC0(strObj, reinterpret_cast<const char*>(0x00AAED44));
+            using strncmp_t = int (__cdecl*)(const char*, const char*, std::size_t);
+            const char* activeName = ext_006BADB0(ext_006C2720(source));
+            if (reinterpret_cast<strncmp_t>(mem_009252A0)(activeName, reinterpret_cast<const char*>(0x00AAECB0), 7) == 0) {
+                if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(source) + 0xB4) != 0) {
+                    ext_006BA220(strObj, reinterpret_cast<const char*>(0x00AAED3C));
+                } else {
+                    ext_006B9960(strObj);
+                }
+            } else {
+                ext_006BA220(strObj, activeName);
+            }
+            const char* built = ext_006E7460(strObj);
+            std::memcpy(resBytes + 0x0B, built, std::strlen(built) + 1);
+            ext_006B9D70(strObj);
+        }
+    }
+
+    void* r60 = *reinterpret_cast<void**>(resBytes + 0x60);
+    void* r64 = *reinterpret_cast<void**>(resBytes + 0x64);
+    ext_007709E0(self, r60, r64, b0[0], b0[1], b0[2], self);
+
+    void* r70 = *reinterpret_cast<void**>(resBytes + 0x70);
+    void* r74 = *reinterpret_cast<void**>(resBytes + 0x74);
+    ext_00770AF0(self, r70, r74, b1[0], b1[1], b1[2], self);
+
+    void* r80 = *reinterpret_cast<void**>(resBytes + 0x80);
+    void* r84 = *reinterpret_cast<void**>(resBytes + 0x84);
+    ext_00771240(self, r80, r84, b2[0], b2[1], b2[2], self);
+
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x300) == 0) {
+        using dtor_t = void (__thiscall*)(void*, int32_t);
+        for (int i = 0; i < 3; ++i) {
+            if (f0[i] != 0 && b0[i] != nullptr) {
+                (*reinterpret_cast<dtor_t**>(b0[i]))[0](b0[i], 1);
+            }
+            if (f1[i] != 0 && b1[i] != nullptr) {
+                (*reinterpret_cast<dtor_t**>(b1[i]))[0](b1[i], 1);
+            }
+            if (f2[i] != 0 && b2[i] != nullptr) {
+                (*reinterpret_cast<dtor_t**>(b2[i]))[0](b2[i], 1);
+            }
+        }
+    }
+
+    ext_006D2160(&flag2);
+    ext_006D2160(&flag1);
+    ext_006D2160(&flag0);
+    ext_006D2160(&buf2);
+    ext_006D2160(&buf1);
+    ext_006D2160(&buf0);
+    ext_006D80A0(obj_c4);
+    ext_006D80A0(obj_104);
+    ext_006D80A0(obj_e4);
+
+    return result;
+}
+} // namespace lift_0076B1E0
