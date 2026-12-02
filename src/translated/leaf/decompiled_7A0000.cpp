@@ -11403,3 +11403,45 @@ void __cdecl fn_007A7400(void* self, uint32_t index, void** pOutMesh) {
     }
 }
 } // namespace lift_007A7400
+
+// [0x007ABB30]
+namespace lift_007ABB30 {
+// @name computeMaxSquaredError
+// @summary Finds the maximum squared error between evaluated curve values and target values over an index range [start, end), recording the index of the maximum.
+
+extern const double mem_0092A278;
+
+extern void* __fastcall ext_006CA020(void* self, int n);
+extern uint32_t* __fastcall ext_006C9F00(void* self, uint32_t* out);
+extern float __fastcall ext_006C9E80(void* self);
+extern double __fastcall ext_006CD350(void* self, uint32_t a, uint32_t b, int* out_flag);
+
+extern double __stdcall fn_007ABB30(void* a1, void* a2, int start, int end, int* out_idx) {
+    if (start >= end) {
+        return mem_0092A278;
+    }
+
+    double max_sq_err = 0.0;
+    int tmp_flag = 0;
+
+    for (int i = start; i < end; ++i) {
+        void* entry = ext_006CA020(a1, i);
+        uint32_t pair[2];
+        ext_006C9F00(entry, pair);
+
+        void* entry2 = ext_006CA020(a1, i);
+        double target = static_cast<double>(ext_006C9E80(entry2));
+
+        double evaluated = ext_006CD350(a2, pair[0], pair[1], &tmp_flag);
+        double diff = evaluated - target;
+        double sq_err = diff * diff;
+
+        if (sq_err > max_sq_err) {
+            max_sq_err = sq_err;
+            *out_idx = i;
+        }
+    }
+
+    return max_sq_err;
+}
+} // namespace lift_007ABB30
