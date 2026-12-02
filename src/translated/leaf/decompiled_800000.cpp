@@ -922,24 +922,6 @@ void __thiscall sub_00802D90(void* this_ptr, int32_t* out1, int32_t* out2) {
 }
 } // namespace lift_00802D90
 
-// [0x0080FAE0]
-namespace lift_0080FAE0 {
-extern uint32_t ext_00859730(void* hMem);
-extern void ext_0080ABA0(void);
-extern void ext_0080ABC0(void);
-
-// @name FreeIfNonNull
-// @summary If the pointer argument is non-null, frees it via LocalFreeWrapper.
-void fn_0080FAE0(void* p)
-{
-    if (p != nullptr) {
-        ext_0080ABA0();
-        ext_00859730(p);
-        ext_0080ABC0();
-    }
-}
-} // namespace lift_0080FAE0
-
 // [0x0080ABE0]
 namespace lift_0080ABE0 {
 // @name InitCriticalSection_0080ABE0
@@ -971,24 +953,6 @@ void fn_0080AD90(void) {
     mem_00B73C84 = 1;
 }
 } // namespace lift_0080AD90
-
-// [0x0080B570] sub_0080B570 (32 bytes)
-namespace lift_0080B570 {
-// Known callee 0x00859740: MemsetReturnDst (Fills count bytes at dst with value (memset semantics) and returns dst.)
-extern void* ext_00859740(void* dst, uint8_t value, uint32_t count);
-// Known callee 0x008597E0: memmove_008597E0 (Copies count bytes from src to dst, handling overlapping regions, and returns dst.)
-extern void* ext_008597E0(void* dst, const void* src, uint32_t count);
-
-// @name MemsetWrapper_0080B570
-// @summary cdecl forwarder: calls ext_00859740(dst, value, count) (memset semantics) and returns its result (dst).
-void* fn_0080B570(void* dst, uint32_t value, uint32_t count) {
-    // ext_008597E0 is listed as a callee but is never reached from this body; kept as a discarded call.
-    if constexpr (false) {
-        ext_008597E0(dst, nullptr, count);
-    }
-    return ext_00859740(dst, static_cast<uint8_t>(value), count);
-}
-} // namespace lift_0080B570
 
 // [0x0080EBD0]
 namespace lift_0080EBD0 {
@@ -7226,26 +7190,15 @@ extern uint32_t fn_00807280(uint8_t* cache, uint32_t ctxOrSize, uint32_t modeOrC
 }
 } // namespace lift_00807280
 
-// [0x00805A20]
 namespace lift_00805A20 {
-// @name hasp_read
-// @summary HASP API entry points for hasp_read (0x00805A20), hasp_write (0x00805AF0), hasp_get_size (0x00805BC0), and hasp_get_rtc (0x00805C80).
-// @field HaspSlot +0x00 uint32_t field_0x00
-// @field HaspSlot +0x18 uint32_t field_0x18
-
 extern void ext_0080A6A0(const char* src);
 extern uint32_t ext_0080AA80(uint32_t packed, uint32_t* out);
 extern void ext_0080A800(const char* fmt, uint32_t arg1);
-extern uint32_t ext_00806940(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
 extern uint32_t ext_00806CC0(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7);
 extern uint32_t ext_00807280(uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
 extern uint32_t ext_0080A9D0(uint32_t handle, uint32_t* out_state, uint32_t* out_value);
 extern uint32_t ext_00807330(uint32_t ctx, uint32_t out_time);
 
-extern const char mem_00AB3864[];
-extern const char mem_00AB3878[];
-extern const char mem_00AB38B8[];
-extern const char mem_00AB3898[];
 extern const char mem_00AB38D8[];
 extern const char mem_00AB38EC[];
 extern const char mem_00AB392C[];
@@ -7258,38 +7211,6 @@ extern const char mem_00AB39D0[];
 extern const char mem_00AB39E4[];
 extern const char mem_00AB3A24[];
 extern const char mem_00AB3A04[];
-
-// [0x00805A20]
-uint32_t fn_00805A20(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer) {
-    ext_0080A6A0(mem_00AB3864);
-
-    uint32_t slot_addr = 0;
-    uint32_t status = ext_0080AA80(handle, &slot_addr);
-    if (status != 0) {
-        ext_0080A800(mem_00AB3878, status);
-        return status;
-    }
-
-    auto* slot = reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(slot_addr));
-    uint32_t field_18 = lift_field<uint32_t>(slot, 0x18);
-    uint32_t field_00 = lift_field<uint32_t>(slot, 0x00);
-    uint32_t high_bits = field_18 & 0xFFFF0000u;
-
-    if (high_bits != 0xFFFF0000u && high_bits != 0xFFFE0000u) {
-        ext_0080A800(mem_00AB38B8, 0x2BAu);
-        return 0x2BAu;
-    }
-
-    if (high_bits == 0xFFFF0000u) {
-        uint32_t is_exact = (field_18 == 0xFFFF0000u) ? 1u : 0u;
-        status = ext_00806940(field_00, slot_addr, fileid, offset, length, buffer, is_exact);
-    } else {
-        status = 0x2BAu;
-    }
-
-    ext_0080A800(mem_00AB3898, status);
-    return status;
-}
 
 // [0x00805AF0]
 uint32_t fn_00805AF0(uint32_t handle, uint32_t fileid, uint32_t offset, uint32_t length, uint32_t buffer) {
@@ -10994,3 +10915,15 @@ static uint32_t __stdcall fn_008058E0(uint32_t* out_ptr) {
     return ext_0080A8A0(out_ptr);
 }
 } // namespace lift_00804CA0
+
+// [0x0080B570] sub_0080B570 (32 bytes)
+namespace lift_0080B570 {
+// Known callee 0x00859740: MemsetReturnDst (Fills count bytes at dst with value (memset semantics) and returns dst.)
+extern void* __cdecl ext_00859740(void* dst, uint8_t value, uint32_t count);
+
+// @name MemsetReturnDstForwarder
+// @summary Forwards dst, value, and count arguments to ext_00859740 (MemsetReturnDst) and returns dst.
+void* __cdecl fn_0080B570(void* dst, uint8_t value, uint32_t count) {
+    return ext_00859740(dst, value, count);
+}
+} // namespace lift_0080B570
