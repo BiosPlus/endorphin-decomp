@@ -8699,3 +8699,46 @@ void __thiscall fn_0044AE80(void* self) {
 
 } // namespace lift_0044AE80
 } // namespace lift_0044AE80
+
+// [0x00440620] sub_00440620 (90 bytes)
+namespace lift_00440620 {
+// @name TimelineView::OnPaint
+// @class TimelineView
+// @summary MFC OnPaint handler that constructs a CPaintDC, delegates to TimelineView::onPaint, and destroys the CPaintDC.
+
+
+extern void ext_006A61BA(void* dc, void* wnd);
+extern void ext_0043FA70(void* self, void* dc);
+extern void ext_006A61B4(void* dc);
+
+extern void fn_00440620(void* self) {
+    uint8_t paintDC[0x14];
+    ext_006A61BA(paintDC, self);
+    ext_0043FA70(self, paintDC);
+    ext_006A61B4(paintDC);
+}
+} // namespace lift_00440620
+
+// [0x004405B0]
+namespace lift_004405B0 {
+// @name TimelineView::OnPaint
+// @class TimelineView
+// @summary Handles WM_PAINT by constructing a CPaintDC, invoking TimelineView::onPaint if not suppressed, and destroying the DC.
+// @field TimelineView +0x166 uint8_t field_0x166
+
+
+extern void ext_006A5ECC(void* dc, void* wnd);
+extern void ext_0043FA70(void* self, void* dc);
+extern void ext_006A5EBA(void* dc);
+
+void __fastcall fn_004405B0(void* self) {
+    uint8_t paintDC[0x54];
+    ext_006A5ECC(paintDC, self);
+
+    if (lift_field<uint8_t>(self, 0x166) == 0) {
+        ext_0043FA70(self, paintDC);
+    }
+
+    ext_006A5EBA(paintDC);
+}
+} // namespace lift_004405B0
