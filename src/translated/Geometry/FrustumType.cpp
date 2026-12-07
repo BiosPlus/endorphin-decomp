@@ -23,16 +23,16 @@ namespace lift_005B1A70 {
 // @name Geometry::FrustumType::vfunc_3
 // @class Geometry::FrustumType
 // @summary Returns s2 * pi * m^2 where m = (s1 + s0) / 2 (rounded to float) and s_k = ext_005B11E0(k); the float argument is overwritten before being read, so it is unused.
-float fn_005B1A70(float /*unused*/) {
+float fn_005B1A70(void* geom) {
     // rdata constants: mem_00993828 == 0.5, mem_009576E8 == 3.1415927410125732 (float pi widened to double)
     constexpr double kHalf = 0.5;
     constexpr double kPi = 3.1415927410125732;
 
-    const double s1 = static_cast<double>(ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(1)), static_cast<int32_t>(0)));
-    const double s0 = static_cast<double>(ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(0)));
+    const double s1 = static_cast<double>(ext_005B11E0(geom, static_cast<int32_t>(1)));
+    const double s0 = static_cast<double>(ext_005B11E0(geom, static_cast<int32_t>(0)));
     // Original stores the midpoint to a float stack slot, so round it to float here.
     const float mid = static_cast<float>((s1 + s0) * kHalf);
-    const double s2 = static_cast<double>(ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(2)), static_cast<int32_t>(0)));
+    const double s2 = static_cast<double>(ext_005B11E0(geom, static_cast<int32_t>(2)));
 
     const double m = static_cast<double>(mid);
     return static_cast<float>(s2 * (kPi * m * m));
@@ -70,5 +70,5 @@ u32 fn_005B42D0(u32 self, u32 selector, u32 arg) {
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
 uint32_t ext_005B10B0(uint32_t p0, uint32_t p1) { return ::fn_005B10B0(p0, p1); }
-float ext_005B1A70(float p0) { return lift_005B1A70::fn_005B1A70(p0); }
-void* ext_005B42D0(void* p0, void* p1, void* p2) { (void)p0; (void)p1; (void)p2; return static_cast<void*>(nullptr); }
+float ext_005B1A70(void* p0) { return lift_005B1A70::fn_005B1A70(p0); }
+void* ext_005B42D0(void* p0, void* p1, void* p2) { return reinterpret_cast<void*>(static_cast<uintptr_t>(lift_005B42D0::fn_005B42D0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p0)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p1)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(p2))))); }

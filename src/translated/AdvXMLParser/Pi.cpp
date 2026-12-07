@@ -49,7 +49,7 @@ extern void __thiscall fn_00640D60(void* self, void* node) {
 
     void* str = lift_field<void*>(node, 0x08);
     lift_field<uint8_t>(node, 0x11) = 0;
-    append_cstr(str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x97CD38)));
+    append_cstr(str, "<?");
 
     str = lift_field<void*>(node, 0x08);
     lift_field<uint8_t>(node, 0x11) = 0;
@@ -67,7 +67,7 @@ extern void __thiscall fn_00640D60(void* self, void* node) {
 
     str = lift_field<void*>(node, 0x08);
     lift_field<uint8_t>(node, 0x11) = 0;
-    append_cstr(str, reinterpret_cast<const char*>(static_cast<uintptr_t>(0x97CD34)));
+    append_cstr(str, "?>");
 
     ext_00640940(node);
     ext_00640930(node);

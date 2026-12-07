@@ -59,13 +59,13 @@ extern void __thiscall fn_00640DE0(void* self, void* ctx) {
     auto append_str = reinterpret_cast<StringAppendStrFn>(static_cast<uintptr_t>(mem_00924FD8));
 
     out[0x11] = 0;
-    append_cstr(*reinterpret_cast<void**>(out + 0x08), reinterpret_cast<const char*>(0x97CD40));
+    append_cstr(*reinterpret_cast<void**>(out + 0x08), "<![CDATA[");
 
     out[0x11] = 0;
     append_str(*reinterpret_cast<void**>(out + 0x08), comment + 0x24);
 
     out[0x11] = 0;
-    append_cstr(*reinterpret_cast<void**>(out + 0x08), reinterpret_cast<const char*>(0x97CD3C));
+    append_cstr(*reinterpret_cast<void**>(out + 0x08), "]]>");
 
     ext_00640940(out);
     ext_00640930(out);

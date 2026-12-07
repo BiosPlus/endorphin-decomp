@@ -10558,9 +10558,9 @@ void* ext_005B1930(void*); // constructWithVtableAndString
 void* ext_005B1980(void*, const void*); // Geometry::FileType::vfunc_7
 float ext_005B1990(void*); // Geometry::SphereType::vfunc_3
 float ext_005B19C0(void*); // Geometry::CuboidType::vfunc_3
-float ext_005B19F0(int32_t); // Geometry::CylinderType::getVolume
+float ext_005B19F0(void*); // Geometry::CylinderType::getVolume
 float ext_005B1A30(void*); // Geometry::SphylType::computeVolume
-float ext_005B1A70(float); // Geometry::FrustumType::vfunc_3
+float ext_005B1A70(void*); // Geometry::FrustumType::vfunc_3
 void ext_005B1AB0(void*, int, const float*); // scaleByAbsComponents_005B1AB0
 void ext_005B1B60(void*, const void*); // copyVec4AndSetFlag04
 float ext_005B1B90(void*, int32_t); // ForwardQuadToSubobjectOrZero

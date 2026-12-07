@@ -66,9 +66,9 @@ void __stdcall fn_007F44C0(void* self_ptr, void* arg1_ptr, const uint32_t* arg2_
 
     const int32_t max_iter = static_cast<int32_t>(arg2[0xD8 / 4]);
     const float tol = *reinterpret_cast<const float*>(&arg2[0xD4 / 4]);
-    const int32_t group_base = static_cast<int32_t>(state_b[0]);
 
     while (true) {
+        const int32_t group_base = static_cast<int32_t>(state_b[0]);
         if (iter < max_iter) {
             if (state_a == -1) {
                 break;
@@ -393,4 +393,4 @@ void __stdcall MdtArthur_arthurSolver_sse_vfunc_0(
 
 // === Linkable C++20 entrypoints (Milestone 2) ===
 void ext_007F44C0(void* p0, void* p1, const uint32_t* p2) { ::fn_007F44C0(p0, p1, p2); }
-void ext_007F4330(float* p0, int32_t p1, uint32_t p2, void* p3, const uint8_t* p4, uint32_t p5, uint32_t p6, uint32_t p7, const float* p8, uint32_t p9, uint32_t p10, float p11, float p12) { (void)p0; (void)p1; (void)p2; (void)p3; (void)p4; (void)p5; (void)p6; (void)p7; (void)p8; (void)p9; (void)p10; (void)p11; (void)p12; }
+void ext_007F4330(float* p0, int32_t p1, uint32_t p2, void* p3, const uint8_t* p4, uint32_t p5, uint32_t p6, uint32_t p7, const float* p8, uint32_t p9, uint32_t p10, float p11, float p12) { lift_007F4330::ArthurSolverParams params{}; if (p3) params = *static_cast<const lift_007F4330::ArthurSolverParams*>(p3); lift_007F4330::fn_007F4330(p0, p1, p2, params, p4, p5, p6, p7, p8, p9, p10, p11, p12); }

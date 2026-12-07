@@ -46,17 +46,12 @@ namespace lift_0053C520 {
 // @field Primitives::Bone +0x48 float value3
 
 
-extern void (*mem_0092546C)(GLbitfield mask);     // OPENGL32!glPushAttrib
-extern void (*mem_00925520)(GLfloat width);       // OPENGL32!glLineWidth
-extern void (*mem_00925490)(GLenum mode);         // OPENGL32!glBegin
-extern void (*mem_0092548C)(GLfloat x, GLfloat y, GLfloat z); // OPENGL32!glVertex3f
-extern const double mem_00955648;                 // .rdata double 0.001
+// Uses canonical extern "C" GL IAT slots and mem_00955648 from globals_fwd.h.
 
 void fn_0053C520(void* self) {
     using VFn = bool(__thiscall*)(void* self, std::uint32_t flags);
     void** vtbl = lift_field<void**>(self, 0);
     if (!reinterpret_cast<VFn>(vtbl[21])(self, 0x80000u)) {
-        ext_0053C895();
         return;
     }
 
@@ -73,7 +68,11 @@ void fn_0053C520(void* self) {
     const float len = static_cast<float>(
         ext_006A7250(static_cast<double>(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
     if (static_cast<double>(len) <= mem_00955648) {
-        ext_0053C84D();
+        mem_00925490(1); // glBegin(GL_LINES)
+        mem_0092548C(0.0f, 0.0f, 0.0f);
+        mem_0092548C(d[0], d[1], d[2]);
+        mem_00925488();  // glEnd()
+        mem_0092552C();  // glPopAttrib()
         return;
     }
 
@@ -109,6 +108,8 @@ void fn_0053C520(void* self) {
         mem_0092548C(0.0f, 0.0f, 0.0f);
         mem_0092548C(corners[i][0], corners[i][1], corners[i][2]);
     }
+    mem_00925488();      // glEnd()
+    mem_0092552C();      // glPopAttrib()
 }
 } // namespace lift_0053C520
 

@@ -40,9 +40,8 @@ void fn_0053D2E0(void* self, uint32_t arg1, uint32_t arg2, uint32_t arg3) {
 void fn_0053B760(void* self) {
     unsigned char* base = static_cast<unsigned char*>(self);
 
-    uint32_t sub_obj = 0;
-    std::memcpy(&sub_obj, base + 0x20, sizeof sub_obj);
-    float* radius_ptr = reinterpret_cast<float*>(ext_005B11D0(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(reinterpret_cast<void*>(static_cast<uintptr_t>(sub_obj)))), 0));
+    void* sub_obj = lift_field<void*>(self, lifted_layout::Primitives_Sphere_Fields::kOffset_field_0x20);
+    float* radius_ptr = reinterpret_cast<float*>(ext_005B11D0(reinterpret_cast<uintptr_t>(sub_obj), 0));
 
     float radius_f = 0.0f;
     std::memcpy(&radius_f, radius_ptr, sizeof radius_f);

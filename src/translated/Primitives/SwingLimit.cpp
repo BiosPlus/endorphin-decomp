@@ -19,25 +19,7 @@ namespace lift_0053E650 {
 // Known callee 0x006A6EAA: thunk_MSVCR80__CIcos (IAT jump thunk forwarding to MSVCR80!_CIcos.)
 // Known callee 0x006A6EB0: thunk_MSVCR80__CIsin (IAT jump thunk forwarding to MSVCR80!_CIsin.)
 // Known callee 0x006A7250: thunk_MSVCR80__CIsqrt (IAT jump thunk forwarding to MSVCR80!_CIsqrt.)
-extern int mem_009324A4;
-extern int mem_00955D38;
-extern int mem_00955D34;
-extern int mem_00955A40;
-extern int mem_00955A48;
-extern int mem_00993828;
-extern int mem_00955090;
-extern int mem_00925134; // "P{b"
-extern int mem_0092546C;
-extern int mem_00925490;
-extern int mem_00925488;
-extern int mem_009254DC;
-extern int mem_0092549C; // "*vb"
-extern int mem_0092548C;
-extern int mem_00925498;
-extern int mem_0092552C;
-extern int mem_00993830;
-extern int mem_00955D30;
-extern int mem_009453D8;
+// Uses canonical extern "C" GL IAT slots and .rdata constants from globals_fwd.h.
 
 namespace {
 

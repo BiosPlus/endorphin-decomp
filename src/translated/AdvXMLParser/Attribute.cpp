@@ -45,12 +45,12 @@ void fn_00640F50(void* self, void* arg) {
     assign_str(*reinterpret_cast<void**>(out + 0x08), attr + 0x04);
 
     out[0x11] = 0;
-    assign_cstr(*reinterpret_cast<void**>(out + 0x08), reinterpret_cast<const char*>(0x97CD4C));
+    assign_cstr(*reinterpret_cast<void**>(out + 0x08), "=\"");
 
     ext_00640EE0(attr, out);
 
     out[0x11] = 0;
-    assign_cstr(*reinterpret_cast<void**>(out + 0x08), reinterpret_cast<const char*>(0x92B4A0));
+    assign_cstr(*reinterpret_cast<void**>(out + 0x08), "\"");
 
     // Metadata-only references: present in the original RDATA table, not dereferenced here.
     (void)&mem_00924FE8;

@@ -32,8 +32,8 @@ void fn_0053C1F0(void* self) {
     mem_009254CC(mem_00955A30, 0.0f, mem_0093F7B8, 0.0f);
 
     void* sub = static_cast<unsigned char*>(self) + 0x3C;
-    void* vtbl = lift_field<void*>(sub, 0x00);
-    void* slot = lift_field<void*>(vtbl, 0x58);
+    void** vtbl = lift_field<void**>(sub, 0x00);
+    void* slot = vtbl[0x58 / 4];
     auto method = reinterpret_cast<void (*)(void*, float)>(slot);
     method(sub, mem_0093F7B8);
 

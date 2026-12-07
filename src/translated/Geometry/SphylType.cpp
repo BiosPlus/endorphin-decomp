@@ -62,8 +62,8 @@ void fn_005B4E40(void* arg1, void* self, int32_t ringCount, int32_t segCount) {
 
     constexpr double kTwoPi = 6.2831854820251465;  // mem_00955090
 
-    const float radius = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(0));  // A
-    const float param1 = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(1)), static_cast<int32_t>(0));  // only feeds a store that is overwritten before use
+    const float radius = ext_005B11E0(arg1, static_cast<int32_t>(0));  // A
+    const float param1 = ext_005B11E0(arg1, static_cast<int32_t>(1));  // only feeds a store that is overwritten before use
     (void)param1;
 
     const uint32_t lo = lift_field<uint32_t>(self, lifted_layout::Geometry_SphylType_Fields::kOffset_field_0x04);
@@ -143,20 +143,20 @@ float fn_005B1540(float* out, void* a, float* b) {
     ext_00540D60(tmp);
 
     float r = ext_005B11E0(a, static_cast<int32_t>(0));
-    float scratch_a[4] = {};
     float scratch_b[4] = {};
-    float* p = ext_0053B470(static_cast<const void*>(scratch_a), reinterpret_cast<float*>(static_cast<uintptr_t>(static_cast<uint64_t>(r))), static_cast<float>(reinterpret_cast<uintptr_t>(scratch_b)));
+    float* p = ext_0053B470(tmp, scratch_b, r);
     float in[4] = {p[0], p[1], p[2], p[3]};
-    float* q = (ext_00547080(out, in, tmp), static_cast<float*>(nullptr));
-    out[0] = q[0];
-    out[1] = q[1];
-    out[2] = q[2];
-    out[3] = q[3];
+    float sum_vec[4] = {};
+    ext_00547080(out, sum_vec, in);
+    out[0] = sum_vec[0];
+    out[1] = sum_vec[1];
+    out[2] = sum_vec[2];
+    out[3] = sum_vec[3];
 
     float tmp2[4] = {};
-    float* v = (ext_0047FFA0(reinterpret_cast<const float*>(b), tmp2, out), static_cast<float*>(nullptr));
-    float sum = static_cast<float>(v[0] * v[0]) + static_cast<float>(v[1] * v[1]) +
-                static_cast<float>(v[2] * v[2]);
+    ext_0047FFA0(reinterpret_cast<const float*>(b), tmp2, out);
+    float sum = static_cast<float>(tmp2[0] * tmp2[0]) + static_cast<float>(tmp2[1] * tmp2[1]) +
+                static_cast<float>(tmp2[2] * tmp2[2]);
     return std::sqrt(sum);
 }
 } // namespace lift_005B1540

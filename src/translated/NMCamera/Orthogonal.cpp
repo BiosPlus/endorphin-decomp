@@ -183,10 +183,10 @@ extern void* __thiscall fn_00551B50(void* self) {
     alignas(16) uint8_t tmp2[0x20];
 
     auto concat_lhs = reinterpret_cast<StringConcatCStrLhsFn>(mem_00924FCC);
-    concat_lhs(out1, reinterpret_cast<const char*>(0x957430), camera_name);
+    concat_lhs(out1, "Orthogonal View (", camera_name);
 
     auto concat_rhs = reinterpret_cast<StringConcatCStrRhsFn>(mem_00924ECC);
-    concat_rhs(tmp2, out1, reinterpret_cast<const char*>(0x93BF0C));
+    concat_rhs(tmp2, out1, ")");
 
     auto assign = reinterpret_cast<StringAssignFn>(mem_00924FDC);
     assign(obj + 0xF8, tmp2);
@@ -262,11 +262,11 @@ void fn_00551DE0(void* self) {
     ext_006936A0(dir, rhs, F(0x6C));
 
     float diff[4];
-    const float* r = (ext_0047FFA0(reinterpret_cast<float*>(base + 0x80), diff, dir), static_cast<float*>(nullptr));
-    F(0xE8) = r[0];
-    F(0xEC) = r[1];
-    F(0xF0) = r[2];
-    F(0xF4) = r[3];
+    ext_0047FFA0(reinterpret_cast<float*>(base + 0x80), diff, dir);
+    F(0xE8) = diff[0];
+    F(0xEC) = diff[1];
+    F(0xF0) = diff[2];
+    F(0xF4) = diff[3];
 
     lift_field<uint8_t>(base, lifted_layout::NMCamera_Orthogonal_Fields::kOffset_field_0x2c) = 1;
 }
@@ -277,8 +277,7 @@ namespace lift_00551DA0 {
 // Known callee 0x00427550: ResetChildAndAssignName (Clears the owned objects of the object referenced by this+0x00, then assigns the given C string as the child name via assignOrCreateChild.)
 // Known callee 0x00548A20: Camera::vfunc_2
 // Callee 0x00640110: sub_00640110 (296B), thiscall(self, u32) -> u32
-extern int mem_00A9FA6C;
-extern int mem_00924FF0;
+extern "C" uint8_t mem_00AF7470[];
 
 // @name NMCamera::Orthogonal::vfunc_2
 // @class NMCamera::Orthogonal
@@ -292,8 +291,8 @@ void fn_00551DA0(void* self, void* arg) {
 
     // c_str of the global std::string at 0x00AF7470, via the function pointer stored at 0x00924FF0.
     using c_str_fn = const char* (*)(void*);
-    const auto c_str = reinterpret_cast<c_str_fn>(static_cast<uintptr_t>(mem_00924FF0));
-    const char* name = c_str(reinterpret_cast<void*>(static_cast<uintptr_t>(0x00AF7470u)));
+    const auto c_str = reinterpret_cast<c_str_fn>(mem_00924FF0);
+    const char* name = c_str(mem_00AF7470);
 
     // ResetChildAndAssignName(&child, name): ecx = &child (the local slot).
     ext_00427550(&child, name);
@@ -333,11 +332,11 @@ void __thiscall fn_00551F30(void* self, int32_t x, int32_t y, void* target, floa
     ext_00551D20(mat_5c);
 
     float temp_vec4[4];
-    float* res = (ext_006943B0(out_vec4, temp_vec4, mat_5c), static_cast<float*>(nullptr));
-    out_vec4[0] = res[0];
-    out_vec4[1] = res[1];
-    out_vec4[2] = res[2];
-    out_vec4[3] = res[3];
+    ext_006943B0(out_vec4, temp_vec4, mat_5c);
+    out_vec4[0] = temp_vec4[0];
+    out_vec4[1] = temp_vec4[1];
+    out_vec4[2] = temp_vec4[2];
+    out_vec4[3] = temp_vec4[3];
 }
 } // namespace lift_00551F30
 

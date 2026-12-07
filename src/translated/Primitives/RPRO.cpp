@@ -180,8 +180,8 @@ void fn_0053C1A0(void* self) {
 
     // Call vtable slot 0x58 of sub_object (thiscall: this = &self->sub_object, arg = 1).
     void* sub_object = lift_field<void*>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_sub_object);
-    void* vtbl       = lift_field<void*>(sub_object, 0);
-    auto  slot       = lift_field<PFN_SubDraw>(vtbl, 0x58);
+    void** vtbl      = lift_field<void**>(sub_object, 0);
+    auto  slot       = reinterpret_cast<PFN_SubDraw>(vtbl[0x58 / 4]);
     slot(&lift_field<void*>(self, lifted_layout::Primitives_RPRO_Fields::kOffset_sub_object), 1);
 
     reinterpret_cast<PFN_NoArg>(mem_00925404)();                       // glPopMatrix

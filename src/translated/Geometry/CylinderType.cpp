@@ -78,11 +78,10 @@ namespace lift_005B19F0 {
 // @class Geometry::CylinderType
 // @summary Returns pi * r^2 * h, with r = ext_005B11E0(0) and h = ext_005B11E0(1); the stack argument is overwritten and unused.
 // @field Geometry::CylinderType (no direct this-relative field accesses)
-float __stdcall fn_005B19F0(int32_t unused) {
-    (void)unused;
-    // Original order of operations: r0 = f(0), r1 = f(1), result = pi * r0 * r0 * r1.
-    const float r0 = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(0)), static_cast<int32_t>(0));
-    const float r1 = ext_005B11E0(reinterpret_cast<void*>(static_cast<uintptr_t>(1)), static_cast<int32_t>(0));
+float __stdcall fn_005B19F0(void* geom) {
+    // Original order of operations: r0 = f(geom, 0), r1 = f(geom, 1), result = pi * r0 * r0 * r1.
+    const float r0 = ext_005B11E0(geom, static_cast<int32_t>(0));
+    const float r1 = ext_005B11E0(geom, static_cast<int32_t>(1));
     double t = mem_009576E8 * static_cast<double>(r0);
     t = static_cast<double>(r0) * t;
     t = static_cast<double>(r1) * t;
@@ -175,7 +174,7 @@ void __stdcall fn_005B4BA0(void* params, void* points, int32_t stacks, int32_t s
 float ext_005B1740(void* p0, void* p1, const float* p2) { return ::fn_005B1740(p0, p1, p2); }
 uint32_t ext_005B4210(void* p0, uint32_t p1, uint32_t p2, uint32_t p3) { return ::fn_005B4210(p0, p1, p2, p3); }
 float ext_005B1420(float* p0, void* p1, const float* p2) { return ::fn_005B1420(p0, p1, p2); }
-float ext_005B19F0(int32_t p0) { return lift_005B19F0::fn_005B19F0(p0); }
+float ext_005B19F0(void* p0) { return lift_005B19F0::fn_005B19F0(p0); }
 uint32_t ext_005B1050(uint32_t p0, uint32_t p1) { return lift_005B1050::fn_005B1050(p0, p1); }
 void ext_005B1170(void* p0) { lift_005B1170::fn_005B1170(p0); }
 void ext_005B4BA0(void* p0, void* p1, int32_t p2, int32_t p3) { lift_005B4BA0::fn_005B4BA0(p0, p1, p2, p3); }

@@ -174,7 +174,8 @@ void fn_00552490(void* self, const float* arg) {
         float* p = vcallSlot5(a0);
         src = ext_0053B470(static_cast<uint8_t*>(static_cast<void*>(p)) + 0x20, tmpA, mem_0093F7B8);
     } else {
-        src = (ext_0047FFA0(reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0x80), tmpB, reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0xE8)), static_cast<float*>(nullptr));
+        ext_0047FFA0(reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0x80), tmpB, reinterpret_cast<const float*>(static_cast<const uint8_t*>(self) + 0xE8));
+        src = tmpB;
     }
     for (int i = 0; i < 4; ++i) v[i] = src[i];
 
@@ -272,9 +273,9 @@ void fn_005521E0(void* self, void* props) {
     // First lookup: props->get("fieldOfView").
     void* const found = ext_00640110(props, mem_009574E0);
 
-    // value = self->vtable[+0x24](self).
-    void* const vtbl = lift_field<void*>(self, 0);
-    void* const getter = lift_field<void*>(vtbl, 0x24);
+    // value = self->vtable[+0x24](self) (slot 9).
+    void** const vtbl = lift_field<void**>(self, 0);
+    void* const getter = vtbl[0x24 / 4];
     const double value = reinterpret_cast<GetDoubleFn>(getter)(self);
 
     ext_00640AD0(found, value);
@@ -301,7 +302,7 @@ namespace lift_005525A0 {
 
 
 
-void __thiscall sub_005525A0(uintptr_t this_ptr, int32_t x, int32_t y, uintptr_t mat_ptr, uintptr_t out_ptr) {
+void __thiscall fn_005525A0(uintptr_t this_ptr, int32_t x, int32_t y, uintptr_t mat_ptr, uintptr_t out_ptr) {
     float row3[4];
     ext_00552130(mat_ptr, reinterpret_cast<uintptr_t>(row3), 3);
 
@@ -329,12 +330,11 @@ void __thiscall sub_005525A0(uintptr_t this_ptr, int32_t x, int32_t y, uintptr_t
     ext_00551D20(reinterpret_cast<void*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(inv_mat))));
 
     float tmp[4];
-    uintptr_t res_ptr = (ext_006943B0(reinterpret_cast<void*>(static_cast<uintptr_t>(out_ptr)), reinterpret_cast<float*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(tmp))), reinterpret_cast<const float*>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(inv_mat)))), static_cast<uintptr_t>(0));
-    const float* res = reinterpret_cast<const float*>(res_ptr);
-    out[0] = res[0];
-    out[1] = res[1];
-    out[2] = res[2];
-    out[3] = res[3];
+    ext_006943B0(reinterpret_cast<void*>(out_ptr), tmp, inv_mat);
+    out[0] = tmp[0];
+    out[1] = tmp[1];
+    out[2] = tmp[2];
+    out[3] = tmp[3];
 }
 } // namespace lift_005525A0
 
@@ -344,5 +344,6 @@ void ext_00552340(void* p0, const float* p1, int32_t* p2) { ::fn_00552340(p0, p1
 void ext_00552270(void* p0) { lift_00552270::fn_00552270(p0); }
 float ext_005526A0(void* p0, const float* p1) { return lift_005526A0::fn_005526A0(p0, p1); }
 void ext_00552490(void* p0, const float* p1) { lift_00552490::fn_00552490(p0, p1); }
+void ext_005525A0(uintptr_t p0, int32_t p1, int32_t p2, uintptr_t p3, uintptr_t p4) { lift_005525A0::fn_005525A0(p0, p1, p2, p3, p4); }
 void ext_005523E0(uint8_t* p0, void* p1) { lift_005523E0::fn_005523E0(p0, p1); }
 void ext_005521E0(void* p0, void* p1) { lift_005521E0::fn_005521E0(p0, p1); }

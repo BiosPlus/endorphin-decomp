@@ -45,11 +45,11 @@ void __thiscall fn_00539510(void* this_ptr, uint32_t /*unused*/) {
     mat[1] = 0.0f;
     mat[2] = 0.0f;
     mat[4] = 0.0f;
-    mat[5] = 0.0f;
+    mat[5] = 1.0f;
     mat[6] = 0.0f;
     mat[8] = 0.0f;
     mat[9] = 0.0f;
-    mat[10] = 0.0f;
+    mat[10] = 1.0f;
 
     reinterpret_cast<glLoadMatrixf_t>(static_cast<uintptr_t>(mem_009254B4))(mat);
 

@@ -13,11 +13,7 @@ namespace lift_0053B4F0 {
 
 
 
-extern uint32_t mem_00925488;
-extern uint32_t mem_00925490;
-extern uint32_t mem_00925498;
-extern uint32_t mem_0092549C; // "*vb"
-extern uint32_t mem_009254D4;
+// Uses canonical extern "C" GL IAT slots from globals_fwd.h.
 
 extern uint8_t mem_009555C8[];
 extern uint8_t mem_00955610[];
@@ -34,11 +30,11 @@ void __thiscall fn_0053B4F0(void* self, int32_t /*unused*/) {
     using GlEndFn = void(__stdcall*)();
     using GlVecFn = void(__stdcall*)(const float*);
 
-    auto glBeginFn = reinterpret_cast<GlBeginFn>(static_cast<uintptr_t>(mem_00925490));
-    auto glTexCoord2fvFn = reinterpret_cast<GlVecFn>(static_cast<uintptr_t>(mem_009254D4));
-    auto glVertex3fvFn = reinterpret_cast<GlVecFn>(static_cast<uintptr_t>(mem_00925498));
-    auto glNormal3fvFn = reinterpret_cast<GlVecFn>(static_cast<uintptr_t>(mem_0092549C));
-    auto glEndFn = reinterpret_cast<GlEndFn>(static_cast<uintptr_t>(mem_00925488));
+    auto glBeginFn = reinterpret_cast<GlBeginFn>(::mem_00925490);
+    auto glTexCoord2fvFn = reinterpret_cast<GlVecFn>(::mem_009254D4);
+    auto glVertex3fvFn = reinterpret_cast<GlVecFn>(::mem_00925498);
+    auto glNormal3fvFn = reinterpret_cast<GlVecFn>(::mem_0092549C);
+    auto glEndFn = reinterpret_cast<GlEndFn>(::mem_00925488);
 
     glBeginFn(7);
 

@@ -127,8 +127,8 @@ void fn_0053CB60(void* self) {
     // Sub-object at +0xA0: vtable slot 0x58 with arg 1.
     {
         unsigned char* sub = static_cast<unsigned char*>(self) + 0xA0;
-        void* vtbl = lift_field<void*>(sub, 0x00);
-        void* slot = lift_field<void*>(vtbl, 0x58);
+        void** vtbl = lift_field<void**>(sub, 0x00);
+        void* slot = vtbl[0x58 / 4];
         auto method = reinterpret_cast<void (*)(void*, int)>(slot);
         method(sub, 1);
     }
@@ -138,8 +138,8 @@ void fn_0053CB60(void* self) {
     // Sub-object at +0x5C: vtable slot 0x58 with arg 1.
     {
         unsigned char* sub = static_cast<unsigned char*>(self) + 0x5C;
-        void* vtbl = lift_field<void*>(sub, 0x00);
-        void* slot = lift_field<void*>(vtbl, 0x58);
+        void** vtbl = lift_field<void**>(sub, 0x00);
+        void* slot = vtbl[0x58 / 4];
         auto method = reinterpret_cast<void (*)(void*, int)>(slot);
         method(sub, 1);
     }

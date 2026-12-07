@@ -21,12 +21,12 @@ extern const double mem_00955A38;                    // 0.04 (double)
 // @field Primitives::TwistLimit +0x40 float field_0x40
 // @field Primitives::TwistLimit +0x44 (subobject, address only, passed as this) field_0x44
 void fn_0053BF90(void* self) {
-    // The asm stores a dead 0.5f to the frame and never reads it; omitted.
-    // NOTE: the asm reads the angle from frame+0x8 while vfunc_118 writes its
-    // out-param at frame+0xc. This lift uses the out-param (intended value).
-    float half_angle = 0.0f;
-    void* r = (static_cast<void>(&half_angle), ext_005B11F0(lift_field<void*>(self, lifted_layout::Primitives_TwistLimit_Fields::kOffset_field_0x20)));
-    ext_0053B470(r, static_cast<float*>(nullptr), 0.0f);
+    // Original pushes 0.5f (mem_009324a4) and &scaled_vec for ext_0053B470, calls ext_005B11F0(self+0x20),
+    // then calls ext_0053B470(r, scaled_vec, 0.5f) and reads scaled_vec[0] as half_angle.
+    void* r = ext_005B11F0(lift_field<void*>(self, lifted_layout::Primitives_TwistLimit_Fields::kOffset_field_0x20));
+    float scaled_vec[4] = {};
+    ext_0053B470(r, scaled_vec, 0.5f);
+    float half_angle = scaled_vec[0];
 
     // Clamp to [0, pi]. NaN passes through unchanged, as in the x87 compares.
     if (half_angle < 0.0f) {

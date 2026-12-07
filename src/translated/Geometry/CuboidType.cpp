@@ -71,15 +71,24 @@ void __thiscall fn_005B4B10(void* self, uint32_t arg1, void* arg2, uint32_t arg3
 
     uint32_t ctx = 0;
     ext_00539AA0(arg2, &ctx, arg2, vec_begin, arg2, vec_end);
-    void* target = reinterpret_cast<void*>(static_cast<uintptr_t>(ctx));
+    void* target = arg1 ? reinterpret_cast<void*>(static_cast<uintptr_t>(arg1)) : self;
 
-    uintptr_t table_addr = 0x0095F6F0;
-    while (table_addr < 0x0095F750) {
+    // Exact .rdata table from 0x0095F6F0..0x0095F750 (8 unit-cube corner signs).
+    static constexpr float kCubeCorners[24] = {
+        -0.5f,  0.5f,  0.5f,
+         0.5f,  0.5f,  0.5f,
+         0.5f, -0.5f,  0.5f,
+        -0.5f, -0.5f,  0.5f,
+        -0.5f,  0.5f, -0.5f,
+         0.5f,  0.5f, -0.5f,
+         0.5f, -0.5f, -0.5f,
+        -0.5f, -0.5f, -0.5f,
+    };
+    for (int32_t corner = 0; corner < 8; ++corner) {
         float v[3] = {0.0f, 0.0f, 0.0f};
         for (int32_t i = 0; i < 3; ++i) {
             float scale = ext_005B11E0(target, i);
-            v[i] = scale * *reinterpret_cast<const float*>(table_addr);
-            table_addr += 4;
+            v[i] = scale * kCubeCorners[corner * 3 + i];
         }
         ext_00539FB0(arg2, static_cast<const void*>(v));
     }

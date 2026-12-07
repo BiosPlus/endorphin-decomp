@@ -3,11 +3,11 @@
 #include "symbols_fwd.h"
 #include "Geometry_AnimationType.h"
 
-extern uint32_t mem_00B43574;
-extern uint32_t mem_00B43578;
-extern uint32_t mem_00B4357C;
-extern uint32_t mem_00B43580;
-extern uint32_t mem_00B43584;
+extern "C" uint32_t mem_00B43574;
+extern "C" uint32_t mem_00B43578;
+extern "C" uint32_t mem_00B4357C;
+extern "C" uint32_t mem_00B43580;
+extern "C" uint32_t mem_00B43584;
 extern "C" uint32_t mem_00B43588;
 extern "C" uint32_t mem_00B4358C;
 extern "C" uint32_t mem_00B43590;
@@ -24,6 +24,11 @@ extern "C" uint32_t mem_00B435B8;
 extern "C" uint32_t mem_00B435BC;
 extern "C" uint32_t mem_00B435C0;
 
+static void atexit_0091DD80() {}
+static void atexit_0091DD00() {}
+static void atexit_0091DDC0() {}
+static void atexit_0091DD40() {}
+
 // [0x005B4860] Geometry::AnimationType::vfunc_12 (89 bytes)
 void* fn_005B4860() {
     if ((mem_00B43584 & 1u) == 0) {
@@ -31,7 +36,7 @@ void* fn_005B4860() {
         mem_00B43578 = 0;
         mem_00B4357C = 0;
         mem_00B43580 = 0;
-        ext_006A6C87(reinterpret_cast<const void*>(static_cast<uintptr_t>(0x0091DD80u)));
+        ext_006A6C87(reinterpret_cast<const void*>(&atexit_0091DD80));
     }
     return static_cast<void*>(&mem_00B43574);
 }
@@ -44,7 +49,7 @@ void* fn_005B4920(void* self) {
         mem_00B435A0 = 0;
         mem_00B435A4 = 0;
         mem_00B435A8 = 0;
-        ext_006A6C87(reinterpret_cast<void*>(0x0091DD00u));
+        ext_006A6C87(reinterpret_cast<void*>(&atexit_0091DD00));
     }
     return &mem_00B4359C;
 }
@@ -60,7 +65,7 @@ void* fn_005B5320(void* self) {
         mem_00B435B4 = 0;
         mem_00B435B8 = 0;
         mem_00B435BC = 0;
-        ext_006A6C87(reinterpret_cast<void*>(static_cast<uintptr_t>(0x0091DDC0u)));
+        ext_006A6C87(reinterpret_cast<void*>(&atexit_0091DDC0));
     }
     return &mem_00B435B0;
 }
@@ -76,7 +81,7 @@ void* fn_005B48C0(void* self) {
         mem_00B4358C = 0;
         mem_00B43590 = 0;
         mem_00B43594 = 0;
-        ext_006A6C87(reinterpret_cast<void*>(static_cast<uintptr_t>(0x0091DD40u)));
+        ext_006A6C87(reinterpret_cast<void*>(&atexit_0091DD40));
     }
     return &mem_00B43588;
 }
